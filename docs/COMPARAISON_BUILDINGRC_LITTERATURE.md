@@ -1,252 +1,416 @@
 # BuildingRC vs la littérature — comparaison et plan d'action
 
-**Date** : 2026-11-29
-**Objet** : situer `Building.BuildingRC` par rapport aux modèles RC validés
-contre EnergyPlus ou contre des mesures, et en tirer un plan d'action.
+**Date** : 2026-11-29 (version 3 : cinq articles fournis et lus)
+**Objet** : situer `Building.BuildingRC` par rapport aux modèles RC comparés à
+des simulateurs détaillés, et planifier son amélioration.
+**Exigences** : ensoleillement calculé par le module solaire de la bibliothèque ;
+murs **et** fenêtres distingués par orientation.
 
 ---
 
-## 0. Ce sur quoi je m'appuie — et ce que je n'ai pas pu vérifier
-
-**Honnêteté d'abord.** Les moteurs de recherche (Google, DuckDuckGo) et
-ScienceDirect ont refusé mes requêtes depuis cette session. Je n'ai donc **pas
-pu ouvrir les articles** qui valident un modèle RC contre EnergyPlus.
-
-Ce document sépare donc rigoureusement :
+## 0. Niveau de preuve
 
 | Marque | Signification |
 |---|---|
-| **[MESURÉ]** | vérifié dans votre code, à la date du jour |
-| **[RÉFÉRENCE STANDARD]** | connaissance établie, citée par son nom, à confirmer sur la source primaire |
-| **[À VÉRIFIER]** | hypothèse plausible non confirmée — à ne pas utiliser comme argument |
+| **[CODE]** | vérifié dans le code (copie de travail du 2026-11-29, modifications non commitées comprises) |
+| **[LU]** | texte de l'article lu |
+| **[RÉSUMÉ]** | résumé ou notice vus par recherche web |
+| **[CONNAISSANCE]** | à confirmer sur la source primaire |
+| **[RAISONNEMENT]** | déduction à partir des équations |
 
-Je ne cite **aucun chiffre d'article** que je n'ai pas lu.
+Lus : Kuniyoshi 2018, Lauster 2014, Michalak 2014, Wang & Xu 2006,
+Ballarini 2020, et le texte de Vivian 2017 (ses tableaux et figures de fin de
+manuscrit n'ont pas été examinés : les chiffres cités viennent du corps du
+texte). Les PDF sont dans `EnergySystemModels/bibliographie/` (hors git).
 
 ---
 
-## 1. Votre modèle, tel qu'il est [MESURÉ]
+## 1. Verdict
 
-`Building.BuildingRC.BuildingRC`, 1 302 lignes.
+Le modèle doit être amélioré. Le cœur numérique est bon ; la **structure** et
+les **conditions aux limites** sont insuffisantes.
 
-### Structure physique
-
-| Élément | Présent | Détail |
+| Point | État actuel [CODE] | Ce que demande la littérature |
 |---|---|---|
-| Nœud d'air (C_air) | oui | `ρ c_p V`, capacité globale |
-| Paroi massive (C_paroi) | oui, facultative | schéma 2R1C : une capacité au milieu de l'épaisseur |
-| Enveloppe légère | oui | `UA` global, ou chaîne `ThermalNetwork` |
-| Fenêtres | oui | `Fenetre(surface_m2, u_W_m2K)`, exclusive avec `UA` |
-| Sol | oui | `Sol(surface_m2, h_W_m2K, t_sol_C)`, température imposée |
-| Renouvellement d'air | oui | masse volumique de l'air **entrant** (CoolProp) |
-| Apports internes | oui | constante |
-| Soufflage CTA | oui | règle « l'air neuf remplace le renouvellement » |
-| Bilan de masse | oui | `air neuf = air extrait + infiltration` |
-| Apports solaires | **non** | le docstring l'assume |
-| Rayonnement séparé | **non** | linéarisé dans les `h` |
-| Humidité / latent | **non** | explicite : « le bilan est sensible seul » |
-| Stratification | **non** | nœud parfaitement mélangé |
-| Ponts thermiques | via `UA` | pas de traitement dédié |
+| Solaire | absent | vitrages et faces opaques |
+| Murs par orientation | un seul `paroi` | une sollicitation par façade |
+| Fenêtres par orientation | un seul `fenetre`, sans g ni orientation | gain calculé par orientation |
+| Masse intérieure | absente | nœud distinct des parois extérieures |
+| Apports internes | injectés en totalité dans l'air | parts convective et radiative séparées |
+| Rayonnement vers le ciel | absent | terme distinct |
+| Parois | une couche homogène, capacité au milieu | paroi multicouche, nœuds placés selon la dynamique |
+| Consigne | température d'air | température opérative possible |
+| Validation | aucune contre référence | horaire, chaud et froid séparés, par sollicitation |
 
-### Méthodes de calcul
-
-- `besoin_chauffage()` — régime établi
-- `temperature_equilibre()` — question inverse, sécante, résidu mesuré
-- `pas_de_temps()` — Euler explicite, sous-pas automatiques
-- `simuler_annee()` — **discrétisation exacte** (exponentielle de matrice),
-  8 760/8 784 h, chauffage et froid idéaux
-
-### Les réserves que le modèle déclare déjà
-
-Elles sont écrites dans le docstring — le modèle ne survend pas :
+**Point structurel** : les deux capacités de `BuildingRC` sont l'air et la paroi
+extérieure. Dans le modèle d'ordre 2 de VDI 6007, les deux capacités sont la
+masse **extérieure** et la masse **intérieure** (Vivian). « Ordre 2 » ne désigne
+donc pas la même chose.
 
 ---
 
-## 2. À quoi on compare — les familles de la littérature
+## 2. Ce que disent les articles
 
-### 2.1 ISO 13790 — le 5R1C [RÉFÉRENCE STANDARD]
+### 2.1 Wang & Xu (2006) — les orientations [LU]
 
-C'est **le** modèle RC de référence normatif pour le résidentiel et le
-tertiaire, et c'est celui auquel votre modèle doit d'abord être comparé : plus
-simple que vous sur un point, plus riche sur un autre.
+`10.1016/j.ijthermalsci.2005.06.009`
 
-| | ISO 13790 5R1C | Votre BuildingRC |
+* Les murs extérieurs doivent être traités **séparément par orientation**, car
+  leurs sollicitations diffèrent avec la course du soleil.
+* Un modèle **3R2C par mur et pour la toiture**, piloté par la température
+  air-soleil de chaque face (éq. 1 à 4) ; fenêtres en **résistance pure** ;
+  masse intérieure en **2R2C** ; le rayonnement (dont le solaire transmis) va
+  sur les nœuds de masse intérieure (éq. 5 à 7).
+* R et C d'enveloppe sont obtenus en ajustant la **réponse fréquentielle** du
+  3R2C sur la solution théorique de la paroi multicouche (éq. 8 à 29).
+* **Le placement des nœuds compte.** Mur brique/lame d'air/béton, écart absolu
+  moyen du flux horaire face à la méthode CTF :
+
+| 3R2C | R1 | R3 | R5 | C2 | C4 | Écart |
+|---|---|---|---|---|---|---|
+| ajusté | 0,0929 | 0,3111 | 0,1415 | 122 420 | 250 380 | **3,4 %** |
+| résistances physiques, C en deux moitiés | 0,0586 | 0,3663 | 0,1206 | 186 400 | 186 400 | 6,1 % |
+| répartition uniforme | 0,1818 | 0,1818 | 0,1818 | 186 400 | 186 400 | 10,7 % |
+
+(R en m²·K/W, C en J/(m²·K).) Les couches sont données au tableau 1 : c'est un
+**cas de test reproductible**. La somme des capacités des couches redonne
+372 800 ; la somme des résistances du tableau 1 donne 0,5464 pour 0,5455 au
+tableau 2 : petit écart à noter dans le test.
+
+* Bureau réel à Hong Kong : écart absolu moyen sur la charge de froid de 7,8 %
+  (identification), 9,7 % (validation d'été, heures de bureau ; **22,2 % sur
+  toutes les heures**, que les auteurs attribuent en partie à la mesure de
+  température) et 12,0 % (une semaine d'hiver).
+* **Limite** : la masse intérieure est **identifiée sur les mesures** par
+  algorithme génétique. Ce n'est pas une prédiction à partir des seules données
+  physiques.
+
+### 2.2 Vivian et al. (2017) — un ou deux ordres [LU]
+
+`10.1016/j.enbuild.2017.06.021`
+
+* 5R1C (ISO 13790) et 7R2C (VDI 6007) comparés à **TRNSYS**, pas horaire d'une
+  heure, 4 climats, 4 enveloppes ; une pièce (sud ou ouest) et un appartement
+  (parois nord-sud ou est-ouest).
+* **Les gains solaires sont pris dans TRNSYS et donnés aux deux modèles RC.**
+  L'article évalue le réseau thermique, **pas le calcul du solaire**.
+* Pointe de froid : sur la pièce, 5R1C de −15 à −27 % et 7R2C jusqu'à +10 % ;
+  sur l'appartement avec ventilation et apports, 5R1C de −7 à −17 % et 7R2C
+  entre −4 et +4 %, sauf les cas de Palerme (+7 et +10 %).
+* Appartement, 7R2C : RMSE horaire rapportée à la charge moyenne d'environ
+  **6 % en chauffage et 9 % en froid**.
+* Température d'air en évolution libre : RMSE moyenne **0,35 K** (7R2C) contre
+  **0,57 K** (5R1C).
+* Les besoins saisonniers sont correctement estimés par les deux. Un bon bilan
+  annuel **ne dit rien de la dynamique**.
+* Le 7R2C est moins bon sur les bâtiments **légers** en saison froide (au sens
+  du refroidissement) : il réagit trop lentement.
+* Les auteurs jugent le modèle à deux capacités « air + structure » (Lorenz &
+  Masy) moins précis aux hautes fréquences, et attribuent une part du progrès du
+  7R2C aux **nœuds de surface**, à la répartition des gains et à l'échange
+  radiatif entre parois extérieures et intérieures.
+
+### 2.3 Lauster et al. (2014) — VDI 6007 [LU]
+
+`10.1016/j.buildenv.2013.12.016`
+
+* Deux classes : composants à sollicitation **asymétrique** (murs extérieurs,
+  toiture, plancher, fenêtres) et **symétrique** (parois intérieures). Chaque
+  classe est fusionnée en un équivalent.
+* Le solaire sur les faces opaques passe par une **température extérieure
+  équivalente moyennée** sur les orientations (ondes courtes et longues) ; le
+  solaire par les fenêtres est calculé par orientation puis agrégé.
+* Seule la masse **activable** compte ; elle dépend de la période choisie pour
+  la profondeur de pénétration (5 jours recommandés par VDI 6007, 1 jour par
+  ISO 13790). Les auteurs indiquent que ce choix pèse plus que les écarts de
+  calcul des paramètres.
+* Implémentation vérifiée sur les **12 cas de VDI 6007** : RMSE de 0,15 à
+  0,56 K, et de 19 à 27 W sur les cas en puissance, face aux valeurs du guide.
+* La comparaison avec ISO 13790 utilise une impulsion de température
+  extérieure : elle ne teste pas le solaire.
+* La comparaison sur un campus **n'est pas une validation** : la simulation
+  donne 42 % de la chaleur mesurée avant une correction par régression sur les
+  mesures.
+
+### 2.4 Michalak (2014) — 5R1C face à EnergyPlus [LU]
+
+`10.1016/j.energy.2014.08.019`
+
+* Une maison, 10 sites polonais, besoins **annuels** ; le modèle EnergyPlus a
+  été rendu équivalent aux hypothèses ISO 13790.
+* Écart relatif en chauffage : 3,7 à 11,7 %. En froid : −1,4 à 63,4 % (besoins
+  de froid faibles).
+* Indicateur rapporté au besoin total de référence : 3,9 à 12,2 % en chauffage,
+  0,14 à 2,1 % en froid.
+* **Incohérence à ne pas reprendre** : l'article annonce le niveau A, alors que
+  son propre critère A exige au plus 5 % en chauffage **et** en froid. Avec
+  12,2 %, au moins un site relève du niveau C.
+* L'article donne la mise en équations d'état du 5R1C.
+
+### 2.5 Ballarini et al. (2020) — d'où viennent les écarts [LU]
+
+`10.3390/en13236217`
+
+* **ISO 52016-1** (plusieurs nœuds par élément) face à EnergyPlus, un étage de
+  maison à Turin.
+* Besoins annuels : chauffage +3,4 %, froid −5,6 %. Cet accord **masque des
+  compensations**.
+* Méthode : ajouter les sollicitations **une par une**, à températures
+  intérieures identiques, puis aligner les hypothèses une par une.
+* Avec la **seule température extérieure** :
+
+| Alignement | Hiver, RMSD de la puissance de chauffage | Été, RMSD de la température opérative |
 |---|---|---|
-| Capacités | **1** (C_m) + air sans capacité sur les nœuds de surface | **2** (air + paroi) |
-| Résistances | 5 : H_tr, H_ve, H_tr_w, H_tr_ms, H_tr_is | R_ext, R_int, R_env, R_renouv, R_sol, R_fenêtre |
-| Rayonnement | **séparé** de la convection par les h | linéarisé, non séparé |
-| Solaire | **traité** (fenêtres et opaques) | **absent** |
-| Nœud de surface | oui (T_s, T_ms) | non |
-| Pas de temps | mensuel ou horaire | secondes à l'heure |
+| aucun | 1,23 W/m² | 1,98 °C |
+| + mêmes coefficients convectifs | 0,58 W/m² | 0,41 °C |
+| + sans rayonnement vers le ciel | 0,31 W/m² | 0,04 °C |
 
-**Ce que cela dit** : votre modèle a **plus d'inertie** (2 capacités) mais
-**moins de physique radiative** que la norme la plus simple. Un RC à deux
-capacités est plus fin qu'un 5R1C sur la dynamique du mur ; sans solaire, il
-peut être **moins** juste en journée ensoleillée.
+* Les causes dominantes sont ici le **coefficient d'échange extérieur** (fixe
+  d'un côté, fonction du vent de l'autre) et le **rayonnement vers le ciel**.
+* **Correction de la version précédente** : le résumé de recherche disait que la
+  méthode « sous-estime chaque sollicitation ». L'article montre ensuite qu'une
+  fois les hypothèses alignées, le solaire passe d'une sous-estimation (−17 à
+  −21 %) à une légère **sur**estimation, surtout en été (environ 7 %).
+* Hypothèses alignées : consignes sur la température **opérative**, apports
+  internes 40 % convectifs et 60 % radiatifs, même facteur g.
+* Les auteurs précisent que les chiffres sont propres à leur cas.
 
-### 2.2 Les modèles RC validés contre EnergyPlus
+### 2.6 Kuniyoshi et al. (2018) — 6R4C face à EnergyPlus [LU]
 
-Trois familles dans la littérature :
+[PDF en accès libre](https://publications.ibpsa.org/proceedings/esim/2018/papers/esim2018_1-2-B-4.pdf)
 
-1. **RC d'ordre 2 à 3** (2R2C, 3R2C) — calés par optimisation sur EnergyPlus ou
-   sur mesures. L'ordre le plus courant pour une zone.
-2. **RC d'ordre élevé** (5R4C et plus) — quand la paroi multicouche ou plusieurs
-   zones comptent.
-3. **Parois multi-nœuds** à constantes de temps distribuées — l'approche
-   d'EnergyPlus (Crank-Nicolson dans l'épaisseur).
+* Quatre capacités (air, parois intérieures, composants extérieurs, plancher) ;
+  fenêtres N/S/E/O ; faces opaques agrégées en une température équivalente
+  pondérée par les U·A.
+* Solaire transmis : 9 % vers l'air. Au prorata des surfaces (0,09 / 0,32 /
+  0,46 / 0,13 pour air / intérieur / extérieur / plancher) ou calé sur
+  EnergyPlus (0,09 / 0,20 / 0,21 / 0,50).
+* RMSE de température d'air, deux maisons, 14 au 28 février : 0,28 à 0,45 °C
+  sans soleil, 0,96 à 0,99 °C avec soleil, 0,58 à 0,84 °C avec soleil,
+  ventilation et ponts thermiques. Le calage fait passer une maison de 1,34 à
+  0,96 °C.
 
-**Votre modèle est un 2R2C + branches** : deux capacités, des résistances vers
-l'extérieur, le sol et le soufflage. C'est **l'ordre de grandeur des modèles
-publiés**, ni plus simple, ni plus riche.
+### 2.7 Synthèse
 
-### 2.3 Ce que ces validations utilisent, et qui manque chez vous
-
-Les travaux RC/EnergyPlus s'appuient presque toujours sur les mêmes leviers,
-dont vous n'avez **aucun** :
-
-- le **calage paramétrique** (identification de R et C par moindres carrés ou
-  optimisation sur une année de données) ;
-- les **apports solaires par fenêtre** ;
-- la **comparaison chiffrée** avec des indicateurs normalisés.
-
-### 2.4 Les indicateurs de validation [RÉFÉRENCE STANDARD]
-
-Deux indicateurs font foi pour dire « ce modèle est valide » :
-
-- **NMBE** (Normalized Mean Bias Error) — l'erreur moyenne, en % : dit si le
-  modèle est **biaisé** (trop chaud ou trop froid en moyenne) ;
-- **CV(RMSE)** — l'erreur quadratique normalisée, en % : dit la **dispersion**.
-
-Ils sont définis dans **ASHRAE Guideline 14** et repris par l'**IPMVP** pour la
-mesure et vérification des économies. La bibliothèque implémente déjà IPMVP
-(`IPMVP.IPMVP`) : les formules sont **déjà dans le dépôt** — c'est un atout.
-
-**TOUTEFOIS [À VÉRIFIER]** : je n'ai pas pu ouvrir ASHRAE G14 pour recopier les
-seuils exacts. La mémoire commune cite de l'ordre de 5 % / 15 % sur données
-mensuelles et 10 % / 30 % sur données horaires, mais **je ne le publierai pas
-sans la source sous les yeux**. C'est la **première** chose à récupérer.
-
-
-1. nœud d'air parfaitement mélangé ;
-2. paroi à **une** capacité — « pas pour un mur multicouche isolé par
-   l'intérieur » ;
-3. ni solaire, ni rayonnement séparé, ni humidité ;
-4. intégration explicite pour `pas_de_temps`.
-
-
----
-
-## 3. Diagnostic : les écarts qui comptent
-
-Classés par **importance pour la justesse**, pas par difficulté.
-
-### Écart n°1 — Aucun apport solaire [MESURÉ]
-
-De très loin le plus lourd. Un bâtiment réel reçoit, par une fenêtre orientée
-sud, plusieurs centaines de W/m² en pointe. Si le modèle ne les voit pas :
-
-- le **besoin de chauffage est surestimé** en mi-saison et en journée ;
-- la **température d'équilibre est fausse** dès qu'il y a du soleil ;
-- `simuler_annee()` produit un **besoin annuel biaisé**, donc un dimensionnement
-  biaisé.
-
-Pour un modèle qui se veut un outil de dimensionnement, c'est la limite qui
-coûte le plus cher.
-
-### Écart n°2 — Paroi à une seule capacité [MESURÉ, déjà déclaré]
-
-Vous l'écrivez : « pas pour un mur multicouche isolé par l'intérieur ». L'erreur
-d'un 2R1C sur une paroi isolée par l'intérieur porte sur le **déphasage** de
-l'onde de température, donc sur les **heures de pointe** — précisément ce qu'on
-cherche à dimensionner.
-
-### Écart n°3 — Pas de rayonnement séparé [MESURÉ]
-
-ISO 13790 sépare convection et rayonnement par les coefficients de surface ; vous
-linéarisez. Acceptable en régime établi, moins en transitoire quand les surfaces
-sont à des températures très différentes.
-
-### Écart n°4 — Modèle non calé, jamais validé [MESURÉ]
-
-Aucune méthode d'identification de paramètres, aucun jeu de validation publié.
-Les modèles qui « valident contre EnergyPlus » font **les deux**. Sans cela, il
-est impossible d'affirmer que votre modèle est juste — seulement qu'il est
-cohérent avec lui-même.
-
-C'est l'écart le plus **réparable**, et celui qui transforme un modèle en modèle
-**crédible**.
-
-### Écart n°5 — Pas d'humidité [MESURÉ, assumé]
-
-Acceptable pour du chauffage sensible, insuffisant pour le rafraîchissement et
-les bâtiments à forte occupation. À garder comme limite explicite.
-
----
-
-## 4. Plan d'action
-
-### Étape 0 — Récupérer les seuils (avant tout code)
-
-| Action | Pourquoi |
+| Question | Réponse |
 |---|---|
-| Obtenir **ASHRAE Guideline 14** (ou IPMVP Annexe B) et noter les seuils NMBE / CV(RMSE) | sans seuil, impossible de dire « valide » |
-| Choisir **un** cas de référence publié, avec ses données | un cas bien fait vaut mieux que dix approximations |
-
-**Livrable** : `docs/VALIDATION.md` avec les seuils **sourcés**.
-
-### Étape 1 — Le levier le plus rentable : le solaire (écart n°1)
-
-Ajouter à `BuildingRC` un apport solaire par fenêtre :
-
-- `Fenetre(surface_m2, u_W_m2K, orientation)` ;
-- un flux horaire `g × A × I_orienté` injecté dans le nœud d'air ;
-- l'irradiation fournie **par l'appelant**, jamais inventée par la bibliothèque —
-  même règle que pour les matériaux.
-
-**Pourquoi d'abord** : c'est le terme manquant dont l'effet est le plus grand sur
-le besoin annuel, et il ne demande **aucune** donnée expérimentale.
-
-### Étape 2 — La crédibilité : valider sur un cas de référence (écart n°4)
-
-1. choisir un cas **documenté** (géométrie, matériaux, sorties) ;
-2. le rejouer avec `BuildingRC` ;
-3. publier **NMBE et CV(RMSE)** sur la température de zone horaire et sur le
-   besoin annuel ;
-4. écrire le résultat **même s'il est mauvais**. Un modèle dont on connaît
-   l'erreur est utilisable ; un modèle dont on ne la connaît pas ne l'est pas.
-
-**Livrable** : `test/Building/test_validation_reference.py` + un tableau
-d'erreurs dans la doc.
-
-### Étape 3 — Paroi multicouche (écart n°2), seulement si l'étape 2 le justifie
-
-Passer `ParoiMassive` en **multi-nœuds** (2 à 4 capacités selon l'épaisseur), le
-nombre piloté par un critère explicite (Biot ou Fourier). À ne faire **que si**
-l'étape 2 montre que c'est là que se prend l'erreur.
-
-### Étape 4 — Ce qu'il ne faut PAS faire
-
-- **Pas** d'humidité maintenant : gros chantier, faible gain en chauffage
-  sensible.
-- **Pas** de course à EnergyPlus : l'objectif d'un RC n'est pas de reproduire un
-  modèle nodal complet, mais d'être **calé** et **d'erreur connue**.
-- **Pas** de paramètres (R, C) ajoutés sans méthode d'identification : on
-  remplacerait une erreur connue par un réglage arbitraire.
+| Séparer les orientations ? | oui pour les sollicitations ; Wang & Xu séparent aussi les nœuds, VDI 6007 et Kuniyoshi les agrègent |
+| Quelle seconde capacité ? | la masse intérieure |
+| Où vont les gains radiatifs ? | surtout vers les masses et surfaces, pas vers l'air |
+| Une capacité par mur au milieu suffit ? | non démontré ; le placement des nœuds change nettement l'erreur |
+| Le bilan annuel valide-t-il ? | non (Vivian, Ballarini) |
+| Le solaire par orientation est-il validé par ces articles ? | **pas isolément** : à valider nous-mêmes (BESTEST puis EnergyPlus) |
 
 ---
 
-## 5. Ce qui est déjà bon, et qu'il ne faut pas casser
+## 3. Le module solaire existant [CODE]
 
-| Point | Pourquoi c'est au-dessus de la moyenne |
+`PV.ProductionElectriquePV` s'appuie sur `pvlib` (0.15.2 installée).
+
+| Brique | État |
 |---|---|
-| Discrétisation **exacte** dans `simuler_annee` | stable quel que soit le pas, contrairement à Euler |
-| Refus explicite d'une enveloppe non linéaire | pas de résultat silencieusement faux |
-| Résidu **mesuré** dans `temperature_equilibre` | `RuntimeError` plutôt qu'une valeur approchée |
-| Réserves écrites dans le docstring | le modèle ne survend pas |
-| Règle « l'air neuf remplace le renouvellement » | erreur classique, ici évitée et testée |
-| Masse volumique à la température de l'air entrant | finesse que beaucoup de modèles ratent |
-| Bilan de masse air neuf / extrait / infiltration | rare dans un RC de cette taille |
+| `meteo_ciel_clair()`, `lire_meteo_csv()` | fonctions autonomes, réutilisables |
+| TMY PVGIS | méthode de `SolarSystem`, à extraire |
+| Position solaire et `get_total_irradiance` (Hay-Davies) | **enfermés** dans `SolarSystem.calculate_solar_parameters` |
 
-Un modèle honnête sur ses limites vaut mieux qu'un modèle complexe qui les
-cache. Le vôtre a déjà cette qualité : il ne reste qu'à lui donner une **erreur
-chiffrée**.
+À faire : extraire une fonction pure `irradiance_sur_plan(meteo, latitude,
+longitude, altitude, inclinaison, azimut, albedo, modele)` rendant direct,
+diffus et réfléchi, appelée aussi par `SolarSystem`.
 
+1. **Non-régression** : sorties PV identiques au bit près.
+2. **Albédo** : non transmis aujourd'hui (défaut `pvlib`). Conserver côté PV,
+   exiger avec source côté bâtiment.
+3. **Une seule météo** pour température et rayonnement. La température
+   synthétique de `Building.meteo` ne produit pas de rayonnement.
+4. **Horodatage** : série indexée, fuseau et instant représentatif de l'heure à
+   vérifier.
+5. **Azimut** pvlib : N = 0, E = 90, S = 180, O = 270.
+6. **Vitrage** : angle d'incidence par `pvlib.iam`, modèle à sourcer
+   (Ballarini utilise celui de Karlsson & Roos). g, cadre et masque sans défaut.
+
+---
+
+## 4. Structure cible [RAISONNEMENT appuyé sur le § 2]
+
+### 4.1 Nœuds
+
+```
+air                              capacité de l'air (et mobilier si déclaré)
+par paroi extérieure i           2 capacités (3R2C), orientation, inclinaison,
+(murs et toiture)                absorptance, émissivité
+masse intérieure                 cloisons, planchers intermédiaires
+fenêtres j                       sans masse : U·A + gain solaire orienté
+sol                              comme aujourd'hui
+surfaces intérieures             nœuds SANS capacité, qui reçoivent le radiatif
+```
+
+Les nœuds sans capacité s'éliminent algébriquement : ils n'ajoutent pas d'état
+à `simuler_annee`. La discrétisation exacte reste valable.
+
+Le 2R1C actuel reste accepté (`paroi`), au bit près. Le 3R2C est une option.
+
+### 4.2 Conditions aux limites
+
+```
+T_eq,i = T_ext + α_i · I_i / h_ext,i − Δ_ciel,i
+```
+
+`Δ_ciel,i` (rayonnement de grande longueur d'onde vers le ciel) dépend de
+l'orientation par le facteur de vue. Il entre **dès l'ajout des parois**, et
+non plus en option tardive : c'est une des deux causes d'écart dominantes chez
+Ballarini. Son expression doit être sourcée (ISO 52016-1 ou VDI 6007-1) ; à nul,
+le modèle redonne le résultat sans ciel.
+
+```
+Φ_sol = Σ_j g_j · A_j · (1 − f_cadre,j) · F_masque,j · I_efficace,j
+```
+
+Chaque source (solaire transmis, apports internes, émetteur) déclare sa part
+**convective** (vers l'air) et **radiative** (vers les surfaces). Sans
+déclaration : tout dans l'air, comme aujourd'hui.
+
+### 4.3 Paramètres des parois
+
+| Voie | Source | Statut |
+|---|---|---|
+| ajustement fréquentiel du 3R2C | Wang & Xu, éq. 8 à 29 | équations disponibles et lues ; cas de référence disponible |
+| méthode matricielle périodique de VDI 6007 | Lauster ; formules reproduites par Kuniyoshi | à vérifier sur VDI 6007-1 |
+
+Retenir d'abord l'**ajustement fréquentiel** : il traite les parois
+multicouches à partir des seules données physiques et s'écrit avec `scipy`
+(un optimiseur déterministe à la place de l'algorithme génétique, à vérifier
+sur le tableau 2). La masse intérieure doit être **calculée à partir de ses
+couches**, l'identification sur mesures restant une option séparée.
+
+### 4.4 Un nœud par orientation
+
+Wang & Xu séparent les orientations ; VDI 6007 les fusionne. [RAISONNEMENT]
+Si plusieurs murs ont la même composition et les mêmes h, le réseau étant
+linéaire, un nœud unique alimenté par la moyenne des `T_eq,i` pondérée par les
+surfaces donne la même température d'air que N nœuds (gains intérieurs répartis
+au prorata des surfaces, mêmes conditions initiales).
+
+* Choix retenu : **un élément par paroi** (saisie claire, flux par façade,
+  compositions différentes possibles).
+* L'égalité ci-dessus sert de **test exact**, non encore exécuté.
+* Un nœud d'air unique ne représente pas des façades à besoins opposés : ce
+  n'est pas un modèle multizone.
+
+---
+
+## 5. Plan d'action
+
+Règle : tout est **facultatif**, sorties figées avant et après, suite complète à
+chaque étape.
+
+| Étape | Contenu | Critère de fin |
+|---|---|---|
+| **0** | Stabiliser les modifications en cours (`BuildingRC.py`, nœud 995) ; figer les sorties | tests verts, référence enregistrée |
+| **1** | Extraire `irradiance_sur_plan()` | PV identique au bit près ; nuit nulle ; contrôle sur une valeur publiée ; symétrie E/O contrôlée |
+| **2** | Réduction de paroi multicouche en 3R2C | cas de Wang & Xu retrouvé (tableau 2), flux face à une référence détaillée |
+| **3** | Surfaces sans capacité, parts convective/radiative, masse intérieure | sans les options : au bit près ; bilan d'énergie fermé |
+| **4** | Fenêtres orientées et gains solaires | g = 0 redonne l'ancien ; bilan fermé |
+| **5** | Parois et toiture orientées, `T_eq` avec soleil et ciel | α = 0 et ciel nul redonnent l'ancien ; test d'équivalence du § 4.4 |
+| **6** | Option de consigne en température opérative | définition sourcée ; consigne d'air inchangée par défaut |
+| **7** | Cas VDI 6007 puis BESTEST (600FF, 900FF, 600, 900, 620, 920) | écarts publiés, même hors plage |
+| **8** | Comparaison à EnergyPlus, année complète, par sollicitation | voir § 6 |
+| **9** | Selon les écarts : h extérieur selon le vent, calage | une amélioration à la fois, gain mesuré |
+| **10** | Nœud 995 : listes de parois et fenêtres, météo et solaire, scène | ancienne scène rouverte sans changement |
+
+### Avancement au 2026-11-29
+
+| Étape | État | Mesure |
+|---|---|---|
+| 0 | faite : travail sur `BuildingRC.py` commité (`daa4450d`) | |
+| 1 | faite : `SolarSystem.calculer_irradiance()` (méthode de la classe existante, avec `albedo`, `modele_ciel`, `decalage_position_min`) | sorties PV identiques au bit près (15 cas, 135 grandeurs) ; identités géométriques testées |
+| 2 | faite : `CompositeWall.Object.reponse_frequentielle()` et `reduire_3r2c()` | tableau 2 de Wang & Xu retrouvé à moins de 2,5 % ; accord avec les CTF du tableau 1 |
+| 3 à 10 | à faire | `BuildingRC` n'utilise pas encore ces deux méthodes |
+
+Reste ouvert sur l'étape 1 : aucun contrôle contre une **valeur publiée** de
+position solaire (le rapport NREL n'a pas pu être téléchargé).
+
+Règle d'architecture pour la suite : réutiliser les classes existantes
+(`SolarSystem`, `CompositeWall`, `ThermalNetwork` et ses `HeatPort`,
+`FluidPort` pour l'air) plutôt que d'en créer en parallèle.
+
+L'étape 7 dépend de documents non détenus. En leur absence, les étapes 1 à 6 et
+8 restent réalisables.
+
+---
+
+## 6. Protocole de validation
+
+Inspiré de Ballarini et de Vivian.
+
+1. **Rayonnement d'abord** : irradiation par façade, pvlib contre EnergyPlus,
+   même fichier météo.
+2. **Mêmes hypothèses** : g, absorptance, coefficients d'échange, ciel,
+   répartition convective/radiative, type de consigne. Noter chaque écart
+   d'hypothèse.
+3. **Sollicitations une par une** : température extérieure ; + ventilation ;
+   + apports internes ; + solaire. Pour séparer les contributions en puissance,
+   imposer la même température intérieure dans toutes les simulations.
+4. Puis activer le ciel et le vent pour **chiffrer** leur effet.
+5. **Année complète**, évolution libre et chauffage/froid idéaux, au moins un
+   bâtiment lourd et un léger, une orientation sud et une est/ouest.
+6. **Sorties** : RMSE et écart maximal de température ; RMSE horaire des
+   puissances rapportée à la charge moyenne ; besoins mensuels et annuels ;
+   pointes de chaud et de froid.
+
+**Objectifs proposés** (choix de projet, **pas** des seuils normatifs), calés sur
+le 7R2C de Vivian face à TRNSYS : environ 0,35 K en évolution libre, 6 % en
+chauffage et 9 % en froid sur le RMSE relatif horaire. Vivian impose les gains
+solaires : avec notre propre calcul solaire, l'écart sera probablement plus
+grand.
+
+Les seuils ASHRAE Guideline 14 (horaire : NMBE ±10 %, CV(RMSE) 30 % ; mensuel :
+±5 % et 15 %, **sources secondaires**) concernent l'énergie d'un modèle calé sur
+des mesures.
+
+---
+
+## 7. À conserver [CODE]
+
+Discrétisation exacte dans `simuler_annee` ; refus d'une enveloppe non
+linéaire ; résidu mesuré dans `temperature_equilibre` ; règle « l'air neuf
+remplace le renouvellement » ; bilan de masse air neuf / extrait /
+infiltration ; limites écrites dans le docstring.
+
+À corriger au passage : le docstring de `Fenetre` affiche `rac{1}` au lieu de
+`\frac{1}`.
+
+---
+
+## 8. Documents
+
+### Reçus et lus
+
+| DOI | Article |
+|---|---|
+| `10.1016/j.ijthermalsci.2005.06.009` | Wang & Xu, 2006 |
+| `10.1016/j.enbuild.2017.06.021` | Vivian et al., 2017 (manuscrit accepté) |
+| `10.1016/j.buildenv.2013.12.016` | Lauster et al., 2014 (manuscrit accepté) |
+| `10.1016/j.energy.2014.08.019` | Michalak, 2014 |
+| `10.3390/en13236217` | Ballarini et al., 2020 |
+
+### Encore utiles, par ordre d'importance
+
+1. **ANSI/ASHRAE 140** avec ses résultats de référence. À défaut : Judkoff &
+   Neymark, 1995, NREL/TP-472-6231 (<https://www.osti.gov/biblio/90674>).
+2. **VDI 6007-1** (12 cas tests chiffrés, paramètres, température équivalente)
+   et **VDI 6007-3** (rayonnement solaire).
+3. **ISO 52016-1** et **ISO 52010-1**. Le dépôt note que l'ISO 52016 n'est pas
+   détenue : aucune valeur ne doit en être citée tant qu'elle manque.
+4. Karlsson & Roos, 2000, *Solar Energy* 69, 321–329, « Modelling the angular
+   behaviour of the total solar energy transmittance of windows » (angle
+   d'incidence des vitrages, référence citée par Ballarini ; DOI non relevé).
+
+### Facultatifs
+
+| DOI | Article | Utilité |
+|---|---|---|
+| `10.1016/j.enbuild.2013.01.014` | Ramallo-González et al., 2013 | autre réduction de paroi |
+| `10.1016/S0360-1323(01)00121-4` | Gouda et al., 2002 | réduction d'ordre |
+| `10.1016/j.enbuild.2011.02.005` | Bacher & Madsen, 2011 | calage (étape 9) |
+| `10.1016/j.enbuild.2014.07.025` | Reynders et al., 2014 | qualité des données de calage |
+| `10.1016/0038-092X(90)90055-H` | Perez et al., 1990 | diffus sur plan incliné |
