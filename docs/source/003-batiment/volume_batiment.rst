@@ -3,16 +3,28 @@
 Volume de bâtiment — bilan thermique dynamique d'une zone
 =========================================================
 
-Le module ``ThermodynamicCycles.Building.volume`` calcule le **besoin de
-chauffage** d'une zone : la puissance qu'il faut lui injecter pour la tenir à
-sa consigne, compte tenu de ses déperditions, de son renouvellement d'air et de
-son inertie. C'est la brique qui manquait entre le bâtiment et la production de
-chaleur : les autres modèles savent calculer une chaudière, une CTA ou un
-échangeur, aucun ne savait dire **combien** le bâtiment réclame.
+La classe ``VolumeBatiment`` **n'existe plus**. Le bilan de zone qu'elle
+calculait — besoin de chauffage, renouvellement d'air, inertie, soufflage de
+CTA — est désormais assuré par :doc:`buildingrc`, dans le module
+``Building.BuildingRC``.
 
-.. contents:: Sommaire
-   :local:
-   :depth: 1
+.. admonition:: Où aller selon la question
+   :class: tip
+
+   * **Le code** : :doc:`buildingrc` — ``BuildingRC``, ``ParoiMassive``, ``Sol``.
+   * **Les équations** : elles sont sur cette page et restent justes ; elle
+     décrit ce que ``VolumeBatiment`` calculait et que ``BuildingRC`` calcule
+     maintenant.
+   * **Le nœud PyqtSimulator** *Volume de bâtiment* (op 995) : il existe
+     toujours, avec ses **ports d'air** neuf et extrait — voir
+     :ref:`volume_batiment_noeud` ci-dessous.
+
+   Ce qui a changé en 2026-11-29 : ``BuildingRC`` (inertie, thermostat) et
+   ``VolumeBatiment`` (renouvellement, apports, besoin) ont été **fusionnés**
+   en un seul moteur. Les anciens chemins ``Building.volume``,
+   ``ThermodynamicCycles.Building.volume`` et ``Building.zone`` sont
+   **supprimés** — seuls ``Building.BuildingRC`` et l'alias
+   ``AHU.Building.BuildingRC`` subsistent.
 
 Le bilan
 --------
@@ -34,6 +46,7 @@ justifie de les séparer :
 
 Les deux sont calculés par les éléments du :doc:`../001-heat_transfer/reseau_thermique` — une
 ``Resistance`` de ``1/UA`` pour l'enveloppe, un ``Convection`` de conductance
+réseau thermique, si on les branche ; le volume ne le traite pas lui-même.
 
 
 Premier calcul : le besoin d'un bureau
@@ -44,17 +57,17 @@ renouvellement, 500 W d'apports internes, par −5 °C dehors et 20 °C de consi
 
 .. code-block:: python
 
-   from ThermodynamicCycles.Building.volume import VolumeBatiment
+   from Building.BuildingRC import BuildingRC
 
-   v = VolumeBatiment(volume_m3=300.0,        # m3
-                      t_ext_C=-5.0,           # °C dehors
-                      ua_enveloppe_W_K=45.0,  # W/K
-                      debit_renouv_m3h=150.0, # 0,5 vol/h
-                      t_consigne_C=20.0,      # °C
-                      apports_internes_W=500.0)
+   v = BuildingRC(volume_m3=300.0,          # m3
+                  t_ext_C=-5.0,             # °C dehors
+                  ua_enveloppe_W_K=45.0,    # W/K
+                  debit_renouv_m3h=150.0,   # 0,5 vol/h
+                  t_consigne_C=20.0,        # °C
+                  apports_internes_W=500.0)
 
    v.initialiser()                 # la zone part a sa consigne
-   besoin = v.besoin_chauffage()   # W
+   besoin = v.besoin_chauffage()   # W — remplit aussi pertes_enveloppe_W etc.
 
    print(f"Capacite       : {v.capacite_J_K / 1e3:.0f} kJ/K")
    print(f"Enveloppe      : {v.pertes_enveloppe_W:.1f} W")
@@ -69,6 +82,14 @@ Sortie réelle :
    Enveloppe      : 1125.0 W
    Renouvellement : 1379.0 W
    Besoin         : 2004.0 W
+
+.. important::
+
+   L'ordre des deux lignes compte : ``initialiser()`` ne fait que fixer l'état
+   de départ ; ce sont ``besoin_chauffage()``, ``pertes()`` et ``pas_de_temps()``
+   qui **remplissent les attributs de résultat**. Appelé avant
+   ``besoin_chauffage()``, ``pertes_enveloppe_W`` vaut encore ``0.0``.
+
 
 Lecture : sur ce bureau, **le renouvellement d'air coûte plus cher que
 l'enveloppe** (1 379 W contre 1 125 W). Isoler les murs ne traite donc que la
@@ -179,6 +200,8 @@ conséquence d'un pilotage par la qualité d'air (sonde CO₂, occupation).
 
 **Pas de rayonnement séparé.** Il est dans les éléments de rayonnement du
 
+
+.. _volume_batiment_noeud:
 
 Le nœud PyqtSimulator
 ---------------------

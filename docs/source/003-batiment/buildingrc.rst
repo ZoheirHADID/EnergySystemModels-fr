@@ -248,6 +248,40 @@ matériau par défaut** — une valeur sans source n'est pas une valeur par déf
      - Messages levés pendant le calcul (remis à zéro à chaque appel)
      - —
 
+**Pilotage par signal et résultats annuels.** Ces attributs sont renseignés par
+d'autres nœuds, ou par ``simuler_annee()`` :
+
+.. list-table::
+   :header-rows: 1
+   :widths: 32 53 15
+
+   * - Attribut
+     - Contenu
+     - Unité
+   * - ``puissance_chauffage_W`` / ``_kW``
+     - Appoint injecté dans la zone — **pilotable par signal** depuis une
+       chaudière ou un émetteur. Les deux unités s'additionnent
+       (``appoint_chauffage_W`` donne le total)
+     - W / kW
+   * - ``t_ext_horaire_C``
+     - Année horaire reçue par signal d'un nœud météo (8 760 ou 8 784 valeurs)
+     - °C
+   * - ``besoin_annuel_chauffage_kWh``
+     - Besoin annuel de chauffage, après ``simuler_annee()``
+     - kWh
+   * - ``puissance_max_chauffage_W``
+     - Puissance maximale appelée dans l'année
+     - W
+   * - ``heures_sous_consigne_h``
+     - Heures où la puissance plafonnée n'a pas suffi
+     - h
+   * - ``t_zone_min_C`` / ``t_zone_max_C``
+     - Extrêmes de la température de zone sur l'année
+     - °C
+   * - ``t_zone_horaire_C`` / ``q_chauffage_horaire_W``
+     - Séries horaires (le froid y est négatif)
+     - °C / W
+
 .. note::
 
    ``sous_pas_s`` règle le découpage d'un pas : ``"auto"`` (par défaut, au plus
@@ -278,6 +312,11 @@ matériau par défaut** — une valeur sans source n'est pas une valeur par déf
      - Énergie stockée dans l'air et la paroi
    * - ``pertes(t_zone_C)``
      - Pertes de l'enveloppe légère et du renouvellement, en W
+   * - ``temperature_equilibre(...)``
+     - Question **inverse** : à quelle température la zone se stabilise-t-elle
+       sous un appoint donné
+   * - ``simuler_annee(...)``
+     - Année horaire : besoin annuel, puissance max, heures sous consigne
 
 .. warning::
 
@@ -285,6 +324,79 @@ matériau par défaut** — une valeur sans source n'est pas une valeur par déf
    débit et une température de soufflage. Dans ``PyqtSimulator``, le nœud qui
    porte des ports air est :doc:`volume_batiment` (nœud *Volume de bâtiment*,
    op 995), qui expose une entrée d'air neuf et une sortie d'air extrait.
+
+Deux questions inverses : l'appoint et l'année
+----------------------------------------------
+
+**``temperature_equilibre()``** répond à la question inverse de
+``besoin_chauffage()`` : *si l'émetteur ne fournit que telle puissance, à quelle
+température la zone se stabilise-t-elle ?* Tant que l'enveloppe est linéaire, le
+besoin est affine en température et une sécante converge en une itération. Le
+résidu est **mesuré** ; s'il ne descend pas sous la tolérance, une
+``RuntimeError`` est levée plutôt que de rendre une valeur approchée en silence.
+
+.. code-block:: python
+
+   from Building.BuildingRC import BuildingRC
+
+   zone = BuildingRC(volume_m3=300, t_ext_C=-5, ua_enveloppe_W_K=45,
+                     debit_renouv_m3h=0, t_consigne_C=20,
+                     apports_internes_W=0)
+   besoin = zone.besoin_chauffage()          # 1125.0 W a 20 degC
+   t = zone.temperature_equilibre(q_chauffage_W=besoin / 2.0)
+
+Sortie réelle :
+
+.. code-block:: text
+
+   7.5
+
+Contrôle qui tient l'assertion : à 7,5 °C, ``besoin_chauffage()`` vaut
+**562,5 W**, soit exactement la moitié de 1125 W — la zone se stabilise bien là
+où le besoin égale l'appoint.
+
+**``simuler_annee()``** fait l'année heure par heure, chauffage et froid
+**idéaux**. À chaque heure, l'émetteur fournit la puissance constante qui ramène
+la zone à sa consigne en fin d'heure (zéro si elle n'en a pas besoin), plafonnée
+par ``puissance_max_W``.
+
+La discrétisation est **exacte** (exponentielle de matrice, entrées constantes
+sur l'heure), donc stable quel que soit le rapport entre l'heure et les
+constantes de temps — contrairement à Euler. L'enveloppe doit être **linéaire** :
+une chaîne non linéaire (rayonnement) est **refusée** explicitement, pas
+approximée.
+
+.. code-block:: python
+
+   import math
+   from Building.BuildingRC import BuildingRC
+
+   # annee synthetique : 10 degC de moyenne, +/- 10 degC
+   serie = [10.0 + 10.0 * math.sin(2 * math.pi * (h / 8760.0 - 0.25))
+            for h in range(8760)]
+
+   zone = BuildingRC(volume_m3=300, ua_enveloppe_W_K=45, debit_renouv_m3h=0,
+                     t_consigne_C=20, t_ext_C=serie[0])
+   kWh = zone.simuler_annee(t_ext_horaire_C=serie)
+
+   print(kWh, zone.puissance_max_chauffage_W, zone.t_zone_min_C)
+
+Sortie réelle :
+
+.. code-block:: text
+
+   3942.0 900.0 20.0
+
+La série compte **8 760** valeurs (8 784 en année bissextile) : toute autre
+longueur lève une erreur. Le résultat est exploitable comme dimensionnement —
+900 W de puissance max, 3 942 kWh/an.
+
+.. note::
+
+   ``t_ext_horaire_C`` peut venir **par signal** : c'est ce que publie
+   :doc:`../008-meteo/index` (``Building.meteo.TemperatureExterieure``). Dans ce
+   cas, ne pas la passer en argument — le nœud la fournit.
+
 
 
 **Exemple 1 — API courante** (dataclass, enveloppe légère seule). Bureau de
@@ -356,16 +468,22 @@ Sortie réelle :
 
 .. note::
 
-   **Anciens chemins d'import.** Ils fonctionnent toujours, en **alias** du
-   nouveau module (même objet, pas une copie) :
+   **Anciens chemins d'import — ce qui reste, ce qui a disparu.**
 
-   * ``from AHU.Building.BuildingRC import Object`` — l'ancien emplacement ;
-   * ``from ThermodynamicCycles.Building.volume import VolumeBatiment`` — l'ancienne
-     zone à une capacité, désormais façade de ce moteur ;
-   * ``from Building.zone import ZoneThermique`` — nom de la première version de
-     la fusion (alias de ``BuildingRC``).
+   Fonctionne encore, en **alias** (même objet, pas une copie) :
 
-   Le chemin à utiliser est ``Building.BuildingRC``.
+   * ``from AHU.Building.BuildingRC import Object`` — l'ancien emplacement.
+
+   **Supprimés** (vérifié par import, pas supposé) :
+
+   * ``Building.volume`` et ``ThermodynamicCycles.Building.volume``
+     (``VolumeBatiment``) — le bilan de zone est passé dans ``BuildingRC`` ;
+   * ``Building.zone`` (``ZoneThermique``) — nom de la première version de la
+     fusion, jamais publié comme API stable.
+
+   Le chemin à utiliser est ``Building.BuildingRC``. Les résultats de l'API
+   ``Object`` sont **inchangés au bit près** : la fusion n'a pas déplacé une
+   seule décimale de vos anciens calculs.
 
 
 .. seealso::

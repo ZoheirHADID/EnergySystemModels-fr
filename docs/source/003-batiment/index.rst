@@ -25,10 +25,21 @@ Les deux pages ne documentent donc pas deux physiques concurrentes, mais deux
      - Quand l'utiliser
    * - :doc:`buildingrc`
      - La **classe** ``BuildingRC`` (dataclass), ``ParoiMassive``, ``Sol``
-     - Modèle complet : inertie de paroi, thermostat, enveloppe légère, sol
+     - Modèle complet : inertie, thermostat, besoin, température d'équilibre,
+       simulation annuelle
    * - :doc:`volume_batiment`
-     - ``VolumeBatiment`` (attributs) et le nœud ``PyqtSimulator`` op 995
+     - Le bilan de zone et le nœud ``PyqtSimulator`` op 995
      - API simple par attributs, ou **ports d'air** neuf / extrait dans une scène
+
+.. warning::
+
+   ``VolumeBatiment`` **n'existe plus** : ``Building.volume``,
+   ``ThermodynamicCycles.Building.volume`` et ``Building.zone`` ont été
+   supprimés le 2026-11-29 lors de la fusion. La page :doc:`volume_batiment`
+   conserve les **équations** du bilan de zone, qui restent justes, mais son
+   code s'écrit désormais avec ``BuildingRC``.
+
+   Seul alias survivant : ``AHU.Building.BuildingRC``.
 
 .. note::
 
