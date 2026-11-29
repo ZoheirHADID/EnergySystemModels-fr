@@ -14,6 +14,7 @@ quoi régler, et comment lire les résultats.
    :titlesonly:
 
    simulation_temporelle
+   series_chronologiques
    regulation_pid
    signaux_operations
    ballon_stratifie_temps
