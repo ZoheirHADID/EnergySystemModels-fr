@@ -324,7 +324,8 @@ chaque étape.
 | 0 | faite : travail sur `BuildingRC.py` commité (`daa4450d`) | |
 | 1 | faite : `SolarSystem.calculer_irradiance()` (méthode de la classe existante, avec `albedo`, `modele_ciel`, `decalage_position_min`) | sorties PV identiques au bit près (15 cas, 135 grandeurs) ; identités géométriques testées |
 | 2 | faite : `CompositeWall.Object.reponse_frequentielle()` et `reduire_3r2c()` | tableau 2 de Wang & Xu retrouvé à moins de 2,5 % ; accord avec les CTF du tableau 1 |
-| 3 à 10 | à faire | `BuildingRC` n'utilise pas encore ces deux méthodes |
+| 3 à 5, 7 | faites : enveloppe orientée (`Building.enveloppe`), confrontée à BESTEST, Wang & Xu et Vivian | voir `VALIDATION_BUILDINGRC.md` |
+| 6, 8, 10 | à faire (température opérative, EnergyPlus, nœud 995) | |
 
 Reste ouvert sur l'étape 1 : aucun contrôle contre une **valeur publiée** de
 position solaire (le rapport NREL n'a pas pu être téléchargé).
