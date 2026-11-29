@@ -678,10 +678,10 @@ Modèle thermique de bâtiment — ``Building.BuildingRC``
 
 Cette section est désormais dans le chapitre :doc:`../003-batiment/buildingrc`.
 
-``BuildingRC`` vit dans le paquet ``AHU.Building``, mais ce n'est pas un
-composant de CTA : c'est la zone qu'une CTA dessert. La page y est placée
-avec :doc:`../003-batiment/volume_batiment`, l'autre modèle thermique de
-bâtiment de la bibliothèque.
+``BuildingRC`` vit désormais dans le paquet ``Building`` — et non plus dans
+``AHU.Building``, dont ce n'est pas un composant : c'est la zone qu'une CTA
+dessert. La page y est placée avec :doc:`../003-batiment/volume_batiment`,
+l'autre entrée du même moteur. L'ancien chemin d'import reste valable en alias.
 
 
 .. _composants_cta_old:

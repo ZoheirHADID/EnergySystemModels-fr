@@ -16,7 +16,7 @@ exécutable. Les codes vivent dans les chapitres :doc:`../003-ahu_modules/index`
    ``energysystemmodels.AHU``, ni ``energysystemmodels.BuildingModel``, ni
    classes ``RC_Model``, ``RC_Model_Advanced`` ou ``Fan`` : si vous les
    rencontrez, c'est une erreur. Le modèle de bâtiment réel s'appelle
-   ``BuildingRC``.
+   ``BuildingRC`` et s'importe depuis ``Building.BuildingRC``.
 
 Par quoi commencer, selon votre question
 ========================================
@@ -38,8 +38,11 @@ Par quoi commencer, selon votre question
      - :doc:`../003-ahu_modules/generic_ahu` — CTA à recyclage
        (``AirRecyclingAHU``) ou à récupération (``AirRecoveryAHU``)
    * - « Comment mon bâtiment réagit-il au chauffage et au soufflage ? »
-     - :doc:`../003-ahu_modules/composants_cta` — ``BuildingRC``, modèle à deux
-       températures (air intérieur ``T_int``, enveloppe ``T_mur``)
+     - :doc:`../003-batiment/index` — ``BuildingRC``, zone parfaitement mélangée
+       avec inertie de paroi facultative
+   * - « Quelle puissance de chauffage pour tenir ma consigne ? »
+     - :doc:`../003-batiment/volume_batiment` — ``VolumeBatiment`` et le nœud
+       *Volume de bâtiment* (ports d'air neuf / extrait)
    * - « Quelle chaleur puis-je récupérer entre mes procédés ? »
      - :doc:`../006-pinch_analysis/index` — l'analyse de pincement
    * - « Mes travaux ont-ils vraiment fait économiser de l'énergie ? »
@@ -73,8 +76,9 @@ Chaque module ci-dessous est vérifié importable dans la version installée.
        ``from AHU.GenericAHU.AirRecoveryAHU import Object``
      - CTA complète paramétrable, à recyclage d'air ou à récupération de
        chaleur — il n'y a **pas** de classe ``GenericAHU`` à importer
-   * - ``from AHU.Building import BuildingRC``
-     - bâtiment à deux nœuds de température (air intérieur et enveloppe)
+   * - ``from Building.BuildingRC import BuildingRC``
+     - bâtiment parfaitement mélangé, inertie de paroi facultative
+       (``ParoiMassive``), besoin de chauffage et simulation dynamique
    * - ``from PinchAnalysis import PinchAnalysis``
      - analyse de pincement d'un ensemble de flux
    * - ``from IPMVP.IPMVP import Mathematical_Models``

@@ -32,7 +32,7 @@ justifie de les séparer :
 * le **renouvellement d'air** échange selon :math:`\dot m\,c_p\,(T - T_{ext})`,
   avec la masse volumique de l'air **extérieur** (c'est cet air-là qui entre).
 
-Les deux sont calculés par les éléments du :doc:`reseau_thermique` — une
+Les deux sont calculés par les éléments du :doc:`../001-heat_transfer/reseau_thermique` — une
 ``Resistance`` de ``1/UA`` pour l'enveloppe, un ``Convection`` de conductance
 
 
@@ -228,8 +228,8 @@ La référence
 Voir aussi
 ----------
 
-* :doc:`reseau_thermique` — les éléments de résistance que le volume emploie
-* :doc:`composite_wall_heat_transfer` — la paroi, et son option d'inertie
+* :doc:`../001-heat_transfer/reseau_thermique` — les éléments de résistance que le volume emploie
+* :doc:`../001-heat_transfer/composite_wall_heat_transfer` — la paroi, et son option d'inertie
 * :doc:`../003-ahu_modules/index` — la CTA qui souffle dans la zone
 
 réseau thermique, si on les branche ; le volume ne le traite pas lui-même.

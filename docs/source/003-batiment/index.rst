@@ -3,8 +3,8 @@
 Bâtiment
 ========
 
-Modèles thermiques de bâtiment : suivre la température d'une zone dans le
-temps, ou dimensionner la puissance qui la tient à sa consigne.
+Modèles thermiques de bâtiment. Depuis le 2026-11-29, la bibliothèque n'a plus
+qu'**un seul moteur** — ``BuildingRC`` — dont ``VolumeBatiment`` est une façade.
 
 .. toctree::
    :maxdepth: 3
@@ -13,25 +13,28 @@ temps, ou dimensionner la puissance qui la tient à sa consigne.
    buildingrc
    volume_batiment
 
-Les deux modèles répondent à des questions différentes :
+Les deux pages ne documentent donc pas deux physiques concurrentes, mais deux
+**entrées** dans le même moteur :
 
 .. list-table::
    :header-rows: 1
-   :widths: 22 39 39
+   :widths: 24 38 38
 
-   * - Modèle
-     - Question traitée
-     - Sortie
+   * - Page
+     - Ce qu'elle expose
+     - Quand l'utiliser
    * - :doc:`buildingrc`
-     - « Quelle température atteint le local à tel pas de temps ? »
-     - :math:`T_{int}` et :math:`T_{mur}` au cours du temps
+     - La **classe** ``BuildingRC`` (dataclass), ``ParoiMassive``, ``Sol``
+     - Modèle complet : inertie de paroi, thermostat, enveloppe légère, sol
    * - :doc:`volume_batiment`
-     - « Quelle puissance faut-il pour tenir la consigne ? »
-     - Besoin de chauffage (W), pertes par enveloppe et renouvellement
+     - ``VolumeBatiment`` (attributs) et le nœud ``PyqtSimulator`` op 995
+     - API simple par attributs, ou **ports d'air** neuf / extrait dans une scène
 
 .. note::
 
-   ``BuildingRC`` est fourni par le paquet ``AHU.Building`` — son import
-   s'écrit ``AHU.Building.BuildingRC`` — mais ce n'est pas un composant de
-   CTA : c'est la zone qu'une CTA dessert. Il est donc documenté ici, et non
-   dans la page :doc:`../003-ahu_modules/composants_cta`.
+   ``Building.BuildingRC`` a remplacé ``AHU.Building.BuildingRC``. L'ancien
+   chemin d'import reste valable en **alias** ; le chemin à utiliser est
+   ``Building.BuildingRC``.
+
+   Le modèle n'est pas un composant de CTA : c'est la zone qu'une CTA dessert.
+   Il est donc documenté ici, et non dans :doc:`../003-ahu_modules/composants_cta`.

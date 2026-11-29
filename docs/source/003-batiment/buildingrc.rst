@@ -1,7 +1,7 @@
 .. _batiment_buildingrc:
 
 Modèle thermique de bâtiment — ``Building.BuildingRC``
-=====================================================
+======================================================
 
 **Rôle.** C'est **le** modèle de thermique du bâtiment de la bibliothèque : une
 zone parfaitement mélangée, avec inertie de paroi facultative, renouvellement
@@ -310,7 +310,10 @@ Sortie réelle :
 
 .. seealso::
 
-   :doc:`volume_batiment` — besoin de chauffage, renouvellement d'air et
-   inertie de l'enveloppe par réseau thermique. C'est le modèle à utiliser
-   pour dimensionner une puissance, là où ``BuildingRC`` suit une température
-   au pas de temps.
+   :doc:`volume_batiment` — ``VolumeBatiment`` et le nœud ``PyqtSimulator``
+   *Volume de bâtiment*, qui expose des **ports d'air**. Depuis la fusion, c'est
+   une **façade** de ``BuildingRC`` : mêmes équations, mais une API d'attributs
+   et, dans le simulateur, une entrée d'air neuf et une sortie d'air extrait.
+
+   :doc:`../008-meteo/index` — ``Building.meteo.TemperatureExterieure``, l'année
+   horaire synthétique qui fournit ``T_ext`` au pas horaire.
