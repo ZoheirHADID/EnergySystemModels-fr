@@ -85,6 +85,7 @@ Table des matières
    :titlesonly:
 
    003-ahu_modules/index
+   003-batiment/index
 
 .. toctree::
    :maxdepth: 2
