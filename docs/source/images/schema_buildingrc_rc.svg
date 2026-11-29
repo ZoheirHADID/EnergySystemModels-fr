@@ -59,7 +59,8 @@
 <text x="122" y="396" fill="#2f7d4f" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-style="italic">facultatif, 0 par défaut</text>
 <polyline points="600,230 600,260.3 591,269.1375 609,286.8125 591,304.4875 609,322.1625 591,339.8375 609,357.5125 591,375.1875 609,392.86249999999995 600,401.7 600,432" fill="none" stroke="#5b2333" stroke-width="1.6"/>
 <text x="618" y="376" fill="#5b2333" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17">R_air = 1/(ṁ c_p)</text>
-<text x="618" y="394" fill="#6b7280" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5">air neuf soufflé</text>
+<text x="618" y="394" fill="#6b7280" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5">une branche pour l'entrée ET la sortie</text>
+<text x="618" y="408" fill="#6b7280" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5">de l'air (advection, sens unique)</text>
 <rect x="592" y="432" width="16" height="16" rx="2" fill="#1f8fbf"/>
 <text x="616" y="444" fill="#1f8fbf" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600">port entrée 0</text>
 <circle cx="600" cy="456" r="7" fill="#d62828"/>

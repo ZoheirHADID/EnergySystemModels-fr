@@ -129,7 +129,11 @@ Résistances
        :math:`\dot m = \rho(T_{soufflage})\,\dot V_{souff}/3600` (kg/s),
        :math:`c_p` : capacité thermique massique de l'air (J/kg·K). L'air
        ressort à :math:`T_{int}` : par le port de sortie 0 (air extrait) et,
-       s'il y en a, par les fuites (air d'infiltration).
+       s'il y en a, par les fuites (air d'infiltration). **Une seule branche
+       pour l'entrée et la sortie** : :math:`\dot m c_p (T_{soufflage} -
+       T_{int})` contient déjà la chaleur emportée par l'air qui sort ; une
+       seconde résistance d'extraction la compterait deux fois. Conductance
+       d'**advection**, à sens unique (la chaleur suit l'air).
      - ``t_soufflage_C``, ``debit_soufflage_m3h``
    * - :math:`R_{renouv}` *(facultative)*
      - :math:`\dfrac{1}{\dot m_{ext}\,c_p}`
@@ -553,9 +557,24 @@ reste à fournir est l'enveloppe moins les apports. Soufflée **à la consigne**
 la part « air neuf » disparaît entièrement du bilan : il ne reste que
 :math:`45 \times 25 = 1125` W d'enveloppe moins 500 W d'apports, soit **625 W**.
 
-Un débit de soufflage **supérieur** au renouvellement est accepté, mais signalé
-dans ``avertissements`` : le complément est du recyclage, qui n'entre pas dans
-le bilan d'air neuf.
+Un débit de soufflage **supérieur** au renouvellement traverse lui aussi
+**entièrement** la zone : tout l'air du port entre à :math:`T_{soufflage}` et
+ressort à :math:`T_{int}` (air extrait et infiltration). Le renouvellement,
+couvert, n'apporte plus rien à :math:`T_{ext}`. Avec 1 200 m³/h soufflés à
+22 °C dans le même bureau :
+
+.. math::
+
+   \dot Q = 45 \times 25
+      + \underbrace{\rho(22\,°C)\,\tfrac{1200}{3600}\,1005\,(20 - 22)}_{-801{,}6\ \mathrm{W}}
+      - 500 = -176{,}6\ \mathrm{W}
+
+La CTA suffit (besoin négatif : le chauffage s'arrête). Avant le 2026-11-29,
+l'excédent au-delà du renouvellement était écarté comme « recyclage » (524,8 W)
+alors que ``pas_de_temps()`` le comptait : le besoin établi n'était plus le
+régime permanent de la dynamique. Un test vérifie désormais, pour cinq
+configurations de débits, qu'en injectant le besoin établi la zone et la paroi
+ne bougent pas.
 
 .. note::
 
