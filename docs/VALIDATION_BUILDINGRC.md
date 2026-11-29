@@ -132,6 +132,8 @@ L'accord à Palerme n'est pas exempt de compensations : pointe de froid à
 
 ### 4.3 Enquête sur Vienne et Helsinki : écart NON RÉSOLU
 
+Voir aussi le contrôle de cohérence du § 4.4.
+
 | Piste | Constat |
 |---|---|
 | fichiers météo incohérents | non : colonnes de rayonnement accordées à 1 W/m² |
@@ -163,7 +165,90 @@ est un traitement du rayonnement des fichiers IWEC différent dans la référenc
 TRNSYS, ou le même cas dans un autre simulateur détaillé (script préparé
 localement pour EnergyPlus, **non exécuté**).
 
-### 4.4 Hypothèses
+### 4.4 Contrôle de cohérence : ordres de grandeur et ratios
+
+**Ratios cohérents avec TRNSYS** (médianes `BuildingRC` / TRNSYS) :
+
+| Ratio | BuildingRC | TRNSYS |
+|---|---|---|
+| besoin de chauffage Venise / Vienne / Helsinki sur Palerme | 14,6 / 19,4 / 31,3 | 15,7 / 18,0 / 30,4 |
+| pointe de chauffage, mêmes villes | 2,02 / 3,01 / 3,63 | 2,12 / 3,00 / 3,86 |
+| isolation H2/H1, besoin de chauffage | 0,36 | 0,30 |
+| masse L1/H1, pointe de froid | 1,32 | 1,19 |
+| pièce ouest / sud, besoin de chauffage et de froid | 1,26 et 1,00 | 1,28 et 0,98 |
+| appartement B / A, besoin de froid | 1,23 | 1,13 |
+
+**Froid : besoin médian rapporté à Palerme** (1,00)
+
+| | Venise | Vienne | Helsinki |
+|---|---|---|---|
+| BuildingRC | 0,78 | 0,52 | 0,26 |
+| TRNSYS | 0,80 | **1,08** | **0,67** |
+
+**Contrôle 1, monotonie.** Du 15/05 au 15/09, Vienne est plus froide que Venise
+chaque mois (de 2,7 à 5,6 K), pour un rayonnement horizontal global presque égal
+(629 contre 636 kWh/m²) et un rayonnement direct plus faible au total. Façades
+verticales, Vienne par rapport à Venise : sud +4 %, ouest −4 %, nord +8 %,
+est +18 % (est + ouest : +6 %). TRNSYS publie pourtant **plus** de froid à
+Vienne dans **24 cas sur 24** (`BuildingRC` : 0). Pour la pièce H1 au sud :
++31 %. Ce contrôle ne dépend ni de la consigne, ni des apports, ni des parois,
+communs aux deux villes. La pointe suit le même défaut. Pièce à l'ouest,
+Vienne / Palerme : 1,62 à 1,70 pour TRNSYS, 1,02 à 1,06 pour `BuildingRC`,
+avec un éclairement maximal à l'ouest quasi égal (704 contre 688 W/m²) et une
+température extérieure maximale inférieure de 2,9 K.
+
+**Contrôle 2, borne physique.** Sur la saison, stockage négligé :
+`Q_froid = F × incident + apports − pertes`, où `incident` vaut
+g (1 − cadre) A × rayonnement reçu par les vitrages. `F` est un facteur de
+transmission : **F ≤ 1**.
+
+| F médian | Palerme | Venise | Vienne | Helsinki |
+|---|---|---|---|---|
+| déduit de `BuildingRC` (témoin) | 0,88 | 0,89 | 0,91 | 0,95 |
+| exigé par TRNSYS | 0,89 | 0,91 | **1,33** | **1,28** |
+
+Avec les températures intérieures de `BuildingRC`, TRNSYS exige F > 1 dans les
+24 cas de Vienne et les 24 d'Helsinki (minimum 1,10), dans aucun à Palerme ni
+Venise. Le transmis réellement calculé par le modèle vaut 0,92 à 0,94 en
+médiane : le bilan simplifié le retrouve à quelques centièmes.
+
+**Tentatives de réfutation** (cas de Vienne et Helsinki avec F > 1, sur 48) :
+
+| Hypothèse favorable à la référence | Cas avec F > 1 |
+|---|---|
+| aucune | 48 |
+| intérieur à 26 °C à toute heure | 48 |
+| sans rayonnement vers le ciel | 46 |
+| intérieur à 22 °C à toute heure | 40 |
+| intérieur à 20 °C à toute heure (très favorable) | 19 |
+
+Pour ramener F à la valeur du témoin sans plus de soleil, la référence devrait
+avoir des pertes inférieures de 59 % à Vienne et de 32 % à Helsinki. Or le
+chauffage concorde : écart médian de +10,5 % et +3,4 % sur le besoin, de +6,2 %
+et +1,5 % sur la pointe.
+
+**Verdict** : les valeurs de froid publiées pour Vienne (et, plus faiblement,
+Helsinki) **ne sont pas compatibles** avec les fichiers météo utilisés ici et la
+description de l'article, sous les hypothèses ci-dessus. La cause reste
+inconnue : le rayonnement effectivement injecté dans TRNSYS est la piste la plus
+plausible (F exigé / F témoin : +46 % à Vienne, +35 % à Helsinki, du même ordre
+que les +36 à 42 % du § 4.3). Ce contrôle écarte ces valeurs comme cible de
+calage ; **il ne valide pas pour autant le froid de `BuildingRC` dans ces deux
+villes**, faute d'une autre référence.
+
+Limites : stockage saisonnier négligé ; pertes évaluées avec la géométrie et les
+coefficients du montage ; contrôle 1 valable si les auteurs ont utilisé ces
+fichiers météo (températures extrêmes et rayonnement annuel conformes à leur
+tableau 1).
+
+**Ordres de grandeur de `BuildingRC`** (médianes, kWh/m² de plancher) :
+
+| | Palerme | Venise | Vienne | Helsinki |
+|---|---|---|---|---|
+| chauffage | 3 | 45 | 61 | 89 |
+| froid | 33 | 24 | 17 | 9 |
+
+### 4.5 Hypothèses
 
 Absentes de l'article et fixées avant le premier calcul : consignes 20 et
 26 °C, albédo 0,2, échange radiatif intérieur 5 W/m²K, 9 % du solaire vers
@@ -192,6 +277,12 @@ restent calculées).
 la conversion (7,9 %) : le couple module/onduleur **par défaut** donne un ratio
 DC/AC de 0,64 (une seule chaîne de 11 modules), l'onduleur travaille donc à
 faible charge. Choisir l'onduleur adapté à l'installation.
+
+Ordres de grandeur sur ces quatre plans, au décalage de 0 min : production
+après onduleur de 1 000 (Helsinki), 1 163 (Paris), 1 454 (Venise) et 1 666
+kWh/kWc (Alger) ; rapport continu / irradiation de 0,89 (Alger) à 0,95
+(Helsinki), plus faible sur le site le plus chaud ; rapport alternatif /
+irradiation de 0,83 à 0,86, sans câblage ni salissures.
 
 PVGIS est un autre **modèle**, alimenté par satellite : ce n'est pas une
 validation contre une production mesurée.
@@ -225,7 +316,8 @@ demandent la météo sont ignorés sans les fichiers (`ESM_METEO_EPW` ou
 
 ## 7. Reste à faire
 
-1. Froid à Vienne et Helsinki : voir § 4.3.
+1. Froid à Vienne et Helsinki : voir § 4.3 et 4.4 ; trouver une autre référence
+   pour ces deux climats (EnergyPlus, ou gains solaires de TRNSYS).
 2. Masques géométriques (610, 630, 910, 930), consigne horaire (640, 940),
    ventilation variable (650, 950).
 3. Étendre `besoin_chauffage` et `pas_de_temps` à l'enveloppe orientée.
