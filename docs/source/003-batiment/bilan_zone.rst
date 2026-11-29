@@ -1,4 +1,4 @@
-.. _volume_batiment:
+.. _bilan_zone:
 
 Bilan thermique d'une zone
 ==========================
@@ -17,7 +17,7 @@ puissance demander.
    * **Le code** : :doc:`buildingrc` — la classe ``BuildingRC`` et ses
      satellites ``ParoiMassive``, ``Sol``.
    * **Le nœud PyqtSimulator** *Volume de bâtiment* (op 995), avec ses **ports
-     d'air** neuf et extrait : :ref:`volume_batiment_noeud` ci-dessous.
+     d'air** neuf et extrait : :ref:`bilan_zone_noeud` ci-dessous.
 
 Le bilan
 --------
@@ -199,7 +199,7 @@ conséquence d'un pilotage par la qualité d'air (sonde CO₂, occupation).
 **Pas de rayonnement séparé.** Il est dans les éléments de rayonnement du
 
 
-.. _volume_batiment_noeud:
+.. _bilan_zone_noeud:
 
 Le nœud PyqtSimulator
 ---------------------

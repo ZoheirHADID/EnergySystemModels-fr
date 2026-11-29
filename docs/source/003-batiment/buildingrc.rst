@@ -98,7 +98,7 @@ CoolProp) : c'est la densité de l'air extérieur qui entre, pas celle de la zon
 :math:`T_{souff} = T_{froid}` si :math:`T > T_{froid}`, :math:`T_{chaud}` si
 :math:`T < T_{chaud}`, sinon :math:`T`. Le débit de soufflage peut être de
 l'air **neuf** : lorsqu'il en tient lieu, il **remplace** une part du
-renouvellement au lieu de s'y ajouter (voir :doc:`volume_batiment`).
+renouvellement au lieu de s'y ajouter (voir :doc:`bilan_zone`).
 
 **Intégration.** Euler explicite, découpé en sous-pas (``sous_pas_s="auto"`` :
 au plus 0,1 fois la plus petite constante de temps). Les constantes de temps
@@ -316,7 +316,7 @@ d'autres nœuds, ou par ``simuler_annee()`` :
 
    Ce modèle **n'a pas de port** ``AirPort`` : l'action de la CTA y entre par un
    débit et une température de soufflage. Dans ``PyqtSimulator``, le nœud qui
-   porte des ports air est :doc:`volume_batiment` (nœud *Volume de bâtiment*,
+   porte des ports air est :doc:`bilan_zone` (nœud *Volume de bâtiment*,
    op 995), qui expose une entrée d'air neuf et une sortie d'air extrait.
 
 Deux questions inverses : l'appoint et l'année
@@ -470,7 +470,7 @@ Sortie réelle :
 
 .. seealso::
 
-   :doc:`volume_batiment` — le bilan de zone pas à pas, et le nœud
+   :doc:`bilan_zone` — le bilan de zone pas à pas, et le nœud
    ``PyqtSimulator`` *Volume de bâtiment*, qui expose des **ports d'air**
    (entrée d'air neuf, sortie d'air extrait).
 

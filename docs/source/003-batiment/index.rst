@@ -11,7 +11,7 @@ qu'il calcule.
    :titlesonly:
 
    buildingrc
-   volume_batiment
+   bilan_zone
 
 Les deux pages sont complémentaires :
 
@@ -26,15 +26,10 @@ Les deux pages sont complémentaires :
      - La **classe** ``BuildingRC`` (dataclass), ``ParoiMassive``, ``Sol``
      - Modèle complet : inertie, thermostat, besoin, température d'équilibre,
        simulation annuelle
-   * - :doc:`volume_batiment`
+   * - :doc:`bilan_zone`
      - Le bilan de zone et le nœud ``PyqtSimulator`` op 995
      - Poser le raisonnement, ou câbler **des ports d'air** neuf / extrait
        dans une scène
-
-.. note::
-
-   Le modèle n'est pas un composant de CTA : c'est la zone qu'une CTA dessert.
-   Il est donc documenté ici, et non dans :doc:`../003-ahu_modules/composants_cta`.
 
 .. note::
 

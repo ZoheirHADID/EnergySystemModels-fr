@@ -680,7 +680,7 @@ Cette section est désormais dans le chapitre :doc:`../003-batiment/buildingrc`.
 
 ``BuildingRC`` vit désormais dans le paquet ``Building`` — et non plus dans
 ``AHU.Building``, dont ce n'est pas un composant : c'est la zone qu'une CTA
-dessert. La page y est placée avec :doc:`../003-batiment/volume_batiment`,
+dessert. La page y est placée avec :doc:`../003-batiment/bilan_zone`,
 l'autre entrée du même moteur. L'ancien chemin d'import reste valable en alias.
 
 
