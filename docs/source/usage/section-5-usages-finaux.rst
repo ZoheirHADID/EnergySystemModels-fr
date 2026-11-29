@@ -41,9 +41,8 @@ Par quoi commencer, selon votre question
      - :doc:`../003-batiment/index` — ``BuildingRC``, zone parfaitement mélangée
        avec inertie de paroi facultative
    * - « Quelle puissance de chauffage pour tenir ma consigne ? »
-     - :doc:`../003-batiment/index` — ``BuildingRC`` ; et
-       :doc:`../003-batiment/bilan_zone` pour le nœud *Volume de bâtiment*
-       (ports d'air neuf / extrait)
+     - :doc:`../003-batiment/index` — ``BuildingRC``, et le nœud *Volume de
+       bâtiment* avec ses ports d'air neuf / extrait
    * - « Quelle chaleur puis-je récupérer entre mes procédés ? »
      - :doc:`../006-pinch_analysis/index` — l'analyse de pincement
    * - « Mes travaux ont-ils vraiment fait économiser de l'énergie ? »

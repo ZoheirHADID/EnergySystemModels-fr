@@ -680,8 +680,9 @@ Cette section est désormais dans le chapitre :doc:`../003-batiment/buildingrc`.
 
 ``BuildingRC`` vit désormais dans le paquet ``Building`` — et non plus dans
 ``AHU.Building``, dont ce n'est pas un composant : c'est la zone qu'une CTA
-dessert. La page y est placée avec :doc:`../003-batiment/bilan_zone`,
-l'autre entrée du même moteur. L'ancien chemin d'import reste valable en alias.
+dessert. La page :doc:`../003-batiment/buildingrc` couvre le modèle et le nœud
+``PyqtSimulator`` *Volume de bâtiment*. L'ancien chemin d'import reste valable
+en alias.
 
 
 .. _composants_cta_old:

@@ -103,7 +103,7 @@ CoolProp) : c'est la densité de l'air extérieur qui entre, pas celle de la zon
 :math:`T_{souff} = T_{froid}` si :math:`T > T_{froid}`, :math:`T_{chaud}` si
 :math:`T < T_{chaud}`, sinon :math:`T`. Le débit de soufflage peut être de
 l'air **neuf** : lorsqu'il en tient lieu, il **remplace** une part du
-renouvellement au lieu de s'y ajouter (voir :doc:`bilan_zone`).
+renouvellement au lieu de s'y ajouter (voir « Soufflage d'une CTA » plus bas).
 
 **Intégration.** Euler explicite, découpé en sous-pas (``sous_pas_s="auto"`` :
 au plus 0,1 fois la plus petite constante de temps). Les constantes de temps
@@ -320,9 +320,8 @@ d'autres nœuds, ou par ``simuler_annee()`` :
 .. warning::
 
    Ce modèle **n'a pas de port** ``AirPort`` : l'action de la CTA y entre par un
-   débit et une température de soufflage. Dans ``PyqtSimulator``, le nœud qui
-   porte des ports air est :doc:`bilan_zone` (nœud *Volume de bâtiment*,
-   op 995), qui expose une entrée d'air neuf et une sortie d'air extrait.
+   débit et une température de soufflage. Dans ``PyqtSimulator``, c'est le nœud
+   *Volume de bâtiment* (op 995), décrit plus bas, qui porte les ports d'air.
 
 Deux questions inverses : l'appoint et l'année
 ----------------------------------------------
@@ -395,6 +394,166 @@ longueur lève une erreur. Le résultat est exploitable comme dimensionnement �
    ``t_ext_horaire_C`` peut venir **par signal** : c'est ce que publie
    :doc:`../008-meteo/index` (``Building.meteo.TemperatureExterieure``). Dans ce
    cas, ne pas la passer en argument — le nœud la fournit.
+
+Soufflage d'une CTA : l'air neuf est le renouvellement
+-------------------------------------------------------
+
+Une CTA souffle dans la zone un débit d'air neuf. **Cet air neuf est le même
+que le renouvellement** : souffler à 18 °C *remplace* l'entrée d'air à −5 °C, il
+ne s'y ajoute pas. Le modèle traite la part qui passe par la CTA à la
+température de soufflage, le reste à la température extérieure.
+
+Bureau de 300 m³, UA 45 W/K, 150 m³/h de renouvellement, 500 W d'apports :
+
+.. code-block:: python
+
+   from Building.BuildingRC import BuildingRC
+
+   def bureau():
+       v = BuildingRC(volume_m3=300.0, t_ext_C=-5.0, ua_enveloppe_W_K=45.0,
+                      debit_renouv_m3h=150.0, t_consigne_C=20.0,
+                      apports_internes_W=500.0)
+       v.initialiser()
+       return v
+
+   print(bureau().besoin_chauffage())                          # sans CTA
+   print(bureau().besoin_chauffage(t_soufflage_C=18.0,
+                                   debit_soufflage_m3h=150.0))  # CTA a 18 degC
+   print(bureau().besoin_chauffage(t_soufflage_C=20.0,
+                                   debit_soufflage_m3h=150.0))  # CTA a la consigne
+
+Sortie réelle :
+
+.. code-block:: text
+
+   2004.0118978977807
+   726.6
+   625.0
+
+Le besoin passe de **2 004 W à 727 W** : la CTA apporte 1 277 W, et ce qu'il
+reste à fournir est l'enveloppe moins les apports. Soufflée **à la consigne**,
+la part « air neuf » disparaît entièrement du bilan : il ne reste que
+:math:`45 \times 25 = 1125` W d'enveloppe moins 500 W d'apports, soit **625 W**.
+
+Un débit de soufflage **supérieur** au renouvellement est accepté, mais signalé
+dans ``avertissements`` : le complément est du recyclage, qui n'entre pas dans
+le bilan d'air neuf.
+
+.. note::
+
+   **L'erreur à ne pas commettre** — additionner l'apport de la CTA au
+   renouvellement déjà compté. Le besoin augmenterait alors avec la CTA, ce qui
+   est absurde : c'est exactement ce que le modèle faisait avant correction
+   (36 159 W au lieu de 3 063 W sur un atelier de 12 000 m³). Des tests
+   verrouillent ce comportement, dont un qui vérifie qu'une CTA ne peut
+   **jamais** augmenter le besoin.
+
+Le régime transitoire
+---------------------
+
+En régime établi, la zone reste à sa consigne et le besoin est la somme des
+pertes. Avec ``pas_de_temps()``, on avance la zone d'une durée donnée sous une
+puissance imposée : c'est ce qui permet de vérifier qu'un réseau de chauffage
+tient une **relance**, et pas seulement un régime permanent.
+
+.. code-block:: python
+
+   v = bureau()
+   v.initialiser(10.0)                     # la zone part a 10 °C
+   for _ in range(3):
+       print(round(float(v.pas_de_temps(600.0, 2004.0)), 2))   # 10 min a 2004 W
+
+Sortie réelle :
+
+.. code-block:: text
+
+   11.59
+   12.92
+   14.05
+
+L'intégration est **explicite** (Euler). Au-delà d'un quart de la constante de
+temps :math:`\tau = C / (UA + \dot m c_p)` — ici une dizaine de secondes —, une
+alerte est levée plutôt qu'un résultat instable rendu. En pratique, laisser
+``sous_pas_s="auto"`` : le pas est découpé de lui-même.
+
+Hypothèses et limites
+---------------------
+
+**Zone parfaitement mélangée.** Pas de stratification : sur un atelier de 10 m
+de hauteur, la température réelle n'est pas uniforme. Le modèle convient au
+dimensionnement de puissance et à la régulation, pas à l'étude du confort en
+stratification.
+
+**Une seule capacité par paroi.** ``ParoiMassive`` résume la diffusion dans
+l'épaisseur en un nœud, ce qui suffit pour la réponse journalière d'un mur
+homogène — pas pour un mur multicouche isolé par l'intérieur. Sans paroi,
+:math:`C` ne contient que l'air.
+
+**Renouvellement forfaitaire.** Le débit d'air neuf est une donnée, pas une
+conséquence d'un pilotage par la qualité d'air (sonde CO₂, occupation).
+
+**Pas d'humidité.** Le bilan est sensible seul : ni condensation, ni
+humidification, ni chaleur latente.
+
+.. _batiment_noeud_pyqt:
+
+Le nœud PyqtSimulator
+---------------------
+
+Le nœud **« Volume de bâtiment »** (op. 995) porte le même modèle dans
+PyqtSimulator, et publie ses résultats comme **signaux** : de quoi les brancher
+sur un afficheur, une régulation ou une CTA.
+
+Au-delà de ces signaux, il expose **deux ports fluides d'air** :
+
+* **entrée 0** — air neuf soufflé dans la zone (venu de la CTA) ;
+* **sortie 0** — air extrait, à la **température de zone**.
+
+L'air extrait conserve le débit massique de l'air entrant (la zone ne crée pas
+d'air) et l'humidité absolue de l'air neuf : le volume ne modélise ni
+l'humidité des occupants ni la condensation.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 45 55
+
+   * - Champ
+     - Rôle
+   * - Volume intérieur V (m³)
+     - Capacité thermique de l'air
+   * - Température extérieure (°C)
+     - Ambiance de calcul
+   * - UA de l'enveloppe (W/K)
+     - Conductance globale ; ou chaîne d'éléments
+   * - Renouvellement d'air (m³/h)
+     - Infiltrations + air neuf
+   * - Consigne de chauffage (°C)
+     - Température à tenir
+   * - Apports internes (W)
+     - Occupants, éclairage, procédés
+   * - Température / débit de soufflage CTA
+     - Repli quand aucun air n'est câblé (0 m³/h = pas de CTA)
+
+Signaux publiés : ``besoin_chauffage_W``, ``T_zone_C``, ``pertes_enveloppe_W``,
+``pertes_renouv_W``, ``capacite_J_K``, ``apports_internes_W``. Les signaux
+**entrants** sont acceptés : on peut piloter la température extérieure par une
+station météo ou la consigne par un régulateur.
+
+Une scène d'exemple est livrée : **File > Exemples > 4 - Composants et utilités
+> Volume de batiment - CTA et echangeur EC**. Elle enchaîne air neuf et air
+repris, CTA à récupération, batterie chaude à eau, volume, et circuit EC avec
+vanne réglante et puits.
+
+.. warning::
+
+   **Dans cette scène, la régulation est manuelle.** Le PID n'y est pas câblé en
+   asservissement : sans mesure bouclée, il sort 0, ce qui ferme la vanne et
+   fait diverger sa perte de charge à 3,4 GPa — mesuré. Une boucle fermée
+   demande un **capteur** de température de départ piqué en sortie de vanne,
+   relié à l'entrée ``measurement`` du PID.
+
+Aller plus loin
+
 
 
 
@@ -475,9 +634,8 @@ Sortie réelle :
 
 .. seealso::
 
-   :doc:`bilan_zone` — le bilan de zone pas à pas, et le nœud
-   ``PyqtSimulator`` *Volume de bâtiment*, qui expose des **ports d'air**
-   (entrée d'air neuf, sortie d'air extrait).
+   :ref:`batiment_noeud_pyqt` — le nœud ``PyqtSimulator`` *Volume de bâtiment*,
+   qui expose des **ports d'air** (entrée d'air neuf, sortie d'air extrait).
 
    :doc:`../008-meteo/index` — ``Building.meteo.TemperatureExterieure``, l'année
    horaire synthétique qui fournit ``T_ext`` au pas horaire.
