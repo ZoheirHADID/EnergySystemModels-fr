@@ -4,18 +4,22 @@ Modèle thermique de bâtiment — ``Building.BuildingRC``
 ======================================================
 
 .. figure:: ../images/schema_buildingrc_rc.svg
-   :alt: Schéma RC de BuildingRC — nœud d'air, paroi massive facultative,
-         enveloppe légère, renouvellement d'air et sol
+   :alt: Schéma électrique équivalent de BuildingRC — nœud d'air C_air, paroi
+         massive C_paroi entre R_ext et R_int, enveloppe légère R_env,
+         renouvellement R_renouv, sol R_sol, soufflage R_souff, apports et
+         chauffage
    :width: 100%
    :align: center
 
-   Schéma RC du modèle. Le **nœud d'air** (``C_air``, température ``T``) est le
-   seul élément toujours présent. La **paroi massive** (``C_paroi``, ``T_p``)
-   apporte l'inertie, entre ``R_int`` côté zone et ``R_ext`` côté extérieur.
-   L'**enveloppe légère** (``UA``) et le **renouvellement d'air** relient la
-   zone à ``T_ext`` ; le **sol** à ``T_sol`` est une température imposée. Les
-   apports internes, la puissance injectée et le soufflage de CTA entrent dans
-   le nœud d'air.
+   Schéma électrique équivalent du modèle (température ↔ tension, flux ↔
+   courant). Deux **capacités**, reliées à la référence : l'air ``C_air``
+   (nœud ``T``, toujours présent) et la paroi massive ``C_paroi`` (nœud
+   ``T_p``, facultative), placée entre ``R_ext`` côté extérieur et ``R_int``
+   côté zone. Le nœud d'air est relié à ``T_ext`` par l'enveloppe légère
+   ``R_env = 1/UA`` et par le renouvellement ``R_renouv = 1/(ṁ_ext c_p)`` ;
+   au sol par ``R_sol`` ; à l'air soufflé par la CTA par
+   ``R_souff = 1/(ṁ_souff c_p)``. Les apports internes et le chauffage
+   (appoint reçu par signal) sont des sources de flux.
 
 
 **Rôle.** C'est **le** modèle de thermique du bâtiment de la bibliothèque : une
