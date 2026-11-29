@@ -16,9 +16,10 @@ Modèle thermique de bâtiment — ``Building.BuildingRC``
    soufflé par ``R_air`` — branche du **port d'entrée 0**, l'air extrait
    sortant à ``T_int`` par le **port de sortie 0**. Les **radiateurs** (nœud
    997, par signal) et les **apports internes** sont des sources de flux sur
-   ``T_int``. En pointillés, les termes facultatifs (enveloppe légère,
-   infiltrations). La CTA (double flux, batterie chaude) appartient à la
-   scène, pas au modèle.
+   ``T_int``. Les **fenêtres** relient ``T_int`` à ``T_ext`` par
+   ``R_fenetre``, fixée par la surface vitrée. En pointillés, le
+   renouvellement d'air entrant hors du port (facultatif, nul par défaut). La
+   CTA (double flux, batterie chaude) appartient à la scène, pas au modèle.
 
 
 **Rôle.** C'est **le** modèle de thermique du bâtiment de la bibliothèque : une
@@ -53,11 +54,11 @@ Deux nœuds à capacité : le mur (:math:`T_{mur}`) et l'air intérieur
 .. math::
 
    C_{air}\frac{dT_{int}}{dt} = \frac{T_{mur} - T_{int}}{R_{mur\_i}}
+      + \frac{T_{ext} - T_{int}}{R_{fenetre}}
       + \frac{T_{sol} - T_{int}}{R_{sol}}
       + \frac{T_{soufflage} - T_{int}}{R_{air}}
       + \dot Q_{rad} + \dot Q_{apports}
-      + \underbrace{\frac{T_{ext} - T_{int}}{R_{env}}
-      + \frac{T_{ext} - T_{int}}{R_{renouv}}}_{\text{facultatifs}}
+      + \underbrace{\frac{T_{ext} - T_{int}}{R_{renouv}}}_{\text{facultatif}}
 
 Températures **imposées** : :math:`T_{ext}` (extérieur, ou série horaire reçue
 par signal), :math:`T_{sol}` (constante : la capacité du sol est supposée
@@ -76,17 +77,27 @@ Résistances
      - Description / paramètres
      - Dans le code
    * - :math:`R_{mur\_e}`
-     - :math:`\dfrac{1}{h_{ext}\,A} + \dfrac{e_{mur}}{2\,\lambda_{mur}\,A}`
+     - :math:`\dfrac{1}{h_{ext}\,A_{mur}} + \dfrac{e_{mur}}{2\,\lambda_{mur}\,A_{mur}}`
      - Entre l'air extérieur et la moitié externe du mur. :math:`h_{ext}` :
        échange superficiel extérieur (W/m²·K) ; :math:`e_{mur}` : épaisseur
-       (m) ; :math:`\lambda_{mur}` : conductivité (W/m·K) ; :math:`A` :
-       surface (m²).
+       (m) ; :math:`\lambda_{mur}` : conductivité (W/m·K) ;
+       :math:`A_{mur}` : surface des murs (m²).
      - ``ParoiMassive.resistance_ext_K_W``
    * - :math:`R_{mur\_i}`
-     - :math:`\dfrac{e_{mur}}{2\,\lambda_{mur}\,A} + \dfrac{1}{h_{int}\,A}`
+     - :math:`\dfrac{e_{mur}}{2\,\lambda_{mur}\,A_{mur}} + \dfrac{1}{h_{int}\,A_{mur}}`
      - Entre la moitié interne du mur et l'air intérieur. :math:`h_{int}` :
        échange superficiel intérieur (W/m²·K).
      - ``ParoiMassive.resistance_int_K_W``
+   * - :math:`R_{fenetre}`
+     - :math:`\dfrac{1}{U_{fenetre}\,A_{fenetre}}`
+     - Entre l'air intérieur et l'extérieur, par les **fenêtres** (sans
+       masse). :math:`A_{fenetre}` : surface vitrée du bâtiment (m²) ;
+       :math:`U_{fenetre}` : coefficient de transmission vitrage + menuiserie
+       (W/m²·K). **Toujours présente**, sauf bâtiment sans fenêtres
+       (:math:`A_{fenetre} = 0`). Un :math:`UA` global ou une chaîne
+       ``HeatTransfer.ThermalNetwork`` restent acceptés à la place.
+     - ``Fenetre(surface_m2, u_W_m2K)`` ; ``ua_enveloppe_W_K``,
+       ``reseau_enveloppe``
    * - :math:`R_{sol}`
      - :math:`\dfrac{1}{h_{sol}\,A_{sol}} + \dfrac{e_{sol}}{\lambda_{sol}\,A_{sol}}`
      - Entre l'air intérieur et le sol à :math:`T_{sol}` fixée.
@@ -100,21 +111,25 @@ Résistances
      - Air soufflé par le **port d'entrée 0** :
        :math:`\dot m = \rho(T_{soufflage})\,\dot V_{souff}/3600` (kg/s),
        :math:`c_p` : capacité thermique massique de l'air (J/kg·K). L'air
-       ressort à :math:`T_{int}` par le port de sortie 0, au même débit.
+       ressort à :math:`T_{int}` : par le port de sortie 0 (air extrait) et,
+       s'il y en a, par les fuites (air d'infiltration).
      - ``t_soufflage_C``, ``debit_soufflage_m3h``
-   * - :math:`R_{env}` *(facultative)*
-     - :math:`\dfrac{1}{UA}`
-     - Parois **légères** sans masse : vitrages, menuiseries, ponts
-       thermiques. :math:`UA` global, ou chaîne d'éléments du réseau
-       ``HeatTransfer.ThermalNetwork``.
-     - ``ua_enveloppe_W_K``, ``reseau_enveloppe``
    * - :math:`R_{renouv}` *(facultative)*
      - :math:`\dfrac{1}{\dot m_{ext}\,c_p}`
-     - Infiltrations entrant à :math:`T_{ext}` :
+     - Air extérieur entrant **hors du port** à :math:`T_{ext}`, nul par
+       défaut :
        :math:`\dot m_{ext} = \rho(T_{ext})\,\bigl(\dot V_{renouv} -
        \min(\dot V_{souff}, \dot V_{renouv})\bigr)/3600`. L'air neuf du port
        d'entrée **remplace** une part du renouvellement : pas de double compte.
      - ``debit_renouv_m3h``
+
+**Bilan d'air.** Air neuf (port d'entrée 0) = air extrait (port de sortie 0)
+\+ air d'**infiltration**, l'air qui quitte la zone par des fuites non
+contrôlées. Par défaut l'infiltration est **nulle** : air extrait = air neuf.
+L'air d'infiltration sort à :math:`T_{int}` comme l'air extrait : il ne change
+pas le bilan thermique de la zone, mais il réduit le débit rendu à la CTA, donc
+sa récupération de chaleur (``debit_infiltration_m3h``,
+``debit_air_extrait_kg_s()`` ; champ ``qinf`` du nœud 995).
 
 La masse volumique de l'air entrant est prise **à sa température**
 (``masse_volumique_variable=True`` par défaut, CoolProp) : c'est la densité de
@@ -132,7 +147,7 @@ Capacités
      - Description / paramètres
      - Dans le code
    * - :math:`C_{mur}`
-     - :math:`\rho_{mur}\,c_{p,mur}\,V_{mur}`, avec :math:`V_{mur} = A\,e_{mur}`
+     - :math:`\rho_{mur}\,c_{p,mur}\,V_{mur}`, avec :math:`V_{mur} = A_{mur}\,e_{mur}`
      - Capacité thermique du mur. :math:`\rho_{mur}` : masse volumique
        (kg/m³) ; :math:`c_{p,mur}` : capacité thermique massique (J/kg·K) ;
        :math:`V_{mur}` : volume du mur (m³). **Facultative** : sans paroi

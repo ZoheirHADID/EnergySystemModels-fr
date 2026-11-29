@@ -182,18 +182,27 @@ point(XS, Y)
 texte(XS + 16, Y + 6, "T_sol", 20, ROUGE, ancre="start")
 texte(XS + 16, Y + 24, "imposée (C_sol infinie)", 10.5, GRIS, ancre="start")
 
-# ------------------------------------- branches facultatives (pointilles)
+# ------------------------- fenetres (pleine) et renouvellement (pointilles)
 X_J = XI - 90           # jonction sur le fil a T_int (entre R_mur_i et T_int)
-for dy, nom, formule in ((95, "R_env", "1/UA : vitrages, menuiseries"),
-                         (155, "R_renouv", "1/(ṁ_ext c_p) : infiltrations")):
-    fil([(XE, Y), (XE, Y + dy), (XE + 40, Y + dy)], VERT, 1.4, "5 4")
-    zigzag_h(XE + 40, X_J - 90, Y + dy, VERT, "5 4")
-    fil([(X_J - 90, Y + dy), (X_J, Y + dy), (X_J, Y)], VERT, 1.4, "5 4")
-    texte((XE + X_J - 50) / 2, Y + dy - 16, nom, 14, VERT, gras=True)
-    texte((XE + X_J - 50) / 2, Y + dy + 26, formule, 10.5, VERT, mono=True)
-texte(XE + 12, Y + 202, "termes facultatifs du modèle", 10.5, VERT,
+# R_fenetre : toujours presente (absente seulement si A_fenetre = 0)
+Y_F = Y + 95
+fil([(XE, Y), (XE, Y_F), (XE + 40, Y_F)], PRUNE)
+zigzag_h(XE + 40, X_J - 90, Y_F, PRUNE)
+fil([(X_J - 90, Y_F), (X_J, Y_F), (X_J, Y)], PRUNE)
+texte((XE + X_J - 50) / 2, Y_F - 16, "R_fenetre", 16, PRUNE)
+texte((XE + X_J - 50) / 2, Y_F + 26, "1/(U_fenetre A_fenetre) : surface vitrée",
+      10.5, GRIS, mono=True)
+point(X_J, Y, PRUNE, 4)
+# R_renouv : air exterieur entrant hors du port (facultatif, 0 par defaut)
+Y_R = Y + 158
+fil([(XE, Y_F), (XE, Y_R), (XE + 40, Y_R)], VERT, 1.4, "5 4")
+zigzag_h(XE + 40, X_J - 90, Y_R, VERT, "5 4")
+fil([(X_J - 90, Y_R), (X_J, Y_R), (X_J, Y_F)], VERT, 1.4, "5 4")
+texte((XE + X_J - 50) / 2, Y_R - 16, "R_renouv", 14, VERT, gras=True)
+texte((XE + X_J - 50) / 2, Y_R + 26, "1/(ṁ_ext c_p) : air entrant hors port",
+      10.5, VERT, mono=True)
+texte(XE + 12, Y + 206, "facultatif, 0 par défaut", 10.5, VERT,
       ancre="start", italique=True)
-point(X_J, Y, VERT, 4)
 
 # --------------------------- R_air : sous T_int, branche du port d'entree
 Y_SOUF = Y + 262
@@ -213,7 +222,8 @@ fil([(X_EXT, Y + 26), (X_EXT, YC - 18), (X_DF1 + 70, YC - 18)], AIR, 1.8)
 ligne(X_DF1 + 70, YC - 18, X_DF1 + 70, YC + 38, AIR, 1.8, fleche="air")
 port_fluide(X_EXT, Y + 222)
 texte(X_EXT - 14, Y + 218, "port sortie 0", 11.5, AIR, ancre="end", gras=True)
-texte(X_EXT - 14, Y + 234, "air extrait : T_int, ṁ", 10.5, AIR, ancre="end")
+texte(X_EXT - 14, Y + 234, "air extrait : T_int, ṁ_neuf − ṁ_infiltration", 10.5, AIR, ancre="end")
+texte(X_EXT - 14, Y + 250, "(infiltration : fuites hors extraction, 0 par défaut)", 9.5, GRIS, ancre="end")
 
 # -------------------------- radiateurs et apports : sources de flux sur T_int
 Y_BUS = Y + 64
@@ -276,14 +286,14 @@ add('<rect x="30" y="%s" width="%s" height="136" rx="8" fill="#f7f9fb" '
 lignes = [
     ("C_mur dT_mur/dt = (T_ext − T_mur)/R_mur_e − (T_mur − T_int)/R_mur_i",
      ENCRE),
-    ("C_air dT_int/dt = (T_mur − T_int)/R_mur_i + (T_sol − T_int)/R_sol + "
-     "(T_soufflage − T_int)/R_air + Q_rad + Q_apports", ENCRE),
-    ("                  + (T_ext − T_int)/R_env + (T_ext − T_int)/R_renouv"
-     "      (termes facultatifs)", VERT),
-    ("R_mur_e = 1/(h_ext A) + e_mur/(2 λ_mur A)  ·  R_mur_i = e_mur/(2 λ_mur A) "
-     "+ 1/(h_int A)  ·  R_sol = 1/(h_sol A_sol) + e_sol/(λ_sol A_sol)", GRIS),
-    ("R_air = 1/(ṁ c_p)  ·  C_mur = ρ_mur c_p,mur V_mur  ·  C_air = ρ_air c_p,air "
-     "V_air  ·  ṁ_ext : renouvellement non fourni par le port", GRIS),
+    ("C_air dT_int/dt = (T_mur − T_int)/R_mur_i + (T_ext − T_int)/R_fenetre + "
+     "(T_sol − T_int)/R_sol + (T_soufflage − T_int)/R_air + Q_rad + Q_apports", ENCRE),
+    ("                  + (T_ext − T_int)/R_renouv      (facultatif, 0 par défaut)"
+     "   ·   air neuf = air extrait + air d'infiltration", VERT),
+    ("R_mur_e = 1/(h_ext A_mur) + e_mur/(2 λ_mur A_mur)  ·  R_mur_i = e_mur/(2 λ_mur A_mur) "
+     "+ 1/(h_int A_mur)  ·  R_fenetre = 1/(U_fenetre A_fenetre)", GRIS),
+    ("R_sol = 1/(h_sol A_sol) + e_sol/(λ_sol A_sol)  ·  R_air = 1/(ṁ c_p)  ·  "
+     "C_mur = ρ_mur c_p,mur A_mur e_mur  ·  C_air = ρ_air c_p,air V_air", GRIS),
 ]
 for i, (s, c) in enumerate(lignes):
     texte(46, Y_L + 24 + 24 * i, s, 11.3, c, ancre="start", mono=True)
