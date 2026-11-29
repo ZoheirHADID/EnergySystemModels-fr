@@ -5,6 +5,9 @@
 
 Valider signifie ici **reproduire avec `BuildingRC` des exemples publiés**.
 
+**Référence de validation pour la pièce de Vivian : EnergyPlus 26.2.0** (§ 4.0).
+Voir aussi `PLAN_ACTION_BUILDINGRC_STD.md`.
+
 ---
 
 ## 1. Bilan
@@ -103,6 +106,33 @@ propres colonnes** (`ghi` et `dni·cos z + dhi`, à 1 W/m² près) : +60 min pou
 les fichiers IGDG (Palerme, Venise), +30 min pour les IWEC (Vienne, Helsinki).
 Ce critère n'utilise pas TRNSYS. Il a été ajouté après le premier calcul.
 
+### 4.0 Arbitrage par EnergyPlus (32 cas de la pièce)
+
+EnergyPlus tourne dans un conteneur Docker réservé aux tests. Aucune erreur
+grave dans les 32 cas.
+
+| Besoin de froid, écart médian signé | Palerme | Venise | Vienne | Helsinki |
+|---|---|---|---|---|
+| EnergyPlus / TRNSYS publié | −9,7 % | −15,3 % | **−54,3 %** | **−59,7 %** |
+| BuildingRC / EnergyPlus | +14,4 % | +15,6 % | +12,0 % | +13,4 % |
+
+| Écart absolu médian, BuildingRC / EnergyPlus | Besoin | Pointe |
+|---|---|---|
+| chauffage | 4,5 % | 5,3 % |
+| froid | 13,3 % | 22,1 % |
+
+EnergyPlus confirme que les valeurs de froid publiées pour Vienne et Helsinki
+sont hors de portée de deux autres calculs. **BuildingRC n'est pas pour autant
+validé sans réserve** : sur les critères fixés avant le calcul (rayonnement à
+5 %, écarts médians à 15 %), 20 tests passent et 3 ne sont pas tenus
+(rayonnement à Palerme, pointe de froid, besoin de froid à Venise). La
+comparaison horaire montre aussi que le décalage de 60 min retenu à Palerme et
+Venise surestime de 19 % le direct à l'ouest, et que l'accord actuel repose en
+partie sur des compensations.
+
+Les § 4.1 à 4.4 ci-dessous comparent à TRNSYS ; ils sont conservés pour la
+traçabilité et ont été rédigés avant cet arbitrage.
+
 ### 4.1 Écart absolu médian à TRNSYS
 
 | Bâtiment, grandeur | BuildingRC | 5R1C article | 7R2C article |
@@ -162,8 +192,8 @@ rapport façade / horizontale du 15/05 au 15/09.
 dans ces deux villes n'est pas soutenu par PVGIS. L'hypothèse la plus plausible
 est un traitement du rayonnement des fichiers IWEC différent dans la référence ;
 **elle n'est pas démontrée**. Pour trancher : les gains solaires horaires de
-TRNSYS, ou le même cas dans un autre simulateur détaillé (script préparé
-localement pour EnergyPlus, **non exécuté**).
+TRNSYS, ou le même cas dans un autre simulateur détaillé (fait depuis avec
+EnergyPlus : § 4.0).
 
 ### 4.4 Contrôle de cohérence : ordres de grandeur et ratios
 
@@ -317,7 +347,8 @@ demandent la météo sont ignorés sans les fichiers (`ESM_METEO_EPW` ou
 ## 7. Reste à faire
 
 1. Froid à Vienne et Helsinki : voir § 4.3 et 4.4 ; trouver une autre référence
-   pour ces deux climats (EnergyPlus, ou gains solaires de TRNSYS).
+   pour ces deux climats : fait avec EnergyPlus (§ 4.0). La suite est dans
+   `PLAN_ACTION_BUILDINGRC_STD.md`.
 2. Masques géométriques (610, 630, 910, 930), consigne horaire (640, 940),
    ventilation variable (650, 950).
 3. Étendre `besoin_chauffage` et `pas_de_temps` à l'enveloppe orientée.
