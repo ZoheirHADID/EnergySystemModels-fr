@@ -267,6 +267,8 @@ capacite(XT, Y_M + 40, "C_air", "ρ_air c_p V", CHAUD)
 # branches T_ext -> T
 resistance(XE, XT, Y_ENV, "R_env", "1 / UA   (ou chaîne ThermalNetwork)", VERT, 76)
 resistance(XE, XT, Y_REN, "R_renouv", "1 / (ṁ_ext c_p) : infiltrations", VERT, 76)
+texte((XE + XT) / 2, Y_REN + 40, "ṁ_ext : part du renouvellement NON fournie "
+      "par le port d'entrée", 9.5, GRIS, italique=True)
 add('<rect x="%s" y="%s" width="%s" height="%s" rx="8" fill="none" stroke="%s" '
     'stroke-width="1.2" stroke-dasharray="5 4"/>'
     % (XE + 22, Y_M - 50, XT - XE - 44, 168, BRUN))
@@ -288,27 +290,35 @@ resistance(XT, XS - 16, Y_SOL, "R_sol", "1 / (h_sol A_sol)", FROID, 70)
 source_t(XS, Y_SOL, "T_sol", FROID)
 noeud(XT, Y_SOL, CHAUD)
 
-# ports fluides : branche advective
-Y_A = Y0 + 160
-XB1, XB2 = XT + 70, XT + 300
-add('<rect x="%s" y="%s" width="%s" height="%s" rx="6" fill="#eef7fc" '
-    'stroke="%s" stroke-width="1.4"/>' % (XB1, Y_A - 34, XB2 - XB1, 80, AIR))
-texte((XB1 + XB2) / 2, Y_A - 14, "ṁ_souff c_p (T_souff − T)", 12, AIR,
-      gras=True, mono=True)
-texte((XB1 + XB2) / 2, Y_A + 4, "R_souff = 1 / (ṁ_souff c_p)", 10.5, GRIS,
-      mono=True)
-texte((XB1 + XB2) / 2, Y_A + 22, "entre à T_souff, ressort à T", 10, GRIS)
-fil([(XB1, Y_A), (XT, Y_A)], AIR, 2.2)
-noeud(XT, Y_A, CHAUD)
-# port d'entree -> boite ; boite -> port de sortie
-port_fluide(XS, Y_A - 22, "gauche")
-ligne(XS - 10, Y_A - 22, XB2 + 4, Y_A - 22, AIR, 2.4, fleche="air")
-texte(XS + 14, Y_A - 34, "entrée 0", 11, AIR, ancre="start", gras=True)
-texte(XS + 14, Y_A - 20, "air neuf", 10, AIR, ancre="start")
-port_fluide(XS, Y_A + 30, "droite")
-ligne(XB2, Y_A + 30, XS - 12, Y_A + 30, AIR, 2.4, fleche="air")
-texte(XS + 14, Y_A + 44, "sortie 0", 11, AIR, ancre="start", gras=True)
-texte(XS + 14, Y_A + 58, "air extrait à T", 10, AIR, ancre="start")
+# ports fluides : DANS le circuit
+#   port entree 0 --impose--> T_souff --R_souff (advection)--> T
+#   T ----------------------------------------------------> port sortie 0
+XPORT, XTS = 950, 800
+Y_IN, Y_OUT = Y0 + 150, Y0 + 215
+# entree : le port impose la temperature du noeud T_souff
+port_fluide(XPORT, Y_IN, "gauche")
+texte(XPORT, Y_IN - 18, "entrée 0", 11.5, AIR, gras=True)
+texte(XPORT, Y_IN + 26, "air neuf", 10, AIR)
+ligne(XPORT - 10, Y_IN, XTS + 8, Y_IN, AIR, 2.6, fleche="air")
+noeud(XTS, Y_IN, AIR)
+texte(XTS, Y_IN - 16, "T_souff", 13.5, AIR, gras=True, mono=True)
+texte(XTS + 4, Y_IN + 22, "imposée", 9.5, GRIS, ancre="middle")
+texte(XTS + 4, Y_IN + 34, "par le port", 9.5, GRIS, ancre="middle")
+resistance(XT, XTS, Y_IN, "R_souff", "1 / (ṁ_souff c_p)", AIR, 76)
+# sens unique de l'advection : fleche au-dessus de la resistance
+ligne((XT + XTS) / 2 + 40, Y_IN - 30, (XT + XTS) / 2 - 40, Y_IN - 30, AIR, 1.6,
+      fleche="air")
+noeud(XT, Y_IN, CHAUD)
+# sortie : l'air extrait quitte la zone a la temperature T
+noeud(XT, Y_OUT, CHAUD)
+ligne(XT, Y_OUT, XPORT - 12, Y_OUT, AIR, 2.6, fleche="air")
+port_fluide(XPORT, Y_OUT, "droite")
+texte(XPORT, Y_OUT - 18, "sortie 0", 11.5, AIR, gras=True)
+texte(XPORT, Y_OUT + 26, "air extrait", 10, AIR)
+texte((XT + XPORT) / 2, Y_OUT - 9, "T_extrait = T,  même ṁ_souff, même w",
+      10.5, AIR, mono=True)
+texte((XT + XPORT) / 2, Y_OUT + 18, "chaleur emportée : ṁ_souff c_p T",
+      10, GRIS)
 
 # sources de flux
 for y, nom, leg in ((Y_M - 10, "Q_apports", "occupants, éclairage"),

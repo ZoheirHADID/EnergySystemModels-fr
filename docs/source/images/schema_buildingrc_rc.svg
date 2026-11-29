@@ -98,6 +98,7 @@
 <rect x="292.0" y="586" width="76" height="18" fill="#ffffff" stroke="#2f7d4f" stroke-width="2"/>
 <text x="330.0" y="580" fill="#2f7d4f" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="600">R_renouv</text>
 <text x="330.0" y="620" fill="#7b8794" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5">1 / (ṁ_ext c_p) : infiltrations</text>
+<text x="330.0" y="635" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-style="italic">ṁ_ext : part du renouvellement NON fournie par le port d'entrée</text>
 <rect x="122" y="650" width="416" height="168" rx="8" fill="none" stroke="#8a6d3b" stroke-width="1.2" stroke-dasharray="5 4"/>
 <polyline points="100,700 180.0,700" fill="none" stroke="#8a6d3b" stroke-width="1.8" stroke-linejoin="round"/>
 <polyline points="250.0,700 330,700" fill="none" stroke="#8a6d3b" stroke-width="1.8" stroke-linejoin="round"/>
@@ -140,22 +141,30 @@
 <line x1="876" y1="528" x2="884" y2="528" stroke="#1f2933" stroke-width="1.8"/>
 <text x="880" y="468" fill="#2670a8" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="600">T_sol</text>
 <circle cx="560" cy="490" r="5.5" fill="#c0392b" stroke="#ffffff" stroke-width="1.5"/>
-<rect x="630" y="546" width="230" height="80" rx="6" fill="#eef7fc" stroke="#1f8fbf" stroke-width="1.4"/>
-<text x="745.0" y="566" fill="#1f8fbf" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="600">ṁ_souff c_p (T_souff − T)</text>
-<text x="745.0" y="584" fill="#7b8794" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5">R_souff = 1 / (ṁ_souff c_p)</text>
-<text x="745.0" y="602" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10">entre à T_souff, ressort à T</text>
-<polyline points="630,580 560,580" fill="none" stroke="#1f8fbf" stroke-width="2.2" stroke-linejoin="round"/>
-<circle cx="560" cy="580" r="5.5" fill="#c0392b" stroke="#ffffff" stroke-width="1.5"/>
-<rect x="872" y="550" width="16" height="16" rx="2" fill="#1f8fbf"/>
-<path d="M 883 553 L 875 558 L 883 563 z" fill="#ffffff"/>
-<line x1="870" y1="558" x2="864" y2="558" stroke="#1f8fbf" stroke-width="2.4" marker-end="url(#m_air)"/>
-<text x="894" y="546" fill="#1f8fbf" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="600">entrée 0</text>
-<text x="894" y="560" fill="#1f8fbf" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10">air neuf</text>
-<rect x="872" y="602" width="16" height="16" rx="2" fill="#1f8fbf"/>
-<path d="M 877 605 L 885 610 L 877 615 z" fill="#ffffff"/>
-<line x1="860" y1="610" x2="868" y2="610" stroke="#1f8fbf" stroke-width="2.4" marker-end="url(#m_air)"/>
-<text x="894" y="624" fill="#1f8fbf" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="600">sortie 0</text>
-<text x="894" y="638" fill="#1f8fbf" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10">air extrait à T</text>
+<rect x="942" y="562" width="16" height="16" rx="2" fill="#1f8fbf"/>
+<path d="M 953 565 L 945 570 L 953 575 z" fill="#ffffff"/>
+<text x="950" y="552" fill="#1f8fbf" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600">entrée 0</text>
+<text x="950" y="596" fill="#1f8fbf" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10">air neuf</text>
+<line x1="940" y1="570" x2="808" y2="570" stroke="#1f8fbf" stroke-width="2.6" marker-end="url(#m_air)"/>
+<circle cx="800" cy="570" r="5.5" fill="#1f8fbf" stroke="#ffffff" stroke-width="1.5"/>
+<text x="800" y="554" fill="#1f8fbf" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="13.5" font-weight="600">T_souff</text>
+<text x="804" y="592" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5">imposée</text>
+<text x="804" y="604" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5">par le port</text>
+<polyline points="560,570 642.0,570" fill="none" stroke="#1f8fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="718.0,570 800,570" fill="none" stroke="#1f8fbf" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="642.0" y="561" width="76" height="18" fill="#ffffff" stroke="#1f8fbf" stroke-width="2"/>
+<text x="680.0" y="555" fill="#1f8fbf" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="600">R_souff</text>
+<text x="680.0" y="595" fill="#7b8794" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5">1 / (ṁ_souff c_p)</text>
+<line x1="720.0" y1="540" x2="640.0" y2="540" stroke="#1f8fbf" stroke-width="1.6" marker-end="url(#m_air)"/>
+<circle cx="560" cy="570" r="5.5" fill="#c0392b" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="560" cy="635" r="5.5" fill="#c0392b" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="560" y1="635" x2="938" y2="635" stroke="#1f8fbf" stroke-width="2.6" marker-end="url(#m_air)"/>
+<rect x="942" y="627" width="16" height="16" rx="2" fill="#1f8fbf"/>
+<path d="M 947 630 L 955 635 L 947 640 z" fill="#ffffff"/>
+<text x="950" y="617" fill="#1f8fbf" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600">sortie 0</text>
+<text x="950" y="661" fill="#1f8fbf" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10">air extrait</text>
+<text x="755.0" y="626" fill="#1f8fbf" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5">T_extrait = T,  même ṁ_souff, même w</text>
+<text x="755.0" y="653" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10">chaleur emportée : ṁ_souff c_p T</text>
 <circle cx="560" cy="690" r="5.5" fill="#c0392b" stroke="#ffffff" stroke-width="1.5"/>
 <polyline points="560,690 690,690" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-linejoin="round"/>
 <circle cx="706" cy="690" r="16" fill="#ffffff" stroke="#c0392b" stroke-width="2"/>
