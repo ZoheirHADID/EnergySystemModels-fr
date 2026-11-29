@@ -196,6 +196,51 @@ matériau par défaut** — une valeur sans source n'est pas une valeur par déf
 
 ``Sol`` prend ``surface_m2``, ``h_W_m2K`` et ``t_sol_C``.
 
+**Résultats remplis par le modèle** — ce ne sont pas des paramètres d'entrée :
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 55 15
+
+   * - Attribut
+     - Contenu
+     - Unité
+   * - ``t_zone_C``
+     - Température de zone atteinte
+     - °C
+   * - ``besoin_chauffage_W``
+     - Besoin de chauffage (après appel)
+     - W
+   * - ``pertes_enveloppe_W`` / ``pertes_renouv_W``
+     - Détail des pertes
+     - W
+   * - ``pertes_paroi_W`` / ``pertes_sol_W``
+     - Pertes par la paroi massive et par le sol
+     - W
+   * - ``capacite_J_K``
+     - Capacité thermique de l'air
+     - J/K
+   * - ``t_paroi_C``
+     - Température de la paroi massive
+     - °C
+   * - ``flux_soufflage_W``
+     - Puissance apportée par le soufflage
+     - W
+   * - ``t_soufflage_effective_C``
+     - Température de soufflage réellement appliquée
+     - °C
+   * - ``avertissements``
+     - Messages levés pendant le calcul (remis à zéro à chaque appel)
+     - —
+
+.. note::
+
+   ``sous_pas_s`` règle le découpage d'un pas : ``"auto"`` (par défaut, au plus
+   0,1 fois la plus petite constante de temps), un nombre de secondes, ou
+   ``None`` pour un seul pas explicite. Le laisser à ``"auto"`` sauf raison
+   mesurée.
+
+
 **Méthodes principales.**
 
 .. list-table::
