@@ -22,21 +22,38 @@ Modèle thermique de bâtiment — ``Building.BuildingRC``
    CTA (double flux, batterie chaude) appartient à la scène, pas au modèle.
 
 
-**Rôle.** C'est **le** modèle de thermique du bâtiment de la bibliothèque : une
-zone parfaitement mélangée, avec inertie de paroi facultative, renouvellement
-d'air, apports internes, ports d'air neuf et d'air extrait, apport de chauffage
-par terminaux (radiateurs) et besoin de chauffage en régime établi.
+**Un seul modèle.** ``Building.BuildingRC.BuildingRC`` est **le** modèle de
+thermique du bâtiment de la bibliothèque : une zone parfaitement mélangée, avec
+inertie de paroi facultative, renouvellement d'air, apports internes, ports
+d'air neuf et d'air extrait, apport de chauffage par terminaux et besoin de
+chauffage en régime établi. **Il n'y en a pas d'autre**, et cette page le couvre
+en entier.
 
-.. admonition:: Le modèle de thermique du bâtiment
-   :class: note
+C'est un modèle **résistance-capacité** : un nœud d'air (toujours présent) et,
+facultativement, une paroi massive qui porte l'inertie — chacun avec sa
+capacité, reliés par des résistances. À quoi s'ajoutent une enveloppe légère
+sans masse, le renouvellement d'air, les apports internes et le soufflage d'une
+CTA.
 
-   `BuildingRC` réunit dans **une seule classe** tout ce que demande un bilan
-   de zone : l'inertie d'une paroi massive, une enveloppe légère sans masse, le
-   renouvellement d'air, les apports internes, l'air soufflé par une CTA de la
-   scène, le chauffage par terminaux et le besoin de chauffage en régime
-   établi. Chaque terme est facultatif sauf le nœud d'air.
+Trois objets l'accompagnent, et **aucun n'est un modèle concurrent** :
 
-   Les résultats de l'API historique `Object` sont rendus **au bit près** :
+.. list-table::
+   :header-rows: 1
+   :widths: 34 66
+
+   * - Objet
+     - Rôle
+   * - ``ParoiMassive``, ``Sol``, ``Fenetre``
+     - Descripteurs d'entrée : le mur lourd, le sol, la surface vitrée
+   * - ``RadiateurEauChaude``, ``ResistanceElectrique``
+     - Émetteurs (``Building.emetteur``) : ils fournissent la puissance, le
+       modèle la consomme
+   * - ``TemperatureExterieure``
+     - Une **entrée** (``Building.meteo``), pas un modèle de bâtiment
+
+.. note::
+
+   Les résultats de l'API historique ``Object`` sont rendus **au bit près** :
    les changements de structure n'ont pas déplacé une décimale.
 
 
@@ -229,7 +246,17 @@ sont données par ``constantes_de_temps_s()``. La simulation annuelle
      - —
      - ``None``
    * - ``debit_renouv_m3h``
-     - Renouvellement d'air (infiltrations + air neuf)
+     - Renouvellement d'air — **entrée d'air neuf à la température extérieure**
+     - m³/h
+     - ``0``
+   * - ``fenetre``
+     - :class:`Fenetre` — la surface vitrée **définit alors l'enveloppe
+       légère** ; exclusif avec ``UA`` et ``reseau_enveloppe``
+     - —
+     - ``None``
+   * - ``debit_infiltration_m3h``
+     - Air d'infiltration, **sans effet sur le besoin** : entre dans le bilan de
+       masse ``air neuf = air extrait + infiltration``
      - m³/h
      - ``0``
    * - ``t_consigne_C``
@@ -294,6 +321,12 @@ matériau par défaut** — une valeur sans source n'est pas une valeur par déf
      - W/m²·K
 
 ``Sol`` prend ``surface_m2``, ``h_W_m2K`` et ``t_sol_C``.
+
+``Fenetre`` prend ``surface_m2`` et ``u_W_m2K`` : deux champs, tous deux requis.
+Quand on la fournit, c'est **elle** qui décrit l'enveloppe légère — passer aussi
+``ua_enveloppe_W_K`` lève une erreur, pour éviter de compter deux fois les mêmes
+parois. Une fenêtre de 10 m² à U = 1,4 W/m²·K par −5 °C dehors et 20 °C dedans
+donne :math:`10 \times 1{,}4 \times 25 = 350` W de besoin.
 
 **Résultats remplis par le modèle** — ce ne sont pas des paramètres d'entrée :
 
@@ -579,6 +612,32 @@ conséquence d'un pilotage par la qualité d'air (sonde CO₂, occupation).
 
 **Pas d'humidité.** Le bilan est sensible seul : ni condensation, ni
 humidification, ni chaleur latente.
+
+.. _batiment_emetteurs:
+
+Les émetteurs
+-------------
+
+Les émetteurs ne sont pas des modèles de bâtiment : ce sont les **terminaux** qui
+fournissent la puissance à la zone. Ils vivent dans ``Building.emetteur`` et
+écrivent ``BuildingRC.puissance_chauffage_W`` (nœud 997 → nœud 995).
+
+.. list-table::
+   :header-rows: 1
+   :widths: 32 68
+
+   * - Classe
+     - Ce qu'elle modélise
+   * - ``ResistanceElectrique``
+     - Un appoint électrique : ``puissance_nominale_W``, plafonné par le besoin
+   * - ``RadiateurEauChaude``
+     - Un radiateur à eau, à partir de ses conditions **nominales**
+       (``t_depart_nom_C``, ``t_retour_nom_C``, ``t_ambiante_nom_C``) et d'un
+       exposant ``n`` ; sa puissance suit la loi d'émission à la température de
+       départ réelle
+
+Chacun expose ``taux_charge`` : la fraction de la puissance nominale réellement
+fournie. C'est cette puissance que ``BuildingRC`` consomme dans son bilan.
 
 .. _batiment_noeud_pyqt:
 
