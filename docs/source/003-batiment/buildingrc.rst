@@ -4,110 +4,180 @@ Modèle thermique de bâtiment — ``Building.BuildingRC``
 ======================================================
 
 .. figure:: ../images/schema_buildingrc_rc.svg
-   :alt: BuildingRC — (a) la zone, ses ports fluides d'air neuf et d'air
-         extrait, ses signaux ; (b) le réseau R-C équivalent
+   :alt: Modèle RC de BuildingRC — T_ext, R_mur_e, T_mur et C_mur, R_mur_i,
+         T_int et C_air, R_sol vers T_sol, R_air vers T_soufflage (ports
+         fluides), radiateurs et apports internes, CTA dans la scène
    :width: 100%
    :align: center
 
-   **(a)** La zone telle que la représente le nœud *Volume de bâtiment*
-   (op 995) : paroi massive, enveloppe légère, sol, air intérieur. Le modèle
-   ne contient **pas de CTA** : il a un **port d'entrée** d'air neuf et un
-   **port de sortie** d'air extrait (à la température de zone), que la scène
-   relie à une CTA (air neuf, récupération de chaleur sur l'air extrait). Le
-   chauffage par terminaux (résistance électrique, radiateur à eau chaude)
-   arrive **par signal** d'un nœud de chauffage. **(b)** Le réseau R-C :
-   deux capacités reliées à la référence, ``C_air`` (nœud ``T``) et
-   ``C_paroi`` (nœud ``T_p``, facultative) entre ``R_ext`` et ``R_int`` ;
-   ``R_env = 1/UA`` et ``R_renouv = 1/(ṁ_ext c_p)`` vers ``T_ext`` ;
-   ``R_sol`` vers ``T_sol`` ; la branche des ports fluides
-   ``ṁ_souff c_p (T_souff − T)`` ; apports et chauffage en sources de flux.
+   Le modèle RC. Le **mur** (``C_mur``, nœud ``T_mur``) est entre
+   ``R_mur_e`` côté extérieur et ``R_mur_i`` côté zone ; l'**air**
+   (``C_air``, nœud ``T_int``) échange avec le sol par ``R_sol`` et avec l'air
+   soufflé par ``R_air`` — branche du **port d'entrée 0**, l'air extrait
+   sortant à ``T_int`` par le **port de sortie 0**. Les **radiateurs** (nœud
+   997, par signal) et les **apports internes** sont des sources de flux sur
+   ``T_int``. En pointillés, les termes facultatifs (enveloppe légère,
+   infiltrations). La CTA (double flux, batterie chaude) appartient à la
+   scène, pas au modèle.
 
 
 **Rôle.** C'est **le** modèle de thermique du bâtiment de la bibliothèque : une
 zone parfaitement mélangée, avec inertie de paroi facultative, renouvellement
-d'air, apports internes, soufflage de CTA et besoin de chauffage en régime
-établi.
+d'air, apports internes, ports d'air neuf et d'air extrait, apport de chauffage
+par terminaux (radiateurs) et besoin de chauffage en régime établi.
 
 .. admonition:: Le modèle de thermique du bâtiment
    :class: note
 
    `BuildingRC` réunit dans **une seule classe** tout ce que demande un bilan
    de zone : l'inertie d'une paroi massive, une enveloppe légère sans masse, le
-   renouvellement d'air, les apports internes, le soufflage d'une CTA et le
-   besoin de chauffage en régime établi. Chaque terme est facultatif sauf le
-   nœud d'air.
+   renouvellement d'air, les apports internes, l'air soufflé par une CTA de la
+   scène, le chauffage par terminaux et le besoin de chauffage en régime
+   établi. Chaque terme est facultatif sauf le nœud d'air.
 
    Les résultats de l'API historique `Object` sont rendus **au bit près** :
    les changements de structure n'ont pas déplacé une décimale.
 
 
-**Structure RC.** Un nœud d'**air** (toujours présent) et, si on la fournit, une
-**paroi massive** (:class:`ParoiMassive`) qui porte l'inertie. À quoi s'ajoutent
-une enveloppe **légère** sans masse (``UA`` global ou chaîne du réseau
-thermique), le **renouvellement d'air** et les **apports internes**. Tous ces
-termes sont facultatifs, sauf l'air.
+Équations
+---------
 
-Le schéma d'ensemble (:math:`T` = température de zone, :math:`T_p` = température
-de paroi) :
+Deux nœuds à capacité : le mur (:math:`T_{mur}`) et l'air intérieur
+(:math:`T_{int}`).
 
 .. math::
 
-   C_{air}\frac{dT}{dt} = \dot Q_{inj} + \dot Q_{apports} + \dot Q_{souff}
-      - \dot Q_{env}(T, T_{ext}) - \dot Q_{renouv}(T, T_{ext})
-      + \frac{T_p - T}{R_{int}} + \frac{T_{sol} - T}{R_{sol}}
+   C_{mur}\frac{dT_{mur}}{dt} = \frac{T_{ext} - T_{mur}}{R_{mur\_e}}
+      - \frac{T_{mur} - T_{int}}{R_{mur\_i}}
 
 .. math::
 
-   C_{paroi}\frac{dT_p}{dt} = \frac{T - T_p}{R_{int}} + \frac{T_{ext} - T_p}{R_{ext}}
+   C_{air}\frac{dT_{int}}{dt} = \frac{T_{mur} - T_{int}}{R_{mur\_i}}
+      + \frac{T_{sol} - T_{int}}{R_{sol}}
+      + \frac{T_{soufflage} - T_{int}}{R_{air}}
+      + \dot Q_{rad} + \dot Q_{apports}
+      + \underbrace{\frac{T_{ext} - T_{int}}{R_{env}}
+      + \frac{T_{ext} - T_{int}}{R_{renouv}}}_{\text{facultatifs}}
 
-**Résistances de la paroi massive** (demi-épaisseur de part et d'autre du nœud
-de capacité, plus l'échange superficiel de chaque côté) :
+Températures **imposées** : :math:`T_{ext}` (extérieur, ou série horaire reçue
+par signal), :math:`T_{sol}` (constante : la capacité du sol est supposée
+infinie) et :math:`T_{soufflage}` (air entrant par le port d'entrée 0, fourni
+par la CTA de la scène).
 
-.. math::
+Résistances
+-----------
 
-   R_{ext} = \frac{1}{h_{ext}\,A} + \frac{e}{2\,\lambda\,A}
-   \qquad
-   R_{int} = \frac{e}{2\,\lambda\,A} + \frac{1}{h_{int}\,A}
-   \qquad
-   R_{sol} = \frac{1}{h_{sol}\,A_{sol}}
+.. list-table::
+   :header-rows: 1
+   :widths: 13 30 37 20
 
-Ces trois expressions sont les propriétés ``resistance_ext_K_W``,
-``resistance_int_K_W`` et ``resistance_K_W`` des classes ``ParoiMassive`` et
-``Sol``.
+   * - Résistance
+     - Formule
+     - Description / paramètres
+     - Dans le code
+   * - :math:`R_{mur\_e}`
+     - :math:`\dfrac{1}{h_{ext}\,A} + \dfrac{e_{mur}}{2\,\lambda_{mur}\,A}`
+     - Entre l'air extérieur et la moitié externe du mur. :math:`h_{ext}` :
+       échange superficiel extérieur (W/m²·K) ; :math:`e_{mur}` : épaisseur
+       (m) ; :math:`\lambda_{mur}` : conductivité (W/m·K) ; :math:`A` :
+       surface (m²).
+     - ``ParoiMassive.resistance_ext_K_W``
+   * - :math:`R_{mur\_i}`
+     - :math:`\dfrac{e_{mur}}{2\,\lambda_{mur}\,A} + \dfrac{1}{h_{int}\,A}`
+     - Entre la moitié interne du mur et l'air intérieur. :math:`h_{int}` :
+       échange superficiel intérieur (W/m²·K).
+     - ``ParoiMassive.resistance_int_K_W``
+   * - :math:`R_{sol}`
+     - :math:`\dfrac{1}{h_{sol}\,A_{sol}} + \dfrac{e_{sol}}{\lambda_{sol}\,A_{sol}}`
+     - Entre l'air intérieur et le sol à :math:`T_{sol}` fixée.
+       :math:`h_{sol}` : échange air/plancher (W/m²·K) ; :math:`e_{sol}`,
+       :math:`\lambda_{sol}` : épaisseur (m) et conductivité (W/m·K) de la
+       dalle, **facultatives** (sans elles, échange superficiel seul) ;
+       :math:`A_{sol}` : surface du plancher (m²).
+     - ``Sol.resistance_K_W``
+   * - :math:`R_{air}`
+     - :math:`\dfrac{1}{\dot m\,c_p}`
+     - Air soufflé par le **port d'entrée 0** :
+       :math:`\dot m = \rho(T_{soufflage})\,\dot V_{souff}/3600` (kg/s),
+       :math:`c_p` : capacité thermique massique de l'air (J/kg·K). L'air
+       ressort à :math:`T_{int}` par le port de sortie 0, au même débit.
+     - ``t_soufflage_C``, ``debit_soufflage_m3h``
+   * - :math:`R_{env}` *(facultative)*
+     - :math:`\dfrac{1}{UA}`
+     - Parois **légères** sans masse : vitrages, menuiseries, ponts
+       thermiques. :math:`UA` global, ou chaîne d'éléments du réseau
+       ``HeatTransfer.ThermalNetwork``.
+     - ``ua_enveloppe_W_K``, ``reseau_enveloppe``
+   * - :math:`R_{renouv}` *(facultative)*
+     - :math:`\dfrac{1}{\dot m_{ext}\,c_p}`
+     - Infiltrations entrant à :math:`T_{ext}` :
+       :math:`\dot m_{ext} = \rho(T_{ext})\,\bigl(\dot V_{renouv} -
+       \min(\dot V_{souff}, \dot V_{renouv})\bigr)/3600`. L'air neuf du port
+       d'entrée **remplace** une part du renouvellement : pas de double compte.
+     - ``debit_renouv_m3h``
 
-**Capacités thermiques :**
+La masse volumique de l'air entrant est prise **à sa température**
+(``masse_volumique_variable=True`` par défaut, CoolProp) : c'est la densité de
+l'air extérieur ou soufflé, pas celle de la zone.
 
-.. math::
+Capacités
+---------
 
-   C_{air} = \rho_{air}\,c_{p,air}\,V
-   \qquad
-   C_{paroi} = \rho_{p}\,c_{p,p}\,A\,e
+.. list-table::
+   :header-rows: 1
+   :widths: 13 30 37 20
 
-**Enveloppe légère et renouvellement** (par le réseau
-``HeatTransfer.ThermalNetwork``) :
+   * - Capacité thermique
+     - Formule
+     - Description / paramètres
+     - Dans le code
+   * - :math:`C_{mur}`
+     - :math:`\rho_{mur}\,c_{p,mur}\,V_{mur}`, avec :math:`V_{mur} = A\,e_{mur}`
+     - Capacité thermique du mur. :math:`\rho_{mur}` : masse volumique
+       (kg/m³) ; :math:`c_{p,mur}` : capacité thermique massique (J/kg·K) ;
+       :math:`V_{mur}` : volume du mur (m³). **Facultative** : sans paroi
+       massive, le nœud :math:`T_{mur}` disparaît.
+     - ``ParoiMassive.capacite_J_K``
+   * - :math:`C_{air}`
+     - :math:`\rho_{air}\,c_{p,air}\,V_{air}`
+     - Capacité thermique de l'air intérieur. :math:`\rho_{air}` : masse
+       volumique (kg/m³, 1,204 par défaut) ; :math:`c_{p,air}` : capacité
+       thermique massique (J/kg·K, 1 005 par défaut) ; :math:`V_{air}` :
+       volume d'air intérieur (m³). **Toujours présente.**
+     - ``capacite_J_K``
+   * - :math:`C_{sol}`
+     - :math:`\infty`
+     - Capacité du sol supposée **infinie** : la température du sol
+       :math:`T_{sol}` est constante.
+     - ``Sol.t_sol_C``
 
-.. math::
+Sources de flux
+---------------
 
-   \dot Q_{env} = UA\,(T - T_{ext})
-   \qquad
-   \dot Q_{renouv} = \dot m_{renouv}\,c_{p,air}\,(T - T_{ext})
-   \qquad
-   \dot m_{renouv} = \frac{\dot V_{renouv}\,\rho(T_{ext})}{3600}
+.. list-table::
+   :header-rows: 1
+   :widths: 13 30 37 20
 
-avec :math:`UA` = ``ua_enveloppe_W_K``, ou la conductance équivalente de la
-chaîne ``reseau_enveloppe``. La masse volumique est prise **à la température de
-l'air entrant** (``masse_volumique_variable=True`` par défaut, masse volumique
-CoolProp) : c'est la densité de l'air extérieur qui entre, pas celle de la zone.
-
-**Soufflage de CTA.** Le thermostat règle la température de soufflage :
-:math:`T_{souff} = T_{froid}` si :math:`T > T_{froid}`, :math:`T_{chaud}` si
-:math:`T < T_{chaud}`, sinon :math:`T`. Le débit de soufflage peut être de
-l'air **neuf** : lorsqu'il en tient lieu, il **remplace** une part du
-renouvellement au lieu de s'y ajouter (voir « Soufflage d'une CTA » plus bas).
+   * - Source
+     - Expression
+     - Description
+     - Dans le code
+   * - :math:`\dot Q_{rad}`
+     - radiateur : :math:`Q_{nom}\left(\dfrac{\Delta T_{ln}}{\Delta T_{ln,nom}}\right)^n` ;
+       résistance électrique : :math:`P_{élec} \le P_{nom}`
+     - Apport de chauffage par **terminaux**, calculé par le nœud
+       *Émetteur de chauffage* (op 997, ``Building.emetteur``) et reçu **par
+       signal**.
+     - ``puissance_chauffage_W`` (+ ``puissance_chauffage_kW``)
+   * - :math:`\dot Q_{apports}`
+     - donnée
+     - Apports internes : occupants, éclairage, équipements.
+     - ``apports_internes_W``
 
 **Intégration.** Euler explicite, découpé en sous-pas (``sous_pas_s="auto"`` :
 au plus 0,1 fois la plus petite constante de temps). Les constantes de temps
-sont données par ``constantes_de_temps_s()``.
+sont données par ``constantes_de_temps_s()``. La simulation annuelle
+(``simuler_annee()``) utilise, elle, une discrétisation exacte heure par heure.
 
 **Énergie stockée** (API historique ``Object``) :
 

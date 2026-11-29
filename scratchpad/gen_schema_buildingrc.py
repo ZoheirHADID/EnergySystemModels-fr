@@ -1,30 +1,43 @@
-"""Genere schema_buildingrc_rc.svg : BuildingRC en deux vues.
+"""Genere schema_buildingrc_rc.svg : le modele RC de BuildingRC.
 
-(a) VUE PHYSIQUE -- la zone telle que la represente le noeud 995 « Volume de
-    batiment » : paroi massive, enveloppe legere (vitrage), sol, air interieur,
-    et les PORTS FLUIDES (entree 0 = air neuf souffle par la CTA, sortie 0 =
-    air extrait a la temperature de zone), les infiltrations, les signaux.
-(b) RESEAU R-C -- le schema electrique equivalent, exactement les equations
-    de ``Building.BuildingRC.BuildingRC`` :
+Reprend le schema de la presentation « Modele RC Batiment simplifie »
+(T_ext - R_mur_e - T_mur - R_mur_i - T_int - R_sol - T_sol, C_mur et C_air,
+R_air vers T_soufflage, CTA double flux + batterie chaude sous la zone) et lui
+AJOUTE ce que le modele porte en plus :
 
-    C_air dT/dt   = Q_chauffage + Q_apports
-                    + (T_ext - T)/R_env + (T_ext - T)/R_renouv
-                    + (T_sol - T)/R_sol + (T_p - T)/R_int
-                    + m_souff c_p (T_souff - T)          <- ports fluides
-    C_paroi dT_p/dt = (T - T_p)/R_int + (T_ext - T_p)/R_ext
+* l'apport interne de chauffage par RADIATEURS (ou resistance electrique),
+  source de flux Q_rad sur T_int, fourni par le noeud 997 ;
+* les apports internes Q_apports ;
+* les PORTS FLUIDES : R_air est la branche du port d'entree 0 (air neuf a
+  T_soufflage), la reprise d'air a T_int est le port de sortie 0 ;
+* en pointilles, les branches facultatives : enveloppe legere R_env = 1/UA et
+  infiltrations R_renouv.
 
-Rendu de controle : Chrome headless (voir la fin du fichier).
+La CTA (double flux, batterie chaude BC alimentee en eau chaude EC) est
+dessinee en gris : elle appartient a la SCENE, pas au modele.
+
+Equations (Building.BuildingRC.BuildingRC) :
+
+    C_mur dT_mur/dt = (T_ext - T_mur)/R_mur_e - (T_mur - T_int)/R_mur_i
+    C_air dT_int/dt = (T_mur - T_int)/R_mur_i + (T_sol - T_int)/R_sol
+                      + (T_soufflage - T_int)/R_air + Q_rad + Q_apports
+                      [+ (T_ext - T_int)/R_env + (T_ext - T_int)/R_renouv]
+
+Rendu de controle : chrome --headless --window-size=1100,900 --screenshot
 """
 import io
 
-W, H = 1000, 950
+W, H = 1100, 900
 ENCRE = "#1f2933"
-CHAUD = "#c0392b"
-FROID = "#2670a8"
-GRIS = "#7b8794"
+ROUGE = "#d62828"        # noeuds de temperature (comme la presentation)
+BLEU = "#1d4ed8"         # capacites (comme la presentation)
+PRUNE = "#5b2333"        # resistances (comme la presentation)
+GRIS = "#6b7280"
+GRIS_CL = "#9ca3af"
 VERT = "#2f7d4f"
-BRUN = "#8a6d3b"
-AIR = "#1f8fbf"        # ports fluides d'air
+AIR = "#1f8fbf"
+CHAUD = "#c2410c"
+FROID = "#2670a8"
 SIGNAL = "#6b4fa0"
 
 p = []
@@ -33,7 +46,7 @@ SANS = 'font-family="Segoe UI, Arial, Helvetica, sans-serif"'
 MONO = 'font-family="Consolas, Courier New, monospace"'
 
 
-def texte(x, y, s, taille=12, couleur=ENCRE, ancre="middle", gras=False,
+def texte(x, y, s, taille=13, couleur=ENCRE, ancre="middle", gras=False,
           mono=False, italique=False):
     add('<text x="%s" y="%s" fill="%s" text-anchor="%s" %s font-size="%s"%s%s>'
         '%s</text>' % (x, y, couleur, ancre, MONO if mono else SANS, taille,
@@ -41,310 +54,242 @@ def texte(x, y, s, taille=12, couleur=ENCRE, ancre="middle", gras=False,
                        ' font-style="italic"' if italique else "", s))
 
 
-def ligne(x1, y1, x2, y2, couleur=ENCRE, ep=1.8, tirets=None, fleche=None):
+def ligne(x1, y1, x2, y2, couleur=ENCRE, ep=1.6, tirets=None, fleche=None):
     add('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>'
         % (x1, y1, x2, y2, couleur, ep,
            ' stroke-dasharray="%s"' % tirets if tirets else "",
            ' marker-end="url(#m_%s)"' % fleche if fleche else ""))
 
 
-def fil(points, couleur=ENCRE, ep=1.8):
-    add('<polyline points="%s" fill="none" stroke="%s" stroke-width="%s" '
-        'stroke-linejoin="round"/>'
-        % (" ".join("%s,%s" % pt for pt in points), couleur, ep))
+def fil(points, couleur=ENCRE, ep=1.6, tirets=None):
+    add('<polyline points="%s" fill="none" stroke="%s" stroke-width="%s"%s/>'
+        % (" ".join("%s,%s" % pt for pt in points), couleur, ep,
+           ' stroke-dasharray="%s"' % tirets if tirets else ""))
 
 
-def noeud(x, y, couleur):
-    add('<circle cx="%s" cy="%s" r="5.5" fill="%s" stroke="#ffffff" '
-        'stroke-width="1.5"/>' % (x, y, couleur))
+def zigzag_h(x1, x2, y, couleur=ENCRE, tirets=None):
+    """Resistance (zigzag) horizontale entre x1 et x2, fils compris."""
+    longueur = x2 - x1
+    a, b = x1 + 0.12 * longueur, x2 - 0.12 * longueur
+    n = 8
+    pts = [(x1, y), (a, y)]
+    for i in range(n):
+        x = a + (b - a) * (i + 0.5) / n
+        pts.append((x, y - 9 if i % 2 == 0 else y + 9))
+    pts += [(b, y), (x2, y)]
+    fil(pts, couleur, 1.6, tirets)
 
 
-def resistance(x1, x2, y, nom, formule, couleur, largeur=70):
-    cx = (x1 + x2) / 2.0
-    fil([(x1, y), (cx - largeur / 2, y)], couleur)
-    fil([(cx + largeur / 2, y), (x2, y)], couleur)
-    add('<rect x="%s" y="%s" width="%s" height="18" fill="#ffffff" '
-        'stroke="%s" stroke-width="2"/>' % (cx - largeur / 2, y - 9, largeur,
-                                            couleur))
-    texte(cx, y - 15, nom, 13, couleur, gras=True, mono=True)
-    texte(cx, y + 25, formule, 10.5, GRIS, mono=True)
+def zigzag_v(x, y1, y2, couleur=ENCRE):
+    longueur = y2 - y1
+    a, b = y1 + 0.15 * longueur, y2 - 0.15 * longueur
+    n = 8
+    pts = [(x, y1), (x, a)]
+    for i in range(n):
+        y = a + (b - a) * (i + 0.5) / n
+        pts.append((x - 9 if i % 2 == 0 else x + 9, y))
+    pts += [(x, b), (x, y2)]
+    fil(pts, couleur)
 
 
-def masse(x, y):
+def point(x, y, couleur=ROUGE, r=7):
+    add('<circle cx="%s" cy="%s" r="%s" fill="%s"/>' % (x, y, r, couleur))
+
+
+def reference_haut(x, y):
+    """Reference (masse) au sommet d'une capacite, tournee vers le haut."""
     for i, demi in enumerate((12, 8, 4)):
-        ligne(x - demi, y + 4 * i, x + demi, y + 4 * i, ENCRE, 1.8)
+        ligne(x - demi, y - 4 * i, x + demi, y - 4 * i, ENCRE, 1.6)
 
 
-def capacite(x, y, nom, formule, couleur, cote="droite"):
-    """Condensateur sous le noeud (x, y), relie a la reference."""
-    fil([(x, y), (x, y + 30)], couleur)
-    ligne(x - 16, y + 30, x + 16, y + 30, couleur, 2.8)
-    ligne(x - 16, y + 38, x + 16, y + 38, couleur, 2.8)
-    fil([(x, y + 38), (x, y + 60)], couleur)
-    masse(x, y + 60)
-    dx, ancre = (22, "start") if cote == "droite" else (-22, "end")
-    texte(x + dx, y + 34, nom, 13, couleur, ancre=ancre, gras=True, mono=True)
-    texte(x + dx, y + 50, formule, 10.5, GRIS, ancre=ancre, mono=True)
+def reference_bas(x, y):
+    for i, demi in enumerate((12, 8, 4)):
+        ligne(x - demi, y + 4 * i, x + demi, y + 4 * i, ENCRE, 1.6)
 
 
-def source_t(x, y, nom, couleur, legende=None):
-    """Temperature imposee : cercle « T », relie a la reference."""
-    add('<circle cx="%s" cy="%s" r="16" fill="#ffffff" stroke="%s" '
+def capacite_haut(x, y_noeud, nom, formule):
+    """Capacite au-dessus du noeud, reliee a la reference (comme la presentation)."""
+    ligne(x, y_noeud, x, y_noeud - 56, ENCRE)
+    ligne(x - 22, y_noeud - 56, x + 22, y_noeud - 56, ENCRE, 2.4)
+    ligne(x - 22, y_noeud - 66, x + 22, y_noeud - 66, ENCRE, 2.4)
+    ligne(x, y_noeud - 66, x, y_noeud - 104, ENCRE)
+    reference_haut(x, y_noeud - 104)
+    texte(x - 30, y_noeud - 70, nom, 19, BLEU, ancre="end")
+    texte(x - 30, y_noeud - 52, formule, 10.5, GRIS, ancre="end", mono=True)
+
+
+def source_flux(x, y, couleur):
+    """Source de flux (cercle, fleche vers le noeud d'air), reliee a la reference."""
+    add('<circle cx="%s" cy="%s" r="17" fill="#ffffff" stroke="%s" '
         'stroke-width="2"/>' % (x, y, couleur))
-    texte(x, y + 5, "T", 13, couleur, gras=True, mono=True)
-    fil([(x, y + 16), (x, y + 30)], couleur)
-    masse(x, y + 30)
-    if nom:
-        texte(x, y - 22, nom, 13, couleur, gras=True, mono=True)
-    if legende:
-        texte(x, y + 58, legende, 10, GRIS)
+    ligne(x, y + 9, x, y - 8, couleur, 2.2, fleche="chaud")
+    ligne(x, y + 17, x, y + 34, couleur)
+    reference_bas(x, y + 34)
 
 
-def source_q(x, y, nom, legende, couleur):
-    """Flux impose dirige vers la gauche (vers le noeud d'air)."""
-    add('<circle cx="%s" cy="%s" r="16" fill="#ffffff" stroke="%s" '
-        'stroke-width="2"/>' % (x, y, couleur))
-    ligne(x + 8, y, x - 7, y, couleur, 2.2, fleche="chaud")
-    fil([(x, y + 16), (x, y + 30)], couleur)
-    masse(x, y + 30)
-    texte(x + 24, y - 3, nom, 12.5, couleur, ancre="start", gras=True, mono=True)
-    texte(x + 24, y + 13, legende, 10, GRIS, ancre="start")
+def boite(x, y, w, h, lignes_txt):
+    add('<rect x="%s" y="%s" width="%s" height="%s" fill="#f3f4f6" stroke="%s" '
+        'stroke-width="1.4"/>' % (x, y, w, h, GRIS))
+    n = len(lignes_txt)
+    for i, t in enumerate(lignes_txt):
+        texte(x + w / 2, y + h / 2 + 5 + 18 * (i - (n - 1) / 2.0), t, 14)
 
 
-def port_fluide(x, y, sens, couleur=AIR):
-    """Port fluide : carre plein, triangle dans le sens du flux."""
+def port_fluide(x, y):
     add('<rect x="%s" y="%s" width="16" height="16" rx="2" fill="%s"/>'
-        % (x - 8, y - 8, couleur))
-    if sens == "droite":
-        add('<path d="M %s %s L %s %s L %s %s z" fill="#ffffff"/>'
-            % (x - 3, y - 5, x + 5, y, x - 3, y + 5))
-    else:
-        add('<path d="M %s %s L %s %s L %s %s z" fill="#ffffff"/>'
-            % (x + 3, y - 5, x - 5, y, x + 3, y + 5))
+        % (x - 8, y - 8, AIR))
 
 
 # =========================================================================== #
 add('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" '
-    'viewBox="0 0 %d %d" role="img" aria-label="BuildingRC : vue physique et '
-    'reseau R-C">' % (W, H, W, H))
-add('<title>BuildingRC : (a) la zone et ses ports fluides d\'air neuf et '
-    'd\'air extrait ; (b) le réseau R-C équivalent</title>')
+    'viewBox="0 0 %d %d" role="img" aria-label="Modele RC de BuildingRC" xml:space="preserve">'
+    % (W, H, W, H))
+add('<title>Modèle RC de BuildingRC : mur (R_mur_e, C_mur, R_mur_i), air '
+    '(C_air), sol (R_sol), air soufflé (R_air, ports fluides), radiateurs et '
+    'apports internes</title>')
 add('<defs>')
-for nom, c in (("chaud", CHAUD), ("air", AIR), ("signal", SIGNAL),
-               ("vert", VERT)):
+for nom, c in (("chaud", CHAUD), ("air", AIR), ("gris", GRIS),
+               ("signal", SIGNAL), ("rouge", ROUGE), ("froid", FROID)):
     add('<marker id="m_%s" viewBox="0 0 10 10" refX="8" refY="5" '
         'markerWidth="6" markerHeight="6" orient="auto">'
         '<path d="M 0 0 L 10 5 L 0 10 z" fill="%s"/></marker>' % (nom, c))
-add('<pattern id="hachure" width="8" height="8" patternUnits="userSpaceOnUse" '
-    'patternTransform="rotate(45)"><rect width="8" height="8" fill="#e6dccb"/>'
-    '<line x1="0" y1="0" x2="0" y2="8" stroke="#b9a07a" stroke-width="2"/>'
-    '</pattern>')
-add('<pattern id="terre" width="10" height="10" patternUnits="userSpaceOnUse" '
-    'patternTransform="rotate(-45)"><rect width="10" height="10" fill="#efe6d8"/>'
-    '<line x1="0" y1="0" x2="0" y2="10" stroke="#c9b48f" stroke-width="1.5"/>'
-    '</pattern>')
 add('</defs>')
 add('<rect width="%d" height="%d" fill="#ffffff"/>' % (W, H))
 
-# =========================================================================== #
-# (a) VUE PHYSIQUE
-# =========================================================================== #
-texte(30, 30, "(a) La zone et ses échanges — nœud 995 « Volume de bâtiment »",
-      15, ENCRE, ancre="start", gras=True)
-texte(30, 62, "Extérieur  T_ext", 13, FROID, ancre="start", gras=True, mono=True)
+# ------------------------------------------------------------ ligne principale
+Y = 190
+XE, XM, XI, XS = 110, 340, 600, 860
+point(XE, Y)
+texte(XE, Y + 34, "T_ext", 20, ROUGE)
+texte(XE, Y + 52, "imposée", 10.5, GRIS)
+zigzag_h(XE, XM, Y, PRUNE)
+texte((XE + XM) / 2, Y + 34, "R_mur_e", 18, PRUNE)
+point(XM, Y)
+texte(XM + 4, Y + 34, "T_mur", 20, ROUGE)
+capacite_haut(XM, Y, "C_mur", "ρ c_p V_mur")
+zigzag_h(XM, XI - 70, Y, PRUNE)
+texte((XM + XI - 70) / 2, Y + 34, "R_mur_i", 18, PRUNE)
+fil([(XI - 70, Y), (XI, Y)], PRUNE)
+# noeud d'air : cercle du volume d'air (comme la presentation)
+add('<circle cx="%s" cy="%s" r="40" fill="none" stroke="%s" stroke-width="1.4"/>'
+    % (XI, Y, GRIS))
+point(XI, Y)
+texte(XI + 48, Y + 50, "T_int", 20, ROUGE, ancre="start")
+capacite_haut(XI, Y, "C_air", "ρ c_p V_air")
+zigzag_h(XI, XS, Y, PRUNE)
+texte((XI + XS) / 2 + 10, Y - 22, "R_sol", 18, PRUNE)
+point(XS, Y)
+texte(XS + 16, Y + 6, "T_sol", 20, ROUGE, ancre="start")
+texte(XS + 16, Y + 24, "imposée (C_sol infinie)", 10.5, GRIS, ancre="start")
 
-BX1, BX2, BY1, BY2 = 180, 600, 100, 360
-# paroi massive (gauche)
-add('<rect x="%s" y="%s" width="36" height="%s" fill="url(#hachure)" '
-    'stroke="%s" stroke-width="1.5"/>' % (BX1, BY1, BY2 - BY1, BRUN))
-texte(BX1 + 18, BY1 - 10, "paroi massive", 10.5, BRUN, gras=True)
-texte(BX1 + 18, BY1 - 24, "T_p, C_paroi", 10.5, BRUN, mono=True)
-# toiture et facade droite legeres, vitrage
-add('<rect x="%s" y="%s" width="%s" height="12" fill="#dfe9e2" stroke="%s" '
-    'stroke-width="1.5"/>' % (BX1 + 36, BY1, BX2 - BX1 - 36, VERT))
-add('<rect x="%s" y="%s" width="12" height="%s" fill="#dfe9e2" stroke="%s" '
-    'stroke-width="1.5"/>' % (BX2 - 12, BY1, BY2 - BY1, VERT))
-add('<rect x="%s" y="%s" width="12" height="56" fill="#cfe6f5" stroke="%s" '
-    'stroke-width="1.5"/>' % (BX2 - 12, BY1 + 30, FROID))
-texte((BX1 + BX2) / 2 + 20, BY1 - 10, "enveloppe légère (UA) : toiture, "
-      "vitrages, menuiseries", 10.5, VERT, gras=True)
-# dalle et sol
-add('<rect x="%s" y="%s" width="%s" height="12" fill="#cfcfcf" stroke="%s" '
-    'stroke-width="1.5"/>' % (BX1, BY2, BX2 - BX1, ENCRE))
-add('<rect x="%s" y="%s" width="%s" height="26" fill="url(#terre)"/>'
-    % (BX1 - 30, BY2 + 12, BX2 - BX1 + 60))
-texte(BX1 - 36, BY2 + 30, "sol  T_sol", 12, FROID, ancre="end", gras=True,
-      mono=True)
-# air interieur
-add('<rect x="%s" y="%s" width="%s" height="%s" fill="#fdf1ef"/>'
-    % (BX1 + 36, BY1 + 12, BX2 - BX1 - 48, BY2 - BY1 - 12))
-texte(400, 165, "air intérieur parfaitement mélangé", 13, CHAUD, gras=True)
-texte(400, 186, "T,  C_air = ρ c_p V", 13, CHAUD, mono=True)
-
-# emetteur + apports
-add('<rect x="250" y="300" width="56" height="34" rx="3" fill="#ffffff" '
-    'stroke="%s" stroke-width="1.8"/>' % CHAUD)
-for i in range(5):
-    ligne(258 + 10 * i, 304, 258 + 10 * i, 330, CHAUD, 1.6)
-ligne(278, 296, 278, 262, CHAUD, 2, fleche="chaud")
-texte(316, 278, "Q_chauffage", 11, CHAUD, ancre="start", gras=True, mono=True)
-texte(316, 292, "terminal : nœud de chauffage", 9.5, GRIS, ancre="start")
-ligne(470, 334, 470, 296, CHAUD, 2, fleche="chaud")
-texte(482, 318, "Q_apports", 11, CHAUD, ancre="start", gras=True, mono=True)
-texte(482, 332, "occupants, éclairage", 9.5, GRIS, ancre="start")
-
-# infiltrations a travers la paroi gauche
-for dy in (0, 18):
-    add('<path d="M %s %s q 12 -8 24 0 t 24 0 t 24 0" fill="none" stroke="%s" '
-        'stroke-width="2" marker-end="url(#m_vert)"/>'
-        % (BX1 - 46, BY1 + 150 + dy, VERT))
-texte(BX1 - 54, BY1 + 120, "infiltrations", 10.5, VERT, ancre="end", gras=True)
-texte(BX1 - 54, BY1 + 136, "V̇_renouv à T_ext", 10, GRIS, ancre="end", mono=True)
-texte(BX1 - 54, BY1 + 200, "part non couverte", 9.5, GRIS, ancre="end")
-texte(BX1 - 54, BY1 + 213, "par l'air neuf du port", 9.5, GRIS, ancre="end")
-
-# gaines et ports fluides (droite)
-X0, XP = BX2 - 4, BX2 + 140
-Y_IN, Y_OUT = 220, 300
-fil([(XP, Y_IN), (X0, Y_IN)], AIR, 8)
-ligne(XP - 70, Y_IN, X0 + 18, Y_IN, "#ffffff", 2.2, fleche="air")
-port_fluide(XP, Y_IN, "gauche")
-texte(XP + 16, Y_IN - 6, "port entrée 0 — air neuf", 12, AIR, ancre="start",
-      gras=True)
-texte(XP + 16, Y_IN + 10, "fourni par la scène (ex. une CTA)", 10.5, GRIS, ancre="start")
-texte(XP + 16, Y_IN + 25, "T_souff, ṁ_souff, w", 10.5, GRIS, ancre="start",
-      mono=True)
-fil([(X0, Y_OUT), (XP, Y_OUT)], AIR, 8)
-ligne(X0 + 70, Y_OUT, XP - 18, Y_OUT, "#ffffff", 2.2, fleche="air")
-port_fluide(XP, Y_OUT, "droite")
-texte(XP + 16, Y_OUT - 6, "port sortie 0 — air extrait", 12, AIR,
-      ancre="start", gras=True)
-texte(XP + 16, Y_OUT + 10, "repris à la température de zone", 10.5, GRIS,
-      ancre="start")
-texte(XP + 16, Y_OUT + 25, "T_extrait = T, même ṁ, même w", 10.5, GRIS,
-      ancre="start", mono=True)
-
-texte(BX2 + 140 + 16, Y_OUT + 52, "la CTA (air neuf, récupération sur", 10, GRIS,
+# ------------------------------------- branches facultatives (pointilles)
+X_J = XI - 90           # jonction sur le fil a T_int (entre R_mur_i et T_int)
+for dy, nom, formule in ((95, "R_env", "1/UA : vitrages, menuiseries"),
+                         (155, "R_renouv", "1/(ṁ_ext c_p) : infiltrations")):
+    fil([(XE, Y), (XE, Y + dy), (XE + 40, Y + dy)], VERT, 1.4, "5 4")
+    zigzag_h(XE + 40, X_J - 90, Y + dy, VERT, "5 4")
+    fil([(X_J - 90, Y + dy), (X_J, Y + dy), (X_J, Y)], VERT, 1.4, "5 4")
+    texte((XE + X_J - 50) / 2, Y + dy - 16, nom, 14, VERT, gras=True)
+    texte((XE + X_J - 50) / 2, Y + dy + 26, formule, 10.5, VERT, mono=True)
+texte(XE + 12, Y + 202, "termes facultatifs du modèle", 10.5, VERT,
       ancre="start", italique=True)
-texte(BX2 + 140 + 16, Y_OUT + 66, "l'air extrait) est un autre nœud de la scène",
-      10, GRIS, ancre="start", italique=True)
+point(X_J, Y, VERT, 4)
 
-# signaux
-ligne(760, 108, BX2 - 20, 130, SIGNAL, 1.8, "6 4", "signal")
-texte(970, 64, "signaux reçus", 12, SIGNAL, ancre="end", gras=True)
-texte(970, 80, "t_ext_C, t_ext_horaire_C (nœud 996)", 10.5, SIGNAL,
-      ancre="end", mono=True)
-texte(970, 96, "puissance_chauffage_W (nœud de chauffage)", 10.5, SIGNAL, ancre="end",
+# --------------------------- R_air : sous T_int, branche du port d'entree
+Y_SOUF = Y + 262
+zigzag_v(XI, Y + 40, Y_SOUF - 20, PRUNE)
+texte(XI + 18, Y + 186, "R_air = 1/(ṁ c_p)", 17, PRUNE, ancre="start")
+texte(XI + 18, Y + 204, "air neuf soufflé", 10.5, GRIS, ancre="start")
+port_fluide(XI, Y_SOUF - 12)
+texte(XI + 16, Y_SOUF - 8, "port entrée 0", 11.5, AIR, ancre="start", gras=True)
+point(XI, Y_SOUF + 4)
+texte(XI + 16, Y_SOUF + 18, "T_soufflage", 18, ROUGE, ancre="start")
+
+# reprise d'air a T_int : port de sortie 0, vers la double flux
+X_EXT = XI - 32
+YC = Y + 300                 # haut du cadre CTA
+X_DF1, X_DF2 = XI - 290, XI - 150
+fil([(X_EXT, Y + 26), (X_EXT, YC - 18), (X_DF1 + 70, YC - 18)], AIR, 1.8)
+ligne(X_DF1 + 70, YC - 18, X_DF1 + 70, YC + 38, AIR, 1.8, fleche="air")
+port_fluide(X_EXT, Y + 222)
+texte(X_EXT - 14, Y + 218, "port sortie 0", 11.5, AIR, ancre="end", gras=True)
+texte(X_EXT - 14, Y + 234, "air extrait : T_int, ṁ", 10.5, AIR, ancre="end")
+
+# -------------------------- radiateurs et apports : sources de flux sur T_int
+Y_BUS = Y + 64
+X_RAD, X_APP = XI + 140, XI + 330
+fil([(XI + 28, Y + 28), (XI + 28, Y_BUS + 10), (X_APP, Y_BUS + 10)], CHAUD)
+for x in (X_RAD, X_APP):
+    fil([(x, Y_BUS + 10), (x, Y_BUS + 30)], CHAUD)
+    source_flux(x, Y_BUS + 47, CHAUD)
+    point(x, Y_BUS + 10, CHAUD, 3.5)
+texte(X_RAD + 26, Y_BUS + 44, "Q_rad", 18, CHAUD, ancre="start", gras=True)
+texte(X_RAD + 26, Y_BUS + 62, "chauffage", 10.5, GRIS, ancre="start")
+texte(X_APP + 26, Y_BUS + 44, "Q_apports", 16, CHAUD, ancre="start", gras=True)
+texte(X_APP + 26, Y_BUS + 62, "occupants,", 10.5, GRIS, ancre="start")
+texte(X_APP + 26, Y_BUS + 76, "éclairage", 10.5, GRIS, ancre="start")
+
+# radiateur a eau chaude, alimente en EC, puissance transmise par signal
+RX, RY = XI + 240, Y_BUS + 140
+add('<rect x="%s" y="%s" width="96" height="44" rx="4" fill="#ffffff" '
+    'stroke="%s" stroke-width="1.8"/>' % (RX, RY, CHAUD))
+for i in range(7):
+    ligne(RX + 10 + 13 * i, RY + 6, RX + 10 + 13 * i, RY + 38, CHAUD, 2.4)
+ligne(RX + 48, RY - 4, X_RAD + 6, Y_BUS + 84, SIGNAL, 1.4, "4 3", "signal")
+texte(RX + 58, RY - 16, "signal puissance_chauffage_W", 10, SIGNAL,
+      ancre="start", italique=True)
+ligne(RX + 150, RY + 12, RX + 99, RY + 12, ROUGE, 2, fleche="rouge")
+texte(RX + 154, RY + 16, "EC départ", 11, ROUGE, ancre="start")
+ligne(RX + 99, RY + 34, RX + 150, RY + 34, FROID, 2, fleche="froid")
+texte(RX + 154, RY + 38, "EC retour", 11, FROID, ancre="start")
+texte(RX + 48, RY + 64, "radiateurs à eau chaude — nœud 997", 11.5, CHAUD,
+      gras=True)
+texte(RX + 48, RY + 80, "Q_rad = Q_nom (ΔT_ln / ΔT_ln,nom)^n", 11, GRIS,
       mono=True)
-ligne(BX2 - 20, 150, 905, 160, SIGNAL, 1.8, "6 4", "signal")
-texte(970, 150, "signaux émis", 12, SIGNAL, ancre="end", gras=True)
-texte(970, 178, "besoin_chauffage_W, t_zone_C,", 10.5, SIGNAL, ancre="end",
-      mono=True)
-texte(970, 194, "besoin_annuel_chauffage_kWh…", 10.5, SIGNAL, ancre="end",
-      mono=True)
+texte(RX + 48, RY + 96, "ou résistance électrique : Q_rad = P_élec ≤ P_nom",
+      11, GRIS, mono=True)
 
-# =========================================================================== #
-# (b) RESEAU R-C
-# =========================================================================== #
-Y0 = 420
-ligne(30, Y0 - 6, W - 30, Y0 - 6, "#d5dbe1", 1)
-texte(30, Y0 + 24, "(b) Le réseau R-C équivalent (température ↔ tension, "
-      "flux ↔ courant)", 15, ENCRE, ancre="start", gras=True)
+# -------------------------------------------- CTA : dans la scene, hors modele
+add('<rect x="%s" y="%s" width="%s" height="190" rx="10" fill="#fafafa" '
+    'stroke="%s" stroke-width="1.2" stroke-dasharray="6 4"/>'
+    % (X_DF1 - 160, YC + 14, XI + 120 - (X_DF1 - 160), GRIS_CL))
+texte(X_DF1 - 146, YC + 34, "CTA : dans la scène PyqtSimulator, hors du "
+      "modèle BuildingRC", 11.5, GRIS, ancre="start", italique=True)
+boite(X_DF1, YC + 40, X_DF2 - X_DF1, 80, ["Double", "flux"])
+boite(XI - 55, YC + 40, 110, 80, ["BC"])
+ligne(X_DF2, YC + 80, XI - 55, YC + 80, GRIS)
+ligne(X_DF1 - 2, YC + 62, X_DF1 - 110, YC + 60, GRIS, 1.6, fleche="gris")
+texte(X_DF1 - 112, YC + 48, "air vicié", 13, ENCRE, ancre="start")
+ligne(X_DF1 - 110, YC + 102, X_DF1 - 4, YC + 100, GRIS, 1.6, fleche="gris")
+texte(X_DF1 - 112, YC + 126, "T_amb, ṁ", 13, ENCRE, ancre="start")
+ligne(XI - 15, YC + 160, XI - 15, YC + 122, ROUGE, 1.6, fleche="rouge")
+ligne(XI + 15, YC + 122, XI + 15, YC + 160, FROID, 1.6, fleche="froid")
+texte(XI, YC + 180, "EC (batterie chaude)", 12, ROUGE)
+# BC -> port d'entree (T_soufflage, m)
+ligne(XI, YC + 38, XI, Y_SOUF + 12, AIR, 1.8, fleche="air")
+texte(XI + 10, YC + 6, "T_soufflage, ṁ", 11.5, AIR, ancre="start", mono=True)
 
-XE, XPm, XT = 100, 330, 560          # barres T_ext, noeud T_p, barre T
-Y_ENV, Y_REN, Y_M = Y0 + 100, Y0 + 175, Y0 + 280
-
-# barre T_ext + source
-ligne(XE, Y_ENV, XE, Y_M + 30, FROID, 5)
-texte(XE - 14, Y_ENV + 5, "T_ext", 14, FROID, ancre="end", gras=True, mono=True)
-source_t(XE, Y_M + 66, "", FROID, "extérieur")
-
-# barre T + C_air
-ligne(XT, Y_ENV - 46, XT, Y_M + 40, CHAUD, 5)
-texte(XT, Y_ENV - 56, "T (air)", 14, CHAUD, gras=True, mono=True)
-capacite(XT, Y_M + 40, "C_air", "ρ_air c_p V", CHAUD)
-
-# branches T_ext -> T
-resistance(XE, XT, Y_ENV, "R_env", "1 / UA   (ou chaîne ThermalNetwork)", VERT, 76)
-resistance(XE, XT, Y_REN, "R_renouv", "1 / (ṁ_ext c_p) : infiltrations", VERT, 76)
-texte((XE + XT) / 2, Y_REN + 40, "ṁ_ext : part du renouvellement NON fournie "
-      "par le port d'entrée", 9.5, GRIS, italique=True)
-add('<rect x="%s" y="%s" width="%s" height="%s" rx="8" fill="none" stroke="%s" '
-    'stroke-width="1.2" stroke-dasharray="5 4"/>'
-    % (XE + 22, Y_M - 50, XT - XE - 44, 168, BRUN))
-resistance(XE, XPm, Y_M, "R_ext", "1/(h_ext A) + e/(2λA)", BRUN, 70)
-resistance(XPm, XT, Y_M, "R_int", "e/(2λA) + 1/(h_int A)", BRUN, 70)
-noeud(XPm, Y_M, BRUN)
-texte(XPm, Y_M - 30, "T_p", 14, BRUN, gras=True, mono=True)
-capacite(XPm, Y_M, "C_paroi", "ρ c_p A e", BRUN, cote="gauche")
-texte(XE + 32, Y_M + 108, "paroi massive (2R1C) — facultative", 10.5, BRUN,
-      ancre="start", gras=True)
-for y in (Y_ENV, Y_REN, Y_M):
-    noeud(XE, y, FROID)
-    noeud(XT, y, CHAUD)
-
-# a droite de T : sol
-XS = 880
-Y_SOL = Y_ENV - 30
-resistance(XT, XS - 16, Y_SOL, "R_sol", "1 / (h_sol A_sol)", FROID, 70)
-source_t(XS, Y_SOL, "T_sol", FROID)
-noeud(XT, Y_SOL, CHAUD)
-
-# ports fluides : DANS le circuit
-#   port entree 0 --impose--> T_souff --R_souff (advection)--> T
-#   T ----------------------------------------------------> port sortie 0
-XPORT, XTS = 950, 800
-Y_IN, Y_OUT = Y0 + 150, Y0 + 215
-# entree : le port impose la temperature du noeud T_souff
-port_fluide(XPORT, Y_IN, "gauche")
-texte(XPORT, Y_IN - 18, "entrée 0", 11.5, AIR, gras=True)
-texte(XPORT, Y_IN + 26, "air neuf", 10, AIR)
-ligne(XPORT - 10, Y_IN, XTS + 8, Y_IN, AIR, 2.6, fleche="air")
-noeud(XTS, Y_IN, AIR)
-texte(XTS, Y_IN - 16, "T_souff", 13.5, AIR, gras=True, mono=True)
-texte(XTS + 4, Y_IN + 22, "imposée", 9.5, GRIS, ancre="middle")
-texte(XTS + 4, Y_IN + 34, "par le port", 9.5, GRIS, ancre="middle")
-resistance(XT, XTS, Y_IN, "R_souff", "1 / (ṁ_souff c_p)", AIR, 76)
-# sens unique de l'advection : fleche au-dessus de la resistance
-ligne((XT + XTS) / 2 + 40, Y_IN - 30, (XT + XTS) / 2 - 40, Y_IN - 30, AIR, 1.6,
-      fleche="air")
-noeud(XT, Y_IN, CHAUD)
-# sortie : l'air extrait quitte la zone a la temperature T
-noeud(XT, Y_OUT, CHAUD)
-ligne(XT, Y_OUT, XPORT - 12, Y_OUT, AIR, 2.6, fleche="air")
-port_fluide(XPORT, Y_OUT, "droite")
-texte(XPORT, Y_OUT - 18, "sortie 0", 11.5, AIR, gras=True)
-texte(XPORT, Y_OUT + 26, "air extrait", 10, AIR)
-texte((XT + XPORT) / 2, Y_OUT - 9, "T_extrait = T,  même ṁ_souff, même w",
-      10.5, AIR, mono=True)
-texte((XT + XPORT) / 2, Y_OUT + 18, "chaleur emportée : ṁ_souff c_p T",
-      10, GRIS)
-
-# sources de flux
-for y, nom, leg in ((Y_M - 10, "Q_apports", "occupants, éclairage"),
-                    (Y_M + 40, "Q_chauffage", "terminal (signal) : résistance, radiateur")):
-    noeud(XT, y, CHAUD)
-    fil([(XT, y), (XT + 130, y)], CHAUD)
-    source_q(XT + 146, y, nom, leg, CHAUD)
-
-# equations
-Y_L = H - 96
-add('<rect x="30" y="%s" width="%s" height="80" rx="8" fill="#f7f9fb" '
-    'stroke="%s" stroke-width="1"/>' % (Y_L, W - 60, GRIS))
-texte(46, Y_L + 24, "C_air dT/dt = Q_chauffage + Q_apports + (T_ext−T)/R_env "
-      "+ (T_ext−T)/R_renouv + (T_sol−T)/R_sol + (T_p−T)/R_int + ṁ_souff c_p "
-      "(T_souff−T)", 10.8, ENCRE, ancre="start", mono=True)
-texte(46, Y_L + 44, "C_paroi dT_p/dt = (T−T_p)/R_int + (T_ext−T_p)/R_ext",
-      10.8, BRUN, ancre="start", mono=True)
-texte(46, Y_L + 66, "ṁ_ext = ρ(T_ext)(V̇_renouv − min(V̇_souff, V̇_renouv))/3600 :"
-      " l'air neuf des ports remplace les infiltrations. Seul le nœud d'air "
-      "est obligatoire.", 10.5, GRIS, ancre="start")
+# ------------------------------------------------------- equations et legende
+Y_L = H - 150
+add('<rect x="30" y="%s" width="%s" height="136" rx="8" fill="#f7f9fb" '
+    'stroke="%s" stroke-width="1"/>' % (Y_L, W - 60, GRIS_CL))
+lignes = [
+    ("C_mur dT_mur/dt = (T_ext − T_mur)/R_mur_e − (T_mur − T_int)/R_mur_i",
+     ENCRE),
+    ("C_air dT_int/dt = (T_mur − T_int)/R_mur_i + (T_sol − T_int)/R_sol + "
+     "(T_soufflage − T_int)/R_air + Q_rad + Q_apports", ENCRE),
+    ("                  + (T_ext − T_int)/R_env + (T_ext − T_int)/R_renouv"
+     "      (termes facultatifs)", VERT),
+    ("R_mur_e = 1/(h_ext A) + e_mur/(2 λ_mur A)  ·  R_mur_i = e_mur/(2 λ_mur A) "
+     "+ 1/(h_int A)  ·  R_sol = 1/(h_sol A_sol) + e_sol/(λ_sol A_sol)", GRIS),
+    ("R_air = 1/(ṁ c_p)  ·  C_mur = ρ_mur c_p,mur V_mur  ·  C_air = ρ_air c_p,air "
+     "V_air  ·  ṁ_ext : renouvellement non fourni par le port", GRIS),
+]
+for i, (s, c) in enumerate(lignes):
+    texte(46, Y_L + 24 + 24 * i, s, 11.3, c, ancre="start", mono=True)
 
 add('</svg>')
 
 CHEMIN = r"docs/source/images/schema_buildingrc_rc.svg"
 io.open(CHEMIN, "w", encoding="utf-8", newline="").write("\n".join(p) + "\n")
 print("ecrit :", CHEMIN, "--", len(p), "lignes")
-
-# Rendu de controle :
-#   chrome --headless --window-size=1000,1010 --screenshot=apercu.png <svg>
