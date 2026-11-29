@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="900" viewBox="0 0 1100 900" role="img" aria-label="Modele RC de BuildingRC" xml:space="preserve">
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="900" viewBox="0 0 1300 900" role="img" aria-label="Modele RC de BuildingRC" xml:space="preserve">
 <title>Modèle RC de BuildingRC : mur (R_mur_e, C_mur, R_mur_i), air (C_air), sol (R_sol), air soufflé (R_air, ports fluides), radiateurs et apports internes</title>
 <defs>
 <marker id="m_chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c2410c"/></marker>
@@ -8,12 +8,13 @@
 <marker id="m_rouge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d62828"/></marker>
 <marker id="m_froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2670a8"/></marker>
 </defs>
-<rect width="1100" height="900" fill="#ffffff"/>
+<rect width="1300" height="900" fill="#ffffff"/>
 <circle cx="110" cy="190" r="7" fill="#d62828"/>
 <text x="110" y="224" fill="#d62828" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20">T_ext</text>
-<text x="110" y="242" fill="#6b7280" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5">imposée</text>
+<text x="110" y="260" fill="#6b7280" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5">imposée</text>
 <polyline points="110,190 137.6,190 148.525,181 170.375,199 192.225,181 214.075,199 235.92499999999998,181 257.775,199 279.625,181 301.47499999999997,199 312.4,190 340,190" fill="none" stroke="#5b2333" stroke-width="1.6"/>
 <text x="225.0" y="224" fill="#5b2333" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18">R_mur_e</text>
+<text x="225.0" y="242" fill="#6b7280" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10">1/(h_ext A_mur) + e_mur/(2λ A_mur)</text>
 <circle cx="340" cy="190" r="7" fill="#d62828"/>
 <text x="344" y="224" fill="#d62828" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20">T_mur</text>
 <line x1="340" y1="190" x2="340" y2="134" stroke="#1f2933" stroke-width="1.6"/>
@@ -27,6 +28,7 @@
 <text x="310" y="138" fill="#6b7280" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="10.5">ρ c_p V_mur</text>
 <polyline points="340,190 362.8,190 371.825,181 389.875,199 407.925,181 425.975,199 444.025,181 462.075,199 480.125,181 498.17499999999995,199 507.2,190 530,190" fill="none" stroke="#5b2333" stroke-width="1.6"/>
 <text x="435.0" y="224" fill="#5b2333" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18">R_mur_i</text>
+<text x="441.0" y="242" fill="#6b7280" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10">e_mur/(2λ A_mur) + 1/(h_int A_mur)</text>
 <polyline points="530,190 600,190" fill="none" stroke="#5b2333" stroke-width="1.6"/>
 <circle cx="600" cy="190" r="40" fill="none" stroke="#6b7280" stroke-width="1.4"/>
 <circle cx="600" cy="190" r="7" fill="#d62828"/>
@@ -40,16 +42,25 @@
 <line x1="596" y1="78" x2="604" y2="78" stroke="#1f2933" stroke-width="1.6"/>
 <text x="570" y="120" fill="#1d4ed8" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19">C_air</text>
 <text x="570" y="138" fill="#6b7280" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="10.5">ρ c_p V_air</text>
-<polyline points="600,190 631.2,190 643.5500000000001,181 668.25,199 692.95,181 717.65,199 742.35,181 767.05,199 791.75,181 816.4499999999999,199 828.8,190 860,190" fill="none" stroke="#5b2333" stroke-width="1.6"/>
-<text x="740.0" y="168" fill="#5b2333" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18">R_sol</text>
+<polyline points="640,190 652.0,190 656.75,181 666.25,199 675.75,181 685.25,199 694.75,181 704.25,199 713.75,181 723.25,199 728.0,190 740,190" fill="none" stroke="#5b2333" stroke-width="1.6"/>
+<text x="690.0" y="152" fill="#5b2333" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="16">R_sol,s</text>
+<text x="690.0" y="168" fill="#6b7280" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10">1/(h_sol A_sol)</text>
+<circle cx="740" cy="190" r="4.5" fill="#5b2333"/>
+<text x="740" y="212" fill="#6b7280" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5">plancher</text>
+<polyline points="740,190 754.4,190 760.1,181 771.5,199 782.9,181 794.3,199 805.7,181 817.1,199 828.5,181 839.9,199 845.6,190 860,190" fill="none" stroke="#5b2333" stroke-width="1.6"/>
+<text x="800.0" y="152" fill="#5b2333" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="16">R_dalle</text>
+<text x="800.0" y="168" fill="#6b7280" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10">e_sol/(λ_sol A_sol)</text>
+<text x="800.0" y="212" fill="#6b7280" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-style="italic">facultative</text>
+<path d="M 640 134 q 0 -10 10 -10 h 90.0 q 10 0 10 -10 q 0 10 10 10 h 90.0 q 10 0 10 10" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+<text x="750.0" y="110" fill="#5b2333" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="600">R_sol = R_sol,s + R_dalle</text>
 <circle cx="860" cy="190" r="7" fill="#d62828"/>
 <text x="876" y="196" fill="#d62828" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20">T_sol</text>
-<text x="876" y="214" fill="#6b7280" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5">imposée (C_sol infinie)</text>
+<text x="876" y="214" fill="#6b7280" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5">imposée : C_sol = ∞</text>
 <polyline points="110,190 110,285 150,285" fill="none" stroke="#5b2333" stroke-width="1.6"/>
 <polyline points="150,285 182.4,285 195.225,276 220.875,294 246.525,276 272.175,294 297.82500000000005,276 323.475,294 349.125,276 374.77500000000003,294 387.6,285 420,285" fill="none" stroke="#5b2333" stroke-width="1.6"/>
 <polyline points="420,285 510,285 510,190" fill="none" stroke="#5b2333" stroke-width="1.6"/>
 <text x="285.0" y="269" fill="#5b2333" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="16">R_fenetre</text>
-<text x="285.0" y="311" fill="#6b7280" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5">1/(U_fenetre A_fenetre) : surface vitrée</text>
+<text x="285.0" y="311" fill="#6b7280" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5">1/(U_fenetre A_fenetre) : surface vitrée — C_fenetre = 0 (sans masse)</text>
 <circle cx="510" cy="190" r="4" fill="#5b2333"/>
 <polyline points="110,285 110,348 150,348" fill="none" stroke="#2f7d4f" stroke-width="1.4" stroke-dasharray="5 4"/>
 <polyline points="150,348 182.4,348 195.225,339 220.875,357 246.525,339 272.175,357 297.82500000000005,339 323.475,357 349.125,339 374.77500000000003,357 387.6,348 420,348" fill="none" stroke="#2f7d4f" stroke-width="1.6" stroke-dasharray="5 4"/>
@@ -71,45 +82,42 @@
 <text x="554" y="408" fill="#1f8fbf" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600">port sortie 0</text>
 <text x="554" y="424" fill="#1f8fbf" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5">air extrait : T_int, ṁ_neuf − ṁ_infiltration</text>
 <text x="554" y="440" fill="#6b7280" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5">(infiltration : fuites hors extraction, 0 par défaut)</text>
-<polyline points="628,218 628,264 930,264" fill="none" stroke="#c2410c" stroke-width="1.6"/>
-<polyline points="740,264 740,284" fill="none" stroke="#c2410c" stroke-width="1.6"/>
-<circle cx="740" cy="301" r="17" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
-<line x1="740" y1="310" x2="740" y2="293" stroke="#c2410c" stroke-width="2.2" marker-end="url(#m_chaud)"/>
-<line x1="740" y1="318" x2="740" y2="335" stroke="#c2410c" stroke-width="1.6"/>
-<line x1="728" y1="335" x2="752" y2="335" stroke="#1f2933" stroke-width="1.6"/>
-<line x1="732" y1="339" x2="748" y2="339" stroke="#1f2933" stroke-width="1.6"/>
-<line x1="736" y1="343" x2="744" y2="343" stroke="#1f2933" stroke-width="1.6"/>
-<circle cx="740" cy="264" r="3.5" fill="#c2410c"/>
-<polyline points="930,264 930,284" fill="none" stroke="#c2410c" stroke-width="1.6"/>
-<circle cx="930" cy="301" r="17" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
-<line x1="930" y1="310" x2="930" y2="293" stroke="#c2410c" stroke-width="2.2" marker-end="url(#m_chaud)"/>
-<line x1="930" y1="318" x2="930" y2="335" stroke="#c2410c" stroke-width="1.6"/>
-<line x1="918" y1="335" x2="942" y2="335" stroke="#1f2933" stroke-width="1.6"/>
-<line x1="922" y1="339" x2="938" y2="339" stroke="#1f2933" stroke-width="1.6"/>
-<line x1="926" y1="343" x2="934" y2="343" stroke="#1f2933" stroke-width="1.6"/>
-<circle cx="930" cy="264" r="3.5" fill="#c2410c"/>
-<text x="766" y="298" fill="#c2410c" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" font-weight="600">Q_rad</text>
-<text x="766" y="316" fill="#6b7280" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5">chauffage</text>
-<text x="956" y="298" fill="#c2410c" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="16" font-weight="600">Q_apports</text>
-<text x="956" y="316" fill="#6b7280" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5">occupants,</text>
-<text x="956" y="330" fill="#6b7280" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5">éclairage</text>
-<rect x="840" y="394" width="96" height="44" rx="4" fill="#ffffff" stroke="#c2410c" stroke-width="1.8"/>
-<line x1="850" y1="400" x2="850" y2="432" stroke="#c2410c" stroke-width="2.4"/>
-<line x1="863" y1="400" x2="863" y2="432" stroke="#c2410c" stroke-width="2.4"/>
-<line x1="876" y1="400" x2="876" y2="432" stroke="#c2410c" stroke-width="2.4"/>
-<line x1="889" y1="400" x2="889" y2="432" stroke="#c2410c" stroke-width="2.4"/>
-<line x1="902" y1="400" x2="902" y2="432" stroke="#c2410c" stroke-width="2.4"/>
-<line x1="915" y1="400" x2="915" y2="432" stroke="#c2410c" stroke-width="2.4"/>
-<line x1="928" y1="400" x2="928" y2="432" stroke="#c2410c" stroke-width="2.4"/>
-<line x1="888" y1="390" x2="746" y2="338" stroke="#6b4fa0" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#m_signal)"/>
-<text x="898" y="378" fill="#6b4fa0" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-style="italic">signal puissance_chauffage_W</text>
-<line x1="990" y1="406" x2="939" y2="406" stroke="#d62828" stroke-width="2" marker-end="url(#m_rouge)"/>
-<text x="994" y="410" fill="#d62828" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11">EC départ</text>
-<line x1="939" y1="428" x2="990" y2="428" stroke="#2670a8" stroke-width="2" marker-end="url(#m_froid)"/>
-<text x="994" y="432" fill="#2670a8" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11">EC retour</text>
-<text x="888" y="458" fill="#c2410c" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600">radiateurs à eau chaude — nœud 997</text>
-<text x="888" y="474" fill="#6b7280" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11">Q_rad = Q_nom (ΔT_ln / ΔT_ln,nom)^n</text>
-<text x="888" y="490" fill="#6b7280" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11">ou résistance électrique : Q_rad = P_élec ≤ P_nom</text>
+<polyline points="628,218 628,264 1160,264" fill="none" stroke="#c2410c" stroke-width="1.6"/>
+<circle cx="790" cy="264" r="3.5" fill="#c2410c"/>
+<circle cx="1160" cy="264" r="3.5" fill="#c2410c"/>
+<polyline points="790,264 790,284.1 781,289.96250000000003 799,301.6875 781,313.4125 799,325.1375 781,336.8625 799,348.5875 781,360.3125 799,372.03749999999997 790,377.9 790,398" fill="none" stroke="#c2410c" stroke-width="1.6"/>
+<circle cx="790" cy="404" r="7" fill="#d62828"/>
+<text x="790" y="432" fill="#d62828" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18">T_eau</text>
+<text x="790" y="448" fill="#6b7280" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10">(EC, imposée)</text>
+<text x="808" y="314" fill="#c2410c" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="600">R_rad = ΔT_ln / Q_rad</text>
+<text x="808" y="330" fill="#6b7280" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="10">Q_rad = Q_nom (ΔT_ln/ΔT_ln,nom)^n</text>
+<text x="808" y="344" fill="#6b7280" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10">non linéaire (n ≈ 1,3) : résolue par le</text>
+<text x="808" y="358" fill="#6b4fa0" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10">nœud 997, Q_rad transmis par signal</text>
+<text x="808" y="372" fill="#6b7280" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-style="italic">C_rad (eau + acier) négligée</text>
+<rect x="850" y="398" width="84" height="40" rx="4" fill="#ffffff" stroke="#c2410c" stroke-width="1.8"/>
+<line x1="860" y1="404" x2="860" y2="432" stroke="#c2410c" stroke-width="2.4"/>
+<line x1="873" y1="404" x2="873" y2="432" stroke="#c2410c" stroke-width="2.4"/>
+<line x1="886" y1="404" x2="886" y2="432" stroke="#c2410c" stroke-width="2.4"/>
+<line x1="899" y1="404" x2="899" y2="432" stroke="#c2410c" stroke-width="2.4"/>
+<line x1="912" y1="404" x2="912" y2="432" stroke="#c2410c" stroke-width="2.4"/>
+<line x1="925" y1="404" x2="925" y2="432" stroke="#c2410c" stroke-width="2.4"/>
+<line x1="986" y1="408" x2="937" y2="408" stroke="#d62828" stroke-width="2" marker-end="url(#m_rouge)"/>
+<text x="990" y="412" fill="#d62828" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11">EC départ</text>
+<line x1="937" y1="428" x2="986" y2="428" stroke="#2670a8" stroke-width="2" marker-end="url(#m_froid)"/>
+<text x="990" y="432" fill="#2670a8" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11">EC retour</text>
+<text x="892" y="462" fill="#6b7280" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10">radiateurs (ou résistance électrique :</text>
+<text x="892" y="476" fill="#6b7280" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10">source de flux Q = P_élec ≤ P_nom)</text>
+<polyline points="1160,264 1160,284" fill="none" stroke="#c2410c" stroke-width="1.6"/>
+<circle cx="1160" cy="301" r="17" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<line x1="1160" y1="310" x2="1160" y2="293" stroke="#c2410c" stroke-width="2.2" marker-end="url(#m_chaud)"/>
+<line x1="1160" y1="318" x2="1160" y2="335" stroke="#c2410c" stroke-width="1.6"/>
+<line x1="1148" y1="335" x2="1172" y2="335" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="1152" y1="339" x2="1168" y2="339" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="1156" y1="343" x2="1164" y2="343" stroke="#1f2933" stroke-width="1.6"/>
+<text x="1184" y="298" fill="#c2410c" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="16" font-weight="600">Q_apports</text>
+<text x="1184" y="316" fill="#6b7280" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10">chaleur produite</text>
+<text x="1184" y="330" fill="#6b7280" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10">dans la zone : source</text>
+<text x="1184" y="344" fill="#6b7280" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10">de flux, sans résistance</text>
 <rect x="150" y="504" width="570" height="190" rx="10" fill="#fafafa" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="6 4"/>
 <text x="164" y="524" fill="#6b7280" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-style="italic">CTA : dans la scène PyqtSimulator, hors du modèle BuildingRC</text>
 <rect x="310" y="530" width="140" height="80" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.4"/>
@@ -127,10 +135,10 @@
 <text x="600" y="670" fill="#d62828" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12">EC (batterie chaude)</text>
 <line x1="600" y1="528" x2="600" y2="464" stroke="#1f8fbf" stroke-width="1.8" marker-end="url(#m_air)"/>
 <text x="610" y="496" fill="#1f8fbf" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="11.5">T_soufflage, ṁ</text>
-<rect x="30" y="750" width="1040" height="136" rx="8" fill="#f7f9fb" stroke="#9ca3af" stroke-width="1"/>
+<rect x="30" y="750" width="1240" height="136" rx="8" fill="#f7f9fb" stroke="#9ca3af" stroke-width="1"/>
 <text x="46" y="774" fill="#1f2933" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="11.3">C_mur dT_mur/dt = (T_ext − T_mur)/R_mur_e − (T_mur − T_int)/R_mur_i</text>
-<text x="46" y="798" fill="#1f2933" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="11.3">C_air dT_int/dt = (T_mur − T_int)/R_mur_i + (T_ext − T_int)/R_fenetre + (T_sol − T_int)/R_sol + (T_soufflage − T_int)/R_air + Q_rad + Q_apports</text>
+<text x="46" y="798" fill="#1f2933" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="11.3">C_air dT_int/dt = (T_mur − T_int)/R_mur_i + (T_ext − T_int)/R_fenetre + (T_sol − T_int)/R_sol + (T_soufflage − T_int)/R_air + (T_eau − T_int)/R_rad + Q_apports</text>
 <text x="46" y="822" fill="#2f7d4f" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="11.3">                  + (T_ext − T_int)/R_renouv      (facultatif, 0 par défaut)   ·   air neuf = air extrait + air d'infiltration</text>
 <text x="46" y="846" fill="#6b7280" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="11.3">R_mur_e = 1/(h_ext A_mur) + e_mur/(2 λ_mur A_mur)  ·  R_mur_i = e_mur/(2 λ_mur A_mur) + 1/(h_int A_mur)  ·  R_fenetre = 1/(U_fenetre A_fenetre)</text>
-<text x="46" y="870" fill="#6b7280" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="11.3">R_sol = 1/(h_sol A_sol) + e_sol/(λ_sol A_sol)  ·  R_air = 1/(ṁ c_p)  ·  C_mur = ρ_mur c_p,mur A_mur e_mur  ·  C_air = ρ_air c_p,air V_air</text>
+<text x="46" y="870" fill="#6b7280" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="11.3">R_sol = R_sol,s + R_dalle = 1/(h_sol A_sol) + e_sol/(λ_sol A_sol)  ·  R_air = 1/(ṁ c_p)  ·  R_rad = ΔT_ln/Q_rad  ·  C_mur = ρ_mur c_p,mur A_mur e_mur  ·  C_air = ρ_air c_p,air V_air</text>
 </svg>

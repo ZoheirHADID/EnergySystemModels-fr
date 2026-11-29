@@ -10,16 +10,17 @@ Modèle thermique de bâtiment — ``Building.BuildingRC``
    :width: 100%
    :align: center
 
-   Le modèle RC. Le **mur** (``C_mur``, nœud ``T_mur``) est entre
-   ``R_mur_e`` côté extérieur et ``R_mur_i`` côté zone ; l'**air**
-   (``C_air``, nœud ``T_int``) échange avec le sol par ``R_sol`` et avec l'air
-   soufflé par ``R_air`` — branche du **port d'entrée 0**, l'air extrait
-   sortant à ``T_int`` par le **port de sortie 0**. Les **radiateurs** (nœud
-   997, par signal) et les **apports internes** sont des sources de flux sur
-   ``T_int``. Les **fenêtres** relient ``T_int`` à ``T_ext`` par
-   ``R_fenetre``, fixée par la surface vitrée. En pointillés, le
-   renouvellement d'air entrant hors du port (facultatif, nul par défaut). La
-   CTA (double flux, batterie chaude) appartient à la scène, pas au modèle.
+   Le modèle RC, **toutes** ses résistances et capacités. Le **mur**
+   (``C_mur``, nœud ``T_mur``) entre ``R_mur_e`` et ``R_mur_i`` ; l'**air**
+   (``C_air``, nœud ``T_int``) relié à ``T_ext`` par les **fenêtres**
+   (``R_fenetre``, sans masse) et, en pointillés, par ``R_renouv``
+   (facultatif) ; au sol par ``R_sol = R_sol,s + R_dalle`` (dalle
+   facultative, ``C_sol`` infinie) ; à l'air soufflé par ``R_air`` — une seule
+   branche pour l'entrée (port 0) et la sortie (air extrait) de l'air ; aux
+   **radiateurs** par ``R_rad = ΔT_ln / Q_rad`` depuis l'eau chaude
+   ``T_eau`` (non linéaire, résolue par le nœud 997, puissance transmise par
+   signal). Les **apports internes** sont une source de flux. La CTA
+   (double flux, batterie chaude) appartient à la scène, pas au modèle.
 
 
 **Un seul modèle.** ``Building.BuildingRC.BuildingRC`` est **le** modèle de
@@ -115,9 +116,11 @@ Résistances
        ``HeatTransfer.ThermalNetwork`` restent acceptés à la place.
      - ``Fenetre(surface_m2, u_W_m2K)`` ; ``ua_enveloppe_W_K``,
        ``reseau_enveloppe``
-   * - :math:`R_{sol}`
+   * - :math:`R_{sol} = R_{sol,s} + R_{dalle}`
      - :math:`\dfrac{1}{h_{sol}\,A_{sol}} + \dfrac{e_{sol}}{\lambda_{sol}\,A_{sol}}`
-     - Entre l'air intérieur et le sol à :math:`T_{sol}` fixée.
+     - Entre l'air intérieur et le sol à :math:`T_{sol}` fixée, en deux
+       résistances en série : l'échange superficiel air/plancher
+       :math:`R_{sol,s}`, puis la conduction de la dalle :math:`R_{dalle}`.
        :math:`h_{sol}` : échange air/plancher (W/m²·K) ; :math:`e_{sol}`,
        :math:`\lambda_{sol}` : épaisseur (m) et conductivité (W/m·K) de la
        dalle, **facultatives** (sans elles, échange superficiel seul) ;
@@ -135,6 +138,17 @@ Résistances
        seconde résistance d'extraction la compterait deux fois. Conductance
        d'**advection**, à sens unique (la chaleur suit l'air).
      - ``t_soufflage_C``, ``debit_soufflage_m3h``
+   * - :math:`R_{rad}`
+     - :math:`\dfrac{\Delta T_{ln}}{\dot Q_{rad}}`, avec
+       :math:`\dot Q_{rad} = Q_{nom}\left(\dfrac{\Delta T_{ln}}{\Delta T_{ln,nom}}\right)^n`
+     - Entre l'eau chaude des radiateurs (:math:`T_{eau}`, entre départ et
+       retour) et l'air intérieur. **Non linéaire** (:math:`n \approx 1{,}3`,
+       fiche constructeur) : elle dépend de l'écart eau/air. Résolue par le
+       nœud *Émetteur de chauffage* (op 997), qui reçoit :math:`T_{int}` et
+       renvoie :math:`\dot Q_{rad}` par signal. Capacité du radiateur
+       (eau + acier) négligée. Pour une **résistance électrique**, pas de
+       résistance : source de flux :math:`P_{élec} \le P_{nom}`.
+     - nœud 997, ``Building.emetteur.RadiateurEauChaude``
    * - :math:`R_{renouv}` *(facultative)*
      - :math:`\dfrac{1}{\dot m_{ext}\,c_p}`
      - Air extérieur entrant **hors du port** à :math:`T_{ext}`, nul par
