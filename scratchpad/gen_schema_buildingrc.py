@@ -20,8 +20,7 @@ Equations (Building.BuildingRC.BuildingRC) :
 
     C_mur dT_mur/dt = (T_ext - T_mur)/R_mur_e - (T_mur - T_int)/R_mur_i
     C_air dT_int/dt = (T_mur - T_int)/R_mur_i + (T_sol - T_int)/R_sol
-                      + (T_soufflage - T_int)/R_air + (T_eau - T_int)/R_rad
-                      + Q_apports
+                      + (T_soufflage - T_int)/R_air + Q_rad + Q_apports
                       [+ (T_ext - T_int)/R_env + (T_ext - T_int)/R_renouv]
 
 Rendu de controle : chrome --headless --window-size=1100,900 --screenshot
@@ -245,58 +244,44 @@ texte(X_EXT - 14, Y + 218, "port sortie 0", 11.5, AIR, ancre="end", gras=True)
 texte(X_EXT - 14, Y + 234, "air extrait : T_int, ṁ_neuf − ṁ_infiltration", 10.5, AIR, ancre="end")
 texte(X_EXT - 14, Y + 250, "(infiltration : fuites hors extraction, 0 par défaut)", 9.5, GRIS, ancre="end")
 
-# ------------- radiateurs : T_eau --R_rad--> T_int ; apports : source de flux
+# ------- radiateurs et apports : SOURCES DE FLUX sur T_int (puissances recues)
 Y_BUS = Y + 64
-X_RAD, X_APP = XI + 190, XI + 560
+X_RAD, X_APP = XI + 190, XI + 470
 fil([(XI + 28, Y + 28), (XI + 28, Y_BUS + 10), (X_APP, Y_BUS + 10)], CHAUD)
-point(X_RAD, Y_BUS + 10, CHAUD, 3.5)
-point(X_APP, Y_BUS + 10, CHAUD, 3.5)
-# radiateur : resistance (non lineaire) entre l'eau et l'air
-Y_EAU = Y_BUS + 150
-zigzag_v(X_RAD, Y_BUS + 10, Y_EAU - 6, CHAUD)
-point(X_RAD, Y_EAU)
-texte(X_RAD, Y_EAU + 28, "T_eau", 18, ROUGE)
-texte(X_RAD, Y_EAU + 44, "(EC, imposée)", 10, GRIS)
-texte(X_RAD + 18, Y_BUS + 60, "R_rad = ΔT_ln / Q_rad", 15, CHAUD, ancre="start",
-      gras=True)
-texte(X_RAD + 18, Y_BUS + 76, "Q_rad = Q_nom (ΔT_ln/ΔT_ln,nom)^n", 10, GRIS,
-      ancre="start", mono=True)
-texte(X_RAD + 18, Y_BUS + 90, "non linéaire (n ≈ 1,3) : résolue par le", 10,
-      GRIS, ancre="start")
-texte(X_RAD + 18, Y_BUS + 104, "nœud 997, Q_rad transmis par signal", 10,
-      SIGNAL, ancre="start")
-texte(X_RAD + 18, Y_BUS + 118, "C_rad (eau + acier) négligée", 10, GRIS,
+for x in (X_RAD, X_APP):
+    point(x, Y_BUS + 10, CHAUD, 3.5)
+    fil([(x, Y_BUS + 10), (x, Y_BUS + 30)], CHAUD)
+    source_flux(x, Y_BUS + 47, CHAUD)
+texte(X_RAD + 24, Y_BUS + 44, "Q_rad", 18, CHAUD, ancre="start", gras=True)
+texte(X_RAD + 24, Y_BUS + 60, "chauffage par radiateurs", 10, GRIS,
+      ancre="start")
+texte(X_RAD + 24, Y_BUS + 74, "puissance reçue par signal", 10, SIGNAL,
+      ancre="start")
+texte(X_APP + 24, Y_BUS + 44, "Q_apports", 16, CHAUD, ancre="start", gras=True)
+texte(X_APP + 24, Y_BUS + 60, "occupants, éclairage,", 10, GRIS, ancre="start")
+texte(X_APP + 24, Y_BUS + 74, "équipements (donnée)", 10, GRIS, ancre="start")
+
+# hors modele : le noeud 997 calcule Q_rad (radiateur a eau chaude ou
+# resistance electrique) et l'envoie au batiment
+RX, RY = X_RAD + 40, Y_BUS + 150
+add('<rect x="%s" y="%s" width="300" height="104" rx="8" fill="#fafafa" '
+    'stroke="%s" stroke-width="1.2" stroke-dasharray="6 4"/>'
+    % (RX - 20, RY - 24, GRIS_CL))
+texte(RX - 8, RY - 8, "nœud 997 — hors du modèle BuildingRC", 10.5, GRIS,
       ancre="start", italique=True)
-# radiateur dessine et circuit d'eau chaude
-RX, RY = X_RAD + 60, Y_EAU - 6
 add('<rect x="%s" y="%s" width="84" height="40" rx="4" fill="#ffffff" '
-    'stroke="%s" stroke-width="1.8"/>' % (RX, RY, CHAUD))
+    'stroke="%s" stroke-width="1.8"/>' % (RX, RY + 4, CHAUD))
 for k in range(6):
-    ligne(RX + 10 + 13 * k, RY + 6, RX + 10 + 13 * k, RY + 34, CHAUD, 2.4)
-ligne(RX + 136, RY + 10, RX + 87, RY + 10, ROUGE, 2, fleche="rouge")
-texte(RX + 140, RY + 14, "EC départ", 11, ROUGE, ancre="start")
-ligne(RX + 87, RY + 30, RX + 136, RY + 30, FROID, 2, fleche="froid")
-texte(RX + 140, RY + 34, "EC retour", 11, FROID, ancre="start")
-texte(RX + 42, RY + 64, "radiateurs (ou résistance électrique :", 10, GRIS)
-texte(RX + 42, RY + 78, "source de flux Q = P_élec ≤ P_nom)", 10, GRIS)
-# apports internes : source de flux sur la surface des sources (T_app),
-# reliee a l'air par R_apports = 1/(h_c A_app)
-Y_APP = Y_BUS + 130
-zigzag_v(X_APP, Y_BUS + 10, Y_APP - 6, CHAUD)
-point(X_APP, Y_APP, ROUGE, 5)
-texte(X_APP - 12, Y_APP + 5, "T_app", 15, ROUGE, ancre="end")
-texte(X_APP + 18, Y_BUS + 50, "R_apports", 15, CHAUD, ancre="start", gras=True)
-texte(X_APP + 18, Y_BUS + 66, "= 1/(h_c A_app)", 10, GRIS, ancre="start",
+    ligne(RX + 10 + 13 * k, RY + 10, RX + 10 + 13 * k, RY + 38, CHAUD, 2.4)
+ligne(RX + 136, RY + 14, RX + 87, RY + 14, ROUGE, 2, fleche="rouge")
+texte(RX + 140, RY + 18, "EC départ", 11, ROUGE, ancre="start")
+ligne(RX + 87, RY + 34, RX + 136, RY + 34, FROID, 2, fleche="froid")
+texte(RX + 140, RY + 38, "EC retour", 11, FROID, ancre="start")
+texte(RX, RY + 62, "Q_rad = Q_nom (ΔT_ln/ΔT_ln,nom)^n", 10, GRIS, ancre="start",
       mono=True)
-fil([(X_APP, Y_APP), (X_APP, Y_APP + 14)], CHAUD)
-source_flux(X_APP, Y_APP + 31, CHAUD)
-texte(X_APP + 24, Y_APP + 26, "Q_apports", 15, CHAUD, ancre="start", gras=True)
-texte(X_APP + 24, Y_APP + 42, "occupants, éclairage,", 10, GRIS, ancre="start")
-texte(X_APP + 24, Y_APP + 56, "équipements", 10, GRIS, ancre="start")
-texte(X_APP - 140, Y_APP + 96, "flux imposé : R_apports ne fixe que T_app,", 9.5,
-      GRIS, ancre="start", italique=True)
-texte(X_APP - 140, Y_APP + 109, "pas le bilan de la zone", 9.5, GRIS,
-      ancre="start", italique=True)
+texte(RX, RY + 76, "ou résistance électrique : Q_rad = P_élec", 10, GRIS,
+      ancre="start", mono=True)
+ligne(RX + 42, RY - 24, X_RAD, Y_BUS + 84, SIGNAL, 1.4, "4 3", "signal")
 
 # -------------------------------------------- CTA : dans la scene, hors modele
 add('<rect x="%s" y="%s" width="%s" height="190" rx="10" fill="#fafafa" '
@@ -326,15 +311,15 @@ lignes = [
     ("C_mur dT_mur/dt = (T_ext − T_mur)/R_mur_e − (T_mur − T_int)/R_mur_i",
      ENCRE),
     ("C_air dT_int/dt = (T_mur − T_int)/R_mur_i + (T_ext − T_int)/R_fenetre + "
-     "(T_sol − T_int)/R_sol + (T_soufflage − T_int)/R_air + (T_eau − T_int)/R_rad + Q_apports", ENCRE),
+     "(T_sol − T_int)/R_sol + (T_soufflage − T_int)/R_air + Q_rad + Q_apports", ENCRE),
     ("                  + (T_ext − T_int)/R_renouv      (facultatif, 0 par défaut)"
      "   ·   air neuf = air extrait + air d'infiltration", VERT),
     ("R_mur_e = 1/(h_ext A_mur) + e_mur/(2 λ_mur A_mur)  ·  R_mur_i = e_mur/(2 λ_mur A_mur) "
      "+ 1/(h_int A_mur)  ·  R_fenetre = 1/(U_fenetre A_fenetre)", GRIS),
     ("R_sol = R_sol,s + R_dalle = 1/(h_sol A_sol) + e_sol/(λ_sol A_sol)  ·  R_air = 1/(ṁ c_p)  ·  "
-     "R_rad = ΔT_ln/Q_rad  ·  R_apports = 1/(h_c A_app)", GRIS),
+     "Q_rad, Q_apports : puissances reçues (sources de flux)", GRIS),
     ("C_mur = ρ_mur c_p,mur A_mur e_mur  ·  C_air = ρ_air c_p,air V_air  ·  C_sol = ∞  ·  "
-     "C_fenetre = 0  ·  C_rad négligée", BLEU),
+     "C_fenetre = 0", BLEU),
 ]
 for i, (s, c) in enumerate(lignes):
     texte(46, Y_L + 24 + 24 * i, s, 11.3, c, ancre="start", mono=True)
