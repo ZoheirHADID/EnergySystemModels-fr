@@ -222,8 +222,27 @@ avec vanne réglante et puits.
 La référence
 ------------
 
-.. autoclass:: ThermodynamicCycles.Building.volume.VolumeBatiment
-   :members: pertes, besoin_chauffage, pas_de_temps, initialiser
+.. warning::
+
+   **Cette page décrit un modèle qui n'est plus dans la bibliothèque.**
+   ``Building.volume`` et ``ThermodynamicCycles.Building.volume`` ont été
+   retirés lors de la refonte de ``Building.BuildingRC`` : la classe
+   ``VolumeBatiment`` n'existe plus, et ``Building.zone`` non plus.
+
+   La partie physique de cette page (bilan d'une zone, renouvellement d'air,
+   double compte de l'air neuf évité, réseau d'enveloppe) reste juste et utile :
+   ces équations sont désormais **celles de** :doc:`buildingrc`. C'est la
+   référence de code ci-dessous qui n'a plus de cible.
+
+   Pour le code, voir :doc:`buildingrc`. Pour le **nœud** ``PyqtSimulator``
+   *Volume de bâtiment* (op 995), qui existe toujours, voir
+   :doc:`../gui_tools`.
+
+Ces quatre méthodes de ``VolumeBatiment`` — ``pertes``, ``besoin_chauffage``,
+``pas_de_temps`` et ``initialiser`` — n'ont plus de classe porteuse. Elles ont
+été fondues dans ``BuildingRC``, qui expose ``pertes``, ``besoin_chauffage``,
+``pas_de_temps`` et ``initialiser`` sous les mêmes noms (voir la table des
+méthodes de :doc:`buildingrc`).
 
 Voir aussi
 ----------

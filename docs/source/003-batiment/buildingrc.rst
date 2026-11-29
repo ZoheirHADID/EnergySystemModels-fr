@@ -3,6 +3,21 @@
 Modèle thermique de bâtiment — ``Building.BuildingRC``
 ======================================================
 
+.. figure:: ../images/schema_buildingrc_rc.svg
+   :alt: Schéma RC de BuildingRC — nœud d'air, paroi massive facultative,
+         enveloppe légère, renouvellement d'air et sol
+   :width: 100%
+   :align: center
+
+   Schéma RC du modèle. Le **nœud d'air** (``C_air``, température ``T``) est le
+   seul élément toujours présent. La **paroi massive** (``C_paroi``, ``T_p``)
+   apporte l'inertie, entre ``R_int`` côté zone et ``R_ext`` côté extérieur.
+   L'**enveloppe légère** (``UA``) et le **renouvellement d'air** relient la
+   zone à ``T_ext`` ; le **sol** à ``T_sol`` est une température imposée. Les
+   apports internes, la puissance injectée et le soufflage de CTA entrent dans
+   le nœud d'air.
+
+
 **Rôle.** C'est **le** modèle de thermique du bâtiment de la bibliothèque : une
 zone parfaitement mélangée, avec inertie de paroi facultative, renouvellement
 d'air, apports internes, soufflage de CTA et besoin de chauffage en régime
