@@ -98,49 +98,103 @@ tableau 2 (0,5455) est inexacte : les couches et les CTF donnent 0,5464.
 
 ## 4. Vivian et al. (2017)
 
+Chaque fichier météo reçoit l'instant solaire qui accorde le mieux **ses
+propres colonnes** (`ghi` et `dni·cos z + dhi`, à 1 W/m² près) : +60 min pour
+les fichiers IGDG (Palerme, Venise), +30 min pour les IWEC (Vienne, Helsinki).
+Ce critère n'utilise pas TRNSYS. Il a été ajouté après le premier calcul.
+
 ### 4.1 Écart absolu médian à TRNSYS
 
 | Bâtiment, grandeur | BuildingRC | 5R1C article | 7R2C article |
 |---|---|---|---|
 | pièce, besoin chauffage | 7,0 % | 8,1 % | 6,4 % |
-| appartement, besoin chauffage | 4,4 % | 4,6 % | 4,1 % |
+| appartement, besoin chauffage | 4,2 % | 4,6 % | 4,1 % |
 | pièce, pointe chauffage | 4,4 % | 6,3 % | 4,1 % |
 | appartement, pointe chauffage | 5,2 % | 4,2 % | 2,0 % |
-| pièce, pointe froid | 15,7 % | 20,0 % | 5,8 % |
-| appartement, pointe froid | 16,0 % | 13,2 % | 2,2 % |
-| pièce, besoin froid | **32,3 %** | 4,0 % | 3,5 % |
-| appartement, besoin froid | **28,3 %** | 3,8 % | 1,5 % |
+| pièce, pointe froid | 19,2 % | 20,0 % | 5,8 % |
+| appartement, pointe froid | **18,7 %** | 13,2 % | 2,2 % |
+| pièce, besoin froid | **31,1 %** | 4,0 % | 3,5 % |
+| appartement, besoin froid | **28,4 %** | 3,8 % | 1,5 % |
 
-**La comparaison avec les colonnes 5R1C et 7R2C n'est pas à armes égales** :
-les auteurs injectent dans ces deux modèles les gains solaires calculés par
-TRNSYS ; `BuildingRC` calcule les siens.
+La comparaison avec les colonnes 5R1C et 7R2C n'est pas à armes égales : les
+auteurs y injectent les gains solaires de TRNSYS, `BuildingRC` calcule les
+siens. La correction d'horodatage améliore les besoins et **dégrade la pointe
+de froid** d'environ 3 points.
 
 ### 4.2 Besoin de froid par ville (écart médian signé)
 
 | Palerme | Venise | Vienne | Helsinki |
 |---|---|---|---|
-| −2,4 % | −5,2 % | **−50,1 %** | **−59,1 %** |
+| +1,9 % | −2,1 % | **−50,1 %** | **−59,1 %** |
 
-**Écart non résolu.** Un fait le contraint : pour la pièce H2 ouest à Vienne,
-TRNSYS annonce 1 548 kWh de froid, plus que le solaire transmis par notre
-calcul sur la même saison (environ 1 420 kWh), sans apport interne ni
-ventilation. L'article ne publie pas ses gains solaires. Le même module solaire
-est dans l'étendue des huit logiciels BESTEST (§ 2.4), sur un autre climat :
-cela ne démontre pas l'origine de l'écart.
+L'accord à Palerme n'est pas exempt de compensations : pointe de froid à
++22 %.
 
-### 4.3 Hypothèses
+### 4.3 Enquête sur Vienne et Helsinki : écart NON RÉSOLU
+
+| Piste | Constat |
+|---|---|
+| fichiers météo incohérents | non : colonnes de rayonnement accordées à 1 W/m² |
+| horodatage | non : Vienne et Helsinki sont déjà au bon décalage |
+| modèle de ciel | non : isotrope, Hay-Davies et Perez diffèrent de 2 à 8 % en façade ; Perez ramène l'écart de −50 à −48 % (Vienne) et de −59 à −55 % (Helsinki) |
+| rayonnement vers le ciel | non : sans lui, −42 % et −53 % |
+| consigne de froid | à 22 °C au lieu de 26, il reste −16 % et −19 % |
+| **rayonnement diffus × 1,6** | ramène besoin de froid, pointe de froid et chauffage ensemble à moins de 8 % à Vienne et à Helsinki ; dégrade fortement Palerme et Venise |
+
+Le facteur sur le diffus est un **diagnostic**, jamais appliqué au modèle. Il
+revient à ajouter 36 à 42 % de rayonnement sur les façades.
+
+**Contrôle indépendant (PVGIS, moyennes satellitaires pluriannuelles)** :
+rapport façade / horizontale du 15/05 au 15/09.
+
+| Ville, façade | `SolarSystem` / PVGIS | avec diffus × 1,6 / PVGIS |
+|---|---|---|
+| Vienne sud | −2,8 % | +33,6 % |
+| Vienne ouest | −5,2 % | +32,7 % |
+| Helsinki sud | −4,8 % | +29,3 % |
+| Helsinki ouest | −12,7 % | +23,6 % |
+
+(Palerme et Venise : −0,6 à −0,8 % au sud, −9 à −12 % à l'ouest.)
+
+**Conclusion prudente** : le niveau de soleil nécessaire pour retrouver TRNSYS
+dans ces deux villes n'est pas soutenu par PVGIS. L'hypothèse la plus plausible
+est un traitement du rayonnement des fichiers IWEC différent dans la référence ;
+**elle n'est pas démontrée**. Pour trancher : les gains solaires horaires de
+TRNSYS, ou le même cas dans un autre simulateur détaillé (script préparé
+localement pour EnergyPlus, **non exécuté**).
+
+### 4.4 Hypothèses
 
 Absentes de l'article et fixées avant le premier calcul : consignes 20 et
 26 °C, albédo 0,2, échange radiatif intérieur 5 W/m²K, 9 % du solaire vers
 l'air, apports 50 % radiatifs, angle `pvlib physical`. Aucune n'a été ajustée.
-L'albédo agit fortement sur le froid (albédo nul : −53 %). La densité imprimée
-de la fibre de bois du mur L2 contredit la masse surfacique annoncée ; son effet
-est négligeable ici.
+L'albédo agit fortement sur le froid (albédo nul : environ −53 %, mesuré avant
+la correction d'horodatage).
 
 **Choix pris après le premier calcul** : les pointes excluent les 24 premières
-heures de chaque saison. Les pointes brutes tombaient au premier pas, quand la
-consigne idéale rattrape en une heure la dérive de l'intersaison (appartement à
-Helsinki : +48 % brut, +1,5 % hors relance en chauffage).
+heures de chaque saison (relance de la consigne idéale ; les valeurs brutes
+restent calculées).
+
+---
+
+## 4 bis. Le module solaire et le photovoltaïque
+
+| Contrôle | Résultat |
+|---|---|
+| rayonnement incident BESTEST, 4 façades | dans l'étendue des 8 logiciels |
+| horizontale BESTEST | environ 1 % au-dessus |
+| BESTEST avec ciel de Perez (option) | 16 / 16 dans l'intervalle |
+| plan à 35° sud, 4 sites, contre PVGIS : irradiation | −4,2 à −0,2 % |
+| idem : énergie en **courant continu** | −3,9 à −0,1 % |
+| idem : énergie après onduleur | −11,9 à −7,2 % (PVGIS calculé sans pertes système) |
+
+À Paris, la perte continu vers alternatif de 8,3 % vient presque entièrement de
+la conversion (7,9 %) : le couple module/onduleur **par défaut** donne un ratio
+DC/AC de 0,64 (une seule chaîne de 11 modules), l'onduleur travaille donc à
+faible charge. Choisir l'onduleur adapté à l'installation.
+
+PVGIS est un autre **modèle**, alimenté par satellite : ce n'est pas une
+validation contre une production mesurée.
 
 ---
 
@@ -171,9 +225,7 @@ demandent la météo sont ignorés sans les fichiers (`ESM_METEO_EPW` ou
 
 ## 7. Reste à faire
 
-1. Gains solaires horaires de TRNSYS (auprès des auteurs de Vivian) ou
-   reconstitution du cas sous TRNSYS ou EnergyPlus, pour le froid à Vienne et
-   Helsinki.
+1. Froid à Vienne et Helsinki : voir § 4.3.
 2. Masques géométriques (610, 630, 910, 930), consigne horaire (640, 940),
    ventilation variable (650, 950).
 3. Étendre `besoin_chauffage` et `pas_de_temps` à l'enveloppe orientée.
