@@ -279,13 +279,24 @@ ligne(RX + 87, RY + 30, RX + 136, RY + 30, FROID, 2, fleche="froid")
 texte(RX + 140, RY + 34, "EC retour", 11, FROID, ancre="start")
 texte(RX + 42, RY + 64, "radiateurs (ou résistance électrique :", 10, GRIS)
 texte(RX + 42, RY + 78, "source de flux Q = P_élec ≤ P_nom)", 10, GRIS)
-# apports internes : chaleur produite dans la zone -> source de flux
-fil([(X_APP, Y_BUS + 10), (X_APP, Y_BUS + 30)], CHAUD)
-source_flux(X_APP, Y_BUS + 47, CHAUD)
-texte(X_APP + 24, Y_BUS + 44, "Q_apports", 16, CHAUD, ancre="start", gras=True)
-texte(X_APP + 24, Y_BUS + 62, "chaleur produite", 10, GRIS, ancre="start")
-texte(X_APP + 24, Y_BUS + 76, "dans la zone : source", 10, GRIS, ancre="start")
-texte(X_APP + 24, Y_BUS + 90, "de flux, sans résistance", 10, GRIS, ancre="start")
+# apports internes : source de flux sur la surface des sources (T_app),
+# reliee a l'air par R_apports = 1/(h_c A_app)
+Y_APP = Y_BUS + 130
+zigzag_v(X_APP, Y_BUS + 10, Y_APP - 6, CHAUD)
+point(X_APP, Y_APP, ROUGE, 5)
+texte(X_APP - 12, Y_APP + 5, "T_app", 15, ROUGE, ancre="end")
+texte(X_APP + 18, Y_BUS + 50, "R_apports", 15, CHAUD, ancre="start", gras=True)
+texte(X_APP + 18, Y_BUS + 66, "= 1/(h_c A_app)", 10, GRIS, ancre="start",
+      mono=True)
+fil([(X_APP, Y_APP), (X_APP, Y_APP + 14)], CHAUD)
+source_flux(X_APP, Y_APP + 31, CHAUD)
+texte(X_APP + 24, Y_APP + 26, "Q_apports", 15, CHAUD, ancre="start", gras=True)
+texte(X_APP + 24, Y_APP + 42, "occupants, éclairage,", 10, GRIS, ancre="start")
+texte(X_APP + 24, Y_APP + 56, "équipements", 10, GRIS, ancre="start")
+texte(X_APP - 140, Y_APP + 96, "flux imposé : R_apports ne fixe que T_app,", 9.5,
+      GRIS, ancre="start", italique=True)
+texte(X_APP - 140, Y_APP + 109, "pas le bilan de la zone", 9.5, GRIS,
+      ancre="start", italique=True)
 
 # -------------------------------------------- CTA : dans la scene, hors modele
 add('<rect x="%s" y="%s" width="%s" height="190" rx="10" fill="#fafafa" '
@@ -308,8 +319,8 @@ ligne(XI, YC + 38, XI, Y_SOUF + 12, AIR, 1.8, fleche="air")
 texte(XI + 10, YC + 6, "T_soufflage, ṁ", 11.5, AIR, ancre="start", mono=True)
 
 # ------------------------------------------------------- equations et legende
-Y_L = H - 150
-add('<rect x="30" y="%s" width="%s" height="136" rx="8" fill="#f7f9fb" '
+Y_L = H - 176
+add('<rect x="30" y="%s" width="%s" height="162" rx="8" fill="#f7f9fb" '
     'stroke="%s" stroke-width="1"/>' % (Y_L, W - 60, GRIS_CL))
 lignes = [
     ("C_mur dT_mur/dt = (T_ext − T_mur)/R_mur_e − (T_mur − T_int)/R_mur_i",
@@ -320,8 +331,10 @@ lignes = [
      "   ·   air neuf = air extrait + air d'infiltration", VERT),
     ("R_mur_e = 1/(h_ext A_mur) + e_mur/(2 λ_mur A_mur)  ·  R_mur_i = e_mur/(2 λ_mur A_mur) "
      "+ 1/(h_int A_mur)  ·  R_fenetre = 1/(U_fenetre A_fenetre)", GRIS),
-    ("R_sol = R_sol,s + R_dalle = 1/(h_sol A_sol) + e_sol/(λ_sol A_sol)  ·  R_air = 1/(ṁ c_p)  ·  R_rad = ΔT_ln/Q_rad  ·  "
-     "C_mur = ρ_mur c_p,mur A_mur e_mur  ·  C_air = ρ_air c_p,air V_air", GRIS),
+    ("R_sol = R_sol,s + R_dalle = 1/(h_sol A_sol) + e_sol/(λ_sol A_sol)  ·  R_air = 1/(ṁ c_p)  ·  "
+     "R_rad = ΔT_ln/Q_rad  ·  R_apports = 1/(h_c A_app)", GRIS),
+    ("C_mur = ρ_mur c_p,mur A_mur e_mur  ·  C_air = ρ_air c_p,air V_air  ·  C_sol = ∞  ·  "
+     "C_fenetre = 0  ·  C_rad négligée", BLEU),
 ]
 for i, (s, c) in enumerate(lignes):
     texte(46, Y_L + 24 + 24 * i, s, 11.3, c, ancre="start", mono=True)

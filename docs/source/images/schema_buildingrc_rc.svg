@@ -107,17 +107,23 @@
 <text x="990" y="432" fill="#2670a8" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11">EC retour</text>
 <text x="892" y="462" fill="#6b7280" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10">radiateurs (ou résistance électrique :</text>
 <text x="892" y="476" fill="#6b7280" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10">source de flux Q = P_élec ≤ P_nom)</text>
-<polyline points="1160,264 1160,284" fill="none" stroke="#c2410c" stroke-width="1.6"/>
-<circle cx="1160" cy="301" r="17" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
-<line x1="1160" y1="310" x2="1160" y2="293" stroke="#c2410c" stroke-width="2.2" marker-end="url(#m_chaud)"/>
-<line x1="1160" y1="318" x2="1160" y2="335" stroke="#c2410c" stroke-width="1.6"/>
-<line x1="1148" y1="335" x2="1172" y2="335" stroke="#1f2933" stroke-width="1.6"/>
-<line x1="1152" y1="339" x2="1168" y2="339" stroke="#1f2933" stroke-width="1.6"/>
-<line x1="1156" y1="343" x2="1164" y2="343" stroke="#1f2933" stroke-width="1.6"/>
-<text x="1184" y="298" fill="#c2410c" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="16" font-weight="600">Q_apports</text>
-<text x="1184" y="316" fill="#6b7280" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10">chaleur produite</text>
-<text x="1184" y="330" fill="#6b7280" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10">dans la zone : source</text>
-<text x="1184" y="344" fill="#6b7280" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10">de flux, sans résistance</text>
+<polyline points="1160,264 1160,281.1 1151,286.08750000000003 1169,296.0625 1151,306.0375 1169,316.0125 1151,325.9875 1169,335.9625 1151,345.9375 1169,355.91249999999997 1160,360.9 1160,378" fill="none" stroke="#c2410c" stroke-width="1.6"/>
+<circle cx="1160" cy="384" r="5" fill="#d62828"/>
+<text x="1148" y="389" fill="#d62828" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15">T_app</text>
+<text x="1178" y="304" fill="#c2410c" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="600">R_apports</text>
+<text x="1178" y="320" fill="#6b7280" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="10">= 1/(h_c A_app)</text>
+<polyline points="1160,384 1160,398" fill="none" stroke="#c2410c" stroke-width="1.6"/>
+<circle cx="1160" cy="415" r="17" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<line x1="1160" y1="424" x2="1160" y2="407" stroke="#c2410c" stroke-width="2.2" marker-end="url(#m_chaud)"/>
+<line x1="1160" y1="432" x2="1160" y2="449" stroke="#c2410c" stroke-width="1.6"/>
+<line x1="1148" y1="449" x2="1172" y2="449" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="1152" y1="453" x2="1168" y2="453" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="1156" y1="457" x2="1164" y2="457" stroke="#1f2933" stroke-width="1.6"/>
+<text x="1184" y="410" fill="#c2410c" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="600">Q_apports</text>
+<text x="1184" y="426" fill="#6b7280" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10">occupants, éclairage,</text>
+<text x="1184" y="440" fill="#6b7280" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10">équipements</text>
+<text x="1020" y="480" fill="#6b7280" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-style="italic">flux imposé : R_apports ne fixe que T_app,</text>
+<text x="1020" y="493" fill="#6b7280" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-style="italic">pas le bilan de la zone</text>
 <rect x="150" y="504" width="570" height="190" rx="10" fill="#fafafa" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="6 4"/>
 <text x="164" y="524" fill="#6b7280" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-style="italic">CTA : dans la scène PyqtSimulator, hors du modèle BuildingRC</text>
 <rect x="310" y="530" width="140" height="80" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.4"/>
@@ -135,10 +141,11 @@
 <text x="600" y="670" fill="#d62828" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12">EC (batterie chaude)</text>
 <line x1="600" y1="528" x2="600" y2="464" stroke="#1f8fbf" stroke-width="1.8" marker-end="url(#m_air)"/>
 <text x="610" y="496" fill="#1f8fbf" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="11.5">T_soufflage, ṁ</text>
-<rect x="30" y="750" width="1240" height="136" rx="8" fill="#f7f9fb" stroke="#9ca3af" stroke-width="1"/>
-<text x="46" y="774" fill="#1f2933" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="11.3">C_mur dT_mur/dt = (T_ext − T_mur)/R_mur_e − (T_mur − T_int)/R_mur_i</text>
-<text x="46" y="798" fill="#1f2933" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="11.3">C_air dT_int/dt = (T_mur − T_int)/R_mur_i + (T_ext − T_int)/R_fenetre + (T_sol − T_int)/R_sol + (T_soufflage − T_int)/R_air + (T_eau − T_int)/R_rad + Q_apports</text>
-<text x="46" y="822" fill="#2f7d4f" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="11.3">                  + (T_ext − T_int)/R_renouv      (facultatif, 0 par défaut)   ·   air neuf = air extrait + air d'infiltration</text>
-<text x="46" y="846" fill="#6b7280" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="11.3">R_mur_e = 1/(h_ext A_mur) + e_mur/(2 λ_mur A_mur)  ·  R_mur_i = e_mur/(2 λ_mur A_mur) + 1/(h_int A_mur)  ·  R_fenetre = 1/(U_fenetre A_fenetre)</text>
-<text x="46" y="870" fill="#6b7280" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="11.3">R_sol = R_sol,s + R_dalle = 1/(h_sol A_sol) + e_sol/(λ_sol A_sol)  ·  R_air = 1/(ṁ c_p)  ·  R_rad = ΔT_ln/Q_rad  ·  C_mur = ρ_mur c_p,mur A_mur e_mur  ·  C_air = ρ_air c_p,air V_air</text>
+<rect x="30" y="724" width="1240" height="162" rx="8" fill="#f7f9fb" stroke="#9ca3af" stroke-width="1"/>
+<text x="46" y="748" fill="#1f2933" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="11.3">C_mur dT_mur/dt = (T_ext − T_mur)/R_mur_e − (T_mur − T_int)/R_mur_i</text>
+<text x="46" y="772" fill="#1f2933" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="11.3">C_air dT_int/dt = (T_mur − T_int)/R_mur_i + (T_ext − T_int)/R_fenetre + (T_sol − T_int)/R_sol + (T_soufflage − T_int)/R_air + (T_eau − T_int)/R_rad + Q_apports</text>
+<text x="46" y="796" fill="#2f7d4f" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="11.3">                  + (T_ext − T_int)/R_renouv      (facultatif, 0 par défaut)   ·   air neuf = air extrait + air d'infiltration</text>
+<text x="46" y="820" fill="#6b7280" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="11.3">R_mur_e = 1/(h_ext A_mur) + e_mur/(2 λ_mur A_mur)  ·  R_mur_i = e_mur/(2 λ_mur A_mur) + 1/(h_int A_mur)  ·  R_fenetre = 1/(U_fenetre A_fenetre)</text>
+<text x="46" y="844" fill="#6b7280" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="11.3">R_sol = R_sol,s + R_dalle = 1/(h_sol A_sol) + e_sol/(λ_sol A_sol)  ·  R_air = 1/(ṁ c_p)  ·  R_rad = ΔT_ln/Q_rad  ·  R_apports = 1/(h_c A_app)</text>
+<text x="46" y="868" fill="#1d4ed8" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="11.3">C_mur = ρ_mur c_p,mur A_mur e_mur  ·  C_air = ρ_air c_p,air V_air  ·  C_sol = ∞  ·  C_fenetre = 0  ·  C_rad négligée</text>
 </svg>

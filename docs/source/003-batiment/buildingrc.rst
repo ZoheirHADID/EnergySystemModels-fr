@@ -19,7 +19,9 @@ Modèle thermique de bâtiment — ``Building.BuildingRC``
    branche pour l'entrée (port 0) et la sortie (air extrait) de l'air ; aux
    **radiateurs** par ``R_rad = ΔT_ln / Q_rad`` depuis l'eau chaude
    ``T_eau`` (non linéaire, résolue par le nœud 997, puissance transmise par
-   signal). Les **apports internes** sont une source de flux. La CTA
+   signal) ; aux **apports internes** par ``R_apports = 1/(h_c A_app)``
+   depuis la surface des sources ``T_app`` (flux imposé : elle ne change pas
+   le bilan de la zone). La CTA
    (double flux, batterie chaude) appartient à la scène, pas au modèle.
 
 
@@ -149,6 +151,15 @@ Résistances
        (eau + acier) négligée. Pour une **résistance électrique**, pas de
        résistance : source de flux :math:`P_{élec} \le P_{nom}`.
      - nœud 997, ``Building.emetteur.RadiateurEauChaude``
+   * - :math:`R_{apports}`
+     - :math:`\dfrac{1}{h_c\,A_{app}}`
+     - Entre la surface des sources d'apports internes (:math:`T_{app}` :
+       occupants, éclairage, équipements) et l'air intérieur.
+       :math:`h_c` : échange superficiel (W/m²·K) ; :math:`A_{app}` : surface
+       d'échange des sources (m²). Les apports sont un **flux imposé** : en
+       série avec lui, :math:`R_{apports}` ne fixe que :math:`T_{app}`, pas le
+       bilan de la zone — d'où l'absence de paramètre dans le modèle.
+     - ``apports_internes_W`` (flux)
    * - :math:`R_{renouv}` *(facultative)*
      - :math:`\dfrac{1}{\dot m_{ext}\,c_p}`
      - Air extérieur entrant **hors du port** à :math:`T_{ext}`, nul par
