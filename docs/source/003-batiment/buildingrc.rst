@@ -4,22 +4,23 @@ Modèle thermique de bâtiment — ``Building.BuildingRC``
 ======================================================
 
 .. figure:: ../images/schema_buildingrc_rc.svg
-   :alt: Schéma électrique équivalent de BuildingRC — nœud d'air C_air, paroi
-         massive C_paroi entre R_ext et R_int, enveloppe légère R_env,
-         renouvellement R_renouv, sol R_sol, soufflage R_souff, apports et
-         chauffage
+   :alt: BuildingRC — (a) la zone, ses ports fluides d'air neuf et d'air
+         extrait, ses signaux ; (b) le réseau R-C équivalent
    :width: 100%
    :align: center
 
-   Schéma électrique équivalent du modèle (température ↔ tension, flux ↔
-   courant). Deux **capacités**, reliées à la référence : l'air ``C_air``
-   (nœud ``T``, toujours présent) et la paroi massive ``C_paroi`` (nœud
-   ``T_p``, facultative), placée entre ``R_ext`` côté extérieur et ``R_int``
-   côté zone. Le nœud d'air est relié à ``T_ext`` par l'enveloppe légère
-   ``R_env = 1/UA`` et par le renouvellement ``R_renouv = 1/(ṁ_ext c_p)`` ;
-   au sol par ``R_sol`` ; à l'air soufflé par la CTA par
-   ``R_souff = 1/(ṁ_souff c_p)``. Les apports internes et le chauffage
-   (appoint reçu par signal) sont des sources de flux.
+   **(a)** La zone telle que la représente le nœud *Volume de bâtiment*
+   (op 995) : paroi massive, enveloppe légère, sol, air intérieur. Le modèle
+   ne contient **pas de CTA** : il a un **port d'entrée** d'air neuf et un
+   **port de sortie** d'air extrait (à la température de zone), que la scène
+   relie à une CTA (air neuf, récupération de chaleur sur l'air extrait). Le
+   chauffage par terminaux (résistance électrique, radiateur à eau chaude)
+   arrive **par signal** d'un nœud de chauffage. **(b)** Le réseau R-C :
+   deux capacités reliées à la référence, ``C_air`` (nœud ``T``) et
+   ``C_paroi`` (nœud ``T_p``, facultative) entre ``R_ext`` et ``R_int`` ;
+   ``R_env = 1/UA`` et ``R_renouv = 1/(ṁ_ext c_p)`` vers ``T_ext`` ;
+   ``R_sol`` vers ``T_sol`` ; la branche des ports fluides
+   ``ṁ_souff c_p (T_souff − T)`` ; apports et chauffage en sources de flux.
 
 
 **Rôle.** C'est **le** modèle de thermique du bâtiment de la bibliothèque : une
