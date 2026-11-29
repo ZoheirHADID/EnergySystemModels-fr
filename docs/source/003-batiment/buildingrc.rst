@@ -566,7 +566,7 @@ couvert, n'apporte plus rien à :math:`T_{ext}`. Avec 1 200 m³/h soufflés à
 .. math::
 
    \dot Q = 45 \times 25
-      + \underbrace{\rho(22\,°C)\,\tfrac{1200}{3600}\,1005\,(20 - 22)}_{-801{,}6\ \mathrm{W}}
+      + \underbrace{\rho(22\,^{\circ}\mathrm{C})\,\tfrac{1200}{3600}\,1005\,(20 - 22)}_{-801{,}6\ \mathrm{W}}
       - 500 = -176{,}6\ \mathrm{W}
 
 La CTA suffit (besoin négatif : le chauffage s'arrête). Avant le 2026-11-29,
