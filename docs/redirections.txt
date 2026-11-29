@@ -1,2 +1,0 @@
-page	redirect
-003-batiment/volume_batiment.html	/003-batiment/bilan_zone.html
