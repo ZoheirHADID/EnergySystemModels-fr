@@ -23,23 +23,17 @@ zone parfaitement mélangée, avec inertie de paroi facultative, renouvellement
 d'air, apports internes, soufflage de CTA et besoin de chauffage en régime
 établi.
 
-.. admonition:: Un seul moteur depuis le 2026-11-29
+.. admonition:: Le modèle de thermique du bâtiment
    :class: note
 
-   La bibliothèque portait **deux** modèles de la même zone, qui savaient chacun
-   ce que l'autre ignorait :
+   `BuildingRC` réunit dans **une seule classe** tout ce que demande un bilan
+   de zone : l'inertie d'une paroi massive, une enveloppe légère sans masse, le
+   renouvellement d'air, les apports internes, le soufflage d'une CTA et le
+   besoin de chauffage en régime établi. Chaque terme est facultatif sauf le
+   nœud d'air.
 
-   * ``AHU.Building.BuildingRC`` — un RC à deux capacités (air + mur massif),
-     donc l'**inertie** du bâti et un thermostat, mais ni apports internes, ni
-     renouvellement d'air, ni besoin en régime établi ;
-   * ``ThermodynamicCycles.Building.volume.VolumeBatiment`` — une zone à **une**
-     capacité (air seul), avec renouvellement, apports et besoin à la consigne,
-     mais **sans inertie des parois**.
-
-   Ils sont désormais **fusionnés** dans ``Building.BuildingRC.BuildingRC``. Quand
-   les deux divergeaient, c'est le choix de l'ancien ``BuildingRC`` qui
-   l'emporte. Les deux anciennes classes subsistent comme **façades** de ce
-   moteur et rendent leurs anciens résultats au bit près.
+   Les résultats de l'API historique `Object` sont rendus **au bit près** :
+   les changements de structure n'ont pas déplacé une décimale.
 
 
 **Structure RC.** Un nœud d'**air** (toujours présent) et, si on la fournit, une
@@ -468,30 +462,17 @@ Sortie réelle :
 
 .. note::
 
-   **Anciens chemins d'import — ce qui reste, ce qui a disparu.**
+   L'ancien emplacement `AHU.Building.BuildingRC` reste valable : c'est un
+   **alias**, le même objet et non une copie. Le chemin à utiliser est
+   `Building.BuildingRC`.
 
-   Fonctionne encore, en **alias** (même objet, pas une copie) :
-
-   * ``from AHU.Building.BuildingRC import Object`` — l'ancien emplacement.
-
-   **Supprimés** (vérifié par import, pas supposé) :
-
-   * ``Building.volume`` et ``ThermodynamicCycles.Building.volume``
-     (``VolumeBatiment``) — le bilan de zone est passé dans ``BuildingRC`` ;
-   * ``Building.zone`` (``ZoneThermique``) — nom de la première version de la
-     fusion, jamais publié comme API stable.
-
-   Le chemin à utiliser est ``Building.BuildingRC``. Les résultats de l'API
-   ``Object`` sont **inchangés au bit près** : la fusion n'a pas déplacé une
-   seule décimale de vos anciens calculs.
 
 
 .. seealso::
 
-   :doc:`volume_batiment` — ``VolumeBatiment`` et le nœud ``PyqtSimulator``
-   *Volume de bâtiment*, qui expose des **ports d'air**. Depuis la fusion, c'est
-   une **façade** de ``BuildingRC`` : mêmes équations, mais une API d'attributs
-   et, dans le simulateur, une entrée d'air neuf et une sortie d'air extrait.
+   :doc:`volume_batiment` — le bilan de zone pas à pas, et le nœud
+   ``PyqtSimulator`` *Volume de bâtiment*, qui expose des **ports d'air**
+   (entrée d'air neuf, sortie d'air extrait).
 
    :doc:`../008-meteo/index` — ``Building.meteo.TemperatureExterieure``, l'année
    horaire synthétique qui fournit ``T_ext`` au pas horaire.

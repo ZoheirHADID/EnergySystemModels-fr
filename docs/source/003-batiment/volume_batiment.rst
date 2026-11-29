@@ -1,30 +1,23 @@
 .. _volume_batiment:
 
-Volume de bâtiment — bilan thermique dynamique d'une zone
-=========================================================
+Bilan thermique d'une zone
+==========================
 
-La classe ``VolumeBatiment`` **n'existe plus**. Le bilan de zone qu'elle
-calculait — besoin de chauffage, renouvellement d'air, inertie, soufflage de
-CTA — est désormais assuré par :doc:`buildingrc`, dans le module
-``Building.BuildingRC``.
+Un bâtiment, non : une **zone**, parfaitement mélangée, avec son enveloppe, son
+renouvellement d'air et ses apports. La question traitée ici est la plus
+élémentaire de toute l'efficacité énergétique : **combien d'énergie faut-il
+injecter pour tenir une consigne ?** Les autres chapitres savent calculer une
+chaudière, une CTA ou un échangeur ; ce bilan est ce qui leur dit quelle
+puissance demander.
 
-.. admonition:: Où aller selon la question
+.. admonition:: Par où commencer
    :class: tip
 
-   * **Le code** : :doc:`buildingrc` — ``BuildingRC``, ``ParoiMassive``, ``Sol``.
-   * **Les équations** : elles sont sur cette page et restent justes ; elle
-     décrit ce que ``VolumeBatiment`` calculait et que ``BuildingRC`` calcule
-     maintenant.
-   * **Le nœud PyqtSimulator** *Volume de bâtiment* (op 995) : il existe
-     toujours, avec ses **ports d'air** neuf et extrait — voir
-     :ref:`volume_batiment_noeud` ci-dessous.
-
-   Ce qui a changé en 2026-11-29 : ``BuildingRC`` (inertie, thermostat) et
-   ``VolumeBatiment`` (renouvellement, apports, besoin) ont été **fusionnés**
-   en un seul moteur. Les anciens chemins ``Building.volume``,
-   ``ThermodynamicCycles.Building.volume`` et ``Building.zone`` sont
-   **supprimés** — seuls ``Building.BuildingRC`` et l'alias
-   ``AHU.Building.BuildingRC`` subsistent.
+   * **Les équations et le raisonnement** : cette page.
+   * **Le code** : :doc:`buildingrc` — la classe ``BuildingRC`` et ses
+     satellites ``ParoiMassive``, ``Sol``.
+   * **Le nœud PyqtSimulator** *Volume de bâtiment* (op 995), avec ses **ports
+     d'air** neuf et extrait : :ref:`volume_batiment_noeud` ci-dessous.
 
 Le bilan
 --------
@@ -44,9 +37,10 @@ justifie de les séparer :
 * le **renouvellement d'air** échange selon :math:`\dot m\,c_p\,(T - T_{ext})`,
   avec la masse volumique de l'air **extérieur** (c'est cet air-là qui entre).
 
-Les deux sont calculés par les éléments du :doc:`../001-heat_transfer/reseau_thermique` — une
-``Resistance`` de ``1/UA`` pour l'enveloppe, un ``Convection`` de conductance
-réseau thermique, si on les branche ; le volume ne le traite pas lui-même.
+Les deux sont calculés par les éléments du :doc:`../001-heat_transfer/reseau_thermique`
+— une ``Resistance`` de ``1/UA`` pour l'enveloppe, un ``Convection`` de
+conductance :math:`\dot m\,c_p` pour le renouvellement — si on les branche ; le
+volume ne le traite pas lui-même.
 
 
 Premier calcul : le besoin d'un bureau
@@ -68,6 +62,7 @@ renouvellement, 500 W d'apports internes, par −5 °C dehors et 20 °C de consi
 
    v.initialiser()                 # la zone part a sa consigne
    besoin = v.besoin_chauffage()   # W — remplit aussi pertes_enveloppe_W etc.
+
 
    print(f"Capacite       : {v.capacite_J_K / 1e3:.0f} kJ/K")
    print(f"Enveloppe      : {v.pertes_enveloppe_W:.1f} W")
@@ -161,9 +156,11 @@ tient une relance, et pas seulement un régime permanent.
 
 .. code-block:: python
 
-   v2 = VolumeBatiment(volume_m3=300.0, t_ext_C=-5.0, ua_enveloppe_W_K=45.0,
-                       debit_renouv_m3h=150.0, t_consigne_C=20.0,
-                       apports_internes_W=500.0)
+   from Building.BuildingRC import BuildingRC
+
+   v2 = BuildingRC(volume_m3=300.0, t_ext_C=-5.0, ua_enveloppe_W_K=45.0,
+                   debit_renouv_m3h=150.0, t_consigne_C=20.0,
+                   apports_internes_W=500.0)
    v2.initialiser(10.0)                    # la zone part a 10 °C
    for _ in range(3):
        t = v2.pas_de_temps(600.0, 2004.0)  # 10 min a 2 004 W
@@ -171,13 +168,14 @@ tient une relance, et pas seulement un régime permanent.
 
 .. code-block:: text
 
-   11.66 °C
-   13.04 °C
-   14.19 °C
+   11.59 °C
+   12.92 °C
+   14.05 °C
 
 L'intégration est **explicite**. Au-delà d'un quart de la constante de temps
 :math:`\tau = C / (UA + \dot m c_p)` — ici une dizaine de secondes —, le modèle
-le signale au lieu de rendre un résultat instable.
+le signale au lieu de rendre un résultat instable. En pratique, laisser
+``sous_pas_s="auto"`` : le pas est alors découpé de lui-même.
 
 Hypothèses et limites
 ---------------------
@@ -189,11 +187,11 @@ de hauteur, la température réelle n'est pas uniforme. Le modèle convient au
 dimensionnement de puissance et à la régulation, pas à l'étude du confort en
 stratification.
 
-**Inertie des parois absente de la capacité.** :math:`C` ne contient que l'air.
-Pour compter l'inertie d'un mur, ``CompositeWall.activer_inertie()`` la calcule
-(``C = A Σ ρc_p·e``), mais **demande les capacités volumiques** des matériaux à
-l'appelant : la bibliothèque ne les fournit pas et ne les devine pas, pour la
-même raison que les conductivités — leurs sources ne sont pas détenues.
+**Une seule capacité par paroi.** ``ParoiMassive`` résume la diffusion dans
+l'épaisseur en un nœud, ce qui suffit pour la réponse journalière d'un mur
+homogène — pas pour un mur multicouche isolé par l'intérieur. Sans paroi, ``C``
+ne contient que l'air.
+
 
 **Renouvellement forfaitaire.** Le débit d'air neuf est une donnée, pas une
 conséquence d'un pilotage par la qualité d'air (sonde CO₂, occupation).
@@ -242,36 +240,15 @@ avec vanne réglante et puits.
    fermée demande un **capteur** de température de départ piqué en sortie de
    vanne, relié à l'entrée ``measurement`` du PID.
 
-La référence
-------------
+Aller plus loin
+---------------
 
-.. warning::
-
-   **Cette page décrit un modèle qui n'est plus dans la bibliothèque.**
-   ``Building.volume`` et ``ThermodynamicCycles.Building.volume`` ont été
-   retirés lors de la refonte de ``Building.BuildingRC`` : la classe
-   ``VolumeBatiment`` n'existe plus, et ``Building.zone`` non plus.
-
-   La partie physique de cette page (bilan d'une zone, renouvellement d'air,
-   double compte de l'air neuf évité, réseau d'enveloppe) reste juste et utile :
-   ces équations sont désormais **celles de** :doc:`buildingrc`. C'est la
-   référence de code ci-dessous qui n'a plus de cible.
-
-   Pour le code, voir :doc:`buildingrc`. Pour le **nœud** ``PyqtSimulator``
-   *Volume de bâtiment* (op 995), qui existe toujours, voir
-   :doc:`../gui_tools`.
-
-Ces quatre méthodes de ``VolumeBatiment`` — ``pertes``, ``besoin_chauffage``,
-``pas_de_temps`` et ``initialiser`` — n'ont plus de classe porteuse. Elles ont
-été fondues dans ``BuildingRC``, qui expose ``pertes``, ``besoin_chauffage``,
-``pas_de_temps`` et ``initialiser`` sous les mêmes noms (voir la table des
-méthodes de :doc:`buildingrc`).
-
-Voir aussi
-----------
-
-* :doc:`../001-heat_transfer/reseau_thermique` — les éléments de résistance que le volume emploie
-* :doc:`../001-heat_transfer/composite_wall_heat_transfer` — la paroi, et son option d'inertie
-* :doc:`../003-ahu_modules/index` — la CTA qui souffle dans la zone
-
-réseau thermique, si on les branche ; le volume ne le traite pas lui-même.
+* :doc:`buildingrc` — la classe ``BuildingRC`` : toutes les méthodes, les
+  attributs de résultat, l'API historique ``Object``.
+* :doc:`../001-heat_transfer/reseau_thermique` — les éléments de résistance que
+  le volume emploie.
+* :doc:`../001-heat_transfer/composite_wall_heat_transfer` — la paroi, et son
+  option d'inertie.
+* :doc:`../003-ahu_modules/index` — la CTA qui souffle dans la zone.
+* :doc:`../008-meteo/index` — l'année horaire de température extérieure, pour
+  passer au besoin annuel.

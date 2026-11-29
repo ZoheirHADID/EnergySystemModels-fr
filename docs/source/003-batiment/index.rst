@@ -3,8 +3,8 @@
 Bâtiment
 ========
 
-Modèles thermiques de bâtiment. Depuis le 2026-11-29, la bibliothèque n'a plus
-qu'**un seul moteur** — ``BuildingRC`` — dont ``VolumeBatiment`` est une façade.
+Modèles thermiques de bâtiment : le moteur ``BuildingRC``, et le bilan de zone
+qu'il calcule.
 
 .. toctree::
    :maxdepth: 3
@@ -13,8 +13,7 @@ qu'**un seul moteur** — ``BuildingRC`` — dont ``VolumeBatiment`` est une fa�
    buildingrc
    volume_batiment
 
-Les deux pages ne documentent donc pas deux physiques concurrentes, mais deux
-**entrées** dans le même moteur :
+Les deux pages sont complémentaires :
 
 .. list-table::
    :header-rows: 1
@@ -29,17 +28,13 @@ Les deux pages ne documentent donc pas deux physiques concurrentes, mais deux
        simulation annuelle
    * - :doc:`volume_batiment`
      - Le bilan de zone et le nœud ``PyqtSimulator`` op 995
-     - API simple par attributs, ou **ports d'air** neuf / extrait dans une scène
+     - Poser le raisonnement, ou câbler **des ports d'air** neuf / extrait
+       dans une scène
 
-.. warning::
+.. note::
 
-   ``VolumeBatiment`` **n'existe plus** : ``Building.volume``,
-   ``ThermodynamicCycles.Building.volume`` et ``Building.zone`` ont été
-   supprimés le 2026-11-29 lors de la fusion. La page :doc:`volume_batiment`
-   conserve les **équations** du bilan de zone, qui restent justes, mais son
-   code s'écrit désormais avec ``BuildingRC``.
-
-   Seul alias survivant : ``AHU.Building.BuildingRC``.
+   Le modèle n'est pas un composant de CTA : c'est la zone qu'une CTA dessert.
+   Il est donc documenté ici, et non dans :doc:`../003-ahu_modules/composants_cta`.
 
 .. note::
 

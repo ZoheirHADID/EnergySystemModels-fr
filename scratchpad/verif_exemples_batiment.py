@@ -85,6 +85,18 @@ v2 = BuildingRC(volume_m3=300.0, t_ext_C=-5.0, ua_enveloppe_W_K=45.0,
 v2.initialiser()
 attendu("pertes avant besoin", v2.pertes_enveloppe_W, 0.0)
 
+print("-- volume_batiment.rst, regime transitoire (exemple qui etait casse)")
+from Building.BuildingRC import BuildingRC as BR
+
+v2 = BR(volume_m3=300.0, t_ext_C=-5.0, ua_enveloppe_W_K=45.0,
+        debit_renouv_m3h=150.0, t_consigne_C=20.0, apports_internes_W=500.0)
+v2.initialiser(10.0)
+sortie = []
+for _ in range(3):
+    sortie.append(round(float(v2.pas_de_temps(600.0, 2004.0)), 2))
+for i, (obtenu, reference) in enumerate(zip(sortie, [11.59, 12.92, 14.05])):
+    attendu("pas %d" % (i + 1), obtenu, reference)
+
 print("\n== SYNTHESE ==")
 if ecarts:
     print("  %d ecart(s)" % len(ecarts))
