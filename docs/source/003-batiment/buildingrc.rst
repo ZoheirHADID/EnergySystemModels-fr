@@ -3,140 +3,281 @@
 Modèle thermique de bâtiment — ``Building.BuildingRC``
 =====================================================
 
-**Rôle.** Modèle RC à **deux nœuds** (air intérieur + enveloppe/mur) pour
-simuler l'évolution de la température d'un local desservi par la CTA. Il ne
-possède pas de port ``AirPort`` : l'action de la CTA est représentée par un
-débit et une température de soufflage.
+**Rôle.** C'est **le** modèle de thermique du bâtiment de la bibliothèque : une
+zone parfaitement mélangée, avec inertie de paroi facultative, renouvellement
+d'air, apports internes, soufflage de CTA et besoin de chauffage en régime
+établi.
 
-.. note::
+.. admonition:: Un seul moteur depuis le 2026-11-29
+   :class: note
 
-   Ce modèle vit dans le paquet ``AHU.Building``, mais ce n'est **pas** un
-   composant de centrale de traitement d'air : c'est la **zone desservie**. Il
-   est donc documenté dans le chapitre *Bâtiment*, à côté du
-   :doc:`volume_batiment` — l'autre modèle thermique de bâtiment de la
-   bibliothèque.
+   La bibliothèque portait **deux** modèles de la même zone, qui savaient chacun
+   ce que l'autre ignorait :
 
-   * ``BuildingRC`` suit la **température** dans le temps (deux nœuds, Euler
-     explicite) et intègre l'action de la CTA par un débit de soufflage ;
-   * :doc:`volume_batiment` calcule le **besoin de chauffage** en régime établi
-     ou par pas de temps, et gère le renouvellement d'air et l'inertie de
-     l'enveloppe via un réseau thermique.
+   * ``AHU.Building.BuildingRC`` — un RC à deux capacités (air + mur massif),
+     donc l'**inertie** du bâti et un thermostat, mais ni apports internes, ni
+     renouvellement d'air, ni besoin en régime établi ;
+   * ``ThermodynamicCycles.Building.volume.VolumeBatiment`` — une zone à **une**
+     capacité (air seul), avec renouvellement, apports et besoin à la consigne,
+     mais **sans inertie des parois**.
 
-**Structure RC.** Deux capacités thermiques (:math:`C_{air}`, :math:`C_{mur}`)
-et trois résistances : mur↔extérieur (:math:`R_{ext,mur}`), air↔mur
-(:math:`R_{int,mur}`), sol↔air (:math:`R_{sol,int}`).
+   Ils sont désormais **fusionnés** dans ``Building.BuildingRC.BuildingRC``. Quand
+   les deux divergeaient, c'est le choix de l'ancien ``BuildingRC`` qui
+   l'emporte. Les deux anciennes classes subsistent comme **façades** de ce
+   moteur et rendent leurs anciens résultats au bit près.
 
-**Équations** (module ``AHU.Building.BuildingRC``). Résistances (demi-mur de
-part et d'autre du nœud d'enveloppe) :
+
+**Structure RC.** Un nœud d'**air** (toujours présent) et, si on la fournit, une
+**paroi massive** (:class:`ParoiMassive`) qui porte l'inertie. À quoi s'ajoutent
+une enveloppe **légère** sans masse (``UA`` global ou chaîne du réseau
+thermique), le **renouvellement d'air** et les **apports internes**. Tous ces
+termes sont facultatifs, sauf l'air.
+
+Le schéma d'ensemble (:math:`T` = température de zone, :math:`T_p` = température
+de paroi) :
 
 .. math::
 
-   R_{ext,mur} = \frac{1}{h_{ext}\,A_{env}} + \frac{e_{mur}}{2\,\lambda_{mur}\,A_{env}}
+   C_{air}\frac{dT}{dt} = \dot Q_{inj} + \dot Q_{apports} + \dot Q_{souff}
+      - \dot Q_{env}(T, T_{ext}) - \dot Q_{renouv}(T, T_{ext})
+      + \frac{T_p - T}{R_{int}} + \frac{T_{sol} - T}{R_{sol}}
+
+.. math::
+
+   C_{paroi}\frac{dT_p}{dt} = \frac{T - T_p}{R_{int}} + \frac{T_{ext} - T_p}{R_{ext}}
+
+**Résistances de la paroi massive** (demi-épaisseur de part et d'autre du nœud
+de capacité, plus l'échange superficiel de chaque côté) :
+
+.. math::
+
+   R_{ext} = \frac{1}{h_{ext}\,A} + \frac{e}{2\,\lambda\,A}
    \qquad
-   R_{int,mur} = \frac{e_{mur}}{2\,\lambda_{mur}\,A_{env}} + \frac{1}{h_{int}\,A_{env}}
-
-.. math::
-
-   R_{sol,int} = \frac{1}{h_{sol}\,A_{sol}}
-
-Capacités thermiques :
-
-.. math::
-
-   C_{air} = \rho_{air}\,c_{p,air}\,V_{int}
+   R_{int} = \frac{e}{2\,\lambda\,A} + \frac{1}{h_{int}\,A}
    \qquad
-   C_{mur} = \rho_{mur}\,c_{p,mur}\,A_{env}\,e_{mur}
+   R_{sol} = \frac{1}{h_{sol}\,A_{sol}}
 
-Débit massique de soufflage :
-:math:`\dot m_{air} = \dot V_{souff}\,\rho_{air}/3600`. La consigne de soufflage
-est régulée : :math:`T_{souff} = T_{froid}` si :math:`T_{int} > T_{froid}`,
-:math:`T_{chaud}` si :math:`T_{int} < T_{chaud}`, sinon :math:`T_{int}`.
+Ces trois expressions sont les propriétés ``resistance_ext_K_W``,
+``resistance_int_K_W`` et ``resistance_K_W`` des classes ``ParoiMassive`` et
+``Sol``.
 
-Intégration temporelle (Euler explicite, sous-pas de 30 s maxi) des deux
-nœuds :
+**Capacités thermiques :**
 
 .. math::
 
-   \frac{dT_{int}}{dt} = \frac{1}{C_{air}}\Bigg[
-      \frac{T_{mur} - T_{int}}{R_{int,mur}}
-    + \frac{T_{sol} - T_{int}}{R_{sol,int}}
-    + \dot m_{air}\,c_{p,air}\,(T_{souff} - T_{int})
-   \Bigg]
-
-.. math::
-
-   \frac{dT_{mur}}{dt} = \frac{1}{C_{mur}}\Bigg[
-      \frac{T_{int} - T_{mur}}{R_{int,mur}}
-    + \frac{T_{ext} - T_{mur}}{R_{ext,mur}}
-   \Bigg]
-
-Puissances et énergies stockées :
-
-.. math::
-
-   \dot Q_{vent} = \dot m_{air}\,c_{p,air}\,(T_{souff} - T_{int})
+   C_{air} = \rho_{air}\,c_{p,air}\,V
    \qquad
-   \dot Q_{dep} = \frac{T_{ext} - T_{mur}}{R_{ext,mur}}
-   \qquad
-   \dot Q_{sol} = \frac{T_{sol} - T_{int}}{R_{sol,int}}
+   C_{paroi} = \rho_{p}\,c_{p,p}\,A\,e
+
+**Enveloppe légère et renouvellement** (par le réseau
+``HeatTransfer.ThermalNetwork``) :
 
 .. math::
 
-   E_{air} = (C_{air}\,T_{int} - E_{air,init})\;/\;3.6{\times}10^{6}\ [\mathrm{kWh}]
+   \dot Q_{env} = UA\,(T - T_{ext})
+   \qquad
+   \dot Q_{renouv} = \dot m_{renouv}\,c_{p,air}\,(T - T_{ext})
+   \qquad
+   \dot m_{renouv} = \frac{\dot V_{renouv}\,\rho(T_{ext})}{3600}
+
+avec :math:`UA` = ``ua_enveloppe_W_K``, ou la conductance équivalente de la
+chaîne ``reseau_enveloppe``. La masse volumique est prise **à la température de
+l'air entrant** (``masse_volumique_variable=True`` par défaut, masse volumique
+CoolProp) : c'est la densité de l'air extérieur qui entre, pas celle de la zone.
+
+**Soufflage de CTA.** Le thermostat règle la température de soufflage :
+:math:`T_{souff} = T_{froid}` si :math:`T > T_{froid}`, :math:`T_{chaud}` si
+:math:`T < T_{chaud}`, sinon :math:`T`. Le débit de soufflage peut être de
+l'air **neuf** : lorsqu'il en tient lieu, il **remplace** une part du
+renouvellement au lieu de s'y ajouter (voir :doc:`volume_batiment`).
+
+**Intégration.** Euler explicite, découpé en sous-pas (``sous_pas_s="auto"`` :
+au plus 0,1 fois la plus petite constante de temps). Les constantes de temps
+sont données par ``constantes_de_temps_s()``.
+
+**Énergie stockée** (API historique ``Object``) :
+
+.. math::
+
+   E_{air} = (C_{air}\,T - E_{air,init})\;/\;3.6{\times}10^{6}\ [\mathrm{kWh}]
 
 
-**Paramètres** (``__init__``, extrait) :
+
+**Paramètres de la classe** ``BuildingRC`` (dataclass) :
 
 .. list-table::
    :header-rows: 1
-   :widths: 25 40 15 20
+   :widths: 26 44 12 18
 
-   * - Attribut
+   * - Paramètre
      - Description
      - Unité
      - Défaut
-   * - ``V_int``
-     - Volume intérieur
+   * - ``volume_m3``
+     - Volume d'air intérieur
      - m³
-     - ``1000``
-   * - ``A_env`` / ``A_sol``
-     - Surface enveloppe / sol
-     - m²
-     - ``800`` / ``200``
-   * - ``e_mur``
-     - Épaisseur mur
-     - m
-     - ``0.2``
-   * - ``lambda_mur``
-     - Conductivité thermique mur
-     - W/m·K
-     - ``1.7``
-   * - ``rho_mur`` / ``cp_mur``
-     - Masse volumique / chaleur massique mur
-     - kg/m³, J/kg·K
-     - ``2300`` / ``880``
-   * - ``h_ext`` / ``h_int`` / ``h_sol``
-     - Coefficients de convection ext / int / sol
-     - W/m²·K
-     - ``25`` / ``7.7`` / ``5.9``
-   * - ``T_ext`` / ``T_sol``
-     - Température extérieure / sol
+     - *requis*
+   * - ``t_ext_C``
+     - Température extérieure
      - °C
-     - ``5`` / ``18``
-   * - ``debit_soufflage``
-     - Débit de soufflage
+     - *requis*
+   * - ``ua_enveloppe_W_K``
+     - Conductance des parois **légères** (sans masse)
+     - W/K
+     - ``None``
+   * - ``reseau_enveloppe``
+     - Chaîne d'éléments ``ThermalNetwork``, à la place de ``UA``
+     - —
+     - ``None``
+   * - ``debit_renouv_m3h``
+     - Renouvellement d'air (infiltrations + air neuf)
      - m³/h
      - ``0``
-   * - ``T_consigne_chaud`` / ``T_consigne_froid``
-     - Consignes chauffage / rafraîchissement
+   * - ``t_consigne_C``
+     - Consigne de chauffage
      - °C
-     - ``19`` / ``25``
+     - ``20``
+   * - ``t_consigne_froid_C``
+     - Consigne de rafraîchissement (thermostat)
+     - °C
+     - ``None``
+   * - ``apports_internes_W``
+     - Apports internes
+     - W
+     - ``0``
+   * - ``paroi``
+     - :class:`ParoiMassive` — l'inertie du bâti
+     - —
+     - ``None``
+   * - ``sol``
+     - :class:`Sol` — échange avec un sol à température imposée
+     - —
+     - ``None``
+   * - ``masse_volumique_variable``
+     - Convertir les débits d'air avec la masse volumique **à leur température**
+     - —
+     - ``True``
+   * - ``cp_air_J_kgK``
+     - Capacité thermique massique de l'air
+     - J/kg·K
+     - ``1005``
 
-**Exemple.**
+Une zone **sans aucune déperdition** (ni ``UA``, ni réseau, ni paroi, ni sol) est
+refusée à la construction : un volume qui ne perd rien n'a pas de sens.
+
+**Paramètres de** ``ParoiMassive`` et ``Sol``. ``ParoiMassive`` n'a **aucun
+matériau par défaut** — une valeur sans source n'est pas une valeur par défaut :
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 45 15
+
+   * - Champ
+     - Description
+     - Unité
+   * - ``surface_m2``
+     - Surface d'échange (intérieur = extérieur)
+     - m²
+   * - ``epaisseur_m``
+     - Épaisseur du mur
+     - m
+   * - ``conductivite_W_mK``
+     - Conductivité thermique :math:`\lambda`
+     - W/m·K
+   * - ``masse_volumique_kg_m3``
+     - Masse volumique :math:`\rho`
+     - kg/m³
+   * - ``capacite_J_kgK``
+     - Capacité thermique massique :math:`c_p`
+     - J/kg·K
+   * - ``h_int_W_m2K`` / ``h_ext_W_m2K``
+     - Coefficients d'échange superficiel (convection + rayonnement linéarisé)
+     - W/m²·K
+
+``Sol`` prend ``surface_m2``, ``h_W_m2K`` et ``t_sol_C``.
+
+**Méthodes principales.**
+
+.. list-table::
+   :header-rows: 1
+   :widths: 42 58
+
+   * - Méthode
+     - Rôle
+   * - ``besoin_chauffage(t_soufflage_C=None, debit_soufflage_m3h=0.0)``
+     - Puissance à injecter pour tenir la consigne (W)
+   * - ``initialiser(t_initiale_C=None, t_paroi_C=None)``
+     - Fixe l'état de départ
+   * - ``pas_de_temps(dt_s, q_injecte_W=0.0, ...)``
+     - Avance d'un pas (Euler, sous-pas automatiques)
+   * - ``temperature_soufflage_thermostat(t_zone_C=None)``
+     - Température de soufflage réglée par le thermostat
+   * - ``constantes_de_temps_s(...)``
+     - Constantes de temps du modèle, pour choisir le pas
+   * - ``energie_stockee_J(t_reference_C=0.0)``
+     - Énergie stockée dans l'air et la paroi
+   * - ``pertes(t_zone_C)``
+     - Pertes de l'enveloppe légère et du renouvellement, en W
+
+.. warning::
+
+   Ce modèle **n'a pas de port** ``AirPort`` : l'action de la CTA y entre par un
+   débit et une température de soufflage. Dans ``PyqtSimulator``, le nœud qui
+   porte des ports air est :doc:`volume_batiment` (nœud *Volume de bâtiment*,
+   op 995), qui expose une entrée d'air neuf et une sortie d'air extrait.
+
+
+**Exemple 1 — API courante** (dataclass, enveloppe légère seule). Bureau de
+300 m³, UA de 45 W/K, à −5 °C extérieur, consigne 20 °C :
 
 .. code-block:: python
 
-   from AHU.Building.BuildingRC import Object as BuildingRC
+   from Building.BuildingRC import BuildingRC
+
+   zone = BuildingRC(volume_m3=300, t_ext_C=-5, ua_enveloppe_W_K=45,
+                     debit_renouv_m3h=0, t_consigne_C=20,
+                     apports_internes_W=0)
+
+   print(zone.besoin_chauffage())
+
+Sortie réelle :
+
+.. code-block:: text
+
+   1125.0
+
+soit exactement :math:`UA\,(T_{consigne} - T_{ext}) = 45 \times 25`.
+
+**Exemple 2 — avec inertie** (paroi massive, béton) :
+
+.. code-block:: python
+
+   from Building.BuildingRC import BuildingRC, ParoiMassive
+
+   paroi = ParoiMassive(surface_m2=200, epaisseur_m=0.2,
+                        conductivite_W_mK=1.7, masse_volumique_kg_m3=2300,
+                        capacite_J_kgK=880, h_int_W_m2K=7.7, h_ext_W_m2K=25.0)
+
+   zone = BuildingRC(volume_m3=300, t_ext_C=-5, ua_enveloppe_W_K=0,
+                     debit_renouv_m3h=0, t_consigne_C=20, paroi=paroi)
+   zone.initialiser(20.0, 20.0)
+   print(zone.besoin_chauffage(), paroi.capacite_J_K)
+
+Sortie réelle :
+
+.. code-block:: text
+
+   17390.26504... 80960000.0
+
+La capacité de paroi vaut :math:`\rho\,c_p\,A\,e = 2300 \times 880 \times 200
+\times 0{,}2 = 8{,}096 \times 10^{7}` J/K.
+
+**Exemple 3 — API historique** ``Object`` (attributs, conservée). Le résultat
+est **au bit près** celui de l'ancien module :
+
+.. code-block:: python
+
+   from Building.BuildingRC import Object as BuildingRC
 
    local = BuildingRC()
    local.T_ext = -2.0
@@ -152,6 +293,20 @@ Sortie réelle :
 .. code-block:: text
 
    18.18538828587805 -162763.9071177696 -171.27880431530977
+
+.. note::
+
+   **Anciens chemins d'import.** Ils fonctionnent toujours, en **alias** du
+   nouveau module (même objet, pas une copie) :
+
+   * ``from AHU.Building.BuildingRC import Object`` — l'ancien emplacement ;
+   * ``from ThermodynamicCycles.Building.volume import VolumeBatiment`` — l'ancienne
+     zone à une capacité, désormais façade de ce moteur ;
+   * ``from Building.zone import ZoneThermique`` — nom de la première version de
+     la fusion (alias de ``BuildingRC``).
+
+   Le chemin à utiliser est ``Building.BuildingRC``.
+
 
 .. seealso::
 
