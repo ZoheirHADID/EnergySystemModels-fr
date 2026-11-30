@@ -9,6 +9,19 @@ courbe de ventilateur : il répond à la question du diagnostic, « combien coû
 la perte de charge de ce réseau, et donc combien rapporte le fait de la
 réduire ? ».
 
+.. figure:: ../images/schema_fanpower.svg
+   :alt: FanPower — le débit et la perte de charge totale du réseau traversent
+         trois rendements (ventilateur, transmission, moteur) et donnent la
+         puissance électrique, le SFP et l'énergie annuelle
+   :width: 100%
+   :align: center
+
+   Le réseau entre par la gauche (débit **et** perte de charge totale) ; les
+   trois rendements le traduisent en puissance au compteur. La bande du bas
+   rappelle l'erreur qui fausse l'audit : prendre la perte d'un seul composant
+   au lieu de celle du réseau complet — un facteur 8 dans l'exemple.
+
+
 À quoi ça sert
 --------------
 

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" role="img" aria-label="FanPower : du reseau au compteur, par les trois rendements">
+<title>FanPower : du réseau au compteur, par les trois rendements</title>
+<defs>
+<marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2933"/></marker>
+<marker id="fb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2670a8"/></marker>
+<marker id="fv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2f7d4f"/></marker>
+<marker id="fo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b46a00"/></marker>
+</defs>
+<rect width="900" height="380" fill="#ffffff"/>
+<rect x="24" y="60" width="210" height="120" rx="8" fill="#e8f1f8" stroke="#2670a8" stroke-width="2"/>
+<text x="129" y="84" fill="#2670a8" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="600">le reseau</text>
+<text x="129" y="110" fill="#1f2933" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11">Qv  20 000 m3/h</text>
+<text x="129" y="132" fill="#1f2933" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11">dP  850 Pa</text>
+<text x="129" y="158" fill="#c0392b" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="600">pression TOTALE</text>
+<text x="455" y="44" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11">trois rendements, trois pertes</text>
+<rect x="262" y="62" width="112" height="76" rx="6" fill="#ffffff" stroke="#7b8794" stroke-width="1.4"/>
+<text x="318" y="84" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10">ventilateur</text>
+<text x="318" y="110" fill="#2f7d4f" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="15" font-weight="600">0.6</text>
+<line x1="318" y1="140" x2="318" y2="250" stroke="#7b8794" stroke-width="1.6" stroke-dasharray="3 3"/>
+<rect x="392" y="62" width="112" height="76" rx="6" fill="#ffffff" stroke="#7b8794" stroke-width="1.4"/>
+<text x="448" y="84" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10">transmission</text>
+<text x="448" y="110" fill="#2f7d4f" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="15" font-weight="600">1.0</text>
+<line x1="372" y1="100" x2="388" y2="100" stroke="#2f7d4f" stroke-width="2.2" marker-end="url(#fv)"/>
+<line x1="448" y1="140" x2="448" y2="250" stroke="#7b8794" stroke-width="1.6" stroke-dasharray="3 3"/>
+<rect x="522" y="62" width="112" height="76" rx="6" fill="#ffffff" stroke="#7b8794" stroke-width="1.4"/>
+<text x="578" y="84" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10">moteur</text>
+<text x="578" y="110" fill="#2f7d4f" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="15" font-weight="600">1.0</text>
+<line x1="502" y1="100" x2="518" y2="100" stroke="#2f7d4f" stroke-width="2.2" marker-end="url(#fv)"/>
+<line x1="578" y1="140" x2="578" y2="250" stroke="#7b8794" stroke-width="1.6" stroke-dasharray="3 3"/>
+<line x1="640" y1="120" x2="694" y2="120" stroke="#b46a00" stroke-width="2.8" marker-end="url(#fo)"/>
+<rect x="700" y="52" width="176" height="136" rx="8" fill="#fdf4e8" stroke="#b46a00" stroke-width="2"/>
+<text x="788" y="76" fill="#b46a00" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="600">au compteur</text>
+<text x="788" y="104" fill="#1f2933" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="600">P = 7,87 kW</text>
+<text x="788" y="132" fill="#1f2933" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11">SFP = 1 417</text>
+<text x="788" y="150" fill="#7b8794" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="9">W/(m3/s)</text>
+<text x="788" y="174" fill="#7b8794" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10">68 944 kWh/an</text>
+<rect x="150" y="292" width="600" height="52" rx="6" fill="#fbeaea" stroke="#c0392b" stroke-width="1.4"/>
+<text x="450" y="314" fill="#c0392b" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="600">dP du reseau COMPLET, pas celui du seul composant etudie</text>
+<text x="450" y="334" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">l'erreur vaut dP_total / dP_filtre  (8x dans l'exemple)</text>
+</svg>
