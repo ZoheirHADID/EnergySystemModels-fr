@@ -46,6 +46,7 @@ l'interface (ce que chacune montre et ce qu'elle calcule réellement) et la list
 
    interface/scenes
    interface/noeuds
+   interface/noeud_paroi_composite
 
 Installation et lancement
 -------------------------
