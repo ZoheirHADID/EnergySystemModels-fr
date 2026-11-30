@@ -5,6 +5,27 @@ Rendement de chaudière gaz — EN 12952-15
 
 Le module ``NG_Boiler_Efficiency`` calcule le rendement d'une chaudière gaz naturel par la **méthode indirecte** (calcul des pertes) selon les normes EN12952-15 (tubes d'eau) et EN12953-11 (tubes de fumées). Il utilise CoolProp pour les enthalpies exactes des gaz de combustion.
 
+.. figure:: ../images/schema_ng_boiler_efficiency.svg
+   :alt: Rendement de chaudière gaz par méthode indirecte — 100 % d'énergie
+         combustible, les pertes soustraites (fumées 1 516 kW, radiation
+         98 kW, CO 0), rendement PCI 92,09 % et PCS 82,43 %
+   :width: 100%
+   :align: center
+
+   La méthode indirecte : on ne mesure pas la chaleur utile, on **soustrait
+   les pertes** de l'énergie du combustible. Sur le cas de référence
+   (2 000 Nm³/h, fumées à 180 °C, O₂ mesuré 3,5 %), les fumées pèsent
+   **1 516 kW** — soit tout le reste du rendement. La bande du bas montre le
+   prix de l'excès d'air : 92,70 % à O₂ 1,5 %, 92,09 % à 3,5 %.
+
+.. note::
+
+   **PCI et PCS diffèrent de 10 points** ici (92,09 % contre 82,43 %) : la
+   vapeur d'eau des fumées n'est pas récupérée. Afficher un rendement sans
+   dire sur quel pouvoir calorifique il est pris est l'erreur la plus courante
+   de ce calcul.
+
+
 Fonctionnalités
 ---------------
 
