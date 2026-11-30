@@ -5,6 +5,22 @@ PCS et PCI du gaz naturel — NG_Heating_Value
 
 Le module ``NG_Heating_Value`` calcule les propriétés thermodynamiques d'un gaz naturel à partir de sa composition molaire, selon la norme **ISO 6976**.
 
+.. figure:: ../images/schema_ng_heating_value.svg
+   :alt: NG_Heating_Value — la composition molaire donne le PCS (886,06 kJ/mol)
+         et le PCI (798,42 kJ/mol), plus la masse molaire, le Cp, Z et le Wobbe
+   :width: 100%
+   :align: center
+
+   La composition entre par la gauche ; la norme ISO 6976 en tire **deux**
+   pouvoirs calorifiques, qui diffèrent de la chaleur de condensation de
+   l'eau formée : **87,6 kJ/mol** sur ce gaz. La masse molaire, le Cp et le
+   facteur de compressibilité Z sortent du même calcul.
+
+   Cette distinction n'est pas cosmétique : un rendement de chaudière exprimé
+   sur PCS vaut environ **10 points de moins** que le même sur PCI. Les deux
+   sont justes ; confondre les deux ne l'est pas.
+
+
 Résultats : PCS (HHV), PCI (LHV), densité, indice de Wobbe, Cp, facteur de compressibilité Z.
 
 Paramètres
