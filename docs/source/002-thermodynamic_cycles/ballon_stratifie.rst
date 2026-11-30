@@ -9,8 +9,35 @@ Modelica). Il combine **advection** (transport upwind entre couches),
 **conduction** verticale et **pertes ambiantes**, avec une intégration temporelle
 **Euler explicite** à sous-pas (critère CFL automatique).
 
+.. seealso::
+
+   :doc:`../013-simulation-temporelle/ballon_stratifie_temps` — une journée de
+   charge et de puisage, avec le **profil de température dans la hauteur** et
+   l'effet du nombre de couches ``N``. C'est cette page qui montre le modèle en
+   action ; celle-ci décrit la classe et ses connecteurs.
+
+   La figure y compare ``N = 20`` et ``N = 5`` : avec peu de couches, la
+   thermocline est **étalée** par le schéma numérique, et la température de
+   sortie baisse plus tôt. Le nombre de couches fait donc partie du résultat,
+   pas seulement du réglage de calcul.
+
+
+
+
 Connecteurs (4 ports)
 ---------------------
+
+.. figure:: ../images/schema_ballon_stratifie.svg
+   :alt: Ballon stratifié — coupe avec zone chaude en haut, thermocline au
+         milieu, zone froide en bas, et les quatre ports d'entrée et de sortie
+   :width: 100%
+   :align: center
+
+   La coupe du ballon. L'eau chaude entre et sort **en haut**, l'eau froide
+   entre et sort **en bas** : c'est ce qui conserve la stratification. Les
+   quatre ports sont nommés comme dans le tableau ci-dessous — attention,
+   ``cold_a`` est l'**entrée** et ``cold_b`` la **sortie**, contre-intuitif si
+   l'on se fie aux suffixes.
 
 .. list-table::
    :header-rows: 1

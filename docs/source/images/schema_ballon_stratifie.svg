@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460" role="img" aria-label="Ballon stratifie : quatre ports et thermocline">
+<title>Ballon stratifié : quatre ports et thermocline</title>
+<defs>
+<marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2933"/></marker>
+<marker id="fb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2670a8"/></marker>
+<marker id="fo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b46a00"/></marker>
+<marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c0392b"/></marker>
+</defs>
+<rect width="1000" height="460" fill="#ffffff"/>
+<rect x="400" y="110" width="170" height="250" rx="10" fill="#f7f9fb" stroke="#1f2933" stroke-width="2.4"/>
+<rect x="403" y="113" width="164" height="92" rx="8" fill="#fbe4e4" stroke="none"/>
+<rect x="403" y="265" width="164" height="92" rx="8" fill="#e8f1f8" stroke="none"/>
+<rect x="403" y="205" width="164" height="60" fill="url(#grad)" stroke="none"/>
+<defs><linearGradient id="grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%%" stop-color="#fbe4e4"/><stop offset="100%%" stop-color="#e8f1f8"/></linearGradient></defs>
+<text x="485.0" y="140" fill="#c0392b" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="600">chaud</text>
+<text x="485.0" y="162" fill="#c0392b" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11">~65 degC</text>
+<text x="485.0" y="240" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="600">thermocline</text>
+<text x="485.0" y="258" fill="#7b8794" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="9">N couches</text>
+<text x="485.0" y="315" fill="#2670a8" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="600">froid</text>
+<text x="485.0" y="337" fill="#2670a8" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11">~12 degC</text>
+<line x1="440" y1="106" x2="440" y2="70" stroke="#b46a00" stroke-width="2.4" marker-end="url(#fo)"/>
+<text x="440" y="60" fill="#b46a00" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10" font-weight="600">port_hot_b</text>
+<text x="440" y="44" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">sortie chaude</text>
+<line x1="440" y1="406" x2="440" y2="366" stroke="#2670a8" stroke-width="2.4" marker-end="url(#fb)"/>
+<text x="440" y="422" fill="#2670a8" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10" font-weight="600">port_cold_a</text>
+<text x="440" y="438" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">entree froide</text>
+<line x1="610" y1="160" x2="576" y2="160" stroke="#c0392b" stroke-width="2.4" marker-end="url(#fr)"/>
+<text x="618" y="150" fill="#c0392b" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="10" font-weight="600">port_hot_a</text>
+<text x="618" y="166" fill="#7b8794" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">entree chaude</text>
+<line x1="564" y1="310" x2="610" y2="310" stroke="#2670a8" stroke-width="2.4" marker-end="url(#fb)"/>
+<text x="618" y="304" fill="#2670a8" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="10" font-weight="600">port_cold_b</text>
+<text x="618" y="320" fill="#7b8794" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">sortie froide</text>
+<rect x="40" y="110" width="205" height="140" rx="8" fill="#ffffff" stroke="#7b8794" stroke-width="1.2"/>
+<text x="142" y="134" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="600">a quoi ça sert</text>
+<text x="54" y="160" fill="#1f2933" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">l'eau chaude reste</text>
+<text x="54" y="178" fill="#1f2933" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">en haut : on puise</text>
+<text x="54" y="196" fill="#1f2933" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">a 65 degC et non</text>
+<text x="54" y="214" fill="#1f2933" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">a la moyenne</text>
+<text x="54" y="238" fill="#2f7d4f" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8">N eleve = plus d'energie</text>
+<rect x="640" y="110" width="230" height="140" rx="8" fill="#f2f8f4" stroke="#2f7d4f" stroke-width="1.4"/>
+<text x="755" y="134" fill="#2f7d4f" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="600">quatre ports</text>
+<text x="656" y="158" fill="#1f2933" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="9">hot_a   entree</text>
+<text x="656" y="176" fill="#1f2933" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="9">hot_b   sortie</text>
+<text x="656" y="194" fill="#1f2933" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="9">cold_a  entree</text>
+<text x="656" y="212" fill="#1f2933" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="9">cold_b  sortie</text>
+<text x="755" y="238" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8">advection + conduction</text>
+</svg>
