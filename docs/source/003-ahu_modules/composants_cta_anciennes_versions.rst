@@ -15,11 +15,11 @@ remplacés** par ceux de cette page :
      - Remplacé par
      - Ce qui diffère
    * - ``AHU.FreshAir.Old.FreshAir``
-     - ``AHU.FreshAir.FreshAir`` (:doc:`air_neuf`)
+     - ``AHU.FreshAir.FreshAir`` (:doc:`composants_cta_air_neuf`)
      - Même calcul ; imprime deux traces à chaque appel, libellés du ``df``
        préfixés par ``self.``, ports non rafraîchis (pas d'``update_properties``).
    * - ``AHU.FreshAir.Old.AirMix``
-     - ``AHU.FreshAir.AirMix`` (:doc:`melange`)
+     - ``AHU.FreshAir.AirMix`` (:doc:`composants_cta_melange`)
      - Débit d'air sec en ``F/(1 + w)`` avec ``w`` en g/kg jusqu'au
        28/09/2026 (mélange faux), ``F/(1 + w/1000)`` depuis. Pas de ``df`` ;
        attributs ``T``, ``RH``, ``F`` sans effet sur le mélange.

@@ -6,6 +6,20 @@ Mélange air neuf / air repris — ``AirMix``
 La chambre de mélange : deux flux d'air (neuf et repris) réunis en un
 seul, à la température et à l'humidité résultantes.
 
+.. figure:: ../images/schema_airmix.svg
+   :alt: AirMix — un flux d'air neuf froid et un flux d'air repris chaud
+         entrent dans une chambre de mélange qui rend un air mélangé, par bilan
+         massique et enthalpique
+   :width: 100%
+   :align: center
+
+   Le mélange n'est pas un réglage : la température et l'humidité de sortie
+   **découlent** des deux débits d'entrée. La part d'air neuf vaut
+   ``F_neuf / F_tot`` — elle se constate, elle ne s'impose pas au composant.
+   Sur l'exemple ci-dessous, 3 000 m³/h à −5 °C et 7 000 m³/h à 20 °C donnent
+   12,03 °C.
+
+
 
 **Rôle.** Mélange adiabatique de deux flux d'air humide (typiquement air neuf +
 air repris). Le mélange se fait par bilan sur l'air sec.

@@ -7,7 +7,7 @@ Une roue thermique : elle transfère chaleur **et** humidité selon son
 efficacité, ce qui la distingue de l'échangeur à plaques.
 
 
-.. figure:: ../../images/schema_thermalwheelexchanger.svg
+.. figure:: ../images/schema_thermalwheelexchanger.svg
    :alt: Schéma de la roue thermique, quatre ports
    :align: center
    :width: 100%

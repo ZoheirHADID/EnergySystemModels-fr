@@ -7,7 +7,7 @@ L'humidification de l'air soufflé, par injection de vapeur ou
 évaporation adiabatique.
 
 
-.. figure:: ../../images/schema_humidifier.svg
+.. figure:: ../images/schema_humidifier.svg
    :alt: Schéma de l'humidificateur Humidifier
    :align: center
    :width: 100%
@@ -152,6 +152,6 @@ Sortie réelle :
 Depuis 18 °C / 20 % HR (2,545 g/kg), la saturation est franchie entre 6 et
 7 g/kg. Pour aller plus loin, réchauffez l'air en amont (batterie chaude) ou
 passez en humidification ``"vapeur"``, qui apporte aussi de l'enthalpie. Dans
-une CTA complète (:doc:`../generic_ahu`), une ligne dont la consigne est
+une CTA complète (:doc:`generic_ahu`), une ligne dont la consigne est
 inatteignable apparaît avec des ``NaN`` et son message dans la colonne
 ``Erreur``.

@@ -7,7 +7,7 @@ L'entrée d'une CTA : l'état de l'air extérieur, calculé à partir de sa
 température sèche, de son humidité relative et de son débit.
 
 
-.. figure:: ../../images/schema_freshair.svg
+.. figure:: ../images/schema_freshair.svg
    :alt: Schéma de l'air neuf FreshAir
    :align: center
    :width: 100%

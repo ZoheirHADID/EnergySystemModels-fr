@@ -15,20 +15,20 @@ Chaque composant est une classe ``Object`` qui échange l'air via des ports
    :maxdepth: 2
    :titlesonly:
 
-   composants_cta_parts/airport
-   composants_cta_parts/air_neuf
-   composants_cta_parts/melange
-   composants_cta_parts/recuperateur_plaques
-   composants_cta_parts/recuperateur_roue
-   composants_cta_parts/humidificateur
-   composants_cta_parts/capteur_air
+   composants_cta_airport
+   composants_cta_air_neuf
+   composants_cta_melange
+   composants_cta_recuperateur_plaques
+   composants_cta_recuperateur_roue
+   composants_cta_humidificateur
+   composants_cta_capteur_air
 
 .. toctree::
    :maxdepth: 2
    :titlesonly:
 
-   composants_cta_parts/_commun
-   composants_cta_parts/anciennes_versions
+   _commun
+   composants_cta_anciennes_versions
 
 .. list-table::
    :header-rows: 1
@@ -37,25 +37,25 @@ Chaque composant est une classe ``Object`` qui échange l'air via des ports
    * - Équipement
      - Classe
      - Ce qu'il fait
-   * - :doc:`composants_cta_parts/airport`
+   * - :doc:`composants_cta_airport`
      - ``AirPort``
      - l'objet que tous les composants échangent
-   * - :doc:`composants_cta_parts/air_neuf`
+   * - :doc:`composants_cta_air_neuf`
      - ``FreshAir``
      - l'état de l'air extérieur
-   * - :doc:`composants_cta_parts/melange`
+   * - :doc:`composants_cta_melange`
      - ``AirMix``
      - air neuf + air repris, vers l'air mélangé
-   * - :doc:`composants_cta_parts/recuperateur_plaques`
+   * - :doc:`composants_cta_recuperateur_plaques`
      - ``Heat_plate_exchanger``
      - récupération de chaleur seule
-   * - :doc:`composants_cta_parts/recuperateur_roue`
+   * - :doc:`composants_cta_recuperateur_roue`
      - ``Thermal_wheel_exchanger``
      - récupération de chaleur **et** d'humidité
-   * - :doc:`composants_cta_parts/humidificateur`
+   * - :doc:`composants_cta_humidificateur`
      - ``Humidifier``
      - humidification vapeur ou adiabatique
-   * - :doc:`composants_cta_parts/capteur_air`
+   * - :doc:`composants_cta_capteur_air`
      - ``AirSensor``
      - mesure d'un état d'air
 

@@ -7,7 +7,7 @@ Un échangeur air/air à plaques : l'air extrait cède sa chaleur à l'air
 neuf, sans transfert d'humidité ni de polluant.
 
 
-.. figure:: ../../images/schema_heatplateexchanger.svg
+.. figure:: ../images/schema_heatplateexchanger.svg
    :alt: Schéma du récupérateur à plaques, quatre ports
    :align: center
    :width: 100%

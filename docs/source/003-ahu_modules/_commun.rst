@@ -78,7 +78,7 @@ imposée par l'hygiène.
 Voir aussi
 ----------
 
-- :doc:`../batteries` — batteries chaudes et froides ;
-- :doc:`../cta_air_neuf` — chaîne complète air neuf → batterie → humidificateur ;
-- :doc:`../generic_ahu` — CTA complètes sur série temporelle ;
-- :doc:`../../interface/noeuds` — les nœuds *Chaîne d'air* de l'interface.
+- :doc:`batteries` — batteries chaudes et froides ;
+- :doc:`cta_air_neuf` — chaîne complète air neuf → batterie → humidificateur ;
+- :doc:`generic_ahu` — CTA complètes sur série temporelle ;
+- :doc:`../interface/noeuds` — les nœuds *Chaîne d'air* de l'interface.
