@@ -208,3 +208,23 @@ déplace pas.
    source.
 4. Point de décision sur le jeu réservé : cibles tenues, passer au lot 6 ;
    sinon, lots 4 et 5.
+
+## 6. État au 2026-11-30
+
+Code : `EnergySystemModels`, commit `7593a69e`. Mesures, limites et usage :
+`AVANT_PROJET_BUILDINGRC.md`. Les sections 1 à 5 restent telles qu'écrites
+avant les corrections.
+
+| Lot | État |
+|---|---|
+| 0, jeu réservé | fait : appartement, 64 cas. Réserve : ses résultats agrégés ont été consultés avant les corrections. Second jeu de contrôle : dernier étage avec toiture, 32 cas |
+| 1, soleil | fait : +30 min et Perez, à déclarer ; rayonnement à 1,4 % au pire sur cinq orientations (dernier étage) |
+| 2, vitrage | codé d'après l'Engineering Reference EnergyPlus 26.2, § 7.7.4. Le contrôle horaire du gain transmis et absorbé n'est pas établi ici |
+| 3, distribution intérieure | codé, § 5.4.8 et 5.4.9 de la même référence. La comparaison du flux face par face n'est pas établie ici |
+| 4, échanges aux surfaces | non fait. La convection extérieure par défaut d'EnergyPlus est la limite principale (besoin de froid à −29 % en médiane) |
+| 5, séries horaires | partiel : dernier étage, puissance horaire et évolution libre d'été |
+| 6, fonctions de STD | nœud 995 : mode avant-projet fait, sans scène d'exemple ni page Sphinx ; le reste n'est pas fait |
+
+**Cibles** : tenues en écart médian sur les deux jeux de contrôle, à hypothèses
+identiques. Sur la pièce, le chauffage est à 5,7 % pour une cible de 5 %.
+BESTEST : 16 / 16.
