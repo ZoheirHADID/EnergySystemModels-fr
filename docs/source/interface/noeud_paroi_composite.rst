@@ -1,6 +1,18 @@
 Nœud « Paroi composite » (op. 981)
 ===================================
 
+.. figure:: ../images/param_compositewall.svg
+   :alt: Paramétrage d'un mur composite — trois couches d'épaisseur e et de
+         conductivité λ, convections he et hi, températures Te et Ti, et profil
+         de température résultant dans l'épaisseur
+   :width: 100%
+   :align: center
+
+   Ce que décrit le nœud : trois couches (épaisseur, conductivité), les deux
+   températures d'air et les deux coefficients de convection. Le profil rouge
+   est la température dans l'épaisseur ; la chute est brutale dans la couche
+   isolante, où se prend l'essentiel de la résistance.
+
 Le nœud **Paroi composite** calcule le flux traversant un mur multicouche, et
 la température à chaque interface. C'est le frontend de la classe
 :doc:`../001-heat_transfer/composite_wall_heat_transfer` ; cette page décrit le

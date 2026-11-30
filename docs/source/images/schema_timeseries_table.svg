@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" role="img" aria-label="TimeSeriesTable : du fichier brut aux series qualifiees">
+<title>TimeSeriesTable : du fichier brut aux séries qualifiées</title>
+<defs>
+<marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2933"/></marker>
+<marker id="fb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2670a8"/></marker>
+<marker id="fv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2f7d4f"/></marker>
+<marker id="fo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b46a00"/></marker>
+</defs>
+<rect width="900" height="430" fill="#ffffff"/>
+<rect x="30" y="30" width="215" height="150" rx="8" fill="#f7f9fb" stroke="#7b8794" stroke-width="1.4"/>
+<text x="137" y="52" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11">fichier ou DataFrame</text>
+<rect x="55" y="66" width="165" height="94" fill="#ffffff" stroke="#7b8794" stroke-width="1"/>
+<text x="72" y="86" fill="#1f2933" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="10">horodatage</text>
+<text x="170" y="86" fill="#1f2933" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="10">charge_kW</text>
+<text x="72" y="108" fill="#7b8794" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="10">01-01 00:00</text>
+<text x="170" y="108" fill="#7b8794" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="10">100.0</text>
+<text x="72" y="128" fill="#7b8794" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="10">01-01 01:00</text>
+<text x="170" y="128" fill="#7b8794" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="10">121.0</text>
+<text x="72" y="148" fill="#c0392b" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="10">01-01 02:00</text>
+<text x="170" y="148" fill="#c0392b" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="10">(vide)</text>
+<line x1="248" y1="105" x2="300" y2="105" stroke="#2670a8" stroke-width="2.4" marker-end="url(#fb)"/>
+<text x="274" y="94" fill="#2670a8" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10">from_file</text>
+<text x="274" y="128" fill="#2670a8" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10">from_dataframe</text>
+<rect x="305" y="30" width="245" height="150" rx="8" fill="#e8f1f8" stroke="#2670a8" stroke-width="2"/>
+<text x="427" y="54" fill="#2670a8" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="600">TimeSeriesTable</text>
+<text x="427" y="76" fill="#1f2933" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11">detecte la colonne de temps</text>
+<text x="427" y="94" fill="#1f2933" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11">qualifie chaque colonne</text>
+<text x="427" y="112" fill="#1f2933" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11">compte les trous</text>
+<text x="427" y="134" fill="#1f2933" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11">propose un remplissage</text>
+<text x="427" y="158" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10">sans jamais decider seul</text>
+<line x1="553" y1="105" x2="605" y2="105" stroke="#2670a8" stroke-width="2.4" marker-end="url(#fb)"/>
+<text x="579" y="96" fill="#2670a8" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="10">describe()</text>
+<rect x="610" y="24" width="262" height="164" rx="8" fill="#ffffff" stroke="#7b8794" stroke-width="1.4"/>
+<text x="741" y="44" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="600">ce que la table dit</text>
+<text x="622" y="68" fill="#1f2933" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="10" font-weight="600">serie</text>
+<text x="706" y="68" fill="#1f2933" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="10" font-weight="600">manq.</text>
+<text x="762" y="68" fill="#1f2933" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="10" font-weight="600">meth.</text>
+<text x="622" y="92" fill="#2670a8" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="10">charge_kW</text>
+<text x="706" y="92" fill="#c0392b" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="10">1</text>
+<text x="762" y="92" fill="#2670a8" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="10">mean</text>
+<text x="622" y="112" fill="#2f7d4f" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="10">prix_EUR_MWh</text>
+<text x="706" y="112" fill="#1f2933" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="10">0</text>
+<text x="762" y="112" fill="#2f7d4f" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="10">sum</text>
+<text x="622" y="140" fill="#2f7d4f" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">« mwh » dans le nom</text>
+<text x="622" y="154" fill="#2f7d4f" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">=> grandeur cumulee</text>
+<text x="622" y="174" fill="#2f7d4f" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">=> somme, pas moyenne</text>
+<line x1="427" y1="182" x2="427" y2="222" stroke="#2f7d4f" stroke-width="2.2" marker-end="url(#fv)"/>
+<text x="427" y="206" fill="#2f7d4f" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11">fill(how)</text>
+<rect x="150" y="228" width="250" height="96" rx="6" fill="#f2f8f4" stroke="#2f7d4f" stroke-width="1.2"/>
+<text x="275" y="248" fill="#2f7d4f" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="600">interpolate</text>
+<text x="275" y="270" fill="#7b8794" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10">120 ... 150</text>
+<text x="275" y="290" fill="#2f7d4f" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="600">-> 135</text>
+<text x="275" y="310" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">respecte la pointe</text>
+<rect x="455" y="228" width="250" height="96" rx="6" fill="#fdf4e8" stroke="#b46a00" stroke-width="1.2"/>
+<text x="580" y="248" fill="#b46a00" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="600">zero</text>
+<text x="580" y="270" fill="#7b8794" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10">120 ... 150</text>
+<text x="580" y="290" fill="#b46a00" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="600">-> 0</text>
+<text x="580" y="310" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">deforme la moyenne</text>
+<rect x="130" y="342" width="640" height="62" rx="6" fill="#fbeaea" stroke="#c0392b" stroke-width="1.4"/>
+<text x="450" y="364" fill="#c0392b" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="600">how inconnu -> TimeSeriesError, avec la liste des choix</text>
+<text x="450" y="387" fill="#1f2933" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10">« mean » n'existe pas : none | ffill | bfill | interpolate | zero</text>
+</svg>

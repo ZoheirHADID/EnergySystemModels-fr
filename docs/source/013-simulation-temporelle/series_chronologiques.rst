@@ -1,6 +1,18 @@
 Séries chronologiques — ``TimeSeriesTable``
 ============================================
 
+.. figure:: ../images/schema_timeseries_table.svg
+   :alt: TimeSeriesTable — du fichier ou DataFrame brut aux séries qualifiées :
+         détection de la colonne de temps, comptage des trous, méthode de
+         remplissage par colonne, et refus d'une méthode inconnue
+   :width: 100%
+   :align: center
+
+   Le trajet d'une année de données. Le fichier entre à gauche ; la table
+   qualifie chaque colonne (trous, méthode déduite du **nom**) ; ``fill``
+   propose cinq traitements. En bas, le rappel qui évite l'erreur courante :
+   ``mean`` n'est pas une méthode de trou.
+
 Une année de données horaires arrive rarement propre : une heure manquante, un
 pas irrégulier, une colonne nommée ``prix (€/MWh)`` qu'aucun code ne peut lire
 comme identifiant. ``ThermodynamicCycles.Signals.TimeSeries.TimeSeriesTable``
