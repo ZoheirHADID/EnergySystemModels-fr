@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-label="Les huit composantes du TURPE, dont trois que le code ne calcule pas">
+<title>Les huit composantes du TURPE, dont trois que le code ne calcule pas</title>
+<defs>
+<marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7b8794"/></marker>
+<marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2670a8"/></marker>
+<marker id="mv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2f7d4f"/></marker>
+<marker id="mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b46a00"/></marker>
+<marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c0392b"/></marker>
+</defs>
+<rect width="960" height="360" fill="#ffffff"/>
+<text x="480" y="40" fill="#1f2933" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="600">TURPE = CG + CC + CS + CMDPS + CACS + CR + CER + CI</text>
+<rect x="40" y="80" width="210" height="76" rx="8" fill="#ffffff" stroke="#2670a8" stroke-width="1.6"/>
+<text x="145" y="106" fill="#2670a8" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="600">CG</text>
+<text x="145" y="126" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">gestion</text>
+<text x="145" y="144" fill="#2670a8" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">fixe</text>
+<rect x="266" y="80" width="210" height="76" rx="8" fill="#ffffff" stroke="#2670a8" stroke-width="1.6"/>
+<text x="371" y="106" fill="#2670a8" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="600">CC</text>
+<text x="371" y="126" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">comptage</text>
+<text x="371" y="144" fill="#2670a8" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">fixe</text>
+<rect x="492" y="80" width="210" height="76" rx="8" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.6"/>
+<text x="597" y="106" fill="#2f7d4f" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="600">CS</text>
+<text x="597" y="126" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">soutirage</text>
+<text x="597" y="144" fill="#2f7d4f" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">variable</text>
+<rect x="718" y="80" width="210" height="76" rx="8" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.6"/>
+<text x="823" y="106" fill="#2f7d4f" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="600">CMDPS</text>
+<text x="823" y="126" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">depassements</text>
+<text x="823" y="144" fill="#2f7d4f" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">penalite</text>
+<rect x="40" y="172" width="210" height="76" rx="8" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.6"/>
+<text x="145" y="198" fill="#2f7d4f" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="600">CACS</text>
+<text x="145" y="218" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">secours</text>
+<text x="145" y="236" fill="#2f7d4f" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">fixe</text>
+<rect x="266" y="172" width="210" height="76" rx="8" fill="#fbeaea" stroke="#7b8794" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="371" y="198" fill="#7b8794" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="600">CR</text>
+<text x="371" y="218" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">regroupement</text>
+<text x="371" y="236" fill="#c0392b" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9" font-weight="600">non calcule</text>
+<rect x="492" y="172" width="210" height="76" rx="8" fill="#fbeaea" stroke="#7b8794" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="597" y="198" fill="#7b8794" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="600">CER</text>
+<text x="597" y="218" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">energie reactive</text>
+<text x="597" y="236" fill="#c0392b" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9" font-weight="600">non calcule</text>
+<rect x="718" y="172" width="210" height="76" rx="8" fill="#fbeaea" stroke="#7b8794" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="823" y="198" fill="#7b8794" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="600">CI</text>
+<text x="823" y="218" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">injections</text>
+<text x="823" y="236" fill="#c0392b" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9" font-weight="600">non calcule</text>
+<rect x="40" y="278" width="880" height="52" rx="6" fill="#fbeaea" stroke="#c0392b" stroke-width="1.6"/>
+<text x="480" y="300" fill="#c0392b" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="600">CR, CER et CI sont FIXES A ZERO dans TurpeCalculator</text>
+<text x="480" y="320" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">une facture qui en porte ne sera pas reproduite : le verifier avant de conclure a une erreur</text>
+</svg>

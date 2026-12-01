@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-label="Structure d'une facture d'energie : trois blocs puis deux totaux">
+<title>Structure d'une facture d'energie : trois blocs puis deux totaux</title>
+<defs>
+<marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7b8794"/></marker>
+<marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2670a8"/></marker>
+<marker id="mv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2f7d4f"/></marker>
+<marker id="mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b46a00"/></marker>
+<marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c0392b"/></marker>
+</defs>
+<rect width="960" height="360" fill="#ffffff"/>
+<rect x="40" y="46" width="560" height="64" rx="8" fill="#ffffff" stroke="#2670a8" stroke-width="1.8"/>
+<text x="70" y="72" fill="#2670a8" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="600">1. FOURNITURE</text>
+<text x="70" y="94" fill="#7b8794" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">kWh x prix par poste</text>
+<text x="534" y="84" fill="#2670a8" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">molecule</text>
+<rect x="40" y="124" width="560" height="64" rx="8" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.8"/>
+<text x="70" y="150" fill="#2f7d4f" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="600">2. ACHEMINEMENT</text>
+<text x="70" y="172" fill="#7b8794" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">fixe + variable</text>
+<text x="534" y="162" fill="#2f7d4f" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">reseau</text>
+<rect x="40" y="202" width="560" height="64" rx="8" fill="#ffffff" stroke="#b46a00" stroke-width="1.8"/>
+<text x="70" y="228" fill="#b46a00" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="600">3. TAXES</text>
+<text x="70" y="250" fill="#7b8794" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">CTA, TICFE / TICGN, TVA</text>
+<text x="534" y="240" fill="#b46a00" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">contributions</text>
+<rect x="40" y="284" width="560" height="60" rx="8" fill="#f7f9fb" stroke="#1f2933" stroke-width="1.6"/>
+<text x="320" y="306" fill="#1f2933" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="600">TOTAL HTVA = fourniture + acheminement + taxes</text>
+<text x="320" y="330" fill="#1f2933" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="600">TOTAL TTC = HTVA + TVA</text>
+<rect x="660" y="46" width="260" height="298" rx="8" fill="#ffffff" stroke="#7b8794" stroke-width="1.4"/>
+<text x="790" y="70" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9" font-weight="600">chaque bloc sort en DataFrame</text>
+<text x="676" y="100" fill="#2670a8" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="9" font-weight="600">df_fourniture_detail</text>
+<text x="676" y="116" fill="#7b8794" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8">kWh x prix par poste</text>
+<text x="676" y="148" fill="#2f7d4f" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="9" font-weight="600">df_acheminement</text>
+<text x="676" y="164" fill="#7b8794" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8">CG, CC, CS, CMDPS, CACS</text>
+<text x="676" y="196" fill="#b46a00" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="9" font-weight="600">df_taxes</text>
+<text x="676" y="212" fill="#7b8794" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8">CTA, TICFE, TVA</text>
+<text x="676" y="244" fill="#1f2933" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="9" font-weight="600">df_totaux</text>
+<text x="676" y="260" fill="#7b8794" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8">HT, TTC, EUR/MWh</text>
+<text x="676" y="292" fill="#7b8794" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="9" font-weight="600">df</text>
+<text x="676" y="308" fill="#7b8794" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8">recapitulatif</text>
+</svg>

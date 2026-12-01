@@ -18,6 +18,23 @@ questions sur une année de données :
 3. **sur quelles plages** souscrire la puissance supplémentaire : la part
    puissance du TURPE se paie même quand l'appoint ne tourne pas.
 
+.. figure:: ../images/schema_appoint_spot.svg
+   :alt: Appoint électrique — coût marginal du gaz et de l'électricité
+         comparés heure par heure, puis les trois questions auxquelles la
+         classe répond
+   :width: 100%
+   :align: center
+
+   L'arbitrage se fait **heure par heure**, sur des coûts **marginaux**
+   seulement : côté gaz, molécule + ATRD variable + accise, divisés par le
+   rendement PCS de la chaudière ; côté électricité, spot France + TURPE
+   variable + accise. On prend le moins cher des deux.
+
+   La troisième question est la seule qui piège : la part **fixe** de puissance
+   se paie même quand l'appoint ne tourne pas, donc surdimensionner coûte toute
+   l'année.
+
+
 Seuls les coûts **marginaux** comptent : pour le gaz, la molécule, l'ATRD
 variable et l'accise, divisés par le rendement PCS de la chaudière ; pour
 l'électricité, le spot, la part variable TURPE de la plage et l'accise, divisés

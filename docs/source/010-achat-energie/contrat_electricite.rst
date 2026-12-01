@@ -37,6 +37,19 @@ La formule générale du TURPE est donc :
 
    TURPE = CG + CC + CS + CMDPS + CACS + CR + CER + CI
 
+.. figure:: ../images/schema_turpe.svg
+   :alt: Les huit composantes du TURPE en huit encarts, les trois dernières en
+         pointillé car non calculées par TurpeCalculator
+   :width: 100%
+   :align: center
+
+   Huit composantes, mais **cinq** seulement sont chiffrées :
+   ``TurpeCalculator`` calcule CG, CC, CS, CMDPS et CACS. Les trois autres —
+   CR, CER, CI — sont fixées à zéro dans le code. Une facture qui en porte
+   l'une ne sera pas reproduite sur cette ligne.
+
+   Cette limite est à connaître avant de conclure à une erreur de calcul.
+
 **Détail des composantes :**
 
 - **CG** : Frais fixes de gestion du contrat.

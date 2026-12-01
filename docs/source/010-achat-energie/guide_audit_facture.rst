@@ -17,6 +17,20 @@ de gaz, que ce soit en France (TURPE, ATR) ou en Algerie (Sonalgaz).
 Structure universelle d'une facture d'energie
 -----------------------------------------------
 
+.. figure:: ../images/schema_audit_facture.svg
+   :alt: Une facture d'energie en trois blocs - fourniture, acheminement, taxes - puis deux totaux, et les DataFrames produits par chaque bloc
+   :width: 100%
+   :align: center
+
+   Trois blocs, deux totaux. La **fourniture** se compte en kWh × prix par
+   poste, l'**acheminement** mêle composantes fixes et variables (TURPE ou
+   ATRD/ATRT), les **taxes** viennent après (CTA, TICFE ou TICGN, puis TVA).
+   Ce découpage est celui du chiffrage comme celui de la vérification.
+
+   À droite, ce que chaque bloc rend : un ``DataFrame`` par section, puis
+   ``df`` en récapitulatif. C'est ce qui rend une facture **auditable** ligne
+   à ligne.
+
 .. code-block:: text
 
    +---------------------------------------------------------------+
