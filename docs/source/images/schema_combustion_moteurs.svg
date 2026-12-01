@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" viewBox="0 0 980 430" role="img" aria-label="Six modules de combustion, du plus reel au plus simple">
+<title>Combustion et moteurs : six modules, six niveaux de fidelite</title>
+<defs>
+<marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7b8794"/></marker>
+</defs>
+<rect width="980" height="430" fill="#ffffff"/>
+<line x1="70" y1="66" x2="910" y2="66" stroke="#7b8794" stroke-width="1.6" marker-end="url(#fa)"/>
+<text x="74" y="52" fill="#7b8794" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9" font-weight="600">chimie reelle</text>
+<text x="906" y="52" fill="#7b8794" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9" font-weight="600">thermodynamique seule</text>
+<rect x="40" y="90" width="280" height="96" rx="8" fill="#ffffff" stroke="#2670a8" stroke-width="1.6"/>
+<text x="180" y="114" fill="#2670a8" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="600">Combustor_cantera</text>
+<text x="180" y="136" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">Cantera, gri30.yaml</text>
+<text x="180" y="164" fill="#1f2933" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">PCI / PCS, phi, T adiabatique</text>
+<rect x="350" y="90" width="280" height="96" rx="8" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.6"/>
+<text x="490" y="114" fill="#2f7d4f" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="600">OxyCombustion</text>
+<text x="490" y="136" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">stoechiometrie + recyclage</text>
+<text x="490" y="164" fill="#1f2933" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">captage du CO2</text>
+<rect x="660" y="90" width="280" height="96" rx="8" fill="#ffffff" stroke="#b46a00" stroke-width="1.6"/>
+<text x="800" y="114" fill="#b46a00" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="9" font-weight="600">ReciprocatingEngine</text>
+<text x="800" y="136" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">air-standard</text>
+<text x="800" y="164" fill="#1f2933" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">Otto / Diesel</text>
+<rect x="40" y="208" width="280" height="96" rx="8" fill="#ffffff" stroke="#c0392b" stroke-width="1.6"/>
+<text x="180" y="232" fill="#c0392b" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="600">GasTurbine</text>
+<text x="180" y="254" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">Brayton complet</text>
+<text x="180" y="282" fill="#1f2933" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">compresseur + chambre + turbine</text>
+<rect x="350" y="208" width="280" height="96" rx="8" fill="#ffffff" stroke="#7b8794" stroke-width="1.6"/>
+<text x="490" y="232" fill="#7b8794" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="9" font-weight="600">GasTurbine.Combustor</text>
+<text x="490" y="254" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">chambre seule</text>
+<text x="490" y="282" fill="#1f2933" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">apport du PCI, sans chimie</text>
+<rect x="660" y="208" width="280" height="96" rx="8" fill="#fbeaea" stroke="#7b8794" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="800" y="232" fill="#7b8794" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="600">Gaz_Boiler</text>
+<text x="800" y="254" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">ebauche</text>
+<text x="800" y="282" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9" font-weight="600">refuse de calculer</text>
+<text x="820" y="334" fill="#c0392b" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="9" font-weight="600">NotImplementedError</text>
+<rect x="40" y="366" width="900" height="44" rx="6" fill="#f7f9fb" stroke="#7b8794" stroke-width="1.2"/>
+<text x="490" y="386" fill="#1f2933" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="600">meme patron pour tous : Object(), ports, calculate(), puis lecture de .df</text>
+<text x="490" y="402" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">la difference entre deux modules n'est pas le code, c'est ce qu'ils supposent du reel</text>
+</svg>

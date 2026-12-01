@@ -13,6 +13,24 @@ combustion et aux machines thermiques à combustion interne :
 * ``GasTurbine.Combustor`` — chambre de combustion seule (apport du PCI, sans chimie) ;
 * ``OxyCombustion`` — oxy-combustion stœchiométrique avec recyclage de fumées et captage du CO2.
 
+.. figure:: ../images/schema_combustion_moteurs.svg
+   :alt: Six modules de combustion rangés du plus réel au plus simple —
+         Combustor_cantera, OxyCombustion, ReciprocatingEngine, GasTurbine,
+         GasTurbine.Combustor, Gaz_Boiler
+   :width: 100%
+   :align: center
+
+   Six modules, six niveaux de fidélité, classés de la **chimie réelle** (à
+   gauche) à la **thermodynamique seule** (à droite). ``Combustor_cantera``
+   passe par Cantera et ``gri30.yaml`` ; ``GasTurbine.Combustor`` se contente
+   d'apporter le PCI sans chimie ; ``Gaz_Boiler`` (cadre pointillé) est une
+   ébauche qui **refuse de calculer** par ``NotImplementedError``.
+
+   Le patron est le même partout — ``Object()``, ports, ``calculate()``, puis
+   ``.df``. Ce qui diffère d'un module à l'autre n'est pas le code, c'est ce
+   qu'ils supposent du réel.
+
+
 Tous ces modules suivent le patron ``ThermodynamicCycles`` : instanciation de
 ``Object()``, renseignement des ports/paramètres, appel de ``calculate()``, puis
 lecture du DataFrame de synthèse ``.df``.
