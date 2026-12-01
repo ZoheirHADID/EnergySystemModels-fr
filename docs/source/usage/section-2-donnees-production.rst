@@ -16,6 +16,18 @@ l'exemple. Les codes vivent dans les chapitres :doc:`../008-meteo/index` et
    ``OpenWeatherMapClient``, ``MeteoCielClient`` ou ``DJUCalculator`` : si vous
    les rencontrez, c'est une erreur.
 
+.. figure:: ../images/schema_aiguillage_section-2-donnees-production.svg
+   :alt: Aiguillage — trois questions sur les données et la production, à
+         gauche, les chapitres météo et PV à droite
+   :width: 100%
+   :align: center
+
+   Donnée d'entrée d'un côté (la météo), production de l'autre (le champ PV).
+   Les trois questions mènent aux deux chapitres cités en tête de page — c'est
+   la seule section qui renvoie à **deux** chapitres, parce qu'un productible
+   n'a pas de sens sans météo.
+
+
 Par quoi commencer, selon votre question
 ========================================
 

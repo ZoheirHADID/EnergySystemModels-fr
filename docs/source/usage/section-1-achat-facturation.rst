@@ -16,6 +16,21 @@ codes et leurs résultats réels vivent dans le chapitre
    paquet ``energysystemmodels`` existe, mais il ne contient que le noyau de
    calcul (solveurs, description de système), pas les modules métier.
 
+.. figure:: ../images/schema_aiguillage_section-1-achat-facturation.svg
+   :alt: Aiguillage — quatre questions de facturation à gauche, la page de
+         référence à droite
+   :width: 100%
+   :align: center
+
+   Cette page est un **aiguillage**, pas un cours. À gauche les questions,
+   à droite la page qui porte l'exemple chiffré et le code. La question
+   « ma facture est-elle juste ? » mène à l'audit ligne à ligne ; les trois
+   autres à la construction du contrat.
+
+   Aucun code n'est affiché ici : il est dans le chapitre
+   :doc:`../010-achat-energie/index`.
+
+
 Par quoi commencer, selon votre question
 ========================================
 

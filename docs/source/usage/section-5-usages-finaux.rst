@@ -18,6 +18,18 @@ exécutable. Les codes vivent dans les chapitres :doc:`../003-ahu_modules/index`
    rencontrez, c'est une erreur. Le modèle de bâtiment réel s'appelle
    ``BuildingRC`` et s'importe depuis ``Building.BuildingRC``.
 
+.. figure:: ../images/schema_aiguillage_section-5-usages-finaux.svg
+   :alt: Aiguillage — quatre questions sur les usages finaux vers les pages
+         CTA, batteries, bâtiment et pincement
+   :width: 100%
+   :align: center
+
+   Les usages finaux se lisent du plus **local** au plus **global** : l'état de
+   l'air neuf, la puissance d'une batterie, la réaction du bâtiment, puis la
+   récupération entre procédés. Le tableau ci-dessous donne les neuf entrées,
+   y compris les avertissements d'unités.
+
+
 Par quoi commencer, selon votre question
 ========================================
 

@@ -19,6 +19,18 @@ codes et leurs résultats réels vivent dans le chapitre
    ``RefrigerationCycle`` ni ``HeatPump`` : un cycle s'**assemble** à partir de
    ses composants, ou se calcule d'un bloc avec ``Chiller``.
 
+.. figure:: ../images/schema_aiguillage_section-3-transformation.svg
+   :alt: Aiguillage — trois questions sur la transformation de l'énergie vers
+         les pages chiller, compressor et froid_absorption
+   :width: 100%
+   :align: center
+
+   Trois façons d'aborder un cycle : le calculer **d'un bloc** (``chiller``),
+   l'**assembler** composant par composant, ou produire du froid à partir de
+   chaleur (``froid_absorption``). Le tableau ci-dessous détaille les huit
+   entrées ; la figure montre seulement la bifurcation principale.
+
+
 Par quoi commencer, selon votre question
 ========================================
 
