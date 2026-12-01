@@ -9,6 +9,22 @@ l'évolution, pas de temps après pas de temps, de ce qui a une mémoire — le
 niveau d'une bâche, l'intégrale d'un régulateur PID. À chaque pas, le réseau
 hydraulique est résolu (solveur nodal), puis les régulations agissent.
 
+.. figure:: ../images/schema_simulation_temporelle.svg
+   :alt: Régime permanent contre simulation temporelle — une photo figée d'un
+         côté, une courbe pas de temps après pas de temps de l'autre
+   :width: 100%
+   :align: center
+
+   **Simuler** donne une photo : les débits se stabilisent, le niveau ne bouge
+   pas, rien n'a de mémoire. **Simulation temporelle** donne un film : à chaque
+   pas, le réseau est résolu puis les régulations agissent, et seuls les
+   éléments qui ont une mémoire (bâche, PID) évoluent.
+
+   Attention au cas en bas de figure : le ballon stratifié n'utilise ni l'un ni
+   l'autre — il a sa propre horloge, interne au nœud
+   (:doc:`ballon_stratifie_temps`).
+
+
 Ce que le bouton simule, et ce qu'il ne simule pas :
 
 .. list-table::

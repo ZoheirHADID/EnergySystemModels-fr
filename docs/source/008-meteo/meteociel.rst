@@ -13,6 +13,19 @@ par année. C'est la brique qui alimente un modèle de référence IPMVP
 
 Le paquet ``MeteoCiel`` expose trois fonctions :
 
+.. figure:: ../images/schema_meteociel.svg
+   :alt: Chaîne MeteoCiel — du site public au scraping d'une journée, puis à
+         la boucle historique et aux degrés-jours COSTIC
+   :width: 100%
+   :align: center
+
+   La chaîne, du site public jusqu'aux degrés-jours. ``dayScraping`` traite
+   **une** journée et rend un ``DataFrame`` horaire ; ``histoScraping`` boucle
+   dessus ; ``DJU_costic`` transforme chaque journée en degrés-jours. Le point
+   à retenir est en bas : ``histoScraping`` ne renvoie pas un tableau mais
+   **quatre**, déjà agrégés à chaque échelle.
+
+
 .. list-table::
    :widths: 38 62
    :header-rows: 1

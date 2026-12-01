@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="340" viewBox="0 0 960 340" role="img" aria-label="MeteoCiel : du site public aux degres-jours">
+<title>MeteoCiel : du site public aux degres-jours</title>
+<defs>
+<marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7b8794"/></marker>
+<marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2670a8"/></marker>
+<marker id="mv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2f7d4f"/></marker>
+<marker id="mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b46a00"/></marker>
+</defs>
+<rect width="960" height="340" fill="#ffffff"/>
+<rect x="40" y="80" width="190" height="66" rx="8" fill="#f7f9fb" stroke="#7b8794" stroke-width="1.8"/>
+<text x="135" y="106" fill="#7b8794" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="600">meteociel.fr</text>
+<text x="135" y="126" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">pages publiques</text>
+<rect x="272" y="80" width="190" height="66" rx="8" fill="#f7f9fb" stroke="#2670a8" stroke-width="1.8"/>
+<text x="367" y="106" fill="#2670a8" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="600">dayScraping</text>
+<text x="367" y="126" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">une journee, horaire</text>
+<line x1="232" y1="113" x2="268" y2="113" stroke="#7b8794" stroke-width="2" marker-end="url(#ma)"/>
+<rect x="504" y="80" width="190" height="66" rx="8" fill="#f7f9fb" stroke="#2f7d4f" stroke-width="1.8"/>
+<text x="599" y="106" fill="#2f7d4f" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="600">histoScraping</text>
+<text x="599" y="126" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">boucle jour par jour</text>
+<line x1="464" y1="113" x2="500" y2="113" stroke="#7b8794" stroke-width="2" marker-end="url(#ma)"/>
+<rect x="736" y="80" width="190" height="66" rx="8" fill="#f7f9fb" stroke="#b46a00" stroke-width="1.8"/>
+<text x="831" y="106" fill="#b46a00" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="600">DJU_costic</text>
+<text x="831" y="126" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">base 18 / 23 degC</text>
+<line x1="696" y1="113" x2="732" y2="113" stroke="#7b8794" stroke-width="2" marker-end="url(#ma)"/>
+<rect x="40" y="186" width="880" height="60" rx="8" fill="#ffffff" stroke="#7b8794" stroke-width="1.2"/>
+<text x="480" y="206" fill="#1f2933" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="600">histoScraping renvoie QUATRE tableaux, pas un</text>
+<text x="160" y="232" fill="#2f7d4f" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10" font-weight="600">df_histo</text>
+<text x="373" y="232" fill="#2f7d4f" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10" font-weight="600">df_day</text>
+<text x="586" y="232" fill="#2f7d4f" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10" font-weight="600">df_month</text>
+<text x="799" y="232" fill="#2f7d4f" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10" font-weight="600">df_year</text>
+<rect x="40" y="272" width="880" height="44" rx="6" fill="#f2f8f4" stroke="#2f7d4f" stroke-width="1.4"/>
+<text x="480" y="300" fill="#2f7d4f" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="600">horaire -> jour -> mois -> annee : chaque niveau est deja agrege</text>
+</svg>
