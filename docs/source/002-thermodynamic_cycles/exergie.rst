@@ -17,6 +17,23 @@ technologie pourrait, au mieux, récupérer.
 Le module ``ThermodynamicCycles.Exergy.ExergyBalance`` fait ce bilan sur les
 ports des modèles de la bibliothèque :
 
+.. figure:: ../images/schema_exergie.svg
+   :alt: Bilan exergétique — le travail d'arbre entre, l'exergie produite et
+         l'irréversibilité sortent ; en bas, la répartition de la destruction
+         entre compresseur et vanne
+   :width: 100%
+   :align: center
+
+   **En haut**, le bilan d'un composant : 315,8 kW d'arbre donnent 274,7 kW
+   d'exergie utile, 41,1 kW sont détruits (ψ = 0,870). Rien ne se perd au
+   premier principe, tout se paie au second.
+
+   **En bas**, la même installation : le compresseur détruit le plus (62,9 % de
+   la destruction), mais c'est la **vanne** qui pose question — elle consomme
+   7,7 % de l'électricité du compresseur pour ne régler qu'une pression.
+   Produire directement à la bonne pression récupérerait cette exergie.
+
+
 - ``ControlRegion`` — le bilan d'**un** composant : irréversibilité :math:`I`
   et rendement exergétique :math:`\psi` ;
 - ``PlantExergyAnalysis`` — le bilan d'une **installation** : quelle part de
