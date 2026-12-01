@@ -8,6 +8,23 @@ composants thermodynamiques (pas de bilan de matière/énergie interne) mais des
 outils de comparaison, de tracé et d'orchestration qui s'appuient sur les
 modules de cycle. Quatre familles sont documentées :
 
+.. figure:: ../images/schema_outils_diagrammes.svg
+   :alt: Quatre familles d'outils autour des cycles — Carnot et
+         Curzon-Ahlborn, diagramme T-S, diagrammes d'absorption,
+         assembleur de flowsheet
+   :width: 100%
+   :align: center
+
+   Les outils **entourent** les cycles, ils ne les remplacent pas. En haut à
+   gauche, l'analyse de Carnot positionne un COP mesuré face à la limite
+   théorique ; à droite, le diagramme T-S trace le cycle ; en bas, les
+   diagrammes d'absorption (Merkel, Oldham) et l'assembleur de flowsheet.
+
+   Ce point est la raison d'être de la page : ces classes **ne font aucun
+   bilan** de matière ni d'énergie. Les cycles le font ; les outils les
+   lisent, les comparent et les tracent.
+
+
 * l'**analyse de cycle de Carnot** (COP, EER, rendement vs limites théoriques) ;
 * le **diagramme température-entropie** (T-S) d'un fluide pur ;
 * les **diagrammes thermodynamiques** des couples d'absorption (Merkel, Oldham) ;
