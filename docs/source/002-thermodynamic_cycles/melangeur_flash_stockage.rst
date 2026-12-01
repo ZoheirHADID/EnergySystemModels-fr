@@ -5,6 +5,23 @@ Mélangeur, bouteille flash et stockage mélangé
 
 Quatre primitives de flowsheet du paquet ``ThermodynamicCycles`` :
 
+.. figure:: ../images/schema_flowsheet_primitives.svg
+   :alt: Quatre primitives de flowsheet — Mélangeur (N flux vers un),
+         FlashTank (détente et séparation L/V), MulticomponentFlash
+         (Rachford-Rice), MixedStorage (réponse exponentielle)
+   :width: 100%
+   :align: center
+
+   Quatre opérations, quatre questions. Le **mélangeur** réunit ; la
+   **bouteille flash** détente et sépare ; le **flash multiconstituants**
+   partage un mélange entre vapeur et liquide à l'équilibre ; le **stockage
+   mélangé** répond dans le temps avec une constante de temps.
+
+   Toutes échangent par ``FluidPort`` (``fluid``, ``F`` en kg/s, ``P`` en Pa,
+   ``h`` en J/kg) : elles se chaînent donc entre elles et avec le reste de la
+   bibliothèque sans adaptation.
+
+
 - **Mélangeur** (``Mixer``) : réunit :math:`N` flux d'un même fluide (bilan
   masse + énergie) ;
 - **Bouteille flash** (``FlashTank``) : détente à pression imposée et séparation
