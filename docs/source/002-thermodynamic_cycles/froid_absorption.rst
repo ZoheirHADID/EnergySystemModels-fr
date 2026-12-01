@@ -9,6 +9,25 @@ valorisation de chaleur fatale. La vapeur de réfrigérant n'est pas comprimée
 mécaniquement mais *absorbée* par une solution absorbante, puis régénérée par
 apport de chaleur au générateur.
 
+.. figure:: ../images/schema_absorption.svg
+   :alt: Froid à absorption — quatre organes (générateur, condenseur,
+         évaporateur, absorbeur), la chaleur motrice au générateur et la vapeur
+         absorbée au lieu d'être comprimée
+   :width: 100%
+   :align: center
+
+   Le cycle à quatre organes. **Le générateur remplace le compresseur** : on y
+   apporte de la chaleur au lieu d'un travail mécanique. La vapeur, produite à
+   l'évaporateur (le froid utile), est *absorbée* par la solution pauvre dans
+   l'absorbeur, ce qui la remet en circulation sans compression. Deux flux
+   sortent : la chaleur rejetée au condenseur et à l'absorbeur, et le froid
+   produit à l'évaporateur.
+
+   Le COP vaut environ **0,7** en simple effet LiBr-H2O — faible en apparence,
+   mais la chaleur motrice est souvent **gratuite** (fumées, eau chaude fatale),
+   et celle rejetée au condenseur reste récupérable.
+
+
 Les modules d'``EnergySystemModels`` couvrant ce domaine sont :
 
 * :ref:`Absorber <froid_abs_absorber>` — l'absorbeur (composant modulaire, tout couple) ;

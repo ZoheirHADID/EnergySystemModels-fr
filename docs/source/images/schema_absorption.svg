@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="470" viewBox="0 0 1040 470" role="img" aria-label="Froid a absorption : quatre organes, la chaleur au generateur remplace le compresseur">
+<title>Froid à absorption : quatre organes, la chaleur au générateur remplace le compresseur</title>
+<defs>
+<marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c0392b"/></marker>
+<marker id="ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2670a8"/></marker>
+<marker id="fv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2f7d4f"/></marker>
+<marker id="fo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b46a00"/></marker>
+<marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2933"/></marker>
+</defs>
+<rect width="1040" height="470" fill="#ffffff"/>
+<rect x="190" y="70" width="150" height="76" rx="8" fill="#fbe4e4" stroke="#c0392b" stroke-width="2"/>
+<text x="265" y="100" fill="#c0392b" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="600">generateur</text>
+<text x="265" y="122" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">chaleur motrice</text>
+<rect x="640" y="70" width="150" height="76" rx="8" fill="#fdf4e8" stroke="#b46a00" stroke-width="2"/>
+<text x="715" y="100" fill="#b46a00" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="600">condenseur</text>
+<text x="715" y="122" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">rejette a l'air</text>
+<rect x="190" y="300" width="150" height="76" rx="8" fill="#e8f1f8" stroke="#2670a8" stroke-width="2"/>
+<text x="265" y="330" fill="#2670a8" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="600">evaporateur</text>
+<text x="265" y="352" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">produit le froid</text>
+<rect x="640" y="300" width="150" height="76" rx="8" fill="#f2f8f4" stroke="#2f7d4f" stroke-width="2"/>
+<text x="715" y="330" fill="#2f7d4f" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="600">absorbeur</text>
+<text x="715" y="352" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">reabsorbe la vapeur</text>
+<line x1="340" y1="338" x2="636" y2="338" stroke="#2670a8" stroke-width="2.6" marker-end="url(#ff)"/>
+<text x="505" y="326" fill="#2670a8" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="600">vapeur de refrigerant</text>
+<text x="505" y="344" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">absorbe, pas comprime</text>
+<line x1="640" y1="300" x2="340" y2="108" stroke="#2f7d4f" stroke-width="2.6" marker-end="url(#fv)"/>
+<text x="505" y="190" fill="#2f7d4f" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="600">solution RICHE</text>
+<text x="505" y="208" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">porte w_refrig</text>
+<line x1="340" y1="130" x2="640" y2="360" stroke="#2f7d4f" stroke-width="2.6" marker-end="url(#fv)"/>
+<text x="505" y="250" fill="#2f7d4f" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="600">solution PAUVRE</text>
+<text x="505" y="268" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">absorbant conserve</text>
+<line x1="340" y1="90" x2="636" y2="90" stroke="#c0392b" stroke-width="2.6" marker-end="url(#fr)"/>
+<text x="505" y="40" fill="#c0392b" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="600">vapeur</text>
+<line x1="715" y1="146" x2="715" y2="296" stroke="#b46a00" stroke-width="2.6" marker-end="url(#fo)"/>
+<text x="724" y="240" fill="#b46a00" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10">liquide</text>
+<text x="724" y="258" fill="#7b8794" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">+ detente</text>
+<line x1="715" y1="296" x2="340" y2="360" stroke="#b46a00" stroke-width="2.6" marker-end="url(#fo)"/>
+<line x1="100" y1="108" x2="186" y2="108" stroke="#c0392b" stroke-width="3" marker-end="url(#fr)"/>
+<text x="90" y="104" fill="#c0392b" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="10" font-weight="600">Q_gen</text>
+<text x="90" y="120" fill="#7b8794" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8">chaleur gratuite</text>
+<line x1="790" y1="108" x2="840" y2="108" stroke="#b46a00" stroke-width="3" marker-end="url(#fo)"/>
+<text x="846" y="104" fill="#b46a00" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="10" font-weight="600">Q_rejet</text>
+<text x="846" y="120" fill="#7b8794" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8">condenseur + absorbeur</text>
+<line x1="100" y1="338" x2="186" y2="338" stroke="#2670a8" stroke-width="3" marker-end="url(#ff)"/>
+<text x="90" y="334" fill="#2670a8" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="10" font-weight="600">Q_froid</text>
+<text x="90" y="350" fill="#7b8794" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8">la production utile</text>
+<rect x="290" y="402" width="460" height="46" rx="6" fill="#f7f9fb" stroke="#7b8794" stroke-width="1.2"/>
+<text x="520" y="421" fill="#1f2933" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10" font-weight="600">COP = Q_froid / Q_gen  ~  0,7 en simple effet LiBr</text>
+<text x="520" y="439" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8">la chaleur motrice reste recuperable au condenseur</text>
+</svg>
