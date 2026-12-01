@@ -14,6 +14,23 @@ vaporisation.
 
 Les deux briques du module sont :
 
+.. figure:: ../images/schema_distillation.svg
+   :alt: Dééthaniseur — la colonne à 28 plateaux entre condenseur et
+         rebouilleur, la charge, les produits de tête et de fond, et les quatre
+         étapes de résolution
+   :width: 100%
+   :align: center
+
+   La colonne et sa méthode. La **charge** entre au milieu ; les produits
+   sortent en **tête** (C1-C2) et en **fond** (C3+). À droite, ce que le
+   calcul enchaîne : Peng-Robinson pour les propriétés, les bilans MESH par
+   l'algorithme de Thomas modifié, la convergence de Thiele-Geddes sur θ, puis
+   les températures par la méthode K_b et un bilan d'énergie bidirectionnel.
+
+   La difficulté n'est pas le nombre de plateaux mais le **couplage** : chaque
+   plateau résout 16 bilans simultanés, un par constituant.
+
+
 * :ref:`PengRobinsonEOS <distillation_pr>` — l'équation d'état de Peng-Robinson
   (``Distillation.PengRobinson``) ;
 * :ref:`Deethanizer <distillation_deethaniseur>` — la colonne dééthaniseur complète
