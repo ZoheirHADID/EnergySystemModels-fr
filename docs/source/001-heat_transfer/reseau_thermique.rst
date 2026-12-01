@@ -20,6 +20,22 @@ hydraulique), et la méthode de Newton traite les éléments non linéaires
 Exemple : une paroi, dix mètres carrés
 --------------------------------------
 
+.. figure:: ../images/schema_reseau_thermique.svg
+   :alt: Réseau thermique — cinq résistances en série entre l'air extérieur
+         à -10 °C et l'air intérieur à 20 °C, avec les six températures de
+         jonction et une déperdition de 91,50 W
+   :width: 100%
+   :align: center
+
+   La paroi de l'exemple, résolue. Les **inconnues** sont les températures aux
+   jonctions (les cercles) ; le **flux**, lui, est le même partout puisque les
+   résistances sont en série. Le réseau trouve 91,50 W sur 10 m² en **une
+   itération** : linéaire, il n'y a rien à itérer.
+
+   Le saut de -8,29 à 18,62 °C à travers la laine de verre est l'effet
+   recherché — c'est là que passe la chute de température.
+
+
 .. code-block:: python
 
    from HeatTransfer.ThermalNetwork import (FixedTemperature, Convection, ConductionLayer,
