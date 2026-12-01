@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="330" viewBox="0 0 960 330" role="img" aria-label="Trois raccords : Mixer deux entrees une sortie, Splitter une entree deux sorties, Separator_Simple separation liquide vapeur">
+<title>Les trois raccords de ThermodynamicCycles.Fittings</title>
+<defs>
+<marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2933"/></marker>
+<marker id="fb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2670a8"/></marker>
+<marker id="fv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2f7d4f"/></marker>
+<marker id="fo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b46a00"/></marker>
+</defs>
+<rect width="960" height="330" fill="#ffffff"/>
+<text x="160" y="30" fill="#2670a8" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="600">Mixer</text>
+<text x="160" y="50" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">2 entrees, 1 sortie</text>
+<line x1="52" y1="96" x2="118" y2="118" stroke="#2670a8" stroke-width="2.2" marker-end="url(#fb)"/>
+<line x1="52" y1="148" x2="118" y2="126" stroke="#2670a8" stroke-width="2.2" marker-end="url(#fb)"/>
+<text x="44" y="92" fill="#2670a8" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="9">F_a</text>
+<text x="44" y="156" fill="#2670a8" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="9">F_b</text>
+<rect x="120" y="106" width="76" height="34" rx="6" fill="#e8f1f8" stroke="#2670a8" stroke-width="1.8"/>
+<text x="158" y="128" fill="#2670a8" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9" font-weight="600">F_a + F_b</text>
+<line x1="196" y1="123" x2="262" y2="123" stroke="#2670a8" stroke-width="2.2" marker-end="url(#fb)"/>
+<text x="268" y="127" fill="#2670a8" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="10">F_c</text>
+<text x="480" y="30" fill="#2f7d4f" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="600">Splitter</text>
+<text x="480" y="50" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">1 entree, 2 sorties</text>
+<line x1="372" y1="123" x2="438" y2="123" stroke="#2f7d4f" stroke-width="2.2" marker-end="url(#fv)"/>
+<text x="366" y="119" fill="#2f7d4f" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="9">F_a</text>
+<rect x="440" y="106" width="76" height="34" rx="6" fill="#f2f8f4" stroke="#2f7d4f" stroke-width="1.8"/>
+<text x="478" y="128" fill="#2f7d4f" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9" font-weight="600">ratio r</text>
+<line x1="516" y1="116" x2="582" y2="96" stroke="#2f7d4f" stroke-width="2.2" marker-end="url(#fv)"/>
+<line x1="516" y1="130" x2="582" y2="150" stroke="#2f7d4f" stroke-width="2.2" marker-end="url(#fv)"/>
+<text x="590" y="86" fill="#2f7d4f" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="9">r . F</text>
+<text x="590" y="158" fill="#2f7d4f" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="9">(1-r) . F</text>
+<text x="800" y="30" fill="#b46a00" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="600">Separator_Simple</text>
+<text x="800" y="50" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">separation statique</text>
+<line x1="692" y1="123" x2="758" y2="123" stroke="#b46a00" stroke-width="2.2" marker-end="url(#fo)"/>
+<text x="686" y="119" fill="#b46a00" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="9">titre x</text>
+<rect x="760" y="106" width="76" height="34" rx="6" fill="#fdf4e8" stroke="#b46a00" stroke-width="1.8"/>
+<text x="798" y="128" fill="#b46a00" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9" font-weight="600">separe</text>
+<line x1="836" y1="116" x2="902" y2="96" stroke="#b46a00" stroke-width="2.2" marker-end="url(#fo)"/>
+<line x1="836" y1="130" x2="902" y2="150" stroke="#b46a00" stroke-width="2.2" marker-end="url(#fo)"/>
+<text x="910" y="82" fill="#b46a00" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">vapeur</text>
+<text x="910" y="156" fill="#b46a00" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">liquide</text>
+<rect x="110" y="196" width="740" height="44" rx="6" fill="#fbeaea" stroke="#c0392b" stroke-width="1.6"/>
+<text x="480" y="216" fill="#c0392b" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="600">p_a = p_b = p_c — aucune perte de charge</text>
+<text x="480" y="232" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">ni coefficient xi, ni loi delta P : que du bilan de masse et d'energie</text>
+<rect x="110" y="256" width="740" height="44" rx="6" fill="#f7f9fb" stroke="#7b8794" stroke-width="1.2"/>
+<text x="480" y="276" fill="#1f2933" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="600">a ne pas confondre avec les singularites hydrauliques</text>
+<text x="480" y="292" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">coudes, tes, retrecissements : ceux-la ont un xi et une perte de charge</text>
+</svg>

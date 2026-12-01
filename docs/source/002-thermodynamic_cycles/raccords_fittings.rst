@@ -12,6 +12,24 @@ modélisent AUCUNE perte de charge** : les ports partagent la même pression
 **ni de loi** :math:`\Delta P`. Les raccords se limitent aux bilans de masse et
 d'énergie (mélange enthalpique, séparation liquide/vapeur, division de débit).
 
+.. figure:: ../images/schema_raccords.svg
+   :alt: Trois raccords — Mixer (deux entrées vers une), Splitter (une entrée
+         vers deux selon un ratio), Separator_Simple (séparation
+         liquide/vapeur selon le titre)
+   :width: 100%
+   :align: center
+
+   Trois raccords, trois topologies. Le **Mixer** additionne deux débits et
+   mélange les enthalpies ; le **Splitter** divise un débit selon un ratio sans
+   toucher aux propriétés ; le **Separator_Simple** sépare selon le titre
+   d'entrée.
+
+   La règle commune est en bas : :math:`p_a = p_b = p_c`. Ce sont des raccords
+   de **topologie**, pas de résistance — à ne pas confondre avec les
+   :ref:`singularités hydrauliques <coudes_tes_singularites>`, qui ont, elles,
+   un :math:`\xi` et une loi :math:`\Delta P`.
+
+
 Chaque raccord expose une classe ``Object`` avec une méthode ``calculate()`` et
 alimente un ``DataFrame`` pandas ``.df`` pour le reporting. Les connecteurs sont
 des ``FluidPort`` reliés par ``Fluid_connect``.
