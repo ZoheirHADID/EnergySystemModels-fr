@@ -323,6 +323,57 @@ de flash à l'entrée de l'évaporateur. Pour un cycle à recyclage résolu par
 itération plutôt que par ce passage unique, voir ``FlowsheetSolver`` dans
 :doc:`outils_diagrammes`.
 
+Variante — raccorder le groupe à son eau glacée et à son condenseur
+-------------------------------------------------------------------
+
+``Chiller`` prend des **températures de saturation** du frigorigène. Une
+installation, elle, se décrit par ses fluides secondaires : retour d'eau
+glacée, eau de tour ou air extérieur. ``ChillerPerf.secondary_chiller``
+réutilise ``Chiller`` tel quel et lui ajoute quatre ports (``Cold_Inlet``,
+``Cold_Outlet``, ``Hot_Inlet``, ``Hot_Outlet``), en eau ou en air :
+
+* T évaporation = consigne de sortie du fluide froid − approche ;
+* T condensation = sortie du fluide chaud + approche, recalculée jusqu'à
+  stabilisation (la chaleur rejetée vaut froid + compresseur) ; le résidu
+  est publié ;
+* hypothèses écrites dans le module : approche prise à la sortie du fluide
+  secondaire, air **sec** (pas de condensation sur batterie), pas de perte
+  de charge côté secondaire.
+
+.. code-block:: python
+
+    from CoolProp.CoolProp import PropsSI
+    from ThermodynamicCycles.ChillerPerf import secondary_chiller as SC
+
+    g = SC.Object()
+    g.fluid = 'R134a'
+    for port, T, F in ((g.Cold_Inlet, 12.0, 5.0), (g.Hot_Inlet, 30.0, 8.0)):
+        port.fluid, port.P, port.F = 'water', 2e5, F
+        port.h = PropsSI('H', 'P', 2e5, 'T', T + 273.15, 'Water')
+    g.T_cold_out_C = 7.0
+    g.approach_evap_K, g.approach_cond_K = 3.0, 4.0
+    g.superheat_K, g.subcooling_K, g.eta_is = 5.0, 3.0, 0.75
+    g.calculate()
+    print(f"Froid {g.Q_cold_W/1e3:.1f} kW, compresseur {g.W_comp_W/1e3:.1f} kW, rejet {g.Q_hot_W/1e3:.1f} kW")
+    print(f"T_evap {g.T_evap_C:.1f} C, T_cond {g.T_cond_C:.2f} C, eau de condenseur {g.T_hot_out_C:.2f} C")
+    print(f"EER {g.EER:.3f}, {g.iterations} iterations, residu {g.residual:.1e} K")
+
+Sortie (exécutée le 02/12/2026) :
+
+.. code-block:: text
+
+    Froid 104.9 kW, compresseur 19.8 kW, rejet 124.7 kW
+    T_evap 4.0 C, T_cond 37.73 C, eau de condenseur 33.73 C
+    EER 5.295, 5 iterations, residu 2.5e-07 K
+
+Dans l'IHM, c'est le nœud **« Groupe froid raccordé (eau / air) »** (palette
+*Production d'utilités*) : entrée 0 = fluide froid, entrée 1 = fluide chaud ;
+eau ou air selon la source branchée. Scène livrée : « 2 - Froid et
+cryogenie / Groupe froid raccorde - eau glacee et condenseur a eau ». Les
+contrôles sont de **cohérence** (même EER que ``Chiller`` aux mêmes
+températures à 1e-12, bilans des deux côtés à 1e-9) : aucun cas publié de ce
+couplage n'est détenu.
+
 Cas limite que le modèle refuse — cycle transcritique
 -----------------------------------------------------
 
