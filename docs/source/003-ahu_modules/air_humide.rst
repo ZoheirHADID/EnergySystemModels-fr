@@ -163,6 +163,109 @@ Notes
 * **Références** : ASHRAE Handbook — Fundamentals (2013), ch. 1 Psychrometrics ;
   Hyland & Wexler (1983) ; Roland Stull (2011) pour la variante de ``T_wb``.
 
+.. _air_humide_comprime:
+
+Air humide sous pression — dans un ``FluidPort``
+------------------------------------------------
+
+Les fonctions ci-dessus traitent l'air **à pression atmosphérique**, avec les
+équations ASHRAE et un port dédié (``AirPort``). Pour un **compresseur**, une
+conduite d'air comprimé ou un ballon tampon sous 7 bar, il faut au contraire un
+fluide que CoolProp sait calculer comme n'importe quel autre : c'est le rôle de
+``ThermodynamicCycles.FluidPort.humid_air``.
+
+L'air humide y est un **mélange CoolProp** azote / oxygène / argon / eau. Le
+port reste un ``FluidPort`` ordinaire — compresseur, conduites et ballons le
+calculent sans type de port nouveau. Les modèles de traitement d'air (``AHU``)
+gardent leurs équations ASHRAE : deux fonctions font le pont.
+
+Composition de l'air sec
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+ASHRAE *Fundamentals* 2021, ch. 1 « Psychrometrics », p. 1.1 (Harrison 1965,
+% volumiques) : azote 78,084 — oxygène 20,9476 — argon 0,934.
+
+.. note::
+   **Hypothèse déclarée** : les constituants mineurs (CO₂ ~0,04 %, néon…)
+   sont reportés au prorata sur ces trois corps.
+
+Fonctions
+~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 66
+
+   * - Fonction
+     - Rôle
+   * - ``humid_air_fluid(x_water)``
+     - chaîne CoolProp du mélange, pour une fraction **molaire** d'eau
+   * - ``set_humid_air(port, P, T, RH=…|W=…, F=…)``
+     - prépare un ``FluidPort`` complet à (P, T) et humidité relative
+       (ASHRAE/``HAPropsSI``) ou humidité absolue ; rend la chaîne de fluide
+   * - ``W_from_fluid(fluid)`` / ``x_water_from_fluid(fluid)``
+     - relisent l'humidité absolue (kg/kg air sec) et la fraction molaire
+       depuis la chaîne CoolProp
+   * - ``x_water_from_W(W)`` / ``W_from_x_water(x)``
+     - conversions entre humidité absolue et fraction molaire
+   * - ``condensate_PT(fluid, m_dot, P, T)``
+     - **flash pression-température** : eau condensée (kg/s), fluide de la
+       phase gazeuse restante et son débit
+
+Exemple : condensation au refoulement d'un compresseur
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Cas d'Atlas Copco, *Compressed Air Manual*, § 5.4.1 « Condensation quantity
+calculation », p. 118 : 445 l/s aspirés à 1 bar(a), 30 °C, 60 % HR, comprimés
+à 8 bar(a) puis refroidis à +6 °C.
+
+.. code-block:: python
+
+    from CoolProp.HumidAirProp import HAPropsSI
+    from ThermodynamicCycles.FluidPort import humid_air as HA
+    from ThermodynamicCycles.FluidPort.FluidPort import FluidPort
+
+    # air aspiré : 445 l/s à 1 bar, 30 °C, 60 % HR
+    v = HAPropsSI("Vda", "T", 303.15, "P", 1e5, "R", 0.6)   # m³ / kg d'air sec
+    W1 = HAPropsSI("W", "T", 303.15, "P", 1e5, "R", 0.6)
+    m_tot = (0.445 / v) * (1.0 + W1)
+
+    p = FluidPort()
+    HA.set_humid_air(p, P=101325.0, T=303.15, RH=0.60, F=m_tot)
+
+    # refroidissement à 6 °C sous 8 bar
+    m_cond, fluid_gaz, m_gaz = HA.condensate_PT(p.fluid, m_tot, 8e5, 279.15)
+    print("condensat = %.2f g/s = %.1f kg/h" % (m_cond * 1000, m_cond * 3600))
+
+Sortie réelle :
+
+.. code-block:: text
+
+   condensat = 7.66 g/s = 27.6 kg/h
+
+Validation
+~~~~~~~~~~
+
+* **Atlas Copco** (2015) § 5.4.1 p. 118 : condensat publié 7,6 g/s ≈ 27,4 kg/h,
+  retrouvé à **0,8 %** en calcul massique.
+* **Recoupement ASHRAE** (``HAPropsSI``, RP-1485) : humidité absolue reconstruite
+  à 1e-9 ; hausse d'enthalpie à la compression (30 °C / 1 bar → 604,5 K /
+  8 bar) à **0,03 %** — l'air **sec** de CoolProp s'en écarte de 1,4 %.
+
+.. important::
+   La validation Atlas Copco correspond à l'air d'aspiration à **1 bar** ;
+   au-delà, la composition se conserve mais le mélange n'est plus dans le
+   domaine recommandé pour un usage quantitatif fin.
+
+.. warning::
+   **Limite mesurée** : le flash pression-**enthalpie** diphasique de CoolProp
+   se trompe de **0,77 K** (mesuré à 8 bar / 6 °C). Un ballon tampon doit donc
+   calculer sa condensation **à température connue**
+   (``condensate_PT``), pas par un flash enthalpique.
+
+Voir aussi
+----------
+
 Voir aussi
 ----------
 
