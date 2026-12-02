@@ -337,6 +337,34 @@ Paramètres possibles
   (optionnel, défaut : π/2, soit un tube vertical)
 - ``Inlet`` : Connecté via ``Fluid_connect()``
 
+**Options de régime et de calcul (``StraightPipe``)**
+
+Le calcul historique (liquide, gaz, vapeur) est **inchangé au bit près** tant
+que ces options restent à leur valeur par défaut. Elles ne s'activent que si
+on les renseigne explicitement :
+
+- ``compressible_process`` : ``'adiabatic'`` (défaut, tube court calorifugé) ou
+  ``'isothermal'`` (longue conduite non calorifugée, gazoduc) — Crane TP-410 p. 1-8.
+  Un gaz n'est recalculé qu'au-delà de 10 % de perte.
+- ``two_phase_policy`` : méthode de perte de charge d'une **vapeur humide**
+
+  - ``'lockhart_martinelli'`` (défaut) — Perry 2008 éq. 6-134 ;
+  - ``'muller_steinhagen_heck'`` — Müller-Steinhagen & Heck, *Chem. Eng.
+    Process.* 20 (1986) 297-308, éq. 2 à 7 et 10. Tube lisse ; refuse
+    :math:`Re_{lo} \le 100` (éq. 10). Utile là où Lockhart-Martinelli refuse
+    un écoulement liquide laminaire (peu chargé) ;
+  - ``'homogeneous'`` — hypothèse déclarée, égale au calcul historique.
+
+- ``heat_loss`` : ``False`` par défaut. À ``True``, la conduite devient une
+  **ligne à déperditions** : marche par segments couplant les pertes
+  thermiques et la perte de charge. Une vapeur qui condense en chemin sort
+  **humide** (condensat entraîné) — la purge est un composant distinct placé
+  en ligne (:ref:`purgeur de vapeur <purgeur_vapeur>`). Paramètres alors
+  requis : ``d_o`` (diamètre extérieur), ``k_pipe``, ``insulation_thickness``,
+  ``k_insulation``, plus ``h_in``/``h_out``/``emissivity``. Validation :
+  Çengel & Ghajar 2015, exemple 3-8 p. 166-167 (121 W/m publiés, 120,80 W/m
+  calculés).
+
 **Sink.Object()** :
 
 - ``Inlet`` : Connecté via ``Fluid_connect()``
