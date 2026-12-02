@@ -440,3 +440,184 @@ Pièges (séparateur)
 Pour une détente **et** une séparation dans le même appareil, voir la
 :ref:`bouteille flash <flashtank>` ; pour un mélange de plusieurs constituants,
 le :ref:`flash multi-constituants <flash_multiconstituants>`.
+
+.. _purgeur_vapeur:
+
+Purgeur de vapeur en ligne (``ThermodynamicCycles.Hydraulic.SteamTrap``)
+------------------------------------------------------------------------
+
+Rôle
+~~~~
+
+Un réseau vapeur transporte de la vapeur **humide** : la condensation des
+parois se forme dans les points bas. Le purgeur évacue ce condensat **sans
+laisser fuir la vapeur vive**. Il se place **en ligne**, entre deux tronçons :
+
+.. code-block:: text
+
+   Inlet (vapeur humide) --> [ purgeur ] --> Outlet (vapeur sèche qui continue)
+                                  |
+                                  v  Drain (condensat + fuite, à P_back)
+
+Le modèle est un modèle de **comportement** : le matériel est donné (diamètre
+d'orifice, contre-pression), le modèle rend les **débits**. Le
+**dimensionnement** (capacité et facteur de sécurité) relève d'un modèle
+distinct — design et bilan restent séparés.
+
+Connecteurs
+~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 20 58
+
+   * - Port
+     - Rôle
+     - Contenu
+   * - ``Inlet``
+     - vapeur humide amont
+     - ``fluid``, ``P`` (Pa), ``h`` (J/kg), ``F`` (kg/s)
+   * - ``Outlet``
+     - vapeur sèche qui continue
+     - même ``P``, débit vapeur **moins** la fuite
+   * - ``Drain``
+     - retour condensat
+     - ``P_back``, débit condensat **plus** la fuite
+
+Équations
+~~~~~~~~~
+
+La séparation liquide/vapeur réutilise ``Fittings.Separator_Simple`` (aucune
+duplication de code) : au titre d'entrée :math:`x`, on obtient
+:math:`\dot m_{liq} = (1-x) F` et :math:`\dot m_{vap} = x F`.
+
+La fuite d'un purgeur défaillant est une **détente isentropique** de la vapeur
+saturée à travers l'orifice, jusqu'à la pression de col. CoolProp donne
+:math:`s_1`, puis :
+
+.. math::
+
+   G(P) = \rho(P, s_1)\sqrt{2\left(h_1 - h(P, s_1)\right)}
+   \qquad
+   \dot m_{fuite} = G \cdot \frac{\pi d^2}{4} \cdot f
+
+où :math:`G` est **maximisé sur la pression de col** (écoulement critique) et
+pris à :math:`P_{back}` si la contre-pression dépasse la pression critique.
+Aucune corrélation n'est recodée (pas de formule de Napier) : c'est CoolProp qui
+fixe la thermodynamique.
+
+États du purgeur
+~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: 24 22 54
+
+   * - ``state``
+     - Situation
+     - Effet
+   * - ``'ok'`` (défaut)
+     - purgeur sain
+     - condensat évacué, **aucune** vapeur vive ne passe
+   * - ``'failed_open'``
+     - bloqué ouvert
+     - orifice entièrement ouvert : ``G · π d²/4``
+   * - ``'leaking'``
+     - fuite partielle
+     - fraction ``leak_area_fraction`` de la section ouverte
+
+``leak_estimate`` choisit l'hypothèse de fuite : ``'high'`` (vapeur seule dans
+l'orifice) ou ``'low'`` (vapeur **freinée par le condensat**, estimation haute
+divisée par 1,38 — rapport des deux estimations du tableau 14.1 de Taplin pour
+1/8" et 1/2").
+
+Paramètres
+~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: 24 18 58
+
+   * - Attribut
+     - Défaut
+     - Description
+   * - ``P_back``
+     - *(requis)*
+     - pression du retour condensat (Pa), **inférieure** à la ligne
+   * - ``orifice_diameter``
+     - ``None``
+     - diamètre d'orifice (m) ; requis dès que ``state`` ≠ ``'ok'``
+   * - ``state``
+     - ``'ok'``
+     - ``'ok'``, ``'failed_open'`` ou ``'leaking'``
+   * - ``leak_area_fraction``
+     - 1.0
+     - part de l'orifice ouverte (état ``'leaking'``), dans [0, 1]
+   * - ``leak_estimate``
+     - ``'high'``
+     - ``'high'`` ou ``'low'``
+
+Sorties : ``x_in`` (titre d'entrée), ``condensate_flow`` (kg/s),
+``leak_flow`` (kg/s de vapeur vive perdue), ``mass_flux`` (kg/s/m²),
+``choked`` (écoulement critique atteint), et les trois ports renseignés.
+
+Exemple
+~~~~~~~
+
+Vapeur humide à 100 psi (titre 95 %), 0,5 kg/s, purgeur de 1/8" **bloqué
+ouvert**, retour condensat à la pression atmosphérique :
+
+.. code-block:: python
+
+    from ThermodynamicCycles.FluidPort.FluidPort import ThermoPropsSI
+    from ThermodynamicCycles.Hydraulic import SteamTrap
+
+    t = SteamTrap.Object()
+    P = 100.0 * 6894.757293168      # 100 psi
+    t.Inlet.fluid = "Water"
+    t.Inlet.P = P
+    t.Inlet.F = 0.5                                 # kg/s
+    t.Inlet.h = ThermoPropsSI("H", "P", P, "Q", 0.95, "Water")   # titre 95 %
+    t.P_back = 1.013e5
+    t.orifice_diameter = 0.003175   # 1/8 pouce
+    t.state = "failed_open"         # purgeur bloqué ouvert
+    t.calculate()
+
+    print("condensat    : %.4f kg/s" % t.condensate_flow)
+    print("fuite vapeur : %.6f kg/s" % t.leak_flow)
+    print("flux massique: %.1f kg/s/m2" % t.mass_flux)
+
+Sortie réelle :
+
+.. code-block:: text
+
+   condensat    : 0.0250 kg/s
+   fuite vapeur : 0.007959 kg/s
+   flux massique: 1005.3 kg/s/m2
+
+Validation (Taplin 2014)
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Le modèle reproduit le tableau 14.1 p. 265 de Taplin,
+*Boiler Plant and Distribution System Optimization Manual* (3e éd., 2014),
+source enregistrée au registre des références : coût annuel de la vapeur perdue
+par un purgeur ouvert à 100 psi. L'estimation **haute** est retrouvée à −0,4 %
+(1/8") et −0,8 % (1/2") ; l'estimation **basse** (÷ 1,38) à moins de 1 % sur
+les trois diamètres.
+
+.. note::
+   La valeur 1/4" **haute** du tableau (16 600 $) n'est pas reproduite : elle
+   est incohérente avec la loi en :math:`d^2` que suivent ses deux voisines
+   (et avec la valeur basse 9 250 = 4 × 2 300). Le modèle rend ~12 700 $. Cet
+   écart de la source est **documenté**, pas corrigé en silence.
+
+.. warning::
+   Le modèle **refuse** plutôt que de deviner : contre-pression supérieure à la
+   ligne, orifice manquant alors que le purgeur est déclaré défaillant, ou
+   fuite calculée supérieure au débit de vapeur disponible — chaque cas lève
+   ``SteamTrapError`` (sous-classe de ``ValueError``).
+
+Le nœud correspondant dans ``PyqtSimulator`` est le **nœud 709** ; pour la
+séparation seule, voir le séparateur ci-dessus ; pour la détente **et** la
+séparation, la :ref:`bouteille flash <flashtank>`.
+

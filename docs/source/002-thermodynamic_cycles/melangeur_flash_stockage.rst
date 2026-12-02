@@ -26,10 +26,13 @@ Quatre primitives de flowsheet du paquet ``ThermodynamicCycles`` :
   masse + énergie) ;
 - **Bouteille flash** (``FlashTank``) : détente à pression imposée et séparation
   liquide/vapeur saturés ;
+- **Ballon dynamique physique** (``FlashTankDynamique``) : volume fermé suivi en
+  masse et énergie interne — le ballon tel qu'il se comporte dans le temps ;
 - **Flash multi-constituants** (``MulticomponentFlash``) : partage d'un mélange
   entre vapeur et liquide en équilibre (Rachford-Rice) ;
 - **Stockage mélangé** (``Tank.MixedStorage``) : ballon monocouche parfaitement
   mélangé, réponse thermique exponentielle.
+
 
 Toutes échangent l'information par des ``FluidPort`` (attributs ``fluid``, ``F``
 en kg/s, ``P`` en Pa, ``h`` en J/kg).
@@ -97,6 +100,30 @@ faible** des entrées :
 
 La température de sortie est déduite par CoolProp :
 :math:`T_{o} = T(P_{out}, h_{out}) - 273{,}15` (°C).
+
+Mélange multi-constituants
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Quand les courants portent une **composition**, le mélangeur en fait le bilan
+**constituant par constituant** au lieu de reconduire la composition du premier
+courant. C'est la conservation de la masse de chaque espèce ; le bilan global
+n'en est que la somme :
+
+.. math::
+
+   w_{o,i} = \frac{\sum_k F_k\, w_{k,i}}{\sum_k F_k}
+
+La base (molaire ou massique) doit être la même sur tous les courants d'entrée ;
+une incohérence lève une erreur explicite plutôt que de produire un mélange
+silencieusement faux.
+
+.. note::
+   Le **défaut historique est inchangé** : sans composition renseignée, le
+   mélangeur se comporte exactement comme décrit ci-dessus. L'option
+   multi-constituants ne s'active que si les courants la portent, si bien
+   qu'aucune scène existante ne change de résultat.
+
+
 
 Paramètres
 ~~~~~~~~~~
@@ -275,6 +302,158 @@ Sortie réelle :
    Fraction vapeur x : 0.1528
    T flash           : 99.61 °C
    Débit vapeur      : 0.1528 kg/s
+
+.. _flashtank_dynamique:
+
+Ballon dynamique physique (``ThermodynamicCycles.FlashTankDynamique``)
+----------------------------------------------------------------------
+
+Rôle
+~~~~
+
+La classe précédente répond à une question de **consigne** : « la pression est
+imposée, que sort-il ? ». Un ballon réel est d'abord **un volume fermé** : sa
+pression monte ou descend selon ce qui entre, ce qui sort et ce qu'on y
+apporte. Un modèle statique ne peut donc pas répondre à « en combien de temps
+la pression retombe ? » ni à « quel volume amortit cet appel ? ».
+
+``FlashTankDynamique`` est la **troisième classe** de la famille, à côté du
+**design** (``steam_line_sizing``, ``AirCoolerDesignHEX`` : besoin → matériel)
+et de la **consigne** (``FlashTank`` : P imposée → bilans). Elle suit le
+couple **masse / énergie interne** du contenu sur un volume rigide :
+
+.. math::
+
+   \frac{dM}{dt} = \sum \dot m_e - \sum \dot m_s
+   \qquad
+   \frac{dU}{dt} = \sum \dot m_e h_e - \sum \dot m_s h_s + Q
+
+L'état est ensuite déduit par CoolProp de la densité et de l'énergie interne
+massique, sans aucune table interne :
+
+.. math::
+
+   v = \frac{V}{M}, \qquad u = \frac{U}{M}
+   \;\longrightarrow\;
+   P,\ T,\ x,\ \text{niveau} = f(v, u)
+
+.. note::
+   ``FlashTank`` (consigne) **reste le défaut** des scènes : cette classe est
+   le modèle physique optionnel, à mobiliser quand le volume et le temps
+   comptent. Aucune donnée constructeur n'a de valeur par défaut : le volume
+   ``V``, le pas de temps ``dt`` et l'état initial sont des **entrées
+   obligatoires**.
+
+Paramètres
+~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 20 60
+
+   * - Attribut
+     - Défaut
+     - Description
+   * - ``V``
+     - *(requis)*
+     - volume interne du ballon (m³), strictement positif
+   * - ``fluid``
+     - *(requis)*
+     - fluide du contenu (``"Water"``, …)
+   * - ``dt``
+     - *(requis)*
+     - pas de temps (s)
+   * - ``P0`` + ``x0``
+     - —
+     - état initial diphasique (pression Pa, titre massique)
+   * - ``P0`` + ``T0``
+     - —
+     - état initial monophasique (pression Pa, température K)
+   * - ``M0`` + ``U0``
+     - —
+     - état initial déjà en masse (kg) et énergie interne (J)
+   * - ``Inlet`` / ``Outlet``
+     - —
+     - ``FluidPort`` ; seul ``F`` (kg/s) est lu en sortie, ``h`` (J/kg) en entrée
+   * - ``Chaleur``
+     - ``None``
+     - puissance thermique reçue (W) ; ``None`` vaut 0
+
+Sorties : ``M`` (kg), ``U`` (J), ``P`` (Pa), ``T`` (K), ``x`` (titre, ``None``
+si monophasique), ``rho``, ``u``, ``niveau`` (fraction de volume liquide),
+ainsi que les bilans du dernier pas ``dM``, ``dU``, ``mdot_in``, ``mdot_out``,
+``Q_W``, ``dPdt`` et **``bilan_energie_W``** (résidu du bilan).
+
+.. important::
+   ``bilan_energie_W`` n'est jamais masqué : c'est le contrôle de convergence
+   en pas de temps. Le schéma est explicite (enthalpie de sortie prise à l'état
+   du ballon en début de pas), donc stable tant que ``dt`` reste petit devant
+   le temps de séjour :math:`V\rho/\dot m`. Si le résidu devient comparable à
+   la puissance échangée, il faut réduire ``dt``.
+
+Garde-fous
+~~~~~~~~~~
+
+* Volume, pas de temps, fluide et état initial absents → ``ValueError``
+  explicite (aucune valeur « plausible » inventée).
+* État hors du domaine CoolProp, ou ballon vidé (``M ≤ 0``) →
+  ``EtatHorsDomaineError``, qui invite à réduire ``dt``.
+
+Exemple
+~~~~~~~
+
+Ballon de 2 m³ d'eau saturée à 10 bar que l'on soutire à 0,5 kg/s :
+
+.. code-block:: python
+
+    from ThermodynamicCycles.FlashTank import FlashTankDynamique
+
+    b = FlashTankDynamique.Object()
+    b.V = 2.0
+    b.fluid = "Water"
+    b.dt = 1.0
+    b.P0 = 10e5          # 10 bar
+    b.x0 = 0.0           # liquide saturé
+    b.calculate()
+    print("M0  =", round(b.M0, 2), "kg")
+
+    b.Outlet.F = 0.5     # soutirage
+    for _ in range(60):
+        b.calculate()    # 60 pas de 1 s = une minute
+
+    print("P   =", round(b.P / 1e5, 3), "bar")
+    print("dP/dt =", round(b.dPdt, 1), "Pa/s")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   M0  = 1774.26 kg
+   P   = 9.989 bar
+   dP/dt = -18.0 Pa/s
+
+Validation (Moran 2003, § 4.3)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Le modèle reproduit deux exercices de référence de M. J. Moran,
+*Introduction to Thermal Systems Engineering* (2003), source enregistrée au
+registre des références du dépôt :
+
+* **Exemple 4.3, p. 73** — réservoir rigide de 10 ft³ de vapeur saturée à
+  212 °F, agité jusqu'à 20 lbf/in² : la masse vaut 0,373 lb et le travail
+  apporté 31,4 Btu. Le modèle retrouve :math:`u_2 = 2701{,}7` kJ/kg contre
+  2701,9 kJ/kg annoncés (écart 0,007 %) et une pression finale de 20,00 lbf/in².
+* **Problème 4.13, p. 92** — 5 kg d'eau à 20 bar, :math:`x = 50\%`, chauffés à
+  volume constant jusqu'à la vapeur saturée.
+
+Ces deux cas sont couverts par
+``test/ThermodynamicCycles/FlashTank/test_flash_tank_dynamique.py``.
+
+.. note::
+   Le mode **air humide** (condensat par ``HAPropsSI`` à la pression du ballon)
+   n'est pas encore traité par cette classe : il relève du chantier « air
+   comprimé » du suivi de sprint.
+
 
 .. _flash_multiconstituants:
 
