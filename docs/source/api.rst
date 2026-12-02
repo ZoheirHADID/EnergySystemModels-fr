@@ -31,6 +31,7 @@ Cycles thermodynamiques — ``ThermodynamicCycles``
    from ThermodynamicCycles.Source import Source
    from ThermodynamicCycles.Sink import Sink
    from ThermodynamicCycles.Compressor import Compressor
+   from ThermodynamicCycles.Compressor import ahri540    # cartes constructeur
    from ThermodynamicCycles.Turbine import Turbine
    from ThermodynamicCycles.Chiller import Object as Chiller
    from ThermodynamicCycles.HEX import TwoStreamEffectivenessNTUHEX
@@ -39,6 +40,8 @@ Cycles thermodynamiques — ``ThermodynamicCycles``
    from ThermodynamicCycles.HEX import ShellAndTubeDesignHEX   # même classe
    from ThermodynamicCycles.Combustion import NG_Heating_Value
    from ThermodynamicCycles.Connect import Fluid_connect
+   from ThermodynamicCycles.FlashTank import FlashTankDynamique  # ballon physique
+   from ThermodynamicCycles.FluidPort import humid_air  # air humide sous pression
 
 Les composants s'assemblent par ``Fluid_connect(aval.Inlet, amont.Outlet)``.
 Détails : :doc:`002-thermodynamic_cycles/index`.
@@ -55,6 +58,7 @@ Hydraulique et aéraulique
 .. code-block:: python
 
    from ThermodynamicCycles.Hydraulic import StraightPipe, TA_Valve
+   from ThermodynamicCycles.Hydraulic import SteamTrap      # purgeur en ligne
    from ThermodynamicCycles.Aeraulic import StraightPipe as AirDuct
    from ThermodynamicCycles.Aeraulic.FanPower import FanPower
 
