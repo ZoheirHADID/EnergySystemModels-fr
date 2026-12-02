@@ -617,4 +617,127 @@ sur un réseau réglé à 6 bar.
      ``F_upstream_kgs`` du ``df``).
    - ``Rv <= 0`` lève ``ValueError`` ; quand l'équation d'état ne sait pas
      s'inverser en (s, v) (mélanges), ``P_i`` est estimée par l'exposant
+
+
+Compresseur frigorigène à cartes constructeur — AHRI 540
+--------------------------------------------------------
+
+Rôle
+~~~~
+
+Un compresseur frigorigène de catalogue ne se décrit pas par une cylindrée et
+un rendement : le fabricant publie ses **cartes**, c'est-à-dire le débit
+massique et la puissance absorbée en fonction des températures de rosée à
+l'aspiration et au refoulement. ``ThermodynamicCycles.Compressor.ahri540``
+évalue ces cartes selon la norme qui les définit.
+
+Source : **ANSI/AHRI Standard 540-2015**, *Performance Rating of Positive
+Displacement Refrigerant Compressors and Compressor Units* — § 5.2 éq. 1
+(polynôme à dix coefficients), § 5.2.1 (coefficients par moindres carrés),
+tableau 2 p. 6 (enveloppe d'application), tableaux F1/F3/F4 p. 20-21
+(critères d'acceptation), annexe D éq. D1 (correction de surchauffe).
+
+Équation
+~~~~~~~~
+
+.. math::
+
+   X = C_1 + C_2 t_S + C_3 t_D + C_4 t_S^2 + C_5 t_S t_D + C_6 t_D^2
+     + C_7 t_S^3 + C_8 t_D t_S^2 + C_9 t_S t_D^2 + C_{10} t_D^3
+
+où :math:`t_S` et :math:`t_D` sont les températures de **rosée** à
+l'aspiration et au refoulement, dans l'unité des coefficients (°C ou °F).
+``X`` vaut successivement le débit massique (``C_mass``) puis la puissance
+absorbée (``C_power``).
+
+.. note::
+   **Hypothèse déclarée** : refoulement **adiabatique**,
+   :math:`h_{out} = h_{in} + (1 - f_{loss})\,W/m`. ``f_loss`` est la part de
+   puissance perdue vers l'ambiance ; elle vaut **0 par défaut**.
+
+Fonctions
+~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Fonction
+     - Rôle
+   * - ``polynomial(C, tS, tD)``
+     - évalue l'équation 1 pour dix coefficients
+   * - ``fit_coefficients(tS, tD, X)``
+     - ajuste les dix coefficients par moindres carrés (§ 5.2.1)
+   * - ``region(tS_C, tD_C)``
+     - région d'enveloppe 1/2/3 (tableau 2) ; hors enveloppe lève
+       ``AHRI540RangeError`` — **aucune extrapolation silencieuse**
+   * - ``verify_rating(kind, rated, measured, …)``
+     - vérifie les caractéristiques annoncées (annexe F) ; rend
+       ``(accepté, ratio)``
+   * - ``superheat_correction(m_rated, v_rated, v_actual, Fv=1.0)``
+     - correction du débit pour une autre surchauffe (annexe D, éq. D1)
+
+Paramètres de la classe ``Object``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+``P_out`` (Pa), ``C_mass`` et ``C_power`` (10 coefficients chacun),
+``rated_superheat_K`` (surchauffe des cartes, 11 K au tableau 1), ``Fv``
+(1 par défaut), ``f_loss`` (0 par défaut), ``check_envelope`` (``True``).
+``tS`` et ``tD`` sont lus **dans CoolProp** (rosée, :math:`Q = 1`) aux
+pressions d'entrée et de refoulement — jamais supposés.
+
+Exemple
+~~~~~~~
+
+Cartes simplifiées (débit et puissance constants) sur un R134a entre une
+rosée d'aspiration de −5 °C et une rosée de refoulement de 45 °C :
+
+.. code-block:: python
+
+    import numpy as np
+    from CoolProp.CoolProp import PropsSI
+    from ThermodynamicCycles.Compressor import ahri540 as A
+
+    C_m = np.zeros(10); C_m[0] = 0.05      # 0,05 kg/s
+    C_w = np.zeros(10); C_w[0] = 5000.0    # 5 kW
+
+    c = A.Object()
+    P1 = PropsSI("P", "T", 268.15, "Q", 1, "R134a")            # rosée -5 °C
+    c.Inlet.fluid, c.Inlet.P = "R134a", P1
+    c.Inlet.h = PropsSI("H", "P", P1, "T", 268.15 + 11, "R134a")  # surchauffe 11 K
+    c.P_out = PropsSI("P", "T", 318.15, "Q", 1, "R134a")       # rosée 45 °C
+    c.C_mass, c.C_power, c.rated_superheat_K = C_m, C_w, 11.0
+    c.calculate()
+
+    print("région %d ; débit %.4f kg/s ; puissance %.0f W"
+          % (c.region, c.mass_flow, c.W_elec))
+
+Sortie réelle :
+
+.. code-block:: text
+
+    région 2 ; débit 0.0500 kg/s ; puissance 5000 W
+
+Validation (ANSI/AHRI 540-2015, annexe F)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **F7.1** (p. 21) : puissance absorbée annoncée 3 000 W à −25/105 °F
+  (région 1) → 3 225 W mesurés (**107,5 %**) : **validée** ; la moyenne de
+  trois compresseurs (106,6 %) dépasse 105,5 % du tableau F4 : **non validée**.
+* **F7.2** : puissance frigorifique annoncée 8 200 W à 10/46 °C (région 3) →
+  7 878 W (**96,1 %**) : **validée** ; moyenne 8 028 W (97,9 % ≥ 97,0 %) :
+  **validée**.
+* L'équation 1 est vérifiée terme à terme ; dix points exacts redonnent les dix
+  coefficients à 1e-9.
+
+.. warning::
+   **Hors de l'enveloppe du tableau 2**, le modèle lève ``AHRI540RangeError``
+   au lieu d'extrapoler : une carte constructeur ne vaut que dans son domaine,
+   et une extrapolation silencieuse donnerait un chiffre crédible mais faux.
+
+.. note::
+   ``Fv = 1`` est l'approximation que la norme autorise elle-même (« peut être
+   utilisée aux fins d'approximation ») ; la valeur exacte relève du fabricant.
+   Le paramètre existe pour l'accueillir, il n'est pas inventé.
+
      isentropique local et ``regime`` le signale.
