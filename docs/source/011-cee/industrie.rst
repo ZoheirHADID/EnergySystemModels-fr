@@ -357,3 +357,10 @@ Paramètres à personnaliser
    * - ``puissance_nominale``
      - puissance du moteur
      - kW, ≤ 3 000
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Secteur industriel du dispositif CEE** : fiches du secteur appliquées telles qu'elles sont publiées.
+
+   Source : **Fiches d'opérations standardisées CEE, secteur industrie** (annexe à l'arrêté du 22 décembre 2014 et ses avenants).

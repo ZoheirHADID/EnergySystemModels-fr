@@ -140,3 +140,10 @@ Pièges :
 
 * sans date, la date du jour fait foi : un calcul refait plus tard peut changer ou tomber à 0 ; toujours passer ``date_engagement`` ;
 * le volume rendu est celui de la fiche **hors bonification**, sauf si ``bonification=`` est passé (voir :doc:`principe`).
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Dates de validité des fiches CEE** : elles sont lues dans les textes d'application (arrêté et avenants), pas recalculées.
+
+   Source : **Arrêté du 22 décembre 2014** et avenants (dates de validité des fiches).

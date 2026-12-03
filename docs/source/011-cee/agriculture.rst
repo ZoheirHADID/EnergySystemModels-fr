@@ -294,3 +294,10 @@ Sortie réelle :
 .. code-block:: text
 
    1 200.0 MWh cumac
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Secteur agricole du dispositif CEE** : la page applique les fiches du secteur telles qu'elles sont publiées.
+
+   Source : **Fiches d'opérations standardisées CEE, secteur agriculture** (annexe à l'arrêté du 22 décembre 2014 et ses avenants).

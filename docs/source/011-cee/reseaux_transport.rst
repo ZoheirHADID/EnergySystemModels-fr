@@ -496,3 +496,10 @@ Sortie réelle :
 .. code-block:: text
 
    448.0 MWh cumac
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Secteur réseaux et transport du dispositif CEE** : fiches du secteur appliquées telles qu'elles sont publiées.
+
+   Source : **Fiches d'opérations standardisées CEE, secteur réseaux et transport** (annexe à l'arrêté du 22 décembre 2014 et ses avenants).

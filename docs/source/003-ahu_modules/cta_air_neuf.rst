@@ -237,3 +237,10 @@ La fonction ``Air_connect()`` permet de chaîner les composants en connectant la
 - **Chauffage** : Ligne horizontale (w constant) vers la droite (T augmente)
 - **Humidification vapeur** : Ligne quasi-horizontale (T légèrement augmente)
 - **Humidification adiabatique** : Ligne isoenthalpique (h constant)
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Récupérateur, batterie et ventilateur** : le bilan d'un caisson neuf suit ASHRAE ch.1 (air humide) et le NUT-ε de Kays & London.
+
+   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1 ; **Kays & London** (NUT-ε).

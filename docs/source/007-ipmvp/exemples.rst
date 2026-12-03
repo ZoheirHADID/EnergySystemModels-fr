@@ -320,3 +320,10 @@ Pour aller plus loin
   (``incertitude_savings``) ;
 * :doc:`modeles_mathematiques` — formules, critères de conformité et seuils ;
 * :doc:`../008-meteo/degres_jours` — calculer les DJU de votre site.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **IPMVP : exemples d'application** (option A, B, C) du protocole, rejoués par ``Mathematical_Models``.
+
+   Source : **EVO, *IPMVP*, vol. I (2012)**, exemples d'application.

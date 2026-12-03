@@ -583,3 +583,10 @@ Sortie réelle :
 .. code-block:: text
 
    624.0 MWh cumac
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Secteur tertiaire du dispositif CEE** : fiches du secteur appliquées telles qu'elles sont publiées.
+
+   Source : **Fiches d'opérations standardisées CEE, secteur tertiaire** (annexe à l'arrêté du 22 décembre 2014 et ses avenants).

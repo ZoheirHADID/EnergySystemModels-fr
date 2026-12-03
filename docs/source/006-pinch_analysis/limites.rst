@@ -366,3 +366,9 @@ Pour aller plus loin
   ``test_intégration_thermique.py`` (bilan de l'étude, réseau jamais au-dessus
   de la cible, saisie refusée).
 
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Linnhoff & Hindmarsh (1983) et Yee & Grossmann (1990) : les hypothèses du pincement** (régime permanent, Cp constants par intervalle). Le chapitre dit ce que le modèle ne couvre pas.
+
+   Source : **Linnhoff & Hindmarsh, Chem. Eng. Sci. 38 (1983) 745-763** ; **Yee & Grossmann, Comput. Chem. Eng. 14 (1990) 1165-1184**.

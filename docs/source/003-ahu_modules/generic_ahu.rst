@@ -244,3 +244,10 @@ débits, ``P[Pa]``. Les puissances thermiques sont ``HC_Q_th[kW]``,
 .. note::
    Les tests de référence sont ``test/AHU/test_GenericAHU_recycling.py`` et
    ``test/AHU/test_GenericAHU_recovery.py``.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Centrale de traitement d'air : bilans de masse et d'enthalpie** de l'air humide autour de chaque composant, avec la droite de saturation et le by-pass pour les batteries.
+
+   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1 ; **ASHRAE Handbook — HVAC Systems and Equipment, 2008**, ch.23.

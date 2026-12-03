@@ -695,3 +695,10 @@ Pièges
 
 Voir aussi : :doc:`contrat_electricite`, :doc:`contrat_gaz`,
 :doc:`exemples/exemple_hta_cu_pf`.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Audit de facture** : chaque poste est rapproché du barème officiel (TURPE ou ATRD / ATRT) et de la facture du fournisseur.
+
+   Source : **TURPE 6** pour l'électricité ; **ATRD / ATRT** pour le gaz ; facture du fournisseur.
