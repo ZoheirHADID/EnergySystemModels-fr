@@ -3,13 +3,91 @@
 Analyse de pincement — PinchAnalysis
 ====================================
 
-Le module ``PinchAnalysis`` optimise la récupération de chaleur entre flux
-chauds et froids : à partir d'une simple liste de flux, il calcule les utilités
-minimales (chaude et froide), la chaleur récupérable, le point de pincement, et
-propose un réseau d'échangeurs. Cette page déroule **un seul cas de bout en
-bout** — le code, ses sorties réelles, puis leur interprétation. Toutes les
-valeurs et figures ci-dessous sont produites en exécutant réellement la
-bibliothèque sur le jeu de flux présenté.
+À quoi ça sert
+--------------
+
+Sur un site, des flux chauds qu'il faut refroidir et des flux froids qu'il faut
+chauffer coexistent : la chaleur évacuée par les uns peut servir à chauffer les
+autres, à condition de le décider **avant** de dessiner les échangeurs. Le
+module ``PinchAnalysis`` répond à cette question en quatre chiffres :
+
+- l'**utilité chaude minimale** ``Heating_duty`` (vapeur, four, résistances) ;
+- l'**utilité froide minimale** ``Cooling_duty`` (eau, aéroréfrigérant) ;
+- la **chaleur récupérable** ``heat_recovery`` entre les flux ;
+- la **température de pincement**, le goulot thermique qui coupe le procédé en
+  deux zones où les règles d'intégration ne sont pas les mêmes.
+
+Il propose ensuite deux réseaux d'échangeurs : celui de la **méthode
+graphique** (utilité minimale) et celui de la **superstructure étagée**
+(coût total le plus faible). Les deux répondent à des questions différentes et
+leurs résultats divergent légitimement — voir :doc:`reseau_echangeurs`.
+
+Cette page est une **annexe vérifiable** : elle rejoue l'exemple à quatre flux
+du guide de formation, avec ses sorties réelles et ses figures, pour contrôler
+une installation de la bibliothèque. Le contenu méthodique est réparti ainsi :
+
+.. toctree::
+   :maxdepth: 1
+
+   methode
+   reseau_echangeurs
+   limites
+
+.. note::
+
+   Le module n'est **pas** un optimiseur de procédé : il ne modifie pas les
+   débits ni les températures cibles, il mesure ce qui est possible avec les
+   flux donnés. Changer le procédé (un pincement mal placé, une colonne à
+   repressuriser) reste une décision d'ingénieur, que ces chiffres servent à
+   éclairer.
+
+Exemple : quatre flux, ΔTmin = 10 °C
+------------------------------------
+
+Le code ci-dessous reproduit l'exemple de formation : deux flux chauds, deux
+flux froids, ``ΔTmin = 10 °C`` (soit ``dTmin2 = 5 K``).
+
+.. code-block:: python
+
+   import pandas as pd
+   from PinchAnalysis import PinchAnalysis
+
+   df = pd.DataFrame({
+       'id': [1, 2, 3, 4],
+       'name': ['H1', 'H2', 'C1', 'C2'],
+       'Ti': [200, 125, 50, 45],
+       'To': [50, 45, 250, 195],
+       'mCp': [3.0, 2.5, 2.0, 4.0],
+       'dTmin2': [5, 5, 5, 5],
+       'integration': [True, True, True, True],
+   })
+
+   # Toute l'analyse est calculée à la construction de l'objet.
+   pinch = PinchAnalysis.Object(df)
+
+   print(f"Température de pincement (décalée) : {pinch.Pinch_Temperature} °C")
+   print(f"Utilité chaude minimale  Qh,min    : {pinch.Heating_duty} kW")
+   print(f"Utilité froide minimale  Qc,min    : {pinch.Cooling_duty} kW")
+   print(f"Chaleur récupérable                : {pinch.heat_recovery} kW")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Température de pincement (décalée) : 55 °C
+   Utilité chaude minimale  Qh,min    : 397.5 kW
+   Utilité froide minimale  Qc,min    : 47.5 kW
+   Chaleur récupérable                : 602.5 kW
+
+**Le bilan sans intégration.** Avant toute récupération, chaque flux est traité
+séparément : il faut évacuer ``450 + 200 = 650 kW`` des flux chauds et fournir
+``400 + 600 = 1000 kW`` aux flux froids. Sans échange interne, cela demanderait
+**1000 kW** d'utilité chaude et **650 kW** d'utilité froide. Avec le réseau, on
+passe de **1000 → 397,5 kW** de vapeur (−60 %) et de **650 → 47,5 kW** d'eau de
+refroidissement (−93 %), uniquement en faisant échanger les flux entre eux.
+
+Les détails de la méthode (cascade, table du problème, courbes composites,
+règle des trois « non ») sont dans :doc:`methode`.
 
 Le problème
 -----------
@@ -23,7 +101,7 @@ Le problème
    détermine combien de chaleur ces flux peuvent s'échanger entre eux, et donc
    les utilités (vapeur, eau de refroidissement) réellement nécessaires.
 
-On considère quatre flux de procédé, avec ``ΔTmin = 10 °C`` (soit
+Le tableau des quatre flux de procédé (``ΔTmin = 10 °C``, soit
 ``dTmin2 = 5 K``) :
 
 .. list-table::
@@ -61,62 +139,24 @@ On considère quatre flux de procédé, avec ``ΔTmin = 10 °C`` (soit
      - 4,0
      - flux froid à chauffer
 
-Le code
--------
+Le détail des tableaux
+----------------------
+
+Les deux tableaux de détail s'obtiennent sur le même objet :
 
 .. code-block:: python
 
-   import pandas as pd
-   from PinchAnalysis import PinchAnalysis
-
-   # Un flux par ligne. Colonnes attendues par PinchAnalysis.Object :
-   #   id, name    : identifiant et nom du flux
-   #   Ti, To      : températures initiale / finale [°C]
-   #   mCp         : débit de capacité thermique [kW/K]
-   #   dTmin2      : ΔTmin/2 propre au flux [K]
-   #   integration : True pour inclure le flux dans l'analyse
-   # Le type (chaud/froid) est déduit automatiquement : Ti > To => chaud.
-   df = pd.DataFrame({
-       'id': [1, 2, 3, 4],
-       'name': ['H1', 'H2', 'C1', 'C2'],
-       'Ti': [200, 125, 50, 45],
-       'To': [50, 45, 250, 195],
-       'mCp': [3.0, 2.5, 2.0, 4.0],
-       'dTmin2': [5, 5, 5, 5],
-       'integration': [True, True, True, True],
-   })
-
-   # Toute l'analyse est calculée à la construction de l'objet.
-   pinch = PinchAnalysis.Object(df)
-
-   # Indicateurs de synthèse
-   print(f"Température de pincement (décalée) : {pinch.Pinch_Temperature} °C")
-   print(f"Utilité chaude minimale  Qh,min    : {pinch.Heating_duty} kW")
-   print(f"Utilité froide minimale  Qc,min    : {pinch.Cooling_duty} kW")
-   print(f"Chaleur récupérable                : {pinch.heat_recovery} kW")
-
    # DataFrames de détail
    print(pinch.stream_list)          # flux + températures décalées
-   print(pinch.df_surplus_deficit)   # cascade énergétique par intervalle
+   print(pinch.df_surplus_deficit[['IntervalName', 'mCp', 'delta_H',
+                                   'cumulative_delta_H']].to_string(index=True))
 
-   # Figures
+   # Figures (matplotlib, ouvertes par la bibliothèque)
    pinch.plot_composites_curves()        # courbes composites chaude / froide
    pinch.plot_GCC()                      # grande courbe composite
    pinch.graphical_hen_design(plot=True) # réseau d'échangeurs proposé
 
-Les résultats
--------------
-
-**1. Indicateurs de synthèse** (sortie console) :
-
-.. code-block:: text
-
-   Température de pincement (décalée) : 55 °C
-   Utilité chaude minimale  Qh,min    : 397.5 kW
-   Utilité froide minimale  Qc,min    : 47.5 kW
-   Chaleur récupérable                : 602.5 kW
-
-**2. Flux avec températures décalées** — ``pinch.stream_list`` :
+**1. Flux avec températures décalées** — ``pinch.stream_list`` :
 
 .. code-block:: text
 
@@ -132,24 +172,26 @@ Les résultats
   ``ΔTmin`` entre tout flux chaud et tout flux froid.
 * ``delta_H = mCp × (To − Ti)`` : enthalpie échangée par le flux.
 
-**3. Cascade énergétique** — ``pinch.df_surplus_deficit`` (cœur de la méthode) :
+**2. Cascade énergétique** — ``pinch.df_surplus_deficit`` (cœur de la méthode,
+détaillé dans :doc:`methode`) :
 
 .. code-block:: text
 
-     IntervalName  Tsup  Tinf  mCp  delta_H  cumulative_delta_H
-          255-200   255   200 -2.0   -110.0             -110.0
-          200-195   200   195 -6.0    -30.0             -140.0
-          195-120   195   120 -3.0   -225.0             -365.0
-           120-55   120    55 -0.5    -32.5             -397.5   <- minimum
-            55-50    55    50  1.5      7.5             -390.0
-            50-45    50    45  5.5     27.5             -362.5
-            45-40    45    40  2.5     12.5             -350.0
+      IntervalName  mCp  delta_H  cumulative_delta_H
+   3      255-200 -2.0   -110.0             -110.0
+   2      200-195 -6.0    -30.0             -140.0
+   1      195-120 -3.0   -225.0             -365.0
+   0       120-55 -0.5    -32.5             -397.5
+   6        55-50  1.5      7.5             -390.0
+   5        50-45  5.5     27.5             -362.5
+   4        45-40  2.5     12.5             -350.0
 
 Le minimum de ``cumulative_delta_H`` vaut **−397,5 kW** à la frontière
 **55 °C** : c'est le point de pincement, et cette valeur donne directement
 ``Qh,min``.
 
-**4. Courbes composites** — ``pinch.plot_composites_curves()`` :
+
+**3. Courbes composites** — ``pinch.plot_composites_curves()`` :
 
 .. figure:: ../images/006_pinch_plot_composites.svg
    :alt: Courbes composites chaude et froide (sortie réelle)
@@ -160,7 +202,7 @@ Le minimum de ``cumulative_delta_H`` vaut **−397,5 kW** à la frontière
    (602,5 kW) ; les écarts résiduels à gauche (47,5 kW) et à droite (397,5 kW)
    donnent les deux utilités minimales.
 
-**5. Grande courbe composite (GCC)** — ``pinch.plot_GCC()`` :
+**4. Grande courbe composite (GCC)** — ``pinch.plot_GCC()`` :
 
 .. figure:: ../images/006_pinch_plot_gcc.svg
    :alt: Grande courbe composite (sortie réelle)
@@ -170,8 +212,8 @@ Le minimum de ``cumulative_delta_H`` vaut **−397,5 kW** à la frontière
    ``Qh,min = 397,5 kW`` et vers le bas de ``Qc,min = 47,5 kW``. C'est l'outil
    pour positionner des utilités à plusieurs niveaux (vapeur HP/MP/BP).
 
-**6. Réseau d'échangeurs proposé** — ``pinch.graphical_hen_design()`` puis
-``pinch.heat_exchangers`` :
+**5. Réseau d'échangeurs proposé** — ``pinch.graphical_hen_design()`` puis
+``pinch.df_exchangers`` :
 
 .. code-block:: text
 
@@ -201,11 +243,6 @@ correspondant :
 
 Les explications
 ----------------
-
-**Le bilan sans intégration.** Avant toute récupération, chaque flux est traité
-séparément : il faut évacuer ``450 + 200 = 650 kW`` des flux chauds et fournir
-``400 + 600 = 1000 kW`` aux flux froids. Sans échange interne, cela demanderait
-**1000 kW** d'utilité chaude et **650 kW** d'utilité froide.
 
 **Pourquoi Qh,min = 397,5 kW et Qc,min = 47,5 kW.** La cascade empile les
 excédents et déficits intervalle par intervalle. Prise telle quelle, elle
@@ -323,6 +360,29 @@ Sortie réelle :
 
 .. code-block:: text
 
-     name   Ti  To StreamType  delta_H
+      name   Ti  To StreamType  delta_H
    0   H1  200  50         HS   -450.0
    1    X   80  80         CS      0.0
+
+Une **colonne manquante** n'est pas signalée par un message : elle ressort en
+``KeyError``, au premier nom de colonne absent. C'est un refus explicite, mais
+tardif — la table de flux doit être complète *avant* l'appel. Les cas limites
+(flux à seuil, pincement multiple, flux dégénérés) sont réunis dans
+:doc:`limites`, avec leurs sorties mesurées.
+
+Pour aller plus loin
+--------------------
+
+- **La méthode, pas à pas** (cascade, table du problème, courbes composites,
+  trois règles d'or) : :doc:`methode`.
+- **Les réseaux d'échangeurs** (méthode graphique et superstructure étagée,
+  coût total annualisé) : :doc:`reseau_echangeurs`.
+- **Les cas limites et les refus** (problème à seuil, pincement multiple,
+  flux isotherme, étude impossible) : :doc:`limites`.
+- **Les logiciels** : l'IHM ``PyqtSimulator`` porte le même calcul en deux
+  nœuds — « Étude de pincement » (op 960, autonome : il relève les flux de la
+  scène et les fait cocher) et l'échangeur de pincement (op 410). Le premier
+  évite la saisie manuelle de la table.
+- **Les flux d'une scène** : ``PinchAnalysis.stream_inventory`` relève les flux
+  directement sur les modèles calculés (échangeurs cochés, machines écartées),
+  sans passer par l'IHM ; voir :doc:`limites`.
