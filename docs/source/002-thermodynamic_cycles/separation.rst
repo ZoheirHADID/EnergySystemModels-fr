@@ -389,3 +389,13 @@ Voir aussi
   mécanique de vapeur : la chaleur des séparations par évaporation ;
 - :doc:`melangeur_flash_stockage` — ballon de flash, séparation liquide/vapeur
   à l'équilibre.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Seader, exemples 4.17, 5.2 et 5.3** : cristallisation, extraction et méthode de Kremser, rejoués chiffre par chiffre.
+
+   Vérifié par ``test/Separation/test_kremser_seader_exemple_5_3.py``.
+
+   Source : **Seader, Henley & Roper, *Separation Process Principles*, 3e éd. (2011)**, exemples 4.17, 5.2 et 5.3.
+

@@ -392,4 +392,12 @@ c'est un défaut mesuré et documenté de la librairie (voir
 préchargé garderait son ancienne pression. Ce modèle ne fait pas exception, il
 se branche comme les autres.
 
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Bell-Delaware** (facteurs de correction de la calandre) : la méthode est celle de Serth & Lestina, appliquée aux faisceaux de l'article de Žukauskas pour le côté tubes.
+
+   Vérifié par ``test/HeatTransfer/test_faisceau_zukauskas_1972.py``.
+
+   Source : **Serth & Lestina, *Process Heat Transfer* (2014)**, ch.5 ; **Žukauskas (1972)**, éq. 38-43.
 

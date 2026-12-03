@@ -571,3 +571,11 @@ Sortie réelle :
    Les distributeurs directionnels sont des modèles de **routage logique** : ils
    n'appliquent aucune perte de charge ni loi :math:`K_v`. Pour un réglage
    hydraulique avec perte de charge et autorité, voir la :ref:`valve_3_voies`.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Détente isenthalpique et loi d'orifice** : CoolProp pour l'état détendu, orifice critique selon Idel'chik pour le débit bloqué.
+
+   Source : **I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, section 4 (orifices) ; états CoolProp.
+

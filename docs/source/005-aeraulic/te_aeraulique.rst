@@ -209,3 +209,13 @@ Pour aller plus loin
 - :doc:`coude_aeraulique`, :doc:`perte_pression_lineaire` — même raccordement.
 - Source : ASHRAE Handbook-Fundamentals 2001 (SI), ch. 34 (tables de jonction) ;
   convention de vitesse de référence de la 2021 (SI), ch. 21, éq. (32) et (33).
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **ASHRAE Fundamentals 2021 ch.21 : tés de gaine** (C selon le débit et la géométrie de branche).
+
+   Vérifié par ``test/ThermodynamicCycles/Aeraulic/test_ashrae_junctions.py``.
+
+   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.21 (junctions).
+

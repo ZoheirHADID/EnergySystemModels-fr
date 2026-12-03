@@ -711,3 +711,11 @@ Sortie réelle :
    Eau évaporée    : 70.4 g/s
    Air sortie      : 89.1 °C, HR 8.3 %
    Conso spécifique: 2667.0 kJ/kg
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Gicquel, chapitre 17 : dessalement (MSF, évaporation à compression mécanique)**, exemples du chapitre.
+
+   Source : **R. Gicquel, *Energy Systems*, chap. 17**, sections MSF et MVR.
+

@@ -194,3 +194,11 @@ Table de personnalisation
 * ASHRAE Handbook — HVAC Systems and Equipment, ch. 21 (Fans) : ``P = Q ΔP / η``
   et loi cubique en variation de vitesse ;
 * NF EN 13053 et EN 16798-3 : SFP comme critère de performance des CTA.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Courbe constructeur du ventilateur** : le point de fonctionnement est l'intersection de la courbe et de la caractéristique du réseau, vérifié sur une courbe publiée.
+
+   Source : **Courbe constructeur** (cf. ``test_ventilateur_courbe``) ; **ASHRAE Fundamentals 2021**, ch.21 pour la loi de réseau.
+

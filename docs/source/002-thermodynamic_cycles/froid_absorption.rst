@@ -731,3 +731,13 @@ Fonctions bas niveau utilisables directement :
     Td = AW.T_dew(p, y)                         # K, température de rosée
     h_liq = AW.h_liquid(Tb, x)                  # J/kg
     h_vap = AW.h_vapor(Td, y)                   # J/kg
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Équations ASHRAE de la solution LiBr-H₂O** (enthalpie et équilibre) pour un bilan cohérent ; les cycles sont ceux de Gicquel, chapitre 10.
+
+   Vérifié par ``test/ThermodynamicCycles/AbsorptionChiller/test_AbsorptionChiller.py``.
+
+   Source : **ASHRAE Handbook** (enthalpie de la solution LiBr-H2O) ; **R. Gicquel, *Energy Systems***, ch.10.
+

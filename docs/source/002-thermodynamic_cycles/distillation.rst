@@ -697,3 +697,12 @@ Sortie réelle :
 Voir aussi : :doc:`../ports_connexions` pour les fluides multiconstituants des
 autres composants.
 
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Seader, exemples du chapitre 9 et méthode raccourcie (Fenske, Underwood, Gilliland).** Les plateaux, le reflux minimum et le nombre d'étages sont comparés aux cas résolus.
+
+   Vérifié par ``test/Distillation/test_colonne_courte_ports.py``.
+
+   Source : **Seader, Henley & Roper, *Separation Process Principles*, 3e éd. (2011)**, ch.9 ; **Fenske (1932)**, **Underwood (1948)**, **Gilliland (1940)**.
+

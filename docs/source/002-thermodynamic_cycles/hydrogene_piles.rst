@@ -746,3 +746,13 @@ Index de ``gz.df`` (clé ``'Gasifier'``) : ``Timestamp``, ``C_in_mol_h``,
 Fonctions utilitaires du module : ``wgs_Kp(T_K)`` (constante d'équilibre WGS) et
 ``channiwala_HHV_MJkg(C, H, O, N, S, ash)`` (PCS d'un solide par analyse élémentaire
 massique, base sèche).
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Gicquel, chapitres 15 et 16 : électrolyse et piles à combustible** (tension de Nernst, rendements).
+
+   Vérifié par ``test/ThermodynamicCycles/FuelCellSystem/test_SOFC_SOEC_Gicquel.py``.
+
+   Source : **R. Gicquel, *Energy Systems*, chap. 15 et 16**.
+

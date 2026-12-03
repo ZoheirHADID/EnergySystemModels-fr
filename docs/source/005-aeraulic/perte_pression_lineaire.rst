@@ -182,3 +182,13 @@ Sortie réelle :
 .. code-block:: text
 
    refusé : Pour shape=oblong, il faut a >= b
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **ASHRAE Fundamentals 2021 ch.21, exemples 6 et 8** : perte de charge de gaine, rejouée par les deux méthodes de l'exemple (rugosité et tables).
+
+   Vérifié par ``test/Reference/test_ashrae2021_duct_examples.py``.
+
+   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.21, Example 6 p.21.6 (Table 2) et Example 8 p.21.23.
+

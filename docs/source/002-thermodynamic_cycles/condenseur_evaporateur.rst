@@ -926,3 +926,11 @@ seul. Entrées : température de paroi ``Tp``, surface ``A_T``, flux sensible
 Le DataFrame ``df`` fournit ``Tp_degC``, ``Ts_degC``, ``A_T_m2``, ``delta_f_mm``,
 ``rho_f_kgm3``, ``Frost_kg``, ``m_f_mgs``, ``m_delta_mgs``, ``m_rho_mgs``,
 ``Mu``, ``Kff_W_mK``, ``Q_fin_W``.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Psychrométrie ASHRAE 2021 ch.1** pour l'air humide, et **NUT-ε** pour l'échange : condensation et évaporation vérifiées sur leurs cas
+
+   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1 ; **Kays & London** (NUT-ε).
+

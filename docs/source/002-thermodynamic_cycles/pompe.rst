@@ -527,3 +527,13 @@ Méthodes
 * ``calculate_eta()`` — Rendement prédit par la corrélation au débit ``F_m3h``
 * ``calculate_from_network_pressure()`` — Recalcul du point sur pression réseau imposée (callback)
 * ``plot_pump_curve(figsize=(14, 10))`` — Tracé de la courbe caractéristique (HMT/ΔP et rendement) avec point de fonctionnement
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **KSB Etanorm 150-125-315, courbe constructeur** : six points de 100 à 350 m³/h (livret de courbes, p. 93), rejoués par le modèle de pompe.
+
+   Vérifié par ``test/Reference/test_ksb_etanorm_150_125_315.py``.
+
+   Source : **KSB, livret de courbes 1311.45/12-FR (2025)**, p. 93, feuille K1311.454/52/2 ; notice p. 4.
+

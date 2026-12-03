@@ -256,3 +256,11 @@ Pour aller plus loin
 - :doc:`coude_aeraulique`, :doc:`te_aeraulique`, :doc:`filtre` — les pertes de
   charge du réseau, elles, s'additionnent.
 - :doc:`perte_pression_lineaire` — la gaine droite.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **ASHRAE : effet système (FSE)** sur les ventilateurs (coude d'aspiration, entrée et sortie).
+
+   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.21 (fan system effect).
+

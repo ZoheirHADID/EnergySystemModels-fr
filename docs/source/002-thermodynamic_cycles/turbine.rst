@@ -240,3 +240,11 @@ débit, et garde celui de la source dans ``TB30.F_upstream``.
      débit nul sans exception jusqu'au 28/09/2026.
    - Dans ``PyqtSimulator``, le champ « Coefficient Stodola K » du nœud vaut
      encore 1,0 par défaut : en mode « simulation », renseignez-le.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Varbanov, Doyle & Smith 2004 : droite de Willans** (W = n·m − W_int), validée sur les réseaux d'utilités de l'article.
+
+   Source : **P. S. Varbanov, S. Doyle, R. Smith, *Modelling and Optimization of Utility Systems*, Chem. Eng. Res. Des. 82(A5) (2004) 561-578**, p. 563-566, éq. 11 et 12.
+

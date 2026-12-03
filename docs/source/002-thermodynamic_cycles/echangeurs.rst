@@ -859,3 +859,11 @@ Sortie réelle :
    renseignées au-delà de ``fluid``, ``h``, ``P`` et ``F``. Le désurchauffeur
    suppose une entrée effectivement surchauffée (:math:`h_{in} > h_{sv}`) pour
    que :math:`Q_{desurch} > 0`.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Efficacité NUT-ε (Kays & London) et DTLM**, comparées aux abaques et aux cas limites (C = 0, C = 1, contre-courant, courants croisés).
+
+   Source : **W. M. Kays & A. L. London, *Compact Heat Exchangers*, 3e éd.** ; **Shah & Sekulic, *Fundamentals of Heat Exchanger Design* (2003)**, Table 3.3.
+

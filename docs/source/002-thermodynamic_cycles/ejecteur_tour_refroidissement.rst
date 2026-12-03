@@ -586,3 +586,11 @@ Sortie ``ct.df`` (index) :
    * - ``w_air_sortie_g_kg``
      - Humidité absolue de l'air sortant
      - g/kg air sec
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **ASHRAE HVAC Systems and Equipment 2008, ch.39 : tour de refroidissement** (approche et Merkel), vérifiée en mode rating.
+
+   Source : **ASHRAE Handbook — HVAC Systems and Equipment, 2008**, ch.39.
+

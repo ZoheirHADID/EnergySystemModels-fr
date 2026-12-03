@@ -130,3 +130,13 @@ résultats chaleur utile, puissance électrique, taux de charge. Il publie ses
 caractéristiques (``P_max_kW``, ``efficiency``, ``P_min_kW``,
 ``response_time_s``) à l'optimiseur d'appoint électrique : voir
 :doc:`../010-achat-energie/appoint_electrique_spot`.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Rendement saisi et bilan électrique** : la classe convertit une puissance électrique en chaleur utile avec un rendement déclaré, sans autre source que la fiche du constructeur.
+
+   Vérifié par ``test/ThermodynamicCycles/ElectricBoiler``.
+
+   Source : **Fiche constructeur** (rendement) ; aucune corrélation publiée n'intervient dans ce modèle.
+

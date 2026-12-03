@@ -517,3 +517,13 @@ Sortie réelle :
    [SOURCE-CALLBACK] flow update: 0.030 -> 0.000 kg/s
       New volumetric flow: 0.00 m3/h
    155.54576584035928
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Gicquel, chapitre 22 : géothermie et solaire thermique** ; la production PV est déléguée à ``pvlib``.
+
+   Vérifié par ``test/ThermodynamicCycles/Geothermal/test_Geothermal_Gicquel.py``.
+
+   Source : **R. Gicquel, *Energy Systems*, chap. 22**.
+

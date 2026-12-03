@@ -188,3 +188,13 @@ Pour aller plus loin
 - :doc:`perte_pression_lineaire` — la gaine droite, même raccordement.
 - Sources : Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd. (2008) ;
   ASHRAE Handbook-Fundamentals 2001 (SI), ch. 34.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **ASHRAE Fundamentals 2021 ch.21 : coudes de gaine** (tableaux de C par rapport ailettes/diamètre).
+
+   Vérifié par ``test/ThermodynamicCycles/Aeraulic/test_ashrae_elbows.py``.
+
+   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.21 (fittings), Table 14 et suivantes.
+
