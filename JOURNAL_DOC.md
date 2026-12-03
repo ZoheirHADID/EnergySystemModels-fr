@@ -1576,3 +1576,18 @@
 - Banc : index 5 (4 blocs), methode 5 (5), reseau_echangeurs 5 (3), limites 5
   (8) ; 117 pages au cran 5. Build Sphinx : 0 warning sur les 4 pages.
 - Suivant : aucun item ne reste ouvert sur ce chapitre.
+
+## 2026-12-03 — CEE : les tableaux tiennent dans la largeur de la page
+- Constat (Zoheir) : les tableaux de `011-cee/index.html` débordaient de la page.
+- Mesure (nouveau `tools/mesure_largeur_tableaux.py`, moteur Chromium réel) :
+  1 663 à 2 086 px requis pour 1 003 px disponibles. Causes : `white-space:
+  nowrap` du thème sur les cellules et les en-têtes, et `table-layout: auto`
+  qui gardait un plancher en pixels sur les colonnes.
+- Correction dans `_static/esm_pleine_largeur.css` seulement (aucun `.rst`
+  réécrit) : retour à la ligne dans les cellules, `table-layout: fixed`,
+  proportions `:widths:` respectées, marge du menu gérée (fixe / < 768 px).
+- Résultat : 13 tableaux des 8 pages tiennent (997-999 px), sans défilement,
+  à 1400, 1024, 768 et 414 px.
+- Au passage : guillemets parasites du texte généré (`pages_cee.py`) corrigés.
+- Banc : pages CEE au cran 5 ; build Sphinx sans warning.
+- Suivant : aucun item ouvert sur ce chapitre.
