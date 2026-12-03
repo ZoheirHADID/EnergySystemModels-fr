@@ -235,3 +235,10 @@ Renvois
 - :doc:`degres_jours` — formule COSTIC, bases, piège du rafraîchissement.
 - :doc:`openweathermap` — la température **instantanée** par API.
 - :doc:`../007-ipmvp/index` — les DJU comme variable explicative.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Données météo d'un service public** : la page lit les observations et prévisions, sans modèle propre à valider.
+
+   Source : **Météociel** (données et prévisions météo publiées).

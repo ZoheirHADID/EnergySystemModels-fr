@@ -277,3 +277,12 @@ Pour aller plus loin
 - :ref:`frost` — l'échangeur givrant complet ``FrostedFinnedTubeHEX``, avec
   frigoporteur, corrélations de la thèse et pertes de charge.
 - :doc:`condenseur_evaporateur` — évaporateurs et batteries froides.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Hadid (2012), section 6 du chapitre 2 : modèle validé sur 60 essais de maquettes M01-M04** (Briggs-Young recalée, ±8 % ; fonction de Lewis, ±15 % ; Vampola pour la perte de charge).
+
+   Vérifié par ``test/ThermodynamicCycles/test_CroissanceDuGivre.py``.
+
+   Source : **M. Hadid, thèse (2012), *Étude d'un échangeur tube-ailettes en condition de givrage*, HAL tel-01674498v1**, ch.2 §6, éq. 2.90 à 2.92.

@@ -219,3 +219,10 @@ Renvois
 
 - :doc:`meteociel` — historique et degrés-jours.
 - :doc:`../gui_tools` — le nœud Météo de ``PyqtSimulator``.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **API OpenWeatherMap** : la page lit l'état courant et les prévisions, sans modèle propre à valider.
+
+   Source : **API OpenWeatherMap** (documentation de l'API).
