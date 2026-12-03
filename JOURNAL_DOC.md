@@ -1555,3 +1555,24 @@
 - Defaut de lib constate : eed_split_unmodelled vaut True des qu'il existe des piquages de part et d'autre du raccord, y compris sur son abscisse (raccord a 3,0 m de 3 piquages a 1, 2, 3 m) — la page le dit sans le masquer ; a confirmer cote lib si ce n'est pas voulu.
 - Banc : collecteur_distributeur au cran 5 (2 blocs + figure), 112 pages au cran 5. Build Sphinx -E -W : 0 warning.
 - Suivant : E4 AdaptivePIDController, E5 WastewaterAeration, E6 EnergyBill.
+
+## 2026-12-03 — E4 : chapitre 006-pinch_analysis (méthode, réseaux, cas limites)
+- Fait : le chapitre n'avait qu'une page (l'annexe à 4 flux, cran 5). Ajout de
+  `methode.rst` (classement et décalage des flux, intervalles, cascade, courbes
+  composites, trois règles d'or, variante dTmin 10 -> 20 C, validation
+  Linnhoff & Hindmarsh 1983 TC3), `reseau_echangeurs.rst` (méthode graphique :
+  568,125 kW récupérés, 94,3 % de la cible ; superstructure étagée de
+  Yee & Grossmann : TAC 38 509 contre 39 181, +1,7 % ; Exemple 1 publié :
+  100 213 contre 174 146, +42,5 %, TAC publié 80 274 documenté) et
+  `limites.rst` (problème à seuil, pincement multiple, flux isotherme, colonne
+  absente, relevé `stream_inventory`, utilité froide vers l'ambiance, nœuds IHM
+  960/410, ce que le module ne fait pas). `index.rst` devient un aiguillage
+  (toctree) et garde son exemple unique.
+- Défaut documentaire corrigé : `pinch.heat_exchangers` -> `pinch.df_exchangers`
+  (l'attribut publié par `graphical_hen_design` est `df_exchangers`).
+- Constat : le pincement multiple n'a pas été reproduit par un jeu de quatre
+  flux (la page le dit et donne un cas qui reste unique) ; aucun cas à seuil
+  n'a été trouvé par balayage avec plus de deux flux chauds.
+- Banc : index 5 (4 blocs), methode 5 (5), reseau_echangeurs 5 (3), limites 5
+  (8) ; 117 pages au cran 5. Build Sphinx : 0 warning sur les 4 pages.
+- Suivant : aucun item ne reste ouvert sur ce chapitre.
