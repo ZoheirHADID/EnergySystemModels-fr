@@ -638,5 +638,4 @@ Sortie réelle :
 
    23.9 MWh cumac
 
-Les fiches d'isolation BAR-EN-101 à 107 sont abrogées au 01/05/2027 :
-une opération engagée à partir de cette date rend 0.
+Les fiches d'isolation BAR-EN-101 à 107 sont abrogées au 01/05/2027 : une opération engagée à partir de cette date rend 0.

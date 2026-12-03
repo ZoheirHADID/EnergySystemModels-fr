@@ -64,9 +64,7 @@ Sortie réelle :
 Version en vigueur
 ------------------
 
-Une fiche change de version (et parfois de barème) au fil des
-arrêtés. La version applicable dépend, elle aussi, de la date
-d'engagement :
+Une fiche change de version (et parfois de barème) au fil des arrêtés. La version applicable dépend, elle aussi, de la date d'engagement :
 
 .. code-block:: python
 
@@ -82,11 +80,7 @@ Sortie réelle :
    2026-08-31 A78-4
    2026-09-01 A82-5
 
-Quand la bibliothèque code plusieurs barèmes, elle prend celui de la
-version en vigueur. Exemple : la fiche TRA-EQ-108 (wagon d'autoroute
-ferroviaire) double son forfait avec la version A37-6 du 01/04/2020. Si les
-coefficients codés ne sont pas ceux de la version en vigueur, une alerte
-``VersionFicheWarning`` le signale.
+Quand la bibliothèque code plusieurs barèmes, elle prend celui de la version en vigueur. Exemple : la fiche TRA-EQ-108 (wagon d'autoroute ferroviaire) double son forfait avec la version A37-6 du 01/04/2020. Si les coefficients codés ne sont pas ceux de la version en vigueur, une alerte ``VersionFicheWarning`` le signale.
 
 Fiches applicables à une date
 -----------------------------
@@ -144,7 +138,5 @@ Sortie réelle :
 
 Pièges :
 
-* sans date, la date du jour fait foi : un calcul refait plus tard peut
-  changer ou tomber à 0 ; toujours passer ``date_engagement`` ;
-* le volume rendu est celui de la fiche **hors bonification**, sauf si
-  ``bonification=`` est passé (voir :doc:`principe`).
+* sans date, la date du jour fait foi : un calcul refait plus tard peut changer ou tomber à 0 ; toujours passer ``date_engagement`` ;
+* le volume rendu est celui de la fiche **hors bonification**, sauf si ``bonification=`` est passé (voir :doc:`principe`).

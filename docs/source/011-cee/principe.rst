@@ -32,9 +32,7 @@ Sortie réelle :
 Ce que rend le calcul
 ---------------------
 
-``return_details=True`` rend un dictionnaire : titre officiel,
-volume, montant en euros, version de la fiche en vigueur à la date et
-date de fin de la fiche.
+``return_details=True`` rend un dictionnaire : titre officiel, volume, montant en euros, version de la fiche en vigueur à la date et date de fin de la fiche.
 
 .. code-block:: python
 
@@ -55,28 +53,14 @@ Sortie réelle :
    date_fin_fiche       None
    applicable           True
 
-Le montant en euros vient du prix interne ``CEE.euro_MWhcumac``
-(5 €/MWh cumac par défaut). **Ce n'est pas un prix de marché** : le
-renseigner avant tout chiffrage (voir la variante ci-dessous).
-
-La zone climatique se donne par ``zone="H1"`` / ``"H2"`` / ``"H3"`` ou par
-le département (``departement=69``, ``departement="2A"``), selon la
-répartition officielle du ministère.
-
-Le calcul donne un **montant**, il ne vérifie pas l'**éligibilité** : les
-conditions techniques de la fiche (performances minimales, qualification du
-professionnel, pièces justificatives) restent à contrôler sur la fiche
-officielle. Une valeur hors des tableaux de la fiche lève une
-``ValueError`` explicite plutôt que de rendre 0.
+Le montant en euros vient du prix interne ``CEE.euro_MWhcumac`` (5 €/MWh cumac par défaut). **Ce n'est pas un prix de marché** : le renseigner avant tout chiffrage (voir la variante ci-dessous).
+ La zone climatique se donne par ``zone=H1`` / ``H2`` / ``H3`` ou par le département (``departement=69``, ``departement=2A``), selon la répartition officielle du ministère.
+ Le calcul donne un **montant**, il ne vérifie pas l'**éligibilité** : les conditions techniques de la fiche (performances minimales, qualification du professionnel, pièces justificatives) restent à contrôler sur la fiche officielle. Une valeur hors des tableaux de la fiche lève une ``ValueError`` explicite plutôt que de rendre 0.
 
 Bonifications
 -------------
 
-Les bonifications de l'arrêté du 29 décembre 2014 (« Coup de pouce »,
-zones non interconnectées, chaleur fatale…) multiplient ou complètent
-le volume de base. On les liste pour une fiche et une date, puis on
-en applique une par son identifiant. Exemple : l'article 4 double le
-volume d'une opération réalisée en zone non interconnectée (outre-mer) :
+Les bonifications de l'arrêté du 29 décembre 2014 (« Coup de pouce », zones non interconnectées, chaleur fatale…) multiplient ou complètent le volume de base. On les liste pour une fiche et une date, puis on en applique une par son identifiant. Exemple : l'article 4 double le volume d'une opération réalisée en zone non interconnectée (outre-mer) :
 
 .. code-block:: python
 
@@ -95,13 +79,7 @@ Sortie réelle :
    ['4', '6.annexes_2_3']
    1 930.0 MWh cumac -> 3 860.0 MWh cumac | article arrêté du 29/12/2014, art. 4
 
-Les conditions d'une bonification (charte signée, catégorie de ménage,
-zone…) ne sont pas vérifiées : c'est à l'appelant de les affirmer, et ses
-paramètres passent par ``parametres_bonification={...}``. La source est
-l'arrêté consolidé au 01/04/2026 : pour les fiches dont un arrêté postérieur
-a changé la bonification (IND-UT-141, TRA-EQ-114, BAR-TH-171…), une
-bonification demandée après cette date lève ``SourcePerimeeError`` plutôt
-que d'appliquer un coefficient périmé.
+Les conditions d'une bonification (charte signée, catégorie de ménage, zone…) ne sont pas vérifiées : c'est à l'appelant de les affirmer, et ses paramètres passent par ``parametres_bonification={...}``. La source est l'arrêté consolidé au 01/04/2026 : pour les fiches dont un arrêté postérieur a changé la bonification (IND-UT-141, TRA-EQ-114, BAR-TH-171…), une bonification demandée après cette date lève ``SourcePerimeeError`` plutôt que d'appliquer un coefficient périmé.
 
 Paramètres à personnaliser
 --------------------------

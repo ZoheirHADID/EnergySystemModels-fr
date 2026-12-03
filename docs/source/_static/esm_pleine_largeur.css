@@ -27,6 +27,7 @@
 .wy-nav-content-wrap {
   max-width: none !important;
   width: auto !important;
+  margin-left: 300px !important;   /* = largeur du menu : le contenu se cale à sa droite */
 }
 
 /* Le contenu lui-même n'a pas de largeur maximale : tableaux et schémas
@@ -102,7 +103,104 @@ footer > hr {
   margin: 0 0 6px;
 }
 
+/* ---------------------------------------------------------------------------
+ * MENU LATÉRAL : contenu qui élargit la page (mesuré : le menu de 300 px a un
+ * `scrollWidth` de 320 px, et la page entière déborde de 1 383 px au lieu de
+ * 1 400 - 300 = 1 100 px). On isole le débordement DANS le menu, qui a déjà
+ * son propre défilement vertical, au lieu de l'imposer à toute la page.
+ * ------------------------------------------------------------------------- */
+.wy-nav-side {
+  overflow-x: hidden;
+}
+
+.wy-menu.wy-menu-vertical {
+  overflow-x: hidden;
+}
+
 /* Les tableaux larges restent lisibles : défilement horizontal s'il le faut. */
 .wy-table-responsive table.docutils {
   width: 100%;
+  table-layout: fixed;   /* largeurs de colonnes = celles imposées par :widths: */
 }
+
+/* En dessous de la largeur où le menu latéral disparaît (thème : 768 px), la
+ * marge de `margin-left: 300px` du conteneur n'a plus lieu d'être — sans cela
+ * les tableaux n'avaient que 45 px de large sur un téléphone. */
+@media screen and (max-width: 768px) {
+  .wy-nav-content-wrap {
+    margin-left: 0 !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * TABLEAUX : tenir dans la largeur de la page (demande de Zoheir, 2026-12-03).
+ *
+ * Mesuré sur la page CEE publiée (tools/mesure_largeur_tableaux.py, moteur
+ * Chromium réel, fenêtre de 1400 px) : les cinq tableaux de fiches réclamaient
+ * 1 663 à 2 086 px pour 1 003 px disponibles, et la page entière débordait
+ * (1 383 px de contenu). Cause : deux règles du thème, plus le gabarit.
+ *
+ *  1. `.wy-table-responsive table td, .wy-table-responsive table th
+ *     { white-space: nowrap }` : AUCUNE cellule ne revient à la ligne, même
+ *     quand `:widths:` demande une colonne étroite (colonne « Désignation »
+ *     à 22 % sur une seule ligne) ;
+ *  2. `.rst-content table.docutils thead { white-space: nowrap }` : idem pour
+ *     les en-têtes ;
+ *  3. Sphinx pose `width: 100%` sur le tableau ET `min-width` (colonne la plus
+ *     large) sur chacune des `<col>` : c'est cette somme de `min-width` qui
+ *     poussait le tableau à 2 000 px, quelle que soit la largeur de l'écran.
+ *
+ * Le texte revient donc à la ligne DANS les cellules, et les proportions
+ * `:widths:` du fichier .rst (traduites en `width` de chaque `<col>`) sont
+ * respectées. Seuls les en-têtes et les cellules d'une seule ligne (code,
+ * dates) gardent leur unité.
+ * ------------------------------------------------------------------------- */
+.wy-table-responsive {
+  overflow-x: auto;                       /* filet de sécurité : petit écran */
+}
+
+.wy-table-responsive table td,
+.wy-table-responsive table th,
+.rst-content table.docutils td,
+.rst-content table.docutils th,
+.rst-content table.docutils thead,
+.rst-content table.docutils thead th {
+  white-space: normal !important;         /* on remet le retour à la ligne */
+  vertical-align: top;                    /* texte long : haut de cellule */
+}
+
+.rst-content table td > p,
+.rst-content table th > p {
+  margin: 0 0 6px;                        /* paragraphes de cellule resserrés */
+}
+
+.rst-content table td > p:last-child,
+.rst-content table th > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Les <col> du gabarit Sphinx portent une largeur calculée par le générateur
+ * (min-width = colonne la plus large). On garde la proportion voulue
+ * (`width`, tirée de `:widths:`) et on laisse le tableau se partager la
+ * largeur disponible : plus de plancher en pixels. */
+.rst-content table.docutils colgroup col {
+  min-width: 0 !important;
+}
+
+/* Une cellule d'une seule ligne (code, date, nombre) ne se coupe pas : elle
+ * peut revenir à la ligne entre deux mots, jamais au milieu d'un mot. */
+.rst-content table td code,
+.rst-content table th code {
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* Mots très longs (identifiants, URL, codes) : coupés proprement s'ils ne
+ * tiennent pas dans la colonne, plutôt que d'allonger le tableau. */
+.rst-content table td,
+.rst-content table th {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+

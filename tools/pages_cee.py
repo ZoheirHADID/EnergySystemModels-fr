@@ -65,13 +65,58 @@ def bloc_texte_court(sortie):
             + textwrap.indent(sortie, "   ") + "\n")
 
 
+def ligne_scindee(ligne):
+    """Ligne dont la fin est une coupure littérale de source (« ... de \"" ou
+    « ... fait \" » en fin de ligne) : le guillemet final est retiré, l'espace
+    restant sépare du mot suivant au lieu de scinder un mot.
+
+    Un guillemet de code n'apparaît que par paires ; un nombre IMPAIR de
+    guillemets sur la ligne signale une coupure de source. Le guillemet final
+    est donc retiré dans les deux cas : ligne de coupure (« ... de \"" ») comme
+    dernière ligne du paragraphe (« ... fait \"" »)."""
+    nue = ligne.rstrip()
+    if nue.endswith('"'):
+        return nue[:-1]
+    return ligne
+
+
 def prose(texte):
     """Texte d'un argument multiligne : la 1re ligne suit les guillemets,
-    les suivantes portent l'indentation du code source."""
+    les suivantes portent l'indentation du code source.
+
+    Les lignes littérales d'un même paragraphe (« ... de \" » puis « 30 kW :
+    ... ») sont RECOLLÉES : la ligne publiée était coupée en deux et le
+    guillemet de fin de source se retrouvait au milieu de la phrase. En RST,
+    une ligne non vide qui suit une ligne de texte en est la continuation —
+    c'est un paragraphe, pas une coupure voulue.
+
+    Une indentation d'origine (liste à puces de `date_validite.rst`,
+    paragraphes numérotés de `PERSO_FICHE`) n'est JAMAIS rognée : c'est elle
+    qui distingue ces lignes d'un paragraphe continu.
+
+    ``directives=True`` (cas de `PERSO_FICHE`) garde le décalage de trois
+    espaces de la directive : les lignes y sont alors toutes décalées de la
+    même quantité, sans quoi le texte ne serait plus dans la directive.
+    """
     if texte.lstrip().startswith(".."):      # directive déjà mise en forme
         return texte.strip("\n") + "\n"
     premiere, _, reste = texte.strip("\n").partition("\n")
-    return (premiere.strip() + "\n" + textwrap.dedent(reste)).strip() + "\n"
+    sortie = [premiere.strip()]
+    for ligne in reste.splitlines():
+        nue = ligne.strip()
+        if not nue:
+            sortie.append("")
+        elif nue.startswith(("* ", "- ")) and not ligne.startswith("  "):
+            # nouvelle puce à la marge : élément de liste distinct
+            sortie.append(nue)
+        else:
+            # ligne indentée (continuation de liste) ou littéral coupé :
+            # même paragraphe, recollé. Les guillemets de coupure de source
+            # sont retirés (un guillemet de code va toujours par paires).
+            sortie[-1] = (sortie[-1].rstrip().replace('"', "") + " "
+                          + nue.replace('"', ""))
+    lignes = [ligne.rstrip() for ligne in sortie]
+    return "\n".join(lignes).replace("  ", " ").strip() + "\n"
 
 
 def titre(t, car="="):

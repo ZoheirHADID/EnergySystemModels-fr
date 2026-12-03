@@ -10,9 +10,7 @@ bâtiment industriel et enveloppe outre-mer.
 Variateur électronique de vitesse
 ---------------------------------
 
-Sur une pompe de 75 kW (IND-UT-102), puis sur un ventilateur de "
-30 kW : le forfait par kW ne change pas, c'est la puissance qui fait "
-le volume.
+Sur une pompe de 75 kW (IND-UT-102), puis sur un ventilateur de 30 kW : le forfait par kW ne change pas, c'est la puissance qui fait le volume.
 
 Tableau du secteur
 ------------------
