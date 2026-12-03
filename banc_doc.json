@@ -633,6 +633,107 @@
    "cran_max": 5,
    "recul": null
   },
+  "docs/source/003-ahu_modules/composant_air_neuf.rst": {
+   "blocs": 2,
+   "empreinte": "bc64e16e260d44a4",
+   "mesure": "2026-12-03T21:10",
+   "figures": [
+    "../images/schema_freshair.svg"
+   ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/003-ahu_modules/composant_airport.rst": {
+   "blocs": 0,
+   "empreinte": "714eff28623da453",
+   "mesure": "2026-12-03T21:09",
+   "figures": [],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/003-ahu_modules/composant_capteur_air.rst": {
+   "blocs": 2,
+   "empreinte": "c497ef7a2d547044",
+   "mesure": "2026-12-03T21:10",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/003-ahu_modules/composant_humidificateur.rst": {
+   "blocs": 3,
+   "empreinte": "ade2350d30a3a1ed",
+   "mesure": "2026-12-03T21:10",
+   "figures": [
+    "../images/schema_humidifier.svg"
+   ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/003-ahu_modules/composant_melange.rst": {
+   "blocs": 2,
+   "empreinte": "ca1e8eaad5a28961",
+   "mesure": "2026-12-03T21:09",
+   "figures": [
+    "../images/schema_airmix.svg"
+   ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/003-ahu_modules/composant_recuperateur_plaques.rst": {
+   "blocs": 2,
+   "empreinte": "2c0c1db8a7b65b6a",
+   "mesure": "2026-12-03T21:09",
+   "figures": [
+    "../images/schema_heatplateexchanger.svg"
+   ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/003-ahu_modules/composant_recuperateur_roue.rst": {
+   "blocs": 2,
+   "empreinte": "ec3df9fc597b3139",
+   "mesure": "2026-12-03T21:09",
+   "figures": [
+    "../images/schema_thermalwheelexchanger.svg"
+   ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/003-ahu_modules/composants_cta.rst": {
    "blocs": 0,
    "empreinte": "b5e3827e1c6960a0",
@@ -676,8 +777,8 @@
   },
   "docs/source/003-ahu_modules/composants_cta_anciennes_versions.rst": {
    "blocs": 0,
-   "empreinte": "2ef1b1847f3a9247",
-   "mesure": "2026-12-03T19:38",
+   "empreinte": "695dfd87a183c7f7",
+   "mesure": "2026-12-03T20:35",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -792,7 +893,7 @@
   "docs/source/003-ahu_modules/index.rst": {
    "blocs": 0,
    "empreinte": "da39a3ee5e6b4b0d",
-   "mesure": "2026-12-03T19:39",
+   "mesure": "2026-12-03T20:28",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",

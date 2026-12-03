@@ -129,7 +129,7 @@ def mesure(chemin):
     return fini
 
 
-def rendu(chemin, png):
+def rendu(chemin, png, selector=""):
     """Capture la page telle qu'un navigateur la dessine (contrôle visuel)."""
     app = QtWidgets.QApplication.instance() or QtWidgets.QApplication(sys.argv)
     vue = QtWebEngineWidgets.QWebEngineView()
@@ -147,8 +147,10 @@ def rendu(chemin, png):
             vue.page().load(QtCore.QUrl.fromLocalFile(os.path.abspath(chemin)))
 
     def _charge(ok):
-        etat["ok"] = ok
-        QtCore.QTimer.singleShot(1500, capturer)
+        if selector:
+            vue.page().runJavaScript(
+                "document.querySelector(%r).scrollIntoView({block: 'center'}); 1" % selector)
+        QtCore.QTimer.singleShot(1200, capturer)
 
     def capturer():
         vue.grab().save(png)
