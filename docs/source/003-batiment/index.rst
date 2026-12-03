@@ -27,4 +27,6 @@ bibliothèque. Les émetteurs (``Building.emetteur``) fournissent la puissance ;
    ``Building.BuildingRC``.
 
    Le modèle n'est pas un composant de CTA : c'est la zone qu'une CTA dessert.
-   Il est donc documenté ici, et non dans :doc:`../003-ahu_modules/composants_cta`.
+   Il est donc documenté ici, et non dans :doc:`../003-ahu_modules/generic_ahu`
+   (CTA complète) ni dans les pages de composants de
+   :doc:`../003-ahu_modules/index`.

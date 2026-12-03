@@ -324,7 +324,7 @@ Libellé de la palette : « Modeles CTA (chaine d'air) » — 18 nœud(s).
        *Réglages* : Perte de pression (bar), w cible (g/kgas), Type d'humidification
      - 1 entrée(s) / 1 sortie(s), air humide ; prise de signal
      - ``AHU.Humidification.Humidifier``
-     - :doc:`../003-ahu_modules/composants_cta`, :doc:`../003-ahu_modules/cta_air_neuf`
+     - :doc:`../003-ahu_modules/composant_humidificateur`, :doc:`../003-ahu_modules/cta_air_neuf`
    * - |ic_230| **Mélangeur d'air**
 
        ``air_mixer.py``
@@ -376,7 +376,7 @@ Libellé de la palette : « Modeles CTA (chaine d'air) » — 18 nœud(s).
        *Réglages* : Efficacité température (%), T° cible air soufflé (°C)
      - 2 entrée(s) / 2 sortie(s), air humide ; prise de signal
      - ``AHU.HeatRecovery.Heat_plate_exchanger``
-     - :doc:`../003-ahu_modules/composants_cta`
+     - :doc:`../003-ahu_modules/composant_recuperateur_plaques`
    * - |ic_480| **Roue enthalpique**
 
        ``thermal_wheel_exchanger.py``
@@ -385,7 +385,7 @@ Libellé de la palette : « Modeles CTA (chaine d'air) » — 18 nœud(s).
        *Réglages* : Efficacité température (%), T° cible (°C)
      - 2 entrée(s) / 2 sortie(s), air humide ; prise de signal
      - ``AHU.HeatRecovery.Thermal_wheel_exchanger``
-     - :doc:`../003-ahu_modules/composants_cta`
+     - :doc:`../003-ahu_modules/composant_recuperateur_roue`
    * - |ic_500| **Batterie chaude à eau**
 
        ``heating_coil_nut.py``
@@ -421,7 +421,7 @@ Libellé de la palette : « Modeles CTA (chaine d'air) » — 18 nœud(s).
        *Réglages* : Température normale (°C), Humidité normale (%), Pression normale (bar abs), Décimales affichées, Grandeur mesurée
      - 1 entrée(s) / 0 sortie(s), air humide ; prise de signal
      - ``AHU.Sensor.AirSensor``
-     - :doc:`../003-ahu_modules/composants_cta`
+     - :doc:`../003-ahu_modules/composant_capteur_air`
    * - |ic_972| **Refroidisseur évaporatif**
 
        ``evaporative_cooler.py``

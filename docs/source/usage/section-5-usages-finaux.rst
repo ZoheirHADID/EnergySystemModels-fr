@@ -45,7 +45,9 @@ Par quoi commencer, selon votre question
    * - « Quelle puissance pour ma batterie chaude ou froide ? »
      - :doc:`../003-ahu_modules/batteries` — ``HeatingCoil``, ``CoolingCoil``
    * - « Humidificateur, récupérateur de chaleur ? »
-     - :doc:`../003-ahu_modules/composants_cta`
+     - :doc:`../003-ahu_modules/composant_humidificateur` (humidificateur),
+       :doc:`../003-ahu_modules/composant_recuperateur_plaques` et
+       :doc:`../003-ahu_modules/composant_recuperateur_roue` (récupérateurs)
    * - « Je veux simuler toute ma CTA d'un coup »
      - :doc:`../003-ahu_modules/generic_ahu` — CTA à recyclage
        (``AirRecyclingAHU``) ou à récupération (``AirRecoveryAHU``)
