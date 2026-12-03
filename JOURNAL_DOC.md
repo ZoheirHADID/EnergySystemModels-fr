@@ -1591,3 +1591,18 @@
 - Au passage : guillemets parasites du texte généré (`pages_cee.py`) corrigés.
 - Banc : pages CEE au cran 5 ; build Sphinx sans warning.
 - Suivant : aucun item ouvert sur ce chapitre.
+
+## 2026-12-03 — CTA : un article par composant (plus de page « hors batteries »)
+- Demande : supprimer le titre « Composants de CTA hors batteries » et traiter
+  chaque composant comme les batteries.
+- Structure : `composants_cta` disparaît de la navigation ; les 7 articles
+  `composant_*` remontent au niveau du chapitre, frères de `batteries`.
+  Fichiers renommés (`git mv`), ancres renommées (`_composant_x`).
+  `_commun.rst` fondu dans l'article du mélange ; page « anciennes versions »
+  conservée comme article.
+- Niveau : 5 pages passées du cran 4 au cran 5 (table de personnalisation +
+  variante mesurée) ; les 7 pages composants sont au cran 5.
+- Renvois corrigés : 4 nœuds de `interface/noeuds.rst`, `003-batiment/index.rst`,
+  `usage/section-5-usages-finaux.rst`, index du chapitre.
+- Build Sphinx : 0 warning. Commits d2d5b4d, 9431f7d, 2eff9f7.
+- Suivant : aucun item ouvert sur ce chapitre.
