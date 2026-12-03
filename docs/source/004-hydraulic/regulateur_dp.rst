@@ -241,3 +241,11 @@ Pour aller plus loin
 * :doc:`resolution_circuit` — dans un réseau résolu par le solveur nodal, la
   pression de référence est celle du nœud d'arrivée de la branche.
 * :doc:`index` — tous les modèles hydrauliques.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Régulateur de pression différentielle** : Kv de la vanne selon IEC 60534, autorité et débit réglé.
+
+   Source : **CEI/IEC 60534-2-1** (dimensionnement des vannes de réglage).
+

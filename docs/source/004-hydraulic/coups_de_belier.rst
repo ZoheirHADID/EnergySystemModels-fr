@@ -184,3 +184,11 @@ Sortie réelle :
   statique en régime permanent pour vérifier la tenue (PN) de la conduite.
 
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Allievi / Joukowsky** pour la surpression en coup brutal (éq. 13 et 40 : célérité dans une conduite mince déformable).
+
+   Source : **Allievi (1913) ; Joukowsky (1898)** ; **Wylie & Streeter, *Fluid Transients in Systems* (1993)**.
+

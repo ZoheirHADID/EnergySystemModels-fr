@@ -214,3 +214,11 @@ Pièges
 
 Des réseaux complets, prêts à ouvrir, sont livrés avec l'IHM : voir la liste des
 17 scènes en fin de :doc:`index`.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Loi des nœuds et résolution par branches** : le circuit de la page est résolu et ses pressions mesurées.
+
+   Source : **Crane TP-410** (perte par branche) ; **lois de Kirchhoff** pour la distribution des débits.
+

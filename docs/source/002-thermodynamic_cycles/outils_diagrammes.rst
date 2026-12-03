@@ -477,3 +477,11 @@ Sortie réelle :
    ``FlowsheetSolver`` dépend de ``networkx`` (construction du graphe, détection
    des cycles, tri topologique) et se place strictement au-dessus des composants
    et de ``Fluid_connect`` existants.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Diagrammes (T-s, h-s, psychrométrique)** : les isovaleurs sont comparées à CoolProp et aux équations ASHRAE ch.1.
+
+   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1 ; **CoolProp**.
+

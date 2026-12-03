@@ -209,3 +209,11 @@ Pour aller plus loin
   :doc:`te_aeraulique`, :doc:`perte_pression_lineaire`.
 - Sources : ASHRAE Handbook-Fundamentals 2001 (SI), ch. 34, tables CD6 et CR6 ;
   Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd. (2008).
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Obstruction et effet système** : réduction de section et perte locale selon Idel'chik, effet système selon ASHRAE.
+
+   Source : **I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, sections 3 et 4 ; **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.21 (system effect).
+

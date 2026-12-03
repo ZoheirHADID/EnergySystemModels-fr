@@ -794,3 +794,13 @@ Sortie réelle :
 
    T ballon         : 54.37 °C
    Énergie cumulée  : 22.853 kWh
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Flash isotherme** : le flash PT de CoolProp et la méthode de Michelsen 1982 (test de stabilité) servent de référence chiffrée.
+
+   Vérifié par ``test/ThermodynamicCycles/FlashTank/test_stabilite_michelsen.py``.
+
+   Source : **M. L. Michelsen, *Fluid Phase Equilibria* 9 (1982) 1-19** ; **CoolProp** (flash TP).
+

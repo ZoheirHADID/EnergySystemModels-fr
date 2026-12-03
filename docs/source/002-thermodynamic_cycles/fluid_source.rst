@@ -306,3 +306,11 @@ où :
 - :math:`P_{norm}` et :math:`T_{norm}` sont la pression et la température normales,
 - :math:`P_{in}` et :math:`T_{in}` sont la pression et la température d'entrée,
 - :math:`H_v` et :math:`H_l` sont les enthalpies de la vapeur et du liquide à la pression d'entrée.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **État d'entrée fixé par la source** : l'enthalpie et l'humidité sont calculées par CoolProp / ASHRAE ch.1, et comparées à ``HAPropsSI``.
+
+   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1 ; **CoolProp** (``PropsSI``, ``HAPropsSI``).
+

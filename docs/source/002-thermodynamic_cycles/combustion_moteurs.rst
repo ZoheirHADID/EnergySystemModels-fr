@@ -774,3 +774,11 @@ Sortie réelle :
 Index du DataFrame ``oxy.df`` : ``fuel``, ``fuel_kg_h``, ``O2_kg_s``,
 ``Q_comb_MW``, ``T_flame_degC``, ``flue_kg_s``, ``CO2_captured_kg_s``,
 ``flue_CO2_%mass``, ``flue_H2O_%mass``.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Moteur à combustion interne** : rendement effectif et bilan (chaleur récupérable) selon Gicquel, chapitre 8.
+
+   Source : **R. Gicquel, *Energy Systems*, chap. 8** (moteurs à combustion interne).
+

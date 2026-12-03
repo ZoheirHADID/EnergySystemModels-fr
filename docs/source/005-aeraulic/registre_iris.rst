@@ -182,3 +182,11 @@ Pour aller plus loin
 
 - :doc:`coude_aeraulique`, :doc:`te_aeraulique`, :doc:`perte_pression_lineaire` —
   même raccordement.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Registre à iris** : le couple débit / perte suit la courbe du constructeur (angle d'ouverture).
+
+   Source : **Fiche constructeur** (courbe du registre à iris).
+

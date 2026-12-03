@@ -211,3 +211,11 @@ Sortie réelle :
 
 Voir aussi : :doc:`fluid_source` pour l'autre extrémité d'une ligne, et
 :doc:`../ports_connexions` pour ``Fluid_connect``.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Bilan de sortie d'un puits** : la pression et l'enthalpie sont celles du port amont ; le contrôle est la conservation de la masse et de l'énergie.
+
+   Source : **ThermodynamicCycles.References** (bilan) ; états CoolProp.
+

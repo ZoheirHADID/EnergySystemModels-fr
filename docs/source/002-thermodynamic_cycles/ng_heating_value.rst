@@ -215,3 +215,11 @@ Pièges
 
 Voir aussi : :doc:`ng_boiler_efficiency` (rendement de chaudière sur la même
 composition) et :doc:`fluid_source` (Nm³, Sm³ et m³ réels).
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **PCI / PCS du gaz naturel** : composition de Hassi R'Mel et valeurs de référence publiées (ISO 6976).
+
+   Source : **ISO 6976** (pouvoir calorifique du gaz naturel) ; composition de Hassi R'Mel citée par le modèle.
+

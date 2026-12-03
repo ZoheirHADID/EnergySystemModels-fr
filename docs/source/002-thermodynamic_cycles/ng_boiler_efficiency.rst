@@ -469,3 +469,11 @@ Méthodes FlueGasPort
    * - ``condensation_heat(T_C)``
      - Chaleur récupérable par condensation
      - (kW/(Nm3/h), kg/(Nm3/h))
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **EN 12952-15 / EN 12953-11 : rendement d'une chaudière gaz par la méthode des pertes** (fumées, imbrûlés, rayonnement), vérifiée sur les cas de la norme.
+
+   Source : **EN 12952-15 et EN 12953-11** (rendement des générateurs de vapeur et chaudières à eau chaude).
+

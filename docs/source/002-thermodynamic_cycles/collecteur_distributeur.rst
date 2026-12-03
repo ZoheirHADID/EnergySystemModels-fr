@@ -219,3 +219,10 @@ Voir aussi
 * :doc:`../ports_connexions` — les ports fluides du réseau nodal
   (``HydraulicNetwork``, ``LocalLossElement``).
 
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Répartition dans un collecteur à piquages** : le solveur nodal retrouve la répartition de Menon (éq. 2.38) à 2e-3 près.
+
+   Source : **P. N. Menon, *Piping Calculations Manual* (2005)**, éq. 2.38.
+

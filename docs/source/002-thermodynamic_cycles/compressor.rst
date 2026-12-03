@@ -741,3 +741,11 @@ Validation (ANSI/AHRI 540-2015, annexe F)
    Le paramètre existe pour l'accueillir, il n'est pas inventé.
 
      isentropique local et ``regime`` le signale.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Compression adiabatique d'un gaz réel** : CoolProp pour l'état de refoulement, et le rendement isentropique du compresseur centrifuge de Çengel & Boles.
+
+   Source : **Çengel & Boles, *Thermodynamics: An Engineering Approach*,** ch.7 (compresseurs) ; **Moran & Shapiro 2003**, § 6.11.
+

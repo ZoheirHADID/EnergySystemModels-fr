@@ -306,3 +306,13 @@ Sortie réelle :
   entrées sont dans la fiche ci-dessous.
 
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **ASHRAE Fundamentals 2021 ch.22 Table 3** : tés et raccords (K publiés), vérifiés contre les tables.
+
+   Vérifié par ``test/Hydraulic/test_element_jonction_ashrae.py``.
+
+   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.22, Table 3.
+

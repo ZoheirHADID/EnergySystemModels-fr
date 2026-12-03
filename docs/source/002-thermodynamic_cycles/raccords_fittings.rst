@@ -621,3 +621,10 @@ Le nœud correspondant dans ``PyqtSimulator`` est le **nœud 709** ; pour la
 séparation seule, voir le séparateur ci-dessus ; pour la détente **et** la
 séparation, la :ref:`bouteille flash <flashtank>`.
 
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Modelica.Fluid.Fittings : mélangeurs et raccords sans perte**, comparés au mélangeur multi-entrées de la bibliothèque (bilan par constituant).
+
+   Source : **Modelica Standard Library, Fluid.Fittings** ; **ThermodynamicCycles.Mixer** (bilan par constituant).
+

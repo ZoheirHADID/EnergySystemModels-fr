@@ -468,3 +468,11 @@ Les données Kv utilisées proviennent de la **documentation technique officiell
 - Site officiel : `https://www.imi-hydronic.com <https://www.imi-hydronic.com>`_
 - Logiciel : TA-Designer (dimensionnement de réseaux hydrauliques)
 - Formation : Équilibrage hydraulique et utilisation du TA-Scope
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Vannes d'équilibrage TA** : les courbes d'interpolation et l'autorité sont celles du catalogue TA (séries de réglage, réglage en tours).
+
+   Source : **Catalogue TA Hydronics** (courbes de réglage des vannes d'équilibrage TA).
+

@@ -207,3 +207,11 @@ Pour aller plus loin
 - :doc:`registre_iris` — registre de réglage à loi de fabricant ``Kt``.
 - :doc:`coude_aeraulique`, :doc:`te_aeraulique`, :doc:`perte_pression_lineaire`.
 - Source : ASHRAE Handbook-Fundamentals 2001 (SI), ch. 34, tables CD9 et CR9.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Registre à lames** : coefficient selon l'angle de lame, comparé aux tables d'ASHRAE ch.21 (dampers).
+
+   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.21 (dampers) ; **ASHRAE HVAC Systems and Equipment 2008**, ch.20.
+

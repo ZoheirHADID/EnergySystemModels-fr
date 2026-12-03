@@ -134,3 +134,10 @@ Sortie réelle :
        50 %      6.95 °C    4.144 g/kg
       100 %     -5.00 °C    1.979 g/kg
 
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Mélange de deux flux d'air humide** : bilan de masse et d'enthalpie ASHRAE ch.1 (le point de mélange est sur le segment des deux états).
+
+   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1.
+

@@ -187,3 +187,11 @@ Pour aller plus loin
 
 - :doc:`registre_lames`, :doc:`obstruction`, :doc:`perte_pression_lineaire` — les
   autres pertes de charge d'un réseau aéraulique.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Filtre de gaine** : perte de charge = Kv × Q² (loi de la fiche constructeur), et encrassement modélisé par une perte additionnelle.
+
+   Source : **Fiche constructeur** (Kv du filtre) ; **ASHRAE Fundamentals 2021**, ch.21 pour la loi de réseau.
+

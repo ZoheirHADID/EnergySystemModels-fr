@@ -216,3 +216,10 @@ Sortie réelle :
 
    18.36 38.27 0.008217 22.05
 
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Humidification adiabatique** : l'état de sortie suit une ligne d'enthalpie constante (ASHRAE ch.1).
+
+   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1.
+

@@ -154,3 +154,10 @@ Sortie réelle :
    Enthalpie              38.552 kJ/kg air sec
    Pression               1.013 bar
 
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Grandeurs mesurables d'un état d'air humide** : T, T humide, humidité relative, comparées à ``HAPropsSI``.
+
+   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1 ; **CoolProp** (``HAPropsSI``).
+

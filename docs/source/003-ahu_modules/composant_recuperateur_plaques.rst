@@ -190,3 +190,12 @@ Sortie réelle :
    condensation
    9.57 8.84 60 53.519
 
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Récupérateur à plaques** : efficacité ε et NUT de Kays & London, appliquée aux deux courants d'air.
+
+   Vérifié par ``test/ThermodynamicCycles/HEX/test_eps_ntu_arrangements.py``.
+
+   Source : **Kays & London, *Compact Heat Exchangers* 3e éd.** ; **Shah & Sekulic (2003)**, Table 3.3.
+

@@ -245,3 +245,11 @@ Voir aussi
 
 - :doc:`../013-simulation-temporelle/ballon_stratifie_temps` — une journée de
   charge et de puisage, le nœud de l'IHM et le choix du nombre de couches.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Ballon stratifié** : traduction du modèle Modelica ``StratifiedStorageTank.mo`` (N couches, convection upwind, conduction, pertes).
+
+   Source : **Modelica, *Fluid.Storage.StratifiedStorageTank*.**
+

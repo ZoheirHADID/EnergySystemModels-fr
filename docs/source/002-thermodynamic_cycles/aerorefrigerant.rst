@@ -418,3 +418,11 @@ Renvois
 - :doc:`../ports_connexions` — ``FluidPort``, ``Fluid_connect`` et la pression
   des ports.
 - :doc:`../005-aeraulic/index` — pertes de charge côté air.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Cycle à air (aéroréfrigérant)** : production de froid par détente d'air, comparée au cycle inverse de Brayton de Gicquel.
+
+   Source : **R. Gicquel, *Energy Systems***, cycle inverse de Brayton ; **Çengel & Boles**, ch.11.
+

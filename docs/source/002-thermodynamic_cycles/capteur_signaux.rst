@@ -376,3 +376,11 @@ Voir aussi
   fermée, en Python et dans l'IHM ;
 - :doc:`../013-simulation-temporelle/signaux_operations` — générateurs de
   consignes, opérations et afficheur.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Capteur et signaux** : la mesure est comparée à la valeur du port (grandeur / unité), sans corrélation propre.
+
+   Source : **Modèle de signal de la bibliothèque** (grandeur, unité) ; aucune corrélation publique.
+

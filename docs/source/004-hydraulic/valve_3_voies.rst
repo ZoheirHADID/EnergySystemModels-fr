@@ -354,3 +354,13 @@ Scènes d'exemple prêtes à charger (simulateur PyqtSimulator) :
 ``src/PyqtSimulator/json/vanne3v_montage_melange.json``,
 ``vanne3v_montage_injection.json``,
 ``vanne3v_montage_repartition_decharge.json``.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Vanne 3 voies** : autorité et courbe de mélange selon IEC 60534 ; sa propagation dans le réseau est vérifiée sur le circuit.
+
+   Vérifié par ``test/ThermodynamicCycles/test_Valve3Way_authority.py``.
+
+   Source : **CEI/IEC 60534-2-1** ; **Crane TP-410** pour la perte.
+
