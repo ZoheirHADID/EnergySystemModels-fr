@@ -806,3 +806,10 @@ Sortie réelle :
 
    :doc:`../008-meteo/index` — ``Building.meteo.TemperatureExterieure``, l'année
    horaire synthétique qui fournit ``T_ext`` au pas horaire.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Modèle RC (résistance-capacité) de bâtiment** : la constante de temps et la réponse à un échelon sont comparées à la solution analytique du modèle à une capacité.
+
+   Source : **Modèle RC à 1 ou 2 nœuds** (cf. docstring de ``Building.BuildingRC``) ; solution analytique de la réponse à un échelon.

@@ -192,3 +192,10 @@ de suivi et modèle IPMVP appliqué à la période de suivi.
 .. image:: ../images/007_ipmvp_savings.png
    :width: 100%
    :alt: Application du modèle IPMVP sur la période de suivi (ANTE-POST)
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **IPMVP : option et frontière de mesure.** Les deux approches ANTE-POST et POST-ANTE, la figure du modèle et la propagation d'incertitude suivent le protocole.
+
+   Source : **Efficiency Valuation Organization, *International Performance Measurement and Verification Protocol*, vol. I (2012)**.

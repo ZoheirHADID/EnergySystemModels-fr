@@ -533,4 +533,9 @@ Exemples par option tarifaire
    exemples/exemple_bt_p36_cu_facture_reelle
    
 
+.. admonition:: Validation : l'exemple publié
+   :class: validation
 
+   **TURPE 6 (tarif d'utilisation du réseau public d'électricité).** Les composantes (gestion, comptage, soutirage) et leurs barèmes sont ceux du texte réglementaire en vigueur.
+
+   Source : **TURPE 6**, délibération de la CRE et arrêté tarifaire ; barèmes publiés par Enedis.

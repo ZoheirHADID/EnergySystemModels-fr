@@ -196,3 +196,10 @@ Références
 * IPMVP Volume I (2012), Efficiency Valuation Organization (EVO) ;
 * ASHRAE Guideline 14 : Measurement of Energy, Demand, and Water Savings ;
 * ISO 50015 : Systèmes de management de l'énergie — Mesure et vérification.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **IPMVP : régression sur la période de référence** (modèle de référence, incertitude et biais) ; les statistiques d'ajustement sont celles du protocole.
+
+   Source : **EVO, *IPMVP*, vol. I (2012)**, ch.4 ; **ASHRAE Guideline 14**.

@@ -168,3 +168,10 @@ Renvois
   mois (``df_month``) et par année (``df_year``).
 - :doc:`../007-ipmvp/index` — les DJU comme variable explicative du modèle de
   référence.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **DJU unifiés de Météo-France** : les degrés-jours sont ceux de la méthode officielle (base 18 °C, DJU unifiés).
+
+   Source : **Météo-France**, degrés-jours unifiés (DJU) publiés par station.

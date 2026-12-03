@@ -214,3 +214,10 @@ prix dans le nœud **Séries chronologiques**, l'appoint dans le nœud
 et le rendement PCS dans le nœud **Chaudière GN** s'il est relié. Exemple
 livré : *4 - Composants et utilites / Appoint electrique d'une chaufferie gaz -
 spot et aFRR* (données synthétiques).
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Prix spot de l'électricité et mécanisme d'ajustement.** L'appoint est calculé sur un prix de marché horaire et un prix d'écart.
+
+   Source : **EPEX SPOT** (prix horaires) ; **RTE** (mécanisme d'ajustement).

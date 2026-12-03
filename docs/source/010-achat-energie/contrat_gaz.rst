@@ -1478,3 +1478,10 @@ un engagement de capacité, pas une estimation.
    mélangeait les deux conventions).
 
 Voir aussi : :doc:`guide_audit_facture` (lecture des tableaux par section).
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Tarifs ATRD / ATRT (accès des tiers aux réseaux de gaz).** Les termes fixes et proportionnels sont ceux du tarif réglementé.
+
+   Source : **Tarif ATRD / ATRT**, délibérations de la CRE ; barèmes publiés par GRDF et Teréga.

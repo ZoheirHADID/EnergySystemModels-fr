@@ -125,3 +125,10 @@ Sortie réelle :
 .. code-block:: text
 
    1930 MWh cumac -> 16 405 €
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Fiches d'opérations standardisées CEE** : le calcul suit la méthode de la fiche (bonification, situation initiale et finale, kWh cumac).
+
+   Source : **Dispositif des certificats d'économies d'énergie**, fiches d'opérations standardisées (annexe à l'arrêté du 22 décembre 2014).
