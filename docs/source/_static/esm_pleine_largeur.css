@@ -75,6 +75,37 @@ footer > hr {
   margin: 14px 0 6px;
 }
 
+/* Encadré « Validation : l'exemple publié » (demande de Zoheir, 2026-12-03).
+ * Sur chaque page de classe, la source qui éprouve le modèle est encadrée :
+ * même famille visuelle que l'encadré de copyright, mais plus appuyée, pour
+ * qu'on la retrouve d'un coup d'œil dans une page longue. Le thème pose la
+ * classe `validation` puis `admonition` : on cible les deux dans cet ordre. */
+.rst-content .validation.admonition {
+  background: #fbfaf5;
+  border: 1px solid #d9cfa8;
+  border-left: 4px solid #8a6d1f;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-top: 26px;
+}
+
+.rst-content .validation.admonition p.admonition-title {
+  background: transparent;
+  color: #8a6d1f;
+  font-size: 1.02em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0;
+  margin: 0 0 6px;
+}
+
+.rst-content .validation.admonition p {
+  font-size: 0.95em;
+  line-height: 1.55;
+  color: #1f2933;
+  margin: 0 0 6px;
+}
+
 /* Encadré « Copyright » de la page d'accueil : sobre, lisible, en bas de page.
  * Il complete la ligne de pied de page presente sur toutes les pages. */
 .rst-content .admonition.copyright-auteur {
