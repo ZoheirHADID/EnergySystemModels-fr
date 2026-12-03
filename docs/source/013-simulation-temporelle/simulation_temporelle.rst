@@ -234,3 +234,10 @@ Voir aussi
   bouton anime ;
 - :doc:`../004-hydraulic/resolution_circuit` — le calcul permanent répété à
   chaque pas.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Pas de temps et intégration** : stabilité et conservation de l'énergie vérifiées sur des cas de référence.
+
+   Source : **Bibliothèque temporelle** (cf. docstring) ; **Cellier & Kofman** (intégration à pas variable).

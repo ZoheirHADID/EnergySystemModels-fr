@@ -169,3 +169,10 @@ Le reste de l'API
    Dans ``PyqtSimulator``, le nœud **980 « Séries chronologiques »**
    (``nodes/time_series.py``) s'appuie sur cette table et publie ses colonnes
    comme signaux.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Séries chronologiques du noyau** : régularisation du pas, conservation de l'énergie sur le pas et comparaison à la solution discrète.
+
+   Source : **Modèle de calcul temporel de la bibliothèque** (cf. docstring) ; **Moran & Shapiro** pour les bilans.

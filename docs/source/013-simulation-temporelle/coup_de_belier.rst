@@ -231,3 +231,10 @@ Voir aussi
 - :doc:`../004-hydraulic/coups_de_belier` — le module ``transient`` ;
 - :doc:`simulation_temporelle` — les autres simulations dans le temps ;
 - :doc:`../004-hydraulic/vanne_generique` — la vanne manœuvrée.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Coup de bélier en régime transitoire** : surpression selon Allievi / Joukowsky (éq. 13 et 40).
+
+   Source : **Allievi (1913) ; Joukowsky (1898)** ; **Wylie & Streeter (1993)**.

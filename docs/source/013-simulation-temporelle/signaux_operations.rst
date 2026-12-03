@@ -399,3 +399,10 @@ Voir aussi
 - :doc:`simulation_temporelle` — quand les signaux sont évalués au temps
   simulé ;
 - :doc:`../002-thermodynamic_cycles/capteur_signaux` — liaisons de signal.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Signaux d'opération (TAB, scénarios)** : profils appliqués aux équipements, vérifiés par conservation sur le pas.
+
+   Source : **Modèle de signal de la bibliothèque** ; profils de scénario.

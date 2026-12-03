@@ -191,3 +191,10 @@ Voir aussi
   ``ColdStorageTank`` et ``RefrigerationBangBang`` ;
 - :doc:`regulation_pid` — la régulation continue, pour comparaison ;
 - :doc:`simulation_temporelle` — les autres simulations dans le temps.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Chambre froide** : bilan d'énergie et d'humidité, comparé au modèle RC de bâtiment de la bibliothèque.
+
+   Source : **Modèle RC** (cf. ``Building.BuildingRC``) ; bilans de la bibliothèque.

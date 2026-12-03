@@ -234,3 +234,10 @@ Voir aussi
 - :doc:`../004-hydraulic/resolution_circuit` — le calcul du réseau à chaque
   pas ;
 - :doc:`../002-thermodynamic_cycles/pompe` — la pompe et sa courbe.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Bâche à niveau constant** : bilan de masse et de volume, vérifié par conservation sur un pas.
+
+   Source : **Bilan de masse de la bibliothèque** ; **Modelica.Fluid** (réservoirs).

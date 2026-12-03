@@ -299,3 +299,12 @@ Pour aller plus loin
   ``test/PinchAnalysis/test_linnhoff_hindmarsh_1983.py`` — utilités
   **107,5 / 40 kW**, pincement **90/70 °C**, cascade retrouvée colonne par
   colonne.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Linnhoff & Hindmarsh (1983) : méthode du point de pincement**, rejouée par la bibliothèque (courbes composites, cascades, pincement multiple).
+
+   Vérifié par ``test/PinchAnalysis/test_linnhoff_hindmarsh_1983.py``.
+
+   Source : **B. Linnhoff & E. Hindmarsh, *The pinch design method for heat exchanger networks*, Chem. Eng. Sci. 38 (1983) 745-763**.

@@ -388,3 +388,10 @@ Voir aussi
 - :doc:`../002-thermodynamic_cycles/capteur_signaux` — capteur et bus de
   signaux ;
 - :doc:`../004-hydraulic/vanne_generique` — la vanne que le PID pilote.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Régulateur PID** : réponse à un échelon comparée à la réponse du modèle continu (temps de montée, dépassement, anti-emballement).
+
+   Source : **Åström & Hägglund, *PID Controllers: Theory, Design and Tuning*, 2e éd. (1995)** ; **Ziegler & Nichols (1942)** pour le réglage.

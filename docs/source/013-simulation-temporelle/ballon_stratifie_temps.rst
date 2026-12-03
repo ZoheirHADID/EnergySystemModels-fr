@@ -279,3 +279,10 @@ Voir aussi
 - :doc:`simulation_temporelle` — le bouton de simulation des réseaux
   hydrauliques (isothermes) ;
 - :doc:`regulation_pid` — piloter la charge par un régulateur.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Ballon stratifié en régime transitoire** : traduction du modèle Modelica ``StratifiedStorageTank.mo`` (N couches, upwind, conduction, pertes).
+
+   Source : **Modelica, *Fluid.Storage.StratifiedStorageTank*.**

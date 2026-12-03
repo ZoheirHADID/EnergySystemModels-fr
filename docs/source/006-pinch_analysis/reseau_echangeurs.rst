@@ -261,3 +261,9 @@ Pour aller plus loin
 - L'article : T. F. Yee & I. E. Grossmann, *Computers chem. Engng* 14(10)
   (1990) 1165-1184 — Table 1 p. 1171 (coûts), éq. 9 (LMTD de Chen).
 
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Yee & Grossmann (1990) : superstructure et MINLP**, et l'écart publié de l'optimisation par superstructure assumé par la documentation.
+
+   Source : **T. F. Yee & I. E. Grossmann, *Simultaneous optimization models for heat integration - II*, Comput. Chem. Eng. 14 (1990) 1165-1184**.
