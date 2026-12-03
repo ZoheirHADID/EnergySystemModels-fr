@@ -1,63 +1,43 @@
-.. _composants_cta:
+.. _composant_anciennes_versions:
 
-Composants de CTA hors batteries
-================================
+Anciennes versions — dossiers ``Old``
+=====================================
 
-Cette page est le **point d'entrée** des composants d'une Centrale de Traitement
-d'Air (CTA) fournis par le paquet ``AHU``, à l'exclusion des batteries chaudes
-et froides (voir :doc:`batteries`).
 
-Chaque composant est une classe ``Object`` qui échange l'air via des ports
-``AirPort`` et expose une méthode ``calculate()`` remplissant un DataFrame
-``self.df`` de résultats. **Chaque équipement a désormais sa propre page.**
-
-.. toctree::
-   :maxdepth: 2
-   :titlesonly:
-
-   composants_cta_airport
-   composants_cta_air_neuf
-   composants_cta_melange
-   composants_cta_recuperateur_plaques
-   composants_cta_recuperateur_roue
-   composants_cta_humidificateur
-   composants_cta_capteur_air
-
-.. toctree::
-   :maxdepth: 2
-   :titlesonly:
-
-   _commun
-   composants_cta_anciennes_versions
+Les sources de la bibliothèque gardent trois modèles antérieurs, **hérités et
+remplacés** par ceux de cette page :
 
 .. list-table::
    :header-rows: 1
-   :widths: 30 30 40
+   :widths: 34 30 36
 
-   * - Équipement
-     - Classe
-     - Ce qu'il fait
-   * - :doc:`composants_cta_airport`
-     - ``AirPort``
-     - l'objet que tous les composants échangent
-   * - :doc:`composants_cta_air_neuf`
-     - ``FreshAir``
-     - l'état de l'air extérieur
-   * - :doc:`composants_cta_melange`
-     - ``AirMix``
-     - air neuf + air repris, vers l'air mélangé
-   * - :doc:`composants_cta_recuperateur_plaques`
-     - ``Heat_plate_exchanger``
-     - récupération de chaleur seule
-   * - :doc:`composants_cta_recuperateur_roue`
-     - ``Thermal_wheel_exchanger``
-     - récupération de chaleur **et** d'humidité
-   * - :doc:`composants_cta_humidificateur`
-     - ``Humidifier``
-     - humidification vapeur ou adiabatique
-   * - :doc:`composants_cta_capteur_air`
-     - ``AirSensor``
-     - mesure d'un état d'air
+   * - Module hérité
+     - Remplacé par
+     - Ce qui diffère
+   * - ``AHU.FreshAir.Old.FreshAir``
+     - ``AHU.FreshAir.FreshAir`` (:doc:`composant_air_neuf`)
+     - Même calcul ; imprime deux traces à chaque appel, libellés du ``df``
+       préfixés par ``self.``, ports non rafraîchis (pas d'``update_properties``).
+   * - ``AHU.FreshAir.Old.AirMix``
+     - ``AHU.FreshAir.AirMix`` (:doc:`composant_melange`)
+     - Débit d'air sec en ``F/(1 + w)`` avec ``w`` en g/kg jusqu'au
+       28/09/2026 (mélange faux), ``F/(1 + w/1000)`` depuis. Pas de ``df`` ;
+       attributs ``T``, ``RH``, ``F`` sans effet sur le mélange.
+   * - ``AHU.Humidification.Old.Humidifier``
+     - ``AHU.Humidification.Humidifier`` (section *Humidificateur*
+       ci-dessus)
+     - Même calcul ; pas de ``df``, ``Outlet.F_dry`` non renseigné.
 
-Le chemin de lecture conseillé suit l'air : ``AirPort``, puis ``FreshAir``, puis
-``AirMix`` et les deux récupérateurs, puis ``Humidifier`` et ``AirSensor``.
+L'ancien mélangeur (``AHU/FreshAir/Old/AirMix.py``) calculait le débit d'air
+sec en divisant par ``1 + w`` avec ``w`` en g/kg : le dénominateur valait 3
+pour un air neuf d'hiver et 7 pour l'air repris, et la température du mélange
+sortait fausse de plusieurs degrés (6,5 °C au lieu de 12,0 °C sur l'exemple
+``AirMix`` ci-dessus). La division par 1000 a été rétablie le 28/09/2026 dans
+les sources : les deux mélangeurs rendent désormais 12,03 °C.
+
+.. warning::
+   **Ces modules ne sont pas livrés par PyPI.** Les dossiers ``Old`` n'ont pas
+   de fichier ``__init__.py`` ; le paquet publié (vérifié sur la version
+   ``20260924003``) ne les contient pas, et ``from AHU.FreshAir.Old import
+   AirMix`` échoue après ``pip install energysystemmodels``. Aucun nœud de
+   l'interface ne les emploie. Utilisez les modules décrits plus haut.
