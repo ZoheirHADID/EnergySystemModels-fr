@@ -61,3 +61,13 @@ Validation et limites
   sous le point de rosée de l'air traité est refusée, car la condensation n'est
   pas modélisée.
 * La perte de charge est imposée (``P_drop``, Pa), pas corrélée.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **ASHRAE HVAC Systems and Equipment 2008, ch.40 : efficacité de saturation (éq. 1) et WBDE (éq. 2).** L'exemple de la figure 5 est retrouvé.
+
+   Vérifié par ``test/ThermodynamicCycles/test_evaporative_cooler.py``.
+
+   Source : **ASHRAE Handbook — HVAC Systems and Equipment, 2008**, ch.40, éq. 1 et 2, figure 5.
+

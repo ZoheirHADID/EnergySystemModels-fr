@@ -266,3 +266,13 @@ Pour aller plus loin
 * :doc:`propagation_pression` — comment la perte se reporte dans le réseau.
 * Source vérifiée : Crane TP-410, *Flow of Fluids Through Valves, Fittings and
   Pipe*, éd. 2009, p. A-28 (vanne à opercule : K = 8 f_T) et p. A-27 (f_T).
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Crane p. A-28, K = 8 f_T** (vanne d'isolement à pleine ouverture).
+
+   Vérifié par ``test/Hydraulic/test_crane_valve_coefficients.py``.
+
+   Source : **Crane, Technical Paper No. 410, éd. 2009**, p. A-28, GATE VALVES.
+

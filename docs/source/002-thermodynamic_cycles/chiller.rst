@@ -600,3 +600,11 @@ Méthodes
 * ``ch.plot()`` — Diagramme T-S du cycle
 * ``ch.summary()`` — Synthèse technique du cycle
 * ``Chiller.parametric_study(...)`` — Étude paramétrique COP, EER, lift et puissance compresseur
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Çengel & Boles, exemple 11-1 : cycle frigorifique idéal à vapeur.** Le COP et l'état de chaque point sont comparés au cycle résolu du manuel.
+
+   Source : **Çengel & Boles, *Thermodynamics: An Engineering Approach*,** exemple 11-1.
+

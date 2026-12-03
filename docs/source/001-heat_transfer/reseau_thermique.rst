@@ -210,3 +210,13 @@ convection (h = U, A = S), le ballon redonne le mode « Coefficient U × S » à
 10⁻¹² près, y compris sur les 72 pas d'une simulation pilotée par fichier. Avec
 du rayonnement ou de la convection naturelle, l'équivalent est **linéarisé au
 début du pas**, et le nœud l'affiche.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Çengel & Ghajar, chapitres 3 et 9** : réseau de résistances et convection naturelle (Churchill & Chu, éq. 9-25).
+
+   Vérifié par ``test/HeatTransfer/test_convection_naturelle_cengel.py``.
+
+   Source : **Çengel & Ghajar, *Heat and Mass Transfer*, 5e éd. SI (2015)**, ch.3 et ch.9.
+

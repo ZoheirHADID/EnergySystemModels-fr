@@ -220,3 +220,13 @@ Le modèle détermine automatiquement :
 - Les propriétés thermophysiques du fluide via CoolProp
 - Les coefficients de transfert thermique appropriés
 - La température de surface par itération (équilibre thermique)
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Çengel & Ghajar, exemple 3-8 p. 166-167** : conduite de vapeur calorifugée, 121 W/m publiés retrouvés.
+
+   Vérifié par ``test/HeatTransfer/test_conduite_calorifugee_cengel.py``.
+
+   Source : **Çengel & Ghajar, *Heat and Mass Transfer*, 5e éd. SI (2015)**, exemple 3-8, p. 166-167.
+

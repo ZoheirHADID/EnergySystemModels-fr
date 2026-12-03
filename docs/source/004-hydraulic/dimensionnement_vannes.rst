@@ -186,3 +186,13 @@ Sortie réelle :
   définition : au-delà de ``dp_max``, le débit plafonne à ``q_max_liquid``.
 
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **ANSI/ISA-75.01.01-2002, exemple 3 p. 64** : écoulement compressible avec raccords, rejoué tel qu'imprimé.
+
+   Vérifié par ``test/Reference/test_ansi_isa_examples.py``.
+
+   Source : **ANSI/ISA-75.01.01-2002**, Example 3, p. 64 ; **CEI/IEC 60534-2-1**.
+

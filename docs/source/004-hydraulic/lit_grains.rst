@@ -221,3 +221,11 @@ Sortie réelle :
   une vitesse absurde sans message.
 
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Idel'chik, section 8, éq. 8.7 : milieu granulaire** (type Ergun).
+
+   Source : **I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, section 8, éq. 8.7.
+

@@ -205,3 +205,11 @@ Voir aussi : :doc:`sortie_libre` (perte à la sortie d'une conduite) et
 :doc:`coudes_tes_singularites`.
 
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Idel'chik, diagramme 3.18 : entrée de conduite** (avec ou sans arrondi).
+
+   Source : **I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, diagramme 3.18.
+

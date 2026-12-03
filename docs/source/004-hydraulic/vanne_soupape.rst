@@ -210,3 +210,13 @@ Sortie réelle :
 * **set_opening** est à appeler après ``Fluid_connect``.
 
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Crane p. A-28, K = n f_T** : n = 340 (corps droit), 55 (version coudée).
+
+   Vérifié par ``test/Hydraulic/test_crane_valve_coefficients.py``.
+
+   Source : **Crane, Technical Paper No. 410, éd. 2009**, p. A-28, GLOBE AND ANGLE VALVES.
+

@@ -303,3 +303,11 @@ Sortie réelle :
   ``delta_P_friction`` est la seule perte irréversible.
 
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Idel'chik, section 3**, comparé à la formule de Borda-Carnot (cas limite à angle nul).
+
+   Source : **I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, section 3 (élargissements).
+

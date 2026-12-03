@@ -156,3 +156,13 @@ Pour chaque face, le modèle :
 - Détermine le coefficient de convection selon l'orientation (horizontale/verticale)
 - Calcule les flux de convection et de rayonnement
 - Somme les contributions pour obtenir le transfert total
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Çengel & Ghajar, chapitre 4 : conduction multidimensionnelle**, facteur de forme comparé au cas résolu.
+
+   Vérifié par ``test/HeatTransfer/test_corps_parallelepipedique_cengel.py``.
+
+   Source : **Çengel & Ghajar, *Heat and Mass Transfer*, 5e éd. SI (2015)**, ch.4.
+

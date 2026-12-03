@@ -244,3 +244,13 @@ Lignes du ``df`` de sortie : ``fluid``, ``Center type``, ``Ouverture (%)``, ``An
 Lignes du ``df`` de sortie : ``fluid``, ``F_kgs``, ``d_hyd_mm``, ``delta_deg``, ``V_ms``, ``Re``, ``ksi_loc_lam``, ``ksi_loc_quad``, ``ksi_loc``, ``dP_Pa``.
 
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Crane p. A-29, matrice n(disque, plage de DN)** ; **Idel'chik, diagramme 9.18**.
+
+   Vérifié par ``test/Hydraulic/test_crane_valve_coefficients.py``.
+
+   Source : **Crane, Technical Paper No. 410, éd. 2009**, p. A-29, BUTTERFLY VALVES ; **I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, diagramme 9.18.
+

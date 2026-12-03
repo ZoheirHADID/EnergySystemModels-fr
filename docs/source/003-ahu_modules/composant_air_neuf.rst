@@ -151,3 +151,12 @@ Sortie réelle :
 
    22.0 7.392 40.922 1.6502
 
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **ASHRAE Fundamentals 2021, ch.1 : état de l'air humide** (température humide, humidité absolue, saturation) comparé à ``HAPropsSI``.
+
+   Vérifié par ``test/AHU/test_air_humide_ashrae.py``.
+
+   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1, éq. 31, 33 et 35, p.1.10.
+

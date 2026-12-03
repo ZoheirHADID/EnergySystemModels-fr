@@ -288,3 +288,13 @@ Pour aller plus loin
 * Sources citées par le code : IEC 60534-2-1 (dimensionnement des vannes de
   réglage) ; Fisher/Emerson, *Control Valve Handbook*, 2001, ch. 5 (Kv = 0,865 Cv,
   cavitation) ; Crane TP-410, éd. 2009, exemples 7-27 et 7-28.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Crane TP-410, exemples 7-27 et 7-28** : un dimensionnement complet de vanne de réglage, rejoué par la bibliothèque.
+
+   Vérifié par ``test/Hydraulic/test_control_valve.py``.
+
+   Source : **Crane, Technical Paper No. 410, éd. 2009**, exemples 7-27 et 7-28.
+

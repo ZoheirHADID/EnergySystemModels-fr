@@ -406,3 +406,13 @@ Voir aussi
   récupération sur fumées et réglage d'excès d'air ;
 * :doc:`../ports_connexions` — les ports eau et fumées (``FluidPort``, mélange de
   gaz humide).
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **EN 1295-1 / EN 1295-2 : rendement d'une chaudière biomasse** (fumées, oxygène, pouvoir calorifique).
+
+   Vérifié par ``test/Combustion/test_SolidFuel_Boiler_Efficiency_EN1295X.py``.
+
+   Source : **EN 1295-1 et EN 1295-2** (rendement des chaudières de chauffage).
+

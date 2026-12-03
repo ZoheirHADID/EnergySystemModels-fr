@@ -647,3 +647,13 @@ Pour aller plus loin
   coefficient A2 y sont qualifiés de « tentatives » par l'auteur lui-même : ce
   sont des ordres de grandeur. Entre 70 et 100°, la source ne donne qu'une
   table ; le modèle l'interpole linéairement.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Idel'chik (sections 4 à 7)** pour les coudes et les tés, **ASHRAE 2021 ch.22 Table 3** pour les pièces de gaine.
+
+   Vérifié par ``test/Hydraulic/test_element_singularite_ashrae.py``.
+
+   Source : **I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, sections 4 à 7 ; **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.22, Table 3.
+

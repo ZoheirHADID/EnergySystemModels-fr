@@ -756,3 +756,11 @@ Voir aussi
 * :doc:`generic_ahu` — CTA paramétrable sur série chronologique
 * :doc:`air_humide` — fonctions psychrométriques
 * :doc:`nomenclature` — symboles et unités
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **ASHRAE HVAC Systems and Equipment 2008, batteries à eau (NUT-ε) et batterie froide à droite de saturation avec facteur de by-pass.**
+
+   Source : **ASHRAE Handbook — HVAC Systems and Equipment, 2008**, ch.23 (chauffage et refroidissement de l'air).
+

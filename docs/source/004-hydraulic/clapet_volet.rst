@@ -212,3 +212,11 @@ Sortie réelle :
   ne représente pas.
 
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Idel'chik, diagramme 4.23 p. 306-308 : clapets à battant**, interpolés selon le rapport de longueur du battant.
+
+   Source : **I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, diagramme 4.23, p. 306-308.
+

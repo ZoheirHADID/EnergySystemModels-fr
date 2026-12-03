@@ -186,3 +186,11 @@ Pièges
   ne le mélangez pas avec un ζ de catalogue rapporté à la conduite.
 
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Idel'chik, section 4 : diaphragmes**, coefficients relus et tabulés.
+
+   Source : **I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, section 4.
+

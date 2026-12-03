@@ -234,3 +234,11 @@ Sortie réelle :
   c'est lui qui dit si la formule ou la table a servi.
 
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Idel'chik, diagramme 6.2 p. 426-428 : serpentin**, frottement majoré comme le prescrit le diagramme.
+
+   Source : **I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, diagramme 6.2, p. 426-428.
+

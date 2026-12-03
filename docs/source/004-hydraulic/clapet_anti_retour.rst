@@ -275,3 +275,13 @@ Pour aller plus loin
 * :doc:`resolution_circuit` — assembler le clapet dans un réseau.
 * Sources citées par le code : Crane TP-410 ; Idel'chik, *Handbook of Hydraulic
   Resistance*.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Crane p. A-28, K = n f_T** : battant n = 100, clapet à soupape n = 600, disque basculant selon l'angle.
+
+   Vérifié par ``test/Hydraulic/test_crane_valve_coefficients.py``.
+
+   Source : **Crane, Technical Paper No. 410, éd. 2009**, p. A-28, SWING, LIFT and TILTING DISC CHECK VALVES.
+

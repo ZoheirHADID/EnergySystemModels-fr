@@ -457,3 +457,11 @@ froide décrite par ses parois et sa porte, et
    énergétique intégré : le tracé de la température et de la puissance, le cumul
    d'énergie froid/air et le comptage des cycles ON/OFF sont réalisés côté
    appelant (cf. ``test/ThermodynamicCycles/test_ColdStorage_BangBang.py``).
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Çengel & Boles, chapitre 11 : cycles frigorifiques à vapeur.** Bilans et COP comparés aux cycles résolus.
+
+   Source : **Çengel & Boles, *Thermodynamics: An Engineering Approach*,** ch.11.
+

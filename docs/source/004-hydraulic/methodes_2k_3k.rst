@@ -269,3 +269,13 @@ Lignes du ``df`` de sortie : ``fluid``, ``V (m/s)``, ``Re``, ``ζ (-)``, ``ΔP (
 * **Fonctions publiques** : ``absolute_roughness``, ``friction_factor_source``, ``friction_factor_table``, ``friction_factor_turbulent``, ``list_materials``, ``material_info``, ``roughness_source``.
 
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Crane p. A-26 à A-29 : coefficients publiés**, recopiés page à page.
+
+   Vérifié par ``test/Hydraulic/test_crane_data.py``.
+
+   Source : **Crane, Technical Paper No. 410, éd. 2009**, p. A-26 à A-29.
+

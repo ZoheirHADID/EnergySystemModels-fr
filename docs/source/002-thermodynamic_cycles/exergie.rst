@@ -312,3 +312,11 @@ Pour aller plus loin
 - Les grandeurs élémentaires (``specific_exergy``, ``exergy_components`` —
   part thermique et part pression —, ``carnot_factor``) sont dans
   ``ThermodynamicCycles.Exergy``.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Kotas, chapitre 3** : irréversibilité, rendement exergétique et comptes d'exergie d'une installation.
+
+   Source : **T. J. Kotas, *The Exergy Method of Thermal Plant Analysis* (1995)**, ch.3, éq. 3.9, 3.38 et 3.42.
+

@@ -404,3 +404,13 @@ Le modèle prend en compte :
 - La rugosité de la paroi interne du tuyau
 - La géométrie (diamètre, longueur)
 - L'effet de l'inclinaison (optionnel)
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Crane exemple 7-10** (perte de charge de vapeur surchauffée) et **Çengel & Ghajar exemple 3-8 p. 166-167** (conduite calorifugée).
+
+   Vérifié par ``test/Reference/test_crane_7_10_vapeur.py``.
+
+   Source : **Crane, Technical Paper No. 410, éd. 2009**, exemple 7-10 ; **Çengel & Ghajar, *Heat and Mass Transfer*, 5e éd. SI (2015)**, exemple 3-8, p. 166-167.
+

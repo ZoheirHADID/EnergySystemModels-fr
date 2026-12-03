@@ -278,3 +278,13 @@ Le modèle permet de :
 - Déterminer le flux thermique traversant le mur
 - Obtenir le profil de température à travers les couches
 - Analyser la contribution de chaque couche
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Çengel & Ghajar, exemples 3-2 et 3-3** (paroi plane) : résistances en série, température de peau et densité de flux rejouées.
+
+   Vérifié par ``test/HeatTransfer/test_mur_composite_cengel.py``.
+
+   Source : **Çengel & Ghajar, *Heat and Mass Transfer*, 5e éd. SI (2015)**, ch.3, exemples 3-2 et 3-3.
+

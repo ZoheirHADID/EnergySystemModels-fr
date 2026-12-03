@@ -184,3 +184,11 @@ Sortie réelle :
   :doc:`entree_conduite`.
 
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Idel'chik, section 11 : sortie de conduit**, toute l'énergie cinétique du jet est perdue.
+
+   Source : **I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, section 11.
+

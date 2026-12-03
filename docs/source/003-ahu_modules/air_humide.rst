@@ -273,3 +273,11 @@ Voir aussi
   ``HeatingCoil``, ``Humidifier``…)
 * :doc:`nomenclature` — symboles et unités
 * :doc:`index` — index des modules AHU
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **ASHRAE Fundamentals 2021, ch.1 : fonctions psychrométriques.** Chaque fonction est comparée à ``HAPropsSI`` et aux équations du chapitre (écart ramené de −0,20 K à 0,013 K sur la température humide).
+
+   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1, éq. 31, 33 et 35, p.1.10.
+

@@ -209,3 +209,13 @@ Sortie réelle :
   les deux unités.
 
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Crane p. A-29, K = 3 f_T** (bille pleine, ouverture totale).
+
+   Vérifié par ``test/Hydraulic/test_crane_valve_coefficients.py``.
+
+   Source : **Crane, Technical Paper No. 410, éd. 2009**, p. A-29, BALL VALVES.
+

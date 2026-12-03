@@ -327,3 +327,13 @@ Voir aussi
 * :doc:`ng_heating_value` — PCI / PCS d'un gaz ;
 * :doc:`../ports_connexions` — les ports eau et fumées (``FluidPort``, mélange de
   gaz humide).
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **EN 303-5 : pertes par les fumées et les imbrûlés** d'une chaudière fioul.
+
+   Vérifié par ``test/Combustion/test_FuelOil_Boiler_Efficiency_EN1295X.py``.
+
+   Source : **EN 303-5** ; **EN 1295-1 / EN 1295-2** pour la méthode de rendement.
+
