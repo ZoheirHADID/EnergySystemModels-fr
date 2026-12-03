@@ -1265,13 +1265,57 @@
    "recul": null
   },
   "docs/source/006-pinch_analysis/index.rst": {
-   "blocs": 3,
-   "empreinte": "81c367bd8602661a",
-   "mesure": "2026-11-27T15:25",
+   "blocs": 4,
+   "empreinte": "ee7c38adf38bb7ad",
+   "mesure": "2026-12-03T19:29",
    "figures": [
     "../images/schema_pinch_base.svg",
     "../images/006_pinch_plot_composites.svg",
     "../images/006_pinch_plot_gcc.svg",
+    "../images/006_pinch_plot_hen.svg"
+   ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/006-pinch_analysis/limites.rst": {
+   "blocs": 8,
+   "empreinte": "a3573a3ce4531df7",
+   "mesure": "2026-12-03T19:33",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/006-pinch_analysis/methode.rst": {
+   "blocs": 5,
+   "empreinte": "aabb40a3021f749e",
+   "mesure": "2026-12-03T19:29",
+   "figures": [
+    "../images/006_pinch_plot_composites.svg",
+    "../images/006_pinch_plot_gcc.svg"
+   ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/006-pinch_analysis/reseau_echangeurs.rst": {
+   "blocs": 3,
+   "empreinte": "82bdb1a38729c9fe",
+   "mesure": "2026-12-03T19:29",
+   "figures": [
     "../images/006_pinch_plot_hen.svg"
    ],
    "blocage": null,
