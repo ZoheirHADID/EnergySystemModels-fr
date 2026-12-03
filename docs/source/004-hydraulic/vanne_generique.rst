@@ -292,9 +292,8 @@ Pour aller plus loin
 .. admonition:: Validation : l'exemple publié
    :class: validation
 
-   **Crane TP-410, exemples 7-27 et 7-28** : un dimensionnement complet de vanne de réglage, rejoué par la bibliothèque.
+   **ISA-75.01.01-2002 : exemple liquide p. 116-117 (Kv et perte de charge) et Example 3 p. 64 (écoulement compressible).**
 
-   Vérifié par ``test/Hydraulic/test_control_valve.py``.
+   Vérifié par ``test/Reference/test_ansi_isa_examples.py``.
 
-   Source : **Crane, Technical Paper No. 410, éd. 2009**, exemples 7-27 et 7-28.
-
+   Source : **ANSI/ISA-75.01.01-2002 ; CEI/IEC 60534-2-1**, p. 116-117 ; **Crane, Technical Paper No. 410, éd. 2009**, exemples 7-27 et 7-28.

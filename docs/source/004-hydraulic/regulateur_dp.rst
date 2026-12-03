@@ -245,7 +245,6 @@ Pour aller plus loin
 .. admonition:: Validation : l'exemple publié
    :class: validation
 
-   **Régulateur de pression différentielle** : Kv de la vanne selon IEC 60534, autorité et débit réglé.
+   **ISA-75.01.01-2002 / IEC 60534-2-1 : Kv du régulateur**, autorité et débit réglé.
 
-   Source : **CEI/IEC 60534-2-1** (dimensionnement des vannes de réglage).
-
+   Source : **ANSI/ISA-75.01.01-2002 ; CEI/IEC 60534-2-1**.

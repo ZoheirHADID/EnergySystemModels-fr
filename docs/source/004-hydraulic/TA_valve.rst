@@ -472,7 +472,8 @@ Les données Kv utilisées proviennent de la **documentation technique officiell
 .. admonition:: Validation : l'exemple publié
    :class: validation
 
-   **Vannes d'équilibrage TA** : les courbes d'interpolation et l'autorité sont celles du catalogue TA (séries de réglage, réglage en tours).
+   **ISA-75.01.01-2002 / IEC 60534-2-1 pour le Kv, catalogue TA pour la courbe de réglage** : autorité de la vanne et interpolation en tours.
 
-   Source : **Catalogue TA Hydronics** (courbes de réglage des vannes d'équilibrage TA).
+   Vérifié par ``test/Reference/test_ansi_isa_examples.py``.
 
+   Source : **ANSI/ISA-75.01.01-2002 ; CEI/IEC 60534-2-1** ; **catalogue TA Hydronics** (courbes de réglage).

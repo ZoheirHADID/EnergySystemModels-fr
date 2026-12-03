@@ -358,9 +358,8 @@ Scènes d'exemple prêtes à charger (simulateur PyqtSimulator) :
 .. admonition:: Validation : l'exemple publié
    :class: validation
 
-   **Vanne 3 voies** : autorité et courbe de mélange selon IEC 60534 ; sa propagation dans le réseau est vérifiée sur le circuit.
+   **ISA-75.01.01-2002 / IEC 60534-2-1 : Kv et autorité d'une vanne 3 voies**, avec propagation de la perte dans le réseau.
 
    Vérifié par ``test/ThermodynamicCycles/test_Valve3Way_authority.py``.
 
-   Source : **CEI/IEC 60534-2-1** ; **Crane TP-410** pour la perte.
-
+   Source : **ANSI/ISA-75.01.01-2002 ; CEI/IEC 60534-2-1** ; **Crane, Technical Paper No. 410, éd. 2009**, pour la perte.
