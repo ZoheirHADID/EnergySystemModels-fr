@@ -1606,3 +1606,35 @@
   `usage/section-5-usages-finaux.rst`, index du chapitre.
 - Build Sphinx : 0 warning. Commits d2d5b4d, 9431f7d, 2eff9f7.
 - Suivant : aucun item ouvert sur ce chapitre.
+
+## 2026-12-03 — Encadré « Validation : l'exemple publié » sur 111 pages de classe
+
+- Demande : citer, dans l'explication de chaque classe, l'exemple de la
+  littérature qui valide le modèle, avec la référence, dans un encadré.
+- Forme retenue : un `.. admonition:: Validation : l'exemple publié`
+  (`:class: validation`) en fin de page, avec trois éléments constants —
+  **ce que la bibliothèque vérifie**, **le test qui le verrouille** (quand il
+  existe), **la source**. Style : cf. `_static/esm_pleine_largeur.css`,
+  vérifié par capture réelle (QtWebEngine, 1400x1000).
+- Règle tenue : **aucune citation inventée**. Les valeurs citées (Crane
+  n = 8 / 340 / 55 / 100 / 600 / 3, matrice papillon p. A-29, Idel'chik
+  diagrammes 3.18 / 4.23 / 6.2 / 8.6 / 9.18, Çengel ex. 3-2, 3-3, 3-8,
+  ANSI/ISA ex. 3 p. 64 et exemple liquide p. 116-117, ASHRAE ch.1 éq. 31/33/35,
+  ch.21 ex. 6 et 8, ch.22 Table 3, ch.39 p. 39.16, ch.40 fig. 5, Kotas éq.
+  3.9/3.38/3.42, Linnhoff & Hindmarsh 1983, Yee & Grossmann 1990, Varbanov
+  2004 éq. 11-12, KSB Etanorm p. 93, Michelsen 1982, Hadid 2012 ch.2 §6,
+  Seader ex. 4.17 / 5.2 / 5.3, EN 303-5 / 1295 / 12952-15 / 12953-11, IPMVP,
+  TURPE 6, ATRD/ATRT, fiches CEE) viennent de la docstring des modèles, des
+  tests ou des pages déjà relues.
+- Couverture : 111 pages sur les 112 qui portent un exemple Python
+  (`usage/section-6-autres.rst` est un sommaire, hors périmètre).
+- 8 vagues commitées : 95dec3e (thermique, cycles, CTA, hydraulique),
+  b8c84e6 (cycles et aéraulique), 7f4f4fb (chaudières gaz, flash, gaines),
+  08d44da (norme ISA/IEC des vannes), c215419 (TURPE, IPMVP, CEE, DJU, RC),
+  b98a476 (pincement et simulation temporelle), 82527ad (CTA, secteurs CEE,
+  audit, pinch, IPMVP), e210184 (givrage Hadid, météo), 29a8e10 (style).
+- Build Sphinx : 0 warning après chaque vague.
+- Piège consigné : `git checkout -- docs/source` pendant les essais a effacé le
+  bloc de style (il ne vivait que dans le répertoire de travail) ; vérifier le
+  CSS dans le build (`_static/esm_pleine_largeur.css`) et pas seulement le RST.
+
