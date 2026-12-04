@@ -1,0 +1,203 @@
+.. _pertes_cycle:
+
+Pertes de cycle — balayages et démarrages
+=========================================
+
+Les trois modèles de rendement (:doc:`ng_boiler_efficiency`,
+:doc:`chaudiere_fioul`, :doc:`chaudiere_biomasse`) calculent le rendement en
+**régime établi**, par la méthode des pertes de EN 12952-15. Ce rendement ne dit
+rien de ce qui se passe **quand la chaudière s'arrête et redémarre**.
+
+Or une chaudière surdimensionnée s'arrête souvent. À chaque cycle, deux postes
+de perte s'ajoutent :
+
+1. le **balayage** (pré-purge et post-purge) : le ventilateur force de l'air
+   froid à travers la chaudière encore chaude, qui cède sa chaleur à l'air
+   partant par la cheminée ;
+2. le **refroidissement** pendant l'arrêt, entre deux cycles.
+
+Le module ``CyclingLosses`` les estime, et les trois classes de chaudière
+peuvent les intégrer **en option**.
+
+Les sources, et ce que chacune apporte
+--------------------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 24 76
+
+   * - Source
+     - Ce qu'elle apporte
+   * - **Gibbs 1987**
+     - le **modèle de refroidissement** : la perte décroît exponentiellement
+       depuis une valeur initiale ``q1`` vers une perte de tirage permanente
+       ``qs`` (éq. 2 et 3, p. 155), avec un cas complet mesuré (p. 156).
+   * - **NREL, Steam Tip Sheet #16**
+     - la **structure du cycle** — allumage, post-purge, arrêt, pré-purge — et
+       le mécanisme : « *during purging, heat is removed from the boiler as the
+       purged air is heated* ». Confirme que les pertes fixes sont **majorées à
+       charge partielle** (1 % → 2 % → 4 %).
+   * - **Fabricius et al. 2015**
+     - la **règle normative** du balayage, citant NFPA 85 (éd. 2011) : au moins
+       **cinq renouvellements** du volume du foyer **et** une durée minimale de
+       **5 minutes** ; en pratique 5 à 18 min.
+
+Le modèle
+---------
+
+Le refroidissement suit Gibbs, éq. (2) puis (3) :
+
+.. math::
+
+   q(t) = q_1 e^{-t/\tau} + q_s
+   \qquad\Longrightarrow\qquad
+   Q(t) = q_1 \tau \left(1 - e^{-t/\tau}\right) + q_s\, t
+
+où :math:`q_1` et :math:`q_s` s'expriment en fraction de la puissance nominale,
+et :math:`\tau` est la constante de temps de refroidissement. Au-delà de dix
+constantes de temps, le terme exponentiel disparaît et la perte se réduit aux
+pertes de tirage :math:`q_s t` (éq. 4 de l'article).
+
+Un cycle comporte **un pré-purge et un post-purge** (NREL).
+
+Les trois types de brûleur
+--------------------------
+
+La fréquence d'arrêt/démarrage dépend d'abord du **brûleur** : sous sa puissance
+minimale tenable, il ne peut pas moduler, donc il s'arrête.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 24 28 48
+
+   * - ``type_bruteur``
+     - Puissance minimale
+     - Comportement
+   * - ``'2_allures'``
+     - la 1re allure (``p_min_fraction``, ex. 0,60)
+     - ne tient rien en dessous : cycle dès que la charge passe sous la 1re allure
+   * - ``'modulant'``
+     - 0,20
+     - module de 20 à 100 % ; cycle sous 20 %
+   * - ``'micromodulant'``
+     - 0,05
+     - module de 5 à 100 % ; cycle sous 5 %
+
+Si vous connaissez la **fréquence réelle** (``cycles_par_heure``), elle fait
+toujours foi : c'est la mesure de terrain, qui prime sur toute déduction —
+y compris quand elle vaut zéro.
+
+Exemple — chaudière deux allures surdimensionnée
+------------------------------------------------
+
+Une chaudière de **1 000 kW** appelée à **300 kW** seulement (30 % de charge),
+première allure à 60 %, rendement établi 80 %. La fréquence est balayée.
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Combustion.CyclingLosses import Object as Cycle
+
+    for n in (0.0, 2.0, 4.0, 8.0):
+        c = Cycle()
+        c.puissance_nominale_kW = 1000.0
+        c.charge_moyenne_kW = 300.0          # chaudiere surdimensionnee
+        c.rendement_etabli = 0.80
+        c.type_bruteur = '2_allures'
+        c.p_min_fraction = 0.60
+        c.cycles_par_heure = n
+        c.duree_cycle_s = 3600.0 / n if n else 3600.0
+        r = c.calculate()
+        bal = r.loc['perte balayages (kWh/j)', 'Pertes de cycle']
+        ref = r.loc['perte refroidissement (kWh/j)', 'Pertes de cycle']
+        eta = r.loc['rendement corrige (%)', 'Pertes de cycle']
+        print(f"{n:4.1f}  {bal:8.1f}  {ref:7.1f}  {eta:5.2f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+     0.0       0.0      0.0  80.00
+     2.0     191.5    216.0  76.53
+     4.0     383.0    252.0  74.73
+     8.0     766.1    320.6  71.38
+
+Lecture : sans cycle, la chaudière garde ses 80 %. À deux démarrages par heure,
+elle perd déjà 3,5 points ; à huit, elle tombe à 71,4 %, soit **8,6 points de
+rendement** — pour la même chaleur utile. C'est le prix du surdimensionnement.
+
+Activer l'option sur une chaudière
+----------------------------------
+
+Les trois classes acceptent les mêmes options, **désactivées par défaut** :
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Combustion.NG_Boiler_Efficiency_EN1295X import (
+        NG_Boiler_Efficiency)
+
+    kw = dict(gas_composition={'CH4': 1.0}, ng_flow_Nm3h=1000,
+              flue_gas_temperature_C=180, O2_measured=0.03,
+              design_useful_heat_kW=11000)
+
+    sans = NG_Boiler_Efficiency(**kw)
+    sans.calculate()
+    avec = NG_Boiler_Efficiency(**kw, pertes_cycle=True, cycles_par_heure=4.0,
+                                duree_balayage_s=300)
+    avec.calculate()
+
+    print('regime etabli, sans option :',
+          sans.df.loc['Efficiency LHV (%)', 'Value'])
+    print('regime etabli, avec option :',
+          avec.df.loc['Efficiency LHV (%)', 'Value'])
+    print('rendement corrige cycle    :',
+          round(avec.pertes_cycle_resume['rendement_corrige'] * 100, 2))
+
+Sortie réelle :
+
+.. code-block:: text
+
+    regime etabli, sans option : 92.13
+    regime etabli, avec option : 92.13
+    rendement corrige cycle    : 90.69
+
+Le rendement de **régime établi est inchangé** : l'option ajoute huit lignes
+``--- CYCLE (option) ---`` en fin de tableau, sans toucher au bilan de la norme.
+
+Ce que le modèle ne fait pas
+----------------------------
+
+- **Il ne régule pas.** La fréquence est saisie ou déduite de la charge ; aucun
+  cycle n'est simulé par une régulation PID. Tognoli et al. (2018) montrent la
+  voie d'une simulation à profils de demande et PID : elle n'est pas
+  implémentée ici.
+- **Il ne donne pas la durée de balayage d'une installation particulière.** La
+  règle « ≥ 5 renouvellements et ≥ 5 min » vient de NFPA 85 citée par
+  Fabricius ; votre bureau de contrôle peut imposer autre chose. Renseignez
+  ``duree_balayage_s``, ``volume_foyer_m3`` et ``debit_air_balayage_m3s``.
+- **Il ne modélise pas la mise en pression au redémarrage** : la chaleur
+  accumulée pour remonter le corps de chaudière en température s'ajoute aux
+  pertes ci-dessus et n'est pas comptée.
+- **Les constantes par défaut sont celles du cas publié de Gibbs**
+  (``q1`` = 4,5 %, ``qs`` = 1,5 %, τ = 60 s), pas celles de votre chaudière.
+
+.. admonition:: Validation : l'exemple publié
+   :class: validation
+
+   **Gibbs 1987, éq. (2) et (3) p. 155, cas p. 156** : avec le jeu publié
+   (rendement 80 %, τ = 1 min, purge 0,5 min, q1 = 4,5 %, qs = 1,5 % du
+   nominal), le modèle reproduit l'expression exacte et retrouve **56 700 kJ
+   pour une heure d'arrêt** (15,75 kWh). **NREL Steam Tip #16** : le mécanisme
+   des pertes fixes majorées à charge partielle est reproduit exactement par la
+   classe existante (rayonnement constant, rapport 0,57 → 1,14 → 2,27 % quand
+   la charge passe de 100 à 50 à 25 %).
+
+   Vérifié par ``test/Combustion/test_cycling_losses.py`` (21 tests).
+
+   Sources : **B. M. Gibbs, *Boiler fuel savings by heat recovery and reduced
+   standby losses*, Heat Recovery Systems 7(2) (1987) 151-157** ;
+   **NREL, *Minimize Boiler Short Cycling Losses*, Steam Tip Sheet #16,
+   DOE/GO-102006-2261 (2006)** ; **A. Fabricius, D. Moelling, M. Taylor,
+   *Impact of Startup Purge Credit on Combined Cycle Plant Operation*, ASME
+   Power 2015**.
+
+

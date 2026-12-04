@@ -38,6 +38,7 @@ Cycles thermodynamiques
    ng_boiler_efficiency
    chaudiere_fioul
    chaudiere_biomasse
+   pertes_cycle
    chaudiere_electrique
    outils_diagrammes
    exergie
