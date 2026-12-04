@@ -285,4 +285,6 @@ Pour aller plus loin
 
    Vérifié par ``test/ThermodynamicCycles/test_CroissanceDuGivre.py``.
 
-   Source : **M. Hadid, thèse (2012), *Étude d'un échangeur tube-ailettes en condition de givrage*, HAL tel-01674498v1**, ch.2 §6, éq. 2.90 à 2.92.
+   Source : **M. Hadid, *Gazéification du GNL par cycle de Brayton associé à une
+   boucle caloportrice et une pompe à chaleur*, thèse de doctorat, MINES
+   ParisTech, 2012** (HAL `tel-01674498`), ch.2 §6, éq. 2.90 à 2.92.

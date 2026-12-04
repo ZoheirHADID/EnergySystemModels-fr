@@ -21,6 +21,7 @@ Cycles thermodynamiques
    condenseur_evaporateur
    givrage
    refrigeration
+   refrigerant_transcritique
    froid_absorption
    ejecteur_tour_refroidissement
    combustion_moteurs
