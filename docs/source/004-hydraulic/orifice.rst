@@ -190,7 +190,6 @@ Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
 .. admonition:: Validation : l'exemple publié
    :class: validation
 
-   **Idel'chik, section 4 : diaphragmes**, coefficients relus et tabulés.
+   **Crane TP-410, exemple 7-29 p. 7-19 : débit d'un diaphragme mince.** Le débit est publié après deux itérations (132 gpm, puis 131 gpm à Re = 1,31e5) ; la page donne le coefficient ζ de la même loi β(Re).
 
-   Source : **I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, section 4.
-
+   Source : **Crane Co., *Flow of Fluids Through Valves, Fittings and Pipe*, Technical Paper No. 410, éd. 2009**, p. 7-19, exemple 7-29.

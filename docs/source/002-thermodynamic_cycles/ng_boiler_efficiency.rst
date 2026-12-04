@@ -473,7 +473,6 @@ Méthodes FlueGasPort
 .. admonition:: Validation : l'exemple publié
    :class: validation
 
-   **EN 12952-15 / EN 12953-11 : rendement d'une chaudière gaz par la méthode des pertes** (fumées, imbrûlés, rayonnement), vérifiée sur les cas de la norme.
+   **EN 12952-15 / EN 12953-11, méthode indirecte** : rendement par les pertes (fumées, imbrûlés, rayonnement, condensation).
 
-   Source : **EN 12952-15 et EN 12953-11** (rendement des générateurs de vapeur et chaudières à eau chaude).
-
+   Source : **EN 12952-15 et EN 12953-11**.

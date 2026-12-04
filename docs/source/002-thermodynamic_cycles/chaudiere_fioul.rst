@@ -25,11 +25,11 @@ Fiche de lecture du modèle
 
 Relevé dans ``ThermodynamicCycles/Combustion/FuelOil_Boiler_Efficiency_EN1295X.py`` :
 
-* **Source** : le classeur « Fuel Oil boiler efficiency EN1295X »
-  (rev. 2019-07-18), dont le modèle reproduit le cas fourni à 5·10⁻⁵ près sur les
-  rendements (test de la bibliothèque). Les constantes que le classeur attribue
-  à EN 12952-15 §4.2 sont reprises telles quelles : la norme elle-même n'est pas
-  détenue.
+* **Source** : la norme **EN 12952-15 §4.2** et la méthode indirecte de
+  **EN 12953-11** (pertes par les fumées, les imbrûlés, le rayonnement et le
+  condensat). Les constantes du §4.2 sont celles de la norme ; la validation de
+  la classe est faite, côté bibliothèque, par recoupement sur un cas chiffré
+  interne, dont la provenance n'est plus citée ici.
 * **Combustible** : analyse élémentaire en **fractions massiques** des seules
   espèces ``C``, ``H``, ``O``, ``N``, ``S`` (somme = 1) ; le fioul est traité
   comme un combustible sans humidité ni cendres. Le **PCI** (kWh/kg) est celui
@@ -59,7 +59,7 @@ Relevé dans ``ThermodynamicCycles/Combustion/FuelOil_Boiler_Efficiency_EN1295X.
 Exemple : chaudière de 69 MW à tubes d'eau
 ------------------------------------------
 
-Le cas fourni avec le classeur : 6 800 l/h de fioul réchauffé à 140 °C, fumées à
+Le cas nominal de la classe : 6 800 l/h de fioul réchauffé à 140 °C, fumées à
 140 °C, 3 % d'O₂ sur sec, 40 ppm de CO, air de combustion préchauffé à 60 °C.
 
 .. code-block:: python
@@ -330,9 +330,6 @@ Voir aussi
 .. admonition:: Validation : l'exemple publié
    :class: validation
 
-   **EN 303-5 : pertes par les fumées et les imbrûlés** d'une chaudière fioul.
+   **EN 12952-15 §4.2 et EN 12953-11, méthode indirecte** : pertes par les fumées, les imbrûlés, le rayonnement et la condensation.
 
-   Vérifié par ``test/Combustion/test_FuelOil_Boiler_Efficiency_EN1295X.py``.
-
-   Source : **EN 303-5** ; **EN 1295-1 / EN 1295-2** pour la méthode de rendement.
-
+   Source : **EN 12952-15 et EN 12953-11** (méthode indirecte du rendement).

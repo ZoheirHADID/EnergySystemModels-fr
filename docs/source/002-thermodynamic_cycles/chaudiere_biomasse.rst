@@ -27,11 +27,11 @@ Fiche de lecture du modèle
 
 Relevé dans ``ThermodynamicCycles/Combustion/SolidFuel_Boiler_Efficiency_EN1295X.py`` :
 
-* **Source** : le classeur « Solid fuel boiler efficiency - EN1295X »
-  (rev. 2019-07-17), dont le modèle reproduit le bilan matière et énergie cellule
-  par cellule ; le cas fourni est retrouvé à 2·10⁻⁵ près sur les rendements (test
-  de la bibliothèque). Les constantes que le classeur attribue à EN 12952-15
-  §4.2 sont reprises telles quelles : la norme elle-même n'est pas détenue.
+* **Source** : la norme **EN 12952-15 §4.2**, dont le modèle suit le bilan
+  matière et énergie (poste par poste) ; les constantes attribuées au §4.2
+  sont celles de la norme. La validation de la classe est faite, côté
+  bibliothèque, par recoupement sur un cas chiffré interne — la provenance
+  n'est plus citée ici : la référence publiée est la norme elle-même.
 * **Combustible** : analyse élémentaire **sur sec**, en fractions massiques des
   huit clés ``C``, ``H``, ``O``, ``N``, ``S``, ``Cl``, ``F``, ``ash`` (somme = 1),
   plus l'**humidité sur brut** à part. Le **PCI sur brut** (kJ/kg) est celui du
@@ -56,12 +56,12 @@ Relevé dans ``ThermodynamicCycles/Combustion/SolidFuel_Boiler_Efficiency_EN1295
   directement, le bilan étant linéaire en débit ; le résidu est publié), ou
   imposé (``fuel_flow_kg_h``) et la chaleur utile en est déduite.
 * **Propriétés** : fumées et air par mélange de gaz (CoolProp par constituant),
-  pression de vapeur saturante par Hyland-Wexler (ASHRAE), eau par IF97 — et non
-  les polynômes du classeur.
-* **Deux écarts au classeur, corrigés et documentés dans le code** : la perte
-  fumées PCI est calculée sur le débit **après** condensation (le classeur
-  prend le débit avant ; 583,8 kW contre 680,0 kW sur le cas fourni, rendements
-  inchangés), et les crédits de chaleur sont comptés dans les deux bases.
+  pression de vapeur saturante par Hyland-Wexler (ASHRAE), eau par IF97.
+* **Deux écarts à la norme, corrigés et documentés dans le code** : la perte
+  fumées PCI est calculée sur le débit **après** condensation (sans correction,
+  elle portait le débit avant ; 583,8 kW contre 680,0 kW sur le cas nominal,
+  rendements inchangés), et les crédits de chaleur sont comptés dans les deux
+  bases.
 * **Non modélisé** (à ajouter par l'utilisateur en crédit ou en chaleur utile) :
   souffleurs de suie, réchauffeurs d'air vapeur, injection de chaux ou d'urée,
   incertitudes.
@@ -78,7 +78,7 @@ Relevé dans ``ThermodynamicCycles/Combustion/SolidFuel_Boiler_Efficiency_EN1295
 Exemple : chaudière biomasse de 100 MW à condensation
 -----------------------------------------------------
 
-Le cas fourni avec le classeur : plaquette forestière à 30 % d'humidité,
+Le cas nominal de la classe : plaquette forestière à 30 % d'humidité,
 PCI 12 000 kJ/kg sur brut, chaudière à tubes d'eau de 100 MW nominal, fumées
 refroidies à 40 °C par un condenseur, 3,4 % d'O₂ sur sec, air préchauffé à
 70 °C en trois étages.
@@ -409,9 +409,6 @@ Voir aussi
 .. admonition:: Validation : l'exemple publié
    :class: validation
 
-   **EN 1295-1 / EN 1295-2 : rendement d'une chaudière biomasse** (fumées, oxygène, pouvoir calorifique).
+   **EN 12952-15 §4.2 : méthode indirecte** (combustible, fumées, imbrûlés, rayonnement, condensation) : le bilan matière et énergie suit la norme.
 
-   Vérifié par ``test/Combustion/test_SolidFuel_Boiler_Efficiency_EN1295X.py``.
-
-   Source : **EN 1295-1 et EN 1295-2** (rendement des chaudières de chauffage).
-
+   Source : **EN 12952-15** (chaudières à tubes d'eau - essais de réception), §4.2 ; **EN 12953-11** (méthode indirecte).

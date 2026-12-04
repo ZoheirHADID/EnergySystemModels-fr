@@ -408,9 +408,8 @@ Le modèle prend en compte :
 .. admonition:: Validation : l'exemple publié
    :class: validation
 
-   **Crane exemple 7-10** (perte de charge de vapeur surchauffée) et **Çengel & Ghajar exemple 3-8 p. 166-167** (conduite calorifugée).
+   **Crane TP-410, exemple 7-10 (vapeur surchauffée)** pour la perte de charge, et **Çengel & Ghajar, exemple 3-8 p. 166-167** pour la conduite calorifugée (121 W/m publiés, 120,8 W/m calculés).
 
    Vérifié par ``test/Reference/test_crane_7_10_vapeur.py``.
 
-   Source : **Crane, Technical Paper No. 410, éd. 2009**, exemple 7-10 ; **Çengel & Ghajar, *Heat and Mass Transfer*, 5e éd. SI (2015)**, exemple 3-8, p. 166-167.
-
+   Source : **Crane Co., Technical Paper No. 410, éd. 2009**, exemple 7-10 ; **Çengel & Ghajar, *Heat and Mass Transfer*, 5e éd. SI (2015)**, exemple 3-8, p. 166-167.
