@@ -163,13 +163,97 @@ Sortie réelle :
 Le rendement de **régime établi est inchangé** : l'option ajoute huit lignes
 ``--- CYCLE (option) ---`` en fin de tableau, sans toucher au bilan de la norme.
 
+Mode simulation : un profil de demande
+--------------------------------------
+
+Déduire la fréquence d'une charge **moyenne** ne suffit pas. Tognoli et al.
+(2018) le montrent : ce sont les **pics et les creux** qui cassent une
+chaudière. Une heure à 10 % du nominal fait plus de dégâts qu'un service
+régulier à 30 %.
+
+``simuler_profil()`` déroule donc un **profil** et compte les démarrages réels :
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Combustion.CyclingLosses import Object as Cycle
+
+    # 40 min a 90 % du nominal, 40 min a 10 % (sous la 1re allure), 40 min a 90 %
+    profil = [0.9] * 40 + [0.1] * 40 + [0.9] * 40
+    for reg in (False, True):
+        c = Cycle()
+        c.puissance_nominale_kW = 1000.0
+        c.rendement_etabli = 0.80
+        c.p_min_fraction = 0.60
+        c.profil_demande = profil
+        c.pas_profil_s = 60.0
+        c.inertie_s = 60.0
+        c.regulation_pid = reg
+        r = c.simuler_profil()
+        print(f"PID={reg!s:5}  demarrages={r['demarrages']:2d}"
+              f"  arret={100*r['fraction_arret']:5.1f} %"
+              f"  refroidissement={r['perte_refroidissement_kWh']:6.1f} kWh"
+              f"  eta={100*r['rendement_corrige']:5.2f} %")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    PID=False  demarrages= 1  arret= 64.2 %  refroidissement=  20.5 kWh  eta=78.78 %
+    PID=True   demarrages= 1  arret= 34.2 %  refroidissement=  11.5 kWh  eta=79.23 %
+
+**À charge moyenne égale** (63,3 % dans les deux cas), la régulation PID
+maintient la chaudière en marche là où le tout-ou-rien la laisse à l'arrêt
+pendant les 40 minutes sous la 1re allure. Résultat : 34 % d'arrêt au lieu de
+64 %, la perte de refroidissement réduite de presque moitié, et **+0,45 point
+de rendement** — sans une calorie de combustible en plus.
+
+Les paramètres de la simulation :
+
+.. list-table::
+   :header-rows: 1
+   :widths: 26 16 58
+
+   * - Paramètre
+     - Défaut
+     - Rôle
+   * - ``profil_demande``
+     - ``None``
+     - liste de fractions du nominal, à pas constant
+   * - ``pas_profil_s``
+     - 60 s
+     - durée d'un point du profil
+   * - ``regulation_pid``
+     - ``True``
+     - PID sur la demande ; ``False`` = tout-ou-rien pur
+   * - ``Kp_pid`` / ``Ki_pid`` / ``Kd_pid``
+     - 1,5 / 2e-3 / 0
+     - réglage du PID (sortie en fraction du nominal)
+   * - ``inertie_s``
+     - 120 s
+     - réponse du premier ordre de la puissance délivrée
+   * - ``temporisation_min_s``
+     - 0
+     - durée minimale d'une marche (protection du brûleur)
+
+Le PID du dépôt (``Signals/PIDController``) fonctionne en **sortie incrémentale**
+autour de son dernier ``output`` ; la mesure qu'on lui présente est la puissance
+**réellement délivrée**, pas la consigne. Sans cela, le régulateur garderait une
+mémoire qu'aucune chaleur ne justifie.
+
+.. admonition:: Les constantes du PID sont à ajuster
+   :class: warning
+
+   Les valeurs par défaut sont des valeurs de départ. Un cycle de chaudière a un
+   comportement non linéaire qu'aucun PID linéaire ne décrit exactement ; Tognoli
+   et al. ajustent leurs gains sur chaque configuration. Réglez ``Kp_pid`` et
+   ``Ki_pid`` sur vos relevés avant de conclure sur un rendement.
+
 Ce que le modèle ne fait pas
 ----------------------------
 
-- **Il ne régule pas.** La fréquence est saisie ou déduite de la charge ; aucun
-  cycle n'est simulé par une régulation PID. Tognoli et al. (2018) montrent la
-  voie d'une simulation à profils de demande et PID : elle n'est pas
-  implémentée ici.
+- **Il ne résout pas la dynamique de pression.** Le profil est déroulé et les
+  pertes de Gibbs sont appliquées aux durées d'arrêt **réelles**, mais la
+  température instantanée de l'eau n'est pas calculée.
 - **Il ne donne pas la durée de balayage d'une installation particulière.** La
   règle « ≥ 5 renouvellements et ≥ 5 min » vient de NFPA 85 citée par
   Fabricius ; votre bureau de contrôle peut imposer autre chose. Renseignez
