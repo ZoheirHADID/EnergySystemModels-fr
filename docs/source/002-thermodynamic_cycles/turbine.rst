@@ -248,3 +248,56 @@ débit, et garde celui de la source dans ``TB30.F_upstream``.
 
    Source : **P. S. Varbanov, S. Doyle, R. Smith, *Modelling and Optimization of Utility Systems*, Chem. Eng. Res. Des. 82(A5) (2004) 561-578**, p. 563-566, éq. 11 et 12.
 
+Exemple de l'article — étude de cas de `SteamTurbineWillans`
+-------------------------------------------------------------
+
+Les valeurs ci-dessous sont celles de l'article, pas un cas choisi par nous :
+Table 9 p. 574 (``L`` et ``B`` des turbines T3 et T4), Fig. 24 (fonctionnement
+initial) et Fig. 25 (après optimisation). La vapeur vient du collecteur HP
+(42 bara, 400 °C) et s'échappe au collecteur MP (9,6 bara) ; ``m_max`` est le
+débit de pleine charge publié, ``eta_machine`` = 0,994 celui de l'article.
+
+.. code-block:: python
+
+    from CoolProp.CoolProp import PropsSI
+    from ThermodynamicCycles.Turbine import SteamTurbineWillans as STW
+
+    P_HP, T_HP, P_MP = 42e5, 673.15, 9.6e5
+
+    def turbine(debit_t_h, L, B, m_max_t_h):
+        t = STW.Object()
+        t.Inlet.fluid = 'Water'
+        t.Inlet.P = P_HP
+        t.Inlet.h = PropsSI('H', 'P', P_HP, 'T', T_HP, 'Water')
+        t.Inlet.F = debit_t_h / 3.6
+        t.P_out, t.m_max, t.B, t.L = P_MP, m_max_t_h / 3.6, B, L
+        t.eta_machine = 0.994
+        return t.calculate()
+
+    # (nom, L, B, m_max, debit, puissance publiee dans l'article)
+    CAS = [('T3, Fig. 24', 0.429, 1.43, 63.6, 20.0, 0.092),
+           ('T3, Fig. 25', 0.429, 1.43, 63.6, 63.6, 4.545),
+           ('T4, Fig. 24', 0.289, 1.47, 67.4, 20.9, 0.520),
+           ('T4, Fig. 25', 0.289, 1.47, 67.4, 67.4, 4.686)]
+    for nom, L, B, m_max, debit, publie in CAS:
+        t = turbine(debit, L, B, m_max)
+        print(f"{nom} : {debit} t/h -> {t.W/1e6:.4f} MW "
+              f"(article {publie} MW, ecart {100*(t.W/1e6-publie)/publie:+.2f} %)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    T3, Fig. 24 : 20.0 t/h -> 0.0925 MW (article 0.092 MW, ecart +0.59 %)
+    T3, Fig. 25 : 63.6 t/h -> 4.5427 MW (article 4.545 MW, ecart -0.05 %)
+    T4, Fig. 24 : 20.9 t/h -> 0.5184 MW (article 0.52 MW, ecart -0.30 %)
+    T4, Fig. 25 : 67.4 t/h -> 4.6831 MW (article 4.686 MW, ecart -0.06 %)
+
+Lecture : à pleine charge les quatre points de l'article sont retrouvés à
+0,06 % et mieux ; les deux points de charge partielle (Fig. 24) s'écartent de
+0,3 % et 0,6 %, dans la tolérance du test
+``test/ThermodynamicCycles/Turbine/test_turbine_willans_varbanov.py``. Un
+débit intermédiaire (40 t/h sur T3) n'est **pas** un point de l'article : la
+bibliothèque le calcule (2,134 MW à 63 % de charge) par la droite de Willans,
+mais il n'a pas de valeur publiée à confronter.
+
