@@ -248,6 +248,56 @@ mémoire qu'aucune chaleur ne justifie.
    et al. ajustent leurs gains sur chaque configuration. Réglez ``Kp_pid`` et
    ``Ki_pid`` sur vos relevés avant de conclure sur un rendement.
 
+Exemple d'école : chaudière deux allures surdimensionnée
+--------------------------------------------------------
+
+Tant que les mesures d'une installation réelle ne sont pas disponibles, voici
+un cas **d'école** — il n'est pas validé sur site, et chacun de ses chiffres est
+une hypothèse qu'il faut remplacer.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 56
+
+   * - Grandeur
+     - Valeur (hypothèse)
+   * - Puissance nominale
+     - 1 000 kW
+   * - Chaleur utile appelée
+     - 300 kW en moyenne (30 %)
+   * - Brûleur
+     - deux allures, 1re allure à 60 % (600 kW)
+   * - Rendement établi
+     - 80 % (EN 12952-15)
+   * - Balayage
+     - 5 min (NFPA 85), un pré- et un post-purge par cycle
+   * - Constante de temps
+     - τ = 1 min, q₁ = 4,5 %, q_s = 1,5 % (cas publié de Gibbs)
+
+Le résultat est celui de l'exemple précédent : **71,4 % contre 80 %** à huit
+cycles par heure, soit un surdimensionnement qui coûte **8,6 points** de
+rendement. Mais l'important n'est pas le chiffre : c'est **la démarche**.
+
+Les mesures à relever sur votre installation
+--------------------------------------------
+
+Pour que ce modèle serve à quelque chose, il faut remplacer les hypothèses.
+Cinq relevés suffisent :
+
+1. **la puissance nominale** de la plaque (kW) ;
+2. **le seuil de la première allure** — la plus basse puissance que le brûleur
+   tient sans couper. À défaut, le rapport de modulation ;
+3. **le nombre d'arrêts par jour**, comptés au compteur horaire ou aux cycles du
+   brûleur (c'est ``cycles_par_heure`` : la mesure fait foi) ;
+4. **la durée du balayage** réel (chronométrée sur un arrêt), ou le volume du
+   foyer et le débit du ventilateur ;
+5. **la chaleur utile** et **le combustible** consommés sur la même période
+   (pour le rendement établi).
+
+Avec ces cinq nombres, ``CyclingLosses`` ne donne plus un cas d'école mais
+l'estimation de **votre** perte de cycle. Aucune base de données ne peut les
+donner à votre place.
+
 Ce que le modèle ne fait pas
 ----------------------------
 
