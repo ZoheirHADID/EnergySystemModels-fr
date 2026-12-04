@@ -368,7 +368,7 @@ def generate_fuel_oil_boiler_plot() -> None:
     """Bilan PCS de la chaudière fioul, par sa propre méthode ``plot()``.
 
     Même cas que l'exemple nominal de ``002-thermodynamic_cycles/chaudiere_fioul.rst``
-    (cas fourni avec le classeur Veolia, 69 MW, tubes d'eau).
+    (cas fourni avec le classeur, 69 MW, tubes d'eau).
     """
     from ThermodynamicCycles.Combustion.FuelOil_Boiler_Efficiency_EN1295X import (
         FuelOil_Boiler_Efficiency,
@@ -393,7 +393,7 @@ def generate_solid_fuel_boiler_plot() -> None:
     """Bilan PCS de la chaudière biomasse, par sa propre méthode ``plot()``.
 
     Même cas que l'exemple nominal de ``002-thermodynamic_cycles/chaudiere_biomasse.rst``
-    (cas fourni avec le classeur Veolia, 100 MW, plaquette à 30 % d'humidité).
+    (cas fourni avec le classeur, 100 MW, plaquette à 30 % d'humidité).
     """
     from ThermodynamicCycles.Combustion.SolidFuel_Boiler_Efficiency_EN1295X import (
         SolidFuel_Boiler_Efficiency,

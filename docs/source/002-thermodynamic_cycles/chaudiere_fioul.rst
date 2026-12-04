@@ -25,7 +25,7 @@ Fiche de lecture du modèle
 
 Relevé dans ``ThermodynamicCycles/Combustion/FuelOil_Boiler_Efficiency_EN1295X.py`` :
 
-* **Source** : le classeur Veolia « Fuel Oil boiler efficiency EN1295X »
+* **Source** : le classeur « Fuel Oil boiler efficiency EN1295X »
   (rev. 2019-07-18), dont le modèle reproduit le cas fourni à 5·10⁻⁵ près sur les
   rendements (test de la bibliothèque). Les constantes que le classeur attribue
   à EN 12952-15 §4.2 sont reprises telles quelles : la norme elle-même n'est pas
@@ -123,7 +123,6 @@ Sortie réelle :
     Fuel heat input LHV (kW)                                      66070.8
     Flue gas loss LHV (kW)                                         3438.8
     Efficiency LHV (%)                                             94.528
-    Source                      veolia_en1295x_fuel_oil_2019 (BOILER_HMB)
 
 Lecture :
 
