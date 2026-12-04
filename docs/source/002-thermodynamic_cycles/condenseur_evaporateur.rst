@@ -930,7 +930,17 @@ Le DataFrame ``df`` fournit ``Tp_degC``, ``Ts_degC``, ``A_T_m2``, ``delta_f_mm``
 .. admonition:: Validation : l'exemple publié
    :class: validation
 
-   **Psychrométrie ASHRAE 2021 ch.1** pour l'air humide, et **NUT-ε** pour l'échange : condensation et évaporation vérifiées sur leurs cas
+   **Hadid (2012), thèse détenue et lue.** Deux validations y sont publiées :
+   (1) **plaque plane**, ch.2 §5.2.4 p.86-87, figures 2.18 à 2.21 : l'épaisseur
+   de givre calculée est confrontée aux mesures expérimentales de **Sahin
+   (1994)** (plaque d'aluminium 50,6 × 30,4 cm) et aux modèles de Cheng & Cheng
+   (2001), Jones & Parker (1975) et Sherif et al. (1993) ; (2) **échangeur avec
+   givrage**, maquettes M01P3 à M04P3, **60 essais** (Tableau 2.2) : flux
+   sensible ±8 %, masse de givre ±15 %, flux total ±12 %. Les corrélations
+   utilisées ici sortent de ces essais (Briggs-Young recalée éq. 2.91, fonction
+   de Lewis éq. 2.90, facteur de sursaturation éq. 2.89, Vampola éq. 2.92).
 
-   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1 ; **Kays & London** (NUT-ε).
+   Source : **Z. Hadid, *Gazéification du GNL par cycle de Brayton associé à une
+   boucle caloportrice et une pompe à chaleur*, thèse de doctorat, MINES
+   ParisTech, 2012** (HAL tel-01674498), ch.2 §5.2.4 p.86-87 et Tableau 2.2.
 
