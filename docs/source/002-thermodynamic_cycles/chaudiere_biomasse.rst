@@ -27,7 +27,7 @@ Fiche de lecture du modèle
 
 Relevé dans ``ThermodynamicCycles/Combustion/SolidFuel_Boiler_Efficiency_EN1295X.py`` :
 
-* **Source** : le classeur Veolia « Solid fuel boiler efficiency - EN1295X »
+* **Source** : le classeur « Solid fuel boiler efficiency - EN1295X »
   (rev. 2019-07-17), dont le modèle reproduit le bilan matière et énergie cellule
   par cellule ; le cas fourni est retrouvé à 2·10⁻⁵ près sur les rendements (test
   de la bibliothèque). Les constantes que le classeur attribue à EN 12952-15
@@ -157,7 +157,6 @@ Sortie réelle :
     Flue gas loss LHV (kW)                                                 583.8
     Efficiency LHV (%)                                                    107.91
     Efficiency LHV, blowdown as loss (%)                                 107.426
-    Source                                veolia_en1295x_solid_2019 (BOILER_HMB)
 
 Lecture :
 
