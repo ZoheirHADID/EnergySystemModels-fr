@@ -1539,14 +1539,14 @@
 
 ## 2026-11-26 — E1 : `chaudiere_fioul.rst` (`FuelOil_Boiler_Efficiency`)
 - Choix de l'unité : l'inventaire (`--sans-page`) ne compte plus que 6 modèles sans page ; la section E (modules réels sans page) est traitée modèle par modèle, en tête le premier de la liste. Vérifié avant : aucune page ne citait `FuelOil_Boiler_Efficiency` (le « fioul » de `combustion_moteurs.rst` est un nom de variable sur du méthane).
-- Fait : nouvelle page `002-thermodynamic_cycles/chaudiere_fioul.rst` (toctree après `ng_boiler_efficiency`) — fiche de lecture (source : classeur de calcul EN1295X, C/H/O/N/S, PCS = PCI + 21 832 H, lois de rayonnement 0,0113 Q^0,7 / 0,0072 Q^0,6 sur la puissance nominale, refus) ; cas nominal = cas du classeur, 69 MW tubes d'eau (η PCI 94,528 %, PCS 87,754 %, rosée 49,96 °C, bilan fermé) ; figure par `plot(basis='PCS')` (`generate_fuel_oil_boiler_plot` dans `docs/generate_model_plots.py`) ; table de personnalisation (13 entrées) ; variante 2 MW tubes de fumées : O₂ 5 → 3 % = +1 point, fumées 220 → 120 °C = +4,6 points, 40 °C : 102,3 % PCI / 94,7 % PCS, 106 kg/h de condensat ; 6 refus exécutés.
+- Fait : nouvelle page `002-thermodynamic_cycles/chaudiere_fioul.rst` (toctree après `ng_boiler_efficiency`) — fiche de lecture (source : norme EN 12952-15 §4.2, C/H/O/N/S, pcs = pci + 21 832 H, lois de rayonnement 0,0113 Q^0,7 / 0,0072 Q^0,6 sur la puissance nominale, refus) ; cas nominal = 69 MW tubes d'eau (η PCI 94,528 %, PCS 87,754 %, rosée 49,96 °C, bilan fermé) ; figure par `plot(basis='PCS')` (`generate_fuel_oil_boiler_plot` dans `docs/generate_model_plots.py`) ; table de personnalisation (13 entrées) ; variante 2 MW tubes de fumées : O₂ 5 → 3 % = +1 point, fumées 220 → 120 °C = +4,6 points, 40 °C : 102,3 % PCI / 94,7 % PCS, 106 kg/h de condensat ; 6 refus exécutés.
 - Défauts de lib : `BUGS_LIB.md` — `plot()` titré « combustible solide » avec une barre « Pertes cendres » sur le fioul. Aucun écart de calcul (le test de la lib reproduit le classeur).
 - Banc : `chaudiere_fioul` au cran 5 (3 blocs), 110 pages au cran 5, 30 de prose, 140 mesurées, aucun recul. Build Sphinx -W : 0 warning.
 - Suivant : E2 `SolidFuel_Boiler_Efficiency` (test de la lib comme cas nominal), puis E3 à E6.
 
 ## 2026-11-26 — E2 : chaudiere_biomasse.rst (SolidFuel_Boiler_Efficiency)
 - Unite : 6e modele sans page de l'inventaire ; la page a ete ecrite par la session precedente et ses 3 blocs ont ete rejoues ici (sorties identiques aux valeurs publiees, au chiffre pres).
-- Fait : fiche de lecture (methode indirecte EN 12952-15 / EN 12953-11, analyse sur sec et PCI sur brut, pertes fumees / CO / cendres / rayonnement / condensat, refus), cas du classeur de calcul 100 MW (eta PCS 93,97 %, 107,91 % PCI en condensation), variante 2 MW (humidite 30 -> 50 %, condenseur a 50 C), 8 refus executes ; renvoi depuis chaudiere_fioul.
+- Fait : fiche de lecture (methode indirecte EN 12952-15 / EN 12953-11, analyse sur sec et PCI sur brut, pertes fumees / CO / cendres / rayonnement / condensat, refus), cas nominal 100 MW (eta PCS 93,97 %, 107,91 % PCI en condensation), variante 2 MW (humidite 30 -> 50 %, condenseur a 50 C), 8 refus executes ; renvoi depuis chaudiere_fioul.
 - Banc : chaudiere_biomasse au cran 5 (3 blocs). Build Sphinx -W : 0 warning.
 - Suivant : E3 Manifold (traite dans l'entree suivante).
 

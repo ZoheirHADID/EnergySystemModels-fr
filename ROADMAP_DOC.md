@@ -266,12 +266,12 @@ sans page**, traités un par tour dans cet ordre :
 
 - `fait` (2026-11-26, cran 5, 3 blocs + figure `plot()`) **E1 —
   `Combustion.FuelOil_Boiler_Efficiency`** → `002-thermodynamic_cycles/chaudiere_fioul.rst` :
-  fiche de lecture, cas du classeur 69 MW (η PCI 94,528 %, PCS 87,754 %),
+  fiche de lecture, cas nominal 69 MW (η PCI 94,528 %, PCS 87,754 %),
   variante 2 MW tubes de fumées (O₂ 5 → 3 %, fumées 220 → 120 → 40 °C), 6 refus.
   Titre de `plot()` hérité du solide → `BUGS_LIB.md`.
 - `fait` (2026-11-26, cran 5, 3 blocs rejoues) **E2 — `Combustion.SolidFuel_Boiler_Efficiency`**
   → `002-thermodynamic_cycles/chaudiere_biomasse.rst` : fiche de lecture, cas du
-  classeur 100 MW (η PCS 93,97 %, η PCI 107,91 % en condensation),
+  cas nominal 100 MW (η PCS 93,97 %, η PCI 107,91 % en condensation),
   variante 2 MW (humidité 30 → 50 %, condenseur à 50 °C), 8 refus exécutés.
   Renvoi depuis `chaudiere_fioul`.
 - `fait` (2026-11-26, cran 5, 2 blocs + figure) **E3 — `Hydraulic.Manifold`**
