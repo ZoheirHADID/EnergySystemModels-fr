@@ -160,9 +160,13 @@ Pour chaque face, le modèle :
 .. admonition:: Validation : l'exemple publié
    :class: validation
 
-   **Çengel & Ghajar, chapitre 4 : conduction multidimensionnelle**, facteur de forme comparé au cas résolu.
+   **Çengel & Ghajar, exemple 9-2 p. 546-547** (convection naturelle) : plaque 0,6 × 0,6 m à 90 °C dans
+   une pièce à 30 °C, 115 W verticale, 128 W face chaude vers le haut, 64,2 W vers le bas. Un cube de 0,6 m
+   dont chaque face est cette plaque totalise 652,2 W publiés ; le module, voie citée, rend 650,9 W (0,2 %).
+   La voie historique (``correlation='legacy'``) en rend 30 394 W : elle est conservée pour la non-régression.
 
    Vérifié par ``test/HeatTransfer/test_corps_parallelepipedique_cengel.py``.
 
-   Source : **Çengel & Ghajar, *Heat and Mass Transfer*, 5e éd. SI (2015)**, ch.4.
+   Source : **Çengel & Ghajar, *Heat and Mass Transfer*, 5e éd. SI (2015)**, ch. 9, exemple 9-2, p. 546-547 ;
+   Table 1-5 p. 26 (convection libre des gaz, 2 à 25 W/m²·K).
 

@@ -224,9 +224,13 @@ Le modèle détermine automatiquement :
 .. admonition:: Validation : l'exemple publié
    :class: validation
 
-   **Çengel & Ghajar, exemple 3-8 p. 166-167** : conduite de vapeur calorifugée, 121 W/m publiés retrouvés.
+   **Çengel & Ghajar, exemple 9-1 p. 545** (convection naturelle sur cylindre horizontal, Churchill & Chu,
+   éq. 9-25) : tube de 8 cm sur 6 m à 70 °C dans une pièce à 20 °C, Nu = 17,39 publié, 17,3933 retrouvé.
+   Écart connu, documenté et non corrigé : les propriétés de l'air prises à T_amb au lieu de T_film donnent
+   Ra +16,4 % et Nu +4,1 %, compensés sur h (−0,2 %) jusque vers 120 °C ; au-delà, −15 % à 200 °C et −76 % à 300 °C.
 
    Vérifié par ``test/HeatTransfer/test_conduite_calorifugee_cengel.py``.
 
-   Source : **Çengel & Ghajar, *Heat and Mass Transfer*, 5e éd. SI (2015)**, exemple 3-8, p. 166-167.
+   Source : **Çengel & Ghajar, *Heat and Mass Transfer*, 5e éd. SI (2015)**, exemple 9-1 p. 545, éq. 9-25 et
+   Table 9-1 p. 542 ; Dittus-Boelter éq. 8-68 p. 496 ; laminaire Table 8-1 p. 491.
 

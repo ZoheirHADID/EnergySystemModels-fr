@@ -750,9 +750,12 @@ massique, base sèche).
 .. admonition:: Validation : l'exemple publié
    :class: validation
 
-   **Gicquel, chapitres 15 et 16 : électrolyse et piles à combustible** (tension de Nernst, rendements).
+   **Gicquel, chapitre 18 : convertisseurs électrochimiques (piles à combustible et électrolyseurs).**
+   Installations chiffrées rejouées : SOFC 100 kWe (p. 496-500, taux d'utilisation 0,48, rendement 0,44),
+   reformage du CH4 (éq. 18.7), SOFC couplée à une turbine à gaz (p. 502, rendement global 89,5 %),
+   électrolyseur haute température SOEC (p. 509-510, 2,6 kWh/Nm³ contre 5 kWh/Nm³ à basse température).
 
    Vérifié par ``test/ThermodynamicCycles/FuelCellSystem/test_SOFC_SOEC_Gicquel.py``.
 
-   Source : **R. Gicquel, *Energy Systems*, chap. 15 et 16**.
+   Source : **R. Gicquel, *Energy Systems: A New Approach to Engineering Thermodynamics*, ch. 18**.
 

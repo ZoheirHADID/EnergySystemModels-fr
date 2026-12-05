@@ -147,10 +147,11 @@ Sortie réelle :
 
    9.57 5.381 12.374 84.686
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : méthode de référence (pas encore d'exemple publié rejoué)
    :class: validation
 
-   **Récupérateur rotatif** : efficacité enthalpique selon l'abaque ASHRAE (roue hygroscopique), comparée aux tables d'efficacité.
+   **Récupérateur rotatif** : efficacités sensible et latente au sens d'ASHRAE (éq. 4a-4c pour le latent).
+   Aucun test de la librairie ne confronte encore la roue à un exemple chiffré publié : c'est un chantier ouvert.
 
-   Source : **ASHRAE Handbook — HVAC Systems and Equipment, 2008**, ch.26 (récupérateurs).
+   Source : **ASHRAE Handbook — HVAC Systems and Equipment, 2008 (SI)**, ch. 25 (*Air-to-Air Energy Recovery*).
 

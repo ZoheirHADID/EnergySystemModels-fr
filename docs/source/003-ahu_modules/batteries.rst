@@ -757,10 +757,12 @@ Voir aussi
 * :doc:`air_humide` — fonctions psychrométriques
 * :doc:`nomenclature` — symboles et unités
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : méthode de référence (pas encore d'exemple publié rejoué)
    :class: validation
 
-   **ASHRAE HVAC Systems and Equipment 2008, batteries à eau (NUT-ε) et batterie froide à droite de saturation avec facteur de by-pass.**
+   **Batteries à eau (NUT-ε) et batterie froide à droite de saturation avec facteur de by-pass.** Aucun test
+   de la librairie ne confronte encore ces batteries à un exemple chiffré publié : c'est un chantier ouvert.
 
-   Source : **ASHRAE Handbook — HVAC Systems and Equipment, 2008**, ch.23 (chauffage et refroidissement de l'air).
+   Source : **ASHRAE Handbook — HVAC Systems and Equipment, 2008 (SI)**, ch. 22 (*Air-Cooling and Dehumidifying
+   Coils*) et ch. 26 (*Air-Heating Coils*).
 
