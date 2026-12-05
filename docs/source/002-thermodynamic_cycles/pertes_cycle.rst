@@ -320,12 +320,27 @@ Ce que le modèle ne fait pas
    **Gibbs 1987, éq. (2) et (3) p. 155, cas p. 156** : avec le jeu publié
    (rendement 80 %, τ = 1 min, purge 0,5 min, q1 = 4,5 %, qs = 1,5 % du
    nominal), le modèle reproduit l'expression exacte et retrouve **56 700 kJ
-   pour une heure d'arrêt** (15,75 kWh). **NREL Steam Tip #16** : le mécanisme
-   des pertes fixes majorées à charge partielle est reproduit exactement par la
-   classe existante (rayonnement constant, rapport 0,57 → 1,14 → 2,27 % quand
-   la charge passe de 100 à 50 à 25 %).
+   pour une heure d'arrêt** (15,75 kWh). Le détail de ce chiffre, pour qu'il
+   soit vérifiable à la main sur une chaudière de 1 000 kW :
 
-   Vérifié par ``test/Combustion/test_cycling_losses.py`` (21 tests).
+   ================================  ============  ============
+   Terme de l'équation (3)           Forme         Valeur
+   ================================  ============  ============
+   Transitoire q1·τ·(1 − e^(−t/τ))   45 × 60 × 1   2 700 kJ
+   Perte de veille qs·t              15 × 3 600    54 000 kJ
+   Total sur une heure                             **56 700 kJ**
+   ================================  ============  ============
+
+   Soit **1,97 %** de la chaleur utile d'une heure à 80 % de charge
+   (2 880 000 kJ) : une heure d'arrêt coûte donc près de 2 % du rendement de
+   la journée, et c'est bien l'ordre de grandeur que Gibbs mesure.
+
+   **NREL Steam Tip #16** : le mécanisme des pertes fixes majorées à charge
+   partielle est reproduit exactement par la classe existante (rayonnement
+   constant, rapport 0,57 → 1,14 → 2,27 % quand la charge passe de 100 à 50 à
+   25 %).
+
+   Vérifié par ``test/Combustion/test_cycling_losses.py`` (42 tests).
 
    Sources : **B. M. Gibbs, *Boiler fuel savings by heat recovery and reduced
    standby losses*, Heat Recovery Systems 7(2) (1987) 151-157** ;
