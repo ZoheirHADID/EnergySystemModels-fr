@@ -196,6 +196,44 @@ Table de personnalisation
 * NF EN 13053 et EN 16798-3 : SFP comme critère de performance des CTA.
 
 
+.. _ventilateur_classe:
+
+La classe ``Fan`` : la courbe comme un objet
+--------------------------------------------
+
+**Module documenté :** ``ThermodynamicCycles.Aeraulic.Fan``.
+
+Le nœud 703 (section suivante) est le **frontend** de cette classe : ce que l'IHM
+saisit, ``Fan`` le calcule. Les deux sont donc à connaître, et c'est la même
+physique.
+
+**Ce qu'elle ajoute à ``FanPower``.** ``FanPower`` est un **bilan** : il prend un
+débit et une pression et rend une puissance. ``Fan`` est un **modèle de machine** :
+il porte la **courbe** (débit, pression, rendement), la **vitesse** et la **masse
+volumique de référence**, et il sait répondre à des questions que le bilan ne pose
+pas — que devient le point de fonctionnement si je change la vitesse, ou si l'air
+entre à 60 °C au lieu de 20 ?
+
+**Les deux lois qu'il applique** (Mérigoux, BM 4 500, § 2 et § 3.4) :
+
+* **similitude** pour le changement de vitesse : le débit varie comme
+  :math:`N`, la pression comme :math:`N^2`, la puissance comme :math:`N^3` ;
+* **correction de masse volumique** : à même débit volumique, la pression produite
+  est proportionnelle à :math:`\rho`. C'est ce qui rend la courbe inutilisable
+  telle quelle sur de l'air chaud.
+
+**Validation** : ``test/ThermodynamicCycles/test_ventilateur_courbe.py``
+(2026-12-02), sur l'exemple général du § 3.4 et les lois de similitude du § 2.
+
+.. admonition:: Ce que cette section ne prétend pas
+   :class: note
+
+   La classe porte la loi ; elle ne **valide** pas une courbe constructeur
+   particulière. La scène livrée (section suivante) montre le point de
+   fonctionnement sur un banc d'essai publié.
+
+
+
 .. _ventilateur_scene:
 
 La scène livrée : le banc d'essai de Mérigoux

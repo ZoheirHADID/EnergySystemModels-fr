@@ -3740,7 +3740,9 @@
    "noeud_ihm": [
     "fan_curve"
    ],
-   "pages": []
+   "pages": [
+    "005-aeraulic/ventilateur.rst"
+   ]
   },
   "ThermodynamicCycles.Aeraulic.FanPower.FanPower": {
    "module": "ThermodynamicCycles.Aeraulic.FanPower",
