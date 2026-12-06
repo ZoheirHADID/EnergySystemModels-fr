@@ -29,13 +29,14 @@ Deux constructeurs, selon la provenance :
 
 .. code-block:: python
 
+   # extrait : signature des deux constructeurs
    from ThermodynamicCycles.Signals.TimeSeries import TimeSeriesTable
 
-   # depuis un fichier CSV / Excel
-   t = TimeSeriesTable.from_file("releve.csv")
+   # TimeSeriesTable.from_file("releve.csv")   # CSV / Excel
+   # TimeSeriesTable.from_dataframe(df)        # DataFrame en mémoire
 
-   # depuis un DataFrame déjà en mémoire
-   t = TimeSeriesTable.from_dataframe(df)
+L'appel attend un chemin existant ; sinon le refus est nommé
+(``TimeSeriesError: Fichier introuvable : releve.csv``).
 
 La colonne de temps
 -------------------
@@ -79,14 +80,15 @@ Sortie réelle :
 
 .. code-block:: text
 
-             serie           cle  valides  manquants    min    max  moyenne methode_defaut
-   0     charge_kW     charge_kW        5          1  100.0  150.0    128.0           mean
-   1  prix_EUR_MWh  prix_EUR_MWh        6          0   49.0   60.0     54.0            sum
+             serie           cle  valides  manquants    min    max  moyenne methode_defaut                                                     raison
+   0     charge_kW     charge_kW        5          1  100.0  150.0    128.0           mean                             grandeur instantanée : moyenne
+   1  prix_EUR_MWh  prix_EUR_MWh        6          0   49.0   60.0     54.0            sum  grandeur cumulée sur le pas (« mwh » dans le nom) : somme
 
 Lisez la dernière colonne : c'est le point délicat. ``charge_kW`` est une
 **grandeur instantanée**, elle se moyenne. ``prix_EUR_MWh`` contient « mwh » dans
 son nom, donc la table la traite comme une **grandeur cumulée sur le pas** et la
-somme. La colonne ``raison`` explicite ce raisonnement :
+somme. La colonne ``raison`` explicite ce raisonnement en clair, ligne à ligne —
+c'est la dernière colonne de ``describe()``.
 
 .. code-block:: text
 
@@ -169,6 +171,80 @@ Le reste de l'API
    Dans ``PyqtSimulator``, le nœud **980 « Séries chronologiques »**
    (``nodes/time_series.py``) s'appuie sur cette table et publie ses colonnes
    comme signaux.
+
+Paramètres à personnaliser
+--------------------------
+
+Les trois choix qui changent réellement le résultat, et ce qu'ils coûtent.
+
+.. list-table:: Les trois réglages qui comptent
+   :header-rows: 1
+   :widths: 22 20 58
+
+   * - Réglage
+     - Valeur par défaut
+     - Ce qu'il change, et à quoi le reconnaître
+   * - Nom des colonnes
+     - libre
+     - Il **décide de la méthode de rééchantillonnage** : « mwh », « kwh »,
+       « wh » dans le nom → grandeur cumulée, donc **somme** ; tout le reste →
+       grandeur instantanée, donc **moyenne**. Renommer ``prix_EUR`` en
+       ``prix_EUR_MWh`` change le résultat du rééchantillonnage sans prévenir.
+   * - ``fill(how)``
+     - ``none``
+     - Cinq traitements seulement. Sur un trou isolé, ``interpolate`` place le
+       milieu ; ``ffill`` et ``bfill`` recopient un voisin ; ``zero`` crée une
+       chute artificielle. Aucun n'est neutre sur une pointe de charge.
+   * - ``time_column``
+     - détectée
+     - Forçage utile quand deux colonnes ressemblent à un temps. Sans forçage,
+       l'ordre des essais est : nom évocateur, puis datetime convertible, puis
+       numérique croissante.
+
+Variante : pas irrégulier, trou et cumul
+----------------------------------------
+
+Trois situations que le cas horaire régulier ne montre pas — exécutées :
+
+.. code-block:: python
+
+   # variante : pas irrégulier, trou comblé, grandeur cumulée
+   import pandas as pd
+   from ThermodynamicCycles.Signals.TimeSeries import TimeSeriesTable
+
+   serie = pd.DataFrame({
+       "horodatage": pd.to_datetime(["2026-01-01 00:00", "2026-01-01 00:30",
+                                     "2026-01-01 02:00", "2026-01-01 03:00"]),
+       "charge_kW": [100.0, 110.0, None, 150.0],
+       "energie_kWh": [50.0, 55.0, 60.0, 75.0]})
+
+   v = TimeSeriesTable.from_dataframe(serie)
+   print("pas median (s) :", v.step_seconds)
+   print("durees (s)     :", [float(x) for x in TimeSeriesTable.step_durations_s(v.data)])
+   print("methode charge :", v.describe().set_index("serie").loc["charge_kW", "methode_defaut"])
+   print("methode energie:", v.describe().set_index("serie").loc["energie_kWh", "methode_defaut"])
+   print("trou comble    :", list(v.fill("interpolate").data["charge_kW"]))
+
+Sortie réelle :
+
+.. code-block:: text
+
+   pas median (s) : 3600.0
+   durees (s)     : [1800.0, 5400.0, 3600.0, 3600.0]
+   methode charge : mean
+   methode energie: sum
+   trou comble    : [100.0, 110.0, 134.0, 150.0]
+
+**Ce que la variante apprend.** Le pas « médian » vaut **3 600 s** alors que la
+série contient un pas de **1 800 s** et un de **5 400 s** : lire ``step_seconds``
+comme « le pas » est l'erreur classique, et c'est pour cela que
+``step_durations_s()`` existe — il rend les quatre durées réelles, la dernière
+valant le pas médian par convention. Le nom ``energie_kWh`` suffit à faire basculer
+la colonne en **somme**, quand ``charge_kW`` reste en **moyenne** : deux colonnes
+du même tableau, deux conventions, décidées par le seul nom. Enfin le trou est
+comblé à **134** et non 130 : l'interpolation tient compte de l'**instant** (2 h)
+et non du nombre de lignes, ce qui est juste — mais qui surprend quand on lit le
+tableau ligne à ligne.
 
 .. admonition:: Validation : l'exemple publié
    :class: validation

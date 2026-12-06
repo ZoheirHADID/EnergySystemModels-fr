@@ -597,6 +597,23 @@ def pages_du_guide() -> list[Path]:
     return sorted(p for p in SOURCE.rglob("*.rst") if "_build" not in p.parts)
 
 
+def purger_disparues(etat: dict) -> list[str]:
+    """Retire de l'état les pages qui ne sont plus sur le disque.
+
+    Une page supprimée (fusionnée dans une autre, renommée) reste sinon dans
+    ``banc_doc.json`` avec son cran et apparaît éternellement en tête de la
+    liste des RECUL : elle est comptée comme un recul alors qu'il n'y a plus de
+    page. Mesuré le 2026-12-06 sur ``003-ahu_modules/composants_cta.rst``,
+    supprimée lors du découpage « un article par composant » (2026-12-03) et
+    toujours comptée. La purge est faite **avant** toute mesure : une page
+    retirée du guide n'est pas un recul, c'est un retrait.
+    """
+    disparues = [k for k in etat["pages"] if not (DOC_ROOT / k).exists()]
+    for k in disparues:
+        del etat["pages"][k]
+    return disparues
+
+
 def cle(page: Path) -> str:
     return page.relative_to(DOC_ROOT).as_posix()
 
@@ -660,6 +677,10 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     etat = charger()
+    disparues = purger_disparues(etat)
+    if disparues:
+        print("pages retirées du guide, sorties du banc : " + ", ".join(disparues), file=sys.stderr)
+        enregistrer(etat)
 
     if args.resume:
         afficher(etat)

@@ -19,24 +19,30 @@
 
 ## État mesuré au 2026-12-06
 
-> Mesure fraîche du banc après l'unité « Validation : le moteur de Gicquel »
-> (`py tools/banc_doc.py --page …`, puis `--resume`). Les lignes ci-dessous sont
-> la **mesure**, pas une déclaration.
+> Mesure fraîche du banc après les unités « moteur de Gicquel » puis « les quatre
+> pages en recul » (`py tools/banc_doc.py --resume`). Les lignes ci-dessous sont la
+> **mesure**, pas une déclaration.
 
 | Mesure | Valeur |
 |---|---|
-| Pages `.rst` au banc | **170** (toutes mesurées) |
-| Cran 5 (`personnalisable`) | **120** |
-| Cran 2 (`exécuté`) | 4 |
-| Cran 1 (`plante`) | 1 |
-| Cran 0 (prose / index) | 37 |
-| Pages en **recul** | **4** (`melangeur_flash_stockage`, `composants_cta`, `vanne_generique`, `guide_audit_facture`) |
+| Pages `.rst` au banc | **160** (toutes mesurées ; 10 entrées fantômes purgées) |
+| Cran 5 (`personnalisable`) | **124** |
+| Cran 4 (`figure réelle`) | 2 |
+| Cran 2 (`exécuté`) | **0** |
+| Cran 1 (`plante`) | **0** |
+| Cran 0 (prose / index / extraits) | 34 |
+| Pages en **recul** | **0** |
 | Build Sphinx | **0 warning, 0 error** (`sphinx 9.1.0`, `-W --keep-going`) |
 
-`combustion_moteurs.rst` est passé de **cran 2 à cran 5** le 2026-12-06 : la
-validation du moteur gaz industriel de Gicquel (ch. 9) y est désormais chiffrée,
-avec l'écart de −6,0 % sur la pression de fin de combustion **déclaré et
-expliqué**.
+Le 2026-12-06, cinq pages ont été remontées : `combustion_moteurs` (2 → 5),
+`vanne_generique` (2 → 5), `guide_audit_facture` (2 → 5),
+`melangeur_flash_stockage` (2 → 5), `buildingrc` (2 → 5) et
+`series_chronologiques` (**1 → 5**, elle plantait). **Aucune page ne recule plus**,
+et aucune ne reste au cran 1 : c'est la première fois que ces deux conditions sont
+réunies.
+
+`purger_disparues()` a été ajouté à `tools/banc_doc.py` : le banc gardait en
+mémoire les pages supprimées du guide et les comptait comme des reculs.
 
 ## État mesuré au 2026-09-27
 

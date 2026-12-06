@@ -468,6 +468,7 @@ résidu est **mesuré** ; s'il ne descend pas sous la tolérance, une
                      apports_internes_W=0)
    besoin = zone.besoin_chauffage()          # 1125.0 W a 20 degC
    t = zone.temperature_equilibre(q_chauffage_W=besoin / 2.0)
+   print(t)
 
 Sortie réelle :
 
@@ -636,6 +637,87 @@ conséquence d'un pilotage par la qualité d'air (sonde CO₂, occupation).
 **Pas d'humidité.** Le bilan est sensible seul : ni condensation, ni
 humidification, ni chaleur latente.
 
+.. _batiment_personnalisation:
+
+Paramètres à personnaliser
+--------------------------
+
+Les six entrées de ``BuildingRC`` et les cinq de ``ParoiMassive`` couvrent tous
+les cas courants. Les plages ci-dessous sont celles d'un usage réel ; une valeur
+hors plage n'est pas refusée, elle change simplement de nature (un UA de 5 W/K
+décrit une boîte isolée, pas un bureau).
+
+.. list-table:: Entrées de ``BuildingRC``
+   :header-rows: 1
+   :widths: 20 14 12 54
+
+   * - Paramètre
+     - Défaut
+     - Unité
+     - Plage usuelle et effet mesuré
+   * - ``volume_m3``
+     - obligatoire
+     - m³
+     - 30 (bureau) à 5 000 (atelier) ; fixe la capacité de l'air seul
+       (ρ·cp·V ≈ 1,2 kJ/m³/K). Doubler le volume double le temps de réponse.
+   * - ``t_ext_C``
+     - obligatoire
+     - °C
+     - −20 (hiver rigoureux) à 35 (canicule). Entre directement dans
+       UA·(T_consigne − T_ext) : à UA = 45 W/K, **25 K d'écart = 1 125 W**.
+   * - ``ua_enveloppe_W_K``
+     - obligatoire
+     - W/K
+     - 10 (BBC) à 200 (bâtiment ancien). C'est le paramètre dominant du besoin.
+   * - ``debit_renouv_m3h``
+     - obligatoire
+     - m³/h
+     - 0 à 4×le volume par heure ; chaque m³/h pèse
+       ≈ 0,34 W/K (ρ·cp de l'air).
+   * - ``t_consigne_C``
+     - obligatoire
+     - °C
+     - 16 à 22. Décaler d'1 K fait varier le besoin de UA (+45 W ici).
+   * - ``apports_internes_W``
+     - obligatoire
+     - W
+     - 0 à 30 W/m² ; se déduit du besoin. Au-delà du besoin, la valeur rendue est
+       **négative** : c'est un besoin de froid, pas une erreur.
+
+.. list-table:: Plages d'emploi des entrées de ``ParoiMassive`` (facultative)
+   :header-rows: 1
+   :widths: 24 16 14 46
+
+   * - Paramètre
+     - Exemple
+     - Unité
+     - Plage usuelle et effet mesuré
+   * - ``surface_m2``
+     - 200
+     - m²
+     - 10 à 2 000 ; proportionnelle à la capacité et à la conductance.
+   * - ``epaisseur_m``
+     - 0,2
+     - m
+     - 0,05 (cloison) à 0,60 (mur ancien) ; **entre au carré dans la capacité**.
+   * - ``conductivite_W_mK``
+     - 1,7
+     - W/(m·K)
+     - 0,04 (isolant) à 2,5 (béton) ; c'est elle qui fixe le flux de la paroi.
+   * - ``masse_volumique_kg_m3``
+     - 2 300
+     - kg/m³
+     - 800 (brique creuse) à 2 500 (béton) ; proportionnelle à la capacité.
+   * - ``capacite_J_kgK``
+     - 880
+     - J/(kg·K)
+     - 840 (brique) à 1 000 (eau) ; proportionnelle à la capacité.
+
+La capacité de paroi se lit : :math:`\rho\,c_p\,A\,e`. À l'exemple ci-dessus,
+**2300 × 880 × 200 × 0,2 = 8,096 × 10⁷ J/K**, contre ≈ 3,6 × 10⁵ J/K pour l'air
+du même volume : **la paroi porte 99,6 % de l'inertie**. C'est ce qui décide
+entre « réponse instantanée » et « relance de 3 heures ».
+
 .. _batiment_emetteurs:
 
 Les émetteurs
@@ -764,7 +846,7 @@ Sortie réelle :
 
 .. code-block:: text
 
-   17390.26504... 80960000.0
+   17390.26464023807 80960000.0
 
 La capacité de paroi vaut :math:`\rho\,c_p\,A\,e = 2300 \times 880 \times 200
 \times 0{,}2 = 8{,}096 \times 10^{7}` J/K.
@@ -797,7 +879,57 @@ Sortie réelle :
    **alias**, le même objet et non une copie. Le chemin à utiliser est
    `Building.BuildingRC`.
 
+Variante : jouer sur la consigne, le renouvellement et les apports
+------------------------------------------------------------------
 
+Le cas de base (300 m³, UA 45 W/K, −5 °C, consigne 20 °C) demande **1 125 W**.
+Les trois variantes ci-dessous montrent où va cette puissance — exécutées, pas
+recopiées :
+
+.. code-block:: python
+
+   # variante : consigne, renouvellement d'air, apports internes
+   from Building.BuildingRC import BuildingRC
+
+   base = dict(volume_m3=300, t_ext_C=-5, ua_enveloppe_W_K=45,
+               debit_renouv_m3h=0, t_consigne_C=20, apports_internes_W=0)
+
+   print("base          :", BuildingRC(**base).besoin_chauffage())
+
+   print("consigne 18   :", BuildingRC(**dict(base, t_consigne_C=18)).besoin_chauffage())
+
+   renouv = dict(base, debit_renouv_m3h=900)
+   print("900 m3/h      :", round(BuildingRC(**renouv).besoin_chauffage(), 1))
+
+   apports = dict(base, apports_internes_W=600)
+   print("apports 600 W :", BuildingRC(**apports).besoin_chauffage())
+
+   print("capacite air  :", BuildingRC(**base).capacite_J_K)
+
+Sortie réelle :
+
+.. code-block:: text
+
+   base          : 1125.0
+   consigne 18   : 1035.0
+   900 m3/h      : 9399.1
+   apports 600 W : 525.0
+   capacite air  : 363006.0
+
+**Lecture des quatre chiffres.** Baisser la consigne de 2 K retire **90 W**
+(2 × UA = 2 × 45) : c'est le levier le moins coûteux et le mieux prévisible.
+Passer de 0 à **900 m³/h** (3 renouvellements par heure) multiplie le besoin par
+**8,4** : 900 m³/h × 0,34 W/K par m³/h ≈ 306 W/K, soit près de sept fois
+l'enveloppe — le renouvellement domine tout le reste dès qu'il existe. Enfin,
+600 W d'apports internes retirent 600 W au besoin (1 125 → **525 W**) : **le
+besoin est affine en chacune de ces entrées, sans couplage caché.**
+
+.. warning::
+
+   La variante « apports internes » montre aussi la limite du modèle : au-delà du
+   besoin, ``besoin_chauffage()`` devient **négatif**. C'est un besoin de froid
+   (à traiter par ``simuler_annee`` en froid idéal), pas une erreur de calcul —
+   et le modèle ne le signale pas comme tel.
 
 .. seealso::
 

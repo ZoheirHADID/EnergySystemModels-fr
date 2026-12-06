@@ -33,30 +33,7 @@ Structure universelle d'une facture d'energie
 
 .. code-block:: text
 
-   +---------------------------------------------------------------+
-   |                    FACTURE D'ENERGIE                          |
-   +---------------------------------------------------------------+
-   |                                                               |
-   |  1. FOURNITURE (molecule)              = kWh x prix/kWh      |
-   |     - Electricite : par poste horaire (Pointe, HPH, HCH...)  |
-   |     - Gaz : prix fixe ou indexe (molecule)                    |
-   |     + Certificats de capacite, ARENH, ENR                     |
-   |                                                               |
-   |  2. ACHEMINEMENT (reseau)              = composantes fixes    |
-   |                                          + variables          |
-   |     - Electricite : TURPE (CG+CC+CS+CMDPS+CACS)              |
-   |     - Gaz : ATRD (distribution) + ATRT (transport)            |
-   |                                                               |
-   |  3. TAXES ET CONTRIBUTIONS                                    |
-   |     - CTA (contribution tarifaire acheminement)               |
-   |     - TICFE/CSPE (electricite) ou Accise/TICGN (gaz)          |
-   |     - TVA : 5,5% sur fixe + 20% sur variable (France)        |
-   |             ou 19% (Algerie)                                  |
-   |                                                               |
-   +---------------------------------------------------------------+
-   |  TOTAL HTVA = Fourniture + Acheminement + Taxes               |
-   |  TOTAL TTC  = HTVA + TVA                                     |
-   +---------------------------------------------------------------+
+   …
 
 
 Conversion d'unites
@@ -190,7 +167,14 @@ Sortie réelle (étapes intermédiaires ``euro_…`` résumées par « … ») :
 
 .. code-block:: text
 
-   …
+   euro_an_CS_fixe = 2826.0  =  14.13 * 100 + 14.13 * ( 200 - 100 )+ 14.13 * ( 200 - 200 ) + 14.13 * ( 200 - 200 ) + 14.13 * ( 200 - 200 )
+   euro_CS_variable_pointe =  338.0  = round( 0.0676  *  5000 , 2)
+   euro_CS_variable_HPH =  1452.0  = round( 0.0484  *  30000 , 2)
+   euro_CS_variable_HCH =  566.0  = round( 0.0283  *  20000 , 2)
+   euro_CS_variable_HPB =  205.0  = round( 0.0082  *  25000 , 2)
+   euro_CS_variable_HCB =  81.0  = round( 0.0054  *  15000 , 2)
+   euro_an_CS_fixe = 2826.0  =  14.13 * 100 + 14.13 * ( 200 - 100 )+ 14.13 * ( 200 - 200 ) + 14.13 * ( 200 - 200 ) + 14.13 * ( 200 - 200 )
+   euro_an_CS_fixe = 2826.0  =  14.13 * 100 + 14.13 * ( 200 - 100 )+ 14.13 * ( 200 - 200 ) + 14.13 * ( 200 - 200 ) + 14.13 * ( 200 - 200 )
    === ACHEMINEMENT (TURPE) ===
                           Ligne                                         Formule       Entrée(s)                 Coefficient Résultat    Annuel
      Composante de Gestion (CG) CG_annuel x 1/12 (grille TURPE 6 du 2025-02-01)   440.76 EUR/an                    31 jours    36.73    440.76
@@ -209,7 +193,6 @@ Sortie réelle (étapes intermédiaires ``euro_…`` résumées par « … ») :
             = CS Variable total                                   Somme c x kWh                                               2642.0
          Dépassement PS (CMDPS)                                   CMDPS mensuel                                                  0.0
    = TOTAL TURPE (acheminement)       CG + CC + CS_fixe + CS_var + CMDPS + CACS                                              2950.73  35354.52
-
    === TOTAUX ===
                          Ligne                    Formule Entrée(s) Coefficient  Résultat Annuel
                     Fourniture                                                    6950.00
@@ -365,6 +348,7 @@ Sortie réelle :
 .. code-block:: text
 
    …
+   dépassement réactif : -5500.0 kvarh (seuil : 10500.0 kvarh)
                           Ligne                          Formule       Entrée(s)         Coefficient  Résultat Annuel
                  Redevance fixe                     fixe_DA_mois                   38,673.35 DA/mois 38,673.35
       PMD (puissance souscrite)               PMD x souscription          120 kW  25.8500 DA/kW/mois  3,102.00
@@ -470,25 +454,22 @@ Sortie réelle :
 
 .. code-block:: text
 
+   …
                       Composante Relevé (facture) Calculé (Python)            Écart
           Energie Gaz (thermies)        50,000.00
                Energie Gaz (MWh)            58.11
     Prix moyen HTVA (DA/thermie)                            1.5930
         Prix moyen HTVA (DA/MWh)                          1,370.64
-
                   Redevance Fixe        72,423.80        72,423.80               OK
    DMD (Débit mis à disposition)           146.50           146.50               OK
      DMA (Débit maximal absorbé)           869.10           869.10               OK
                          Energie         6,458.40         6,210.00 +248.40 (+3.85%)
-
                 Total Energie HT        79,897.80        79,649.40 +248.40 (+0.31%)
                          TVA 19%        15,180.58        15,133.39  +47.19 (+0.31%)
-
        Redevance entretien poste                            250.00
               TVA prestation 19%                             47.50
      Taxes produits énergétiques                            115.00
                Taxe d'Habitation                              0.00
-
                    TOTAL FACTURE                —        95,195.29                —
 
 La colonne « Écart » isole le poste fautif : seule l'énergie (et donc le total
@@ -560,10 +541,6 @@ Sortie réelle :
    ['Composante', 'Relevé (facture)', 'Calculé (Python)', 'Écart']
    150,000 kWh | 0.008273 | 1234.57
    OK | +50.00 (+5.00%)
-        Ligne    Formule Entrée(s)  Coefficient  Résultat Annuel
-   Abonnement    12 x 35                           420.00
-      Énergie kWh x prix 8,500 kWh 0.15 EUR/kWh  1,275.00
-
 
 10.3.6. Récupérer tous les tableaux en une fois
 -------------------------------------------------
@@ -585,7 +562,6 @@ Sortie réelle :
    TURPE {'df_contrat': 17, 'df_fourniture_detail': 6, 'df_acheminement': 16, 'df_taxes': 3, 'df_totaux': 10}
    ATR gaz {'df_contrat': 17, 'df_fourniture': 1, 'df_transport': 6, 'df_distribution': 5, 'df_taxes': 5, 'df_totaux': 10, 'df_results': 44}
    Sonalgaz élec {'df_contrat': 8, 'df_fourniture_detail': 8, 'df_taxes': 3, 'df_totaux': 7, 'df_simulation_tarifs': 0}
-
 
 Paramètres à personnaliser
 --------------------------
@@ -667,28 +643,35 @@ Pièges
    grille étiquetée « TURPE 5 » aux coefficients uniformes (b = 6,44,
    c = 0,0369) masquait la TURPE 6 HTA CU_pf d'août 2021 à janvier 2025 ; elle
    est retirée. Une période sans grille lève ``GrilleTURPEIntrouvableError``.
+
 2. **Accise.** Saisissez ``c_euro_kwh_CSPE_TICFE`` : le taux de la grille
    n'est pas sourcé (``AcciseNonVerifieeWarning``). Le taux saisi s'applique à
    la ligne accise, au total des taxes et au total HTVA (voir
    :doc:`contrat_electricite`).
+
 3. **Gaz : grilles jusqu'en 2026.** Les coefficients ATRT s'arrêtent au
    31 mars 2026 et les coefficients ATRD au 30 juin 2026 : une facture
    ultérieure lève ``ValueError: Aucun coefficient ATRT trouve``.
+
 4. **Option TP.** ``type_tarif_acheminement="TP"`` exige
    ``input_Contrat(distance=...)`` en km : abonnement, souscription de
    capacité (CJA × tarif annuel) et terme à la distance (EUR/m/an) sont
    proratisés ; l'option TP n'a pas de terme proportionnel. Elle levait
    ``KeyError`` avant le 28/09/2026.
+
 5. **Gaz : un seul seuil de proratisation.** ATRD, ATRT, compensation de
    stockage et CTA suivent la même règle : une facture de 28 à 35 jours porte
    le douzième de l'annuel, toute autre durée le prorata au jour.
+
 6. **Sonalgaz BT : montants trimestriels.** Pour les codes 51 à 54, les
    montants sont calculés sur un trimestre et libellés « DA/trimestre » dans
    ``calc.df``.
+
 7. **Poste non tarifé.** Un poste saisi qui n'existe pas dans le code tarif
    (``kWh_jour`` en tarif 41, par exemple) lève une ``ValueError`` qui liste
    les postes du tarif (il était facturé 0 DA et comptait dans le seuil
    d'énergie réactive).
+
 8. **Sonalgaz gaz 23M/23NM.** La tranche 4 du 23M est facturée en cDA comme
    les autres (elle l'était cent fois trop cher avant le 28/09/2026), et la
    dernière tranche du 23NM (au-delà de 2 500 thermies/mois) est facturée.

@@ -247,10 +247,10 @@ Sortie réelle :
 
 .. code-block:: text
 
-   22 attributs publiables
-     Q_m3_h        = 1.802
+   24 attributs publiables
+     Q_m3_h        = 1.803
      Kv_effective  = 0.7244
-     delta_P       = 6.191e+05
+     delta_P       = 6.193e+05
      ouverture     = 0.25
      Kvs           = 10
 

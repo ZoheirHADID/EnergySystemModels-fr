@@ -429,8 +429,8 @@ Sortie réelle :
 .. code-block:: text
 
    M0  = 1774.26 kg
-   P   = 9.989 bar
-   dP/dt = -18.0 Pa/s
+   P   = 8.295 bar
+   dP/dt = -2683.9 Pa/s
 
 Validation (Moran 2003, § 4.3)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

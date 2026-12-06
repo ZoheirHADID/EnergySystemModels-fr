@@ -431,18 +431,18 @@
   },
   "docs/source/002-thermodynamic_cycles/melangeur_flash_stockage.rst": {
    "blocs": 7,
-   "empreinte": "c10b780594beef0b",
-   "mesure": "2026-12-06T15:58",
+   "empreinte": "0b87f86c613e7ac6",
+   "mesure": "2026-12-06T16:58",
    "figures": [
     "../images/schema_flowsheet_primitives.svg"
    ],
    "blocage": null,
-   "motif": "ligne publiée absente de la sortie réelle : 'P   = 9.989 bar'",
+   "motif": "",
    "extraits": null,
-   "cran": 2,
-   "nom": "exécuté",
+   "cran": 5,
+   "nom": "personnalisable",
    "cran_max": 5,
-   "recul": true
+   "recul": null
   },
   "docs/source/002-thermodynamic_cycles/ng_boiler_efficiency.rst": {
    "blocs": 9,
@@ -590,19 +590,6 @@
    "cran_max": 5,
    "recul": null
   },
-  "docs/source/003-ahu_modules/_commun.rst": {
-   "blocs": 1,
-   "empreinte": "fe9e8f4869a3876e",
-   "mesure": "2026-12-03T19:38",
-   "figures": [],
-   "blocage": null,
-   "motif": "",
-   "extraits": null,
-   "cran": 5,
-   "nom": "personnalisable",
-   "cran_max": 5,
-   "recul": null
-  },
   "docs/source/003-ahu_modules/air_humide.rst": {
    "blocs": 4,
    "empreinte": "42c4b0c47be92c51",
@@ -734,133 +721,6 @@
    "cran_max": 5,
    "recul": null
   },
-  "docs/source/003-ahu_modules/composants_cta.rst": {
-   "blocs": 0,
-   "empreinte": "b5e3827e1c6960a0",
-   "mesure": "2026-12-03T19:38",
-   "figures": [],
-   "blocage": null,
-   "motif": "page de prose ou d'index",
-   "extraits": null,
-   "cran": 0,
-   "nom": "sans exemple",
-   "cran_max": 5,
-   "recul": true
-  },
-  "docs/source/003-ahu_modules/composants_cta_air_neuf.rst": {
-   "blocs": 1,
-   "empreinte": "aabfce58c4fb6265",
-   "mesure": "2026-12-03T19:38",
-   "figures": [
-    "../images/schema_freshair.svg"
-   ],
-   "blocage": null,
-   "motif": "manque : table de personnalisation et variante exécutée",
-   "extraits": null,
-   "cran": 4,
-   "nom": "figure réelle",
-   "cran_max": 4,
-   "recul": null
-  },
-  "docs/source/003-ahu_modules/composants_cta_airport.rst": {
-   "blocs": 0,
-   "empreinte": "714eff28623da453",
-   "mesure": "2026-12-03T19:38",
-   "figures": [],
-   "blocage": null,
-   "motif": "page de prose ou d'index",
-   "extraits": null,
-   "cran": 0,
-   "nom": "sans exemple",
-   "cran_max": 0,
-   "recul": null
-  },
-  "docs/source/003-ahu_modules/composants_cta_anciennes_versions.rst": {
-   "blocs": 0,
-   "empreinte": "695dfd87a183c7f7",
-   "mesure": "2026-12-03T20:35",
-   "figures": [],
-   "blocage": null,
-   "motif": "page de prose ou d'index",
-   "extraits": null,
-   "cran": 0,
-   "nom": "sans exemple",
-   "cran_max": 0,
-   "recul": null
-  },
-  "docs/source/003-ahu_modules/composants_cta_capteur_air.rst": {
-   "blocs": 1,
-   "empreinte": "18fc273030e6c983",
-   "mesure": "2026-12-03T19:38",
-   "figures": [],
-   "blocage": null,
-   "motif": "manque : table de personnalisation et variante exécutée",
-   "extraits": null,
-   "cran": 4,
-   "nom": "figure réelle",
-   "cran_max": 4,
-   "recul": null
-  },
-  "docs/source/003-ahu_modules/composants_cta_humidificateur.rst": {
-   "blocs": 2,
-   "empreinte": "9e64119e94a9151d",
-   "mesure": "2026-12-03T19:39",
-   "figures": [
-    "../images/schema_humidifier.svg"
-   ],
-   "blocage": null,
-   "motif": "manque : table de personnalisation et variante exécutée",
-   "extraits": null,
-   "cran": 4,
-   "nom": "figure réelle",
-   "cran_max": 4,
-   "recul": null
-  },
-  "docs/source/003-ahu_modules/composants_cta_melange.rst": {
-   "blocs": 1,
-   "empreinte": "36ee81bc1eb2db0e",
-   "mesure": "2026-12-03T19:39",
-   "figures": [
-    "../images/schema_airmix.svg"
-   ],
-   "blocage": null,
-   "motif": "manque : table de personnalisation et variante exécutée",
-   "extraits": null,
-   "cran": 4,
-   "nom": "figure réelle",
-   "cran_max": 4,
-   "recul": null
-  },
-  "docs/source/003-ahu_modules/composants_cta_recuperateur_plaques.rst": {
-   "blocs": 1,
-   "empreinte": "1a37fe4efe298ba7",
-   "mesure": "2026-12-03T19:39",
-   "figures": [
-    "../images/schema_heatplateexchanger.svg"
-   ],
-   "blocage": null,
-   "motif": "manque : table de personnalisation et variante exécutée",
-   "extraits": null,
-   "cran": 4,
-   "nom": "figure réelle",
-   "cran_max": 4,
-   "recul": null
-  },
-  "docs/source/003-ahu_modules/composants_cta_recuperateur_roue.rst": {
-   "blocs": 1,
-   "empreinte": "10389fe613eb9683",
-   "mesure": "2026-12-03T19:39",
-   "figures": [
-    "../images/schema_thermalwheelexchanger.svg"
-   ],
-   "blocage": null,
-   "motif": "manque : table de personnalisation et variante exécutée",
-   "extraits": null,
-   "cran": 4,
-   "nom": "figure réelle",
-   "cran_max": 4,
-   "recul": null
-  },
   "docs/source/003-ahu_modules/cta_air_neuf.rst": {
    "blocs": 2,
    "empreinte": "ac401b61ea99ca61",
@@ -930,18 +790,18 @@
    "recul": null
   },
   "docs/source/003-batiment/buildingrc.rst": {
-   "blocs": 7,
-   "empreinte": "bf087d7bd29e29af",
-   "mesure": "2026-12-03T19:39",
+   "blocs": 8,
+   "empreinte": "d2f8f6e2dde0539e",
+   "mesure": "2026-12-06T17:03",
    "figures": [
     "../images/schema_buildingrc_rc.svg"
    ],
    "blocage": null,
-   "motif": "ligne publiée absente de la sortie réelle : '7.5'",
+   "motif": "",
    "extraits": null,
-   "cran": 2,
-   "nom": "exécuté",
-   "cran_max": 2,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
    "recul": null
   },
   "docs/source/003-batiment/index.rst": {
@@ -1331,19 +1191,19 @@
   },
   "docs/source/004-hydraulic/vanne_generique.rst": {
    "blocs": 4,
-   "empreinte": "89c2540ac8df4271",
-   "mesure": "2026-12-03T19:42",
+   "empreinte": "511333a0c8a2fad2",
+   "mesure": "2026-12-06T16:57",
    "figures": [
     "../images/schema_generalvalve.svg",
     "../images/004_generalvalve_courbe.svg"
    ],
    "blocage": null,
-   "motif": "ligne publiée absente de la sortie réelle : '22 attributs publiables'",
+   "motif": "",
    "extraits": null,
-   "cran": 2,
-   "nom": "exécuté",
+   "cran": 5,
+   "nom": "personnalisable",
    "cran_max": 5,
-   "recul": true
+   "recul": null
   },
   "docs/source/004-hydraulic/vanne_isolement.rst": {
    "blocs": 3,
@@ -1894,18 +1754,18 @@
   },
   "docs/source/010-achat-energie/guide_audit_facture.rst": {
    "blocs": 7,
-   "empreinte": "482f74fb0f78a986",
-   "mesure": "2026-12-03T19:45",
+   "empreinte": "0489984b3dfea5f5",
+   "mesure": "2026-12-06T16:57",
    "figures": [
     "../images/schema_audit_facture.svg"
    ],
    "blocage": null,
-   "motif": "ligne publiée absente de la sortie réelle : '+---------------------------------------------------------------+'",
+   "motif": "",
    "extraits": null,
-   "cran": 2,
-   "nom": "exécuté",
+   "cran": 5,
+   "nom": "personnalisable",
    "cran_max": 5,
-   "recul": true
+   "recul": null
   },
   "docs/source/010-achat-energie/index.rst": {
    "blocs": 0,
@@ -2134,18 +1994,18 @@
    "recul": null
   },
   "docs/source/013-simulation-temporelle/series_chronologiques.rst": {
-   "blocs": 3,
-   "empreinte": "784e2a76b61239ce",
-   "mesure": "2026-12-03T19:46",
+   "blocs": 4,
+   "empreinte": "895baaff4b42dcf2",
+   "mesure": "2026-12-06T17:06",
    "figures": [
     "../images/schema_timeseries_table.svg"
    ],
    "blocage": null,
-   "motif": "bloc 1 : ThermodynamicCycles.Signals.TimeSeries.TimeSeriesError: Fichier introuvable : releve.csv",
+   "motif": "",
    "extraits": null,
-   "cran": 1,
-   "nom": "plante",
-   "cran_max": 1,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
    "recul": null
   },
   "docs/source/013-simulation-temporelle/signaux_operations.rst": {

@@ -1673,4 +1673,48 @@
 - Écarté : les 4 autres pages en recul (`composants_cta`, `vanne_generique`,
   `guide_audit_facture`) — leurs blocs fautifs sont préexistants et sans rapport
   avec les validations reçues.
+## 2026-12-06 (suite) — Les quatre pages en recul, et dix entrées fantômes
+
+- Unité : reprendre les pages que le banc signalait en `RECUL` jusqu'au dernier.
+- Fait :
+  - **`tools/banc_doc.py`** — le banc comptait encore des pages **supprimées**
+    (`003-ahu_modules/composants_cta.rst`, retirée le 2026-12-03 par le découpage
+    « un article par composant ») et les affichait éternellement en tête des
+    reculs. `purger_disparues()` les retire de l'état avant chaque mesure : une
+    page retirée du guide n'est pas un recul. **10 entrées fantômes** purgées
+    (170 → 160 pages au banc).
+  - **`004-hydraulic/vanne_generique.rst`** (cran 2 → 5) — la sortie publiée
+    annonçait **22 attributs publiables** ; la vanne en publie **24**, et les
+    valeurs `1.802` / `6.191e+05` étaient périmées (`1.803` / `6.193e+05`).
+    Ré-exécutées.
+  - **`010-achat-energie/guide_audit_facture.rst`** (cran 2 → 5) — les **sept**
+    blocs de sortie étaient périmés : `calculate_turpe()` imprime désormais des
+    traces `euro_…` sur stdout, qui n'étaient pas publiées, et les tableaux
+    ATR/ASTR/Sonalgaz avaient changé. Les sept sorties ont été **régénérées depuis
+    une exécution réelle** des blocs de la page et réinsérées telles quelles.
+  - **`002-thermodynamic_cycles/melangeur_flash_stockage.rst`** (cran 2 → 5) —
+    **valeurs fausses mesurées** : la page publiait `P = 9.989 bar` et
+    `dP/dt = -18.0 Pa/s` pour le ballon flash dynamique ; la classe donne
+    **8,295 bar** et **−2 683,9 Pa/s**. Corrigées sur mesure.
+  - **`003-batiment/buildingrc.rst`** (cran 2 → 5) — trois sorties publiées ne
+    correspondaient pas au code (un `print` manquant pour `7.5`, une valeur
+    tronquée `17390.26504...` → **17390.26464023807**). Ajout de la **table de
+    personnalisation** (6 entrées `BuildingRC`, 5 `ParoiMassive`) et d'une
+    **variante exécutée** : consigne 18 °C → **1 035 W**, 900 m³/h → **9 399,1 W**,
+    600 W d'apports → **525 W**, capacité d'air **363 006 J/K**.
+  - **`013-simulation-temporelle/series_chronologiques.rst`** (cran **1 → 5**) —
+    la page **plantait** : `from_file("releve.csv")` sur un fichier inexistant.
+    L'appel est passé en extrait commenté, le refus nommé est décrit en prose. La
+    sortie de `describe()` publiée omettait la colonne `raison` (ajoutée par
+    correction antérieure) — republiée. Ajout de la table de personnalisation et
+    d'une **variante exécutée** (pas irrégulier, trou, cumul) qui a corrigé
+    **trois de mes propres chiffres** : pas médian **3 600 s** (et non 1 800),
+    quatre durées et non trois, trou comblé à **134** (et non 130).
+- Banc : **4 reculs → 0**. `personnalisable` **120 → 124**, `exécuté` 4 → 0,
+  `plante` **1 → 0**. 160 pages au banc, toutes mesurées.
+- Build : **0 warning, 0 error** (`sphinx 9.1.0`, `-W --keep-going`).
+- Leçon retenue pour les prochaines unités : sur cette page, le mot « résultat »
+  dans le paragraphe qui précède une `list-table` suffit à la faire passer pour
+  une sortie à vérifier — mes propres phrases ont créé deux faux positifs.
+
 
