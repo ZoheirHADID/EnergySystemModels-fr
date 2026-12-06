@@ -679,6 +679,46 @@ Pièges
 Voir aussi : :doc:`contrat_electricite`, :doc:`contrat_gaz`,
 :doc:`exemples/exemple_hta_cu_pf`.
 
+**Module documenté :** ``Facture.EnergyBill``.
+
+**Rôle.** C'est la classe qui **assemble** une facture complète : fourniture,
+acheminement, taxes, totaux. Les calculateurs ``TURPE``, ``ATR_Transport_Distribution``
+et ``SONALGAZ_*`` font chacun **un** bloc ; ``EnergyBill`` les réunit et publie le
+récapitulatif. C'est ce que fait le nœud 982 dans l'interface.
+
+**Pourquoi passer par elle plutôt que par chaque calculateur.** Trois raisons
+concrètes :
+
+* elle **choisit** le bon calculateur selon la famille (``ATR_gaz``, etc.) et
+  refuse une combinaison incohérente au lieu de rendre un total faux ;
+* elle expose ``marginal_price_excl_vat_EUR_MWh`` — le **coût marginal** (molécule
+  + terme proportionnel ATRD + accise), la grandeur qui sert à arbitrer un
+  investissement ;
+* elle publie les **dépassements de puissance souscrite** (``PS_overrun_sq_*`` et
+  ``PS_overrun_hours``) dans l'unité qu'attend le barème — Σ ΔP² en HTA, heures
+  au-delà de 36 kVA en BT.
+
+**Les refus nommés** (jamais un champ ignoré en silence) : heures de dépassement
+en HTA, Σ ΔP² en BT > 36 kVA, tout dépassement en BT ≤ 36 kVA, valeur négative,
+période de plus de 31 jours (la CMDPS est mensuelle et sa racine n'est pas
+additive).
+
+**Contrôle chiffré** : 0,04 × (22,75 × √400 + 6,76 × √2 500) = **31,72 €** de
+dépassement, barème CRE 2022-158 ; et un coût marginal de **66,97 €/MWh** sur une
+facture EDF T4 d'octobre 2025 (50,36 + 1,18 + 15,43), retrouvé à 1e-3 par la pente
+de la facture à +100 MWh.
+
+Les quatre listings du livre sont rejoués par le nœud 982 : TURPE HTA de janvier
+2026, ATRD/ATRT gaz T4 de février 2026 (HT 140 246,81 €, TTC 168 296,17 €),
+SONALGAZ élec et SONALGAZ gaz tarif 11 (total 95 195,29 DA, identique au livre).
+
+.. admonition:: Ce que cette section ne prétend pas
+   :class: note
+
+   La section décrit la classe d'assemblage ; les **barèmes** et leurs sources sont
+   ceux des calculateurs (TURPE, ATR), décrits dans leurs pages respectives. Aucun
+   taux n'est écrit de mémoire.
+
 .. admonition:: Validation : l'exemple publié
    :class: validation
 

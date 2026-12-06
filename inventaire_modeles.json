@@ -2277,7 +2277,9 @@
    "noeud_ihm": [
     "energy_bill"
    ],
-   "pages": []
+   "pages": [
+    "010-achat-energie/guide_audit_facture.rst"
+   ]
   },
   "Facture.HybridHeatDispatch.Object": {
    "module": "Facture.HybridHeatDispatch",
