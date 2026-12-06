@@ -585,6 +585,85 @@ Sortie ``ct.df`` (index) :
      - degC
    * - ``w_air_sortie_g_kg``
      - Humidité absolue de l'air sortant
+     - g/kg
+
+.. _tour_refroidissement_scene:
+
+La scène livrée : trois taux de charge, un même approche
+--------------------------------------------------------
+
+**Où la trouver.** Menu **Fichier > Exemples > 4 - Composants et utilités >
+Tour de refroidissement (ASHRAE 2008 ch. 39 ex. 1)**. Sept nœuds, mais **trois
+tours** alimentées à trois températures d'entrée d'eau différentes — de quoi lire
+le comportement d'une tour à charge partielle en une seule exécution.
+
+**Paramètres**, relevés dans le fichier livré :
+
+.. list-table:: Paramètres de la scène
+   :header-rows: 1
+   :widths: 22 20 22 36
+
+   * - Tour
+     - Eau d'entrée
+     - Ce qui est imposé
+     - Ce qui est calculé
+   * - Tour 1
+     - **32 °C**
+     - air 1,013 bar
+     - KaV/L, sortie, approche, débit évaporé
+   * - Tour 2
+     - **35 °C**
+     - idem
+     - idem
+   * - Tour 3
+     - **38 °C**
+     - idem
+     - idem
+
+**Paramètres et valeurs de la scène livrée** (relevé du 06/12/2026) :
+
+.. code-block:: text
+
+   État : converged, point fixe constaté (la passe reproduit les mêmes valeurs)
+
+   Tour 1  eau 32 °C  ->  kavl = 0.300   tout = 30.00 °C
+                          range = 2.00 K  approach = 6.00 K
+                          q = 10.031 kW   evap = 0.0030
+   Tour 2  eau 35 °C  ->  kavl = 0.719   tout = 30.00 °C
+                          range = 5.00 K  approach = 6.00 K
+                          q = 25.076 kW   evap = 0.0076
+   Tour 3  eau 38 °C  ->  kavl = 1.082   tout = 30.00 °C
+                          range = 8.00 K  approach = 6.00 K
+                          q = 40.121 kW   evap = 0.0123
+
+**Ce que ça apprend, et c'est un résultat contre-intuitif.** Les trois tours
+sortent **à la même température, 30,00 °C**, et avec le **même approche, 6,00 K**
+— l'approche étant l'écart entre l'eau refroidie et l'air humide, elle ne dépend
+que de l'air et de la tour, pas de la charge.
+
+Ce qui change, c'est le **range** (l'écart entrée − sortie) : **2 / 5 / 8 K**. Et
+donc la chaleur évacuée : **10,0 / 25,1 / 40,1 kW**. Or le KaV/L, qui mesure la
+**capacité d'échange** de la tour, bondit de **0,300 à 1,082** — soit **×3,6**
+alors que la chaleur évacuée ne fait que **×4**. Autrement dit : une tour ne
+« s'adapte » pas linéairement à la charge, c'est son **KaV/L** qui doit suivre,
+c'est-à-dire le débit d'air ou la surface d'échange.
+
+**La conséquence pratique** : une tour qui doit évacuer 40 kW au lieu de 10 ne se
+contente pas de « travailler plus » — il faut lui donner plus d'air (ventilateur
+plus rapide) ou plus de surface (plus de packs). La scène le montre par le chiffre
+qu'on ne regarde jamais : ``kavl``.
+
+**L'évaporation** suit la charge : **0,30 / 0,76 / 1,23 %** du débit d'eau. C'est
+l'eau qu'il faut **appoint** en permanence, et c'est ce qui distingue une tour
+ouverte d'un aéroréfrigérant sec.
+
+.. admonition:: Ce que cette section ne prétend pas
+   :class: note
+
+   La scène **montre** trois charges sur la même tour. La validation porte sur le
+   mode rating (ASHRAE ch. 39), dans l'encadré ci-dessous.
+
+     - Humidité absolue de l'air sortant
      - g/kg air sec
 
 .. admonition:: Validation : l'exemple publié
