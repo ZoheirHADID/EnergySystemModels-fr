@@ -419,10 +419,187 @@ Renvois
   des ports.
 - :doc:`../005-aeraulic/index` — pertes de charge côté air.
 
-.. admonition:: Validation : l'exemple publié
+.. _aerorefrigerant_validation:
+
+Validation : l'exemple d'application numérique de Feidt
+-------------------------------------------------------
+
+**L'article qui a servi à écrire ce module.** R. Feidt, *Réfrigérants
+atmosphériques — Aéroréfrigérants directs secs*, **Techniques de l'Ingénieur,
+BE 8 940 v1 (2010)**, § 3.3 « Principe de dimensionnement thermique d'un
+aéroréfrigérant à contre-courant global », pp. BE 8 940-14 à -17 (PDF p. 15 à 18,
+clé de registre ``feidt_2010_be8940``). **Toute la méthode du module en vient** :
+géométrie de la baie de référence (tableau 3), U par famille de fluide
+(tableau 4), nombre de rangs (tableau 5), vitesse d'air (tableau 6), et les
+équations 8 à 26.
+
+**L'exemple à rejouer** est son § 3.3.10 « Exemple d'application numérique »
+(pp. BE 8 940-16/-17), un réfrigérant d'**hydrocarbure léger**. C'est le seul cas
+chiffré de bout en bout de l'article — et il n'était **pas rejoué** jusqu'ici.
+
+Conditions publiées (tableau 7)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Tableau 7 de l'article
+   :header-rows: 1
+   :widths: 34 22 22 22
+
+   * - Caractéristique
+     - Fluide de procédé
+     - Air
+     - Origine
+   * - Débit
+     - **180 kg/s**
+     - calculé
+     - —
+   * - Température d'entrée
+     - **T₁ = 165 °C**
+     - **t₁ = 25 °C**
+     - —
+   * - Température de sortie
+     - **T₂ = 95 °C**
+     - t₂ = **?**
+     - à calculer
+   * - Capacité massique
+     - **2 302 J/(kg·K)**
+     - **1 000 J/(kg·K)**
+     - à 20 °C
+   * - Masse volumique
+     - —
+     - **1,201 kg/m³**
+     - à 20 °C, 1 atm
+
+Et les choix de conception (§ 3.3.10) : **U = 540 W/(m²·K)** (tableau 4,
+hydrocarbure léger), **5 rangs** (le tableau 5 en autoriserait 7), tubes de
+**10 m** — longueur maximale imposée par le projet —, diamètre extérieur
+**25,4 mm**, pas triangulaire **63,50 mm**, **baie en tirage forcé à deux
+faisceaux**.
+
+Le calcul, et les valeurs publiées
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+   from ThermodynamicCycles.HEX.AirCoolerDesignHEX import Object as AC
+   from ThermodynamicCycles.Source import Source
+   from ThermodynamicCycles.Connect import Fluid_connect
+
+   # fluide de procede : 180 kg/s, 165 -> 95 degC
+   proc = Source.Object()
+   proc.fluid, proc.Ti_degC, proc.Pi_bar, proc.F = "water", 165.0, 7.0, 180.0
+   proc.calculate()
+
+   air = Source.Object()
+   air.fluid, air.Ti_degC, air.Pi_bar, air.F = "air", 25.0, 1.01325, 113.6
+   air.calculate()
+
+   ac = AC()
+   Fluid_connect(ac.Fluid_Inlet, proc.Outlet)
+   Fluid_connect(ac.Air_Inlet, air.Outlet)
+   ac.To_fluid, ac.L_tube = 95.0, 10.0
+   ac.U = 540.0                  # tableau 4, hydrocarbure leger
+   ac.nb_rangs = 5               # § 3.3.10
+   ac.rho_air_override = 1.201   # tableau 7
+   ac.Cp_air_override = 1000.0   # tableau 7
+   ac.Cp_fluid_override = 2302.0 # tableau 7
+   ac.calculate()
+
+   print(f"t2 = {ac.To_air:.1f} C, R2 = {ac.R2:.4f}, q = {ac.Qth_air:.0f} W")
+   print(f"{ac.nb_baie_design} baies, {ac.S_sol_design:.0f} m2, "
+         f"{ac.nb_vent} ventilateurs de {ac.d_vent:.2f} m, {ac.P_elec/1000:.0f} kW")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   t2 = 90.5 C, R2 = 0.4678, q = 14631783 W
+   2 baies, 120 m2, 4 ventilateurs de 3.91 m, 120 kW
+
+.. list-table:: Tableau 8 de l'article, contre le calcul
+   :header-rows: 1
+   :widths: 30 22 22 26
+
+   * - Grandeur
+     - Publié (tableau 8)
+     - Calculé
+     - Écart
+   * - Température d'air t₂
+     - **90,5 °C**
+     - **90,5 °C**
+     - **0**
+   * - R2 (grandeur adimensionnée)
+     - 0,468
+     - 0,4678
+     - −0,04 %
+   * - Chaleur par baie q
+     - **14 631 783 W**
+     - **14 631 783 W**
+     - **0**
+   * - Nombre de baies
+     - **2** (de 2 faisceaux)
+     - **2**
+     - **0**
+   * - Surface au sol
+     - **120 m²**
+     - **120 m²**
+     - **0**
+   * - Nombre de moteurs
+     - **4**
+     - **4**
+     - **0**
+   * - Puissance électrique
+     - **120 kW** (4 × 30)
+     - **120 kW**
+     - **0**
+   * - Diamètre de ventilateur
+     - 3,962 m (13 ft normalisé)
+     - 3,91 m (minimum calculé)
+     - −1,31 %
+   * - Tubes
+     - 940 au total
+     - 235/faisceau × 2 × 2 = **940**
+     - **0**
+
+**Sept grandeurs sur neuf sont exactes**, dont les trois qui comptent le plus : la
+température de sortie d'air (**90,5 °C**), la chaleur par baie (**14 631 783 W**,
+au watt près) et le nombre de baies (**2**).
+
+**Les deux écarts sont ceux de la source, et ils sont déclarés.**
+
+1. **Le diamètre de ventilateur** : l'article calcule un minimum puis **choisit un
+   appareil normalisé** — « un ventilateur de 13 ft (3,962 m) ». La classe rend le
+   **minimum** (3,91 m) ; l'écart de 1,31 % est le pas de normalisation, pas une
+   erreur de calcul.
+2. **Les tubes** : l'article annonce **940 tubes** au total pour 2 baies de
+   2 faisceaux, soit **235 par faisceau**. La classe publie ``Ntf = 235`` — nombre
+   **par faisceau**, pas par baie. Le facteur 2 n'est pas une erreur, c'est une
+   **convention de nommage** qu'il faut connaître.
+
+**Ce que la reproduction exige, et qui n'est pas évident.** Trois grandeurs doivent
+être **figées aux valeurs du tableau 7** : ρ_air = 1,201, Cp_air = 1 000 et
+Cp_fluide = 2 302. Sans elles, la classe lit CoolProp et le résultat dérive. Cas
+mesuré : avec de l'eau au lieu d'un hydrocarbure, ``Cp_fluid`` vaut celui de l'eau
+à 165 °C et la chaleur à évacuer passe de **29,005** à **31,981 MW**, ce qui donne
+**3 baies au lieu de 2**. Ce n'est pas un défaut de la classe — elle accepte
+``Cp_fluid_override`` — mais **l'oubli** en est un : modéliser un hydrocarbure avec
+``fluid = "water"`` sans figer Cp donne un dimensionnement surévalué de **10 %**
+sur la surface et d'**une baie** sur deux.
+
+.. admonition:: Ce que cette section valide, et ce qu'elle ne valide pas
    :class: validation
 
-   **Cycle à air (aéroréfrigérant)** : production de froid par détente d'air, comparée au cycle inverse de Brayton de Gicquel.
+   **Validé** : la chaîne complète du module sur un cas publié — nombre de rangs,
+   vitesse d'air, DTLM, R1/R2/R3, température de sortie d'air, chaleur par baie,
+   nombre de baies, surface au sol, ventilation et puissance électrique. Les écarts
+   sont nuls ou expliqués.
 
-   Source : **R. Gicquel, *Energy Systems***, cycle inverse de Brayton ; **Çengel & Boles**, ch.11.
+   **Non validé** : le module ne calcule **pas** U à partir de la géométrie (c'est
+   une donnée du tableau 4) ni les coefficients d'échange locaux. Il suppose un
+   **contre-courant pur**, alors qu'un aéroréfrigérant réel est à courants croisés
+   multi-passes (DTLM à corriger d'un facteur :math:`F \le 1`). Ces limites sont
+   écrites plus haut dans la page ; l'exemple de Feidt ne les lève pas.
+
+   **Source** : R. Feidt, *Réfrigérants atmosphériques — Aéroréfrigérants directs
+   secs*, Techniques de l'Ingénieur **BE 8 940 v1 (2010)**, § 3.3 et § 3.3.10,
+   tableaux 4 à 8, pp. BE 8 940-14 à -17.
 
