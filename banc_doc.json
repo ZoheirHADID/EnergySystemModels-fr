@@ -819,8 +819,8 @@
   },
   "docs/source/004-hydraulic/TA_valve.rst": {
    "blocs": 4,
-   "empreinte": "f50af8fd0e12e474",
-   "mesure": "2026-12-03T19:41",
+   "empreinte": "364fe32f3f3bef49",
+   "mesure": "2026-12-06T20:56",
    "figures": [
     "../images/schema_ta_valve.svg",
     "../images/004_ta_valve_courbe_reseau.svg"

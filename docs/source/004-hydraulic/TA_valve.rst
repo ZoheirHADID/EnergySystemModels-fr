@@ -466,6 +466,78 @@ Les données Kv utilisées proviennent de la **documentation technique officiell
 **Documentation complémentaire :**
 
 - Site officiel : `https://www.imi-hydronic.com <https://www.imi-hydronic.com>`_
+
+.. _ta_valve_scene:
+
+La scène livrée : pompe à courbe et vanne TA, 4 tours
+-----------------------------------------------------
+
+**Où la trouver.** Menu **Fichier > Exemples > 3 - Hydraulique >
+Pompe et vanne d equilibrage**. C'est le banc de réglage minimal : une source, une
+pompe à courbe, **une** vanne TA à 4 tours, et une sortie. Dix nœuds seulement —
+mais tout y est : le point de fonctionnement se déplace quand on tourne la vanne.
+
+**Paramètres**, relevés dans le fichier livré :
+
+.. list-table:: Paramètres de la scène
+   :header-rows: 1
+   :widths: 20 24 20 36
+
+   * - Nœud
+     - Paramètre
+     - Valeur
+     - Ce qu'elle impose
+   * - Source (10)
+     - ``f`` / ``t`` / ``p``
+     - 2,069 kg/s / 15 °C / 1,01325 bar
+     - l'apport, à pression atmosphérique
+   * - Pompe (260)
+     - ``choice_mode`` / ``pdis``
+     - *Courbe (3 points)* / 5,0 bar
+     - la courbe constructeur ; le débit en découle
+   * - Vanne TA (520)
+     - ``turns``
+     - **4 tours**
+     - le réglage (plage 0,5 à 4 tours)
+   * - Sorties (670)
+     - débit, pression
+     - —
+     - capteurs de lecture
+
+**Paramètres et valeurs de la scène livrée** (relevé du 06/12/2026, exécution
+hors IHM) :
+
+.. code-block:: text
+
+   État : converged, résidu max 0.0e+00 < tolérance 1e-08 (14 évaluations)
+
+   Source (10)              t_eff = 15.000 °C   p_eff = 1.013 bar
+   Pompe (260)              pref = 3.9902 bar   q = 2.057 m³/h
+                            hmt  = 30.38 m      eta = 0.811
+                            flowop = 20,175 m³/h (point de fonctionnement)
+   Vanne TA (520)           dp = 39015.92 Pa    kv = 32.300
+                            q  = 20.175 m³/h    plage = 0,5 à 4 tours
+   Capteur débit amont      20.2 Nm³/h
+   Capteur débit aval       20.2 Nm³/h   (au même endroit, débit conservé)
+   Capteur pression         4.0 bar
+
+**Ce que ça apprend.** La vanne **entièrement ouverte** (4 tours sur une plage qui
+va jusque 4) a un Kv de **32,3** et ne perd que **39,0 kPa** — pour un débit de
+20,2 m³/h. À ce réglage, elle **n'est pas** l'élément qui règle le débit : la
+pompe est sur sa courbe, à **20,175 m³/h**, et la vanne suit.
+
+C'est le point de départ d'un équilibrage : pour **réduire** le débit, il faut
+fermer la vanne ; tant qu'elle est grande ouverte, elle ne fait que passer l'eau.
+Le résidu **exactement nul** (0,0e+00) sur cette scène vient de sa simplicité : un
+seul chemin, une seule inconnue — le solveur tombe dessus en 14 évaluations.
+
+.. admonition:: Ce que cette section ne prétend pas
+   :class: note
+
+   La scène **montre** une vanne TA dans un circuit simple. La validation porte sur
+   le Kv (ISA-75.01.01) et l'interpolation en tours (catalogue TA), dans l'encadré
+   ci-dessous.
+
 - Logiciel : TA-Designer (dimensionnement de réseaux hydrauliques)
 - Formation : Équilibrage hydraulique et utilisation du TA-Scope
 
