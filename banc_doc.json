@@ -163,9 +163,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/chiller.rst": {
-   "blocs": 7,
-   "empreinte": "aadf2b86d39f5fe5",
-   "mesure": "2026-12-03T19:34",
+   "blocs": 11,
+   "empreinte": "2bdb89c28baee3bb",
+   "mesure": "2026-12-06T18:43",
    "figures": [
     "../images/schema_cycle_chiller.svg",
     "../images/scene_machine_frigorifique.svg",

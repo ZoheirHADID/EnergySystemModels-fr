@@ -1755,6 +1755,47 @@
 - Inventaire : **150 → 152** modèles documentés, **15 → 13** sans aucune page.
 - Banc : les deux pages restent au **cran 5** (11 et 6 blocs).
 - Build : **0 warning, 0 error**.
+
+## 2026-12-06 (suite) — Le lot `ChillerPerf` : trois modèles de plus
+
+- Unité : poursuivre la réduction des modèles sans page. Le lot `ChillerPerf`
+  forme un ensemble cohérent, traité dans une seule page.
+- Fait, dans **`002-thermodynamic_cycles/chiller.rst`** :
+  - **`component_chiller`** — nouvelle section « Le groupe assemblé pièce par
+    pièce ». Là où `secondary_chiller` **impose** les températures par des
+    approches, ici les **pressions sont des inconnues** : elles sortent de
+    l'équilibre entre le débit aspiré et ce que les échangeurs transfèrent.
+    Exemple exécuté : **T_evap 5,74 °C**, **T_cond 38,19 °C**, froid 15,1 kW,
+    rejet 18,6 kW, **EER 3,7274**, résidu **5,4 × 10⁻¹⁰ K**. Table de
+    personnalisation (dont le **maillage** : à N = 10 la convergence ment, résidu
+    1,37 K) et variante « plus d'eau au condenseur ».
+  - **`gordon_ng`** — nouvelle section « Le COP en trois paramètres ». Éq. 7 de
+    Gordon & Ng 1994, domaine de l'article **appliqué** (30-1 300 kW,
+    Te 4,4-15 °C, Tc 23,9-53 °C, COP 2,33-6,29). Groupe **Carrier 30HKA015** de
+    la Table II : A0 = 18,21, A1 = 0,2239, A2 = 39,53, **T\* = 257,88 K**,
+    COP 3,9775 à charge nominale et **2,8809** à 63 %. Variante : +20 K sur le
+    condenseur coûtent **34 %** de COP quand doubler la charge n'en rend que 59 %.
+  - **`secondary_chiller`** — déjà décrit ; son nom était écrit en minuscules
+    (`ChillerPerf.secondary_chiller`), donc invisible pour l'inventaire. Écrit en
+    toutes lettres désormais.
+- **Deux défauts de famille consignés, pas contournés.** À `F_hot = 2,0` kg/s, le
+  groupe assemblé laisse remonter le message brut de CoolProp
+  (`Conformal state solver failed … PropsSI("L",…)`) au lieu d'un refus nommé —
+  exactement comme `ReciprocatingCompressorWinandy` à 40 tr/s. Les deux sections
+  le disent et déclarent leur plage utile.
+- **Une erreur de ma part, trouvée par lecture du code de l'inventaire.** Mes deux
+  variantes réimportaient `CC`, `W`, `GN` alors que les blocs d'une page
+  s'exécutent dans un **même espace de noms** : c'était redondant, pas faux. J'ai
+  remplacé les réimports par une note qui dit d'où viennent les symboles, en
+  gardant `PropsSI` (importé plus haut) et `CC` (jamais importé tel quel).
+- **Un chiffre que j'avais inventé, corrigé avant publication** : j'avais écrit que
+  la différence entre travail à l'arbre et terme enthalpique était « la chaleur
+  cédée à l'ambiance » sans le vérifier. Mesure : 4 062,9 − 3 466,6 = **596,3 W**,
+  et le bouclage tombe à **0,0 W** — les deux chiffres sont maintenant dans la page.
+- Inventaire : **150 → 155** modèles documentés, **15 → 10** sans aucune page.
+- Banc : `chiller.rst` **cran 5**, **11 blocs** (contre 9 avant). Build
+  **0 warning, 0 error**.
+
 - Mes deux erreurs, corrigées par la mesure : j'avais annoncé une détente à
   « 310 °C » (c'est **374,5**) et un débit de 0,93 kg/s (c'est **1,064**) — et
   j'avais nommé l'attribut `m_DSH`, qui s'appelle `m_spray` dans la classe.

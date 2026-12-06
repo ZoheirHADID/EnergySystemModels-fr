@@ -4612,7 +4612,9 @@
     "chiller_gordon_ng",
     "secondary_chiller"
    ],
-   "pages": []
+   "pages": [
+    "002-thermodynamic_cycles/chiller.rst"
+   ]
   },
   "ThermodynamicCycles.ChillerPerf.gordon_ng.Object": {
    "module": "ThermodynamicCycles.ChillerPerf.gordon_ng",
@@ -4679,7 +4681,9 @@
    "noeud_ihm": [
     "chiller_gordon_ng"
    ],
-   "pages": []
+   "pages": [
+    "002-thermodynamic_cycles/chiller.rst"
+   ]
   },
   "ThermodynamicCycles.ChillerPerf.secondary_chiller.Object": {
    "module": "ThermodynamicCycles.ChillerPerf.secondary_chiller",
@@ -4815,7 +4819,9 @@
    "noeud_ihm": [
     "secondary_chiller"
    ],
-   "pages": []
+   "pages": [
+    "002-thermodynamic_cycles/chiller.rst"
+   ]
   },
   "ThermodynamicCycles.Combustion.Combustor_cantera.Object": {
    "module": "ThermodynamicCycles.Combustion.Combustor_cantera",

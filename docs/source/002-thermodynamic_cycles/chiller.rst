@@ -328,9 +328,10 @@ Variante — raccorder le groupe à son eau glacée et à son condenseur
 
 ``Chiller`` prend des **températures de saturation** du frigorigène. Une
 installation, elle, se décrit par ses fluides secondaires : retour d'eau
-glacée, eau de tour ou air extérieur. ``ChillerPerf.secondary_chiller``
-réutilise ``Chiller`` tel quel et lui ajoute quatre ports (``Cold_Inlet``,
-``Cold_Outlet``, ``Hot_Inlet``, ``Hot_Outlet``), en eau ou en air :
+glacée, eau de tour ou air extérieur.
+``ThermodynamicCycles.ChillerPerf.secondary_chiller`` réutilise ``Chiller`` tel
+quel et lui ajoute quatre ports (``Cold_Inlet``, ``Cold_Outlet``, ``Hot_Inlet``,
+``Hot_Outlet``), en eau ou en air :
 
 * T évaporation = consigne de sortie du fluide froid − approche ;
 * T condensation = sortie du fluide chaud + approche, recalculée jusqu'à
@@ -374,9 +375,321 @@ contrôles sont de **cohérence** (même EER que ``Chiller`` aux mêmes
 températures à 1e-12, bilans des deux côtés à 1e-9) : aucun cas publié de ce
 couplage n'est détenu.
 
+.. _chiller_gordon_ng:
+
+Le COP en trois paramètres — Gordon & Ng
+----------------------------------------
+
+**Module documenté :** ``ThermodynamicCycles.ChillerPerf.gordon_ng``.
+
+**Rôle.** ``Chiller`` construit un cycle complet ; ``part_load.CourbePLR`` décrit
+les points **mesurés** d'une courbe de charge. Entre les deux manque un modèle qui
+donne le COP d'un groupe **réel** à partir de trois nombres et de deux
+températures d'eau. C'est ce que fait Gordon & Ng : trois paramètres ajustés une
+fois, puis le COP se calcule à n'importe quel point **dans le domaine de
+validité**.
+
+**L'équation** (Gordon & Ng 1994, éq. 7 p. 2771) :
+
+.. math::
+
+   \frac{1}{\mathrm{COP}} = -1 + \frac{T_c}{T_e}
+        + \frac{-A_0 + A_1 T_c - A_2\,T_c/T_e}{Q_{evap}}
+
+où :math:`T_c` est la température d'**entrée** d'eau au condenseur (K),
+:math:`T_e` la température de **sortie** d'eau glacée (K), :math:`Q_{evap}` la
+puissance frigorifique (kW), et :math:`A_0` (kW), :math:`A_1` (kW/K),
+:math:`A_2` (kW) les trois paramètres du groupe.
+
+Elle se lit en deux morceaux : les deux premiers termes forment le COP d'un
+groupe **endoreversible** (Carnot dégradé par les écarts de température) ; le
+troisième porte les **pertes** — fuites thermiques, laminage, désurchauffe. C'est
+pourquoi l'équation est **linéaire** en :math:`A_0, A_1, A_2` : trois points de
+catalogue suffisent à les identifier (``fit``).
+
+**Le domaine de l'article** (Table I p. 2771) est **explicite et appliqué** :
+groupes à pistons au R-12, 30 à 1 300 kW, :math:`T_e` de 4,4 à 15 °C,
+:math:`T_c` de 23,9 à 53 °C, COP de 2,33 à 6,29. Hors domaine, ``cop`` **lève**
+``GordonNgDomainError`` plutôt que d'extrapoler en silence — sauf ``strict=False``,
+choix explicite.
+
+Exemple : le groupe Carrier 30HKA015 de la Table II
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Les trois paramètres sont **publiés** (Table II p. 2772, 30 groupes) : ils ne sont
+pas ajustés ici.
+
+.. code-block:: python
+
+   from ThermodynamicCycles.ChillerPerf import gordon_ng as GN
+
+   g = GN.GordonNgChiller.from_table("Carrier 30HKA015")
+   print(f"A0={g.A0}, A1={g.A1}, A2={g.A2}, T*={g.T_star:.2f} K")
+   print(f"COP(Q=30 kW, Te=10 C, Tc=35 C) = {g.cop(30.0, 10.0, 35.0):.4f}")
+   print(f"COP(Q=47.6 kW, Te=10 C, Tc=35 C) = {g.cop(47.6, 10.0, 35.0):.4f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   A0=18.21, A1=0.2239, A2=39.53, T*=257.88 K
+   COP(Q=30 kW, Te=10 C, Tc=35 C) = 2.8809
+   COP(Q=47.6 kW, Te=10 C, Tc=35 C) = 3.9775
+
+**Lecture.** :math:`T^* = (A_0 + A_2)/A_1` vaut **257,88 K** pour ce groupe :
+c'est la température d'eau glacée sous laquelle il ne produit plus de froid utile,
+indépendante de la charge. À charge nominale (47,6 kW), le COP vaut **3,9775** ; à
+63 % de charge (30 kW), il tombe à **2,8809** — une chute de **27,6 %**.
+
+Paramètres à personnaliser
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Ce qu'on règle, et ce que ça change
+   :header-rows: 1
+   :widths: 20 18 62
+
+   * - Paramètre
+     - Valeur (Carrier)
+     - Effet
+   * - ``A0``, ``A1``, ``A2``
+     - 18,21 / 0,2239 / 39,53
+     - propres à **un** groupe, obtenus par ``fit`` sur trois points de catalogue.
+       Ne pas les transposer d'un modèle à l'autre
+   * - ``Q_evap_kW``
+     - 30 à 1 300
+     - le COP **monte** avec la charge (moins de pertes relatives)
+   * - ``T_evap_out_C``
+     - 4,4 à 15
+     - sortie d'eau glacée ; plus elle est haute, meilleur est le COP
+   * - ``T_cond_in_C``
+     - 23,9 à 53
+     - entrée d'eau au condenseur ; plus elle est basse, meilleur est le COP
+   * - ``strict``
+     - ``True``
+     - ``True`` refuse hors domaine ; ``False`` extrapole, à vos risques
+
+Variante : la température pèse plus que la charge
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Deux leviers opposés — exécuté :
+
+.. code-block:: python
+
+   # variante : effet des temperatures, puis de la charge
+   # (GN est celui de l'exemple precedent, meme espace de noms)
+   g = GN.GordonNgChiller.from_table("Carrier 30HKA015")
+
+   for Te, Tc in ((7.0, 25.0), (10.0, 30.0), (10.0, 35.0), (12.0, 40.0), (13.0, 45.0)):
+       print(f"Te={Te:5.1f}  Tc={Tc:5.1f} -> COP {g.cop(47.6, Te, Tc):.4f}")
+
+   for Q in (30.0, 35.0, 40.0, 47.6, 60.0):
+       print(f"Q={Q:6.1f} kW -> COP {g.cop(Q, 10.0, 35.0):.4f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Te=  7.0  Tc= 25.0 -> COP 4.9925
+   Te= 10.0  Tc= 30.0 -> COP 4.4464
+   Te= 10.0  Tc= 35.0 -> COP 3.9775
+   Te= 12.0  Tc= 40.0 -> COP 3.6152
+   Te= 13.0  Tc= 45.0 -> COP 3.3064
+   Q=  30.0 kW -> COP 2.8809
+   Q=  35.0 kW -> COP 3.2244
+   Q=  40.0 kW -> COP 3.5410
+   Q=  47.6 kW -> COP 3.9775
+   Q=  60.0 kW -> COP 4.5934
+
+**Ce que la variante apprend.** Les deux effets vont dans le sens de la physique,
+mais **pas avec le même poids** : +20 K sur le condenseur font perdre **34,0 %** de
+COP (4,993 → 3,306), alors que passer de 30 à 60 kW (le double) n'en fait gagner
+que **59,4 %**. Ramené au kelvin, **l'écart de température domine** — d'où
+l'intérêt de soigner la tour de refroidissement avant de chercher à faire tourner
+le groupe à pleine puissance.
+
+.. warning::
+
+   **L'écart de l'article, gardé tel quel.** La Table II contient une ligne
+   incohérente, **Trane CGWC C90R** : ses trois paramètres redonnent
+   :math:`T^* = 220{,}0` K là où l'article imprime **242,7 K**. La table est
+   conservée **telle qu'imprimée**, le groupe est signalé dans
+   ``TABLE_II_INCOHERENT``, et ``from_table`` le **refuse** sauf
+   ``allow_inconsistent=True``. On ne corrige pas une donnée publiée en silence —
+   et on ne la masque pas non plus.
+
+.. _chiller_composants:
+
+Le groupe assemblé pièce par pièce
+----------------------------------
+
+**Module documenté :** ``ThermodynamicCycles.ChillerPerf.component_chiller``.
+
+**Rôle, et différence avec ``secondary_chiller``.** ``secondary_chiller``
+**impose** les températures d'évaporation et de condensation par des approches.
+Ici, les **pressions sont des inconnues** : elles résultent de l'équilibre entre le
+débit que le compresseur peut aspirer et ce que les échangeurs peuvent transférer.
+C'est le modèle qui « trouve » son point de fonctionnement, comme une machine
+réelle.
+
+**Rien n'est réécrit.** La classe assemble :
+
+* ``Compressor.ReciprocatingCompressorWinandy`` — débit et puissance ;
+* ``HEX.SegmentedTubeCondenser`` / ``HEX.SegmentedTubeEvaporator`` — l'UA est
+  **calculé** par les coefficients locaux sur la géométrie donnée ;
+* ``Expansion_Valve`` — détente isenthalpique.
+
+Deux équations en enthalpie (continues dans le diphasique) : sortie évaporateur =
+vapeur surchauffée de ``superheat_K``, sortie condenseur = liquide sous-refroidi de
+``subcooling_K``. Résolution par ``scipy.optimize.root`` sur les deux températures
+de saturation, **résidus mesurés et publiés**.
+
+**Le maillage n'est pas un détail.** Il faut choisir ``N`` assez fin pour que les
+échangeurs convergent **sans affinage automatique** — sinon le maillage change d'une
+évaluation à l'autre et le résidu devient **discontinu**. Cas mesuré dans le
+module : avec ``N = 10``, ``root`` annonce une convergence alors que le résidu vaut
+**1,37 K** ; le calcul est alors refusé. Avec ``N = 20``, il converge.
+
+**Hypothèses déclarées :** pertes de charge des échangeurs et des lignes négligées ;
+aspiration du compresseur = sortie évaporateur ; refoulement = entrée condenseur ;
+pas d'accumulateur ni de bouteille.
+
+Exemple : groupe au R-12, eau glacée à 12 °C, eau de condenseur à 30 °C
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Douze tubes de 8 mm intérieur, 8 m au condenseur et 10 m à l'évaporateur,
+compresseur Winandy à 10 tr/s :
+
+.. code-block:: python
+
+   from CoolProp.CoolProp import PropsSI
+   from ThermodynamicCycles.ChillerPerf import component_chiller as CC
+   from ThermodynamicCycles.Compressor import ReciprocatingCompressorWinandy as W
+
+   g = CC.Object()
+   g.fluid, g.superheat_K, g.subcooling_K = "R12", 5.0, 3.0
+   g.compressor.set_parameters(**W.PARAMETRES_WINANDY_2002)
+   g.compressor.N, g.compressor.T_amb = 10.0, 298.15
+
+   for hx, L in ((g.condenser, 8.0), (g.evaporator, 10.0)):
+       hx.d_i, hx.d_o, hx.L, hx.n_tubes = 8e-3, 9.52e-3, L, 12
+       hx.lambda_wall, hx.h_o, hx.N = 380.0, 4000.0, 20
+
+   for port, T, F in ((g.Cold_Inlet, 285.15, 0.8), (g.Hot_Inlet, 303.15, 1.2)):
+       port.fluid, port.P, port.F = "Water", 3e5, F
+       port.h = PropsSI("H", "P", 3e5, "T", T, "Water")
+
+   g.calculate()
+   print(f"{g.status}, residu {g.residual_K:.1e} K")
+   print(f"T_evap {g.T_evap_C:.2f} C, T_cond {g.T_cond_C:.2f} C")
+   print(f"froid {g.Q_cold_W/1e3:.1f} kW, rejet {g.Q_hot_W/1e3:.1f} kW, "
+         f"compresseur {g.W_comp_W/1e3:.1f} kW, EER {g.EER:.4f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   converged, residu 5.4e-10 K
+   T_evap 5.74 C, T_cond 38.19 C
+   froid 15.1 kW, rejet 18.6 kW, compresseur 4.1 kW, EER 3.7274
+
+**Lecture.** Les deux températures de saturation **sortent du calcul** : 5,74 °C à
+l'évaporateur et 38,19 °C au condenseur, soit 2,3 K sous l'eau glacée et 8,2 K
+au-dessus de l'eau de condenseur — les pincements réels des deux échangeurs. Le
+résidu de **5,4 × 10⁻¹⁰ K** montre que l'équilibre est trouvé à la précision de la
+machine.
+
+**Le bouclage est exact, et il faut savoir le lire.** La chaleur cédée au
+condenseur vaut **18 610,8 W**, et
+``Q_cold + M·(h_ref − h_asp)`` aussi : écart **0,0 W**. Mais le travail *à l'arbre*
+(4 062,9 W) n'est pas le terme enthalpique du frigorigène (**3 466,6 W**) : la
+différence, **596,3 W**, est la chaleur que le carter cède à l'ambiance. Confondre
+les deux ferait croire à un défaut de bilan qui n'existe pas.
+
+Paramètres à personnaliser
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Ce qu'on règle, et ce que ça change
+   :header-rows: 1
+   :widths: 22 20 58
+
+   * - Paramètre
+     - Valeur de l'exemple
+     - Effet
+   * - ``d_i``, ``d_o``, ``L``, ``n_tubes``
+     - 8 mm / 9,52 mm / 8-10 m / 12
+     - la **géométrie** fixe l'UA de chaque échangeur, donc les pincements et les
+       pressions trouvées
+   * - ``N`` (maillage)
+     - 20
+     - **en dessous de 20, la convergence ment** (résidu 1,37 K à N = 10) ; le
+       calcul est refusé dans ce cas
+   * - ``superheat_K`` / ``subcooling_K``
+     - 5 K / 3 K
+     - la surchauffe et le sous-refroidissement imposés aux deux sorties
+   * - ``h_o``
+     - 4 000 W/m²/K
+     - coefficient côté eau ; le diminuer fait chuter l'UA et remonter les écarts
+   * - ``Hot_Inlet.F``
+     - 1,2 kg/s
+     - plus d'eau au condenseur abaisse la température de condensation (variante)
+
+Variante : plus d'eau au condenseur
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Le sens physique attendu — exécuté :
+
+.. code-block:: python
+
+   # variante : plus d'eau au condenseur -> T_cond plus basse, EER plus eleve
+   # (PropsSI vient de l'exemple plus haut, meme espace de noms)
+   from ThermodynamicCycles.ChillerPerf import component_chiller as CC
+
+   for F_hot in (1.2, 1.6):
+       x = CC.Object()
+       x.fluid, x.superheat_K, x.subcooling_K = "R12", 5.0, 3.0
+       x.compressor.set_parameters(**W.PARAMETRES_WINANDY_2002)
+       x.compressor.N, x.compressor.T_amb = 10.0, 298.15
+       for hx, L in ((x.condenser, 8.0), (x.evaporator, 10.0)):
+           hx.d_i, hx.d_o, hx.L, hx.n_tubes = 8e-3, 9.52e-3, L, 12
+           hx.lambda_wall, hx.h_o, hx.N = 380.0, 4000.0, 20
+       for port, T, F in ((x.Cold_Inlet, 285.15, 0.8), (x.Hot_Inlet, 303.15, F_hot)):
+           port.fluid, port.P, port.F = "Water", 3e5, F
+           port.h = PropsSI("H", "P", 3e5, "T", T, "Water")
+       x.calculate()
+       print(f"F_hot={F_hot:4.1f} -> T_cond {x.T_cond_C:6.2f} C  EER {x.EER:6.4f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   F_hot= 1.2 -> T_cond  38.19 C  EER 3.7274
+   F_hot= 1.6 -> T_cond  37.76 C  EER 3.7487
+
+**Ce que la variante apprend, et sa petitesse.** Augmenter le débit d'eau de
+**33 %** ne fait gagner que **0,43 K** de condensation et **0,021** d'EER : à
+1,2 kg/s, le condenseur n'est **pas** le facteur limitant. Le modèle le montre
+sans qu'on ait à l'affirmer — et c'est exactement l'usage : chercher **quel**
+échangeur bride le groupe avant de redimensionner.
+
+.. warning::
+
+   **Au-delà de 1,6 kg/s, le calcul s'arrête sur une erreur de CoolProp, pas sur un
+   refus du modèle.** À ``F_hot = 2,0``, l'itération sort du domaine du R-12 et la
+   classe laisse remonter le message brut :
+
+   .. code-block:: text
+
+      ValueError: Conformal state solver failed; error was Not able to get a
+      solution : PropsSI("L","P",921588.5527,"H",238221.7079,"R12")
+
+   C'est le **même défaut de famille** que celui de ``ReciprocatingCompressorWinandy``
+   à 40 tr/s (voir :ref:`compresseur_winandy`) : un point hors domaine physique
+   remonte l'erreur de la bibliothèque de propriétés au lieu d'un refus nommé. À
+   écrire côté code, à contourner côté utilisateur — la plage utile de cet exemple
+   s'arrête à **1,6 kg/s**.
+
 Cas limite que le modèle refuse — cycle transcritique
 -----------------------------------------------------
-
 .. code-block:: python
 
     from ThermodynamicCycles.Chiller import Object as Chiller
