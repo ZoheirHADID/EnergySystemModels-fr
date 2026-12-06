@@ -14175,7 +14175,9 @@
    "noeud_ihm": [
     "scroll_expander_lemort"
    ],
-   "pages": []
+   "pages": [
+    "002-thermodynamic_cycles/turbine.rst"
+   ]
   },
   "ThermodynamicCycles.Turbine.SteamTurbineWillans.Object": {
    "module": "ThermodynamicCycles.Turbine.SteamTurbineWillans",

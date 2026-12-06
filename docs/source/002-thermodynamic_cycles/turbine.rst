@@ -383,6 +383,138 @@ même collecteur amont, le même aval, donc la même chute isentropique. Seuls
 changent ``b`` et ``l``, c'est-à-dire les **pertes internes** propres à chaque
 machine.
 
+.. _scroll_expander:
+
+Le détendeur spiral de Lemort — ``ScrollExpanderLemort``
+--------------------------------------------------------
+
+**Module documenté :** ``ThermodynamicCycles.Turbine.ScrollExpanderLemort``.
+
+**Rôle.** Un **détendeur spiral** (scroll expander) récupère l'énergie d'une
+détente au lieu de la dissiper, comme le fait un détendeur thermostatique. C'est
+la machine qui rend un cycle ORC possible : sans elle, la détente d'un fluide
+organique ne produirait rien.
+
+**Ce que le modèle ajoute à ``Turbine``.** ``Turbine`` suppose une détente
+isentropique avec un rendement **imposé**. Le modèle de Lemort est
+**semi-empirique** : il calcule le rendement **isentropique effectif**
+:math:`\varepsilon_s` à partir de neuf paramètres identifiés sur banc d'essai —
+fuites internes, pertes mécaniques, échange thermique avec le carter, perte de
+charge à l'admission. Le rendement n'est plus une entrée, c'est une **sortie**.
+
+**Les paramètres** sont ceux de la **Table 3 p. 3100** de l'article
+(``PARAMETRES_LEMORT_2009``), identifiés sur un détendeur au **R-123**. Ils ne se
+transposent pas à une autre machine sans nouvel essai.
+
+Validation : la Fig. 11 de l'article (5 taux de détente)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Conditions de la figure : **P_su = 10,03 bar**, **T_su = 142 °C**,
+**2 296 tr/min**, ambiance 20 °C. La courbe « + leakage » (modèle complet) donne
+:math:`\varepsilon_s` pour cinq taux de détente ; les valeurs sont **lues sur la
+figure**, à 0,01 près.
+
+.. code-block:: python
+
+   from CoolProp.CoolProp import PropsSI
+   from ThermodynamicCycles.Turbine import ScrollExpanderLemort as L
+
+   FIG11 = {3.0: 0.57, 4.0: 0.66, 5.0: 0.67, 7.0: 0.66, 10.0: 0.625}
+
+   for rp in sorted(FIG11):
+       e = L.Object().set_parameters(**L.PARAMETRES_LEMORT_2009)
+       e.Inlet.fluid, e.Inlet.P = 'R123', 10.03e5
+       e.Inlet.h = PropsSI('H', 'P', 10.03e5, 'T', 142.0 + 273.15, 'R123')
+       e.P_out, e.N, e.T_amb = 10.03e5 / rp, 2296.0 / 60.0, 293.15
+       e.calculate()
+       print(f"rp={rp:4.1f}  eps_s={e.epsilon_s:.4f}  (Fig. 11 : {FIG11[rp]})")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   rp= 3.0  eps_s=0.5617  (Fig. 11 : 0.57)
+   rp= 4.0  eps_s=0.6543  (Fig. 11 : 0.66)
+   rp= 5.0  eps_s=0.6723  (Fig. 11 : 0.67)
+   rp= 7.0  eps_s=0.6603  (Fig. 11 : 0.66)
+   rp=10.0  eps_s=0.6261  (Fig. 11 : 0.625)
+
+.. list-table:: Les cinq points, et leur écart
+   :header-rows: 1
+   :widths: 22 28 28 22
+
+   * - Taux de détente
+     - Calculé
+     - Fig. 11 (lu)
+     - Écart
+   * - 3,0
+     - 0,5617
+     - 0,570
+     - −1,46 %
+   * - 4,0
+     - 0,6543
+     - 0,660
+     - −0,87 %
+   * - 5,0
+     - 0,6723
+     - 0,670
+     - **+0,34 %**
+   * - 7,0
+     - 0,6603
+     - 0,660
+     - +0,05 %
+   * - 10,0
+     - 0,6261
+     - 0,625
+     - +0,18 %
+
+**Ce que ça apprend — et pourquoi la forme de la courbe compte plus que les
+points.** Le rendement **culmine à un taux de détente d'environ 5** (≈ 0,67), puis
+**retombe** : à 10, il n'est plus que de 0,625. Ce n'est pas un défaut du modèle,
+c'est la physique du détendeur spiral — au-delà d'un certain taux, les fuites
+internes rattrapent le gain de détente.
+
+**Un rendement fixe se trompe beaucoup plus qu'on ne le croit.** Poser
+:math:`\varepsilon_s = 0{,}65` « au milieu de la courbe » donne :
+
+.. list-table:: L'erreur d'un rendement constant de 0,65
+   :header-rows: 1
+   :widths: 24 26 26 24
+
+   * - Taux de détente
+     - Valeur de la figure
+     - Erreur si l'on pose 0,65
+     - Sens
+   * - 3,0
+     - 0,570
+     - **+14,0 %**
+     - on croit récupérer plus qu'on ne récupère
+   * - 5,0
+     - 0,670
+     - −3,0 %
+     - léger
+   * - 10,0
+     - 0,625
+     - +4,0 %
+     - on croit récupérer plus qu'on ne récupère
+
+Au taux de détente **3**, l'erreur atteint **14 %** — et elle va **toujours dans
+le sens favorable** : un rendement constant fait surestimer la récupération aux
+deux extrémités de la plage. C'est exactement l'erreur qu'un avant-projet d'ORC
+ne peut pas se permettre, puisqu'elle porte sur l'énergie produite.
+
+**Les écarts calculés sont ceux de la lecture graphique**, pas du modèle : la
+figure donne 0,57 et 0,66 à 0,01 près, ce qui explique le −1,46 % du point 3,0 (le
+plus défavorable). Le test asservit à **0,01 d'écart absolu**, la précision de la
+source.
+
+.. admonition:: Ce que cette section ne prétend pas
+   :class: note
+
+   Les cinq points valident le modèle sur **une** machine (R-123, 2 296 tr/min) et
+   à **deux** températures d'ambiance. Ils ne valident ni un autre fluide, ni une
+   autre vitesse — les neuf paramètres seraient à réidentifier.
+
 
 
 .. _turbine_station_detente:
