@@ -211,9 +211,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/compressor.rst": {
-   "blocs": 9,
-   "empreinte": "423fb6179457daf5",
-   "mesure": "2026-12-03T19:35",
+   "blocs": 11,
+   "empreinte": "bf1cec9d75ff0839",
+   "mesure": "2026-12-06T17:19",
    "figures": [
     "../images/schema_compressor.svg"
    ],
@@ -576,9 +576,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/turbine.rst": {
-   "blocs": 3,
-   "empreinte": "71c125063042500f",
-   "mesure": "2026-12-03T19:38",
+   "blocs": 6,
+   "empreinte": "b01ace68a593d406",
+   "mesure": "2026-12-06T17:19",
    "figures": [
     "../images/schema_turbine.svg"
    ],

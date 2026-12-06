@@ -301,3 +301,176 @@ débit intermédiaire (40 t/h sur T3) n'est **pas** un point de l'article : la
 bibliothèque le calcule (2,134 MW à 63 % de charge) par la droite de Willans,
 mais il n'a pas de valeur publiée à confronter.
 
+.. _turbine_station_detente:
+
+Station de détente vapeur (``SteamLetdownStation``)
+---------------------------------------------------
+
+**Module documenté :** ``ThermodynamicCycles.Desuperheater.SteamLetdownStation``,
+construit à partir de ``Expansion_Valve`` et de ``Mixer`` (aucune équation
+réécrite).
+
+**Rôle.** Entre deux collecteurs d'un réseau de vapeur, la pression doit baisser.
+On le fait par un **détendeur** — et la détente isenthalpique **surchauffe** la
+vapeur : elle sort plus chaude que nécessaire pour le collecteur aval.
+``SteamLetdownStation`` calcule le **débit d'eau de désurchauffe** à injecter pour
+ramener la vapeur à la température visée.
+
+**Modèle composé, aucune équation réécrite.** La détente est une
+``Expansion_Valve`` (isenthalpique), le mélange est un ``Mixer`` ; la classe ne
+calcule que le débit d'eau, par le bilan enthalpique de l'article.
+
+**Équations** (Varbanov, Doyle & Smith 2004, p. 573) :
+
+* **sans désurchauffe** — éq. (58) : :math:`\dot m_{in} - \dot m_{out} = 0` ;
+  éq. (59) : :math:`h_{in} = h_{out}` (détente isenthalpique) ;
+* **avec désurchauffe** — éq. (60) :
+  :math:`\dot m_{in} + \dot m_{DSH} - \dot m_{out} = 0` ;
+  éq. (61) : :math:`\dot m_{in}h_{in} + \dot m_{DSH}h_{DSH} - \dot m_{out}h_{out} = 0`.
+
+Il en découle :
+
+.. math::
+
+   \dot m_{DSH} = \dot m_{in}\,\frac{h_{detendu} - h_{cible}}{h_{cible} - h_{DSH}}
+
+avec :math:`h_{cible} = h(P_{out}, T_{cible})` lu par CoolProp. Le résultat est
+publié sous le nom ``m_spray``.
+
+**Différence avec ``Desuperheater``.** ``Desuperheater.Desuperheater`` retire de
+la **chaleur** jusqu'à la vapeur saturée ; il n'injecte pas d'eau. Les deux
+modèles coexistent et ne répondent pas à la même question : l'un dit *combien de
+chaleur retirer*, l'autre *combien d'eau injecter*.
+
+**Refus nommés** (``LetdownError``, jamais un chiffre faux) : pression aval
+supérieure ou égale à l'amont ; cible **plus chaude** que la vapeur détendue (une
+injection ne réchauffe pas) ; cible **sous la saturation** à la pression aval
+(vapeur humide en sortie, non traitée) ; eau d'injection absente ou plus chaude
+que la cible.
+
+Exemple : détente de 42 à 9,6 bara, puis désurchauffe
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Vapeur surchauffée du collecteur HP (42 bara, 400 °C) détendue au collecteur MP
+(9,6 bara), ramenée à 250 °C par injection d'eau à 105 °C :
+
+.. code-block:: python
+
+   from CoolProp.CoolProp import PropsSI
+   from ThermodynamicCycles.Desuperheater import SteamLetdownStation as SDS
+
+   P_HP, T_HP, P_MP = 42e5, 673.15, 9.6e5
+
+   s = SDS.Object()
+   s.Inlet.fluid = 'Water'
+   s.Inlet.P = P_HP
+   s.Inlet.h = PropsSI('H', 'P', P_HP, 'T', T_HP, 'Water')
+   s.Inlet.F = 10.0                     # 10 kg/s
+   s.P_out = P_MP
+   s.T_out_K = 250.0 + 273.15           # cible apres desurchauffe
+
+   s.Water_Inlet.fluid = 'Water'
+   s.Water_Inlet.P = P_MP
+   s.Water_Inlet.h = PropsSI('H', 'P', P_MP, 'T', 378.15, 'Water')
+   s.calculate()
+
+   print(f"m_spray = {s.m_spray:.4f} kg/s")
+   print(f"h_after_valve = {s.h_after_valve/1000:.2f} kJ/kg, "
+         f"T_after_valve = {s.T_after_valve_K-273.15:.1f} degC")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   m_spray = 1.0639 kg/s
+   h_after_valve = 3210.96 kJ/kg, T_after_valve = 374.5 degC
+
+**Lecture.** La détente fait passer la vapeur de 400 °C à **374,5 °C** à enthalpie
+constante (3 210,96 kJ/kg) : la surchauffe résiduelle est de **125 K** au-dessus
+de la cible. Pour la ramener à 250 °C, il faut injecter **1,064 kg/s** d'eau —
+soit **10,6 %** du débit de vapeur. C'est l'ordre de grandeur qui compte dans un
+réseau d'utilités : plus d'un dixième du débit part en eau de refroidissement,
+qu'il faut traiter et dont il faut tenir compte dans le bilan du collecteur aval.
+
+**Sans désurchauffe** (``T_out_K = None``), la station ne fait que la détente et
+``m_spray`` vaut 0 : les éq. (58) et (59) sont alors les seules à jouer.
+
+Paramètres à personnaliser
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Ce qu'on règle, et ce que ça change
+   :header-rows: 1
+   :widths: 22 22 56
+
+   * - Paramètre
+     - Valeur de l'exemple
+     - Effet
+   * - ``P_out``
+     - 9,6 bara
+     - plus la détente est forte, plus la surchauffe résiduelle est grande, donc
+       plus il faut d'eau
+   * - ``T_out_K``
+     - 523,15 K (250 °C)
+     - la cible. ``None`` = détente seule. Une cible plus froide augmente
+       fortement :math:`\dot m_{DSH}` (voir la variante)
+   * - ``Water_Inlet.h``
+     - enthalpie de l'eau à 105 °C
+     - plus l'eau est froide, plus son enthalpie est basse, plus le débit requis
+       est faible
+   * - ``Inlet.F``
+     - 10 kg/s
+     - le débit d'eau est **proportionnel** au débit de vapeur
+
+Variante : la cible se rapproche de la saturation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Le débit d'eau n'est pas linéaire en cible — exécuté :
+
+.. code-block:: python
+
+   # variante : la cible de desurchauffe se rapproche de la saturation
+   from CoolProp.CoolProp import PropsSI
+   from ThermodynamicCycles.Desuperheater import SteamLetdownStation as SDS
+
+   P_HP, T_HP, P_MP = 42e5, 673.15, 9.6e5
+
+   for T_cible in (300.0, 275.0, 250.0, 225.0, 200.0):
+       s = SDS.Object()
+       s.Inlet.fluid = 'Water'
+       s.Inlet.P = P_HP
+       s.Inlet.h = PropsSI('H', 'P', P_HP, 'T', T_HP, 'Water')
+       s.Inlet.F = 10.0
+       s.P_out = P_MP
+       s.T_out_K = T_cible + 273.15
+       s.Water_Inlet.fluid = 'Water'
+       s.Water_Inlet.P = P_MP
+       s.Water_Inlet.h = PropsSI('H', 'P', P_MP, 'T', 378.15, 'Water')
+       s.calculate()
+       print(f"cible {T_cible:5.1f} degC -> m_spray = {s.m_spray:6.4f} kg/s "
+             f"({100*s.m_spray/s.Inlet.F:5.2f} % du debit)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   cible 300.0 degC -> m_spray = 0.6060 kg/s ( 6.06 % du debit)
+   cible 275.0 degC -> m_spray = 0.8285 kg/s ( 8.28 % du debit)
+   cible 250.0 degC -> m_spray = 1.0639 kg/s (10.64 % du debit)
+   cible 225.0 degC -> m_spray = 1.3160 kg/s (13.16 % du debit)
+   cible 200.0 degC -> m_spray = 1.5916 kg/s (15.92 % du debit)
+
+**Ce que la variante apprend.** Le débit d'eau **n'est pas proportionnel** à
+l'écart de température : passer de 300 à 275 °C (25 K) demande 0,606 → 0,829 kg/s
+(**×1,37**), alors que passer de 225 à 200 °C (25 K aussi) demande 1,316 →
+1,592 kg/s (**×1,21**). Le levier **s'émousse** quand on refroidit : le
+dénominateur :math:`(h_{cible} - h_{DSH})` grandit à mesure que la cible
+s'approche de la saturation, ce qui freine chaque kelvin gagné. On ne dimensionne
+donc pas une station de détente « au prorata des degrés ».
+
+.. warning::
+
+   La cible ne peut pas descendre jusqu'à la saturation : au-delà, la vapeur
+   entrerait **humide** et le modèle refuse (``LetdownError``), plutôt que de
+   rendre un titre non calculé. À 9,6 bara la saturation est à **178,1 °C** —
+   c'est la borne basse absolue de cette variante.
+

@@ -1,145 +1,6 @@
 {
  "version": 1,
  "modeles": {
-  "AHU.Building.BuildingRC.Object": {
-   "module": "AHU.Building.BuildingRC",
-   "classe": "Object",
-   "import": "from AHU.Building import BuildingRC",
-   "appel": "BuildingRC.Object()",
-   "objet": "",
-   "entrees": [
-    {
-     "nom": "V_int",
-     "defaut": "1000.0",
-     "note": "Volume intérieur [m³]"
-    },
-    {
-     "nom": "A_env",
-     "defaut": "800.0",
-     "note": "Surface enveloppe [m²]"
-    },
-    {
-     "nom": "A_sol",
-     "defaut": "200.0",
-     "note": "Surface sol [m²]"
-    },
-    {
-     "nom": "e_mur",
-     "defaut": "0.2",
-     "note": "Épaisseur mur [m]"
-    },
-    {
-     "nom": "lambda_mur",
-     "defaut": "1.7",
-     "note": "Conductivité thermique [W/m·K]"
-    },
-    {
-     "nom": "rho_mur",
-     "defaut": "2300",
-     "note": "Masse volumique mur [kg/m³]"
-    },
-    {
-     "nom": "cp_mur",
-     "defaut": "880",
-     "note": "Capacité thermique mur [J/kg·K]"
-    },
-    {
-     "nom": "h_ext",
-     "defaut": "25.0",
-     "note": "Coefficient convection ext [W/m²·K]"
-    },
-    {
-     "nom": "h_int",
-     "defaut": "7.7",
-     "note": "Coefficient convection int [W/m²·K]"
-    },
-    {
-     "nom": "h_sol",
-     "defaut": "5.9",
-     "note": "Coefficient convection sol [W/m²·K]"
-    },
-    {
-     "nom": "rho_air",
-     "defaut": "1.2",
-     "note": "Masse volumique [kg/m³]"
-    },
-    {
-     "nom": "cp_air",
-     "defaut": "1005",
-     "note": "Capacité thermique [J/kg·K]"
-    },
-    {
-     "nom": "T_ext",
-     "defaut": "5.0",
-     "note": "Température extérieure [°C]"
-    },
-    {
-     "nom": "T_sol",
-     "defaut": "18",
-     "note": "Température sol constante [°C]"
-    },
-    {
-     "nom": "debit_soufflage",
-     "defaut": "0.0",
-     "note": "Débit soufflage [m³/h]"
-    },
-    {
-     "nom": "J_to_kWh",
-     "defaut": "1 / 3600000",
-     "note": "1 kWh = 3.6e6 Joules"
-    },
-    {
-     "nom": "history",
-     "defaut": "{'T_int': [], 'T_mur': [], 'T_ext': [], 'Q_vent': [], 'Q_dep': [], 'Q_sol': [], 'Q_total': [], 'E_air': [], 'E_mur': []}",
-     "note": ""
-    },
-    {
-     "nom": "T_consigne_chaud",
-     "defaut": "19.0",
-     "note": "Consigne chauffage [°C]"
-    },
-    {
-     "nom": "T_consigne_froid",
-     "defaut": "25.0",
-     "note": "Consigne rafraîchissement [°C]"
-    }
-   ],
-   "sorties": [
-    "T_int",
-    "T_mur",
-    "Q_vent",
-    "Q_dep",
-    "Q_sol",
-    "Q_total",
-    "T_soufflage",
-    "C_air",
-    "C_mur",
-    "E_air_init",
-    "E_mur_init",
-    "E_air",
-    "E_mur",
-    "T_soufflage"
-   ],
-   "sorties_df": [
-    "T_int (C)",
-    "T_mur (C)",
-    "T_ext (C)",
-    "Q_vent (W)",
-    "Q_dep (W)",
-    "Q_sol (W)",
-    "Q_total (W)",
-    "E_air (kWh)",
-    "E_mur (kWh)"
-   ],
-   "refus": [],
-   "sources": [],
-   "trace": [],
-   "noeud_ihm": [],
-   "pages": [
-    "003-ahu_modules/composants_cta.rst",
-    "usage/section-5-usages-finaux.rst"
-   ]
-  },
   "AHU.Coil.CoolingCoil.Object": {
    "module": "AHU.Coil.CoolingCoil",
    "classe": "Object",
@@ -323,7 +184,7 @@
    "classe": "Object",
    "import": "from AHU.Coil import CoolingCoil_Sensible",
    "appel": "CoolingCoil_Sensible.Object()",
-   "objet": "",
+   "objet": "Batterie froide sensible (sèche) à température de sortie imposée.",
    "entrees": [
     {
      "nom": "Inlet",
@@ -391,7 +252,7 @@
    "classe": "Object",
    "import": "from AHU.Coil import CoolingCoil_Tc",
    "appel": "CoolingCoil_Tc.Object()",
-   "objet": "",
+   "objet": "Batterie froide à température de sortie imposée, sans déshumidification.",
    "entrees": [
     {
      "nom": "Inlet",
@@ -677,7 +538,8 @@
     "random_meteo"
    ],
    "pages": [
-    "003-ahu_modules/composants_cta.rst"
+    "003-ahu_modules/composant_anciennes_versions.rst",
+    "003-ahu_modules/composant_melange.rst"
    ]
   },
   "AHU.FreshAir.FreshAir.Object": {
@@ -752,7 +614,13 @@
    ],
    "pages": [
     "003-ahu_modules/batteries.rst",
-    "003-ahu_modules/composants_cta.rst",
+    "003-ahu_modules/composant_air_neuf.rst",
+    "003-ahu_modules/composant_anciennes_versions.rst",
+    "003-ahu_modules/composant_capteur_air.rst",
+    "003-ahu_modules/composant_humidificateur.rst",
+    "003-ahu_modules/composant_melange.rst",
+    "003-ahu_modules/composant_recuperateur_plaques.rst",
+    "003-ahu_modules/composant_recuperateur_roue.rst",
     "api.rst",
     "ports_connexions.rst"
    ]
@@ -820,7 +688,7 @@
    "trace": [],
    "noeud_ihm": [],
    "pages": [
-    "003-ahu_modules/composants_cta.rst"
+    "003-ahu_modules/composant_anciennes_versions.rst"
    ]
   },
   "AHU.FreshAir.Old.FreshAir.Object": {
@@ -880,7 +748,7 @@
    "trace": [],
    "noeud_ihm": [],
    "pages": [
-    "003-ahu_modules/composants_cta.rst"
+    "003-ahu_modules/composant_anciennes_versions.rst"
    ]
   },
   "AHU.GenericAHU.AirRecoveryAHU.Object": {
@@ -1026,7 +894,7 @@
     "thermal_wheel_exchanger"
    ],
    "pages": [
-    "003-ahu_modules/composants_cta.rst",
+    "003-ahu_modules/composant_recuperateur_plaques.rst",
     "interface/noeuds.rst",
     "usage/section-5-usages-finaux.rst"
    ]
@@ -1091,7 +959,7 @@
     "thermal_wheel_exchanger"
    ],
    "pages": [
-    "003-ahu_modules/composants_cta.rst",
+    "003-ahu_modules/composant_recuperateur_roue.rst",
     "interface/noeuds.rst"
    ]
   },
@@ -1128,11 +996,6 @@
      "note": ""
     },
     {
-     "nom": "wo_target",
-     "defaut": "10",
-     "note": ""
-    },
-    {
      "nom": "T_in",
      "defaut": "18",
      "note": ""
@@ -1143,24 +1006,24 @@
      "note": ""
     },
     {
-     "nom": "Llv",
-     "defaut": "2500.8",
-     "note": "kJ/kg"
-    },
-    {
      "nom": "T_vap",
      "defaut": "100",
      "note": ""
     },
     {
-     "nom": "Cpv",
-     "defaut": "1.8262",
-     "note": "KJ/kg-K"
+     "nom": "td_out_target",
+     "defaut": "None",
+     "note": "°C : point de rosee impose (alternative a wo_target)"
     },
     {
-     "nom": "h_vap",
-     "defaut": "self.Cpv * self.T_vap + self.Llv",
-     "note": "2676 kJ/kg à 100 °C"
+     "nom": "Llv",
+     "defaut": "2500.8",
+     "note": "kJ/kg, chaleur latente de l'eau a 0 °C"
+    },
+    {
+     "nom": "Cpv",
+     "defaut": "1.8262",
+     "note": "kJ/kg-K, Cp de la vapeur autour de 0-25 °C"
     },
     {
      "nom": "Pv_sat_out",
@@ -1184,9 +1047,11 @@
     }
    ],
    "sorties": [
+    "wo_target",
     "hi",
     "wi",
     "F",
+    "h_vap",
     "F_water",
     "ho",
     "Q_th",
@@ -1217,7 +1082,8 @@
     "humidificateur"
    ],
    "pages": [
-    "003-ahu_modules/composants_cta.rst",
+    "003-ahu_modules/composant_anciennes_versions.rst",
+    "003-ahu_modules/composant_humidificateur.rst",
     "003-ahu_modules/cta_air_neuf.rst",
     "api.rst",
     "interface/noeuds.rst",
@@ -1322,7 +1188,7 @@
    "trace": [],
    "noeud_ihm": [],
    "pages": [
-    "003-ahu_modules/composants_cta.rst"
+    "003-ahu_modules/composant_anciennes_versions.rst"
    ]
   },
   "AHU.Sensor.AirSensor.Object": {
@@ -1402,9 +1268,324 @@
     "air_sensor"
    ],
    "pages": [
-    "003-ahu_modules/composants_cta.rst",
+    "003-ahu_modules/composant_capteur_air.rst",
     "interface/noeuds.rst"
    ]
+  },
+  "Building.BuildingRC.Object": {
+   "module": "Building.BuildingRC",
+   "classe": "Object",
+   "import": "from Building import BuildingRC",
+   "appel": "BuildingRC.Object()",
+   "objet": "``BuildingRC`` : LE modèle de thermique dynamique du bâtiment.",
+   "entrees": [
+    {
+     "nom": "V_int",
+     "defaut": "1000.0",
+     "note": "Volume intérieur [m³]"
+    },
+    {
+     "nom": "A_sol",
+     "defaut": "200.0",
+     "note": "Surface sol [m²]"
+    },
+    {
+     "nom": "e_mur",
+     "defaut": "0.2",
+     "note": "Épaisseur mur [m]"
+    },
+    {
+     "nom": "lambda_mur",
+     "defaut": "1.7",
+     "note": "Conductivité thermique [W/m·K]"
+    },
+    {
+     "nom": "rho_mur",
+     "defaut": "2300",
+     "note": "Masse volumique mur [kg/m³]"
+    },
+    {
+     "nom": "cp_mur",
+     "defaut": "880",
+     "note": "Capacité thermique mur [J/kg·K]"
+    },
+    {
+     "nom": "h_ext",
+     "defaut": "25.0",
+     "note": "Coefficient convection ext [W/m²·K]"
+    },
+    {
+     "nom": "h_int",
+     "defaut": "7.7",
+     "note": "Coefficient convection int [W/m²·K]"
+    },
+    {
+     "nom": "h_sol",
+     "defaut": "5.9",
+     "note": "Coefficient convection sol [W/m²·K]"
+    },
+    {
+     "nom": "e_sol",
+     "defaut": "0.0",
+     "note": "Épaisseur de la dalle [m] (0 = échange seul)"
+    },
+    {
+     "nom": "lambda_sol",
+     "defaut": "None",
+     "note": "Conductivité de la dalle [W/m·K]"
+    },
+    {
+     "nom": "rho_air",
+     "defaut": "1.2",
+     "note": "Masse volumique [kg/m³]"
+    },
+    {
+     "nom": "cp_air",
+     "defaut": "1005",
+     "note": "Capacité thermique [J/kg·K]"
+    },
+    {
+     "nom": "T_ext",
+     "defaut": "5.0",
+     "note": "Température extérieure [°C]"
+    },
+    {
+     "nom": "T_sol",
+     "defaut": "18",
+     "note": "Température sol constante [°C]"
+    },
+    {
+     "nom": "debit_soufflage",
+     "defaut": "0.0",
+     "note": "Débit soufflage [m³/h]"
+    },
+    {
+     "nom": "J_to_kWh",
+     "defaut": "1 / 3600000",
+     "note": "1 kWh = 3.6e6 Joules"
+    },
+    {
+     "nom": "history",
+     "defaut": "{'T_int': [], 'T_mur': [], 'T_ext': [], 'Q_vent': [], 'Q_dep': [], 'Q_sol': [], 'Q_total': [], 'E_air': [], 'E_mur': []}",
+     "note": ""
+    },
+    {
+     "nom": "T_consigne_chaud",
+     "defaut": "19.0",
+     "note": "Consigne chauffage [°C]"
+    },
+    {
+     "nom": "T_consigne_froid",
+     "defaut": "25.0",
+     "note": "Consigne rafraîchissement [°C]"
+    },
+    {
+     "nom": "apports_internes",
+     "defaut": "0.0",
+     "note": "Apports internes [W]"
+    },
+    {
+     "nom": "debit_renouvellement",
+     "defaut": "0.0",
+     "note": "Infiltrations + air neuf hors CTA [m³/h]"
+    },
+    {
+     "nom": "UA_leger",
+     "defaut": "0.0",
+     "note": "Parois légères sans masse [W/K]"
+    },
+    {
+     "nom": "A_fenetre",
+     "defaut": "0.0",
+     "note": "Surface vitrée [m²] (0 = sans fenêtres)"
+    },
+    {
+     "nom": "U_fenetre",
+     "defaut": "None",
+     "note": "U des fenêtres [W/m²·K]"
+    },
+    {
+     "nom": "reseau_enveloppe",
+     "defaut": "None",
+     "note": "ou chaîne d'éléments ThermalNetwork"
+    },
+    {
+     "nom": "Q_chauffage",
+     "defaut": "0.0",
+     "note": "Puissance injectée dans l'air [W]"
+    }
+   ],
+   "sorties": [
+    "T_int",
+    "T_mur",
+    "A_env",
+    "Q_vent",
+    "Q_dep",
+    "Q_sol",
+    "Q_total",
+    "T_soufflage",
+    "C_air",
+    "C_mur",
+    "E_air_init",
+    "E_mur_init",
+    "E_air",
+    "E_mur",
+    "T_soufflage",
+    "Q_renouv",
+    "Q_env_leger",
+    "Q_apports",
+    "zone"
+   ],
+   "sorties_df": [
+    "T_int (C)",
+    "T_mur (C)",
+    "T_ext (C)",
+    "Q_vent (W)",
+    "Q_dep (W)",
+    "Q_sol (W)",
+    "Q_total (W)",
+    "E_air (kWh)",
+    "E_mur (kWh)"
+   ],
+   "refus": [],
+   "sources": [
+    "nf_iso_50015"
+   ],
+   "trace": [],
+   "noeud_ihm": [
+    "building_volume"
+   ],
+   "pages": [
+    "003-batiment/buildingrc.rst",
+    "003-batiment/index.rst",
+    "013-simulation-temporelle/chambre_froide.rst",
+    "usage/section-5-usages-finaux.rst"
+   ]
+  },
+  "Distillation.ShortcutColumn.Object": {
+   "module": "Distillation.ShortcutColumn",
+   "classe": "Object",
+   "import": "from Distillation import ShortcutColumn",
+   "appel": "ShortcutColumn.Object()",
+   "objet": "Colonne de distillation multiconstituants a la methode courte (FUG), a ports.",
+   "entrees": [
+    {
+     "nom": "Inlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "Distillate_Outlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "Bottoms_Outlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "light_key",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "heavy_key",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "recovery_LK",
+     "defaut": "None",
+     "note": "fraction de la cle legere au distillat"
+    },
+    {
+     "nom": "recovery_HK",
+     "defaut": "None",
+     "note": "fraction de la cle lourde au residu"
+    },
+    {
+     "nom": "reflux_ratio",
+     "defaut": "None",
+     "note": "R = L / D"
+    },
+    {
+     "nom": "reflux_factor",
+     "defaut": "None",
+     "note": "R / R_min (si reflux_ratio absent)"
+    },
+    {
+     "nom": "q",
+     "defaut": "None",
+     "note": "etat thermique de l'alimentation"
+    },
+    {
+     "nom": "P_column",
+     "defaut": "None",
+     "note": "Pa ; None -> Inlet.P"
+    },
+    {
+     "nom": "backend",
+     "defaut": "'PR'",
+     "note": "'PR' | 'SRK' | 'HEOS' (CoolProp)"
+    },
+    {
+     "nom": "alpha",
+     "defaut": "None",
+     "note": "{espece: alpha / HK} impose (sinon CoolProp)"
+    },
+    {
+     "nom": "feed_molar_flow",
+     "defaut": "None",
+     "note": "mol/s, OBLIGATOIRE si alpha impose (pas de masses molaires)"
+    },
+    {
+     "nom": "d",
+     "defaut": "None",
+     "note": "debits molaires par espece"
+    },
+    {
+     "nom": "b",
+     "defaut": "None",
+     "note": "debits molaires par espece"
+    },
+    {
+     "nom": "T_distillate_K",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "T_bottoms_K",
+     "defaut": "None",
+     "note": ""
+    }
+   ],
+   "sorties": [
+    "alpha_used",
+    "P_used",
+    "N_min",
+    "R_min",
+    "R",
+    "N",
+    "theta",
+    "F_mol",
+    "D_mol",
+    "B_mol",
+    "Q_condenser_W",
+    "Q_reboiler_W"
+   ],
+   "sorties_df": [],
+   "refus": [
+    "ShortcutSpecificationError"
+   ],
+   "sources": [
+    "seader_2011"
+   ],
+   "trace": [],
+   "noeud_ihm": [
+    "shortcut_column"
+   ],
+   "pages": []
   },
   "Electrical.MotorPFCompensation.MotorPFCompensation": {
    "module": "Electrical.MotorPFCompensation",
@@ -1481,7 +1662,9 @@
    ],
    "sources": [],
    "trace": [],
-   "noeud_ihm": [],
+   "noeud_ihm": [
+    "motor_pf_compensation"
+   ],
    "pages": [
     "012-electrical/index.rst"
    ]
@@ -1603,7 +1786,9 @@
    ],
    "sources": [],
    "trace": [],
-   "noeud_ihm": [],
+   "noeud_ihm": [
+    "transformer_balance"
+   ],
    "pages": [
     "012-electrical/index.rst"
    ]
@@ -2371,11 +2556,6 @@
      "note": "Internal convection coefficient (W/m².°C)"
     },
     {
-     "nom": "Ti",
-     "defaut": "Ti",
-     "note": "Internal temperature (°C)"
-    },
-    {
      "nom": "Te",
      "defaut": "Te",
      "note": "External temperature (°C)"
@@ -2389,17 +2569,49 @@
      "nom": "layers",
      "defaut": "[]",
      "note": ""
+    },
+    {
+     "nom": "R1_m2K_W",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "R3_m2K_W",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "R5_m2K_W",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "C2_J_m2K",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "C4_J_m2K",
+     "defaut": "None",
+     "note": ""
     }
    ],
    "sorties": [
+    "Ti",
     "Q",
-    "R_total"
+    "R_total",
+    "_capacite_J_K",
+    "_inertie_active",
+    "inertie_avertissements",
+    "ecart_frequentiel_3r2c"
    ],
    "sorties_df": [],
    "refus": [
     "ValueError"
    ],
-   "sources": [],
+   "sources": [
+    "wang_xu_2006"
+   ],
    "trace": [],
    "noeud_ihm": [
     "composite_wall"
@@ -2762,6 +2974,254 @@
     "transfert_chaleur.rst",
     "usage/section-4-distribution.rst",
     "usage/section-6-autres.rst"
+   ]
+  },
+  "PV.Electrique.GenerateurPV": {
+   "module": "PV.Electrique",
+   "classe": "GenerateurPV",
+   "import": "from PV.Electrique import GenerateurPV",
+   "appel": "GenerateurPV()",
+   "objet": "Modules en série (chaînes) puis chaînes en parallèle.",
+   "entrees": [
+    {
+     "nom": "nb_modules_par_chaine",
+     "defaut": "int(nb_modules_par_chaine)",
+     "note": ""
+    },
+    {
+     "nom": "nb_chaines",
+     "defaut": "int(nb_chaines)",
+     "note": ""
+    },
+    {
+     "nom": "u0_module_V",
+     "defaut": "float(u0_module_V)",
+     "note": ""
+    },
+    {
+     "nom": "resistance_module_ohm",
+     "defaut": "float(resistance_module_ohm)",
+     "note": ""
+    },
+    {
+     "nom": "s_dispo_kVA",
+     "defaut": "float(s_dispo_kVA)",
+     "note": ""
+    }
+   ],
+   "sorties": [
+    "I_A",
+    "limite"
+   ],
+   "sorties_df": [],
+   "refus": [
+    "ValueError"
+   ],
+   "sources": [],
+   "trace": [],
+   "noeud_ihm": [
+    "pv_generateur",
+    "pv_noeud",
+    "pv_onduleur",
+    "pv_reseau",
+    "pv_stockage",
+    "pv_utilisation"
+   ],
+   "pages": [
+    "009-pv-solaire/index.rst",
+    "012-electrical/index.rst"
+   ]
+  },
+  "PV.Electrique.NoeudElectrique": {
+   "module": "PV.Electrique",
+   "classe": "NoeudElectrique",
+   "import": "from PV.Electrique import NoeudElectrique",
+   "appel": "NoeudElectrique()",
+   "objet": "Nœud électrique alternatif : somme des courants à tension imposée.",
+   "entrees": [
+    {
+     "nom": "branches_amont",
+     "defaut": "[]",
+     "note": ""
+    },
+    {
+     "nom": "branches_aval",
+     "defaut": "[]",
+     "note": ""
+    }
+   ],
+   "sorties": [],
+   "sorties_df": [],
+   "refus": [],
+   "sources": [],
+   "trace": [],
+   "noeud_ihm": [
+    "pv_generateur",
+    "pv_noeud",
+    "pv_onduleur",
+    "pv_reseau",
+    "pv_stockage",
+    "pv_utilisation"
+   ],
+   "pages": [
+    "009-pv-solaire/index.rst",
+    "012-electrical/index.rst"
+   ]
+  },
+  "PV.Electrique.Onduleur": {
+   "module": "PV.Electrique",
+   "classe": "Onduleur",
+   "import": "from PV.Electrique import Onduleur",
+   "appel": "Onduleur()",
+   "objet": "Conversion continu → alternatif à rendement constant, pertes comprises.",
+   "entrees": [
+    {
+     "nom": "rendement",
+     "defaut": "r",
+     "note": ""
+    }
+   ],
+   "sorties": [],
+   "sorties_df": [],
+   "refus": [
+    "ValueError"
+   ],
+   "sources": [],
+   "trace": [],
+   "noeud_ihm": [
+    "pv_generateur",
+    "pv_noeud",
+    "pv_onduleur",
+    "pv_reseau",
+    "pv_stockage",
+    "pv_utilisation"
+   ],
+   "pages": [
+    "009-pv-solaire/index.rst",
+    "012-electrical/index.rst"
+   ]
+  },
+  "PV.Electrique.Reseau": {
+   "module": "PV.Electrique",
+   "classe": "Reseau",
+   "import": "from PV.Electrique import Reseau",
+   "appel": "Reseau()",
+   "objet": "Réseau public (élément 9) : absorbe l'injection ou fournit le soutirage.",
+   "entrees": [],
+   "sorties": [],
+   "sorties_df": [],
+   "refus": [],
+   "sources": [],
+   "trace": [],
+   "noeud_ihm": [
+    "pv_generateur",
+    "pv_noeud",
+    "pv_onduleur",
+    "pv_reseau",
+    "pv_stockage",
+    "pv_utilisation"
+   ],
+   "pages": [
+    "009-pv-solaire/index.rst",
+    "012-electrical/index.rst"
+   ]
+  },
+  "PV.Electrique.StockageBatterie": {
+   "module": "PV.Electrique",
+   "classe": "StockageBatterie",
+   "import": "from PV.Electrique import StockageBatterie",
+   "appel": "StockageBatterie()",
+   "objet": "Batterie vue d'un nœud électrique : réservoir d'énergie, limites de puissance.",
+   "entrees": [
+    {
+     "nom": "capacite_kWh",
+     "defaut": "float(capacite_kWh)",
+     "note": ""
+    },
+    {
+     "nom": "soc_min",
+     "defaut": "float(soc_min)",
+     "note": ""
+    },
+    {
+     "nom": "soc_max",
+     "defaut": "float(soc_max)",
+     "note": ""
+    },
+    {
+     "nom": "puissance_charge_kW",
+     "defaut": "float(puissance_charge_kW)",
+     "note": ""
+    },
+    {
+     "nom": "puissance_decharge_kW",
+     "defaut": "self.puissance_charge_kW if puissance_decharge_kW is None else float(puissance_decharge_kW)",
+     "note": ""
+    },
+    {
+     "nom": "rendement_aller_retour",
+     "defaut": "eta",
+     "note": ""
+    }
+   ],
+   "sorties": [
+    "soc",
+    "energie_kWh",
+    "sature"
+   ],
+   "sorties_df": [],
+   "refus": [
+    "ValueError"
+   ],
+   "sources": [],
+   "trace": [],
+   "noeud_ihm": [
+    "pv_generateur",
+    "pv_noeud",
+    "pv_onduleur",
+    "pv_reseau",
+    "pv_stockage",
+    "pv_utilisation"
+   ],
+   "pages": [
+    "009-pv-solaire/index.rst",
+    "012-electrical/index.rst"
+   ]
+  },
+  "PV.Electrique.Utilisation": {
+   "module": "PV.Electrique",
+   "classe": "Utilisation",
+   "import": "from PV.Electrique import Utilisation",
+   "appel": "Utilisation()",
+   "objet": "Charges du site (élément 7) : la courbe de charge est une entrée.",
+   "entrees": [
+    {
+     "nom": "puissance_kW",
+     "defaut": "float(puissance_kW)",
+     "note": ""
+    },
+    {
+     "nom": "facteur_puissance",
+     "defaut": "float(facteur_puissance)",
+     "note": ""
+    }
+   ],
+   "sorties": [],
+   "sorties_df": [],
+   "refus": [],
+   "sources": [],
+   "trace": [],
+   "noeud_ihm": [
+    "pv_generateur",
+    "pv_noeud",
+    "pv_onduleur",
+    "pv_reseau",
+    "pv_stockage",
+    "pv_utilisation"
+   ],
+   "pages": [
+    "009-pv-solaire/index.rst",
+    "012-electrical/index.rst"
    ]
   },
   "Separation.ComponentSeparator.ComponentSeparator": {
@@ -3206,6 +3666,165 @@
     "interface/noeuds.rst"
    ]
   },
+  "ThermodynamicCycles.Aeraulic.Fan.Object": {
+   "module": "ThermodynamicCycles.Aeraulic.Fan",
+   "classe": "Object",
+   "import": "from ThermodynamicCycles.Aeraulic import Fan",
+   "appel": "Fan.Object()",
+   "objet": "Ventilateur à courbe caractéristique : surpression, rendement et puissance au point de fonctionnement, à toute vitesse (similitude de Rateau).",
+   "entrees": [
+    {
+     "nom": "Inlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "Outlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "qv_curve",
+     "defaut": "None",
+     "note": "m3/s, à N_ref"
+    },
+    {
+     "nom": "dp_curve",
+     "defaut": "None",
+     "note": "Pa (surpression totale), à N_ref et rho_ref"
+    },
+    {
+     "nom": "eta_curve",
+     "defaut": "None",
+     "note": "-, rendement interne (invariant)"
+    },
+    {
+     "nom": "N_ref",
+     "defaut": "None",
+     "note": "tr/min de la courbe"
+    },
+    {
+     "nom": "rho_ref",
+     "defaut": "None",
+     "note": "kg/m3 de la courbe"
+    },
+    {
+     "nom": "N",
+     "defaut": "None",
+     "note": "tr/min de fonctionnement (None = N_ref)"
+    },
+    {
+     "nom": "transmission_losses",
+     "defaut": "0.0",
+     "note": "fraction, donnée (0 = transmission directe, déclaré)"
+    }
+   ],
+   "sorties": [
+    "qv",
+    "dp",
+    "eta",
+    "P_shaft",
+    "P_motor",
+    "rho_in"
+   ],
+   "sorties_df": [],
+   "refus": [
+    "FanCurveError"
+   ],
+   "sources": [
+    "merigoux_1999_bm4500"
+   ],
+   "trace": [],
+   "noeud_ihm": [
+    "fan_curve"
+   ],
+   "pages": []
+  },
+  "ThermodynamicCycles.Aeraulic.FanPower.FanPower": {
+   "module": "ThermodynamicCycles.Aeraulic.FanPower",
+   "classe": "FanPower",
+   "import": "from ThermodynamicCycles.Aeraulic.FanPower import FanPower",
+   "appel": "FanPower()",
+   "objet": "Ventilateur de CTA : P = Qv dP / (eta_v eta_t), SFP et energie annuelle.",
+   "entrees": [
+    {
+     "nom": "qv_m3_s",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "rho",
+     "defaut": "1.2",
+     "note": ""
+    },
+    {
+     "nom": "delta_P_total",
+     "defaut": "800.0",
+     "note": ""
+    },
+    {
+     "nom": "eta_fan",
+     "defaut": "0.6",
+     "note": ""
+    },
+    {
+     "nom": "eta_transmission",
+     "defaut": "1.0",
+     "note": ""
+    },
+    {
+     "nom": "eta_motor",
+     "defaut": "1.0",
+     "note": ""
+    },
+    {
+     "nom": "hours_per_year",
+     "defaut": "8760.0",
+     "note": ""
+    }
+   ],
+   "sorties": [
+    "Qv_m3_s",
+    "P_shaft_W",
+    "P_electric_W",
+    "SFP_W_per_m3s",
+    "energy_kWh_year",
+    "citations"
+   ],
+   "sorties_df": [
+    "Timestamp",
+    "Qv (m3/s)",
+    "dP total (Pa)",
+    "eta ventilateur",
+    "P arbre (W)",
+    "P electrique (W)",
+    "SFP (W/(m3/s))",
+    "heures/an",
+    "energie (kWh/an)"
+   ],
+   "refus": [
+    "ValueError"
+   ],
+   "sources": [
+    "ashrae_hvac_systems_equipment_2024"
+   ],
+   "trace": [],
+   "noeud_ihm": [
+    "aeraulic_bend",
+    "aeraulic_damper",
+    "aeraulic_filter",
+    "aeraulic_iris_damper",
+    "aeraulic_obstruction",
+    "aeraulic_straight_pipe",
+    "aeraulic_tee",
+    "fan_curve",
+    "fan_system_effect"
+   ],
+   "pages": [
+    "005-aeraulic/ventilateur.rst",
+    "api.rst"
+   ]
+  },
   "ThermodynamicCycles.Aeraulic.FanSystemEffect.Object": {
    "module": "ThermodynamicCycles.Aeraulic.FanSystemEffect",
    "classe": "Object",
@@ -3298,6 +3917,94 @@
    ],
    "pages": [
     "005-aeraulic/effet_systeme.rst",
+    "interface/noeuds.rst"
+   ]
+  },
+  "ThermodynamicCycles.Aeraulic.Filter.Object": {
+   "module": "ThermodynamicCycles.Aeraulic.Filter",
+   "classe": "Object",
+   "import": "from ThermodynamicCycles.Aeraulic import Filter",
+   "appel": "Filter.Object()",
+   "objet": "Filtre CTA (voir la docstring du module pour les lois et les sources).",
+   "entrees": [
+    {
+     "nom": "delta_P_nominal",
+     "defaut": "120.0",
+     "note": ""
+    },
+    {
+     "nom": "qv_nominal_m3_h",
+     "defaut": "1000.0",
+     "note": ""
+    },
+    {
+     "nom": "exponent",
+     "defaut": "2.0",
+     "note": ""
+    },
+    {
+     "nom": "kv",
+     "defaut": "None",
+     "note": "m3/h sous 1 Pa ; remplace dP_nominal"
+    },
+    {
+     "nom": "loading_curve",
+     "defaut": "None",
+     "note": "[(z_d kg/m2, dP Pa), ...] au debit de reference"
+    },
+    {
+     "nom": "loading_curve_qv_m3_h",
+     "defaut": "None",
+     "note": "debit de la courbe ; defaut qv_nominal_m3_h"
+    },
+    {
+     "nom": "face_area_m2",
+     "defaut": "None",
+     "note": "section frontale ; defaut : section S du conduit"
+    },
+    {
+     "nom": "delta_P_final",
+     "defaut": "None",
+     "note": "resistance finale (changement du filtre)"
+    },
+    {
+     "nom": "filter_type",
+     "defaut": "None",
+     "note": "cle de ASHRAE_2024_MEDIA_FILTERS"
+    },
+    {
+     "nom": "filter_class",
+     "defaut": "None",
+     "note": "'F7', 'H13', 'ISO ePM1 70%', 'MERV 13'..."
+    }
+   ],
+   "sorties": [
+    "dust_load_kg_m2",
+    "delta_P_clean",
+    "clogging_ratio",
+    "replace_needed",
+    "initial_in_typical_range",
+    "final_in_typical_range",
+    "final_within_2x_initial",
+    "filter_class_data",
+    "citations"
+   ],
+   "sorties_df": [],
+   "refus": [
+    "ValueError",
+    "FilterLoadingOutOfRangeError"
+   ],
+   "sources": [
+    "ashrae_hvac_systems_equipment_2024",
+    "idelchik",
+    "hadid_formation_traitement_air"
+   ],
+   "trace": [],
+   "noeud_ihm": [
+    "aeraulic_filter"
+   ],
+   "pages": [
+    "005-aeraulic/filtre.rst",
     "interface/noeuds.rst"
    ]
   },
@@ -3630,6 +4337,7 @@
     "aeraulic_obstruction",
     "aeraulic_straight_pipe",
     "aeraulic_tee",
+    "fan_curve",
     "fan_system_effect"
    ],
    "pages": [
@@ -3779,6 +4487,336 @@
     "interface/noeuds.rst"
    ]
   },
+  "ThermodynamicCycles.ChillerPerf.component_chiller.Object": {
+   "module": "ThermodynamicCycles.ChillerPerf.component_chiller",
+   "classe": "Object",
+   "import": "from ThermodynamicCycles.ChillerPerf import component_chiller",
+   "appel": "component_chiller.Object()",
+   "objet": "Groupe frigorifique ASSEMBLÉ À PARTIR DE SES COMPOSANTS, raccordé à ses fluides secondaires par quatre ports.",
+   "entrees": [
+    {
+     "nom": "Cold_Inlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "Cold_Outlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "Hot_Inlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "Hot_Outlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "fluid",
+     "defaut": "None",
+     "note": "frigorigène (CoolProp)"
+    },
+    {
+     "nom": "superheat_K",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "subcooling_K",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "compressor",
+     "defaut": "_W.Object()",
+     "note": ""
+    },
+    {
+     "nom": "condenser",
+     "defaut": "_C.Object()",
+     "note": ""
+    },
+    {
+     "nom": "evaporator",
+     "defaut": "_E.Object()",
+     "note": ""
+    },
+    {
+     "nom": "valve",
+     "defaut": "_V.Object()",
+     "note": ""
+    },
+    {
+     "nom": "tol_K",
+     "defaut": "0.001",
+     "note": ""
+    },
+    {
+     "nom": "max_eval",
+     "defaut": "60",
+     "note": ""
+    },
+    {
+     "nom": "T_evap_C",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "T_cond_C",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "P_evap",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "P_cond",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "Q_cold_W",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "Q_hot_W",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "W_comp_W",
+     "defaut": "None",
+     "note": ""
+    }
+   ],
+   "sorties": [
+    "refrigerant_flow",
+    "EER",
+    "residual_K",
+    "status",
+    "evaluations"
+   ],
+   "sorties_df": [],
+   "refus": [
+    "ComponentChillerError"
+   ],
+   "sources": [],
+   "trace": [],
+   "noeud_ihm": [
+    "chiller_gordon_ng",
+    "secondary_chiller"
+   ],
+   "pages": []
+  },
+  "ThermodynamicCycles.ChillerPerf.gordon_ng.Object": {
+   "module": "ThermodynamicCycles.ChillerPerf.gordon_ng",
+   "classe": "Object",
+   "import": "from ThermodynamicCycles.ChillerPerf import gordon_ng",
+   "appel": "gordon_ng.Object()",
+   "objet": "Facade a etat de ``GordonNgChiller`` pour l'IHM et le bus de signaux : on renseigne les attributs puis ``calculate()`` publie ``COP``, ``W_elec_kW``, ``T_star`` et ``load`` (Q / capacite nominale de l",
+   "entrees": [
+    {
+     "nom": "model",
+     "defaut": "None",
+     "note": "nom d'un groupe de la Table II, ou None"
+    },
+    {
+     "nom": "A0",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "A1",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "A2",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "Q_evap_kW",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "T_evap_out_C",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "T_cond_in_C",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "strict",
+     "defaut": "True",
+     "note": ""
+    }
+   ],
+   "sorties": [
+    "COP",
+    "W_elec_kW",
+    "T_star",
+    "load"
+   ],
+   "sorties_df": [],
+   "refus": [
+    "GordonNgDomainError"
+   ],
+   "sources": [
+    "gordon_ng_1994"
+   ],
+   "trace": [],
+   "noeud_ihm": [
+    "chiller_gordon_ng"
+   ],
+   "pages": []
+  },
+  "ThermodynamicCycles.ChillerPerf.secondary_chiller.Object": {
+   "module": "ThermodynamicCycles.ChillerPerf.secondary_chiller",
+   "classe": "Object",
+   "import": "from ThermodynamicCycles.ChillerPerf import secondary_chiller",
+   "appel": "secondary_chiller.Object()",
+   "objet": "Groupe froid raccorde a ses fluides secondaires : quatre ports (eau ou air).",
+   "entrees": [
+    {
+     "nom": "Cold_Inlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "Cold_Outlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "Hot_Inlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "Hot_Outlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "fluid",
+     "defaut": "'R134a'",
+     "note": "frigorigene (CoolProp)"
+    },
+    {
+     "nom": "T_cold_out_C",
+     "defaut": "None",
+     "note": "consigne de sortie du fluide froid"
+    },
+    {
+     "nom": "approach_evap_K",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "approach_cond_K",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "superheat_K",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "subcooling_K",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "eta_is",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "max_iter",
+     "defaut": "100",
+     "note": ""
+    },
+    {
+     "nom": "tol_K",
+     "defaut": "1e-06",
+     "note": ""
+    },
+    {
+     "nom": "Q_cold_W",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "Q_hot_W",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "W_comp_W",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "EER",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "COP",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "T_evap_C",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "T_cond_C",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "residual",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "iterations",
+     "defaut": "None",
+     "note": ""
+    }
+   ],
+   "sorties": [
+    "T_hot_out_C",
+    "refrigerant_flow",
+    "pinch_check_K",
+    "status",
+    "cycle"
+   ],
+   "sorties_df": [],
+   "refus": [
+    "SecondaryChillerError"
+   ],
+   "sources": [],
+   "trace": [],
+   "noeud_ihm": [
+    "secondary_chiller"
+   ],
+   "pages": []
+  },
   "ThermodynamicCycles.Combustion.Combustor_cantera.Object": {
    "module": "ThermodynamicCycles.Combustion.Combustor_cantera",
    "classe": "Object",
@@ -3847,6 +4885,182 @@
     "002-thermodynamic_cycles/combustion_moteurs.rst"
    ]
   },
+  "ThermodynamicCycles.Combustion.CyclingLosses.Object": {
+   "module": "ThermodynamicCycles.Combustion.CyclingLosses",
+   "classe": "Object",
+   "import": "from ThermodynamicCycles.Combustion import CyclingLosses",
+   "appel": "CyclingLosses.Object()",
+   "objet": "Pertes de cycle : balayage, refroidissement, rendement corrige.",
+   "entrees": [
+    {
+     "nom": "puissance_nominale_kW",
+     "defaut": "1000.0",
+     "note": ""
+    },
+    {
+     "nom": "charge_moyenne_kW",
+     "defaut": "300.0",
+     "note": "charge reellement demandee"
+    },
+    {
+     "nom": "rendement_etabli",
+     "defaut": "0.8",
+     "note": "EN 12952-15, sans pertes de cycle"
+    },
+    {
+     "nom": "type_bruteur",
+     "defaut": "'2_allures'",
+     "note": ""
+    },
+    {
+     "nom": "p_min_fraction",
+     "defaut": "0.6",
+     "note": "1re allure (2 allures)"
+    },
+    {
+     "nom": "p_max_fraction",
+     "defaut": "1.0",
+     "note": ""
+    },
+    {
+     "nom": "temporisation_min_s",
+     "defaut": "0.0",
+     "note": "anti-court-cycle constructeur"
+    },
+    {
+     "nom": "cycles_par_heure",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "volume_foyer_m3",
+     "defaut": "None",
+     "note": "si connu : regle des 5 volumes"
+    },
+    {
+     "nom": "debit_air_balayage_m3s",
+     "defaut": "None",
+     "note": "m3/s a l'air ambiant"
+    },
+    {
+     "nom": "t_purge_s",
+     "defaut": "300.0",
+     "note": "defaut NFPA 85 : 5 min"
+    },
+    {
+     "nom": "appliquer_regle_nfpa",
+     "defaut": "True",
+     "note": ""
+    },
+    {
+     "nom": "tau_refroidissement_s",
+     "defaut": "60.0",
+     "note": "cas publie Gibbs : 1 min"
+    },
+    {
+     "nom": "q1_fraction",
+     "defaut": "0.045",
+     "note": "perte initiale, 4,5 % du nominal"
+    },
+    {
+     "nom": "qs_fraction",
+     "defaut": "0.015",
+     "note": "perte de tirage, 1,5 %"
+    },
+    {
+     "nom": "heures_service_par_jour",
+     "defaut": "24.0",
+     "note": ""
+    },
+    {
+     "nom": "duree_cycle_s",
+     "defaut": "7200.0",
+     "note": "2 h d'observation (pour cycles/h)"
+    },
+    {
+     "nom": "profil_demande",
+     "defaut": "None",
+     "note": "list[float] | None"
+    },
+    {
+     "nom": "pas_profil_s",
+     "defaut": "60.0",
+     "note": "duree d'un point du profil"
+    },
+    {
+     "nom": "regulation_pid",
+     "defaut": "True",
+     "note": ""
+    },
+    {
+     "nom": "Kp_pid",
+     "defaut": "1.5",
+     "note": "sortie en fraction nominale"
+    },
+    {
+     "nom": "Ki_pid",
+     "defaut": "0.002",
+     "note": "par seconde : ~0,12 par minute"
+    },
+    {
+     "nom": "Kd_pid",
+     "defaut": "0.0",
+     "note": ""
+    },
+    {
+     "nom": "Kp_pid_reference",
+     "defaut": "self.Kp_pid",
+     "note": ""
+    },
+    {
+     "nom": "Ki_pid_reference",
+     "defaut": "self.Ki_pid",
+     "note": ""
+    },
+    {
+     "nom": "Kd_pid_reference",
+     "defaut": "self.Kd_pid",
+     "note": ""
+    },
+    {
+     "nom": "inertie_s",
+     "defaut": "120.0",
+     "note": "constante de temps de la reponse"
+    },
+    {
+     "nom": "arret_automatique",
+     "defaut": "True",
+     "note": "autoriser la coupure sous p_min"
+    }
+   ],
+   "sorties": [
+    "cycles_par_heure_simule",
+    "simulation_resume"
+   ],
+   "sorties_df": [
+    "charge / nominal (%)",
+    "puissance mini tenable (%)",
+    "cycles / h",
+    "cycles / jour",
+    "duree balayage (min)",
+    "perte balayages (kWh/j)",
+    "perte refroidissement (kWh/j)",
+    "perte totale cycle (kWh/j)",
+    "chaleur utile (kWh/j)",
+    "rendement etabli (%)",
+    "rendement corrige (%)",
+    "ecart (points)"
+   ],
+   "refus": [
+    "ValueError"
+   ],
+   "sources": [],
+   "trace": [],
+   "noeud_ihm": [],
+   "pages": [
+    "002-thermodynamic_cycles/pertes_cycle.rst"
+   ]
+  },
   "ThermodynamicCycles.Combustion.FuelOil_Boiler_Efficiency_EN1295X.FuelOil_Boiler_Efficiency": {
    "module": "ThermodynamicCycles.Combustion.FuelOil_Boiler_Efficiency_EN1295X",
    "classe": "FuelOil_Boiler_Efficiency",
@@ -3888,7 +5102,9 @@
    "sources": [],
    "trace": [],
    "noeud_ihm": [],
-   "pages": []
+   "pages": [
+    "002-thermodynamic_cycles/chaudiere_fioul.rst"
+   ]
   },
   "ThermodynamicCycles.Combustion.Gaz_Boiler.Object": {
    "module": "ThermodynamicCycles.Combustion.Gaz_Boiler",
@@ -3924,320 +5140,6 @@
    "pages": [
     "002-thermodynamic_cycles/combustion_moteurs.rst"
    ]
-  },
-  "ThermodynamicCycles.Combustion.NG_Boiler_Efficiency_EN1295X.NG_Boiler_Efficiency": {
-   "module": "ThermodynamicCycles.Combustion.NG_Boiler_Efficiency_EN1295X",
-   "classe": "NG_Boiler_Efficiency",
-   "import": "from ThermodynamicCycles.Combustion.NG_Boiler_Efficiency_EN1295X import NG_Boiler_Efficiency",
-   "appel": "NG_Boiler_Efficiency()",
-   "objet": "EN12952-15 / EN12953-11 indirect method boiler efficiency calculator.",
-   "entrees": [
-    {
-     "nom": "gas_composition",
-     "defaut": "gas_composition",
-     "note": ""
-    },
-    {
-     "nom": "ng_temperature",
-     "defaut": "ng_temperature_C",
-     "note": ""
-    },
-    {
-     "nom": "ng_LHV_kWh_Nm3_input",
-     "defaut": "ng_LHV_kWh_Nm3",
-     "note": ""
-    },
-    {
-     "nom": "T_fg",
-     "defaut": "flue_gas_temperature_C",
-     "note": ""
-    },
-    {
-     "nom": "O2_measured",
-     "defaut": "O2_measured",
-     "note": ""
-    },
-    {
-     "nom": "O2_basis",
-     "defaut": "O2_basis",
-     "note": ""
-    },
-    {
-     "nom": "CO_ppm",
-     "defaut": "CO_ppm",
-     "note": ""
-    },
-    {
-     "nom": "T_amb",
-     "defaut": "ambient_temperature_C",
-     "note": ""
-    },
-    {
-     "nom": "RH",
-     "defaut": "ambient_RH",
-     "note": ""
-    },
-    {
-     "nom": "P_atm",
-     "defaut": "ambient_pressure_mbar * 100.0",
-     "note": "Pa"
-    },
-    {
-     "nom": "T_air",
-     "defaut": "air_temperature_C if air_temperature_C is not None else ambient_temperature_C",
-     "note": ""
-    },
-    {
-     "nom": "boiler_type",
-     "defaut": "boiler_type",
-     "note": ""
-    },
-    {
-     "nom": "design_useful_heat_kW",
-     "defaut": "design_useful_heat_kW",
-     "note": ""
-    },
-    {
-     "nom": "electrical_credit",
-     "defaut": "electrical_credit_kW",
-     "note": ""
-    },
-    {
-     "nom": "other_heat_credit",
-     "defaut": "other_heat_credit_kW",
-     "note": ""
-    },
-    {
-     "nom": "T_ref",
-     "defaut": "T_ref",
-     "note": ""
-    },
-    {
-     "nom": "fg_segment_step_C",
-     "defaut": "max(0.5, float(fg_segment_step_C))",
-     "note": ""
-    },
-    {
-     "nom": "fg_segment_cp_rel_tol",
-     "defaut": "max(0.0, float(fg_segment_cp_rel_tol))",
-     "note": ""
-    },
-    {
-     "nom": "fg_two_slope_approx",
-     "defaut": "bool(fg_two_slope_approx)",
-     "note": ""
-    },
-    {
-     "nom": "Inlet",
-     "defaut": "FluidPort()",
-     "note": ""
-    },
-    {
-     "nom": "Outlet",
-     "defaut": "FluidPort()",
-     "note": ""
-    },
-    {
-     "nom": "To",
-     "defaut": "None",
-     "note": "Target outlet water temperature (°C)"
-    },
-    {
-     "nom": "FG_Outlet",
-     "defaut": "HumidGasMixturePort()",
-     "note": ""
-    }
-   ],
-   "sorties": [
-    "ng_flow"
-   ],
-   "sorties_df": [],
-   "refus": [
-    "RuntimeError",
-    "ValueError",
-    "ImportError"
-   ],
-   "sources": [],
-   "trace": [
-    "plot"
-   ],
-   "noeud_ihm": [
-    "esm_node_helpers",
-    "ng_boiler"
-   ],
-   "pages": [
-    "002-thermodynamic_cycles/ng_boiler_efficiency.rst",
-    "013-simulation-temporelle/signaux_operations.rst",
-    "interface/noeuds.rst"
-   ]
-  },
-  "ThermodynamicCycles.Combustion.SolidFuel_Boiler_Efficiency_EN1295X.SolidFuel_Boiler_Efficiency": {
-   "module": "ThermodynamicCycles.Combustion.SolidFuel_Boiler_Efficiency_EN1295X",
-   "classe": "SolidFuel_Boiler_Efficiency",
-   "import": "from ThermodynamicCycles.Combustion.SolidFuel_Boiler_Efficiency_EN1295X import SolidFuel_Boiler_Efficiency",
-   "appel": "SolidFuel_Boiler_Efficiency()",
-   "objet": "EN12952-15 / EN12953-11 indirect method efficiency of a solid fuel boiler (wood, biomass, coal).",
-   "entrees": [
-    {
-     "nom": "fuel_composition_dry",
-     "defaut": "dict(fuel_composition_dry)",
-     "note": ""
-    },
-    {
-     "nom": "fuel_moisture",
-     "defaut": "fuel_moisture",
-     "note": ""
-    },
-    {
-     "nom": "fuel_LHV_ar",
-     "defaut": "fuel_LHV_ar_kJ_kg",
-     "note": ""
-    },
-    {
-     "nom": "fuel_temperature",
-     "defaut": "fuel_temperature_C",
-     "note": ""
-    },
-    {
-     "nom": "fuel_cp_daf",
-     "defaut": "fuel_cp_daf_kJ_kgK",
-     "note": ""
-    },
-    {
-     "nom": "T_fg",
-     "defaut": "flue_gas_temperature_C",
-     "note": ""
-    },
-    {
-     "nom": "O2_measured",
-     "defaut": "O2_measured",
-     "note": ""
-    },
-    {
-     "nom": "O2_basis",
-     "defaut": "O2_basis",
-     "note": ""
-    },
-    {
-     "nom": "CO_mg_Nm3_dry",
-     "defaut": "CO_mg_Nm3_dry",
-     "note": ""
-    },
-    {
-     "nom": "T_amb",
-     "defaut": "ambient_temperature_C",
-     "note": ""
-    },
-    {
-     "nom": "RH",
-     "defaut": "ambient_RH",
-     "note": ""
-    },
-    {
-     "nom": "P_atm",
-     "defaut": "ambient_pressure_mbar * 100.0",
-     "note": "Pa"
-    },
-    {
-     "nom": "T_air",
-     "defaut": "air_temperature_C if air_temperature_C is not None else ambient_temperature_C",
-     "note": ""
-    },
-    {
-     "nom": "air_streams",
-     "defaut": "air_streams",
-     "note": ""
-    },
-    {
-     "nom": "ash_split",
-     "defaut": "ash_split",
-     "note": ""
-    },
-    {
-     "nom": "ash_unburned",
-     "defaut": "ash_unburned",
-     "note": ""
-    },
-    {
-     "nom": "ash_temperature_C",
-     "defaut": "ash_temperature_C",
-     "note": ""
-    },
-    {
-     "nom": "radiation_constant",
-     "defaut": "radiation_constant",
-     "note": ""
-    },
-    {
-     "nom": "design_useful_heat_kW",
-     "defaut": "design_useful_heat_kW",
-     "note": ""
-    },
-    {
-     "nom": "useful_heat_kW",
-     "defaut": "useful_heat_kW",
-     "note": ""
-    },
-    {
-     "nom": "blowdown_heat_kW",
-     "defaut": "blowdown_heat_kW",
-     "note": ""
-    },
-    {
-     "nom": "fuel_flow_kg_h",
-     "defaut": "fuel_flow_kg_h",
-     "note": ""
-    },
-    {
-     "nom": "electrical_credit",
-     "defaut": "electrical_credit_kW",
-     "note": ""
-    },
-    {
-     "nom": "other_heat_credit",
-     "defaut": "other_heat_credit_kW",
-     "note": ""
-    },
-    {
-     "nom": "T_ref",
-     "defaut": "T_ref",
-     "note": ""
-    },
-    {
-     "nom": "Inlet",
-     "defaut": "FluidPort()",
-     "note": ""
-    },
-    {
-     "nom": "Outlet",
-     "defaut": "FluidPort()",
-     "note": ""
-    },
-    {
-     "nom": "To",
-     "defaut": "None",
-     "note": "Target outlet water temperature (°C)"
-    },
-    {
-     "nom": "FG_Outlet",
-     "defaut": "HumidGasMixturePort()",
-     "note": ""
-    }
-   ],
-   "sorties": [],
-   "sorties_df": [],
-   "refus": [
-    "ValueError",
-    "ImportError"
-   ],
-   "sources": [
-    "ashrae_fundamentals_2021"
-   ],
-   "trace": [
-    "plot"
-   ],
-   "noeud_ihm": [],
-   "pages": []
   },
   "ThermodynamicCycles.Compressor.Compressor.Object": {
    "module": "ThermodynamicCycles.Compressor.Compressor",
@@ -4329,12 +5231,16 @@
    ],
    "sources": [],
    "trace": [],
-   "noeud_ihm": [],
+   "noeud_ihm": [
+    "ahri540_compressor",
+    "recip_compressor_winandy"
+   ],
    "pages": [
     "002-thermodynamic_cycles/chiller.rst",
     "002-thermodynamic_cycles/compressor.rst",
     "002-thermodynamic_cycles/exergie.rst",
     "002-thermodynamic_cycles/outils_diagrammes.rst",
+    "006-pinch_analysis/limites.rst",
     "api.rst",
     "interface/noeuds.rst",
     "ports_connexions.rst",
@@ -4462,10 +5368,162 @@
    ],
    "sources": [],
    "trace": [],
-   "noeud_ihm": [],
+   "noeud_ihm": [
+    "ahri540_compressor",
+    "recip_compressor_winandy"
+   ],
    "pages": [
     "002-thermodynamic_cycles/compressor.rst",
     "interface/noeuds.rst"
+   ]
+  },
+  "ThermodynamicCycles.Compressor.ReciprocatingCompressorWinandy.Object": {
+   "module": "ThermodynamicCycles.Compressor.ReciprocatingCompressorWinandy",
+   "classe": "Object",
+   "import": "from ThermodynamicCycles.Compressor import ReciprocatingCompressorWinandy",
+   "appel": "ReciprocatingCompressorWinandy.Object()",
+   "objet": "Compresseur a pistons semi-empirique de Winandy (debit, puissance et temperature de refoulement a toute charge).",
+   "entrees": [
+    {
+     "nom": "Inlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "Outlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "P_out",
+     "defaut": "None",
+     "note": "Pa"
+    },
+    {
+     "nom": "N",
+     "defaut": "None",
+     "note": "tr/s"
+    },
+    {
+     "nom": "T_amb",
+     "defaut": "None",
+     "note": "K"
+    },
+    {
+     "nom": "Vs",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "Cf",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "delta_su",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "AU_su",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "AU_ex",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "AU_amb",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "W_loss0",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "alpha",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "N0",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "dPex_a",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "dPex_b",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "M_ref",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "M",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "W_in",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "W_loss",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "T_wall",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "Q_amb",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "dP_su",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "dP_ex",
+     "defaut": "None",
+     "note": ""
+    }
+   ],
+   "sorties": [
+    "W_sh",
+    "T_out",
+    "status",
+    "residual"
+   ],
+   "sorties_df": [],
+   "refus": [
+    "WinandyCompressorError"
+   ],
+   "sources": [
+    "winandy_2002"
+   ],
+   "trace": [],
+   "noeud_ihm": [
+    "recip_compressor_winandy"
+   ],
+   "pages": [
+    "002-thermodynamic_cycles/compressor.rst"
    ]
   },
   "ThermodynamicCycles.Compressor.VolumetricCompressor.Object": {
@@ -4552,10 +5610,88 @@
    ],
    "sources": [],
    "trace": [],
-   "noeud_ihm": [],
+   "noeud_ihm": [
+    "ahri540_compressor",
+    "recip_compressor_winandy"
+   ],
    "pages": [
     "002-thermodynamic_cycles/compressor.rst",
     "interface/noeuds.rst"
+   ]
+  },
+  "ThermodynamicCycles.Compressor.ahri540.Object": {
+   "module": "ThermodynamicCycles.Compressor.ahri540",
+   "classe": "Object",
+   "import": "from ThermodynamicCycles.Compressor import ahri540",
+   "appel": "ahri540.Object()",
+   "objet": "Compresseur à cartes AHRI 540 (voir la docstring du module).",
+   "entrees": [
+    {
+     "nom": "Inlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "Outlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "P_out",
+     "defaut": "None",
+     "note": "Pa, refoulement"
+    },
+    {
+     "nom": "C_mass",
+     "defaut": "None",
+     "note": "10 coefficients, débit en kg/s, t en °C"
+    },
+    {
+     "nom": "C_power",
+     "defaut": "None",
+     "note": "10 coefficients, puissance en W, t en °C"
+    },
+    {
+     "nom": "rated_superheat_K",
+     "defaut": "None",
+     "note": "surchauffe des cartes (Tableau 1 : 11 K)"
+    },
+    {
+     "nom": "Fv",
+     "defaut": "1.0",
+     "note": "annexe D : 1 = approximation de la norme"
+    },
+    {
+     "nom": "f_loss",
+     "defaut": "0.0",
+     "note": "part de W perdue vers l'ambiance"
+    },
+    {
+     "nom": "check_envelope",
+     "defaut": "True",
+     "note": ""
+    }
+   ],
+   "sorties": [
+    "tS_C",
+    "tD_C",
+    "mass_flow",
+    "W_elec",
+    "mass_flow_rated",
+    "region"
+   ],
+   "sorties_df": [],
+   "refus": [
+    "ValueError"
+   ],
+   "sources": [],
+   "trace": [],
+   "noeud_ihm": [
+    "ahri540_compressor"
+   ],
+   "pages": [
+    "002-thermodynamic_cycles/compressor.rst",
+    "api.rst"
    ]
   },
   "ThermodynamicCycles.Condenser.Condenser.Object": {
@@ -4827,6 +5963,62 @@
     "002-thermodynamic_cycles/chiller.rst",
     "002-thermodynamic_cycles/echangeurs.rst",
     "interface/noeuds.rst"
+   ]
+  },
+  "ThermodynamicCycles.Desuperheater.SteamLetdownStation.Object": {
+   "module": "ThermodynamicCycles.Desuperheater.SteamLetdownStation",
+   "classe": "Object",
+   "import": "from ThermodynamicCycles.Desuperheater import SteamLetdownStation",
+   "appel": "SteamLetdownStation.Object()",
+   "objet": "Station de detente vapeur, avec ou sans desurchauffe par injection d'eau.",
+   "entrees": [
+    {
+     "nom": "Inlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "Water_Inlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "Outlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "P_out",
+     "defaut": "None",
+     "note": "Pa (sans defaut)"
+    },
+    {
+     "nom": "T_out_K",
+     "defaut": "None",
+     "note": "K ; None -> detente seule"
+    }
+   ],
+   "sorties": [
+    "m_spray",
+    "h_after_valve",
+    "T_after_valve_K",
+    "T_out",
+    "valve",
+    "mixer"
+   ],
+   "sorties_df": [],
+   "refus": [
+    "LetdownError"
+   ],
+   "sources": [
+    "varbanov_2004"
+   ],
+   "trace": [],
+   "noeud_ihm": [
+    "steam_letdown_station"
+   ],
+   "pages": [
+    "002-thermodynamic_cycles/turbine.rst"
    ]
   },
   "ThermodynamicCycles.DirectionalControl.DCV_3_2.Object": {
@@ -5739,7 +6931,9 @@
     "Tb_degC",
     "Tc_degC"
    ],
-   "refus": [],
+   "refus": [
+    "ValueError"
+   ],
    "sources": [],
    "trace": [],
    "noeud_ihm": [
@@ -5914,6 +7108,133 @@
     "interface/noeuds.rst"
    ]
   },
+  "ThermodynamicCycles.FlashTank.FlashTankDynamique.Object": {
+   "module": "ThermodynamicCycles.FlashTank.FlashTankDynamique",
+   "classe": "Object",
+   "import": "from ThermodynamicCycles.FlashTank import FlashTankDynamique",
+   "appel": "FlashTankDynamique.Object()",
+   "objet": "Ballon rigide a etats internes (masse M, energie interne U).",
+   "entrees": [
+    {
+     "nom": "Inlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "Outlet",
+     "defaut": "FluidPort()",
+     "note": "soutirage HAUT (vapeur / gaz)"
+    },
+    {
+     "nom": "Drain",
+     "defaut": "FluidPort()",
+     "note": "soutirage BAS (liquide : purge), debit impose"
+    },
+    {
+     "nom": "Chaleur",
+     "defaut": "None",
+     "note": "puissance thermique recue (W), None = 0"
+    },
+    {
+     "nom": "UA_paroi",
+     "defaut": "None",
+     "note": "W/K ; None = paroi adiabatique"
+    },
+    {
+     "nom": "T_amb",
+     "defaut": "None",
+     "note": "K"
+    },
+    {
+     "nom": "humid_air",
+     "defaut": "False",
+     "note": ""
+    },
+    {
+     "nom": "RH0",
+     "defaut": "None",
+     "note": "humidite relative initiale (0-1)"
+    },
+    {
+     "nom": "V",
+     "defaut": "None",
+     "note": "volume interne (m3)"
+    },
+    {
+     "nom": "fluid",
+     "defaut": "None",
+     "note": "fluide du contenu ('Water', ...)"
+    },
+    {
+     "nom": "dt",
+     "defaut": "None",
+     "note": "pas de temps (s)"
+    },
+    {
+     "nom": "P0",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "T0",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "x0",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "x",
+     "defaut": "None",
+     "note": "titre massique (None si monophasique)"
+    },
+    {
+     "nom": "rho",
+     "defaut": "None",
+     "note": "kg/m3"
+    },
+    {
+     "nom": "u",
+     "defaut": "None",
+     "note": "J/kg"
+    }
+   ],
+   "sorties": [
+    "Ma",
+    "Mw",
+    "M_liquide",
+    "M0",
+    "U0",
+    "M",
+    "U",
+    "P",
+    "T",
+    "niveau",
+    "dM",
+    "dU",
+    "mdot_in",
+    "mdot_out",
+    "Q_W",
+    "bilan_energie_W",
+    "dPdt"
+   ],
+   "sorties_df": [],
+   "refus": [
+    "ValueError",
+    "EtatHorsDomaineError"
+   ],
+   "sources": [],
+   "trace": [],
+   "noeud_ihm": [
+    "buffer_tank_dyn"
+   ],
+   "pages": [
+    "002-thermodynamic_cycles/melangeur_flash_stockage.rst",
+    "api.rst"
+   ]
+  },
   "ThermodynamicCycles.FlashTank.MulticomponentFlash.Object": {
    "module": "ThermodynamicCycles.FlashTank.MulticomponentFlash",
    "classe": "Object",
@@ -5967,6 +7288,11 @@
      "note": "Pa, pour l'EoS"
     },
     {
+     "nom": "stability_check",
+     "defaut": "False",
+     "note": ""
+    },
+    {
      "nom": "psi",
      "defaut": "None",
      "note": "taux de vaporisation MOLAIRE V/F"
@@ -5983,6 +7309,7 @@
     }
    ],
    "sorties": [
+    "stability_result",
     "V_mol",
     "L_mol",
     "K_effectifs",
@@ -5990,7 +7317,8 @@
    ],
    "sorties_df": [],
    "refus": [
-    "ValueError"
+    "ValueError",
+    "SinglePhaseError"
    ],
    "sources": [],
    "trace": [],
@@ -6878,7 +8206,7 @@
     {
      "nom": "Syngas_Outlet",
      "defaut": "FluidPort(fluid='air')",
-     "note": ""
+     "note": "remplace par une composition au calcul"
     },
     {
      "nom": "C_atoms",
@@ -6992,12 +8320,65 @@
     "interface/noeuds.rst"
    ]
   },
+  "ThermodynamicCycles.GibbsReactor.GibbsReactor.Object": {
+   "module": "ThermodynamicCycles.GibbsReactor.GibbsReactor",
+   "classe": "Object",
+   "import": "from ThermodynamicCycles.GibbsReactor import GibbsReactor",
+   "appel": "GibbsReactor.Object()",
+   "objet": "Reacteur d'equilibre chimique par minimisation de l'energie de Gibbs.",
+   "entrees": [
+    {
+     "nom": "Inlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "Outlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "gas",
+     "defaut": "solution",
+     "note": ""
+    },
+    {
+     "nom": "mode",
+     "defaut": "None",
+     "note": "'TP' ou 'HP' (sans defaut)"
+    },
+    {
+     "nom": "T_out_K",
+     "defaut": "None",
+     "note": "requis en mode TP"
+    }
+   ],
+   "sorties": [
+    "Q_W",
+    "T_eq_K",
+    "composition_out",
+    "element_balance_error"
+   ],
+   "sorties_df": [],
+   "refus": [
+    "ImportError",
+    "GibbsReactorError"
+   ],
+   "sources": [
+    "white_johnson_dantzig_1958"
+   ],
+   "trace": [],
+   "noeud_ihm": [
+    "gibbs_reactor"
+   ],
+   "pages": []
+  },
   "ThermodynamicCycles.HEX.AirCoolerDesignHEX.Object": {
    "module": "ThermodynamicCycles.HEX.AirCoolerDesignHEX",
    "classe": "Object",
    "import": "from ThermodynamicCycles.HEX import AirCoolerDesignHEX",
    "appel": "AirCoolerDesignHEX.Object()",
-   "objet": "",
+   "objet": "Aéroréfrigérant sec : dimensionnement des baies (Feidt, BE 8 940, §3.3).",
    "entrees": [
     {
      "nom": "Air_Inlet",
@@ -7080,6 +8461,26 @@
      "note": ""
     },
     {
+     "nom": "Cp_fluid_override",
+     "defaut": "None",
+     "note": "J/kg.K (Feidt, tableau 7 : 2 302)"
+    },
+    {
+     "nom": "Cp_air_override",
+     "defaut": "None",
+     "note": "J/kg.K a 20 C (Feidt, eq. 17 : 1 000)"
+    },
+    {
+     "nom": "rho_air_override",
+     "defaut": "None",
+     "note": "kg/m3 a 20 C, 1 atm (Feidt : 1,201)"
+    },
+    {
+     "nom": "airflow_reference_degC",
+     "defaut": "None",
+     "note": ""
+    },
+    {
      "nom": "S_vent",
      "defaut": "None",
      "note": ""
@@ -7155,13 +8556,163 @@
    "sources": [],
    "trace": [],
    "noeud_ihm": [
-    "discretized_hex",
-    "dtlm_hex",
-    "evapocondenser"
+    "air_cooler_design"
    ],
    "pages": [
     "002-thermodynamic_cycles/aerorefrigerant.rst",
     "002-thermodynamic_cycles/echangeurs.rst"
+   ]
+  },
+  "ThermodynamicCycles.HEX.SegmentedTubeEvaporator.Object": {
+   "module": "ThermodynamicCycles.HEX.SegmentedTubeEvaporator",
+   "classe": "Object",
+   "import": "from ThermodynamicCycles.HEX import SegmentedTubeEvaporator",
+   "appel": "SegmentedTubeEvaporator.Object()",
+   "objet": "Évaporateur à tubes DIMENSIONNÉ par segments : coefficient local d'ébullition le long du tube, fluide secondaire à contre-courant.",
+   "entrees": [
+    {
+     "nom": "Refrigerant_Inlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "Refrigerant_Outlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "Secondary_Inlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "Secondary_Outlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "d_i",
+     "defaut": "None",
+     "note": "m"
+    },
+    {
+     "nom": "d_o",
+     "defaut": "None",
+     "note": "m"
+    },
+    {
+     "nom": "L",
+     "defaut": "None",
+     "note": "m"
+    },
+    {
+     "nom": "n_tubes",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "lambda_wall",
+     "defaut": "None",
+     "note": "W/m.K"
+    },
+    {
+     "nom": "h_o",
+     "defaut": "None",
+     "note": "W/m²K, côté secondaire"
+    },
+    {
+     "nom": "correlation",
+     "defaut": "'gungor_winterton'",
+     "note": ""
+    },
+    {
+     "nom": "F_fl",
+     "defaut": "None",
+     "note": "Kandlikar hors Table 4"
+    },
+    {
+     "nom": "horizontal",
+     "defaut": "True",
+     "note": ""
+    },
+    {
+     "nom": "N",
+     "defaut": "20",
+     "note": ""
+    },
+    {
+     "nom": "max_iter",
+     "defaut": "200",
+     "note": ""
+    },
+    {
+     "nom": "tol",
+     "defaut": "0.0001",
+     "note": ""
+    },
+    {
+     "nom": "T_ref_profile_degC",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "T_sec_profile_degC",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "converged",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "residual",
+     "defaut": "None",
+     "note": ""
+    }
+   ],
+   "sorties": [
+    "Q_W",
+    "UA_WK",
+    "h_i_profile",
+    "x_profile",
+    "N_used"
+   ],
+   "sorties_df": [],
+   "refus": [
+    "SegmentedEvaporatorError"
+   ],
+   "sources": [],
+   "trace": [],
+   "noeud_ihm": [
+    "segmented_evaporator"
+   ],
+   "pages": []
+  },
+  "ThermodynamicCycles.HEX.ShellAndTubeDesignHEX.EchangeurCalandreDesignHEX": {
+   "module": "ThermodynamicCycles.HEX.ShellAndTubeDesignHEX",
+   "classe": "EchangeurCalandreDesignHEX",
+   "import": "from ThermodynamicCycles.HEX.ShellAndTubeDesignHEX import EchangeurCalandreDesignHEX",
+   "appel": "EchangeurCalandreDesignHEX()",
+   "objet": "Échangeur tubulaire à calandre, tubes en U, 2 passes — méthode de Kern.",
+   "entrees": [],
+   "sorties": [],
+   "sorties_df": [],
+   "refus": [
+    "ValueError"
+   ],
+   "sources": [],
+   "trace": [],
+   "noeud_ihm": [
+    "discretized_hex",
+    "dtlm_hex",
+    "evapocondenser",
+    "segmented_condenser",
+    "segmented_evaporator",
+    "shell_tube_hex"
+   ],
+   "pages": [
+    "api.rst"
    ]
   },
   "ThermodynamicCycles.HEX.SingleStreamBalanceSetpointHEX.Object": {
@@ -7222,7 +8773,10 @@
    "noeud_ihm": [
     "discretized_hex",
     "dtlm_hex",
-    "evapocondenser"
+    "evapocondenser",
+    "segmented_condenser",
+    "segmented_evaporator",
+    "shell_tube_hex"
    ],
    "pages": [
     "002-thermodynamic_cycles/echangeurs.rst",
@@ -7296,7 +8850,10 @@
    "noeud_ihm": [
     "discretized_hex",
     "dtlm_hex",
-    "evapocondenser"
+    "evapocondenser",
+    "segmented_condenser",
+    "segmented_evaporator",
+    "shell_tube_hex"
    ],
    "pages": [
     "002-thermodynamic_cycles/echangeurs.rst",
@@ -7341,11 +8898,6 @@
      "note": ""
     },
     {
-     "nom": "N",
-     "defaut": "10",
-     "note": ""
-    },
-    {
      "nom": "max_iter",
      "defaut": "200",
      "note": ""
@@ -7354,9 +8906,21 @@
      "nom": "tol",
      "defaut": "0.001",
      "note": ""
+    },
+    {
+     "nom": "U_local",
+     "defaut": "None",
+     "note": "option : U par cellule (voir docstring)"
+    },
+    {
+     "nom": "refine_max",
+     "defaut": "4",
+     "note": "doublements de N tentés si le tir échoue"
     }
    ],
    "sorties": [
+    "N",
+    "N_used",
     "Q_total_W",
     "Q_flow_W",
     "hot_stream",
@@ -7427,16 +8991,6 @@
      "note": ""
     },
     {
-     "nom": "P_drop",
-     "defaut": "0.0",
-     "note": "Pa, side 1"
-    },
-    {
-     "nom": "P_drop_2",
-     "defaut": "0.0",
-     "note": ""
-    },
-    {
      "nom": "arrangement",
      "defaut": "'counterflow'",
      "note": ""
@@ -7459,6 +9013,31 @@
     {
      "nom": "n_segments_ntu",
      "defaut": "40",
+     "note": ""
+    },
+    {
+     "nom": "geometry",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "geometry_side1",
+     "defaut": "'tube'",
+     "note": ""
+    },
+    {
+     "nom": "geometry_max_iter",
+     "defaut": "30",
+     "note": ""
+    },
+    {
+     "nom": "geometry_rtol",
+     "defaut": "1e-09",
+     "note": ""
+    },
+    {
+     "nom": "geometry_pressure_drop",
+     "defaut": "False",
      "note": ""
     },
     {
@@ -7508,8 +9087,12 @@
     }
    ],
    "sorties": [
+    "P_drop",
+    "P_drop_2",
     "UA",
     "UA_eff",
+    "geometry_status",
+    "geometry_residual",
     "Eff_enthalpy",
     "segmented_converged",
     "segmented_residual",
@@ -7538,7 +9121,10 @@
    "noeud_ihm": [
     "discretized_hex",
     "dtlm_hex",
-    "evapocondenser"
+    "evapocondenser",
+    "segmented_condenser",
+    "segmented_evaporator",
+    "shell_tube_hex"
    ],
    "pages": [
     "002-thermodynamic_cycles/echangeurs.rst"
@@ -9420,7 +11006,9 @@
    "noeud_ihm": [
     "manifold"
    ],
-   "pages": []
+   "pages": [
+    "002-thermodynamic_cycles/collecteur_distributeur.rst"
+   ]
   },
   "ThermodynamicCycles.Hydraulic.MovableFlap.Object": {
    "module": "ThermodynamicCycles.Hydraulic.MovableFlap",
@@ -9760,12 +11348,93 @@
     "interface/noeuds.rst"
    ]
   },
+  "ThermodynamicCycles.Hydraulic.SteamTrap.Object": {
+   "module": "ThermodynamicCycles.Hydraulic.SteamTrap",
+   "classe": "Object",
+   "import": "from ThermodynamicCycles.Hydraulic import SteamTrap",
+   "appel": "SteamTrap.Object()",
+   "objet": "Purgeur de vapeur EN LIGNE (modèle de COMPORTEMENT) : sépare le condensat de la vapeur et le rejette vers le retour condensat ; s'il est défaillant ouvert, il laisse aussi fuir de la vapeur vive.",
+   "entrees": [
+    {
+     "nom": "Inlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "Outlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "Drain",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "P_back",
+     "defaut": "None",
+     "note": "Pa, pression du retour condensat"
+    },
+    {
+     "nom": "orifice_diameter",
+     "defaut": "None",
+     "note": "m (nécessaire si fuite)"
+    },
+    {
+     "nom": "state",
+     "defaut": "'ok'",
+     "note": ""
+    },
+    {
+     "nom": "leak_area_fraction",
+     "defaut": "1.0",
+     "note": "'leaking' : part de l'orifice ouverte"
+    },
+    {
+     "nom": "leak_estimate",
+     "defaut": "'high'",
+     "note": "'high' | 'low' (Taplin Tableau 14.1)"
+    },
+    {
+     "nom": "condensate_flow",
+     "defaut": "None",
+     "note": "kg/s"
+    },
+    {
+     "nom": "leak_flow",
+     "defaut": "None",
+     "note": "kg/s de vapeur vive perdue"
+    },
+    {
+     "nom": "x_in",
+     "defaut": "None",
+     "note": ""
+    }
+   ],
+   "sorties": [
+    "mass_flux",
+    "choked"
+   ],
+   "sorties_df": [],
+   "refus": [
+    "SteamTrapError"
+   ],
+   "sources": [],
+   "trace": [],
+   "noeud_ihm": [
+    "steam_trap"
+   ],
+   "pages": [
+    "002-thermodynamic_cycles/raccords_fittings.rst",
+    "api.rst"
+   ]
+  },
   "ThermodynamicCycles.Hydraulic.StraightPipe.Object": {
    "module": "ThermodynamicCycles.Hydraulic.StraightPipe",
    "classe": "Object",
    "import": "from ThermodynamicCycles.Hydraulic import StraightPipe",
    "appel": "StraightPipe.Object()",
-   "objet": "",
+   "objet": "Conduite droite : pertes de charge (liquide, gaz réel par tronçons, vapeur humide par Lockhart-Martinelli), déperditions optionnelles.",
    "entrees": [
     {
      "nom": "Inlet",
@@ -9823,6 +11492,11 @@
      "note": ""
     },
     {
+     "nom": "transport_hold",
+     "defaut": "'forward'",
+     "note": ""
+    },
+    {
      "nom": "delta_H",
      "defaut": "None",
      "note": "Modelica.Units.SI.Height delta_H perte de pression en m"
@@ -9846,6 +11520,91 @@
      "nom": "perimeter",
      "defaut": "None",
      "note": ""
+    },
+    {
+     "nom": "compressible_process",
+     "defaut": "'adiabatic'",
+     "note": ""
+    },
+    {
+     "nom": "two_phase_policy",
+     "defaut": "'lockhart_martinelli'",
+     "note": ""
+    },
+    {
+     "nom": "heat_loss",
+     "defaut": "False",
+     "note": ""
+    },
+    {
+     "nom": "d_o",
+     "defaut": "None",
+     "note": "m, diametre exterieur du tube"
+    },
+    {
+     "nom": "k_pipe",
+     "defaut": "None",
+     "note": "W/m.K"
+    },
+    {
+     "nom": "insulation_thickness",
+     "defaut": "0.0",
+     "note": "m ; 0 = conduite nue"
+    },
+    {
+     "nom": "k_insulation",
+     "defaut": "None",
+     "note": "W/m.K"
+    },
+    {
+     "nom": "h_in",
+     "defaut": "None",
+     "note": "W/m2K ; None = film interieur neglige"
+    },
+    {
+     "nom": "h_out",
+     "defaut": "None",
+     "note": "W/m2K combine ; None = calcule"
+    },
+    {
+     "nom": "emissivity",
+     "defaut": "0.9",
+     "note": "si h_out est None"
+    },
+    {
+     "nom": "T_amb_C",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "RH_amb",
+     "defaut": "40.0",
+     "note": ""
+    },
+    {
+     "nom": "n_segments",
+     "defaut": "20",
+     "note": ""
+    },
+    {
+     "nom": "with_pressure_drop",
+     "defaut": "True",
+     "note": ""
+    },
+    {
+     "nom": "pressure_drop_mode",
+     "defaut": "'global'",
+     "note": ""
+    },
+    {
+     "nom": "Q_loss_W",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "q_loss_W_m",
+     "defaut": "None",
+     "note": ""
     }
    ],
    "sorties": [
@@ -9862,7 +11621,17 @@
     "A",
     "V",
     "Re",
-    "h"
+    "h",
+    "fluid_regime",
+    "quality",
+    "quality_out",
+    "flow_method",
+    "mach_out",
+    "delta_P_incompressible",
+    "regime_citations",
+    "condensate_flow",
+    "T_surface_C",
+    "profile"
    ],
    "sorties_df": [
     "Timestamp",
@@ -9879,6 +11648,8 @@
     "Outlet.P(Pa)"
    ],
    "refus": [
+    "HeatLossLineError",
+    "FluidRegimeError",
     "ValueError"
    ],
    "sources": [],
@@ -10127,11 +11898,13 @@
     }
    ],
    "sorties": [
+    "fluid_regime",
     "delta_P",
     "q"
    ],
    "sorties_df": [],
    "refus": [
+    "FluidRegimeError",
     "ValueError"
    ],
    "sources": [],
@@ -10347,52 +12120,61 @@
    "classe": "Object",
    "import": "from ThermodynamicCycles.MVR import MVR",
    "appel": "MVR.Object()",
-   "objet": "MVR -- recompression mecanique de vapeur (Mechanical Vapor Compression/Recompression).",
+   "objet": "MVR -- recompression mecanique de vapeur, composee de sous-modeles existants.",
    "entrees": [
     {
+     "nom": "COMP",
+     "defaut": "Compressor.Object()",
+     "note": ""
+    },
+    {
+     "nom": "COND",
+     "defaut": "Condenser.Object()",
+     "note": ""
+    },
+    {
      "nom": "Inlet",
-     "defaut": "FluidPort(fluid='water')",
-     "note": "vapeur saturee a l'aspiration"
+     "defaut": "self.COMP.Inlet",
+     "note": "vapeur a recomprimer"
     },
     {
      "nom": "Outlet",
-     "defaut": "FluidPort(fluid='water')",
-     "note": "vapeur recomprimee (source chaude)"
+     "defaut": "self.COMP.Outlet",
+     "note": "vapeur recompressee"
     },
     {
      "nom": "mdot_vapor",
      "defaut": "None",
-     "note": "kg/s de vapeur a recomprimer"
+     "note": "kg/s (facultatif si Inlet porte un etat)"
     },
     {
      "nom": "P_evap_bar",
      "defaut": "1.0",
-     "note": "pression a l'aspiration (evaporateur)"
+     "note": ""
     },
     {
      "nom": "dT_lift_degC",
      "defaut": "5.5",
-     "note": "elevation de la temperature de saturation visee"
+     "note": ""
     },
     {
      "nom": "eta_is",
      "defaut": "0.75",
-     "note": "rendement isentropique du compresseur"
+     "note": ""
     },
     {
-     "nom": "fluid",
-     "defaut": "'water'",
-     "note": ""
+     "nom": "subcooling",
+     "defaut": "0.0",
+     "note": "sous-refroidissement du condenseur (K)"
+    },
+    {
+     "nom": "eta_poly",
+     "defaut": "None",
+     "note": "rendement polytropique (prioritaire)"
     }
    ],
    "sorties": [
-    "P_discharge_bar",
-    "T_suction_degC",
-    "dh_comp_kJ_kg",
-    "Lv_discharge_kJ_kg",
-    "W_comp_kW",
-    "ratio_h23_h45",
-    "W_specific_kWh_per_t"
+    "fluid"
    ],
    "sorties_df": [
     "Timestamp",
@@ -10470,7 +12252,9 @@
    ],
    "sources": [],
    "trace": [],
-   "noeud_ihm": [],
+   "noeud_ihm": [
+    "mixer"
+   ],
    "pages": [
     "002-thermodynamic_cycles/melangeur_flash_stockage.rst"
    ]
@@ -10946,7 +12730,7 @@
     {
      "nom": "Syngas_Outlet",
      "defaut": "FluidPort(fluid='hydrogen')",
-     "note": ""
+     "note": "remplace par une composition au calcul"
     },
     {
      "nom": "mdot_CH4",
@@ -10982,6 +12766,16 @@
      "nom": "use_wgs_equilibrium",
      "defaut": "False",
      "note": "si True, X_wgs calcule depuis l'equilibre a T"
+    },
+    {
+     "nom": "wgs_method",
+     "defaut": "'legacy'",
+     "note": ""
+    },
+    {
+     "nom": "wgs_Kp_method",
+     "defaut": "'correlation'",
+     "note": ""
     }
    ],
    "sorties": [
@@ -11217,6 +13011,11 @@
      "nom": "E_arr",
      "defaut": "None",
      "note": "energie d'activation (J/mol)"
+    },
+    {
+     "nom": "P_permeate_Pa",
+     "defaut": "None",
+     "note": "pression du permeat ; None -> Feed_Inlet.P"
     }
    ],
    "sorties": [
@@ -11442,6 +13241,88 @@
    "trace": [],
    "noeud_ihm": [
     "signal_adaptive_pid"
+   ],
+   "pages": []
+  },
+  "ThermodynamicCycles.Signals.OnOffController.Object": {
+   "module": "ThermodynamicCycles.Signals.OnOffController",
+   "classe": "Object",
+   "import": "from ThermodynamicCycles.Signals import OnOffController",
+   "appel": "OnOffController.Object()",
+   "objet": "Régulateur TOUT-OU-RIEN à hystérésis (relais bistable), générique.",
+   "entrees": [
+    {
+     "nom": "on_threshold",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "off_threshold",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "reverse_action",
+     "defaut": "True",
+     "note": "True : marche sous le seuil bas"
+    },
+    {
+     "nom": "output_on",
+     "defaut": "1.0",
+     "note": ""
+    },
+    {
+     "nom": "output_off",
+     "defaut": "0.0",
+     "note": ""
+    },
+    {
+     "nom": "measurement",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "idle_time_s",
+     "defaut": "None",
+     "note": "None : arrêt/démarrage pur"
+    },
+    {
+     "nom": "idle_power_fraction",
+     "defaut": "None",
+     "note": "donnée (Atlas Copco p. 56 : 0,15-0,30 à vis)"
+    },
+    {
+     "nom": "full_load_power_W",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "idle_since_s",
+     "defaut": "None",
+     "note": ""
+    }
+   ],
+   "sorties": [
+    "is_on",
+    "state",
+    "motor_starts",
+    "load_time_s",
+    "idle_time_total_s",
+    "energy_J",
+    "power_fraction",
+    "starts",
+    "run_time_s",
+    "_t_prev",
+    "output"
+   ],
+   "sorties_df": [],
+   "refus": [
+    "OnOffConfigError"
+   ],
+   "sources": [],
+   "trace": [],
+   "noeud_ihm": [
+    "signal_onoff"
    ],
    "pages": []
   },
@@ -11815,6 +13696,7 @@
     "002-thermodynamic_cycles/combustion_moteurs.rst",
     "002-thermodynamic_cycles/compressor.rst",
     "002-thermodynamic_cycles/condenseur_evaporateur.rst",
+    "002-thermodynamic_cycles/echangeur_calandre.rst",
     "002-thermodynamic_cycles/exergie.rst",
     "002-thermodynamic_cycles/fluid_source.rst",
     "002-thermodynamic_cycles/geothermie_solaire.rst",
@@ -11851,6 +13733,7 @@
     "005-aeraulic/registre_iris.rst",
     "005-aeraulic/registre_lames.rst",
     "005-aeraulic/te_aeraulique.rst",
+    "006-pinch_analysis/limites.rst",
     "api.rst",
     "contributing.rst",
     "interface/noeuds.rst",
@@ -12193,6 +14076,158 @@
     "interface/noeuds.rst"
    ]
   },
+  "ThermodynamicCycles.Turbine.ScrollExpanderLemort.Object": {
+   "module": "ThermodynamicCycles.Turbine.ScrollExpanderLemort",
+   "classe": "Object",
+   "import": "from ThermodynamicCycles.Turbine import ScrollExpanderLemort",
+   "appel": "ScrollExpanderLemort.Object()",
+   "objet": "Detendeur spiro (scroll) semi-empirique de Lemort, pour cycles de Rankine organiques (ORC) : debit, puissance a l'arbre et temperature d'echappement.",
+   "entrees": [
+    {
+     "nom": "Inlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "Outlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "M",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "M_leak",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "W_in",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "W_loss",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "T_wall",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "Q_amb",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "P_su1",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "P_ad",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "T_out",
+     "defaut": "None",
+     "note": ""
+    }
+   ],
+   "sorties": [
+    "W_sh",
+    "epsilon_s",
+    "filling_factor",
+    "status",
+    "residual"
+   ],
+   "sorties_df": [],
+   "refus": [
+    "ScrollExpanderError"
+   ],
+   "sources": [
+    "lemort_2009"
+   ],
+   "trace": [],
+   "noeud_ihm": [
+    "scroll_expander_lemort"
+   ],
+   "pages": []
+  },
+  "ThermodynamicCycles.Turbine.SteamTurbineWillans.Object": {
+   "module": "ThermodynamicCycles.Turbine.SteamTurbineWillans",
+   "classe": "Object",
+   "import": "from ThermodynamicCycles.Turbine import SteamTurbineWillans",
+   "appel": "SteamTurbineWillans.Object()",
+   "objet": "Turbine a vapeur a charge partielle, modele « hardware » de la droite de Willans.",
+   "entrees": [
+    {
+     "nom": "Inlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "Outlet",
+     "defaut": "FluidPort()",
+     "note": ""
+    },
+    {
+     "nom": "P_out",
+     "defaut": "None",
+     "note": "Pa"
+    },
+    {
+     "nom": "m_max",
+     "defaut": "None",
+     "note": "kg/s"
+    },
+    {
+     "nom": "A_MW",
+     "defaut": "0.0",
+     "note": "article : A = 0 pour une turbine existante (p. 565)"
+    },
+    {
+     "nom": "B",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "L",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "eta_machine",
+     "defaut": "None",
+     "note": ""
+    }
+   ],
+   "sorties": [
+    "dh_is",
+    "W_max",
+    "W_int",
+    "n",
+    "W",
+    "load"
+   ],
+   "sorties_df": [],
+   "refus": [
+    "SteamTurbineError"
+   ],
+   "sources": [
+    "varbanov_2004"
+   ],
+   "trace": [],
+   "noeud_ihm": [
+    "steam_turbine_willans"
+   ],
+   "pages": []
+  },
   "ThermodynamicCycles.Turbine.Turbine.Object": {
    "module": "ThermodynamicCycles.Turbine.Turbine",
    "classe": "Object",
@@ -12418,7 +14453,7 @@
     {
      "nom": "Return_Port",
      "defaut": "FluidPort(fluid='Water')",
-     "note": "Port retour échangeur"
+     "note": ""
     },
     {
      "nom": "mounting",
@@ -12482,7 +14517,9 @@
     "_propagating"
    ],
    "sorties_df": [],
-   "refus": [],
+   "refus": [
+    "ValueError"
+   ],
    "sources": [],
    "trace": [
     "network_plot_kwargs"

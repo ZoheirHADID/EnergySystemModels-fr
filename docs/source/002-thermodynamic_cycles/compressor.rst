@@ -749,3 +749,279 @@ Validation (ANSI/AHRI 540-2015, annexe F)
 
    Source : **Çengel & Boles, *Thermodynamics: An Engineering Approach*,** ch.7 (compresseurs) ; **Moran & Shapiro 2003**, § 6.11.
 
+.. _compresseur_winandy:
+
+Compresseur à pistons de Winandy (rendement à charge partielle)
+---------------------------------------------------------------
+
+**Module documenté :** ``ThermodynamicCycles.Compressor.ReciprocatingCompressorWinandy``.
+Justification de la source, vérifiée sur Crossref le 2026-12-06 /
+``10.2172/1149225`` (Ruch, Ludwig & Maurer, *Balancing Hydronic Systems in
+Multifamily Buildings*, NREL, 2014) : cet article porte la référence
+``winandy_2002`` (E. Winandy, C. Saavedra O., J. Lebrun, *Simplified modelling of
+an open-type reciprocating compressor*, Int. J. Therm. Sci. 41 (2002) 183-192),
+qui est la source primaire du modèle.
+
+**Rôle.** ``Compressor`` suppose un rendement isentropique **imposé**. Un
+compresseur réel ne se comporte pas ainsi : son débit et sa puissance dépendent
+de la pression de refoulement, de la vitesse et de l'échange thermique avec la
+paroi. ``ReciprocatingCompressorWinandy`` modélise ces couplages, avec
+**seulement des grandeurs physiques de la machine** — pas de courbe de
+constructeur à saisir.
+
+**Pourquoi ce modèle, et pas ``Compressor``.** Un cycle de réfrigération ou une
+PAC doit pouvoir être évalué **à charge partielle** : c'est là que le rendement
+réel se dégrade, et un rendement isentropique constant ne le voit pas. Le modèle
+semi-empirique de Winandy est construit pour cela.
+
+**Équations réelles** (Winandy, Saavedra O. & Lebrun 2002, § 4 p. 188-189) :
+
+* **laminage à l'aspiration** (éq. 5-6) — perte de charge locale dans la lumière
+  d'aspiration, :math:`M = \frac{\pi d^2}{4}\sqrt{2\,\Delta P\,\rho_{su}}`, avec
+  :math:`d = \delta_{su}\,V_s^{1/3}` ;
+* **réchauffement de l'aspiration** (éq. 8-10) — le gaz entre en contact avec une
+  paroi fictive isotherme :math:`t_w`, d'où
+  :math:`T_{su2} = T_{su1} + (1 - e^{-AU_{su}/(M c_p)})(t_w - T_{su1})` ;
+* **ré-expansion de l'espace mort** (éq. 12-13) — le volume réellement aspiré est
+  réduit par le gaz piégé ;
+* **compression isentropique** (éq. 14) jusqu'à :math:`P_{out} + \Delta P_{ex}`,
+  puis refroidissement vers la paroi et détente isenthalpique ;
+* **bilan de paroi** (éq. 7, 11) — la puissance perdue chauffe la paroi, qui
+  réchauffe l'aspiration et cède le reste à l'ambiance ;
+* **puissance à l'arbre** (éq. 15-17) —
+  :math:`W_{sh} = W_{in} + \alpha W_{in} + W_{loss,0}(N/N_0)^2`.
+
+Deux inconnues sont résolues simultanément : le **débit** :math:`M` et la
+**température de paroi** :math:`t_w`. Le statut de convergence est **mesuré** et
+les résidus sont publiés — jamais un « convergé » en dur.
+
+**Paramètres identifiés** par l'article (p. 189-190, compresseur ouvert
+2 cylindres au R-12) : ``PARAMETRES_WINANDY_2002``. Ce sont des **données de
+machine** : aucune valeur par défaut n'est posée hors de ce jeu.
+
+.. list-table:: Les onze données de la machine
+   :header-rows: 1
+   :widths: 16 20 64
+
+   * - Nom
+     - Valeur (R-12)
+     - Sens physique
+   * - ``Vs``
+     - 710 cm³
+     - cylindrée balayée par tour
+   * - ``Cf``
+     - 4 %
+     - volume mort relatif
+   * - ``delta_su``
+     - 0,14
+     - rapport de la lumière d'aspiration à la racine cubique de la cylindrée
+   * - ``dPex_a`` / ``dPex_b``
+     - 1 bar / 0,3 bar
+     - perte de charge au refoulement, fixe puis quadratique en débit
+   * - ``AU_su`` / ``AU_ex``
+     - 10 / 13 W/K
+     - conductance aspiration ↔ paroi, refoulement ↔ paroi
+   * - ``AU_amb``
+     - 12 W/K
+     - conductance paroi ↔ ambiance
+   * - ``W_loss0``
+     - 200 W
+     - pertes mécaniques à :math:`N_0`
+   * - ``alpha``
+     - 0,4
+     - part des pertes proportionnelles au travail indiqué
+   * - ``N0``
+     - 10 s⁻¹
+     - vitesse de référence des pertes mécaniques
+   * - ``M_ref``
+     - 0,2 kg/s
+     - débit de référence du terme quadratique de :math:`\Delta P_{ex}`
+
+Exemple
+~~~~~~~
+
+Compresseur au **R-12**, aspiration à 1,5 bar et −5 °C, refoulement à 10 bar,
+25 tr/s, ambiance à 25 °C :
+
+.. code-block:: python
+
+   from ThermodynamicCycles.Compressor import ReciprocatingCompressorWinandy as W
+   from ThermodynamicCycles.FluidPort.FluidPort import ThermoPropsSI
+
+   c = W.Object()
+   c.set_parameters(**W.PARAMETRES_WINANDY_2002)   # jeu identifié par l'article
+
+   c.Inlet.fluid = "R12"
+   c.Inlet.P = 1.5e5                                 # 1,5 bar
+   c.Inlet.h = ThermoPropsSI("H", "P", c.Inlet.P, "T", 268.15, "R12")
+   c.P_out = 10e5                                    # 10 bar
+   c.N = 25.0                                        # tr/s
+   c.T_amb = 298.15                                  # 25 degC
+   c.calculate()
+
+   print(c.status, c.residual)
+   print(round(c.M, 5), round(c.W_sh, 1), round(c.T_out - 273.15, 2))
+
+Sortie réelle :
+
+.. code-block:: text
+
+   converged 8.516476881365816e-15
+   0.08148 6771.6 110.86
+
+**Lecture.** Le débit vaut **81,5 g/s** et la puissance à l'arbre **6 771,6 W**,
+pour un refoulement à **110,86 °C**. Le résidu de **8,5 × 10⁻¹⁵** montre que le
+système à deux inconnues est résolu à la précision machine. La température de
+paroi monte à **131,9 °C** : c'est elle qui réchauffe l'aspiration et qui explique
+pourquoi un compresseur réel rend moins qu'un compresseur isentropique — le gaz
+n'entre pas à la température de la source froide.
+
+Les autres grandeurs publiées : ``W_in`` (travail indiqué, 3 944,0 W),
+``W_loss`` (pertes mécaniques, 2 827,6 W), ``dP_su`` (perte à l'aspiration,
+26 082 Pa), ``dP_ex`` (perte au refoulement, 149 788 Pa) et ``Q_amb`` (chaleur
+cédée à l'ambiance, 1 282,7 W).
+
+**Refus nommés** (jamais un chiffre faux) : un paramètre non spécifié est nommé
+dans le message, un état d'aspiration absent est refusé, et ``P_out`` inférieur à
+la pression d'aspiration est refusé.
+
+Paramètres à personnaliser
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Le jeu ``PARAMETRES_WINANDY_2002`` décrit **un** compresseur. Pour un autre
+appareil, remplacer les valeurs par celles du constructeur ; les plages ci-dessous
+sont celles d'un compresseur à pistons ouvert.
+
+.. list-table:: Plages d'emploi
+   :header-rows: 1
+   :widths: 18 18 64
+
+   * - Paramètre
+     - Plage usuelle
+     - Ce qu'il change
+   * - ``Vs``
+     - 0,1 à 2 L
+     - proportionnel au débit ; doubler la cylindrée double le débit à même vitesse
+   * - ``Cf``
+     - 2 à 8 %
+     - un volume mort plus grand réduit le débit utile et abaisse le taux de
+       compression admissible
+   * - ``alpha``
+     - 0,2 à 0,6
+     - part des pertes qui suit le travail indiqué ; c'est le levier principal du
+       rendement à charge partielle
+   * - ``AU_su`` / ``AU_ex``
+     - 5 à 20 W/K
+     - plus la conductance est faible, moins le gaz est réchauffé : le débit monte
+       et la température de refoulement baisse
+   * - ``N``
+     - 10 à 38 tr/s
+     - entre par les pertes : :math:`W_{loss,0}(N/N_0)^2` ; **la borne haute n'est
+       pas arbitraire**, voir la variante ci-dessous
+
+Variante : la charge partielle, et sa limite
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+C'est l'usage principal du modèle — comparer des vitesses à même pression de
+refoulement, exécuté :
+
+.. code-block:: python
+
+   # variante : charge partielle, de 15 a 38 tr/s
+   from ThermodynamicCycles.Compressor import ReciprocatingCompressorWinandy as W
+   from ThermodynamicCycles.FluidPort.FluidPort import ThermoPropsSI
+
+   for N in (15.0, 20.0, 25.0, 30.0, 35.0, 38.0):
+       c = W.Object()
+       c.set_parameters(**W.PARAMETRES_WINANDY_2002)
+       c.Inlet.fluid = "R12"
+       c.Inlet.P = 1.5e5
+       c.Inlet.h = ThermoPropsSI("H", "P", c.Inlet.P, "T", 268.15, "R12")
+       c.P_out = 10e5
+       c.N = N
+       c.T_amb = 298.15
+       c.calculate()
+       print(f"N={N:5.1f} tr/s  M={c.M*1000:7.2f} g/s  W_sh={c.W_sh:8.1f} W  "
+             f"T_out={c.T_out-273.15:7.2f} degC  dP_su={c.dP_su:8.0f} Pa")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   N= 15.0 tr/s  M=  56.97 g/s  W_sh=  4043.7 W  T_out=  96.95 degC  dP_su=   12754 Pa
+   N= 20.0 tr/s  M=  70.58 g/s  W_sh=  5406.5 W  T_out= 103.73 degC  dP_su=   19570 Pa
+   N= 25.0 tr/s  M=  81.48 g/s  W_sh=  6771.6 W  T_out= 110.86 degC  dP_su=   26082 Pa
+   N= 30.0 tr/s  M=  90.25 g/s  W_sh=  8150.9 W  T_out= 118.40 degC  dP_su=   32001 Pa
+   N= 35.0 tr/s  M=  97.38 g/s  W_sh=  9557.5 W  T_out= 126.36 degC  dP_su=   37257 Pa
+   N= 38.0 tr/s  M= 101.03 g/s  W_sh= 10419.9 W  T_out= 131.34 degC  dP_su=   40103 Pa
+
+**Ce que la variante apprend, et qu'un rendement isentropique constant ne
+donnerait pas.** La puissance massique :math:`W_{sh}/M` passe de **71,0** à
+**103,1 J/g** entre 15 et 38 tr/s : le compresseur consomme **45 % de plus par
+kilogramme** à pleine vitesse. Le débit ne suit pas linéairement la vitesse
+(56,97 → 101,03 g/s, rapport **1,77** pour un rapport de vitesse 2,53) : la perte
+à l'aspiration, qui croît en :math:`M^2`, rogne le débit. La température de
+refoulement monte de 96,95 à 131,34 °C. C'est cette **pente** qui fait diverger le
+rendement réel à charge partielle — et qu'un :math:`\eta_{is}` constant ne peut
+pas représenter.
+
+.. warning::
+
+   **La borne haute de 38 tr/s est physique, pas choisie.** À **40 tr/s**,
+   la perte à l'aspiration calculée par :math:`\Delta P = (M/A)^2/(2\rho)` atteint
+   :math:`M^2` tel que la pression après laminage devient **négative**
+   (mesuré : ``p = -34 520 Pa`` pour une aspiration à 150 000 Pa). Le modèle
+   demande alors une détente impossible et **CoolProp lève une erreur** dont le
+   message est celui de la bibliothèque de propriétés, pas celui du compresseur :
+
+   .. code-block:: text
+
+      ValueError: unable to solve 1phase PY flash with Tmin=116.099, Tmax=787.5
+      due to error: solver_rho_Tp was unable to find a solution for
+      T=116.099, p=-34520.1, ... The molar density of -35.760947 mol/m3 is below
+      the minimum of 0.000000 mol/m3
+
+   **C'est un défaut connu, écrit ici plutôt que masqué** : un compresseur ne
+   peut pas aspirer au-delà du débit où la lumière d'aspiration le met en
+   dépression. La classe devrait refuser ce point **avant** d'appeler CoolProp,
+   avec un message qui dit « débit hors domaine de la lumière d'aspiration ». Le
+   refus existe pour ``P_out ≤ P_inlet``, pas encore pour ce cas. En attendant,
+   la plage utile de ce jeu de paramètres est **15 à 38 tr/s**.
+
+Validation : 25 essais de l'article
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La classe est confrontée aux **25 essais de la Table 1 p. 187** de l'article, avec
+les paramètres identifiés (aucun réajustement après comparaison) :
+
+.. list-table:: Écarts mesurés sur les 25 essais, contre les bornes de l'article
+   :header-rows: 1
+   :widths: 30 26 44
+
+   * - Grandeur
+     - Écart mesuré
+     - Ce que l'article annonce
+   * - Débit :math:`M`
+     - −13,4 % à +5,3 %
+     - −6 % à +6 %, un point à 10 %
+   * - Puissance à l'arbre
+     - −3,3 % à +13,8 %
+     - −7 % à +3 %, deux points basse charge jusqu'à 17 %
+   * - Température de refoulement
+     - −3,1 à +4,7 K
+     - −3 à +6 K
+
+**L'écart est écrit, pas masqué.** La puissance est décalée d'environ **+5 % en
+moyenne**, et les points faibles sont **les mêmes que ceux de l'article** (C1 à
+fort débit, A9-A10 à faible puissance). Cause probable déclarée : les auteurs
+calculent avec **EES**, la classe avec **CoolProp** — les propriétés du R-12
+diffèrent légèrement. Aucun paramètre n'a été réajusté pour faire coïncider les
+courbes : le modèle est celui de l'article, pas un ajustement sur les données.
+
+.. seealso::
+
+   :doc:`refrigeration` — le cycle complet dans lequel ce compresseur s'insère.
+
+   :doc:`chiller` — le groupe frigorifique et son rendement à charge partielle
+   (``ChillerPerf``), qui appelle aussi un compresseur réel.
+

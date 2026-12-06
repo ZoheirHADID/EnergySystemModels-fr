@@ -1718,3 +1718,45 @@
   une sortie à vérifier — mes propres phrases ont créé deux faux positifs.
 
 
+## 2026-12-06 (suite) — Deux modèles qui n'avaient aucune page
+
+- Unité : réduire les **15 modèles** que `tools/inventaire_modeles.py` compte
+  « sans aucune page ». Deux traités.
+- Fait :
+  - **`002-thermodynamic_cycles/compressor.rst`** — nouvelle section
+    « Compresseur à pistons de Winandy ». Le modèle `Compressor` suppose un
+    rendement isentropique **imposé** ; `ReciprocatingCompressorWinandy` modélise
+    le laminage à l'aspiration, le réchauffement par la paroi, la ré-expansion de
+    l'espace mort et les pertes mécaniques, avec **onze données de machine** et
+    deux inconnues résolues simultanément (débit, température de paroi). Table des
+    onze données, exemple exécuté (81,48 g/s, **6 771,6 W**, 110,86 °C, résidu
+    **8,5 × 10⁻¹⁵**), table de personnalisation et variante de charge partielle.
+    Validation publiée : 25 essais de la Table 1 p. 187, écarts −13,4 à +5,3 % en
+    débit, −3,3 à +13,8 % en puissance, −3,1 à +4,7 K en température de
+    refoulement — **comparés aux bornes de l'article**, avec la cause probable
+    déclarée (EES chez les auteurs, CoolProp ici).
+  - **Défaut découvert et écrit, pas contourné** : à **40 tr/s**, la perte à
+    l'aspiration met la pression **négative** (`p = -34 520 Pa` pour 150 000 Pa
+    amont) et **CoolProp lève une erreur** dont le message est celui de la
+    bibliothèque de propriétés, pas du compresseur. La classe devrait refuser ce
+    point avant l'appel ; le refus n'existe que pour `P_out ≤ P_inlet`. La page
+    publie le message exact et déclare la plage utile **15 à 38 tr/s**.
+  - **`002-thermodynamic_cycles/turbine.rst`** — nouvelle section « Station de
+    détente vapeur ». Éq. 58-61 de Varbanov 2004, formule du débit d'eau de
+    désurchauffe, différence avec `Desuperheater` (l'un retire de la chaleur,
+    l'autre injecte de l'eau). Exemple 42 → 9,6 bara : détente à enthalpie
+    constante (3 210,96 kJ/kg, **374,5 °C**), **1,064 kg/s** d'eau injectée
+    (**10,6 %** du débit). Variante : le levier **s'émousse** (×1,37 sur les
+    25 premiers K, ×1,21 sur les derniers) — on ne dimensionne pas « au prorata ».
+  - Les deux sections ouvrent par une **affirmation nommée du module** exigée par
+    `inventaire_modeles.py`. La coupure du 06/12 (dans la section de Winandy) a
+    été **vérifiée sur Crossref** : `10.2172/1149225`, Ruch, Ludwig & Maurer,
+    *Balancing Hydronic Systems in Multifamily Buildings*, NREL 2014.
+- Inventaire : **150 → 152** modèles documentés, **15 → 13** sans aucune page.
+- Banc : les deux pages restent au **cran 5** (11 et 6 blocs).
+- Build : **0 warning, 0 error**.
+- Mes deux erreurs, corrigées par la mesure : j'avais annoncé une détente à
+  « 310 °C » (c'est **374,5**) et un débit de 0,93 kg/s (c'est **1,064**) — et
+  j'avais nommé l'attribut `m_DSH`, qui s'appelle `m_spray` dans la classe.
+
+

@@ -33,6 +33,7 @@
 | Cran 0 (prose / index / extraits) | 34 |
 | Pages en **recul** | **0** |
 | Build Sphinx | **0 warning, 0 error** (`sphinx 9.1.0`, `-W --keep-going`) |
+| Modèles **sans aucune page** | **13** (sur 165) — était 15 |
 
 Le 2026-12-06, cinq pages ont été remontées : `combustion_moteurs` (2 → 5),
 `vanne_generique` (2 → 5), `guide_audit_facture` (2 → 5),
