@@ -446,8 +446,8 @@
   },
   "docs/source/002-thermodynamic_cycles/ng_boiler_efficiency.rst": {
    "blocs": 9,
-   "empreinte": "27a2546ec270d2a8",
-   "mesure": "2026-12-03T19:37",
+   "empreinte": "b45b96a88a96598f",
+   "mesure": "2026-12-06T20:59",
    "figures": [
     "../images/schema_ng_boiler_efficiency.svg"
    ],

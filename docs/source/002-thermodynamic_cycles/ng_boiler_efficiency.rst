@@ -476,3 +476,88 @@ Méthodes FlueGasPort
    **EN 12952-15 / EN 12953-11, méthode indirecte** : rendement par les pertes (fumées, imbrûlés, rayonnement, condensation).
 
    Source : **EN 12952-15 et EN 12953-11**.
+
+.. _chaudiere_scene:
+
+La scène livrée : une chaudière GN de 5 MW, et son capteur
+----------------------------------------------------------
+
+**Où la trouver.** Menu **Fichier > Exemples > 4 - Composants et utilités >
+Chaudiere**. Six nœuds : la chaudière (op 510), une source d'eau, deux capteurs,
+une sortie et un afficheur multi-signaux. C'est la scène la plus courte du guide,
+et celle qui publie le plus de grandeurs — **trente-cinq signaux**.
+
+**Paramètres**, relevés dans le fichier livré :
+
+.. list-table:: Paramètres de la scène
+   :header-rows: 1
+   :widths: 24 26 50
+
+   * - Paramètre
+     - Valeur
+     - Sens
+   * - ``qdesign``
+     - **5 000 kW**
+     - charge de dimensionnement
+   * - ``to`` / ``tfg``
+     - **180 °C** / **120 °C**
+     - eau chaude 180 °C, fumées refroidies à 120 °C
+   * - ``o2``
+     - **3,5 %**
+     - excès d'air (mesuré en sortie)
+   * - ``choice_profile``
+     - *Gaz naturel standard*
+     - composition CH₄ 90 %, C₂H₆ 5 %, N₂ 3 %, CO₂ 2 %
+   * - ``choice_boiler_type``
+     - *water_tube*
+     - tubes d'eau (EN 12952) et non tubes de fumées (EN 12953)
+   * - ``tamb`` / ``rh``
+     - 25 °C / 50 %
+     - air comburant de référence
+   * - Source (10)
+     - ``f``
+     - 0,2778 kg/s (= 1 m³/h d'eau)
+
+**Paramètres et valeurs de la scène livrée** (relevé du 06/12/2026) :
+
+.. code-block:: text
+
+   État : converged, point fixe constaté (la passe reproduit les mêmes valeurs)
+
+   Composition        CH4 90,000 % ; C2H6 5,000 % ; N2 3,000 % ; CO2 2,000 %
+   eta_lhv = 91.33 %     eta_hhv = 81.74 %
+   q_demand       = 770.22 kW      q_useful_lhv = 770.22 kW
+   q_input_lhv    = 843.36 kW      q_input_hhv  = 935.41 kW
+   LHV = 9.8600 kWh/Nm3            HHV = 10.9362 kWh/Nm3
+   ng_used        = 85.533 Nm3/h   fg_flow      = 1055.22 kg/h
+   fg_flow_dry    = 873.30 kg/h    air_fuel     = 11.312
+   excess_air     = 18.09 %
+   loss_fg        = 38.27 kW       loss_co      = 0.00 kW
+   loss_rad       = 34.86 kW       cond_recovery = 0.00 kW
+   loss_total_lhv = 73.13 kW       loss_total_hhv = 172.34 kW
+   fg_cooling_sensible = 36.96 kW  fg_cooling_latent = 83.84 kW
+   fg_cooling_total    = 120.80 kW t_cond = 57.16 °C
+   eau 15,00 → 180,00 °C à 0,2778 kg/s
+
+**Ce que ça apprend, en trois temps.**
+
+1. **Le rendement est publié aux deux bases** : **91,33 % PCI** et **81,74 % PCS**.
+   L'écart de **9,6 points** est la chaleur latente des fumées, qui n'est pas
+   récupérée ici (``cond_recovery = 0``). C'est cette différence qui fait vendre
+   une chaudière à condensation.
+2. **Les pertes se lisent ligne à ligne** : 38,27 kW par les fumées sensibles,
+   34,86 kW par le rayonnement, 0 par le CO. Le total **73,13 kW** referme le
+   bilan : 843,36 − 770,22 = 73,14. La **dégradation annoncée** (91,33 %) n'est
+   donc pas un chiffre posé, c'est 770,22 / 843,36.
+3. **La condensation est chiffrée alors qu'elle n'a pas lieu** :
+   ``fg_cooling_total = 120,80 kW`` dont **83,84 de latent**. La température de
+   rosée est **57,16 °C**, et les fumées sortent à 120 °C : elles sont **au-dessus**,
+   donc rien ne condense. C'est ce qui permet de dire *combien* rapporterait un
+   économiseur — la page :doc:`../002-thermodynamic_cycles/ng_boiler_efficiency`
+   reprend ce calcul.
+
+.. admonition:: Ce que cette section ne prétend pas
+   :class: note
+
+   La scène **montre** une chaudière en fonctionnement. La validation porte sur
+   les classeurs EN 1295X et la composition du gaz (encadré ci-dessous).
