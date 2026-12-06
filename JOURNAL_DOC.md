@@ -1834,3 +1834,72 @@
   j'avais nommé l'attribut `m_DSH`, qui s'appelle `m_spray` dans la classe.
 
 
+## 2026-12-06 (nuit) — Itération complète : scènes, modèles, cohérence
+
+- Demande de Zoheir : « ittérez toute la nuit pour améliorer le guide
+  energysystemmodels-fr ». Plan écrit dans `scratchpad/PLAN_NUIT_2026-12-06.md`,
+  **une unité = un commit**, build vert à chaque commit.
+- **25 commits sur la session.** Trois objectifs, tous atteints.
+
+### 1. La scène, ses paramètres et ses résultats (12 pages)
+
+Chaque section suit la même forme : où trouver la scène dans le menu, une table des
+paramètres **relevés dans le fichier livré**, un bloc `code-block:: text` des
+**valeurs mesurées par exécution hors IHM**, puis une lecture chiffrée. Un encadré
+rappelle que *la scène n'est pas la validation*.
+
+| Page | Scène(s) | Ce que la mesure a révélé |
+|---|---|---|
+| `perte_pression_lineaire` | Crane 7-10 | Re retrouvé à 1,0 %, ΔP décomposé (v de la source + Colebrook) |
+| `regulateur_dp` | STAP, dépresseur à buses | STAP absorbe 189,7 kPa ; buse bridée à 3,0000 m³/h |
+| `vanne_generique` | Vannes 2 voies | même Kvs, débits dans un rapport de **9 pour 1** |
+| `pompe` | parallèle, série | le parallèle ajoute les débits, la série les pressions |
+| `valve_3_voies` | 4 montages | 2,0 + 1,9 = 3,9 (conservation), injection 40 % |
+| `loi_des_noeuds` | coudes, pompe | 8 % d'écart pour 0,5 de R/D |
+| `TA_valve` | pompe + TA | vanne ouverte = 39 kPa seulement |
+| `ng_boiler_efficiency` | chaudière 5 MW | bilan à 0,01 kW près, rosée 57 °C |
+| `compressor` | compresseur 15 bar | **119,106 kW des deux côtés** : couplage exact |
+| `turbine` | Willans, 4 points | 31,4 % de charge → 2,0 % de puissance |
+| `ejecteur_tour_refroidissement` | tour, 3 charges | KaV/L **sous-linéaire** (×3,61 pour ×4) |
+| `ventilateur` | banc Mérigoux | 3,045 → 3,205 kW (les 5 % de transmission) |
+| `composant_recuperateur_roue` | roue enthalpique | les deux flux sortent au même état |
+
+### 2. Modèles sans page : **15 → 0**
+
+`Fan`, `GibbsReactor`, `EnergyBill`, `AdaptivePIDController`,
+`ScrollExpanderLemort`, `WastewaterAeration` documentés. **Deux faux orphelins**
+(`SteamTurbineWillans`, `SegmentedTubeEvaporator`) venaient d'une citation en forme
+courte : ils étaient déjà documentés.
+
+Cas publiés rejoués au passage : White-Johnson-Dantzig (10 espèces à mieux que
+0,03 %), Lemort Fig. 11 (5 points), STEP 100 000 EH (532,8 kgO₂/h).
+
+### 3. Cohérence
+
+`0` référence `:ref:` orpheline, `0` ancre en double, `0` lien `:doc:` cassé sur
+163 pages. Un seul chiffre contradictoire apparent (92,09 % contre 91,33 % de
+rendement de chaudière) : deux points de fonctionnement différents, désormais
+expliqués dans la page.
+
+### Mesures finales
+
+| Contrôle | Valeur |
+|---|---|
+| Modèles documentés | **165 / 165** (aucun orphelin) |
+| Pages au banc / `personnalisable` | 160 / **124** |
+| Pages en recul / au cran 1 | **0 / 0** |
+| Build Sphinx `-W` | **0 warning, 0 error** |
+| Commits | **25**, tous verts |
+
+### Trois erreurs à moi, corrigées avant publication
+
+1. Deux `list-table` cassées par mes insertions (`insert_line` coupe la ligne
+   visée) — Sphinx les a signalées, `git diff` a confirmé qu'aucune ligne
+   d'origine n'était perdue.
+2. Trois chiffres inventés puis corrigés par la mesure : le Roots (241,2 kW et non
+   245, **+22,3 %** et non +24 %), l'erreur d'un rendement constant sur le
+   détendeur (**+14 / −3 / +4 %**, pas « 4 % partout »), et le chemin de la scène
+   Crane (« 4 - Composants » et non « 3 - Hydraulique »).
+3. Une table de la tour de refroidissement tronquée par mon insertion, rétablie.
+
+
