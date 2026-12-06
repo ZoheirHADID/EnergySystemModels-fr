@@ -195,6 +195,84 @@ Table de personnalisation
   et loi cubique en variation de vitesse ;
 * NF EN 13053 et EN 16798-3 : SFP comme critère de performance des CTA.
 
+
+.. _ventilateur_scene:
+
+La scène livrée : le banc d'essai de Mérigoux
+---------------------------------------------
+
+**Où la trouver.** Menu **Fichier > Exemples > 4 - Composants et utilités >
+Ventilateur a courbe (Merigoux 1999 BM 4500)**. Trois nœuds seulement : une
+entrée d'air, le ventilateur (op 703), une note. Le débit est **imposé**, donc la
+courbe sert à lire la pression et la puissance au point imposé.
+
+**Paramètres**, relevés dans le fichier livré :
+
+.. list-table:: Paramètres de la scène
+   :header-rows: 1
+   :widths: 24 26 50
+
+   * - Paramètre
+     - Valeur
+     - Sens
+   * - ``qv``
+     - **1,5 ; 2,78 ; 3,5** m³/s
+     - les trois points de la courbe constructeur
+   * - ``dp``
+     - **1 100 ; 800 ; 550** Pa
+     - la pression en chacun de ces trois points
+   * - ``eta``
+     - **0,80 ; 0,73 ; 0,62**
+     - le rendement en chacun de ces trois points
+   * - ``nref`` / ``rhoref``
+     - **2 450 tr/min** / **1,128 kg/m³**
+     - la vitesse et la masse volumique de référence
+   * - ``n``
+     - 2 450 tr/min
+     - la vitesse de service (= référence ici)
+   * - ``trans``
+     - **0,05**
+     - pertes de transmission (5 %)
+   * - Entrée (10)
+     - 3,1343 kg/s à **40 °C**, 1,01325 bar
+     - de l'air chaud — d'où une **correction de masse volumique**
+
+**Paramètres et valeurs de la scène livrée** (relevé du 06/12/2026) :
+
+.. code-block:: text
+
+   État : converged, point fixe constaté (la passe reproduit les mêmes valeurs)
+
+   Entrée (10)              air 40,0 °C, 1,013 bar
+   Ventilateur (703)
+      qv  = 2.7800 m³/s    (le débit de la courbe)
+      dp  = 799.6 Pa       (pour 800 Pa sur la courbe)
+      eta = 0.730          (pour 0,73 sur la courbe)
+      p   = 3.045 kW       (puissance à l'arbre)
+      pm  = 3.205 kW       (puissance au moteur, pertes de transmission incluses)
+
+**Ce que ça apprend.** Le point de fonctionnement retombe **exactement** sur la
+courbe : 2,78 m³/s → **799,6 Pa** pour 800 annoncés, et **0,730** de rendement pour
+0,73. L'interpolation sur les trois points est donc fidèle, et la géométrie du
+nœud n'introduit pas d'erreur.
+
+**La correction de masse volumique est ce qui compte ici.** L'air est à **40 °C**,
+où ρ ≈ 1,13 kg/m³ contre 1,128 de référence — l'écart est faible, mais il existe.
+Sur un réseau aéraulique réel où l'air peut atteindre 80 °C (ρ ≈ 1,0), une courbe
+lue sans correction se trompe de **10 à 15 %** sur la pression. C'est pour cela
+que la scène porte ``rhoref`` explicitement.
+
+**Les deux puissances sont distinctes** : **3,045 kW** à l'arbre et **3,205 kW** au
+moteur. L'écart de **0,160 kW** est exactement les 5 % de pertes de transmission
+(3,045 / 0,95 = 3,205). Confondre les deux fait sous-dimensionner le moteur.
+
+.. admonition:: Ce que cette section ne prétend pas
+   :class: note
+
+   La scène **montre** un point de fonctionnement sur une courbe. La validation
+   porte sur l'intersection courbe / réseau et sur les lois de similitude
+   (encadré ci-dessous).
+
 .. admonition:: Validation : l'exemple publié
    :class: validation
 
