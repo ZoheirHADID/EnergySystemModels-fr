@@ -8381,7 +8381,9 @@
    "noeud_ihm": [
     "gibbs_reactor"
    ],
-   "pages": []
+   "pages": [
+    "002-thermodynamic_cycles/combustion_moteurs.rst"
+   ]
   },
   "ThermodynamicCycles.HEX.AirCoolerDesignHEX.Object": {
    "module": "ThermodynamicCycles.HEX.AirCoolerDesignHEX",

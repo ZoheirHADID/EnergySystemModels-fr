@@ -859,6 +859,160 @@ Index du DataFrame ``oxy.df`` : ``fuel``, ``fuel_kg_h``, ``O2_kg_s``,
 .. admonition:: Validation : l'exemple publié
    :class: validation
 
+   **Oxy-combustion** : le rendement brut et la capture CO2 sont rejoués sur l'exemple de Gicquel, chapitre 15.
+
+   Source : **R. Gicquel, *Energy Systems*, chap. 15** (cycles d'oxy-combustion).
+
+.. _gibbs_reactor:
+
+Réacteur d'équilibre de Gibbs — ``GibbsReactor``
+------------------------------------------------
+
+**Module documenté :** ``ThermodynamicCycles.GibbsReactor.GibbsReactor``.
+
+**Rôle.** Trouver la **composition d'équilibre** d'un mélange à une température et
+une pression données, sans écrire la moindre constante d'équilibre : on minimise
+l'enthalpie libre sous contrainte de conservation des éléments. **Cantera** fait le
+calcul (``equilibrate``), le module ne fait que l'encadrer.
+
+**Deux modes**, et c'est le seul choix à faire :
+
+* ``mode = 'TP'`` — température et pression imposées (``T_out_K`` requis) : four,
+  chambre refroidie, réacteur dont on connaît la température ;
+* ``mode = 'HP'`` — enthalpie et pression conservées : c'est la **combustion
+  adiabatique**, la température d'équilibre sort du calcul.
+
+**Ce qu'il publie** : ``composition_out`` (fractions molaires), ``T_eq_K``,
+``Q_W`` (chaleur échangée) et ``element_balance_error`` — le **défaut de bouclage
+élémentaire**, publié et non supposé nul.
+
+Exemple : le cas publié de White, Johnson & Dantzig (1958)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Le cas de référence de la littérature sur la minimisation de Gibbs : un mélange
+**1/2 N₂H₄ + 1/2 O₂** (H 2, N 1, O 1 atomes) à **3 500 K et 750 psi**, avec **dix
+espèces**. L'équilibre (T, P) ne dépend pas de la façon d'écrire l'alimentation.
+
+Pour être **comparable à l'article**, la phase gaz est construite avec **les F⁰/RT
+de sa Table I** (p. 753) — pas avec les données NASA modernes, qui donneraient un
+écart de **données**, pas d'algorithme.
+
+.. code-block:: python
+
+   import cantera as ct
+   from ThermodynamicCycles.GibbsReactor import GibbsReactor as GR
+
+   T, P = 3500.0, 750.0 * 6894.757
+   F0_RT = {'H': -10.021, 'H2': -21.096, 'H2O': -37.986, 'N': -9.846,
+            'N2': -28.653, 'NH': -18.918, 'NO': -28.032, 'O': -14.640,
+            'O2': -30.594, 'OH': -26.111}
+   FORMULES = {'H': 'H: 1', 'H2': 'H: 2', 'H2O': 'H: 2, O: 1', 'N': 'N: 1',
+               'N2': 'N: 2', 'NH': 'N: 1, H: 1', 'NO': 'N: 1, O: 1',
+               'O': 'O: 1', 'O2': 'O: 2', 'OH': 'O: 1, H: 1'}
+
+   R = ct.gas_constant / 1000.0
+   especes = "\n".join(
+       "- name: %s\n  composition: {%s}\n  thermo: {model: constant-cp, T0: %r,"
+       " h0: %r J/mol, s0: 0.0 J/mol/K, cp0: 0.0 J/mol/K}"
+       % (s, FORMULES[s], T, F0_RT[s] * R * T) for s in F0_RT)
+   yaml = ("phases:\n- name: wjd\n  thermo: ideal-gas\n  elements: [H, N, O]\n"
+           "  species: [%s]\n  state: {T: %r, P: 1 atm}\nspecies:\n%s\n"
+           % (", ".join(F0_RT), T, especes))
+
+   r = GR.Object(solution=ct.Solution(yaml=yaml))
+   r.Inlet.set_composition({'H2': 1.0, 'N2': 0.5, 'O2': 0.5},
+                           basis='mole', P=P, F=1.0)
+   r.mode, r.T_out_K = 'TP', T
+   r.calculate()
+   print(f"T_eq = {r.T_eq_K:.1f} K, bouclage = {r.element_balance_error:.1e}")
+   print(f"H2O = {r.composition_out['H2O']:.6f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   T_eq = 3500.0 K, bouclage = 2.0e-15
+   H2O = 0.783200
+
+**Les dix espèces retrouvées**, en mol pour la base de l'article (somme 1,00) :
+
+.. list-table:: Table III de l'article, contre le calcul
+   :header-rows: 1
+   :widths: 16 28 28 28
+
+   * - Espèce
+     - Table III (p. 755)
+     - Calculé
+     - Écart
+   * - H
+     - 0,040668
+     - 0,040655
+     - −0,03 %
+   * - H2
+     - 0,147730
+     - 0,147712
+     - −0,01 %
+   * - H2O
+     - 0,783153
+     - 0,783200
+     - +0,01 %
+   * - N
+     - 0,001414
+     - 0,001414
+     - 0
+   * - N2
+     - 0,485247
+     - 0,485256
+     - +0,002 %
+   * - NH
+     - 0,000693
+     - 0,000693
+     - 0
+   * - NO
+     - 0,027399
+     - 0,027398
+     - −0,004 %
+   * - O
+     - 0,017947
+     - 0,017942
+     - −0,03 %
+   * - O2
+     - 0,037314
+     - 0,037309
+     - −0,01 %
+   * - OH
+     - 0,096872
+     - 0,096859
+     - −0,01 %
+
+**Ce que ça apprend — et c'est un des rares cas vraiment validés du guide.** Les
+dix espèces tombent à **mieux que 0,03 %**, et le bouclage élémentaire vaut
+**2,0 × 10⁻¹⁵** : ce n'est pas un accord approximatif, c'est la même solution
+numérique. Le test asservit chaque espèce à **1e-4 mol**.
+
+**L'écart qui compte est ailleurs.** Avec les données **NASA (gri30)** au lieu des
+tables NBS de 1947, le même calcul donne H₂O et N₂ à **0,6 %**, puis H₂ **−3 %**,
+OH **+4,6 %**, NO **−5,6 %**, O₂ **−6,2 %**, O **−8 %**, et le **N atomique
+effondré** de 1,4 × 10⁻³ à 3 × 10⁻⁵ mol. C'est un **écart de données
+thermodynamiques**, pas d'algorithme : les tables de 1947 et les données modernes
+ne décrivent pas le même système. Le test le **borne et le documente** (tolérance
+9 % sur ces espèces) au lieu de le masquer.
+
+**Conséquence pratique** : citer un réacteur de Gibbs sans dire **quelles données
+thermodynamiques** ont servi est une citation incomplète. En mode HP, la même
+classe donne **3 000 à 3 200 K** pour une flamme H₂/O₂ stoechiométrique à 1 atm —
+l'ordre de grandeur publié de la température de flamme.
+
+.. admonition:: Ce que cette section ne prétend pas
+   :class: note
+
+   Le cas valide la **minimisation de Gibbs** sur **un** jeu de données, celui de
+   l'article. Il ne valide pas les données NASA, et il ne dit rien de la
+   cinétique : un réacteur d'équilibre suppose la réaction terminée.
+
+
+   :class: validation
+
    **Moteur à combustion interne** : rendement effectif et bilan (chaleur récupérable) selon Gicquel, chapitre 8.
 
    Source : **R. Gicquel, *Energy Systems*, chap. 8** (moteurs à combustion interne).
