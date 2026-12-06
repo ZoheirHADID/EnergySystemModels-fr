@@ -1035,8 +1035,8 @@
   },
   "docs/source/004-hydraulic/perte_pression_lineaire.rst": {
    "blocs": 4,
-   "empreinte": "f4ddceacea1fe40c",
-   "mesure": "2026-12-03T19:41",
+   "empreinte": "e71b51575187d9e8",
+   "mesure": "2026-12-06T20:03",
    "figures": [
     "../images/schema_conduite_droite.svg",
     "../images/004_straightpipe_courbe_reseau.svg"

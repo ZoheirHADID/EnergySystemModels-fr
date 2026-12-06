@@ -405,6 +405,134 @@ Le modèle prend en compte :
 - La géométrie (diamètre, longueur)
 - L'effet de l'inclinaison (optionnel)
 
+.. _perte_lineaire_scene:
+
+Le même cas, dans PyqtSimulator : la scène et ses paramètres
+------------------------------------------------------------
+
+Le calcul validé ci-dessous existe aussi **dans l'interface**. C'est ce que
+montre cette section : la scène livrée, les paramètres exacts à y saisir, et les
+**résultats que la scène affiche** — pas seulement la référence du livre.
+
+**Où la trouver.** Menu **Fichier > Exemples >
+3 - Hydraulique > Conduite vapeur surchauffee (Crane 2009 ex. 7-10)**.
+La scène contient **trois nœuds**, reliés par une seule liaison :
+
+====================  ==========  ==========================================
+Nœud (opcode)         Rôle        Ce qu'il porte
+====================  ==========  ==========================================
+Source (10)           amont       vapeur, 600 psig, 850 °F, 90 000 lb/h
+Conduite (530)        tronçon     400 ft de 6" Sch 80 (d = 5,761 in)
+Référence (939)       note        l'énoncé et l'écart déclaré de la source
+====================  ==========  ==========================================
+
+Les paramètres à saisir — ce sont **les grandeurs de l'exemple, converties une
+fois** (le nœud travaille en unités SI, la source est en unités US) :
+
+.. list-table:: Paramètres de la scène
+   :header-rows: 1
+   :widths: 12 24 22 42
+
+   * - Nœud
+     - Paramètre
+     - Valeur à saisir
+     - D'où elle vient
+   * - Source
+     - ``choice_fluid``
+     - ``water``
+     - vapeur surchauffée
+   * - Source
+     - ``t``
+     - **454,444 °C**
+     - 850 °F
+   * - Source
+     - ``p``
+     - **42,3818 bar**
+     - 600 psig + 14,696 psi
+   * - Source
+     - ``f``
+     - **11,3398 kg/s**
+     - 90 000 lb/h
+   * - Source
+     - ``choice_flow_unit``
+     - ``kg/s``
+     - débit imposé
+   * - Conduite
+     - ``dmm``
+     - **146,3294 mm**
+     - 6" Sch 80, d = 5,761 in
+   * - Conduite
+     - ``length``
+     - **121,92 m**
+     - 400 ft
+   * - Conduite
+     - ``rough``
+     - **0,046 mm**
+     - acier du commerce (K = 0,046 mm)
+   * - Conduite
+     - ``choice_roughness``
+     - ``Considered``
+     - la rugosité entre dans Colebrook
+   * - Conduite
+     - ``alpha``
+     - **0,0**
+     - conduite à l'horizontale (Crane : tuyauterie horizontale)
+   * - Conduite
+     - ``choice_cprocess``
+     - ``adiabatique (tube court calorifugé)``
+     - tube court, pas de refroidissement
+   * - Conduite
+     - ``choice_thermal``
+     - ``Disabled``
+     - pas de calcul de déperdition
+
+.. note::
+
+   ``alpha = 0,0`` n'est pas un détail : par défaut le modèle prend un tube
+   **vertical** (π/2). L'exemple de Crane est horizontal, et sur une vapeur la
+   hauteur piézométrique n'est pas négligeable.
+
+**Résultats affichés par la scène**, au bouton *Calculer* — relevés le 06/12/2026
+en exécutant la scène hors interface (``fileLoad`` puis ``simulate()``), nœud par
+nœud :
+
+.. code-block:: text
+
+   Source  (op 10)
+      t_eff = 454.444        °C
+      p_eff = 42.382         bar
+
+   Conduite (op 530)
+      v       = 51.1751      m/s
+      re      = 3688326      (Crane publie 3,65e6)
+      dp      = 220616.90    Pa      soit 32.0 psi
+      dpstat  = 0.00         Pa      (alpha = 0)
+      pout    = 40.1756      bar
+      regime  = gaz / vapeur
+      methode = incompressible, DeltaP/P1 <= 10 % (Crane p.1-8)
+
+**Comment lire ces chiffres contre l'exemple.** Le **Reynolds est retrouvé** :
+**3 688 326** contre **3,65 × 10⁶** annoncés (+1,0 %), ce qui valide la vitesse,
+la masse volumique et la viscosité à la fois. La **perte de charge**, elle, vaut
+**32,0 psi** là où Crane annonce **47,1 psi** — et **l'écart est celui de la
+source**, pas du modèle : le 47,1 psi de l'exemple s'obtient avec un volume
+massique de 1,430 ft³/lb, alors que la table A-18 de **la même édition** donne
+**1,217** ft³/lb au même point. Avec 1,217, Crane donnerait **40,1 psi** ; la
+scène rend 32,0 psi parce qu'elle calcule en plus le facteur de frottement par
+Colebrook (**f ≈ 0,0126**) au lieu du **f = 0,015** forfaitaire de l'exemple.
+
+C'est exactement l'écart que ``test/Reference/test_crane_7_10_vapeur.py``
+documente et borne : le test vérifie que la classe retombe sur la formule de
+Crane **à 0,5 % près** quand on lui donne le même *f*, ce qui sépare l'erreur de
+modèle de l'incohérence de la source.
+
+.. admonition:: Ce que cette section ne prétend pas
+   :class: note
+
+   La scène **n'est pas** une validation : c'est la **reproduction du cas** dans
+   l'interface, pour que vous puissiez rejouer les paramètres et voir les mêmes
+   nombres. La validation, elle, est le test ci-dessous.
+
 .. admonition:: Validation : l'exemple publié
    :class: validation
 

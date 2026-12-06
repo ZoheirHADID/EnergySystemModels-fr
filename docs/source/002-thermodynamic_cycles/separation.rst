@@ -444,7 +444,7 @@ base molaire, avec les noms CoolProp.
   de CoolProp, donc ``q`` est demandé à la place.
 
 Exemple : le cas binaire d'Oliver (Seader 2011, p. 368)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Alimentation 100 kmol/h à 5 % molaire en A et 95 % en B, volatilité relative 5,
 distillat à 40 % de A, récupération de 99,9 % de B au résidu, alimentation à son
