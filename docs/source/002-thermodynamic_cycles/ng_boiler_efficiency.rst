@@ -520,6 +520,14 @@ et celle qui publie le plus de grandeurs — **trente-cinq signaux**.
 
 **Paramètres et valeurs de la scène livrée** (relevé du 06/12/2026) :
 
+.. note::
+
+   Les rendements ci-dessous (**91,33 % PCI**) ne sont **pas** ceux du cas de
+   référence du début de page (**92,09 %**) : le débit de gaz diffère (85,5 Nm³/h
+   ici contre 2 000 Nm³/h là). Les deux sont justes, mais ils ne portent pas sur
+   le même point de fonctionnement — c'est exactement le genre de confusion qu'un
+   chiffre recopié d'une page à l'autre provoque.
+
 .. code-block:: text
 
    État : converged, point fixe constaté (la passe reproduit les mêmes valeurs)
