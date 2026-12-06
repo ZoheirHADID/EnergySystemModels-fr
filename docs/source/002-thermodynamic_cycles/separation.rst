@@ -399,3 +399,122 @@ Voir aussi
 
    Source : **Seader, Henley & Roper, *Separation Process Principles*, 3e éd. (2011)**, exemples 4.17, 5.2 et 5.3.
 
+
+.. _shortcut_column:
+
+Colonne courte à ports — ShortcutColumn (FUG)
+----------------------------------------------
+
+**Module documenté :** ``Distillation.ShortcutColumn``.
+
+**Rôle.** Dimensionner une colonne **avant** de la résoudre étage par étage : le
+nombre d'étages et le reflux, à partir de la volatilité relative. C'est la méthode
+FUG (Fenske – Underwood – Gilliland), celle qu'on emploie en avant-projet — et
+c'est aussi ce que fait une colonne existante quand on veut savoir **combien
+d'étages** elle contient.
+
+**Rien n'est recodé.** La classe assemble les fonctions déjà validées
+(``Distillation.shortcut``) et lit les propriétés par **CoolProp**
+(``AbstractState`` : PR, SRK ou HEOS) :
+
+1. **volatilités relatives** à la clé lourde, prises au point de bulle de
+   l'**alimentation** à la pression de colonne (Seader § 9.1) — hypothèse
+   **déclarée** : :math:`\alpha_i` constants dans la colonne ;
+2. **N_min** : Fenske, éq. 9-12 ;
+3. **non-clés** : répartition à reflux total, éq. 9-15 / 9-16 (p. 363) ;
+4. **R_min** : Underwood classe 1 — racine :math:`\theta` entre
+   :math:`\alpha_{HK}` et :math:`\alpha_{LK}` (éq. 9-28), puis éq. 9-29 ;
+5. **N** : Gilliland, via la forme de Molokanov (éq. 9-34), au reflux R ;
+6. **bilans** : produits en liquide saturé à P, condenseur total au point de
+   rosée / bulle du distillat, rebouilleur par bilan global.
+
+**Entrées sans défaut** — ce sont des **données de procédé**, pas des réglages :
+clé légère et clé lourde, taux de récupération de la clé légère au distillat et de
+la clé lourde au résidu, reflux (``reflux_ratio`` **ou** ``reflux_factor`` = R/R_min),
+et état thermique ``q`` de l'alimentation. La composition se lit sur ``Inlet``, en
+base molaire, avec les noms CoolProp.
+
+**Ce que la classe ne fait pas**, et le dit :
+
+* **l'étage d'alimentation** (Kirkbride) — référence non détenue ;
+* **la classe 2 d'Underwood** dans la classe (disponible en fonction,
+  ``shortcut.underwood_class2``) ;
+* les **kij** ;
+* l'enthalpie de l'alimentation **lue sur le port** : sa référence doit être celle
+  de CoolProp, donc ``q`` est demandé à la place.
+
+Exemple : le cas binaire d'Oliver (Seader 2011, p. 368)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Alimentation 100 kmol/h à 5 % molaire en A et 95 % en B, volatilité relative 5,
+distillat à 40 % de A, récupération de 99,9 % de B au résidu, alimentation à son
+point de bulle (q = 1), reflux à 1,2 fois le minimum :
+
+.. code-block:: python
+
+   from Distillation import ShortcutColumn as SC
+
+   c = SC.Object()
+   c.Inlet.set_composition({"A": 0.05, "B": 0.95}, basis="mole")
+   c.alpha = {"A": 5.0, "B": 1.0}          # volatilites imposees (cas de l'article)
+   c.feed_molar_flow = 100.0
+
+   D = (0.05 - 0.001) / (0.40 - 0.001) * 100.0    # kmol/h de distillat
+   c.light_key, c.heavy_key = "A", "B"
+   c.recovery_LK = 0.40 * D / 5.0
+   c.recovery_HK = 0.999 * (100.0 - D) / 95.0
+   c.q, c.reflux_factor = 1.0, 1.2
+
+   c.calculate()
+   print(f"N_min = {c.N_min:.4f}, R_min = {c.R_min:.4f}, "
+         f"N = {c.N:.4f}, R = {c.R:.4f}")
+   print(f"xD(A) = {c.Distillate_Outlet.composition['A']:.4f}, "
+         f"xB(A) = {c.Bottoms_Outlet.composition['A']:.6f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   N_min = 4.0395, R_min = 1.2105, N = 10.3244, R = 1.4526
+   xD(A) = 0.4000, xB(A) = 0.001000
+
+**Lecture, et l'écart qu'il faut connaître.** Les trois grandeurs de l'article
+sont retrouvées : **N_min = 4,04** (Seader : 4,04), **R_min = 1,21** (1,21),
+**x_D = 0,40** et **x_B = 0,0010** exactement. Mais **N = 10,32** là où
+l'exemple annonce **15,7** : c'est la **limite de Gilliland**, et elle est
+**documentée** dans le module, pas corrigée en silence. Gilliland est une
+corrélation approchée ; elle sous-estime ici de **34 %** le nombre d'étages réel.
+Un avant-projet qui s'appuierait sur elle sans marge serait faux d'un tiers sur
+l'investissement colonne.
+
+Paramètres à personnaliser
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Ce qu'on règle, et ce que ça change
+   :header-rows: 1
+   :widths: 24 20 56
+
+   * - Paramètre
+     - Valeur
+     - Effet
+   * - ``reflux`` (``reflux_ratio`` ou ``reflux_factor``)
+     - R/R_min = 1,2
+     - plus de reflux = moins d'étages, mais plus de vapeur au rebouilleur : c'est
+       l'arbitrage économique de toute colonne
+   * - ``recovery_LK`` / ``recovery_HK``
+     - 99,9 % de B
+     - la pureté visée ; la faire monter fait croître N en loi logarithmique
+   * - ``q``
+     - 1,0 (point de bulle)
+     - l'état thermique de l'alimentation. ``q = 0`` (vapeur saturante) change
+       Underwood, donc R_min
+   * - ``alpha``
+     - ``{"A": 5.0, "B": 1.0}``
+     - **imposé** dans ce cas ; sans lui, la classe lit CoolProp au point de bulle
+       de l'alimentation
+
+Voir aussi
+----------
+
+- :doc:`../006-pinch_analysis/index` — l'intégration énergétique d'une colonne
+  dans le site, une fois dimensionnée.

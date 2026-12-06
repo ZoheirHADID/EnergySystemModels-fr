@@ -107,9 +107,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/capteur_signaux.rst": {
-   "blocs": 4,
-   "empreinte": "864ac6ab1873b44b",
-   "mesure": "2026-12-03T19:34",
+   "blocs": 6,
+   "empreinte": "b4ca3dabcc621f30",
+   "mesure": "2026-12-06T19:46",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -546,9 +546,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/separation.rst": {
-   "blocs": 6,
-   "empreinte": "da1ebaa556510411",
-   "mesure": "2026-12-03T19:38",
+   "blocs": 7,
+   "empreinte": "44c2cd7df6d91f85",
+   "mesure": "2026-12-06T19:54",
    "figures": [
     "../images/schema_separation.svg"
    ],

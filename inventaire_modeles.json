@@ -1585,7 +1585,9 @@
    "noeud_ihm": [
     "shortcut_column"
    ],
-   "pages": []
+   "pages": [
+    "002-thermodynamic_cycles/separation.rst"
+   ]
   },
   "Electrical.MotorPFCompensation.MotorPFCompensation": {
    "module": "Electrical.MotorPFCompensation",
@@ -13330,7 +13332,9 @@
    "noeud_ihm": [
     "signal_onoff"
    ],
-   "pages": []
+   "pages": [
+    "002-thermodynamic_cycles/capteur_signaux.rst"
+   ]
   },
   "ThermodynamicCycles.Signals.PIDController.Object": {
    "module": "ThermodynamicCycles.Signals.PIDController",

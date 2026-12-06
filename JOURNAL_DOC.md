@@ -1792,6 +1792,39 @@
   la différence entre travail à l'arbre et terme enthalpique était « la chaleur
   cédée à l'ambiance » sans le vérifier. Mesure : 4 062,9 − 3 466,6 = **596,3 W**,
   et le bouclage tombe à **0,0 W** — les deux chiffres sont maintenant dans la page.
+
+## 2026-12-06 (suite) — Le tout-ou-rien et la colonne courte
+
+- Unité : poursuivre la réduction des modèles sans page. Deux de plus.
+- Fait :
+  - **`002-thermodynamic_cycles/capteur_signaux.rst`** — nouvelle section
+    « Régulateur tout-ou-rien » (`OnOffController`). C'est le régulateur
+    réellement installé (thermostat, compresseur sur pression, pompe de vidange).
+    Le **sens d'action** y est le seul piège : action inverse (marche sous le seuil
+    bas) contre action directe (marche au-dessus), et la classe **refuse** un
+    couple de seuils incohérent. Deux exemples **exécutés** : un thermostat
+    19/21 °C (12 pas, **2 démarrages** au lieu de 12 — l'hystérésis) et un
+    compresseur en charge/décharge (marche à vide 180 s, fraction 0,25 d'après
+    Atlas Copco 2015 p. 56, **un seul démarrage moteur pour deux passages à vide**,
+    5,8125 kWh). Table de personnalisation.
+  - **`002-thermodynamic_cycles/separation.rst`** — nouvelle section « Colonne
+    courte à ports » (`ShortcutColumn`, méthode FUG). Étapes de Seader 2011 ch. 9,
+    entrées **sans défaut** (données de procédé), et surtout **ce que la classe ne
+    fait pas** : étage d'alimentation (Kirkbride non détenu), classe 2 d'Underwood,
+    kij, enthalpie lue sur le port. Cas **d'Oliver** (Seader p. 368) rejoué :
+    N_min **4,0395** (article 4,04), R_min **1,2105** (1,21), x_D 0,4000, x_B
+    0,001 — et **N = 10,32** contre **15,7** annoncés, soit la **limite de
+    Gilliland** documentée dans le module (−34 %).
+- **Deux erreurs à moi, corrigées par la mesure.**
+  1. J'avais publié `vide=0s` à t = 480 s pour le compresseur : `idle_time_total_s`
+     est **cumulatif** et valait toujours **120 s**. Le banc l'a vu (recul), et le
+     piège est maintenant écrit dans la page.
+  2. J'avais écrit dans le premier jet du texte « faux d'un tiers sur **le**
+     investissement » et une ancre `:doc:` vers une page inexistante. Corrigé
+     avant validation.
+- Inventaire : **155 → 157** modèles documentés, **10 → 8** sans aucune page.
+- Banc : les deux pages au **cran 5**. Build **0 warning, 0 error**.
+
 - Inventaire : **150 → 155** modèles documentés, **15 → 10** sans aucune page.
 - Banc : `chiller.rst` **cran 5**, **11 blocs** (contre 9 avant). Build
   **0 warning, 0 error**.

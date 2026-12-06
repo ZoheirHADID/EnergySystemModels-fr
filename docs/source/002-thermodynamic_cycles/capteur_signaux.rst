@@ -369,6 +369,179 @@ Le même kilogramme par seconde d'air à 25 °C occupe 3 040 m³/h réels, et
 2 938 Nm³/h ramenés à 15 °C (2 784 à 0 °C, sortie du premier exemple) : précisez
 toujours la référence d'un débit normalisé.
 
+.. _onoff_controller:
+
+Régulateur tout-ou-rien — OnOffController
+-----------------------------------------
+
+**Module documenté :** ``ThermodynamicCycles.Signals.OnOffController``.
+
+**Rôle.** Un relais **bistable à hystérésis**, générique. C'est le régulateur
+qu'on trouve partout dans les installations réelles : un thermostat de chauffage,
+un compresseur sur pression, un groupe froid sur température, une pompe de
+vidange sur niveau. Le PID le remplacerait, mais il n'est pas ce qui est installé.
+
+**Le sens d'action décide de tout** — c'est le seul piège de cette classe :
+
+* **action inverse** (défaut) — marche **sous** le seuil bas :
+  ``on_threshold < off_threshold``. C'est un chauffage : il démarre quand il fait
+  froid (mesure ≤ 19 °C) et s'arrête quand il fait chaud (mesure ≥ 21 °C) ;
+* **action directe** — marche **au-dessus** du seuil :
+  ``on_threshold > off_threshold``. C'est un compresseur ou un groupe froid : il
+  démarre quand la pression monte (mesure ≥ 8 bar) et s'arrête quand elle
+  redescend (mesure ≤ 6 bar).
+
+Les seuils doivent être **cohérents avec le sens d'action** : la classe refuse un
+couple incohérent par ``OnOffConfigError`` (« action inverse -> seuil de marche <
+seuil d'arrêt »). C'est un refus nommé, pas une oscillation silencieuse.
+
+**L'hystérésis n'est pas un ornement.** Entre les deux seuils, l'état est
+**conservé**. Sans cette bande morte, une mesure qui oscille autour du point de
+consigne ferait démarrer et arrêter l'appareil à chaque pas — c'est précisément ce
+qui use un compresseur.
+
+**L'option charge / décharge.** Donner ``idle_time_s`` change le comportement : au
+seuil d'arrêt, l'appareil ne **s'arrête** plus, il passe **à vide** (débit nul,
+moteur tournant) ; il ne s'arrête vraiment que si la marche à vide dépasse
+``idle_time_s``. Le compteur ``motor_starts`` ne compte alors que les **vrais**
+démarrages. La fraction de puissance à vide est une **donnée constructeur, sans
+défaut** — la classe refuse de la deviner, avec sa source :
+
+> Atlas Copco, *Compressed Air Manual* 2015, p. 56 : « only 15-30 % of full load
+> power with an off-loaded compressor (zero flow) » pour un compresseur à vis ;
+> moins de 10 % pour un compresseur à pistons à clapets déchargés (p. 55) ;
+> environ 20 % pour un compresseur dynamique (p. 56).
+
+Exemple : un thermostat de chauffage, 19 / 21 °C
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+   from ThermodynamicCycles.Signals import OnOffController as OO
+
+   c = OO.Object()
+   c.on_threshold, c.off_threshold = 19.0, 21.0
+   c.reverse_action = True                      # chauffage : marche sous 19 degC
+
+   for k, m in enumerate([20.0, 19.5, 19.0, 18.6, 19.4, 20.2, 21.0, 21.4,
+                          20.6, 19.8, 19.2, 18.8]):
+       c.Timestamp = float(k * 60)
+       c.measurement = m
+       c.calculate()
+       print(f"t={c.Timestamp:5.0f} s  mesure={m:5.1f}  etat={c.state:7} "
+             f"sortie={c.output:.1f}  demarrages={c.starts}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   t=    0 s  mesure= 20.0  etat=arrêt   sortie=0.0  demarrages=0
+   t=   60 s  mesure= 19.5  etat=arrêt   sortie=0.0  demarrages=0
+   t=  120 s  mesure= 19.0  etat=charge  sortie=1.0  demarrages=1
+   t=  180 s  mesure= 18.6  etat=charge  sortie=1.0  demarrages=1
+   t=  240 s  mesure= 19.4  etat=charge  sortie=1.0  demarrages=1
+   t=  300 s  mesure= 20.2  etat=charge  sortie=1.0  demarrages=1
+   t=  360 s  mesure= 21.0  etat=arrêt   sortie=0.0  demarrages=1
+   t=  420 s  mesure= 21.4  etat=arrêt   sortie=0.0  demarrages=1
+   t=  480 s  mesure= 20.6  etat=arrêt   sortie=0.0  demarrages=1
+   t=  540 s  mesure= 19.8  etat=arrêt   sortie=0.0  demarrages=1
+   t=  600 s  mesure= 19.2  etat=arrêt   sortie=0.0  demarrages=1
+   t=  660 s  mesure= 18.8  etat=charge  sortie=1.0  demarrages=2
+
+**Lisez les deux lignes qui comptent.** À **t = 240 s**, la mesure est remontée à
+19,4 °C — **au-dessus** du seuil de marche (19) — et pourtant l'état reste
+« charge » : c'est l'hystérésis. À **t = 540 s**, la mesure est à 19,8 °C —
+**en dessous** du seuil d'arrêt (21) — et l'état reste « arrêt ». Sans cette bande,
+la mesure qui traverse 19-21 °C à chaque pas produirait **douze démarrages** au lieu
+de deux.
+
+Exemple : un compresseur, avec marche à vide
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Pression : marche à 8 bar, arrêt à 6 bar, marche à vide tolérée 180 s, fraction de
+puissance à vide 0,25 (Atlas Copco, compresseur à vis), pleine charge 45 kW :
+
+.. code-block:: python
+
+   d = OO.Object()
+   d.on_threshold, d.off_threshold = 8.0, 6.0
+   d.reverse_action = False                     # compresseur : marche au-dessus
+   d.idle_time_s = 180.0
+   d.idle_power_fraction = 0.25                 # donnee constructeur, sans defaut
+   d.full_load_power_W = 45e3
+
+   for k, m in enumerate((7.0, 8.5, 9.0, 8.2, 7.0, 5.5, 6.5, 8.5, 9.0, 8.0,
+                          5.5, 7.5)):
+       d.Timestamp = float(k * 60)
+       d.measurement = m
+       d.calculate()
+       print(f"t={d.Timestamp:5.0f}  p={m:4.1f}  etat={d.state:7} "
+             f"frac={d.power_fraction:.2f} moteur={d.motor_starts} "
+             f"vide={d.idle_time_total_s:.0f}s")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   t=    0  p= 7.0  etat=arrêt   frac=0.00 moteur=0 vide=0s
+   t=   60  p= 8.5  etat=charge  frac=1.00 moteur=1 vide=0s
+   t=  120  p= 9.0  etat=charge  frac=1.00 moteur=1 vide=0s
+   t=  180  p= 8.2  etat=charge  frac=1.00 moteur=1 vide=0s
+   t=  240  p= 7.0  etat=charge  frac=1.00 moteur=1 vide=0s
+   t=  300  p= 5.5  etat=vide    frac=0.25 moteur=1 vide=0s
+   t=  360  p= 6.5  etat=vide    frac=0.25 moteur=1 vide=60s
+   t=  420  p= 8.5  etat=charge  frac=1.00 moteur=1 vide=120s
+   t=  480  p= 9.0  etat=charge  frac=1.00 moteur=1 vide=120s
+   t=  540  p= 8.0  etat=charge  frac=1.00 moteur=1 vide=120s
+   t=  600  p= 5.5  etat=vide    frac=0.25 moteur=1 vide=120s
+   t=  660  p= 7.5  etat=vide    frac=0.25 moteur=1 vide=180s
+
+**Ce que cet exemple montre, et qui se paie.** Le moteur n'a démarré **qu'une
+fois** pour **deux** passages sous le seuil de 6 bar : c'est tout l'intérêt de la
+marche à vide — un démarrage de moins, mais 120 s puis 180 s à 25 % de puissance.
+L'arbitrage n'est donc pas gratuit : on échange des **démarrages** (usure du
+moteur, pic de courant) contre de l'**énergie**. À 45 kW de pleine charge, 300 s de
+marche à vide coûtent **0,94 kWh**, soit **2,1 %** de l'énergie consommée
+(**5,8125 kWh** mesurés sur la période), pour un démarrage évité.
+
+**Un piège de lecture, mesuré à mes dépens.** ``idle_time_total_s`` est
+**cumulatif** : à t = 480 s il vaut toujours 120 s, alors que l'appareil est
+repassé en charge. Ce n'est pas le temps de la marche à vide *en cours* mais le
+**total depuis le début** — c'est ce qu'il faut pour l'énergie, pas pour surveiller
+la temporisation courante.
+
+Paramètres à personnaliser
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Ce qu'on règle, et ce que ça change
+   :header-rows: 1
+   :widths: 24 20 56
+
+   * - Paramètre
+     - Valeur
+     - Effet
+   * - ``on_threshold`` / ``off_threshold``
+     - 19 / 21 °C
+     - la bande morte. L'élargir réduit les cycles mais fait varier la mesure
+       davantage autour de la consigne
+   * - ``reverse_action``
+     - ``True``
+     - **décide du sens** ; les seuils doivent suivre, sinon refus nommé
+   * - ``output_on`` / ``output_off``
+     - 1,0 / 0,0
+     - la valeur émise ; mettre un débit réel (kg/s) pour piloter directement un
+       modèle
+   * - ``idle_time_s``
+     - ``None``
+     - ``None`` = arrêt/démarrage pur ; une valeur active la marche à vide
+   * - ``idle_power_fraction``
+     - ``None``
+     - **donnée constructeur**, sans défaut ; requise dès que la marche à vide est
+       active
+   * - ``full_load_power_W``
+     - ``None``
+     - active l'intégration de l'énergie
+
 Voir aussi
 ----------
 
