@@ -1083,8 +1083,8 @@
   },
   "docs/source/004-hydraulic/regulateur_dp.rst": {
    "blocs": 3,
-   "empreinte": "8fdf3bbb031e807b",
-   "mesure": "2026-12-03T19:41",
+   "empreinte": "2173e3c903940d0c",
+   "mesure": "2026-12-06T20:36",
    "figures": [
     "../images/schema_dpregulator.svg"
    ],

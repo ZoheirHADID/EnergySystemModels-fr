@@ -233,6 +233,119 @@ Toutes les entrées
 
 Lignes du ``df`` de sortie : ``fluid``, ``F_kgs``, ``Q_m3h``, ``dn``, ``Kv_max``, ``dp_setpoint_Pa``, ``p_return_Pa``, ``dp_open_Pa``, ``dP_Pa``, ``regulating``, ``P_out_Pa``.
 
+.. note::
+
+   Les trois blocs Python de cette page décrivent l'API du modèle et s'exécutent
+   chacun de son côté ; les **résultats de la scène** livrée, plus bas, constituent
+   un relevé d'interface et non une sortie de ces blocs.
+
+.. _regulateur_dp_scene:
+
+La scène livrée : deux colonnes, un STAP, un circuit non régulé
+----------------------------------------------------------------
+
+**Où la trouver.** Menu **Fichier > Exemples > 3 - Hydraulique > Regulation >
+Regulateur de pression differentielle (STAP)**. C'est le cas d'usage réel : un
+STAP en pied de colonne tient 20 kPa sur les **deux étages** qu'il alimente,
+pendant qu'un **autre circuit**, non régulé, partage le même réseau — c'est lui
+qui fait varier la pression amont et met le régulateur à l'épreuve.
+
+La scène compte **dix-neuf nœuds** : une bâche, une pompe à courbe, un té de
+départ, deux étages (tuyau + vanne TA), le STAP, un circuit non régulé, et des
+capteurs de débit.
+
+**Paramètres de la scène** — relevés dans le fichier livré :
+
+.. list-table:: Paramètres
+   :header-rows: 1
+   :widths: 16 24 20 40
+
+   * - Nœud
+     - Paramètre
+     - Valeur
+     - Ce qu'elle impose
+   * - Bâche (10)
+     - ``p`` / ``choice_boundary``
+     - **2,0 bar** / *Pression imposée*
+     - la pression de retour, référence du ΔP
+   * - Pompe (260)
+     - ``choice_mode``
+     - *Courbe (3 points)*
+     - Q-HMT : (5 ; 20 ; 35) m³/h → (32 ; 28 ; 20) m et rendements (0,45 ; 0,72 ; 0,62)
+   * - Pompe (260)
+     - ``pdis``
+     - **5,0 bar**
+     - pression de refoulement visée
+   * - STAP (945)
+     - ``setpoint``
+     - **20 kPa**
+     - la consigne de pression différentielle
+   * - STAP (945)
+     - ``choice_dn``
+     - *STAP-DN50*
+     - le catalogue (Kv max)
+   * - STAP (945)
+     - ``circuit_end``
+     - *Retour colonne régulée*
+     - **le nœud dont la pression sert de référence** au ΔP tenu
+   * - TA étage 1 (520)
+     - ``choice_dn`` / ``turns``
+     - *STAD-DN32* / **2,5 tours**
+     - l'équilibrage de l'étage 1
+   * - TA étage 2 (520)
+     - ``choice_dn`` / ``turns``
+     - *STAD-DN32* / **2,5 tours**
+     - l'équilibrage de l'étage 2
+
+.. note::
+
+   ``circuit_end`` est le paramètre qui décide de tout : c'est **lui** qui dit au
+   régulateur *entre quels deux points* il doit tenir 20 kPa. Le mettre sur le
+   mauvais nœud ne provoque aucune erreur — le régulateur tient alors un ΔP juste,
+   mais pas celui qu'on voulait.
+
+**Paramètres et valeurs de la scène livrée** (relevé d'interface du 06/12/2026,
+exécution hors IHM : ``fileLoad`` puis ``simulate()``, nœud par nœud) :
+
+.. code-block:: text
+
+   État du réseau : converged, résidu max 9.1e-16 < tolérance 1e-08 (33 évaluations)
+
+   Bâche (10)                 p_eff = 2.000 bar
+   Pompe (260)                pref = 4.3458 bar   q = 2.619 m³/h
+                              hmt  = 23.96 m      eta = 0.709
+   Aller colonne (530)        v = 0.6788 m/s  re = 33827  dp = 2337.46 Pa
+   STAP colonne (945)         dp = 189729.17 Pa   pout = 2.3949 bar
+                              mode = régule (consigne tenue)
+   Étage 1 (530)              v = 0.9686 m/s  re = 30892  dp = 5935.62 Pa
+   Équilibrage étage 1 (520)  dp = 13025.83 Pa  kv = 7.770  q = 2.804 m³/h
+   Étage 2 (530)              v = 0.6886 m/s  re = 21962  dp = 5278.99 Pa
+   Équilibrage étage 2 (520)  dp = 14587.25 Pa  kv = 5.220  q = 1.994 m³/h
+   Autre circuit (530)        v = 3.3520 m/s  re = 167045 dp = 94779.42 Pa
+   Équilibrage autre (520)    dp = 121448.58 Pa kv = 21.500 q = 23.694 m³/h
+   Capteur Q étage 1          display = 2.8 m³/h
+   Capteur Q étage 2          display = 2.0 m³/h
+
+**Ce que ces chiffres disent, et pourquoi c'est l'usage réel du STAP.** Le
+régulateur annonce ``mode = régule`` et absorbe **189,7 kPa** entre sa sortie et
+le retour de la colonne : il tient bien ses 20 kPa, et c'est **lui** qui encaisse
+tout l'écart de pression du réseau. Les deux étages reçoivent **2,8** et
+**2,0 m³/h**, et leurs vannes TA (7,77 et 5,22 de Kv) ne sont là que pour égaliser
+les deux — elles ne participent pas à la régulation.
+
+Le **circuit non régulé**, lui, prend **23,7 m³/h**, soit **89 %** du débit total
+de la pompe (26,6 m³/h). C'est ce qui rend le cas intéressant : sans STAP, une
+variation de ce circuit déplacerait toute la pression disponible sur les colonnes.
+Le STAP la découple — c'est exactement ce qu'on lui demande, et la scène le
+montre en une seule exécution.
+
+.. admonition:: Ce que cette section ne prétend pas
+   :class: note
+
+   La scène **n'est pas** une validation au sens de l'encadré ci-dessous : elle
+   montre le régulateur en situation. La validation, elle, porte sur le Kv du
+   régulateur (ISA-75.01.01 / IEC 60534-2-1).
+
 Pour aller plus loin
 --------------------
 

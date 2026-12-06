@@ -415,7 +415,7 @@ montre cette section : la scène livrée, les paramètres exacts à y saisir, et
 **résultats que la scène affiche** — pas seulement la référence du livre.
 
 **Où la trouver.** Menu **Fichier > Exemples >
-3 - Hydraulique > Conduite vapeur surchauffee (Crane 2009 ex. 7-10)**.
+4 - Composants et utilités > Conduite vapeur surchauffee (Crane 2009 ex. 7-10)**.
 La scène contient **trois nœuds**, reliés par une seule liaison :
 
 ====================  ==========  ==========================================
