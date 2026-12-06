@@ -708,8 +708,8 @@
   },
   "docs/source/003-ahu_modules/composant_recuperateur_roue.rst": {
    "blocs": 2,
-   "empreinte": "ec3df9fc597b3139",
-   "mesure": "2026-12-03T21:09",
+   "empreinte": "2a163c7ef9cca8c5",
+   "mesure": "2026-12-06T21:06",
    "figures": [
     "../images/schema_thermalwheelexchanger.svg"
    ],

@@ -155,3 +155,69 @@ Sortie réelle :
 
    Source : **ASHRAE Handbook — HVAC Systems and Equipment, 2008 (SI)**, ch. 25 (*Air-to-Air Energy Recovery*).
 
+.. _roue_scene:
+
+La scène livrée : une roue enthalpique à 50 %
+---------------------------------------------
+
+**Où la trouver.** Menu **Fichier > Exemples > 4 - Composants et utilités >
+Roue de recuperation (ASHRAE 2008 ch. 25 ex. 1)**. Six nœuds : deux entrées d'air,
+la roue (op 480) et deux capteurs de température.
+
+**Paramètres**, relevés dans le fichier livré :
+
+.. list-table:: Paramètres de la scène
+   :header-rows: 1
+   :widths: 26 24 50
+
+   * - Nœud
+     - Paramètre
+     - Valeur
+   * - Air neuf (170)
+     - ``t`` / ``rh`` / ``vflow``
+     - **35 °C** / **20 % HR** / 15 876 m³/h
+   * - Air extrait (170)
+     - ``t`` / ``rh`` / ``vflow``
+     - **24 °C** / **50 % HR** / 15 372 m³/h
+   * - Roue (480)
+     - ``eff``
+     - **50 %** (efficacité enthalpique)
+   * - Roue (480)
+     - ``ttarget``
+     - 16 °C (consigne, non atteinte ici)
+
+**Paramètres et valeurs de la scène livrée** (relevé du 06/12/2026) :
+
+.. code-block:: text
+
+   État : converged, point fixe constaté (la passe reproduit les mêmes valeurs)
+
+   Roue (480)
+      q     = -13.268 kW   (puissance échangée, négative : l'air neuf se refroidit)
+      t1o   = 29.50 °C     (air neuf soufflé)
+      heff  = 50.0 %       (efficacité enthalpique effectivement appliquée)
+   Capteur air neuf soufflé   29.50 °C   HR 31,72 %   w 8,138 g/kg
+   Capteur air rejeté         29.47 °C   HR 31,81 %   w 8,149 g/kg
+
+**Ce que ça apprend — et c'est le cas le plus parlant du guide.** L'air neuf entre
+à **35 °C / 20 %** et sort à **29,50 °C / 31,72 %** ; l'air extrait entre à
+**24 °C / 50 %** et ressort à **29,47 °C / 31,81 %**. Les deux sortent **presque à
+la même température et à la même humidité** : c'est exactement ce que fait une roue
+**enthalpique** — elle échange chaleur **et** humidité, et les deux flux tendent vers
+un état commun.
+
+**Le chiffre à retenir** : **−13,268 kW** échangés, soit **13,3 kW** de froid
+gratuit en été. Une roue purement sensible aurait laissé l'humidité inchangée et
+donné un tout autre état de sortie : c'est la différence entre efficacité
+**sensible** et efficacité **enthalpique**, et c'est cette dernière que le nœud
+applique ici (``heff = 50,0``).
+
+.. warning::
+
+   **Aucun test de la librairie ne confronte encore la roue à un exemple chiffré
+   publié** — c'est dit dans l'encadré ci-dessous. Cette scène ne change rien à ce
+   constat : elle **montre** le modèle, elle ne le **valide** pas. Les 29,50 °C
+   affichés viennent du modèle lui-même, pas d'une source. Un « 29,5 °C publié »
+   figure dans le titre du capteur ; il ne faut pas le lire comme une validation.
+
+
