@@ -514,6 +514,124 @@ Paramètres à personnaliser
        de l'alimentation
 
 Voir aussi
+
+.. _aeration_step:
+
+Aération biologique d'une STEP — ``WastewaterAeration``
+-------------------------------------------------------
+
+**Module documenté :** ``ThermodynamicCycles.WastewaterAeration.WastewaterAeration``.
+
+**Rôle.** Calculer la **puissance du surpresseur** d'une station d'épuration à
+boues activées, en partant du besoin en oxygène du bassin. C'est, sur une STEP
+réelle, **le premier poste de consommation électrique** — d'où l'intérêt.
+
+**La chaîne**, en quatre étapes :
+
+1. **besoin en O₂** (kgO₂/j), en trois termes : synthèse
+   :math:`a' \times \text{charge DBO}_5`, respiration endogène
+   :math:`b' \times \text{MVS}` (avec :math:`\text{MVS} = \text{DBO}_5/C_m`), et
+   nitrification :math:`\nu \times N_{nitrifi\acute{e}}`, où
+   :math:`\nu = 2M(O_2)/M(N) = 4{,}569` kgO₂/kgN (stœchiométrie
+   NH₃ + 2 O₂ → NO₃⁻, Templeton & Butler 2011, ch. 6 § 6.1 p. 61) ;
+2. **rendement de transfert en service** :
+   :math:`OTE = SOTE_{/m} \times \text{profondeur} \times \alpha` ;
+3. **pression de refoulement** : :math:`P_{atm} + \rho g h + \Delta P_{diffuseurs}`,
+   :math:`\rho` de l'eau par CoolProp ;
+4. **compression** : déléguée à ``ThermodynamicCycles.Compressor`` — pas
+   réimplémentée.
+
+**Ce qui n'est pas cité — donc est une entrée, sans défaut.** Ni Metcalf & Eddy ni
+le BREF CWW ne sont détenus (vérifié le 23/11/2026). La charge par
+équivalent-habitant, :math:`a'`, :math:`b'`, :math:`C_m`, le taux de nitrification,
+le SOTE par mètre, α et la perte de charge des diffuseurs sont donc **fournis par
+l'appelant** ; un attribut laissé à ``None`` lève ``ValueError`` **en nommant
+lesquels manquent**.
+
+**Les simplifications sont déclarées**, pas cachées : le transfert n'est corrigé
+que par α — ni β (salinité), ni déficit d'O₂ dissous, ni correction de température
+:math:`\theta^{T-20}`.
+
+Exemple : 100 000 équivalents-habitants
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Les valeurs de procédé sont celles du cas de contrôle (60 g DBO₅/EH/j,
+12 g NTK/EH/j, Cm = 0,10, a' = 0,6, b' = 0,08, nitrification 0,80, SOTE 7 %/m sur
+5 m, α = 0,50, diffuseurs 4 kPa, η_is 0,685) :
+
+.. code-block:: python
+
+   from ThermodynamicCycles.WastewaterAeration import WastewaterAeration as WW
+
+   w = WW.Object()
+   w.population_equivalent = 100000
+   w.BOD5_g_per_PE_d, w.TKN_g_per_PE_d = 60.0, 12.0
+   w.sludge_loading_kgBOD_per_kgMLVSS_d = 0.10
+   w.a_prime, w.b_prime = 0.6, 0.08
+   w.nitrified_fraction = 0.80
+   w.SOTE_per_m, w.diffuser_depth_m, w.alpha = 0.07, 5.0, 0.50
+   w.diffuser_dp_kPa, w.eta_is = 4.0, 0.685
+   w.T_air_degC, w.T_water_degC = 15.0, 15.0
+   w.operating_hours = 8760.0
+   w.plant_reference_MWh_per_year = 3500.0
+   w.calculate()
+
+   print(f"O2 = {w.O2_total_kg_h:.1f} kgO2/h, air = {w.air_flow_kg_s:.2f} kg/s")
+   print(f"refoulement {w.discharge_pressure_bar:.3f} bar, "
+         f"{w.blower_power_kW:.1f} kW, {w.annual_MWh:.0f} MWh/an "
+         f"({w.share_of_plant_pct:.1f} %)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   O2 = 532.8 kgO2/h, air = 3.65 kg/s
+   refoulement 1.543 bar, 197.2 kW, 1727 MWh/an (49.4 %)
+
+**Ce que ça apprend — et où va l'oxygène.** Les trois termes du besoin :
+
+.. list-table:: Décomposition du besoin en oxygène
+   :header-rows: 1
+   :widths: 34 24 42
+
+   * - Terme
+     - kgO₂/j
+     - Ce qu'il représente
+   * - Synthèse (DBO₅)
+     - **3 600**
+     - oxydation de la pollution carbonée, a' = 0,6
+   * - Respiration endogène
+     - **4 800**
+     - entretien de 60 t de boues (MVS = 6 000/0,10)
+   * - Nitrification
+     - **4 386**
+     - 2 400 kg N/j × 0,80 × 4,569 kgO₂/kgN
+   * - **Total**
+     - **12 787**
+     - soit **532,8 kgO₂/h**
+
+**Le résultat contre-intuitif** : la **respiration endogène (4 800 kg/j) dépasse
+la synthèse (3 600)**. Autrement dit, la station consomme **plus d'oxygène pour
+entretenir ses boues que pour traiter la pollution**. C'est ce qui fait qu'un
+bassin surdimensionné en boues consomme plus qu'un bassin bien dimensionné — et
+c'est pourquoi Cm compte autant que la charge entrante.
+
+**Le chiffre qui décide d'un projet** : **1 727 MWh/an**, soit **49,4 %** de la
+consommation de référence de la STEP (3 500 MWh/an). L'aération est bien la moitié
+du compte. Avec un surpresseur Roots (η_is 0,56) au lieu d'une vis (0,685), la
+puissance passerait de 197,2 à **241,2 kW** et l'énergie annuelle de 1 727 à
+**2 113 MWh/an** — soit **+22,3 %** et **60,4 %** de la consommation de la STEP.
+La technologie du surpresseur change **plus de 20 %** sur la facture.
+
+.. admonition:: Ce que cette section ne prétend pas
+   :class: note
+
+   Les coefficients de procédé (a', b', Cm, SOTE, α) **ne sont pas cités** — leurs
+   sources ne sont pas détenues. Ce sont des **entrées**, et les valeurs de
+   l'exemple sont celles d'un cas de contrôle, pas d'une source publiée. Les
+   calculs d'oxygène et de compression, eux, reposent sur la stœchiométrie
+   (Templeton & Butler 2011) et sur ``Compressor``.
+
 ----------
 
 - :doc:`../006-pinch_analysis/index` — l'intégration énergétique d'une colonne

@@ -14612,7 +14612,9 @@
    "noeud_ihm": [
     "wastewater_aeration"
    ],
-   "pages": []
+   "pages": [
+    "002-thermodynamic_cycles/separation.rst"
+   ]
   }
  }
 }
