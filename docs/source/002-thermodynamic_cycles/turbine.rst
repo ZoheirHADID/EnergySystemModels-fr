@@ -248,8 +248,8 @@ débit, et garde celui de la source dans ``TB30.F_upstream``.
 
    Source : **P. S. Varbanov, S. Doyle, R. Smith, *Modelling and Optimization of Utility Systems*, Chem. Eng. Res. Des. 82(A5) (2004) 561-578**, p. 563-566, éq. 11 et 12.
 
-Exemple de l'article — étude de cas de `SteamTurbineWillans`
--------------------------------------------------------------
+Exemple de l'article — étude de cas de ``ThermodynamicCycles.Turbine.SteamTurbineWillans``
+------------------------------------------------------------------------------------------
 
 Les valeurs ci-dessous sont celles de l'article, pas un cas choisi par nous :
 Table 9 p. 574 (``L`` et ``B`` des turbines T3 et T4), Fig. 24 (fonctionnement

@@ -534,7 +534,7 @@ réelle.
 **Rien n'est réécrit.** La classe assemble :
 
 * ``Compressor.ReciprocatingCompressorWinandy`` — débit et puissance ;
-* ``HEX.SegmentedTubeCondenser`` / ``HEX.SegmentedTubeEvaporator`` — l'UA est
+* ``HEX.SegmentedTubeCondenser`` / ``ThermodynamicCycles.HEX.SegmentedTubeEvaporator`` — l'UA est
   **calculé** par les coefficients locaux sur la géométrie donnée ;
 * ``Expansion_Valve`` — détente isenthalpique.
 

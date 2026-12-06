@@ -8695,7 +8695,9 @@
    "noeud_ihm": [
     "segmented_evaporator"
    ],
-   "pages": []
+   "pages": [
+    "002-thermodynamic_cycles/chiller.rst"
+   ]
   },
   "ThermodynamicCycles.HEX.ShellAndTubeDesignHEX.EchangeurCalandreDesignHEX": {
    "module": "ThermodynamicCycles.HEX.ShellAndTubeDesignHEX",
@@ -14236,7 +14238,9 @@
    "noeud_ihm": [
     "steam_turbine_willans"
    ],
-   "pages": []
+   "pages": [
+    "002-thermodynamic_cycles/turbine.rst"
+   ]
   },
   "ThermodynamicCycles.Turbine.Turbine.Object": {
    "module": "ThermodynamicCycles.Turbine.Turbine",
