@@ -1638,3 +1638,39 @@
   bloc de style (il ne vivait que dans le répertoire de travail) ; vérifier le
   CSS dans le build (`_static/esm_pleine_largeur.css`) et pas seulement le RST.
 
+
+## 2026-12-06 — Validation : le moteur de Gicquel entre dans le guide
+
+- Unité : remonter dans le guide les validations mises à jour par l'agent de
+  `sprint/validation/` (livraisons du 05-06/12/2026), en partant des pages que le
+  banc laissait au cran 2.
+- Fait :
+  - `002-thermodynamic_cycles/combustion_moteurs.rst` — section
+    `ReciprocatingEngine` : nouveau bloc « Validation : le moteur gaz industriel
+    de Gicquel (ch. 9) ». Cas publié du **moteur MAN E 2842** (Gicquel 2021,
+    ch. 9, p. 235-237, PDF p. 276-278) : r = 12, T₃ = 1 834 °C, **91,6 bar**
+    publiés. La classe rend **86,06 bar** (−6,0 %) ; l'écart est **déclaré et
+    expliqué** (Gicquel modélise ce moteur en trois temps avec 3,3 % de RGO et une
+    chambre à rendement 0,79, que le cycle d'Otto n'a pas). Table de plage
+    r = 9 … 20 avec P₃, T₂ et rendement, tous mesurés.
+  - Même page — la sortie publiée du bloc `Combustor_cantera` **ne correspondait
+    plus** au code : les traces de mise au point (`M_air=`, `h1=`, composition,
+    équilibrage Cantera) **disparaissent** depuis une correction antérieure.
+    Sortie ré-exécutée et republicée. Deux lignes `…` de troncature inventées ont
+    été retirées : le contrat du banc les vérifie ligne à ligne.
+  - `002-thermodynamic_cycles/melangeur_flash_stockage.rst` — section
+    `MixedStorage` : l'encadré « l'exemple publié » ne décrivait pas ce modèle
+    (il parlait du flash de Michelsen). Remplacé par un encadré honnête : **aucun
+    exemple numérique publié** de ballon mélangé dans les sources détenues
+    (recherche Cengel 2008/2015, Moran 2003, ASHRAE F21 le 06/12/2026), et
+    contrôle **analytique** à la place — écart **0,000 K** sur les six pas,
+    τ = 9 858,5 s, T∞ = 59,321 °C. Ce qui est garanti et ce qui ne l'est pas est
+    écrit dans l'encadré.
+- Banc : `combustion_moteurs.rst` **cran 2 → 5** (`personnalisable`), sorti de la
+  liste `RECUL`. `melangeur_flash_stockage.rst` reste au cran 2 : le recul vient
+  d'un **autre** bloc (flash P = 9,989 bar), préexistant et hors périmètre.
+- Build : **0 warning, 0 error** (`sphinx 9.1.0`, `-W --keep-going`).
+- Écarté : les 4 autres pages en recul (`composants_cta`, `vanne_generique`,
+  `guide_audit_facture`) — leurs blocs fautifs sont préexistants et sans rapport
+  avec les validations reçues.
+

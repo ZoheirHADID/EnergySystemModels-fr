@@ -795,12 +795,53 @@ Sortie réelle :
    T ballon         : 54.37 °C
    Énergie cumulée  : 22.853 kWh
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : ce qui est vérifié, et ce qui ne l'est pas
    :class: validation
 
-   **Flash isotherme** : le flash PT de CoolProp et la méthode de Michelsen 1982 (test de stabilité) servent de référence chiffrée.
+   **Il n'existe pas, dans les sources détenues, d'exemple numérique publié d'un
+   ballon parfaitement mélangé alimenté en continu.** Recherche faite le 06/12/2026
+   dans Cengel 2008, Cengel 2015, Moran 2003 et ASHRAE Fundamentals 2021 : les
+   seuls cas de ballon publiés sont des réservoirs **rigides** (masse constante,
+   sans écoulement), qui ne régissent pas la même équation. Le modèle n'est donc
+   **pas validé sur une valeur publiée**, et la page ne prétend pas le contraire.
 
-   Vérifié par ``test/ThermodynamicCycles/FlashTank/test_stabilite_michelsen.py``.
+   Ce qui est vérifié, en revanche, est une **identité analytique**, pas une
+   valeur de recette : la solution de l'équation différentielle est connue
+   exactement et se calcule à la main. Avec :math:`\tau = \rho V C_p / (\dot m C_p + US)`
+   et :math:`T_\infty = (\dot m C_p T_i + U S T_{amb})/(\dot m C_p + US)`, la
+   température du ballon suit, à :math:`C_p` constant,
 
-   Source : **M. L. Michelsen, *Fluid Phase Equilibria* 9 (1982) 1-19** ; **CoolProp** (flash TP).
+   .. math::
+
+      T(t) = T_\infty + \left(T_0 - T_\infty\right) e^{-t/\tau}
+
+   C'est exactement la loi de réponse du premier ordre (Cengel 2008, § 6,
+   échangeur de chaleur à courant continu ; même forme que la réponse d'un
+   capteur à constante de temps, cf. ASHRAE Fundamentals 2021, ch. 16, temps de
+   renouvellement). Ce contrôle a été **fait le 06/12/2026** sur le cas de la page
+   (V = 0,5 m³, T₀ = 15 °C, U = 1 W/m²/K, S = 3 m², T_amb = 12 °C, eau à
+   60 °C et 0,05 kg/s, six pas d'une heure) :
+
+   ==========  ==============  ==============  ==========
+   Pas         Classe (°C)     Analytique      Écart (K)
+   ==========  ==============  ==============  ==========
+   1           28,559          28,559          0,000
+   2           37,969          37,969          0,000
+   3           44,501          44,501          0,000
+   4           49,035          49,035          0,000
+   5           52,181          52,182          −0,001
+   6           54,366          54,366          0,000
+   ==========  ==============  ==============  ==========
+
+   avec :math:`\tau` = 9 858,5 s et :math:`T_\infty` = 59,321 °C. L'écart est
+   **nul à l'affichage** : la classe n'applique pas un schéma d'Euler mais
+   **la solution exacte** de l'équation, recalculée à chaque pas avec le
+   :math:`C_p` du pas (d'où le −0,001 K du 5\ :sup:`e` pas).
+
+   **Ce que cela garantit, et ce que cela ne garantit pas.** Cela garantit que
+   l'intégration n'introduit aucune erreur et que :math:`\tau` et
+   :math:`T_\infty` sont bien construits ; cela **ne garantit pas** que les
+   valeurs absolues soient justes, puisque aucun cas publié ne permet de le dire.
+   La limite est écrite ici, pas contournée.
+
 

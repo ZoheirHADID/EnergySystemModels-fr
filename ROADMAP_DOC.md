@@ -17,6 +17,27 @@
 3. **Montrer l'IHM `PyqtSimulator`** — pour ceux qui ne passeront jamais par
    Python.
 
+## État mesuré au 2026-12-06
+
+> Mesure fraîche du banc après l'unité « Validation : le moteur de Gicquel »
+> (`py tools/banc_doc.py --page …`, puis `--resume`). Les lignes ci-dessous sont
+> la **mesure**, pas une déclaration.
+
+| Mesure | Valeur |
+|---|---|
+| Pages `.rst` au banc | **170** (toutes mesurées) |
+| Cran 5 (`personnalisable`) | **120** |
+| Cran 2 (`exécuté`) | 4 |
+| Cran 1 (`plante`) | 1 |
+| Cran 0 (prose / index) | 37 |
+| Pages en **recul** | **4** (`melangeur_flash_stockage`, `composants_cta`, `vanne_generique`, `guide_audit_facture`) |
+| Build Sphinx | **0 warning, 0 error** (`sphinx 9.1.0`, `-W --keep-going`) |
+
+`combustion_moteurs.rst` est passé de **cran 2 à cran 5** le 2026-12-06 : la
+validation du moteur gaz industriel de Gicquel (ch. 9) y est désormais chiffrée,
+avec l'écart de −6,0 % sur la pression de fin de combustion **déclaré et
+expliqué**.
+
 ## État mesuré au 2026-09-27
 
 | Mesure | Valeur |

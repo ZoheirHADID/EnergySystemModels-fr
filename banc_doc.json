@@ -196,19 +196,19 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/combustion_moteurs.rst": {
-   "blocs": 7,
-   "empreinte": "a976e60413e63bf6",
-   "mesure": "2026-12-03T19:35",
+   "blocs": 8,
+   "empreinte": "40d0dbcf1cad669d",
+   "mesure": "2026-12-06T15:42",
    "figures": [
     "../images/schema_combustion_moteurs.svg"
    ],
    "blocage": null,
-   "motif": "ligne publiée absente de la sortie réelle : '---------------------------------------- 1'",
+   "motif": "",
    "extraits": null,
-   "cran": 2,
-   "nom": "exécuté",
+   "cran": 5,
+   "nom": "personnalisable",
    "cran_max": 5,
-   "recul": true
+   "recul": null
   },
   "docs/source/002-thermodynamic_cycles/compressor.rst": {
    "blocs": 9,
@@ -432,7 +432,7 @@
   "docs/source/002-thermodynamic_cycles/melangeur_flash_stockage.rst": {
    "blocs": 7,
    "empreinte": "c10b780594beef0b",
-   "mesure": "2026-12-03T19:37",
+   "mesure": "2026-12-06T15:58",
    "figures": [
     "../images/schema_flowsheet_primitives.svg"
    ],

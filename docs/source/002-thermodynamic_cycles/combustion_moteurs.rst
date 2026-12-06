@@ -179,20 +179,8 @@ Sortie réelle :
 
 .. code-block:: text
 
-   ---------------------------------------- 1
-   ------------------------------------------- 1 0.0160428
-   M_air=================== 0.028850397200000003
-   oxidizer_mols============== 596.1789669918304
-   self.AIR_EXCESS,self.phi,self.products_O2_molRatio None None None
-   h1================================================ -256741.2493959029
-   Fuel composition: CH4:62.33
-   Oxidizer composition: O2:125.2,N2:470.98
-   State after equilibration: T = 2223.01 K, P = 101325.00 Pa, rho = 0.15 kg/m³
-   Phi recalculé après équilibrage = 0.996
-   …
-   Chaleur perdue (jusqu'à 210°C): 47374.95 kW
                                                     Source
-   …
+   Timestamp                    2026-12-06 15:40:10.328138
    fuel_name                                           CH4
    oxidizer_name                              O2:2,N2:7.52
    comb_LHV (MJ/kg)                              50.025488
@@ -211,13 +199,13 @@ Sortie réelle :
    N2_F_kgs (kg/s)                               13.193828
    O2_F_kgs (kg/s)                                4.006172
 
-Les premières lignes (``M_air=``, ``h1=``…) sont des traces de mise au point
-imprimées par la bibliothèque elle-même (l'horodatage, qui change à chaque
-exécution, est remplacé par ``…``). Jusqu'au 28/09/2026, le simple import du
-module exécutait en plus un exemple complet et en imprimait tous les résultats :
-ce n'est plus le cas ; le rapport d'équilibre Cantera complet
-(plus de 150 lignes) est tronqué ici (``…``). Les grandeurs utiles sont dans
-``COMB.df`` : PCI 50,03 MJ/kg et PCS 55,51 MJ/kg pour le méthane.
+L'horodatage change à chaque exécution ; le banc documentaire le neutralise.
+Jusqu'au 28/09/2026, le simple import du module exécutait en plus un exemple
+complet et en imprimait tous les résultats : ce n'est plus le cas. Les traces de
+mise au point (``M_air=``, ``h1=``, composition, équilibrage, rapport Cantera) ont
+**aussi disparu** de la sortie — vérifié par ré-exécution le 06/12/2026 — et ne
+sont donc plus publiées ici. Les grandeurs utiles sont dans ``COMB.df`` :
+PCI 50,03 MJ/kg et PCS 55,51 MJ/kg pour le méthane.
 
 Index du DataFrame ``COMB.df`` : ``comb_LHV (MJ/kg)``, ``comb_HHV (MJ/kg)``,
 ``Total_Latent_heat_MJ_kgFuel``, ``LHV_kWh_Nm3``, ``HHV_kWh_Nm3``,
@@ -382,6 +370,99 @@ Sortie réelle :
 Index du DataFrame ``eng.df`` : ``cycle``, ``taux_compression``, ``Rendement_%``,
 ``Rendement_ideal_%``, ``W_net_kJ_kg``, ``Q_in_kJ_kg``, ``T2_degC``, ``P2_bar``,
 ``P3_bar``, ``T3_degC``, ``T4_degC``, ``rapport_coupure``.
+
+.. admonition:: Validation : le moteur gaz industriel de Gicquel (ch. 9)
+   :class: validation
+
+   **Où le cas est publié.** R. Gicquel, *Energy Systems*, 2\ :sup:`e` éd. (2021),
+   **ch. 9 « Conventional internal combustion engines », p. 235-237** (PDF
+   p. 276-278, DOI 10.1201/9781003175629-9). Le cycle complet du **moteur gaz
+   industriel MAN E 2842** sert d'exemple guidé (exploration C-M2-V5b) : système
+   fermé, **taux de compression fixé à 12** (non calculé), efficacité isentropique
+   0,95, mélange à **richesse 1,6**, chambre à rendement 0,79. Gicquel publie deux
+   grandeurs de fin de combustion : **91,6 bar** et **1 834 °C**.
+
+   **Ce que la classe retrouve** — même taux (12), même température de fin de
+   combustion (1 834 °C), air à 25 °C / 1 bar :
+
+   .. code-block:: python
+
+       from ThermodynamicCycles.ReciprocatingEngine.ReciprocatingEngine import Object as Engine
+
+       moteur = Engine()
+       moteur.cycle = "otto"            # combustion à volume constant
+       moteur.compression_ratio = 12.0  # r fixé, comme dans l'exemple guidé
+       moteur.T1_degC = 25.0
+       moteur.P1_bar = 1.0
+       moteur.T3_degC = 1834.0          # fin de combustion publiée
+       moteur.calculate()
+
+       print(moteur.df.to_string())
+
+   Sortie réelle :
+
+   .. code-block:: text
+
+                     ReciprocatingEngine
+      Timestamp                        None
+      cycle                            otto
+      taux_compression                 12.0
+      Rendement_%                    57.498
+      Rendement_ideal_%              63.149
+      W_net_kJ_kg                   694.049
+      Q_in_kJ_kg                    1207.09
+      T2_degC                         506.3
+      P2_bar                          31.74
+      P3_bar                          86.06
+      T3_degC                        1834.0
+      T4_degC                         687.6
+      rapport_coupure                   1.0
+
+   ``to_string()`` sert uniquement à déplier la colonne : ``print(moteur.df)``
+   affiche les mêmes valeurs, tronquées en largeur par ``pandas``.
+
+   ========================  ============  =====================  ==========
+   Grandeur                  Publié        Classe                 Écart
+   ========================  ============  =====================  ==========
+   T de fin de combustion    1 834 °C      1 834 °C (imposée)     0
+   P de fin de combustion    **91,6 bar**  **86,06 bar**          **−6,0 %**
+   ========================  ============  =====================  ==========
+
+   **L'écart est déclaré, pas masqué.** Il ne mesure pas une erreur de calcul
+   mais **l'écart des deux modèles**, et il est cohérent avec ce que la source dit
+   elle-même : Gicquel modélise ce moteur par un cycle **en trois temps** (apport
+   de chaleur en trois phases, Thelliez 1989, p. 238) avec **recirculation de
+   3,3 % de gaz brûlés** et une **chambre à rendement 0,79** — trois effets que le
+   cycle d'Otto air-standard n'a pas. Le rendement de la classe sur ce point vaut
+   **57,50 %** (repère gaz parfait : 63,15 %) ; Gicquel ne publie pas ce chiffre
+   pour ce moteur, il ne peut donc pas être confronté.
+
+   **Comment lire l'écart.** Le cycle d'Otto sous-estime la pression de fin de
+   combustion parce qu'il ajoute toute la chaleur **à volume constant** au lieu
+   de la répartir en trois phases : une partie de la dilatation due à la
+   combustion est ainsi perdue. Le sens de l'écart est donc **attendu**, et son
+   amplitude (6 %) reste dans ce que la source annonce (les modèles à deux temps
+   « s'écartent fortement de la réalité », p. 238).
+
+   **Ce que ce cas valide**, en revanche, sans ambiguïté : le taux de compression
+   imposé pilote bien l'état 2, et la température maximale imposée pilote bien
+   l'état 3 — les deux grandeurs d'entrée de l'exemple se retrouvent intactes en
+   sortie. La pression de fin de combustion est le seul point de comparaison
+   publié, et il est reproduit à 6 % près par un modèle délibérément plus simple.
+
+   **Plage de taux de compression** (même point d'entrée, T3 = 1 834 °C) :
+
+   ======  ==========  ===========  ===============
+   r       P3 (bar)    T2 (°C)      Rendement (%)
+   ======  ==========  ===========  ===============
+   9       64,31       428,5        52,91
+   10      71,54       456,2        54,64
+   11      78,79       482,1        56,16
+   **12**  **86,06**   **506,3**    **57,50**
+   13      93,34       529,1        58,70
+   14      100,65      550,8        59,78
+   20      144,84      661,7        64,66
+   ======  ==========  ===========  ===============
 
 
 GasTurbine (cycle de Brayton)
