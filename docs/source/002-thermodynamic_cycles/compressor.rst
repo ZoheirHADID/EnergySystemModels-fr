@@ -749,6 +749,89 @@ Validation (ANSI/AHRI 540-2015, annexe F)
 
    Source : **Çengel & Boles, *Thermodynamics: An Engineering Approach*,** ch.7 (compresseurs) ; **Moran & Shapiro 2003**, § 6.11.
 
+.. _compresseur_scene:
+
+La scène livrée : compresseur 15 bar, et sa chaleur récupérée
+-------------------------------------------------------------
+
+**Où la trouver.** Menu **Fichier > Exemples > 4 - Composants et utilités >
+Compresseur**. Onze nœuds, mais **deux circuits indépendants** : le compresseur
+d'air (source → op 90 → sortie), et un **circuit d'eau** qui récupère sa chaleur
+(source eau → ``Heater_Cooler`` op 160). C'est la démonstration du couplage
+thermique d'un compresseur refroidi.
+
+**Paramètres**, relevés dans le fichier livré :
+
+.. list-table:: Paramètres de la scène
+   :header-rows: 1
+   :widths: 22 22 18 38
+
+   * - Nœud
+     - Paramètre
+     - Valeur
+     - Sens
+   * - Source air (10)
+     - ``f`` / ``t`` / ``choice_fluid``
+     - **0,2778 kg/s** / 20 °C / *Air*
+     - 1 000 kg/h d'air à l'aspiration
+   * - Compresseur (90)
+     - ``hp`` / ``tref`` / ``eta``
+     - **15,0 bar** / 80 °C / **0,70**
+     - refoulement visé, refroidissement à 80 °C, η_is 0,7
+   * - Compresseur (90)
+     - ``choice_cooled``
+     - *Oui*
+     - **refroidi** (c'est ce qui rend la récupération possible)
+   * - Source eau (10)
+     - ``f`` / ``t``
+     - 4 m³/h / 15 °C
+     - le fluide de récupération
+   * - Heater_Cooler (160)
+     - ``qtarget`` / ``choice_mode``
+     - **10,0** / *Puissance imposée*
+     - demande de 10 kW à l'eau
+
+**Paramètres et valeurs de la scène livrée** (relevé du 06/12/2026) :
+
+.. code-block:: text
+
+   État : converged, point fixe constaté (la passe reproduit les mêmes valeurs)
+
+   Compresseur (90)
+      qcomp    = 135.299 kW     (puissance de compression)
+      qloss    = 119.106 kW     (chaleur cédée au fluide de refroidissement)
+      tonocool = 488.19 °C      (refoulement SANS refroidissement)
+      tis      = 352.46 °C      (refoulement isentropique)
+   Sortie (30)
+      air à 15,000 bar, 80,0 °C, 1 000 kg/h
+   Heater_Cooler (160)
+      qth  = 119.106 kW         (ce qu'il reçoit réellement)
+      tout = 40.66 °C           (l'eau passe de 15 à 40,66 °C)
+
+**Ce que ça apprend — et c'est le résultat le plus parlant des scènes.** Le
+compresseur évacue **119,106 kW** et le refroidisseur reçoit **119,106 kW** : le
+couplage est **exact**, au chiffre près. Ce n'est pas une coïncidence de réglage :
+la demande du ``Heater_Cooler`` était de **10 kW** et il en reçoit **119,106**,
+parce que le modèle du compresseur **impose** sa chaleur à l'échangeur branché sur
+lui. C'est le fonctionnement d'un vrai refroidisseur de compresseur.
+
+**Pourquoi la valeur de ``tref`` compte tant** : sans refroidissement, l'air
+sortirait à **488,19 °C** ; refroidi à 80 °C, il sort à 80 °C. Le rendement
+isentropique affiche **352,46 °C** — la température qu'on aurait avec une
+compression parfaite depuis l'aspiration. L'écart entre 352 et 488 °C est
+**l'irréversibilité** ; l'écart entre 488 et 80 °C est la **chaleur récupérée**.
+
+Autrement dit : **135,30 kW** consommés, dont **119,11 kW** récupérables en eau
+chaude. Sur un site qui a besoin d'eau à 40 °C, **88 %** de l'énergie du
+compresseur est récupérable — c'est le chiffre qui décide d'un projet.
+
+.. admonition:: Ce que cette section ne prétend pas
+   :class: note
+
+   La scène **montre** un compresseur refroidi et sa récupération de chaleur. Elle
+   ne **valide** pas le rendement isentropique : la validation porte sur la courbe
+   constructeur et sur le modèle de Winandy (sections suivantes).
+
 .. _compresseur_winandy:
 
 Compresseur à pistons de Winandy (rendement à charge partielle)

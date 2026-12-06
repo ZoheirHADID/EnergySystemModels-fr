@@ -300,6 +300,90 @@ Lecture : à pleine charge les quatre points de l'article sont retrouvés à
 débit intermédiaire (40 t/h sur T3) n'est **pas** un point de l'article : la
 bibliothèque le calcule (2,134 MW à 63 % de charge) par la droite de Willans,
 mais il n'a pas de valeur publiée à confronter.
+.. _turbine_willans_scene:
+
+La scène livrée : les quatre points de Varbanov dans l'interface
+----------------------------------------------------------------
+
+**Où la trouver.** Menu **Fichier > Exemples > 4 - Composants et utilités >
+Turbines vapeur de Willans (Varbanov 2004)**. La scène contient **quatre turbines
+indépendantes**, chacune alimentée par sa propre source — de quoi comparer les
+quatre points de l'article **côte à côte**, sans changer les paramètres.
+
+**Paramètres**, relevés dans le fichier livré. Les deux turbines partagent la même
+vapeur (collecteur HP 42 bara, 400 °C) et le même collecteur aval (9,6 bara) :
+
+.. list-table:: Paramètres des quatre nœuds 621
+   :header-rows: 1
+   :widths: 26 10 10 10 10 10 24
+
+   * - Nœud
+     - ``pout``
+     - ``mmax``
+     - ``b``
+     - ``l``
+     - ``etam``
+     - Source (op 10)
+   * - T3, Fig. 24
+     - 9,6
+     - 63,6 t/h
+     - 1,43
+     - 0,429
+     - 0,994
+     - **20,0 t/h**
+   * - T3, Fig. 25
+     - 9,6
+     - 63,6
+     - 1,43
+     - 0,429
+     - 0,994
+     - **63,6 t/h**
+   * - T4, Fig. 24
+     - 9,6
+     - 67,4
+     - 1,47
+     - 0,289
+     - 0,994
+     - **20,9 t/h**
+   * - T4, Fig. 25
+     - 9,6
+     - 67,4
+     - 1,47
+     - 0,289
+     - 0,994
+     - **67,4 t/h**
+
+**Paramètres et valeurs de la scène livrée** (relevé du 06/12/2026, exécution
+hors IHM) :
+
+.. code-block:: text
+
+   État : converged, point fixe constaté (la passe reproduit les mêmes valeurs)
+
+   T3, Fig. 24 (20,0 t/h)   w = 0.0925 MW   wmax = 4.5427 MW   load = 31.4 %
+                            dhis = 367.70 kJ/kg
+   T3, Fig. 25 (63,6 t/h)   w = 4.5427 MW   wmax = 4.5427 MW   load = 100.0 %
+   T4, Fig. 24 (20,9 t/h)   w = 0.5184 MW   wmax = 4.6831 MW   load = 31.0 %
+   T4, Fig. 25 (67,4 t/h)   w = 4.6831 MW   wmax = 4.6831 MW   load = 100.0 %
+
+**Ce que ça apprend, et ce que la droite de Willans change.** Les quatre valeurs
+sont **exactement** celles de l'article (0,0925 pour 0,092 ; 4,5427 pour 4,545 ;
+0,5184 pour 0,520 ; 4,6831 pour 4,686). Mais la colonne ``load`` est celle qui
+compte : les Fig. 24 sont **à 31 % de charge**, les Fig. 25 à pleine charge.
+
+**Pourquoi 31 % de charge ne donne pas 31 % de puissance.** À 31,4 % de charge, T3
+ne rend que **0,0925 MW** pour 4,5427 à pleine charge — soit **2,0 %**. La droite
+de Willans :math:`W = n\,m - W_{int}` a une **ordonnée à l'origine** : une turbine
+consomme de la vapeur avant de produire quoi que ce soit. C'est cette ordonnée qui
+fait la différence entre une turbine à pleine charge et une turbine qui tourne à
+vide, et c'est précisément ce qu'un rendement isentropique constant ne montre pas.
+
+Les deux turbines ont par ailleurs la même détente : ``dhis = 367,70 kJ/kg`` — le
+même collecteur amont, le même aval, donc la même chute isentropique. Seuls
+changent ``b`` et ``l``, c'est-à-dire les **pertes internes** propres à chaque
+machine.
+
+
 
 .. _turbine_station_detente:
 
