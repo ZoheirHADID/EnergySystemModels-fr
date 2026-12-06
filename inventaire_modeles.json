@@ -13256,7 +13256,9 @@
    "noeud_ihm": [
     "signal_adaptive_pid"
    ],
-   "pages": []
+   "pages": [
+    "013-simulation-temporelle/regulation_pid.rst"
+   ]
   },
   "ThermodynamicCycles.Signals.OnOffController.Object": {
    "module": "ThermodynamicCycles.Signals.OnOffController",

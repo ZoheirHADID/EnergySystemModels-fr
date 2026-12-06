@@ -395,3 +395,95 @@ Voir aussi
    **Régulateur PID** : réponse à un échelon comparée à la réponse du modèle continu (temps de montée, dépassement, anti-emballement).
 
    Source : **Åström & Hägglund, *PID Controllers: Theory, Design and Tuning*, 2e éd. (1995)** ; **Ziegler & Nichols (1942)** pour le réglage.
+
+.. _pid_adaptatif:
+
+Le PID adaptatif — ``AdaptivePIDController``
+--------------------------------------------
+
+**Module documenté :** ``ThermodynamicCycles.Signals.AdaptivePIDController``.
+
+**Pourquoi un PID adaptatif.** Les réglages d'un PID supposent un **gain de procédé
+constant**. Or beaucoup de procédés industriels ne le sont pas — ASHRAE
+Fundamentals 2021 le dit explicitement (ch. 7 p. 7.2) : *« many control components
+are nonlinear and have gains that depend on the operating conditions »*, et donne
+le cas type p. 7.3 — une vanne trois voies de départ chauffage dont le primaire
+passe de 40 à 70 °C voit son gain multiplié par :math:`(70 - T_{retour})/(40 -
+T_{retour})`. **Un PI réglé une fois devient trop nerveux, puis oscille.**
+
+**La loi de recalage**, et d'où elle vient. Les réglages en boucle ouverte
+d'ASHRAE (méthode « first-order-plus-dead-time », p. 7.20, éq. 10 à 16) donnent
+une bande proportionnelle **proportionnelle au gain** (PI :
+:math:`PB = 0,9\,K/(T_c/T_D)`, éq. 12) et des temps intégral et dérivé qui **n'en
+dépendent pas** (:math:`T_i = 3,33\,T_D`, éq. 13 ; :math:`T_d = 0,5\,T_D`, éq. 16).
+Comme le gain proportionnel est l'inverse de la bande (p. 7.3), un réglage
+:math:`(K_{p0}, K_{i0}, K_{d0})` valide pour un gain :math:`K_0` se transpose à un
+gain :math:`K` par :
+
+.. math::
+
+   K_p = K_{p0}\,\frac{K_0}{K}, \qquad
+   K_i = K_{i0}\,\frac{K_0}{K}, \qquad
+   K_d = K_{d0}\,\frac{K_0}{K}
+
+Les rapports :math:`T_i = K_p/K_i` et :math:`T_d = K_d/K_p` sont **inchangés**, et
+le **gain de boucle** :math:`K_p K` reste celui du réglage d'origine. Le terme
+intégral est conservé au changement de gain : la sortie ne saute pas.
+
+**D'où vient le gain du procédé.** Deux voies :
+
+* ``adaptation = 'signal'`` — le gain est **reçu** par un lien de signal, d'un
+  équipement qui le calcule à partir de sa physique (par exemple
+  ``Valve3Way.gain_T_per_opening``) ; c'est l'ordonnancement de gains par modèle ;
+* ``adaptation = 'off'`` — le comportement est **exactement** celui d'un PID à
+  gains fixes (la classe hérite de ``PIDController``).
+
+Exemple : le réglage suit le gain
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Un PI réglé à :math:`K_{p0} = 1,0` et :math:`K_{i0} = 0,5` pour un gain de
+procédé :math:`K_0 = 1` ; on fait varier le gain réel :
+
+.. code-block:: python
+
+   from ThermodynamicCycles.Signals import AdaptivePIDController as A
+
+   for K in (0.5, 1.0, 2.0, 4.0):
+       c = A.Object()
+       c.adaptation = "signal"
+       c.Kp0, c.Ki0, c.Kd0, c.K0 = 1.0, 0.5, 0.0, 1.0
+       c.setpoint, c.measurement = 20.0, 18.0
+       c.dt = 60.0
+       c.process_gain = K
+       c.calculate()
+       print(f"gain {K:4} : Kp = {c.Kp:6.4f}  Ki = {c.Ki:6.4f}  "
+             f"ratio = {c.gain_ratio:6.4f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   gain  0.5 : Kp = 2.0000  Ki = 1.0000  ratio = 2.0000
+   gain  1.0 : Kp = 1.0000  Ki = 0.5000  ratio = 1.0000
+   gain  2.0 : Kp = 0.5000  Ki = 0.2500  ratio = 0.5000
+   gain  4.0 : Kp = 0.2500  Ki = 0.1250  ratio = 0.2500
+
+**Ce que ça apprend.** Le gain de procédé **divisé par deux** double les gains du
+régulateur ; **multiplié par quatre** les divise par quatre. Et le produit
+:math:`K_p \\times K` vaut **toujours 1,0** — c'est le gain de boucle du réglage
+d'origine, préservé. C'est exactement ce qu'on veut : le régulateur réagit
+**toujours pareil**, quel que soit le point de fonctionnement du procédé.
+
+**Le piège que ce modèle évite** : sans adaptation, sur ce procédé dont le gain
+varie d'un facteur 8 (0,5 à 4), un PI réglé au point nominal serait **8 fois trop
+nerveux** au gain bas et **8 fois trop mou** au gain haut. Aucun réglage fixe ne
+convient aux deux.
+
+.. admonition:: Ce que cette section ne prétend pas
+   :class: note
+
+   La section montre la **loi de recalage** et sa conservation du gain de boucle.
+   Elle ne montre pas une **boucle fermée** sur un procédé non linéaire réel — le
+   chapitre :doc:`../002-thermodynamic_cycles/capteur_signaux` décrit
+   ``OnOffController`` pour l'autre famille de régulateurs, et la page précédente
+   le PID à gains fixes.
