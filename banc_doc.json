@@ -1083,8 +1083,8 @@
   },
   "docs/source/004-hydraulic/regulateur_dp.rst": {
    "blocs": 3,
-   "empreinte": "2173e3c903940d0c",
-   "mesure": "2026-12-06T20:36",
+   "empreinte": "6b4ee69e0df66eb6",
+   "mesure": "2026-12-06T20:48",
    "figures": [
     "../images/schema_dpregulator.svg"
    ],
@@ -1191,8 +1191,8 @@
   },
   "docs/source/004-hydraulic/vanne_generique.rst": {
    "blocs": 4,
-   "empreinte": "511333a0c8a2fad2",
-   "mesure": "2026-12-06T16:57",
+   "empreinte": "c64150bc575a252f",
+   "mesure": "2026-12-06T20:47",
    "figures": [
     "../images/schema_generalvalve.svg",
     "../images/004_generalvalve_courbe.svg"

@@ -287,6 +287,107 @@ Pour aller plus loin
   réseau.
 * Sources citées par le code : IEC 60534-2-1 (dimensionnement des vannes de
   réglage) ; Fisher/Emerson, *Control Valve Handbook*, 2001, ch. 5 (Kv = 0,865 Cv,
+
+.. _vanne_generique_scene:
+
+La scène livrée : trois terminaux, une seule pompe
+--------------------------------------------------
+
+**Où la trouver.** Menu **Fichier > Exemples > 3 - Hydraulique > Regulation >
+Vannes 2 voies - debit variable**. C'est le montage qu'on rencontre partout : une
+pompe, un collecteur, **trois terminaux** équipés chacun d'une vanne deux voies et
+d'une vanne d'équilibrage TA — et trois ouvertures différentes.
+
+La scène compte **vingt-quatre nœuds**, dont trois vannes 933 et trois TA 520.
+
+**Paramètres**, relevés dans le fichier livré :
+
+.. list-table:: Paramètres de la scène
+   :header-rows: 1
+   :widths: 22 22 18 38
+
+   * - Nœud
+     - Paramètre
+     - Valeur
+     - Ce qu'elle impose
+   * - Bâche (10)
+     - ``p``
+     - **2,0 bar**
+     - pression de retour (le retour est à 2,0 bar exactement à la sortie)
+   * - Pompe (260)
+     - ``pdis``
+     - **5,0 bar**
+     - refoulement visé ; la courbe règle le point de fonctionnement
+   * - V2V terminal 1 (933)
+     - ``kvs`` / ``d_mm`` / ``ouverture``
+     - **16** / 40 mm / **100 %**
+     - vanne grande ouverte
+   * - V2V terminal 2 (933)
+     - idem
+     - 16 / 40 / **50 %**
+     - mi-course
+   * - V2V terminal 3 (933)
+     - idem
+     - 16 / 40 / **20 %**
+     - presque fermée
+   * - TA ×3 (520)
+     - ``turns``
+     - **3,0 tours** chacune
+     - équilibrage identique sur les trois
+
+.. warning::
+
+   **L'ouverture d'une vanne 933 se saisit en `%`**, pas en fraction. Mettre
+   ``0.5`` au lieu de ``50`` ne lève aucune erreur au chargement : le calcul part
+   avec une ouverture quasi nulle et le résultat est faux. La classe
+   ``GeneralValve.Object`` du Python, elle, attend bien une **fraction**
+   (``V.ouverture = 0.5``). C'est la source d'erreur la plus fréquente sur ce nœud.
+
+**Paramètres et valeurs de la scène livrée** (relevé d'interface du 06/12/2026,
+exécution hors IHM : ``fileLoad`` puis ``simulate()``, nœud par nœud) :
+
+.. code-block:: text
+
+   État : converged, résidu max 6.7e-15 < tolérance 1e-08 (30 évaluations)
+
+   Bâche (10)               p_eff = 2.000 bar
+   Pompe (260)              pref = 4.7714 bar  q = 2.068 m³/h
+                            hmt  = 28.31 m     eta = 0.715   flowop = 19.212 m³/h
+   Départ DN65 (530)        v = 1.6083 m/s  re = 104191  dp = 12615.14 Pa
+
+   V2V terminal 1 (100 %)   dp =  70632.99 Pa  pout = 3.2609 bar
+   TA terminal 1            dp = 110364.05 Pa  kv = 12.800  q = 13.447 m³/h
+   Capteur Q terminal 1     display = 13.4 m³/h
+
+   V2V terminal 2 (50 %)    dp = 231482.16 Pa  pout = 2.2435 bar
+   TA terminal 2            dp =  10922.12 Pa  kv = 12.800  q =  4.230 m³/h
+   Capteur Q terminal 2     display = 4.2 m³/h
+
+   V2V terminal 3 (20 %)    dp = 248878.86 Pa  pout = 2.1336 bar
+   TA terminal 3            dp =   1438.00 Pa  kv = 12.800  q =  1.535 m³/h
+   Capteur Q terminal 3     display = 1.5 m³/h
+
+**Ce que ces chiffres disent — et pourquoi ce montage est un piège.** Les trois
+vannes ont **le même Kvs** (16) et les trois TA sont **au même réglage**
+(3 tours, Kv 12,8). Pourtant les débits sont **13,4 / 4,2 / 1,5 m³/h** : un rapport
+de **9 pour 1** entre le terminal ouvert et le presque fermé. La cause est dans la
+colonne ``dp`` des vannes : **70,6 kPa** au terminal 1, **248,9 kPa** au terminal 3.
+Comme le débit varie en :math:`\\sqrt{\\Delta P}`, c'est la perte de charge qui
+crée l'inégalité.
+
+Et c'est là que le réglage des TA compte : avec **le même nombre de tours**, la TA
+du terminal 3 ne perd que **1,4 kPa** (elle est en série avec une vanne très
+fermée, donc peu de débit), alors que celle du terminal 1 perd **110,4 kPa**. Un
+équilibrage correctif devrait **fermer** la TA du terminal 1 et **ouvrir** les
+autres — la scène livrée montre justement l'état **avant** équilibrage, ce qui est
+son intérêt pédagogique.
+
+.. admonition:: Ce que cette section ne prétend pas
+   :class: note
+
+   La scène **n'est pas** la validation : elle montre trois vannes dans un réseau.
+   La validation porte sur le Kv d'une vanne seule (encadré ci-dessous).
+
   cavitation) ; Crane TP-410, éd. 2009, exemples 7-27 et 7-28.
 
 .. admonition:: Validation : l'exemple publié

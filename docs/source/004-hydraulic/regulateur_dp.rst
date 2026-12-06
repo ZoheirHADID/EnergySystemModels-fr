@@ -346,6 +346,100 @@ montre en une seule exécution.
    montre le régulateur en situation. La validation, elle, porte sur le Kv du
    régulateur (ISA-75.01.01 / IEC 60534-2-1).
 
+.. _regulateur_dp_scene_buses:
+
+L'autre scène : un dépresseur, deux buses, un limiteur de débit
+----------------------------------------------------------------
+
+**Où la trouver.** Menu **Fichier > Exemples > 3 - Hydraulique > Regulation >
+Reducteur de pression et buses**. Le montage est courant en industrie : un réseau
+à 6 bar, un dépresseur qui tient **3,5 bar**, puis un collecteur qui alimente deux
+antennes — l'une avec une **buse libre** (K = 80), l'autre avec une buse plus grosse
+(K = 115) mais protégée par un **limiteur à 3 m³/h**.
+
+La scène compte **douze nœuds**.
+
+**Paramètres**, relevés dans le fichier livré :
+
+.. list-table:: Paramètres de la scène
+   :header-rows: 1
+   :widths: 20 22 18 40
+
+   * - Nœud
+     - Paramètre
+     - Valeur
+     - Ce qu'elle impose
+   * - Réseau (10)
+     - ``p``
+     - **6,0 bar**
+     - pression amont imposée
+   * - Tuyau DN50 (530)
+     - ``dmm`` / ``length``
+     - **50 mm** / **30 m**
+     - la perte de charge d'amenée
+   * - Détenseur PRV (966)
+     - ``setpoint`` / ``kvmax``
+     - **3,5 bar** / 40
+     - la pression tenue en aval
+   * - Antennes (530)
+     - ``dmm`` / ``length``
+     - **25 mm** / **15 m**
+     - deux antennes identiques
+   * - Buse A (971)
+     - ``k`` / ``choice_law``
+     - **80** / *Facteur K (L/min/bar^γ)*
+     - buse libre, γ = 0,5
+   * - Limiteur FCV (968)
+     - ``setpoint`` / ``kvmax``
+     - **3,0 m³/h** / 25
+     - bride le débit de la seconde branche
+   * - Buse B (971)
+     - ``k``
+     - **115**
+     - buse plus grosse, mais bridée en amont
+
+**Paramètres et valeurs de la scène livrée** (relevé d'interface du 06/12/2026,
+exécution hors IHM : ``fileLoad`` puis ``simulate()``, nœud par nœud) :
+
+.. code-block:: text
+
+   État : converged, résidu max 2.2e-16 < tolérance 1e-08 (21 évaluations)
+
+   Réseau 6 bar (10)         p_eff = 6.000 bar
+   Tuyau DN50 - 30 m (530)   v = 1.2829 m/s  re = 63951  dp = 11427.64 Pa
+                             pout = 5.8857 bar
+   Détenseur 3,5 bar (966)   dp = 238572.36 Pa  pout = 3.5000 bar
+                             qv = 9.0681 m³/h  pin = 5.8857 bar
+                             mode = régule (consigne tenue)
+   Antenne A DN25 (530)      v = 3.4338 m/s  re = 85588  dp = 88920.80 Pa
+                             pout = 2.6114 bar
+   Buse A (K 80) (971)       qv = 6.0681 m³/h   pin = 2.6114 bar
+   Antenne B DN25 (530)      v = 1.6977 m/s  re = 42314  dp = 23197.07 Pa
+                             pout = 3.2595 bar
+   Buse B (K 115) (971)      qv = 3.0000 m³/h   pin = 1.2023 bar
+   Capteur Q buse A          display = 6.1 m³/h
+   Capteur Q buse B          display = 3.0 m³/h
+
+**Ce que ces chiffres disent.** Le dépresseur **tient exactement 3,5 bar** et
+absorbe **238,6 kPa** : c'est lui qui encaisse l'écart entre les 5,89 bar du
+réseau et la consigne. Les deux antennes sont **identiques** (25 mm, 15 m) et
+pourtant leurs pertes de charge diffèrent d'un facteur **3,8** — 88,9 kPa contre
+23,2 kPa — parce que les débits diffèrent : 6,07 contre 3,00 m³/h.
+
+Le **limiteur fait son travail** : la buse B a un K de **115**, soit 44 % de plus
+que la buse A, mais son débit est **bridé à 3,000 m³/h** exactement. C'est la
+valeur de consigne du nœud 968, et elle est **tenue au chiffre près**. Sans lui, la
+buse B passerait environ **7,3 m³/h** (le rapport des K appliqué au débit de A) et
+déséquilibrerait tout le collecteur.
+
+.. admonition:: Ce que cette section ne prétend pas
+   :class: note
+
+   Comme la précédente : la scène **montre** deux régulateurs en série dans un
+   réseau, elle ne **valide** pas leurs lois (Kv ISA-75.01.01 pour le dépresseur,
+   loi de buse pour l'émetteur).
+
+
 Pour aller plus loin
 --------------------
 
