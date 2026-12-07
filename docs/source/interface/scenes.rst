@@ -1,4 +1,4 @@
-.. _interface_scenes:
+﻿.. _interface_scenes:
 
 Scènes d'exemple
 ================
@@ -1319,65 +1319,6 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Q usage
      - Capteur
      - 2.0 m³/h
-
-Batiment 7 - debit variable
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. figure:: ../images/scene_batiment_7_debit_variable.svg
-   :alt: Scène Batiment 7 - debit variable
-   :align: center
-   :width: 100%
-
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
-
-**Ce qu'elle montre.** Le réseau de chauffage réel d'un bâtiment : 164 nœuds, dont 65 tronçons droits, 60 coudes, 9 vannes d'équilibrage et 18 capteurs de pression et de débit.
-
-**Nœuds employés** (164 nœuds, 163 liaisons) : Tuyau droit ×65, Coude courbe ×60, Capteur ×18, Vanne TA ×9, Retrecissement ×4, Elargissement ×4, Source, Sortie, Té divergent, Pompe.
-
-**Ouvrir.** Menu **File > Exemples > 3 - Hydraulique > Batiment 7 - debit variable**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
-
-**Ce qu'on observe.** Une seule pompe alimente tout le bâtiment : 1,16 m³/h sous 44,5 m de HMT. Les capteurs de piquage donnent la pression disponible le long du réseau, de 5,34 bar au départ A à 1,10 bar au retour B : c'est la lecture qui sert à régler les neuf vannes d'équilibrage.
-
-Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
-
-.. list-table::
-   :header-rows: 1
-   :widths: 26 16 58
-
-   * - Nœud
-     - Type
-     - Valeurs affichées
-   * - Piquage A départ
-     - Capteur
-     - 5.34 bar
-   * - Piquage B départ
-     - Capteur
-     - 4.61 bar
-   * - Piquage 1 départ
-     - Capteur
-     - 4.61 bar
-   * - Piquage A CTA
-     - Capteur
-     - 4.24 bar
-   * - Piquage A retour
-     - Capteur
-     - 3.71 bar
-   * - Piquage 1 retour
-     - Capteur
-     - 1.19 bar
-   * - Piquage B retour
-     - Capteur
-     - 1.10 bar
-   * - Piquage A départ
-     - Capteur
-     - 5.34 bar
-   * - Piquage A départ
-     - Capteur
-     - 0.80 Nm³/h
-   * - Pompe
-     - Pompe
-     - P refoulement (bar) = 5.3556 ; Puissance à l'arbre (kW) = 0.394 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
 
 Eau glacee glycolee MEG 30
 ~~~~~~~~~~~~~~~~~~~~~~~~~~

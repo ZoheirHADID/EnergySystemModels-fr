@@ -198,7 +198,7 @@
   "docs/source/002-thermodynamic_cycles/combustion_moteurs.rst": {
    "blocs": 9,
    "empreinte": "8b081784e2df0882",
-   "mesure": "2026-12-07T14:38",
+   "mesure": "2026-12-07T14:39",
    "figures": [
     "../images/schema_combustion_moteurs.svg"
    ],
@@ -962,8 +962,8 @@
   },
   "docs/source/004-hydraulic/index.rst": {
    "blocs": 0,
-   "empreinte": "23234c4e6f49cfea",
-   "mesure": "2026-12-03T19:40",
+   "empreinte": "725640da39a3df45",
+   "mesure": "2026-12-07T14:43",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -1036,7 +1036,7 @@
   "docs/source/004-hydraulic/perte_pression_lineaire.rst": {
    "blocs": 4,
    "empreinte": "2d4219d20a39d6bd",
-   "mesure": "2026-12-07T14:38",
+   "mesure": "2026-12-07T14:39",
    "figures": [
     "../images/schema_conduite_droite.svg",
     "../images/004_straightpipe_courbe_reseau.svg"
@@ -2154,8 +2154,8 @@
   },
   "docs/source/interface/scenes.rst": {
    "blocs": 0,
-   "empreinte": "abb726e668477fa9",
-   "mesure": "2026-12-03T19:47",
+   "empreinte": "fd07e62634c112d1",
+   "mesure": "2026-12-07T14:43",
    "figures": [
     "../images/scene_brayton_turbine_a_gaz.svg",
     "../images/scene_brayton_helium_nucleaire.svg",
@@ -2180,7 +2180,6 @@
     "../images/scene_machine_frigorifique_bi_etagee.svg",
     "../images/scene_machine_frigorifique.svg",
     "../images/scene_remplissage_regule_par_niveau.svg",
-    "../images/scene_batiment_7_debit_variable.svg",
     "../images/scene_eau_glacee_glycolee_meg_30.svg",
     "../images/scene_pompe_deux_branches_en_pression.svg",
     "../images/scene_pompe_et_vanne_d_equilibrage.svg",

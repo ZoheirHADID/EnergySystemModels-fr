@@ -232,9 +232,6 @@ emploie, relevés dans le fichier de la scène.
      - Pump, StraightPipe, CurvedBend, EdgedBend, SuddenContraction,
        SuddenExpansion, DivergingTee, ConvergingTee, TA_Valve — **presque
        toutes les singularités dans une seule scène**
-   * - Batiment 7 - debit variable
-     - Pump, StraightPipe (65), CurvedBend (60), TA_Valve (9),
-       SuddenContraction, SuddenExpansion, DivergingTee — un bâtiment réel
    * - Reseaux mailles / Usine - reseau industriel maille
      - 2 Pump, StraightPipe (22), CurvedBend, GradualContraction, CheckValve,
        GateValve, GeneralValve, TA_Valve, DpRegulator, 5 DivergingTee,
