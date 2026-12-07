@@ -1326,8 +1326,8 @@
   },
   "docs/source/005-aeraulic/perte_pression_lineaire.rst": {
    "blocs": 3,
-   "empreinte": "7395c6a950c58987",
-   "mesure": "2026-12-03T19:43",
+   "empreinte": "d5244fc5b585c965",
+   "mesure": "2026-12-07T21:20",
    "figures": [
     "../images/schema_straightpipe_air.svg"
    ],

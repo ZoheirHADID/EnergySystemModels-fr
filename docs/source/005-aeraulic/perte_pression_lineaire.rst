@@ -192,3 +192,84 @@ Sortie réelle :
 
    Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.21, Example 6 p.21.6 (Table 2) et Example 8 p.21.23.
 
+.. _gaine_spiralee_scene:
+
+La scène livrée : la gaine spiralée de l'exemple 6
+---------------------------------------------------
+
+**Où la trouver.** Menu **Fichier > Exemples > 4 - Composants et utilités >
+Gaine spiralee (ASHRAE 2021 ch. 21 ex. 6)**. Trois nœuds : la source d'air, la
+**gaine** (op 600) et une note.
+
+**Paramètres**, relevés dans le fichier livré :
+
+.. list-table:: Paramètres de la scène
+   :header-rows: 1
+   :widths: 26 26 48
+
+   * - Paramètre
+     - Valeur
+     - Sens
+   * - Source (10)
+     - ``f``
+     - **0,56588 kg/s** — soit **470 L/s** d'air à 20 °C
+   * - Source (10)
+     - ``t`` / ``p``
+     - **20 °C** / **1,013 bar** — état standard
+   * - Gaine (600)
+     - ``dmm``
+     - **250 mm** — diamètre circulaire
+   * - Gaine (600)
+     - ``length``
+     - **1,8 m** — la longueur du tronçon
+   * - Gaine (600)
+     - ``eps``
+     - **0,12 mm** — rugosité de l'acier galvanisé spiralé
+   * - Gaine (600)
+     - ``choice_friction``
+     - *colebrook* — et non la table de l'exemple
+
+**Paramètres et valeurs de la scène livrée** (relevé du 07/12/2026) :
+
+.. code-block:: text
+
+   Source (10)   air 20,000 °C à 1,013 bar
+   Gaine  (600)  u     = 9.5702 m/s
+                 re    = 158302
+                 lam   = 0.01915
+                 dp    = 7.61 Pa
+                 pout  = 1.01317 bar
+                 t     = -        (pas de bilan thermique demandé)
+                 rh    = -
+
+**Ce que la scène montre, et qui n'est pas dans l'exemple.** L'exemple 6 d'ASHRAE
+donne la perte de charge, et rien d'autre. La scène publie **les trois grandeurs
+intermédiaires** :
+
+* **la vitesse, 9,57 m/s** — au-dessus de la limite usuelle de 7,5 m/s en gaine
+  principale pour le bruit. C'est la première chose à regarder sur un réseau, et
+  l'exemple du livre ne la donne pas parce qu'elle se calcule de tête ;
+* **Reynolds, 158 302** — franchement turbulent, donc Colebrook est légitime et
+  la rugosité compte ;
+* **λ, 0,01915** — le coefficient de Colebrook pour ε/D = 0,12/250 = 4,8 × 10⁻⁴.
+
+**Le piège du choix de méthode.** La scène est réglée sur **colebrook**, pas sur
+la table de l'exemple 6. C'est le bon choix pédagogique — c'est le calcul que
+fait la classe `Aeraulic` — mais il ne faut pas s'attendre au chiffre exact du
+livre au centième : la table d'ASHRAE est une lecture graphique arrondie. La
+validation par la table se fait dans le test `test_ashrae2021_duct_examples.py`,
+pas ici.
+
+**L'ordre de grandeur à retenir** : **4,23 Pa/m** (7,61 Pa sur 1,8 m). C'est la
+valeur qui décide de la longueur admissible d'un réseau : à 4,23 Pa/m, un
+ventilateur de 500 Pa ne pousse l'air que sur **118 m** de gaine droite, sans
+compter les coudes ni les terminaux.
+
+.. admonition:: Ce que cette section ne prétend pas
+   :class: note
+
+   La scène n'est pas une validation nouvelle : elle **rejoue** l'exemple déjà
+   validé par le test. Son intérêt est de publier la vitesse, le Reynolds et le
+   coefficient de frottement que le tableau de l'exemple ne donne pas.
+
+
