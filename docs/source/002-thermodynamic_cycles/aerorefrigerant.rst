@@ -576,6 +576,15 @@ au watt près) et le nombre de baies (**2**).
    **convention de nommage** qu'il faut connaître.
 
 **Ce que la reproduction exige, et qui n'est pas évident.** Trois grandeurs doivent
+être **figées aux valeurs du tableau 7** : ρ_air = 1,201, Cp_air = 1 000 et
+Cp_fluide = 2 302. Sans elles, la classe lit CoolProp et le résultat dérive. Cas
+mesuré : avec de l'eau au lieu d'un hydrocarbure, ``Cp_fluid`` vaut celui de l'eau
+à 165 °C et la chaleur à évacuer passe de **29,005** à **31,981 MW**, ce qui donne
+**3 baies au lieu de 2**. Ce n'est pas un défaut de la classe — elle accepte
+``Cp_fluid_override`` — mais **l'oubli** en est un : modéliser un hydrocarbure avec
+``fluid = "water"`` sans figer Cp donne un dimensionnement surévalué de **10 %**
+sur la surface et d'**une baie** sur deux.
+
 La règle des 40 % : l'équation 22, que le tableau 8 cache
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
