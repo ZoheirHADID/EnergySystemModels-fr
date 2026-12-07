@@ -196,9 +196,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/combustion_moteurs.rst": {
-   "blocs": 8,
-   "empreinte": "40d0dbcf1cad669d",
-   "mesure": "2026-12-06T15:42",
+   "blocs": 9,
+   "empreinte": "8b081784e2df0882",
+   "mesure": "2026-12-07T14:38",
    "figures": [
     "../images/schema_combustion_moteurs.svg"
    ],
@@ -576,9 +576,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/turbine.rst": {
-   "blocs": 6,
-   "empreinte": "0d61e323a268745c",
-   "mesure": "2026-12-06T21:01",
+   "blocs": 7,
+   "empreinte": "072b829d11f3451e",
+   "mesure": "2026-12-07T14:25",
    "figures": [
     "../images/schema_turbine.svg"
    ],
@@ -1035,8 +1035,8 @@
   },
   "docs/source/004-hydraulic/perte_pression_lineaire.rst": {
    "blocs": 4,
-   "empreinte": "e71b51575187d9e8",
-   "mesure": "2026-12-06T20:03",
+   "empreinte": "2d4219d20a39d6bd",
+   "mesure": "2026-12-07T14:38",
    "figures": [
     "../images/schema_conduite_droite.svg",
     "../images/004_straightpipe_courbe_reseau.svg"

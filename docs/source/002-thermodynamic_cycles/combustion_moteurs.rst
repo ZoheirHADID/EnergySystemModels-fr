@@ -911,6 +911,7 @@ de sa Table I** (p. 753) — pas avec les données NASA modernes, qui donneraien
                'O': 'O: 1', 'O2': 'O: 2', 'OH': 'O: 1, H: 1'}
 
    R = ct.gas_constant / 1000.0
+   N_TOT = 1.6383            # somme de la Table III : les moles de l'article
    especes = "\n".join(
        "- name: %s\n  composition: {%s}\n  thermo: {model: constant-cp, T0: %r,"
        " h0: %r J/mol, s0: 0.0 J/mol/K, cp0: 0.0 J/mol/K}"
@@ -925,14 +926,21 @@ de sa Table I** (p. 753) — pas avec les données NASA modernes, qui donneraien
    r.mode, r.T_out_K = 'TP', T
    r.calculate()
    print(f"T_eq = {r.T_eq_K:.1f} K, bouclage = {r.element_balance_error:.1e}")
-   print(f"H2O = {r.composition_out['H2O']:.6f}")
+   print(f"H2O = {r.composition_out['H2O'] * N_TOT:.6f} mol")   # N_TOT = 1.6383
 
 Sortie réelle :
 
 .. code-block:: text
 
    T_eq = 3500.0 K, bouclage = 2.0e-15
-   H2O = 0.783200
+   H2O = 0.783200 mol
+
+**Attention à la base.** ``composition_out`` donne des **fractions molaires**
+(H₂O = 0,478016, somme 1,00), alors que la Table III de l'article donne des
+**moles** rapportées à la mole d'alimentation (H₂O = 0,783153, somme **1,6383**).
+Les deux colonnes du tableau ci-dessous sont donc en moles : c'est
+``composition_out[s] * 1,6383`` que l'on compare, pas ``composition_out[s]``.
+Oublier ce facteur fait croire à un écart de **39 %** là où il est de 0,01 %.
 
 **Les dix espèces retrouvées**, en mol pour la base de l'article (somme 1,00) :
 
@@ -1002,6 +1010,84 @@ ne décrivent pas le même système. Le test le **borne et le documente** (tolé
 thermodynamiques** ont servi est une citation incomplète. En mode HP, la même
 classe donne **3 000 à 3 200 K** pour une flamme H₂/O₂ stoechiométrique à 1 atm —
 l'ordre de grandeur publié de la température de flamme.
+
+.. admonition:: Ce que cette section ne prétend pas
+   :class: note
+
+   Le cas valide la **minimisation de Gibbs** sur **un** jeu de données, celui de
+   l'article. Il ne valide pas les données NASA, et il ne dit rien de la
+   cinétique : un réacteur d'équilibre suppose la réaction terminée.
+
+.. admonition:: Validation sur un article publié
+   :class: validation
+
+   **Moteur à combustion interne** : rendement effectif et bilan (chaleur
+   récupérable) selon Gicquel, chapitre 8.
+
+   Source : **R. Gicquel, *Energy Systems*, chap. 8** (moteurs à combustion
+   interne).
+
+.. _gibbs_scene:
+
+La scène livrée : l'équilibre de White, Johnson & Dantzig dans l'interface
+---------------------------------------------------------------------------
+
+**Où la trouver.** Menu **Fichier > Exemples > 4 - Composants et utilités >
+Reacteur de Gibbs (White Johnson Dantzig 1958)**. Deux nœuds seulement : le
+réacteur (op 821) et une note de référence.
+
+**Paramètres**, relevés dans le fichier livré :
+
+.. list-table:: Paramètres de la scène
+   :header-rows: 1
+   :widths: 22 26 52
+
+   * - Paramètre
+     - Valeur
+     - Sens
+   * - ``feed``
+     - **``H2:1, N2:0.5, O2:0.5``**
+     - l'alimentation, en kmol — **H 2, N 1, O 1** atomes
+   * - ``choice_mode``
+     - *T imposée*
+     - le mode TP (et non HP adiabatique)
+   * - ``t``
+     - **3 500 K**
+     - la température de l'exemple
+   * - ``p``
+     - **51,7106775 bar**
+     - 750 psi, converti une fois
+   * - ``tin``
+     - 300 K
+     - température d'entrée du flux, sans effet en mode T imposée
+   * - ``f``
+     - 1,0
+     - débit molaire
+
+**Paramètres et valeurs de la scène livrée** (relevé du 06/12/2026) :
+
+.. code-block:: text
+
+   État : converged, point fixe constaté (la passe reproduit les mêmes valeurs)
+
+   Équilibre (821)
+      teq   = 3500.00 K
+      q     = -5587.853 kW
+      major = H2O (0.4811)
+      bal   = 2.8e-16      (défaut de bouclage élémentaire)
+
+**Ce que la scène apprend en plus du cas Python.** Elle affiche **H₂O à 0,4811 en
+fraction molaire** et la **chaleur échangée, −5 587,9 kW** : en mode T imposée, le
+réacteur doit **retirer** de la chaleur pour rester à 3 500 K (d'où le signe
+négatif). Le bouclage élémentaire affiché, **2,8 × 10⁻¹⁶**, est celui de la même
+solution que le cas de la section suivante.
+
+**Ce que la scène ne montre pas** : les données thermodynamiques employées. Le nœud
+utilise la base de **Cantera par défaut** (gri30), et non les tables NBS de 1947 de
+l'article — d'où un écart de quelques pour cent sur les espèces mineures, documenté
+dans la section suivante. Pour retrouver la Table III exactement, il faut passer par
+le **Python** et construire la phase avec les F⁰/RT de l'article.
+
 
 .. admonition:: Ce que cette section ne prétend pas
    :class: note

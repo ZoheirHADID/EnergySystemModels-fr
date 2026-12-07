@@ -531,6 +531,86 @@ modèle de l'incohérence de la source.
 
    La scène **n'est pas** une validation : c'est la **reproduction du cas** dans
    l'interface, pour que vous puissiez rejouer les paramètres et voir les mêmes
+.. _ligne_vapeur_calorifugee_scene:
+
+La scène livrée : 1 m de ligne vapeur calorifugée
+-------------------------------------------------
+
+**Où la trouver.** Menu **Fichier > Exemples > 4 - Composants et utilités >
+Ligne vapeur calorifugee (Cengel 2015 ex. 3-8)**. Trois nœuds : une source de
+vapeur, la **ligne** (op 707) et une note.
+
+**Paramètres**, relevés dans le fichier livré :
+
+.. list-table:: Paramètres de la scène
+   :header-rows: 1
+   :widths: 24 26 50
+
+   * - Paramètre
+     - Valeur
+     - Sens
+   * - Source (10)
+     - ``f`` / ``t`` / ``p``
+     - **0,5 kg/s** / **320 °C** / **10 bar** — vapeur surchauffée
+   * - Ligne (707)
+     - ``di`` / ``do``
+     - **50 mm** / **55 mm** — fonte, 5 mm d'épaisseur
+   * - Ligne (707)
+     - ``kpipe``
+     - **80 W/(m·K)** — fonte
+   * - Ligne (707)
+     - ``eiso`` / ``kiso``
+     - **30 mm** / **0,05 W/(m·K)** — laine de verre
+   * - Ligne (707)
+     - ``tamb`` / ``hin``
+     - **5 °C** / 60 W/(m²·K) — ambiance et convection intérieure
+   * - Ligne (707)
+     - ``hout`` / ``eps``
+     - **18 W/(m²·K)** / 0,9 — convection extérieure et émissivité
+   * - Ligne (707)
+     - ``nseg`` / ``l``
+     - 1 segment / 1 m — le cas de l'exemple
+   * - Ligne (707)
+     - ``choice_ext`` / ``choice_dpmode``
+     - *Coefficient combiné imposé* / *Aucune (déperditions seules)*
+
+**Paramètres et valeurs de la scène livrée** (relevé du 06/12/2026) :
+
+.. code-block:: text
+
+   État : converged, point fixe constaté (la passe reproduit les mêmes valeurs)
+
+   Source (10)   vapeur 320,000 °C à 10,000 bar
+   Ligne  (707)  q     = 0.121 kW      (soit 120,8 W/m)
+                 ql    = 120.8 W/m
+                 cond  = 0.00         (aucune condensation)
+                 dp    = 0.0000 Pa    (pertes de charge désactivées)
+                 tsurf = 23.6 °C      (peau de l'isolant)
+                 tout  = 319.89 °C    (vapeur en sortie)
+
+**Ce que ça apprend — et pourquoi c'est un des rares cas exacts.** Le flux
+**120,8 W/m** est **exactement** le chiffre de l'exemple 3-8 de Çengel & Ghajar
+(publié 121 W/m, écart **−0,17 %**, celui du test de référence).
+
+Trois grandeurs que l'exemple du livre ne donne pas sont publiées ici :
+
+* **la température de peau, 23,6 °C** — contre 5 °C d'ambiance. C'est elle qui
+  décide du risque de brûlure et de la déperdition par rayonnement : à 23,6 °C,
+  une main peut toucher l'isolant sans danger (la limite usuelle est 60 °C) ;
+* **aucune condensation** (``cond = 0.00``) sur 1 m : la vapeur n'entre à 320 °C
+  et n'en sort qu'à **319,89 °C**, une chute de **0,11 K**. Sur 1 m, la ligne n'a
+  pas le temps de condenser ;
+* **la perte de charge est nulle** parce qu'elle est **désactivée** dans la scène
+  (``choice_dpmode = Aucune``). Ce n'est pas un résultat physique : c'est un choix
+  de la scène, pour isoler le calcul thermique. Sur une ligne réelle, il faut la
+  réactiver.
+
+**Le chiffre à retenir pour un projet** : 120,8 W/m sur une conduite de 50 mm
+représente, pour 100 m, **12,1 kW** de déperdition — et donc, à une chaleur latente
+de vaporisation d'environ 2 015 kJ/kg à 10 bar, **21,6 kg/h de condensat** à évacuer
+par des purgeurs. C'est ce dimensionnement que fait la scène suivante du livre
+(réseau vapeur).
+
    nombres. La validation, elle, est le test ci-dessous.
 
 .. admonition:: Validation : l'exemple publié
