@@ -251,4 +251,82 @@ tableau ligne à ligne.
 
    **Séries chronologiques du noyau** : régularisation du pas, conservation de l'énergie sur le pas et comparaison à la solution discrète.
 
+
+
+Les trois scènes livrées : une série pilote un composant
+---------------------------------------------------------
+
+Les trois scènes du menu **Fichier > Exemples > 4 - Composants et utilités >
+Series chronologiques - …** répondent à la même question : *comment faire piloter
+un composant par un fichier CSV ?* Elles diffèrent par ce qui est piloté.
+
+**Paramètres et valeurs des trois scènes livrées** (relevé du 07/12/2026,
+exécution hors IHM) :
+
+.. code-block:: text
+
+   --- Chaudiere gaz pilotee par une serie ---
+   Etat : converged, point fixe constate
+   Serie (980)    n = 48 pas, origine = start, freq 1 h
+   Chaudiere (510)  eta_lhv 83,16 %   eta_hhv 74,43 %
+                    q_demand 100,00 kW   q_useful_hhv 100,15 kW
+                    q_input_lhv 120,25 kW  ng_used 12,196
+                    LHV 9,8600  HHV 10,9362 kWh/Nm3
+                    fumees 150,46 kg/h (124,52 a sec)  air/combustible 11,312
+   Sortie (30)      4 295,880 kg/h a 80,0 degC sous 3,000 bar
+
+   --- Ballon pilote par fichier ---
+   Etat : converged, point fixe constate
+   Serie (980)    n = 72 pas, freq 1 h
+   Ballon (490)   t 60,00 degC   qstr -8,550 kW   pertes non calculees
+   Sortie (30)    180,000 kg/h a 60,0 degC sous 2,000 bar
+   Capteurs (670) 60,019 degC et 20,000 degC
+
+   --- Autoconsommation PV avec batterie ---
+   Etat : NON CONVERGE (pas de point fixe apres 6 passes)
+   Serie (980)    n = 48 pas
+   PV (989)       22 modules (11 series x 2 paralleles), U 440,00 V
+                  s_out 0,000 kW   i 0,00 A   limite = oui
+   Onduleur (990) s_entree 0,000 kW   pertes 0,000 kW
+   Charges (993)  s 1,500 kW
+   Noeud (992)    reste -1,500 kW   sens deficit
+   Batterie (991) SOC 0,1000   energie 1,000 kWh
+                  sature = plage de SOC   consigne -1,500
+
+**Ce que ces trois scènes apprennent, et qu'aucune page ne disait.**
+
+**1. Le fichier ne fournit qu'une colonne, et c'est ``index`` qui compte.** Les
+trois séries publient ``n`` (48 ou 72), ``t = 0`` et ``index = 0`` : à l'instant
+initial, la valeur lue est la première ligne du CSV. C'est ce couple
+``index``/``t`` que la simulation temporelle fait avancer, pas ``n``.
+
+**2. La chaudière gaz est la seule à publier un rendement sur les deux bases.**
+83,16 % sur PCI et 74,43 % sur PCS : le rapport **74,43 / 83,16 = 0,895** est
+celui des deux pouvoirs calorifiques (9,8600 / 10,9362 = 0,9016), aux arrondis
+près. Une chaudière qui annonce « 83 % » sans dire sur quelle base surestime sa
+consommation de gaz de **11,5 %** si l'acheteur lit le chiffre comme un rendement
+sur PCS.
+
+**3. La scène PV ne converge pas, et c'est le cas le plus instructif.** À 0 h le
+soleil ne produit rien (``s_out = 0,000 kW``), les charges demandent 1,500 kW, et
+la batterie est déjà à son plancher (``soc = 0,1000``, ``soc_min = 0,100``) :
+elle est **saturée sur la plage de SOC** et ne peut pas fournir les 1,5 kW. Le
+nœud électrique affiche donc un **déficit de 1,500 kW** — et le solveur, qui
+cherche un point fixe, ne peut pas en trouver un puisque le système est
+physiquement infaisable à cet instant.
+
+**À retenir** : une série chronologique qui commence par un pas impossible fait
+échouer tout le calcul. Sur une étude d'autoconsommation réelle, il faut soit
+démarrer avec un SOC suffisant, soit accepter un déficit et le traiter comme un
+soutirage réseau — ce que la scène ne fait pas, puisqu'il n'y a pas de réseau.
+
+.. admonition:: Ce que cette section ne prétend pas
+   :class: note
+
+   Les deux scènes qui convergent **rejouent** ce que la validation ci-dessus
+   couvre déjà. La troisième est livrée **telle quelle, non convergente** : c'est
+   un exemple pédagogique de déficit, pas un cas validé. Aucune des trois ne
+   valide la régularisation du pas ni la conservation de l'énergie sur le pas —
+   cela reste le rôle du test.
+
    Source : **Modèle de calcul temporel de la bibliothèque** (cf. docstring) ; **Moran & Shapiro** pour les bilans.

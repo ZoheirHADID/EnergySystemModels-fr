@@ -1995,8 +1995,8 @@
   },
   "docs/source/013-simulation-temporelle/series_chronologiques.rst": {
    "blocs": 4,
-   "empreinte": "895baaff4b42dcf2",
-   "mesure": "2026-12-06T17:06",
+   "empreinte": "4c3566995a36fd7d",
+   "mesure": "2026-12-07T21:23",
    "figures": [
     "../images/schema_timeseries_table.svg"
    ],
