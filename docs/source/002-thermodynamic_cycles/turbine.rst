@@ -515,6 +515,74 @@ source.
    à **deux** températures d'ambiance. Ils ne valident ni un autre fluide, ni une
    autre vitesse — les neuf paramètres seraient à réidentifier.
 
+.. _scroll_expander_scene:
+
+La scène livrée : les cinq points de la Fig. 11 côte à côte
+-----------------------------------------------------------
+
+**Où la trouver.** Menu **Fichier > Exemples > 4 - Composants et utilités >
+Detendeur spiro (Lemort 2009 fig. 11)**. La scène contient **cinq nœuds 623**
+indépendants, chacun à son rapport de pression, tous alimentés par la même vapeur
+de R-123 à **10,03 bar et 142 °C**. C'est la fig. 11 de l'article, transformée en
+banc d'essai dans l'interface.
+
+**Paramètres**, relevés dans le fichier livré :
+
+.. list-table:: Paramètres de la scène
+   :header-rows: 1
+   :widths: 28 20 52
+
+   * - Nœud
+     - Paramètre
+     - Valeur et sens
+   * - Sources (10) ×5
+     - ``t`` / ``p``
+     - **142 °C** / **10,03 bar** — les conditions de la Fig. 11
+   * - Détendeurs (623) ×5
+     - rapport de pression
+     - **3, 4, 5, 7, 10** — les cinq abscisses de la figure
+   * - Détendeurs (623)
+     - paramètres
+     - ``PARAMETRES_LEMORT_2009`` (Table 3 p. 3100, R-123, 2 296 tr/min)
+
+**Paramètres et valeurs de la scène livrée** (relevé du 06/12/2026, exécution
+hors IHM) :
+
+.. code-block:: text
+
+   État : converged, point fixe constaté (la passe reproduit les mêmes valeurs)
+
+   Rapport 3   m = 0.0839 kg/s  w = 1.003 kW  eps = 0.562  tout = 108.53 °C
+   Rapport 4   m = 0.0841 kg/s  w = 1.475 kW  eps = 0.654  tout = 100.42 °C
+   Rapport 5   m = 0.0843 kg/s  w = 1.758 kW  eps = 0.672  tout =  95.47 °C
+   Rapport 7   m = 0.0844 kg/s  w = 2.081 kW  eps = 0.660  tout =  89.74 °C
+   Rapport 10  m = 0.0845 kg/s  w = 2.324 kW  eps = 0.626  tout =  85.39 °C
+   Fuite interne : leak = 0.0180 sur les cinq points
+
+**Ce que la scène montre, et que le tableau de la section précédente cache.** Les
+rendements **0,562 / 0,654 / 0,672 / 0,660 / 0,626** sont exactement ceux de la
+Fig. 11 — mais la scène publie aussi la **puissance** (1,00 → 2,32 kW) et la
+**température de sortie** (108,5 → 85,4 °C).
+
+Or la puissance **continue d'augmenter** (×2,3) alors que le rendement **baisse**
+après le rapport 5. C'est le point que la courbe de rendement seule ne montre pas :
+récupérer plus de détente reste rentable même quand le rendement se dégrade, parce
+que l'énergie disponible croît plus vite que la perte d'efficacité. Un avant-projet
+qui s'arrêterait au « rendement maximal » choisirait le rapport 5 alors que la
+puissance maximale est au rapport 10.
+
+**Le débit est presque constant** (0,0839 → 0,0845 kg/s, soit **+0,7 %**) : le
+détendeur spiral est une machine **volumétrique**, et le débit qu'elle admet ne
+dépend pas du taux de détente. C'est ce qui la rend simple à réguler.
+
+.. admonition:: Ce que cette section ne prétend pas
+   :class: note
+
+   Aucune validation nouvelle : la scène **rejoue les cinq points déjà validés** par
+   le test. Son intérêt est de les montrer ensemble, avec la puissance et la
+   température de sortie que la figure ne donne pas.
+
+
 
 
 .. _turbine_station_detente:
