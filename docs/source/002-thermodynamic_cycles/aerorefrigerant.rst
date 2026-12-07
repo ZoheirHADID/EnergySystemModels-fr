@@ -603,3 +603,11 @@ sur la surface et d'**une baie** sur deux.
    secs*, Techniques de l'Ingénieur **BE 8 940 v1 (2010)**, § 3.3 et § 3.3.10,
    tableaux 4 à 8, pp. BE 8 940-14 à -17.
 
+   **Vérifié par** ``test/ThermodynamicCycles/HEX/test_aerorefrigerant_feidt.py``
+   (2 tests), qui asservit **les quinze grandeurs** du tableau 8 : Q = 29 005 200 W,
+   Ntr/Ntf/Sf = 47/235/60, Stn = 375 m², R1 = 0,906, R3 = 0,5, R2 = 0,468,
+   To_air = 90,5 °C, q = 14 631 783 W, 1,98 → 2 baies, S au sol 120 m²,
+   Stn_design 750 m², surface ailetée 15 375 m², ventilateur 3,9 m, débit d'air
+   94,6 m³/s, 4 moteurs de 30 kW et **940 tubes**. L'exemple ci-dessus est la même
+   vérification, écrite pour être lue et rejouée à la main.
+

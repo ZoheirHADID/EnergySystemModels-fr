@@ -77,7 +77,7 @@
   "docs/source/002-thermodynamic_cycles/aerorefrigerant.rst": {
    "blocs": 5,
    "empreinte": "e1bcdbf2c671ad94",
-   "mesure": "2026-12-06T22:02",
+   "mesure": "2026-12-07T14:21",
    "figures": [
     "../images/schema_aerorefrigerant_geometrie.svg",
     "../images/schema_aerorefrigerant_connexions.svg",
