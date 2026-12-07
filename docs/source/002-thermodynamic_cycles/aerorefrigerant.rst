@@ -576,6 +576,63 @@ au watt près) et le nombre de baies (**2**).
    **convention de nommage** qu'il faut connaître.
 
 **Ce que la reproduction exige, et qui n'est pas évident.** Trois grandeurs doivent
+La règle des 40 % : l'équation 22, que le tableau 8 cache
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+L'article consacre son **§ 3.3.9** au dimensionnement de la ventilation, et
+personne ne cite jamais sa règle — parce que la page la mentionne en passant
+(« 40 % de la surface frontale balayée ») sans dire d'où elle vient ni ce qu'elle
+donne sur l'exemple.
+
+**La règle** (équation 22) : la **surface balayée par les ventilateurs d'une baie**
+doit être **au moins égale à 40 % de la surface faciale** de cette baie.
+
+.. math::
+
+   N_{vb} \cdot \frac{\pi \, \varnothing_v^2}{4} \ge 0{,}40 \; S_f
+
+**Elle s'inverse pour donner le diamètre minimal** — c'est exactement la ligne 299
+de la classe (extrait de ``HEX/AirCoolerDesignHEX.py``) :
+
+.. code-block:: python
+
+   self.dmin_vent = (4 * 0.4 * self.Sf / math.pi / self.nb_vent_baie) ** 0.5
+
+**Vérification sur l'exemple, à la main :**
+
+.. code-block:: text
+
+   Sf = Lf x Lt = 6 m x 10 m = 60 m2
+   40 % de Sf          = 24,0 m2
+   pour 2 ventilateurs : d = racine(4 x 0,4 x 60 / pi / 2) = 3,9088 m
+   surface balayee     = 2 x pi x 3,9088^2 / 4 = 24,00 m2, soit 40,0 % de Sf
+
+Le **3,91 m** publié par la classe **est** cette racine : la règle des 40 % est
+saturée à l'égalité. Ce n'est pas un hasard — c'est le minimum que l'article
+autorise.
+
+**Ce que ça décide, en pratique.** Sur cette baie de 60 m², il faut **24 m² de
+ventilateurs**, soit 40 % de la surface. Trois conséquences qu'on ne lit nulle
+part ailleurs :
+
+* **le diamètre ne se choisit pas**, il découle de la surface faciale et du nombre
+  de ventilateurs par baie. Doubler la longueur des tubes (10 → 20 m) double `Sf`
+  et fait passer le minimum de 3,91 à **5,53 m** — au-delà de ce qui existe ;
+* **le nombre de ventilateurs est un levier** : à `Sf` constant, passer de 2 à 4
+  ventilateurs divise le diamètre minimal par racine de 2 (3,91 → **2,76 m**) ;
+* **la constante de 40 % n'est pas un confort, c'est une limite de perte de
+  charge** : en dessous, l'air n'est plus réparti uniformément sur le faisceau, et
+  le coefficient `U` du tableau 4 n'est plus valable.
+
+**Le reste de la chaîne de ventilation, pour mémoire** (§ 3.3.9, équations 23 à
+27) : débit d'air par ventilateur selon le tirage, puissance à l'arbre avec un
+**rendement statique de 60 %** et une pression statique de **150 Pa**, puis
+puissance mécanique du moteur avec un **rendement de transmission de 95 %**, et
+enfin correction du débit volumique de ``TminAmb`` vers ``Tdesign`` (équation 27).
+Les trois constantes (40 %, 60 %, 95 %, 150 Pa) sont les valeurs par défaut de la
+classe, et elles viennent toutes de ce paragraphe.
+
+
 être **figées aux valeurs du tableau 7** : ρ_air = 1,201, Cp_air = 1 000 et
 Cp_fluide = 2 302. Sans elles, la classe lit CoolProp et le résultat dérive. Cas
 mesuré : avec de l'eau au lieu d'un hydrocarbure, ``Cp_fluid`` vaut celui de l'eau

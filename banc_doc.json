@@ -75,9 +75,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/aerorefrigerant.rst": {
-   "blocs": 5,
-   "empreinte": "e1bcdbf2c671ad94",
-   "mesure": "2026-12-07T14:21",
+   "blocs": 6,
+   "empreinte": "598304f0df721fdc",
+   "mesure": "2026-12-07T21:29",
    "figures": [
     "../images/schema_aerorefrigerant_geometrie.svg",
     "../images/schema_aerorefrigerant_connexions.svg",
@@ -85,7 +85,7 @@
    ],
    "blocage": null,
    "motif": "",
-   "extraits": null,
+   "extraits": 1,
    "cran": 5,
    "nom": "personnalisable",
    "cran_max": 5,
