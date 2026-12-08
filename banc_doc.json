@@ -1229,9 +1229,9 @@
    "recul": null
   },
   "docs/source/004-hydraulic/vanne_generique.rst": {
-   "blocs": 4,
-   "empreinte": "c64150bc575a252f",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 5,
+   "empreinte": "7c5f8d8ea79154c8",
+   "mesure": "2026-12-08T16:20",
    "figures": [
     "../images/schema_generalvalve.svg",
     "../images/004_generalvalve_courbe.svg"

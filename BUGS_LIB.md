@@ -178,6 +178,7 @@ un composant (désurchauffeur ou condenseur) évalue `h(P, T)` exactement à
   définition IEC 60534 — +0,1 % pour l'eau à 20 °C, −3,7 % pour du MEG 30 %.
 - **Statut au 28/09/2026** : non traité par le lot hydraulique ; toujours dit au
   lecteur dans « Limites connues » de `vanne_generique.rst`.
+- **Mesuré sur un cas publié le 2026-12-08** : ANSI/ISA-75.01.01-2002, exemple 1 p. 55-56 (eau à 363 K, ρ₁/ρ₀ = 0,965, 360 m³/h, Kv 165) : ΔP modèle 475,8 kPa pour 460 publiés (**+3,4 %**, exactement 1/0,965). Incohérence interne : `q_max` (même classe, exemple 2) applique bien Gf et retrouve 360 m³/h. Section `validation_vanne_generique_isa` de `004-hydraulic/vanne_generique.rst`.
 
 ## `Frost.FrostedFinnedTubeHEX` — `HR_out` encore sursaturé après correction de la température
 

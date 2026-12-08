@@ -2043,3 +2043,15 @@ expliqués dans la page.
 - **Banc.** Page au cran 5, aucun recul.
 - **Build.** 0 warning.
 - **Suivant.** F8 : `vanne_generique`, `valve_3_voies`.
+
+## 2026-12-08 (soir, 5) — F8 : vanne générique (GeneralValve) contre l'ISA-75.01.01
+
+- **Unité.** `004-hydraulic/vanne_generique.rst`.
+- **Fait.** Exemples 1 et 2 de l'ANSI/ISA-75.01.01-2002 rejoués à l'envers (Kv
+  publié imposé) : ΔP non bloqué 475,8 kPa pour 460 (+3,4 % = ρ₁/ρ₀ omis, défaut
+  déjà consigné, désormais mesuré sur un cas publié) ; ΔP max. 221,0 et débit
+  bloqué 360,0 exacts. L'ancien encadré citait des « p. 116-117 » inexistantes
+  (exemplaire de 76 pages) et des exemples Crane non rejoués : remplacé.
+- **Banc.** Page au cran 5, aucun recul.
+- **Build.** 0 warning.
+- **Suivant.** F8 : `valve_3_voies`.

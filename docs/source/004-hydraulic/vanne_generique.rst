@@ -278,6 +278,96 @@ Limites connues
   après la création de l'objet : il reste calculé sur le Kvs par défaut (10).
   Utilisez ``zeta_model = 'iec'`` si vous exploitez ζ. ΔP n'est pas concerné.
 
+.. _validation_vanne_generique_isa:
+
+Validation chiffrée : les exemples 1 et 2 de l'ISA-75.01.01
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Source.** ANSI/ISA-75.01.01-2002 (IEC 60534-2-1 Mod), *Flow Equations for
+Sizing Control Valves*, pages relues le 08/12/2026 :
+
+- **exemple 1, p. 55-56** — eau à 363 K (ρ₁ = 965,4 kg/m³, ρ₁/ρ₀ = 0,965),
+  360 m³/h, P₁ = 680 kPa, ΔP = 460 kPa, F_L = 0,90 : non bloqué, **Kv = 165 m³/h**
+  (éq. 1) ;
+- **exemple 2, p. 57-58** — même eau, F_L = 0,60 : F_L²(P₁ − F_F·pv) =
+  **221 kPa** < 460 kPa, bloqué, **Kv = 238 m³/h** (éq. 3).
+
+**Montage.** Le problème est pris à l'envers : on donne à la vanne le Kv publié
+et le débit publié, et on lit la perte de charge (exemple 1) ou le débit
+maximal admissible (exemple 2) qu'elle calcule.
+
+.. code-block:: python
+
+   from ThermodynamicCycles.Source import Source
+   from ThermodynamicCycles.Hydraulic import GeneralValve
+   from ThermodynamicCycles.Connect import Fluid_connect
+
+   # ANSI/ISA-75.01.01-2002, exemples 1 (p. 55-56) et 2 (p. 57-58) :
+   # eau à 363 K, rho1 = 965,4 kg/m3, 360 m3/h, P1 = 680 kPa abs
+   def vanne(kv, fl):
+       src = Source.Object()
+       src.fluid = "water"
+       src.Pi_bar = 6.80
+       src.Ti_degC = 363 - 273.15
+       src.F = 360 * 965.4 / 3600          # kg/s : le débit volumique publié
+       src.calculate()
+       v = GeneralValve.Object()
+       Fluid_connect(v.Inlet, src.Outlet)
+       v.Kvs = kv                           # le Kv publié par l'exemple
+       v.ouverture = 1.0
+       v.D_mm = 100
+       v.F_L, v.p_v, v.p_c = fl, 70.1e3, 22120e3
+       v.calculate()
+       return v
+
+   v1 = vanne(165.0, 0.90)
+   print(f"Exemple 1 : Q = {v1.Q_m3_h:.1f} m3/h, rho = {v1.rho:.1f} kg/m3, "
+         f"dP = {v1.delta_P / 1e3:.1f} kPa (publié 460), bloqué : {v1.choked}")
+   v2 = vanne(238.0, 0.60)
+   print(f"Exemple 2 : dp_max = {v2.dp_max / 1e3:.1f} kPa (publié 221), bloqué : {v2.choked}, "
+         f"{v2.cavitation_state}, q_max = {v2.q_max:.1f} m3/h (publié 360)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Exemple 1 : Q = 359.9 m3/h, rho = 965.7 kg/m3, dP = 475.8 kPa (publié 460), bloqué : False
+   Exemple 2 : dp_max = 221.0 kPa (publié 221), bloqué : True, cavitation, q_max = 360.0 m3/h (publié 360)
+
+.. list-table:: Publié contre modèle
+   :header-rows: 1
+   :widths: 40 20 20 20
+
+   * - Grandeur
+     - Publié
+     - Modèle
+     - Écart
+   * - ΔP à 360 m³/h, Kv 165 (ex. 1, kPa)
+     - 460
+     - **475,8**
+     - **+3,4 %**
+   * - ΔP max. avant blocage, F_L 0,60 (ex. 2, kPa)
+     - 221
+     - **221,0**
+     - **0,0 %**
+   * - Débit bloqué, Kv 238 (ex. 2, m³/h)
+     - 360
+     - **360,0**
+     - **0,0 %**
+
+**Ce que les chiffres disent.** Le dimensionnement en écoulement bloqué
+(``F_L``, ``p_v``, ``p_c``) est **exact** : la vanne retrouve le débit maximal et
+la perte de charge maximale de la norme. La perte de charge **non bloquée**,
+elle, est surestimée de 3,4 % : la norme écrit ΔP = (Q/Kv)²·(ρ₁/ρ₀), le modèle
+omet ρ₁/ρ₀ = 0,965. Pour de l'eau à 20 °C l'écart tombe à 0,2 % ; il grandit
+avec la température ; pour un fluide plus dense que l'eau, il change de sens
+(−3,7 % pour un MEG 30 %, mesure de ``BUGS_LIB.md``). Le défaut est consigné dans ``BUGS_LIB.md`` (même défaut
+que :doc:`TA_valve`).
+
+**Conclusion.** Écoulement bloqué : validé. Perte de charge ordinaire : écart
+**connu et mesuré** de 1 − ρ₀/ρ₁ ; pour un calcul de projet sur eau chaude ou
+glycolée, multiplier ``delta_P`` par ρ₁/1000.
+
 Pour aller plus loin
 --------------------
 
@@ -390,11 +480,32 @@ son intérêt pédagogique.
 
   cavitation) ; Crane TP-410, éd. 2009, exemples 7-27 et 7-28.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : exemples 1 et 2 de l'ANSI/ISA-75.01.01-2002, relus
    :class: validation
 
-   **ISA-75.01.01-2002 : exemple liquide p. 116-117 (Kv et perte de charge) et Example 3 p. 64 (écoulement compressible).**
+   **Source** : ANSI/ISA-75.01.01-2002, exemples 1 (p. 55-56) et 2 (p. 57-58), eau
+   à 363 K, 360 m³/h, Kv publié imposé à la vanne.
 
-   Vérifié par ``test/Reference/test_ansi_isa_examples.py``.
+   .. list-table::
+      :header-rows: 1
 
-   Source : **ANSI/ISA-75.01.01-2002 ; CEI/IEC 60534-2-1**, p. 116-117 ; **Crane, Technical Paper No. 410, éd. 2009**, exemples 7-27 et 7-28.
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - ΔP non bloqué, Kv 165 (kPa)
+        - 460
+        - 475,8
+        - +3,4 %
+      * - ΔP max. avant blocage (kPa)
+        - 221
+        - 221,0
+        - 0,0 %
+      * - Débit bloqué, Kv 238 (m³/h)
+        - 360
+        - 360,0
+        - 0,0 %
+
+   **Conclusion.** Écoulement bloqué validé ; la perte de charge ordinaire omet
+   ρ₁/ρ₀ (+3,4 % ici), défaut consigné (détail :
+   :ref:`validation_vanne_generique_isa`).
