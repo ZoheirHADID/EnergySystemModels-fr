@@ -2067,3 +2067,16 @@ expliqués dans la page.
 - **Banc.** Page au cran 5, aucun recul.
 - **Build.** 0 warning.
 - **Suivant.** F8 : fin du chapitre 004 à inventorier (`tools/audit_val`), puis F7.
+
+## 2026-12-08 (soir, 7) — F8 : clapet à volet (MovableFlap) contre Idel'chik 4.23
+
+- **Unité.** `004-hydraulic/clapet_volet.rst`.
+- **Fait.** Quota contrôlé (25 % pour 57 %). Diagramme 4.23 relu : p. 270-272 de
+  l'ouvrage (le module cite 306-308, numéros du PDF). `single_top_hinged` = graphe a,
+  exact ; `single_center_hinged` porte la table du graphe d (−70 % à 15°) ;
+  `double_top_hinged` celle du graphe b (−32 % à 15°, l/b 2) ; lignes « ∞ » de ces
+  deux types non publiées. BUGS_LIB : nouvelle entrée. Page : section chiffrée,
+  pages corrigées dans le texte, encadré au format commun.
+- **Banc.** Page au cran 5, aucun recul.
+- **Build.** 0 warning.
+- **Suivant.** F8 : `coups_de_belier`, `elargissement_section`, `entree_conduite`…

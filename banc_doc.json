@@ -888,9 +888,9 @@
    "recul": null
   },
   "docs/source/004-hydraulic/clapet_volet.rst": {
-   "blocs": 4,
-   "empreinte": "8e972fded431cfaf",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 5,
+   "empreinte": "8ff4ae77e31fe249",
+   "mesure": "2026-12-08T16:48",
    "figures": [
     "../images/schema_movableflap.svg"
    ],
