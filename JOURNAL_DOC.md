@@ -2186,3 +2186,10 @@ expliqués dans la page.
 - **Fait.** Section de validation exécutée (Çengel 9-1 : Nu 17,39, Q 442,4 W pour 442). Ce que le cas ne couvre pas, dit avec chiffres du test lib : air à T_amb, h −15 % à 200 °C, −76 % à 300 °C ; consigne pour tuyau nu chaud. BUGS_LIB + demande loop lib.
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** `reseau_thermique`, puis chapitre 002.
+
+## 2026-12-08 (nuit, 23) — F8 chapitre 001 : réseau thermique
+
+- **Unité.** `001-heat_transfer/reseau_thermique.rst`.
+- **Fait.** Encadré au format commun (ex. 9-2 trois orientations + ex. 13-7 plaques parallèles, 3 626 pour 3 625 W/m²). Quatre paragraphes littéraires remplacés par « Résultat / À retenir ». Erreur corrigée : le rayonnement (182 W) était comparé à « la convection totale des trois orientations (115 W) » ; 115 W est la seule face verticale.
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** Chapitre 001 fait hors `composite_wall_heat_transfer` (attend VB1) ; chapitre 002, `ballon_stratifie`.
