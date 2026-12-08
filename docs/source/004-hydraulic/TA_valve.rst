@@ -541,11 +541,91 @@ seul chemin, une seule inconnue — le solveur tombe dessus en 14 évaluations.
 - Logiciel : TA-Designer (dimensionnement de réseaux hydrauliques)
 - Formation : Équilibrage hydraulique et utilisation du TA-Scope
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : ce qui est vérifié, et ce qui ne l'est pas
    :class: validation
 
-   **ISA-75.01.01-2002 / IEC 60534-2-1 pour le Kv, catalogue TA pour la courbe de réglage** : autorité de la vanne et interpolation en tours.
+   **Les tables Kv ne sont pas validées** : elles viennent des fiches IMI TA
+   (STAD PN25, STAF), qui ne sont ni dans la bibliothèque de référence ni dans le
+   dépôt — aucune valeur n'a pu être relue sur page. **La loi qui relie le Kv à la
+   perte de charge**, elle, est confrontée à sa définition normalisée (section
+   suivante) : l'écart est chiffré, et il n'est pas nul.
 
-   Vérifié par ``test/Reference/test_ansi_isa_examples.py``.
+   L'ancien encadré renvoyait à ``test/Reference/test_ansi_isa_examples.py`` :
+   ce test rejoue l'exemple 3 de la norme, une vanne de régulation en **gaz**
+   (écoulement compressible) traitée par un autre module. Il ne vérifie pas la
+   vanne d'équilibrage.
 
-   Source : **ANSI/ISA-75.01.01-2002 ; CEI/IEC 60534-2-1** ; **catalogue TA Hydronics** (courbes de réglage).
+   Source : **ANSI/ISA-75.01.01-2002 (IEC 60534-2-1 Mod)**, § 6.1.1.1, éq. 1,
+   p. 14.
+
+Validation chiffrée : la perte de charge contre la définition du Kv
+-------------------------------------------------------------------
+
+**La définition.** Pour un liquide en écoulement turbulent non critique, la
+norme écrit (éq. 1, p. 14) :
+
+.. math::
+
+   C = \frac{Q}{N_1}\sqrt{\frac{\rho_1/\rho_0}{\Delta P}}
+
+où ρ₁ est la masse volumique du liquide à l'entrée et ρ₀ celle de l'eau à
+15 °C. La perte de charge d'un Kv donné croît donc **avec la masse volumique** :
+une eau à 80 °C, plus légère, perd moins de pression qu'une eau froide au même
+débit-volume.
+
+**Le modèle** calcule ``delta_P = (q / Kv)² × 10⁵`` Pa : le rapport ρ₁/ρ₀ n'y est
+pas. Le cas de la page — **STAF-DN100 à 3,8 tours, 40 m³/h** — rejoué à quatre
+températures (ρ₀ = 999,10 kg/m³, CoolProp) :
+
+.. list-table:: STAF-DN100, 3,8 tours (Kv 55,4), 40 m³/h
+   :header-rows: 1
+   :widths: 14 18 22 24 22
+
+   * - Eau
+     - ρ₁ (kg/m³)
+     - ΔP modèle (Pa)
+     - ΔP éq. 1 (Pa)
+     - Écart du modèle
+   * - 7 °C
+     - 1 000,00
+     - 52 131,5
+     - 52 178,4
+     - **−0,09 %**
+   * - 25 °C
+     - 997,14
+     - 52 131,5
+     - 52 029,0
+     - **+0,20 %**
+   * - 50 °C
+     - 988,12
+     - 52 131,5
+     - 51 558,6
+     - **+1,11 %**
+   * - 80 °C
+     - 971,88
+     - 52 131,5
+     - 50 711,1
+     - **+2,80 %**
+
+**Ce que les chiffres disent.**
+
+* Le modèle rend **la même perte de charge à toute température** : c'est la
+  signature de l'absence de ρ₁/ρ₀.
+* En **eau glacée** et jusqu'à 25 °C, l'écart reste sous **0,2 %** : sans effet
+  pratique sur un réglage.
+* Sur un **réseau de chauffage à 80 °C**, le modèle surestime la perte de charge
+  de **2,8 %**. Pour un débit visé, il demande donc un Kv un peu trop grand,
+  c'est-à-dire un réglage légèrement trop ouvert : 2,8 % de ΔP font √1,028,
+  soit **1,4 % de Kv** (0,8 sur 55,4), environ **0,02 tour** sur une STAF-DN100
+  vers 3,8 tours (38 de Kv par tour entre 3,5 et 4 tours) — sous la résolution
+  d'un réglage manuel.
+* **Contrôle de calcul** (pas une validation) : à 3,8 tours, le Kv lu, **55,4**,
+  est bien l'interpolation linéaire entre les deux nœuds de la table (44 à
+  3,5 tours, 63 à 4 tours).
+
+**Conclusion.** La loi ΔP–Kv est conforme à l'éq. 1 de la norme **à l'eau froide**
+(écart < 0,2 %) et s'en écarte de **+2,8 % à 80 °C**, faute du rapport de masse
+volumique ; le défaut est consigné pour la bibliothèque. Les **tables Kv**
+elles-mêmes restent **non validées** tant que les fiches IMI ne sont pas déposées
+dans la bibliothèque : les réglages en tours de cette page valent ce que valent
+ces tables.

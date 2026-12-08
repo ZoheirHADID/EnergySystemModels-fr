@@ -93,6 +93,10 @@ def _noeuds() -> dict[str, bool]:
 def _cite(classe: str, texte: str) -> bool:
     """La page cite-t-elle la classe ? (voir la docstring du module)."""
     mot = lambda m: re.search(rf"(?<![\w.]){re.escape(m)}\b", texte) is not None  # noqa: E731
+    if classe.startswith("old/"):
+        # ancienne version conservée dans un dossier Old/old : citée « …Old.Module »
+        module = classe[4:].split(".", 1)[0]
+        return re.search(rf"\b[Oo]ld\.{re.escape(module)}\b", texte) is not None
     if "." not in classe:
         return mot(classe)
     module, nom = classe.rsplit(".", 1)

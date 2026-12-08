@@ -1930,3 +1930,34 @@ expliqués dans la page.
   objet ; `Fan.Object` passe de ❌ à ✅.
 - **Build.** `sphinx -W --keep-going` : 0 warning, 0 error.
 - **Suivant.** F7 : `SteamLine.Object` (validé, sans page), puis `DoublePipe`.
+
+## 2026-12-08 (suite) — F7 `SteamLine` ; F8 : deux encadrés Validation chiffrés
+
+- **Unité.** (1) F7 : `Hydraulic.SteamLine.Object`, validée mais sans page.
+  (2) Demande de l'utilisateur : les encadrés Validation de `perte_pression_lineaire`
+  et `TA_valve` ne montraient ni l'exemple, ni la simulation, ni l'écart.
+- **Fait.** `perte_pression_lineaire.rst` : section « Une ligne vapeur d'usine en
+  Python : ``SteamLine`` » (100 m de DN80, 10 bar, 0,5 kg/s : 52,9 W/m, 5,29 kW,
+  8,59 kg/h de condensat, 25,06 kPa ; isolant 0 / 25 / 50 / 100 mm : 712 / 74 /
+  46 / 31 MWh/an ; refus : spécification incomplète, vapeur humide laminaire) ;
+  validation convertie (Crane 7-10 : Re +1,0 %, ΔP conduite −0,09 % à f égal,
+  +2,2 % avec le f forfaitaire ; Çengel 3-8 : −0,18 %). **Erreur du guide
+  corrigée** : la lecture de la scène Crane attribuait l'écart à un f de
+  Colebrook « ≈ 0,0126 » ; le f calculé vaut 0,0154, et les 40,1 psi de Crane
+  comptent les accessoires (ΣK = 16), pas la seule conduite (31,3 psi). Ligne
+  orpheline « nombres. La validation… » retirée. `TA_valve.rst` : l'ancien encadré
+  invoquait un test ISA sur une vanne **en gaz** ; il dit maintenant que les tables
+  Kv IMI ne sont pas validées (source non détenue) et confronte la loi ΔP–Kv à
+  l'éq. 1 p. 14 d'ANSI/ISA-75.01.01-2002 (page relue) : −0,09 / +0,20 / +1,11 /
+  +2,80 % à 7 / 25 / 50 / 80 °C.
+- **Bibliothèque.** `BUGS_LIB.md` : `TA_Valve` omet ρ₁/ρ₀ dans ΔP = (q/Kv)².
+- **Outil F6.** Les classes `old/…` (renommées par la session bibliothèque) sont
+  reconnues dans la page des anciennes versions.
+- **Banc.** `perte_pression_lineaire` (7 blocs) et `TA_valve` (4 blocs) au cran 5 ;
+  161 pages, 127 au cran 5, 0 recul.
+- **État des lieux.** ✅ 240 · 🟡 56 · ❌ 135 · 54 sans objet (482 classes après le
+  renommage `old/`). Fichier à jour sur disque ; **non commité** dans le dépôt de la
+  bibliothèque : il y porte des modifications en cours de la session bibliothèque,
+  dont le générateur réécrit la colonne Documentation FR avec le banc du 03/12.
+- **Build.** `sphinx -W --keep-going` : 0 warning.
+- **Suivant.** F8 sur les autres pages du chapitre 004 ; F7 `DoublePipe`.

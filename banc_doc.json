@@ -832,8 +832,8 @@
   },
   "docs/source/004-hydraulic/TA_valve.rst": {
    "blocs": 4,
-   "empreinte": "364fe32f3f3bef49",
-   "mesure": "2026-12-06T20:56",
+   "empreinte": "84366731f81e260d",
+   "mesure": "2026-12-08T13:52",
    "figures": [
     "../images/schema_ta_valve.svg",
     "../images/004_ta_valve_courbe_reseau.svg"
@@ -1047,9 +1047,9 @@
    "recul": null
   },
   "docs/source/004-hydraulic/perte_pression_lineaire.rst": {
-   "blocs": 4,
-   "empreinte": "2d4219d20a39d6bd",
-   "mesure": "2026-12-07T14:39",
+   "blocs": 7,
+   "empreinte": "779c81c74a5930e6",
+   "mesure": "2026-12-08T13:52",
    "figures": [
     "../images/schema_conduite_droite.svg",
     "../images/004_straightpipe_courbe_reseau.svg"

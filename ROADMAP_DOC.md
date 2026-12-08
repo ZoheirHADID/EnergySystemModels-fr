@@ -346,10 +346,19 @@ sans page**, traités un par tour dans cet ordre :
   (dont une majorité d'exceptions, de classes internes et du noyau `energysystemmodels`)
   · 54 sans objet.
 - `en cours` **F7 — classes réelles sans page** (lister avec l'outil F6) : une classe
-  par tour, fiche de lecture + nominal / variante / refus. Fait : `Fan.Object`
-  (2026-12-08). Suivantes : `SteamLine.Object`, `DoublePipe`,
+  par tour, fiche de lecture + nominal / variante / refus. Fait : `Fan.Object`,
+  `SteamLine.Object` (2026-12-08). Suivantes : `DoublePipe`,
   `part_load.GroupeFroidChargePartielle`, `avant_projet.Batiment`,
   `EnergyBill.Object`, `SegmentedTubeCondenser.Object`, `network.*PumpElement`.
+- `en cours` **F8 — encadrés Validation au format commun** (demande de l'utilisateur,
+  2026-12-08) : source → montage → table publié / modèle / écart → ce que disent les
+  chiffres → conclusion (modèle : `002-thermodynamic_cycles/pompe.rst`). Une
+  validation qui n'en est pas une (source non détenue, test hors sujet) se dit
+  telle. Faits le 2026-12-08 : `004-hydraulic/perte_pression_lineaire.rst`
+  (Crane 7-10, Çengel 3-8), `004-hydraulic/TA_valve.rst` (tables Kv non validées,
+  loi ΔP–Kv contre ISA éq. 1 : +2,8 % à 80 °C). Reste : les autres pages du
+  chapitre 004, puis le reste du guide (audit du 2026-12-08 : 107 validations sur
+  115 sans un nombre ; une douzaine converties le matin du 08/12).
 - `à faire` **F5 — `docs/generate_scene_figures.py`** (cf. D2).
 - `à faire` **F3 — cliquet** : un test qui interdit le retour de
   `energysystemmodels.` et des classes fictives dans `docs/source/`.
