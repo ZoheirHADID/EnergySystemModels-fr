@@ -4,7 +4,7 @@
   "docs/source/001-heat_transfer/composite_wall_heat_transfer.rst": {
    "blocs": 4,
    "empreinte": "06a0c1079159a7a6",
-   "mesure": "2026-12-08T09:03",
+   "mesure": "2026-12-08T09:04",
    "figures": [
     "../images/schema_mur_composite.svg"
    ],
@@ -18,8 +18,8 @@
   },
   "docs/source/001-heat_transfer/corps_parallelepipedique.rst": {
    "blocs": 2,
-   "empreinte": "a633a9557926c5c5",
-   "mesure": "2026-12-03T19:33",
+   "empreinte": "695f60a006ef3122",
+   "mesure": "2026-12-08T09:06",
    "figures": [
     "../images/schema_corps_parallelepipede.svg"
    ],

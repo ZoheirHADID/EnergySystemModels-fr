@@ -160,10 +160,86 @@ Pour chaque face, le modèle :
 .. admonition:: Validation : l'exemple publié
    :class: validation
 
-   **Çengel & Ghajar, exemple 9-2 p. 546-547** (convection naturelle) : plaque 0,6 × 0,6 m à 90 °C dans
-   une pièce à 30 °C, 115 W verticale, 128 W face chaude vers le haut, 64,2 W vers le bas. Un cube de 0,6 m
-   dont chaque face est cette plaque totalise 652,2 W publiés ; le module, voie citée, rend 650,9 W (0,2 %).
-   La voie historique (``correlation='legacy'``) en rend 30 394 W : elle est conservée pour la non-régression.
+   **Çengel & Ghajar, exemple 9-2 p. 546-547** (convection naturelle) : les trois
+   orientations d'une plaque de 0,6 × 0,6 m à 90 °C dans une pièce à 30 °C, puis le
+   cube qui les assemble.
+
+   Vérifié par ``test/HeatTransfer/test_corps_parallelepipedique_cengel.py``.
+
+   Source : **Çengel & Ghajar, *Heat and Mass Transfer*, 5e éd. SI (2015)**,
+   exemple 9-2 p. 546-547 ; Table 1-5 p. 26 (plages du coefficient de convection).
+
+Six faces, trois orientations, un total
+----------------------------------------
+
+**Le montage.** Un **cube de 0,6 m** à 90 °C dans une pièce à 30 °C (ΔT = 60 K),
+dont chaque face est exactement la plaque de l'exemple 9-2. Les quatre faces
+verticales valent la plaque verticale, le dessus la plaque chauffante vers le haut,
+le dessous la plaque chauffante vers le bas.
+
+.. list-table:: Exemple 9-2, face par face
+   :header-rows: 1
+   :widths: 22 20 22 20 16
+
+   * - Face
+     - Orientation
+     - Publié (W)
+     - Calculé (W)
+     - Écart
+   * - 4 × vertical
+     - plaque verticale
+     - 115,0
+     - **114,578**
+     - **−0,37 %**
+   * - Dessus
+     - face chaude vers le haut
+     - 128,0
+     - **128,384**
+     - **+0,30 %**
+   * - Dessous
+     - face chaude vers le bas
+     - 64,2
+     - **64,192**
+     - **−0,01 %**
+   * - **Total du cube**
+     - 4 × 115 + 128 + 64,2
+     - **652,2**
+     - **650,887**
+     - **−0,20 %**
+
+**Ce que le tableau fait apparaître, et qu'un total seul cacherait.** Le dessous
+évacue **presque exactement moitié moins** que le dessus (64,2 contre 128), et les
+faces verticales se placent entre les deux. C'est la physique de la convection
+naturelle : une face chaude qui regarde le plafond est **aidée** par le panache,
+une face qui regarde le sol est **gênée** par sa propre couche limite. Les écarts du
+modèle (−0,37, +0,30, −0,01) alternent autour de ces trois régimes sans en
+privilégier un — c'est ce qu'on demande à une corrélation.
+
+**Conclusion.** Le corps parallélépipédique reproduit les **trois orientations**
+publiées à mieux que **0,4 %**, et le total du cube à **0,20 %** (650,887 W contre
+652,2 W publiés). La validation est d'autant plus forte qu'elle porte sur **quatre
+grandeurs indépendantes** : si une seule corrélation d'orientation était fausse, le
+total ne pourrait pas tomber juste.
+
+.. warning::
+
+   **Ce que la voie historique coûtait.** Avec ``correlation='legacy'``, le même
+   cube rend **30 394 W**, soit **46,7 fois** la valeur publiée. La cause est
+   connue : les quatre faces verticales d'une enceinte ordinaire travaillent sous
+   Ra = 10⁹, la branche où la corrélation élève au carré une forme laminaire qui ne
+   l'est pas.
+
+   Le contrôle qui aurait suffi ne demandait **aucune source savante** : sur ce
+   cube, la voie historique donne un coefficient apparent de **217 W/m²·K**, quand
+   la Table 1-5 p. 26 plafonne la convection libre des **gaz** à **25** — neuf fois
+   moins, dans le domaine de la convection forcée de liquides.
+
+   Et l'écart **disparaît avec la taille** : passé un mètre, les faces verticales
+   franchissent Ra = 10⁹ et la voie historique bascule sur la bonne équation. Elle
+   est donc fausse sur les **petites** enceintes et juste sur les grandes —
+   l'inverse de ce qu'on chercherait, et probablement pourquoi personne ne l'avait
+   vu.
+
 
    Vérifié par ``test/HeatTransfer/test_corps_parallelepipedique_cengel.py``.
 
