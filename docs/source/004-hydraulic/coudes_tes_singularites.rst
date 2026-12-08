@@ -279,9 +279,10 @@ Ce que ça dit : la perte du coude vif croît très vite avec l'angle (×13 de 3
 coude vif **moins** coûteux que le coude cintré : ce n'est pas un résultat
 physique établi, c'est la conséquence de deux corrélations différentes (le
 coude cintré ajoute le frottement sur la longueur de l'arc et la correction de
-Reynolds, le coude vif ni l'un ni l'autre). Ne pas en tirer d'argument pour un
-coude vif à petit angle ; l'écart est inscrit dans ``BUGS_LIB.md`` pour être
-confronté à la source.
+Reynolds, le coude vif ni l'un ni l'autre). **Confronté à la source le
+08/12/2026** : le modèle du coude vif omet le facteur A du Diagramme 6.7 (1,87 à
+45°, 1,20 dès 90°), voir :ref:`validation_coudes_idelchik`. Ne pas en tirer
+d'argument pour un coude vif à petit angle.
 
 Éprouver le modèle
 ~~~~~~~~~~~~~~~~~~
@@ -636,6 +637,151 @@ Les 2 377 Pa du premier cas sont une **extrapolation** de la formule en
 modèle ne vérifie pas non plus la longueur droite amont (l0/d_hyd ≥ 10) : ce
 n'est pas une de ses entrées.
 
+.. _validation_coudes_idelchik:
+
+Validation chiffrée : Idel'chik, diagrammes 6.1 et 6.7
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Source.** I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4ᵉ éd. revue et
+augmentée, Begell House, 2008 (exemplaire détenu, pages relues le 08/12/2026) :
+
+- **Diagramme 6.7, p. 433** — coude à angle vif, parois lisses, Re ≥ 2·10⁵ :
+  ζ = C₁·A·ζ_loc, avec C₁ = 1 en section circulaire, ζ_loc et A **imprimés en
+  table** en fonction de l'angle δ (ζ_loc = 0,95 sin²(δ/2) + 2,05 sin⁴(δ/2) est
+  donnée comme forme approchée de la même courbe) ;
+- **Diagramme 6.1, p. 424-425** — coude cintré : ζ_loc = A₁·B₁·C₁, avec la table
+  du facteur d'angle A₁ (graphe a, p. 425) et ses formules « tentatives »
+  (p. 424) que le modèle applique.
+
+**Montage.** Eau à 20 °C, DN100, 30 kg/s : 3,8 m/s, Re ≈ 3,8·10⁵, donc dans le
+domaine « parois lisses, Re ≥ 2·10⁵ » des deux diagrammes, où k_Re = k_Δ = 1. Le
+coude cintré est pris à R₀ = 1,0 D, où B₁ = 0,21 par les deux branches de la
+formule (on évite ainsi les tables de B₁, dont l'exemplaire détenu n'imprime pas
+les abscisses R₀/D₀). Les tables publiées sont recopiées dans le bloc.
+
+.. code-block:: python
+
+   import math
+   from ThermodynamicCycles.Source import Source
+   from ThermodynamicCycles.Hydraulic import EdgedBend, CurvedBend
+   from ThermodynamicCycles.Connect import Fluid_connect
+
+   # Idel'chik 2008, Diagramme 6.7 p. 433 : coude vif, parois lisses, Re >= 2e5
+   ZETA_LOC = {20: 0.05, 30: 0.07, 45: 0.17, 60: 0.37, 75: 0.63, 90: 0.99,
+               110: 1.56, 130: 2.16, 150: 2.67, 180: 3.00}
+   A_PUB = {20: 2.50, 30: 2.22, 45: 1.87, 60: 1.50, 75: 1.28, 90: 1.20,
+            110: 1.20, 130: 1.20, 150: 1.20, 180: 1.20}
+   # Idel'chik 2008, Diagramme 6.1 p. 425, graphe a : facteur d'angle A1
+   A1_PUB = {20: 0.31, 30: 0.45, 45: 0.60, 60: 0.78, 75: 0.90, 90: 1.00,
+             110: 1.13, 130: 1.20, 150: 1.28, 180: 1.40}
+
+   SOURCE = Source.Object()
+   SOURCE.fluid = "water"
+   SOURCE.Pi_bar = 3.0
+   SOURCE.Ti_degC = 20
+   SOURCE.F = 30.0            # kg/s : DN100 à 3,8 m/s, Re ≈ 3,8e5 (domaine Re >= 2e5)
+   SOURCE.calculate()
+
+   def coude(classe, angle, **reglages):
+       c = classe.Object()
+       Fluid_connect(c.Inlet, SOURCE.Outlet)
+       c.d_hyd = 0.1
+       c.delta = math.radians(angle)
+       for k, v in reglages.items():
+           setattr(c, k, v)
+       c.calculate()
+       return c
+
+   print("Coude vif (EdgedBend), Diagramme 6.7")
+   print(" angle  zeta publié = A·zeta_loc   modèle   écart")
+   for a in ZETA_LOC:
+       z_pub = A_PUB[a] * ZETA_LOC[a]
+       z = coude(EdgedBend, a).ksi_loc
+       print(f"  {a:3d}°   {A_PUB[a]:.2f} × {ZETA_LOC[a]:.2f} = {z_pub:.3f}   {z:.3f}   {(z / z_pub - 1) * 100:+5.1f} %")
+
+   print()
+   print("Coude cintré R0 = 1,0 D (CurvedBend), Diagramme 6.1 : A1 publié / A1 modèle")
+   for a in A1_PUB:
+       c = coude(CurvedBend, a, R_0=0.1, K=0.0)
+       print(f"  {a:3d}°   {A1_PUB[a]:.2f}   {c.A1:.3f}   {(c.A1 / A1_PUB[a] - 1) * 100:+5.1f} %"
+             f"   zeta_loc {c.ksi_loc:.4f} = A1·B1 ({c.A1 * c.B1:.4f}), B1 {c.B1:.3f}, Re {c.Re:.3g}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Coude vif (EdgedBend), Diagramme 6.7
+    angle  zeta publié = A·zeta_loc   modèle   écart
+      20°   2.50 × 0.05 = 0.125   0.031   -75.6 %
+      30°   2.22 × 0.07 = 0.155   0.073   -53.1 %
+      45°   1.87 × 0.17 = 0.318   0.183   -42.4 %
+      60°   1.50 × 0.37 = 0.555   0.366   -34.1 %
+      75°   1.28 × 0.63 = 0.806   0.634   -21.4 %
+      90°   1.20 × 0.99 = 1.188   0.988   -16.9 %
+     110°   1.20 × 1.56 = 1.872   1.560   -16.6 %
+     130°   1.20 × 2.16 = 2.592   2.163   -16.5 %
+     150°   1.20 × 2.67 = 3.204   2.671   -16.6 %
+     180°   1.20 × 3.00 = 3.600   3.000   -16.7 %
+
+   Coude cintré R0 = 1,0 D (CurvedBend), Diagramme 6.1 : A1 publié / A1 modèle
+      20°   0.31   0.308    -0.7 %   zeta_loc 0.0646 = A1·B1 (0.0646), B1 0.210, Re 3.81e+05
+      30°   0.45   0.450    -0.0 %   zeta_loc 0.0945 = A1·B1 (0.0945), B1 0.210, Re 3.81e+05
+      45°   0.60   0.636    +6.1 %   zeta_loc 0.1336 = A1·B1 (0.1336), B1 0.210, Re 3.81e+05
+      60°   0.78   0.779    -0.1 %   zeta_loc 0.1637 = A1·B1 (0.1637), B1 0.210, Re 3.81e+05
+      75°   0.90   0.900    +0.0 %   zeta_loc 0.1890 = A1·B1 (0.1890), B1 0.210, Re 3.81e+05
+      90°   1.00   1.000    +0.0 %   zeta_loc 0.2100 = A1·B1 (0.2100), B1 0.210, Re 3.81e+05
+     110°   1.13   1.128    -0.2 %   zeta_loc 0.2368 = A1·B1 (0.2368), B1 0.210, Re 3.81e+05
+     130°   1.20   1.206    +0.5 %   zeta_loc 0.2532 = A1·B1 (0.2532), B1 0.210, Re 3.81e+05
+     150°   1.28   1.283    +0.3 %   zeta_loc 0.2695 = A1·B1 (0.2695), B1 0.210, Re 3.81e+05
+     180°   1.40   1.400    +0.0 %   zeta_loc 0.2940 = A1·B1 (0.2940), B1 0.210, Re 3.81e+05
+
+.. list-table:: Coude vif à 90°, 45° et 20° : publié contre modèle
+   :header-rows: 1
+   :widths: 16 22 22 20 20
+
+   * - Angle
+     - ζ publié (A·ζ_loc, p. 433)
+     - ζ_loc publié seul
+     - ζ modèle
+     - Écart au ζ publié
+   * - 90°
+     - 1,20 × 0,99 = 1,188
+     - 0,99
+     - **0,988**
+     - **−16,9 %**
+   * - 45°
+     - 1,87 × 0,17 = 0,318
+     - 0,17
+     - **0,183**
+     - **−42,4 %**
+   * - 20°
+     - 2,50 × 0,05 = 0,125
+     - 0,05
+     - **0,031**
+     - **−75,6 %**
+
+**Ce que les chiffres disent.**
+
+- **Coude cintré : validé.** Le facteur d'angle du modèle retrouve la table A₁ à
+  moins de 0,7 % sur neuf angles sur dix, et ζ_loc vaut exactement A₁·B₁. Le seul
+  écart notable, **+6,1 % à 45°** (0,636 contre 0,60), vient de la source
+  elle-même : la formule « tentative » 0,9 sin δ, que le modèle applique comme
+  Idel'chik l'écrit, ne passe pas par le point imprimé de la table.
+- **Coude vif : le facteur A manque.** Le modèle rend ζ_loc, pas ζ = A·ζ_loc. À
+  partir de 90°, A vaut 1,20 : le modèle sous-estime la perte de **17 %**. En
+  dessous, A croît (1,87 à 45°, 2,50 à 20°) et l'écart aussi : **−42 % à 45°**.
+  À 20°, la forme approchée de ζ_loc s'écarte en plus de sa propre table (0,031
+  contre 0,05), d'où −76 %. C'est l'explication de l'anomalie relevée plus haut :
+  multiplié par A = 1,87, le coude vif DN50 à 45° du tableau plus haut coûterait
+  96,6 × 1,87 ≈ 181 Pa au lieu de 96,6, au-dessus du coude cintré (104,8 Pa).
+  Le défaut est consigné dans ``BUGS_LIB.md`` ; la bibliothèque n'est pas corrigée
+  ici.
+
+**Conclusion.** CurvedBend reproduit le Diagramme 6.1 (écart ≤ 0,7 %, +6 % à 45°
+hérité de la formule publiée). EdgedBend **sous-estime** la perte d'un coude vif
+de 17 % à 90° et au-delà, et davantage aux petits angles : pour chiffrer une perte
+de projet, multiplier ``ksi_loc`` par le facteur A de la p. 433 (1,20 dès 90°).
+
 Pour aller plus loin
 ~~~~~~~~~~~~~~~~~~~~
 
@@ -648,12 +794,34 @@ Pour aller plus loin
   sont des ordres de grandeur. Entre 70 et 100°, la source ne donne qu'une
   table ; le modèle l'interpole linéairement.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Idel'chik, diagrammes 6.1 et 6.7, relus
    :class: validation
 
-   **Idel'chik (sections 4 à 7)** pour les coudes et les tés, **ASHRAE 2021 ch.22 Table 3** pour les pièces de gaine.
+   **Source** : I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4ᵉ éd., Begell
+   House, 2008, Diagramme 6.1 p. 424-425 (coude cintré) et Diagramme 6.7 p. 433
+   (coude vif). **Montage** : eau 20 °C, DN100, Re ≈ 3,8·10⁵, parois lisses.
 
-   Vérifié par ``test/Hydraulic/test_element_singularite_ashrae.py``.
+   .. list-table::
+      :header-rows: 1
 
-   Source : **I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, sections 4 à 7 ; **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.22, Table 3.
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - A₁ du coude cintré, 90° / 45°
+        - 1,00 / 0,60
+        - 1,000 / 0,636
+        - 0 / +6,1 %
+      * - ζ du coude vif à 90°
+        - 1,188
+        - 0,988
+        - −16,9 %
+      * - ζ du coude vif à 45°
+        - 0,318
+        - 0,183
+        - −42,4 %
 
+   **Conclusion.** Le coude cintré est validé ; le coude vif omet le facteur A de
+   la p. 433 et sous-estime sa perte (détail : :ref:`validation_coudes_idelchik`).
+   Les pièces de gaine ASHRAE sont vérifiées par
+   ``test/Hydraulic/test_element_singularite_ashrae.py`` (ASHRAE 2001 ch. 34, CD3-1).

@@ -903,9 +903,9 @@
    "recul": null
   },
   "docs/source/004-hydraulic/coudes_tes_singularites.rst": {
-   "blocs": 6,
-   "empreinte": "11d5ed5012109a2f",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 7,
+   "empreinte": "ff05d96fffc01cd8",
+   "mesure": "2026-12-08T14:19",
    "figures": [
     "../images/param_angle_coude.svg",
     "../images/param_edgedbend.svg",

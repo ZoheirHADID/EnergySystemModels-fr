@@ -1986,3 +1986,20 @@ expliqués dans la page.
 - **Build.** `sphinx -W --keep-going` : 0 warning, avec les 117 pages de scène.
 - **Suivant.** F8 sur les autres pages du chapitre 004 (coudes et tés ASHRAE,
   méthodes 2K/3K, dimensionnement des vannes) ; F10 relève de la bibliothèque.
+
+## 2026-12-08 (soir) — F8 : coudes (EdgedBend, CurvedBend) contre Idel'chik
+
+- **Unité.** `004-hydraulic/coudes_tes_singularites.rst`, encadré Validation au
+  format commun.
+- **Fait.** Idel'chik 2008 relu : Diagramme 6.7 p. 433 (coude vif, ζ = C₁·A·ζ_loc,
+  tables ζ_loc et A) et Diagramme 6.1 p. 424-425 (table A₁). Section « Validation
+  chiffrée » exécutée (eau 20 °C, DN100, Re 3,8·10⁵) : CurvedBend retrouve A₁ à
+  ≤ 0,7 % (+6,1 % à 45°, hérité de la formule tentative publiée) ; EdgedBend omet
+  le facteur A : −16,9 % à 90°, −42,4 % à 45°, −75,6 % à 20°. L'anomalie « coude
+  vif moins cher que cintré sous 45° », laissée « à confronter » le 23/11, est
+  expliquée. BUGS_LIB : confirmation + doute sur `B1_TABLE` (3,0 → 0,11, abscisses
+  non imprimées dans l'exemplaire). L'ancien encadré citait ASHRAE 2021 ch. 22 et
+  un test ASHRAE 2001 CD3-1 sans rapport avec les coudes Idel'chik : remplacé.
+- **Banc.** Page au cran 5 (7 blocs), aucun recul.
+- **Build.** 0 warning.
+- **Suivant.** F8 : `te_jonction`, `methodes_2k_3k`, `dimensionnement_vannes`.
