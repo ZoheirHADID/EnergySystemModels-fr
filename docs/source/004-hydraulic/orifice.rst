@@ -185,11 +185,133 @@ Pièges
 * **ζ est rapporté à la vitesse dans le trou**, pas à celle de la conduite :
   ne le mélangez pas avec un ζ de catalogue rapporté à la conduite.
 
+.. _validation_orifice_crane:
+
+Validation chiffrée : l'exemple 7-12 de Crane
+---------------------------------------------
+
+**Source.** Crane Co., *Flow of Fluids Through Valves, Fittings and Pipe*, Technical
+Paper No. 410, éd. 2009, **Example 7-12, p. 7-7** (relu le 08/12/2026) : diamètre
+d'un orifice mince à placer dans une conduite 12" Sch. 40 (d = 11,938 in) pour
+limiter l'eau à 10 ft/s. Étape 7 : perte permanente de l'orifice, rapportée à la
+vitesse dans la conduite,
+
+    K = [ √(1 − β⁴(1 − Cd²)) / (Cd β²) − 1 ]²,  avec Cd = C √(1 − β⁴),
+
+C étant lu sur l'abaque A-21. Étapes 8 à 10 : trois essais de β avec leur Cd et
+leur K publiés.
+
+**Montage.** ``Orifice`` avec ``orifice_type = "crane"`` (option ajoutée le
+08/12/2026) ; ``Cd`` est une **donnée** à saisir (lue sur l'abaque A-21, sans
+valeur par défaut : un oubli lève ``ValueError``). ``K_pipe`` publie K rapporté à
+la conduite. Le défaut ``"thin"`` est calculé au même β pour comparaison.
+
+.. code-block:: python
+
+   import math
+   from ThermodynamicCycles.Source import Source
+   from ThermodynamicCycles.Connect import Fluid_connect, reset_network
+   from ThermodynamicCycles.Hydraulic import Orifice
+
+   # Crane TP-410 (2009), Example 7-12 p. 7-7 : orifice mince centré dans une conduite
+   # 12" Sch. 40 (d = 11,938 in), eau à 60 °F, 10 ft/s dans la conduite.
+   # Étapes 8 à 10 : (beta, Cd lu via l'abaque A-21, K publié rapporté à la conduite)
+   D = 11.938 * 0.0254
+   ETAPES = [(0.70, 0.6102, 4.34), (0.65, 0.6073, 7.14), (0.67, 0.6094, 5.84)]
+   debit = math.pi * D**2 / 4 * 3.048 * 3600          # 10 ft/s -> m3/h
+
+   def orifice(beta, type_, Cd=None):
+       reset_network()
+       s = Source.Object()
+       s.fluid, s.Ti_degC, s.Pi_bar, s.F_m3h = "water", (60 - 32) / 1.8, 2.0, debit
+       s.calculate()
+       o = Orifice.Object()
+       o.D1, o.d, o.orifice_type = D, beta * D, type_
+       if Cd is not None:
+           o.Cd = Cd
+       Fluid_connect(o.Inlet, s.Outlet)
+       o.calculate()
+       return o
+
+   print("beta   Cd       K publié   K 'crane'   écart")
+   for beta, cd, k in ETAPES:
+       o = orifice(beta, "crane", cd)
+       print(f"{beta:.2f}  {cd:.4f}   {k:6.2f}     {o.K_pipe:7.3f}   {(o.K_pipe / k - 1) * 100:+.2f} %")
+   o = orifice(0.67, "crane", 0.6094)
+   print(f"perte à beta 0,67 : {o.delta_P / 1000:.1f} kPa")
+   mince = orifice(0.67, "thin")
+   print(f"défaut 'thin' à beta 0,67 : K conduite = {mince.zeta_total / 0.67**4:.3f} "
+         f"({(mince.zeta_total / 0.67**4 / 5.84 - 1) * 100:+.0f} %)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   beta   Cd       K publié   K 'crane'   écart
+   0.70  0.6102     4.34       4.336   -0.10 %
+   0.65  0.6073     7.14       7.136   -0.06 %
+   0.67  0.6094     5.84       5.838   -0.04 %
+   perte à beta 0,67 : 27.1 kPa
+   défaut 'thin' à beta 0,67 : K conduite = 0.754 (-87 %)
+
+.. list-table:: Synthèse
+   :header-rows: 1
+   :widths: 34 22 22 22
+
+   * - Réglage
+     - Publié
+     - Modèle
+     - Écart
+   * - ``"crane"``, trois β (étapes 8-10)
+     - 4,34 ; 7,14 ; 5,84
+     - 4,336 ; 7,136 ; 5,838
+     - **≤ 0,10 %**
+   * - ``"thin"`` (défaut), β = 0,67
+     - 5,84
+     - 0,754
+     - **−87 %**
+
+**Ce que les chiffres disent.**
+
+- L'option ``"crane"`` retrouve les trois K de l'exemple à l'arrondi de
+  l'ouvrage près (deux décimales).
+- Le défaut ``"thin"`` (0,5 (1 − β²)², Hooper) ne compte que la **contraction** ;
+  la perte d'un orifice en plaque est surtout due à la **ré-expansion** du jet en
+  aval. Il sous-estime donc la perte permanente d'un diaphragme d'un facteur 7 à
+  β = 0,67. Écart documenté dans la bibliothèque, défaut conservé pour ne pas
+  changer les scènes enregistrées.
+
+**Conclusion.** Validé avec ``orifice_type = "crane"`` et le ``Cd`` de l'abaque
+A-21. Pour la perte permanente d'un diaphragme de mesure ou de restriction,
+utiliser ce réglage plutôt que le défaut.
+
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Crane TP-410, Example 7-12 p. 7-7, relu
    :class: validation
 
-   **Crane TP-410, exemple 7-29 p. 7-19 : débit d'un diaphragme mince.** Le débit est publié après deux itérations (132 gpm, puis 131 gpm à Re = 1,31e5) ; la page donne le coefficient ζ de la même loi β(Re).
+   **Source** : Crane Co., *Flow of Fluids*, TP-410, éd. 2009, Example 7-12, p. 7-7,
+   étapes 7 à 10. **Montage** : ``orifice_type = "crane"``, Cd de l'abaque A-21.
 
-   Source : **Crane Co., *Flow of Fluids Through Valves, Fittings and Pipe*, Technical Paper No. 410, éd. 2009**, p. 7-19, exemple 7-29.
+   .. list-table::
+      :header-rows: 1
+
+      * - β
+        - K publié
+        - Modèle
+        - Écart
+      * - 0,70
+        - 4,34
+        - 4,336
+        - −0,10 %
+      * - 0,67
+        - 5,84
+        - 5,838
+        - −0,04 %
+      * - 0,67, défaut ``thin``
+        - 5,84
+        - 0,754
+        - −87 %
+
+   **Conclusion.** Validé avec l'option ``crane`` (détail :
+   :ref:`validation_orifice_crane`).

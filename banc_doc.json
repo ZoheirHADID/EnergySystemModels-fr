@@ -1058,9 +1058,9 @@
    "recul": null
   },
   "docs/source/004-hydraulic/orifice.rst": {
-   "blocs": 3,
-   "empreinte": "de6dae5f4ccd4a22",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 4,
+   "empreinte": "e768f502cb8ccf7d",
+   "mesure": "2026-12-08T19:53",
    "figures": [
     "../images/schema_orifice.svg"
    ],

@@ -2123,3 +2123,10 @@ expliqués dans la page.
 - **Fait.** Quota INCONNU à l'ouverture (usage absent de la mesure), itération menée. Example 15.4 relu p. 551-552 (Table 15.8, éq. 15.28) ; rejoué par un Source à fluide de substitution (ρ, μ exacts) : 73 104 Pa pour 73 027 (+0,10 %) avec A_lam 300 / B' 3,5 ; défaut Idel'chik −41,5 % (écart entre corrélations, ±20-35 % relu p. 582). Encadré au format commun.
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** F8 : `orifice`. Ajouter `A_lam` à la table des paramètres de la page (option du 08/12, absente).
+
+## 2026-12-08 (soir, 14) — F8 : orifice contre Crane TP-410, Example 7-12
+
+- **Unité.** `004-hydraulic/orifice.rst`.
+- **Fait.** L'encadré citait l'exemple 7-29 sans le rejouer. Example 7-12 p. 7-7 relu ; option `orifice_type = "crane"` (Cd de l'abaque A-21) rejouée par un Source : K 4,336 / 7,136 / 5,838 pour 4,34 / 7,14 / 5,84 (≤ 0,10 %). Défaut `thin` −87 % (contraction seule, documenté par la bibliothèque). Option `crane` présentée dans la page.
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** F8 : `reduction_section`.
