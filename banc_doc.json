@@ -777,16 +777,16 @@
    "recul": null
   },
   "docs/source/003-ahu_modules/refroidisseur_evaporatif.rst": {
-   "blocs": 1,
-   "empreinte": "94d94513d64c746c",
-   "mesure": "2026-12-03T19:39",
+   "blocs": 2,
+   "empreinte": "c061e771dfd63d4a",
+   "mesure": "2026-12-08T08:00",
    "figures": [],
    "blocage": null,
-   "motif": "manque : table de personnalisation et variante exécutée",
+   "motif": "",
    "extraits": null,
-   "cran": 4,
-   "nom": "figure réelle",
-   "cran_max": 4,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
    "recul": null
   },
   "docs/source/003-batiment/buildingrc.rst": {

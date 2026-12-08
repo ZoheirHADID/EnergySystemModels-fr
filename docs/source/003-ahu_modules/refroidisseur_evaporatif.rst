@@ -46,6 +46,91 @@ Dans PyqtSimulator, le nœud **Refroidisseur évaporatif** (famille CTA) expose
 le type, l'efficacité en %, la température humide de l'air secondaire (en mode
 indirect) et la perte de charge.
 
+Ce qu'on personnalise
+---------------------
+
+.. list-table:: Les réglages du modèle
+   :header-rows: 1
+   :widths: 24 18 58
+
+   * - Attribut
+     - Unité
+     - Ce qu'il change, et à quoi le reconnaître
+   * - ``kind``
+     - —
+     - ``"direct"`` (défaut) ou ``"indirect"``. **Le choix change tout** : en
+       direct, l'air s'humidifie et sa température suit la ligne de bulbe humide
+       constant ; en indirect, il se refroidit **sans** gagner d'humidité. Un
+       résultat plausible avec le mauvais ``kind`` reste faux.
+   * - ``effectiveness``
+     - 0 à 1
+     - L'efficacité **de saturation** (direct) ou le **WBDE** (indirect). Pas de
+       valeur par défaut : c'est une donnée constructeur. ASHRAE donne 70 à
+       > 95 % en direct, 60 à 80 % en indirect.
+   * - ``secondary_wet_bulb_degC``
+     - °C
+     - Température humide de l'air **secondaire** — utilisée **uniquement** en
+       indirect. Ignorée en direct.
+   * - ``P_drop``
+     - Pa
+     - Perte de charge **imposée**, pas corrélée. Elle ressort à la sortie mais
+       n'influence pas le calcul thermique.
+
+Variante exécutée : l'efficacité, seul levier réel
+--------------------------------------------------
+
+L'air d'entrée est celui de l'exemple ci-dessus (35 °C sec, 25 % HR, soit
+**20,23 °C de bulbe humide**). Faire varier l'efficacité de 0,85 à 0,60 ne change
+que le résultat, pas le point de départ :
+
+.. code-block:: python
+
+   # variante : l'efficacite balayee de 0,85 a 0,60 sur le meme air d'entree
+   from AHU.air_humide import air_humide as ah
+   from AHU.AirPort.AirPort import AirPort
+   from ThermodynamicCycles.EvaporativeCooler import EvaporativeCooler
+
+   for eps in (0.85, 0.70, 0.60):
+       air = AirPort()
+       air.w = ah.Air_w(T_db=35.0, RH=25.0)
+       air.h = ah.Air_h(T_db=35.0, w=air.w)
+       air.F = 1.2
+       c = EvaporativeCooler.Object()
+       c.Inlet = air
+       c.kind = "direct"
+       c.effectiveness = eps
+       c.calculate()
+       print(f"eps {eps:.2f} -> sortie {c.T_out:.2f} C, "
+             f"bulbe humide {c.T_wb_out:.2f} C, eau {c.F_water * 3600:.1f} kg/h")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   eps 0.85 -> sortie 22.45 C, bulbe humide 20.23 C, eau 22.4 kg/h
+   eps 0.70 -> sortie 24.66 C, bulbe humide 20.23 C, eau 18.4 kg/h
+   eps 0.60 -> sortie 26.14 C, bulbe humide 20.23 C, eau 15.7 kg/h
+
+**Ce que la variante apprend, et qu'aucune ligne du modèle ne dit.** Le bulbe
+humide de sortie vaut **20,23 °C dans les trois cas** — exactement celui de
+l'entrée. Ce n'est pas une coïncidence : en refroidissement évaporatif **direct**,
+le procédé est adiabatique et l'air suit une ligne de **bulbe humide constant**.
+L'efficacité ne déplace donc pas la limite physique, elle dit seulement **quelle
+fraction du chemin vers t\*** le média parvient à parcourir :
+
+* à 0,85, il reste **2,2 K** au-dessus de t\* (22,45 contre 20,23) ;
+* à 0,60, il en reste **5,9 K** (26,14).
+
+**La conséquence pratique** : une efficacité de 60 % au lieu de 85 % coûte
+**3,7 K** de température de soufflage. Sur une CTA, ces 3,7 K se paient en débit
+d'air supplémentaire (proportionnel au ΔT) ou en confort dégradé. C'est pourquoi
+le choix du média se fait sur l'efficacité, jamais sur la surface.
+
+**Et l'eau évaporée suit la même pente** : 22,4 / 18,4 / 15,7 kg/h. Un média plus
+efficace refroidit mieux **et** consomme plus d'eau — 43 % de plus ici. Sur un
+site où l'eau est comptée, c'est un arbitrage à expliciter.
+
+
 Validation et limites
 ---------------------
 
