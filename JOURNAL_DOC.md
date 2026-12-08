@@ -2151,3 +2151,10 @@ expliqués dans la page.
 - **Fait.** Demande de Zoheir : continuer les validations par articles. Diagramme 11.1 relu p. 719-720 ; uniforme exact, profil en puissance à ≤ 0,007 (table arrondie). Limites dites : tube plan, sinusoïdal, parabolique (ζ 2,0) non modélisés. `regulateur_dp` en attente : Kv STAP/STAM sans fiche IMI TA citée, recherche dans la bibliothèque en cours.
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** `regulateur_dp` (selon la fiche), `serpentin`, `resolution_circuit`.
+
+## 2026-12-08 (soir, 18) — F8 : serpentin (Coil) contre Idel'chik 6.2
+
+- **Unité.** `004-hydraulic/serpentin.rst`.
+- **Fait.** Diagramme 6.2 relu p. 426-427 (formules et table conformes au code). `table` exact sur 5 points ; défaut `auto` −14 % à −48 %, sous le tube droit à R0/D0 40, Re 3·10⁴. Consigne écrite : `lambda_source="table"`. BUGS_LIB + ajout à la demande pour la loop lib.
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** `regulateur_dp` (fiche IMI TA à trouver), `resolution_circuit`.

@@ -1289,3 +1289,12 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - `_tau_formula` calcule `(2.4 - lbar) * phi` (produit) : 0,55 au lieu de 1,22 à l̄ = 0,2 ; 1,06 au lieu de 0,24 à l̄ = 1 ; **négatif** au-delà de l̄ = 2,4 (−0,46 à l̄ = 3, publié 0). `min(lbar, 1.0)` dans φ n'est pas non plus dans l'ouvrage.
 - Effet mesuré sur ζ1 (λ = 0,02, f = 0,5) contre la table imprimée : −25 % (l/dh 0,2), −23 % (0,4), **+48 %** (1,0), +18 % (2,0), −29 % (3,0) ; f = 0,2, l/dh 1 : 46,6 au lieu de 31,4 (+49 %).
 - Attendu : τ lu dans la colonne imprimée (interpolée) ou τ = (2,4 − l̄)·10^(−φ), borné à 0 ; page 594. Mesure : `validation_grilles_idelchik` de `004-hydraulic/grille_plaque.rst`.
+
+### `Hydraulic.Coil` — `lambda_source="auto"` passe sous le tube droit (08/12/2026)
+
+- **Source relue** : Idel'chik 2008, Diagramme 6.2, formules p. 426, table p. 427.
+- **Constat** : le défaut `auto` applique la formule dès que X = Re·√(D0/2R0) est entre 50 et 5 000. À R0/D0 = 40, Re = 3·10⁴ (X = 3 354), elle donne λ_el = 0,014 ; la table donne 0,027 (−48 %) et un tube droit lisse 0,024 (Blasius). À R0/D0 = 3,1, Re = 10³ : 0,163 pour 0,190 (−14 %).
+- **Formules transcrites fidèlement** : le défaut est le choix `auto`, pas la transcription.
+- **Proposition** : défaut `table` dans son domaine, ou plancher λ_el ≥ λ du tube droit.
+- **Doc** : `004-hydraulic/serpentin.rst` § validation_serpentin_idelchik conseille `table`.
+- **Transmis** à loop-energysystemmodels (sprint/demande-loop-doc-fr-corrections-2026-12-08.md).

@@ -354,7 +354,7 @@ sans page**, traités un par tour dans cet ordre :
   2026-12-08) : source → montage → table publié / modèle / écart → ce que disent les
   chiffres → conclusion (modèle : `002-thermodynamic_cycles/pompe.rst`). Une
   validation qui n'en est pas une (source non détenue, test hors sujet) se dit
-  telle. Faits le 2026-12-08 : `sortie_libre` (Idel'chik 11.1, ≤ 0,007), `reduction_section` (Idel'chik 4.9 et 5.23, exact), `orifice` (Crane Ex. 7-12, ≤ 0,10 %), `lit_grains` (Towler & Sinnott Ex. 15.4, +0,10 %), `grille_plaque` (Idel'chik 8.6 et 8.3, ThickGridPlate faux), `entree_conduite` (Idel'chik 3.18, schémas 1-2 décalés), `elargissement_section` (Idel'chik 4.1 et 5.2, exact), `coups_de_belier` (Frelin BM 4 176, ≤ 0,05 m), `clapet_volet` (Idel'chik 4.23, 2 types sur 3 faux),
+  telle. Faits le 2026-12-08 : `serpentin` (Idel'chik 6.2, table exacte, auto −48 %), `sortie_libre` (Idel'chik 11.1, ≤ 0,007), `reduction_section` (Idel'chik 4.9 et 5.23, exact), `orifice` (Crane Ex. 7-12, ≤ 0,10 %), `lit_grains` (Towler & Sinnott Ex. 15.4, +0,10 %), `grille_plaque` (Idel'chik 8.6 et 8.3, ThickGridPlate faux), `entree_conduite` (Idel'chik 3.18, schémas 1-2 décalés), `elargissement_section` (Idel'chik 4.1 et 5.2, exact), `coups_de_belier` (Frelin BM 4 176, ≤ 0,05 m), `clapet_volet` (Idel'chik 4.23, 2 types sur 3 faux),
   `valve_3_voies` (ASHRAE S&E 2024 ch. 46 éq. 2),
   `vanne_generique` (ISA ex. 1-2, +3,4 % mesuré),
   `dimensionnement_vannes` (ISA-75.01.01 ex. 1-3),

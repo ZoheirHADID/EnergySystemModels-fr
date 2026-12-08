@@ -233,12 +233,117 @@ Sortie réelle :
 * **Lisez lambda_source_used**, pas ``lambda_source`` : en mode ``"auto"``,
   c'est lui qui dit si la formule ou la table a servi.
 
+.. _validation_serpentin_idelchik:
+
+Validation chiffrée : Diagramme 6.2 d'Idel'chik
+-----------------------------------------------
+
+**Résultat.** Avec ``lambda_source="table"``, le modèle rend exactement la table
+publiée. Avec le défaut ``"auto"``, il prend la formule dès que X est dans son
+domaine, et s'en écarte jusqu'à −48 %.
+
+**Consigne.** Écrire ``lambda_source="table"``.
+
+**Source** (relue le 08/12/2026) : I. E. Idel'chik, *Handbook of Hydraulic
+Resistance*, 4ᵉ éd., Begell House, 2008, **Diagramme 6.2** — serpentins lisses,
+R0/D0 ≥ 3 : trois formules en fonction de X = Re·√(D0/2R0) (p. 426) et table
+« Values of λ_el (graph a) », section circulaire (p. 427).
+
+.. code-block:: python
+
+   import math
+   from ThermodynamicCycles.Source import Source
+   from ThermodynamicCycles.Connect import Fluid_connect, reset_network
+   from ThermodynamicCycles.Hydraulic import Coil
+
+   MU, D = 1.0016e-3, 0.02   # eau à 20 °C (Pa.s), diamètre du tube (m)
+
+   def serpentin(Re, R0_sur_D0, source_lambda):
+       reset_network()
+       s = Source.Object()
+       s.fluid, s.Ti_degC, s.Pi_bar = "water", 20, 3.0
+       s.F = Re * MU * math.pi * D / 4       # kg/s pour viser Re
+       s.calculate()
+       c = Coil.Object()
+       c.d_hyd, c.R_0, c.lambda_source = D, R0_sur_D0 * D, source_lambda
+       Fluid_connect(c.Inlet, s.Outlet)
+       c.calculate()
+       return c
+
+   # Idel'chik 2008, Diagramme 6.2 p. 427 : « Values of lambda_el (graph a) »,
+   # section circulaire. Bandes R0/D0 prises en leur milieu.
+   TABLE = [(3.1, 1000, 0.19), (3.1, 10000, 0.055), (6.5, 4000, 0.060),
+            (12.5, 2000, 0.08), (40.0, 30000, 0.027)]
+   print("R0/D0 / Re : lambda_el publié / modèle (table) / modèle (formule)")
+   for r, Re, publie in TABLE:
+       t = serpentin(Re, r, "table")
+       f = serpentin(Re, r, "auto")
+       print(f"  {r:4.1f} / {t.Re:6.0f} : {publie:.3f} / {t.lambda_el:.3f} / "
+             f"{f.lambda_el:.3f} ({f.lambda_source_used})")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   R0/D0 / Re : lambda_el publié / modèle (table) / modèle (formule)
+      3.1 /   1000 : 0.190 / 0.190 / 0.163 (formula)
+      3.1 /  10001 : 0.055 / 0.055 / 0.048 (formula)
+      6.5 /   4000 : 0.060 / 0.060 / 0.061 (formula)
+     12.5 /   2000 : 0.080 / 0.080 / 0.081 (formula)
+     40.0 /  30002 : 0.027 / 0.027 / 0.014 (formula)
+
+.. list-table:: Synthèse
+   :header-rows: 1
+   :widths: 34 22 22 22
+
+   * - Cas (R0/D0, Re)
+     - Table
+     - ``"auto"`` (formule)
+     - Écart
+   * - 3,1 ; 10³
+     - 0,190
+     - 0,163
+     - −14 %
+   * - 6,5 ; 4·10³
+     - 0,060
+     - 0,061
+     - +2 %
+   * - 40 ; 3·10⁴
+     - 0,027
+     - 0,014
+     - −48 %
+
+**Pourquoi.** Les formules et la table sont deux publications de la même page,
+et elles ne concordent pas ; le modèle les reproduit l'une et l'autre fidèlement.
+Au dernier point, la formule donne moins qu'un tube droit lisse (Blasius,
+0,3164·Re^−0,25 = 0,024) : un serpentin ne peut pas frotter moins qu'un tube droit.
+
+**Limite.** La table s'arrête à Re = 10⁵ ; les bandes de R0/D0 sont prises en leur
+milieu (3,0-3,2 → 3,1).
+
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Idel'chik, Diagramme 6.2 p. 426-427, relu
    :class: validation
 
-   **Idel'chik, diagramme 6.2 p. 426-428 : serpentin**, frottement majoré comme le prescrit le diagramme.
+   **Source** : I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4ᵉ éd., Begell
+   House, 2008, Diagramme 6.2. **Montage** : λ_el du modèle aux points de la table.
 
-   Source : **I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, diagramme 6.2, p. 426-428.
+   .. list-table::
+      :header-rows: 1
 
+      * - Cas
+        - Publié
+        - ``table``
+        - ``auto``
+      * - R0/D0 3,1, Re 10³
+        - 0,190
+        - 0,190
+        - 0,163
+      * - R0/D0 40, Re 3·10⁴
+        - 0,027
+        - 0,027
+        - 0,014
+
+   **Conclusion.** Validé avec ``lambda_source="table"``. Le défaut ``auto`` s'écarte
+   jusqu'à −48 % (détail : :ref:`validation_serpentin_idelchik`).
