@@ -190,3 +190,77 @@ Pour aller plus loin
 
    Source : **Fiche constructeur** (courbe du registre à iris).
 
+Le cas publié, et pourquoi 9,1 est sourcé
+------------------------------------------
+
+La fiche constructeur citée plus haut est en réalité **un cours de BTS avec son
+abaque**, et c'est elle qui donne au ``Kt`` par défaut son statut de donnée
+sourcée.
+
+**Source** : Pithoud, *Mécanique des fluides — Ch. 2 Distribution de l'air*, cours
+BTS FED 2 (2019/20), **p. 18**, abaque du **registre IRIS 080 de STIK Industrie**
+en position 1.
+
+**Le principe.** Un registre à iris suit une loi en racine, pas en carré comme une
+vanne :
+
+.. math::
+
+   q_v \;[\text{l/s}] = K_t \sqrt{\Delta p_t \;[\text{Pa}]}
+   \qquad\Longleftrightarrow\qquad
+   \Delta p_t = \left(\frac{q_v}{K_t}\right)^2
+
+**Deux points lus sur l'abaque**, et le ``Kt`` qu'ils impliquent :
+
+.. list-table:: Abaque IRIS 080, position 1
+   :header-rows: 1
+   :widths: 20 20 26 18 16
+
+   * - q_v (l/s)
+     - Δp_t lu (Pa)
+     - K_t = q_v / √Δp
+     - Publié
+     - Écart au K_t
+   * - **70**
+     - 60
+     - 70 / √60 = **9,037**
+     - ≈ 9,1
+     - −0,7 %
+   * - **50**
+     - 30
+     - 50 / √30 = **9,129**
+     - ≈ 9,1
+     - +0,3 %
+
+Les deux lectures encadrent **9,1**, qui est donc bien la valeur de l'abaque — et
+la valeur par défaut de ``Kt``.
+
+**Et le modèle, avec ``Kt = 9,1``, redonne-t-il les points ?**
+
+.. code-block:: text
+
+   qv  70,0 l/s : Δp calculé  59,172 Pa   publié 60,0   écart −1,38 %
+   qv  50,0 l/s : Δp calculé  30,190 Pa   publié 30,0   écart +0,63 %
+
+**Les écarts changent de signe** d'un point à l'autre. Ce n'est pas une erreur de
+modèle — 9,1 arrondit 9,037 et 9,129, et les deux erreurs ne peuvent pas être
+absorbées par une seule valeur de ``Kt``. Ce sont les **incertitudes de lecture
+d'un abaque**, et c'est précisément ce qui rend le cas honnête : un modèle qui
+retrouverait les deux points exactement aurait probablement recopié la courbe
+plutôt que d'en extraire une constante.
+
+**Ce que ça change pour l'utilisateur.** ``Kt`` est un **paramètre constructeur** :
+il vaut 9,1 pour un IRIS 080 en position 1, et **pas** pour un autre diamètre ni
+une autre position. Changer ``Kt`` sans changer de référence, c'est habiller une
+fiche produit d'un chiffre inventé.
+
+.. note::
+
+   **Ce qui n'est pas couvert.** La même page donne une table de ``Km`` — le
+   coefficient de **mesure** (``q_v = Km √Δp_m``, pression différentielle au
+   diaphragme). Ce n'est **pas** une perte de charge et le modèle ne l'utilise
+   pas. Le mode ``xi`` (loi en carré) n'a pas de cas publié pour un iris :
+   Danbon & Solliec 2000 et Huang & Kim 1996 portent sur des vannes papillon,
+   Gan & Riffat 2000 sur des jonctions, Laws & Livesey 1978 sur des grilles.
+
+
