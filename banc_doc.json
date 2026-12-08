@@ -461,8 +461,8 @@
   },
   "docs/source/002-thermodynamic_cycles/ng_heating_value.rst": {
    "blocs": 3,
-   "empreinte": "6530bb63520fff40",
-   "mesure": "2026-12-03T19:37",
+   "empreinte": "be58f541d75c480a",
+   "mesure": "2026-12-08T08:22",
    "figures": [
     "../images/schema_ng_heating_value.svg"
    ],

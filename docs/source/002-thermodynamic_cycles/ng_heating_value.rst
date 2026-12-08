@@ -223,3 +223,78 @@ composition) et :doc:`fluid_source` (Nm³, Sm³ et m³ réels).
 
    Source : **ISO 6976** (pouvoir calorifique du gaz naturel) ; composition de Hassi R'Mel citée par le modèle.
 
+Référence ATG 1983 : l'exemple résolu de Dewerdt 1984
+------------------------------------------------------
+
+Le modèle porte **deux jeux de constantes**, et le choix du jeu déplace le PCS de
+**0,20 %**. C'est assez pour changer une facture, et le guide ne le disait pas.
+
+**Le second jeu** vient de P. Dewerdt, *Combustibles gazeux — Gaz naturel*,
+**Techniques de l'Ingénieur A 1 755 (1984)**, tableau 2 p. 3 : les constantes
+**ATG 1983** à 1,01325 bar et 273,15 K, avec :math:`\sqrt{b_i} = \sqrt{1 - Z_i}`.
+Il s'active par ``reference='atg_1983_0C'``.
+
+**L'exemple résolu de l'article** (p. 6) porte sur un gaz à six constituants :
+
+.. code-block:: text
+
+   CH4 0,8130   C2H6 0,0475   C3H8 0,0487
+   n-C4H10 0,0242   i-C4H10 0,0241   N2 0,0425
+
+**Paramètres et valeurs**, comparées à celles publiées :
+
+.. list-table:: Exemple p. 6 de Dewerdt, contre le calcul
+   :header-rows: 1
+   :widths: 34 24 24 18
+
+   * - Grandeur
+     - Publié (article)
+     - Calculé (ATG 1983)
+     - Écart
+   * - Σ x·Hs (PCS molaire)
+     - 1 047,44 kJ/mol
+     - **1 047,4342 kJ/mol**
+     - −0,0006 %
+   * - Facteur de compressibilité Z
+     - 0,99608
+     - **0,996088**
+     - +0,0008 %
+   * - PCS réel
+     - 46,9157 MJ/Nm³
+     - **46,9146 MJ/Nm³**
+     - **−0,0024 %**
+   * - PCS volumique
+     - 13,032 kWh/Nm³
+     - **13,0318 kWh/Nm³**
+     - −0,002 %
+
+**Ce que le jeu par défaut donne sur le même gaz**, et pourquoi il diffère :
+
+.. code-block:: text
+
+   référence 'atg_1983_0C' : PCS 46,9146 MJ/Nm3   Z 0,996088
+   référence par défaut     : PCS 46,8217 MJ/Nm3   Z 0,996772   (-0,198 %)
+
+**D'où vient ce −0,20 %, et pourquoi il est déclaré plutôt que corrigé.** Le jeu
+par défaut mélange les **références de température** : il prend Hs et b à
+25 °C alors que le **volume** est ramené à 0 °C. L'article, lui, prend tout à 0 °C.
+L'écart n'est donc pas une erreur de calcul mais une **incohérence de références**,
+assumée parce que le jeu par défaut sert au quotidien (facturation, bilans) où
+l'on raisonne à 15 ou 25 °C.
+
+**Le choix à faire, en pratique :**
+
+* **facture, audit, bilan d'énergie** — garder le jeu par défaut, et savoir que le
+  PCS est 0,2 % sous la valeur « vraie » à 0 °C ;
+* **comparaison avec un PCS publié par un fournisseur ou un article** — passer
+  ``reference='atg_1983_0C'``, sinon l'écart de 0,2 % se lit comme un défaut du
+  modèle alors qu'il vient du choix des références.
+
+Sur 12 000 kWh PCS facturés, 0,2 % représentent **24 kWh** — de quoi contester ou
+confirmer une facture, à condition de savoir sur quelle base on parle.
+
+**Vérifié par** ``test/Combustion/test_ng_heating_value_dewerdt_1984.py`` : l'exemple
+p. 6, et les **six gaz français du tableau 1** (Lacq, Groningue, Ekofisk, Megal,
+Fos, Arzew) à **0,1 %**.
+
+
