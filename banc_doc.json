@@ -1902,8 +1902,8 @@
   },
   "docs/source/013-simulation-temporelle/bache_niveau.rst": {
    "blocs": 2,
-   "empreinte": "dfccddaba78a71fc",
-   "mesure": "2026-12-03T19:45",
+   "empreinte": "49623a5e94e6eea5",
+   "mesure": "2026-12-08T07:57",
    "figures": [
     "../images/scene_bache_niveau.svg",
     "../images/sim_bache_niveau.png"

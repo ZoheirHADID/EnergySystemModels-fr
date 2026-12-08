@@ -240,4 +240,111 @@ Voir aussi
 
    **Bâche à niveau constant** : bilan de masse et de volume, vérifié par conservation sur un pas.
 
+
+La scène livrée : une bâche, une pompe et deux seuils
+-----------------------------------------------------
+
+**Où la trouver.** Menu **Fichier > Exemples > 3 - Hydraulique > Baches >
+Remplissage regule par niveau**. Dix nœuds, et c'est la plus petite scène du
+guide qui contienne une **régulation par hystérésis**.
+
+**Paramètres**, relevés dans le fichier livré :
+
+.. list-table:: Paramètres de la scène
+   :header-rows: 1
+   :widths: 24 24 52
+
+   * - Nœud
+     - Paramètre
+     - Valeur et sens
+   * - Réserve (10)
+     - ``choice_boundary``
+     - *Pression imposée* à 1,013 bar, 20 °C
+   * - Pompe (260)
+     - ``choice_mode``
+     - *Courbe (3 points)* : (2 ; 18), (8 ; 15), (14 ; 9) m³/h-m
+   * - Pompe (260)
+     - ``etais``
+     - 0,7 — rendement au point de fonctionnement
+   * - Pompe (260)
+     - ``ctrl_tank``
+     - **« Bâche de stockage »** — la pompe est pilotée par ce réservoir
+   * - Pompe (260)
+     - ``ctrl_on`` / ``ctrl_off``
+     - **2,0 m** / **3,0 m** — voir ci-dessous, le sens compte
+   * - Clapet (934)
+     - ``dp_crack``
+     - 500 Pa — pression d'ouverture
+   * - Refoulement (530)
+     - DN 32, 40 m
+     - acier, rugosité 0,046 mm
+   * - Bâche (963)
+     - ``area`` / ``level``
+     - **3,0 m²** / **2,5 m** ; plage 0,2 à 4,0 m
+   * - Usage (933)
+     - ``kvs`` / ``ouverture``
+     - **Kv 4** / 100 %, courbe logarithmique
+
+**Paramètres et valeurs de la scène livrée** (relevé du 07/12/2026) :
+
+.. code-block:: text
+
+   État : converged, résidu max 3,6e-17 < tolérance 1e-08 (18 évaluations)
+
+   Pompe de remplissage   pref = 2,4674 bar   HMT = 14,85 m   eta = 0,652
+                          q = 0,507 kg/s      flowop = 8,192 m3/h
+   Clapet                 dp = 1 340,55 Pa    pout = 2,4540 bar
+   Refoulement DN 32      v = 2,8293 m/s      re = 90 230
+                          dp = 119 601,77 Pa  pout = 1,2580 bar
+   Bâche de stockage      qnet = 6,2222 m3/h  p = 1,25798 bar
+   Départ usage DN 50     v = 0,2786 m/s      re = 13 883
+                          dp = 233,72 Pa      pout = 1,2556 bar
+   Vanne d'usage (Kv 4)   dp = 24 238,95 Pa   pout = 1,0132 bar
+   Capteur Q remplissage  8,2 m3/h            (2,271341 kg/s)
+   Capteur Q usage        2,0 m3/h            (0,546053 kg/s)
+
+**Le sens de l'hystérésis est le piège de cette scène.** Les deux seuils
+**2,0** et **3,0 m** ne veulent pas dire la même chose selon leur ordre :
+
+* ``ctrl_on < ctrl_off`` → pompe de **remplissage** : elle démarre quand le
+  niveau **descend sous 2,0 m** et s'arrête quand il **atteint 3,0 m** ;
+* ``ctrl_on > ctrl_off`` → pompe de **vidange**, exactement l'inverse.
+
+Ici 2,0 < 3,0, donc c'est une pompe de remplissage. Un utilisateur qui inverse
+les deux champs sans le savoir obtient une pompe qui vide la bâche au lieu de la
+remplir — le calcul converge quand même, et rien ne le signale sinon les débits.
+
+**Ce que les chiffres racontent, et qui se lit sans calculer.**
+
+**1. La bâche est à 2,5 m et la pompe tourne.** Entre 2,0 et 3,0 m, l'état de la
+pompe est **mémorisé** : c'est tout l'intérêt de l'hystérésis. En régime
+permanent, la scène montre un instant où la pompe est déjà en marche
+(8,19 m³/h) alors que le niveau 2,5 m est dans la bande morte. Un modèle sans
+mémoire (tout-ou-rien sur un seul seuil) aurait « clignoté ».
+
+**2. Le débit net de la bâche vaut exactement remplissage − usage.**
+8,19 − 1,97 = **6,22 m³/h**, la valeur ``qnet`` publiée. C'est le contrôle de
+cohérence le plus simple de la scène, et il est exact au centième.
+
+**3. La quasi-totalité de la charge est dans le refoulement, pas dans les
+accessoires.** 119,6 kPa sur 40 m de DN 32 (2,83 m/s, Re 90 230), contre 1,3 kPa
+pour le clapet et 0,23 kPa pour le départ DN 50. Autrement dit : **sur cette
+installation, le diamètre du refoulement est le seul levier de perte de charge
+qui compte.** Les 24,2 kPa de la vanne d'usage sont la chute *voulue*, pas une
+perte.
+
+**4. La vitesse du départ DN 50 est faible (0,28 m/s)** parce que le débit d'usage
+est quatre fois plus petit que celui du remplissage : les deux tronçons ne sont
+pas dimensionnés pour le même régime. C'est normal sur un remplissage cyclique —
+mais un concepteur qui dimensionne le départ sur le débit de remplissage pose une
+gaine inutilement grosse.
+
+.. admonition:: Ce que cette section ne prétend pas
+   :class: note
+
+   La scène donne un **régime permanent dans un état d'hystérésis donné**. Elle ne
+   démontre pas le comportement temporel — montée, arrêt à 3,0 m, redémarrage à
+   2,0 m — qui demande le bouton **Simulation temporelle** et fait l'objet du cas
+   ci-dessous.
+
    Source : **Bilan de masse de la bibliothèque** ; **Modelica.Fluid** (réservoirs).
