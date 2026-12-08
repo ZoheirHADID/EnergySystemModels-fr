@@ -2144,3 +2144,10 @@ expliqués dans la page.
 - **Fait.** Diagrammes relus (4.9 p. 254-255, 5.23 p. 375 ; table du confuseur conforme). SuddenContraction à 0,002 en ζ, GradualContraction exact. Section écrite au style direct (résultat d'abord). Hooper 1988 non détenu, dit. Message de github-b5 : n'est pas la loop lib (demande de corrections à router vers la bonne session).
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** F8 : `regulateur_dp`.
+
+## 2026-12-08 (soir, 17) — F8 : sortie libre (FreeDischarge) contre Idel'chik 11.1
+
+- **Unité.** `004-hydraulic/sortie_libre.rst`.
+- **Fait.** Demande de Zoheir : continuer les validations par articles. Diagramme 11.1 relu p. 719-720 ; uniforme exact, profil en puissance à ≤ 0,007 (table arrondie). Limites dites : tube plan, sinusoïdal, parabolique (ζ 2,0) non modélisés. `regulateur_dp` en attente : Kv STAP/STAM sans fiche IMI TA citée, recherche dans la bibliothèque en cours.
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** `regulateur_dp` (selon la fiche), `serpentin`, `resolution_circuit`.

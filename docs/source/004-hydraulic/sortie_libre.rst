@@ -183,12 +183,90 @@ Sortie réelle :
 * **Le pendant à l'aspiration** est l'entrée de conduite :
   :doc:`entree_conduite`.
 
+.. _validation_sortie_libre_idelchik:
+
+Validation chiffrée : Diagramme 11.1 d'Idel'chik
+------------------------------------------------
+
+**Résultat.** Le modèle retrouve la table imprimée à l'arrondi près (écart ≤ 0,007
+en ζ).
+
+**Source** (relue le 08/12/2026) : I. E. Idel'chik, *Handbook of Hydraulic
+Resistance*, 4ᵉ éd., Begell House, 2008, **Diagramme 11.1, p. 719** — sortie libre
+d'un tube droit : ζ = 1,0 pour un profil uniforme ; pour un profil en puissance
+w/wmax = (1 − y/R0)^(1/m), tube circulaire, ζ = (2m+1)³(m+1)³ / [4m⁴(2m+3)(m+3)]
+et sa table de valeurs.
+
+.. code-block:: python
+
+   from ThermodynamicCycles.Source import Source
+   from ThermodynamicCycles.Connect import Fluid_connect, reset_network
+   from ThermodynamicCycles.Hydraulic import FreeDischarge
+
+   def zeta(profil, m=7.0):
+       reset_network()
+       s = Source.Object()
+       s.fluid, s.Ti_degC, s.Pi_bar, s.F_m3h = "air", 20, 1.01325, 500
+       s.calculate()
+       r = FreeDischarge.Object()
+       r.d_hyd, r.velocity_profile, r.m_profile = 0.20, profil, m
+       Fluid_connect(r.Inlet, s.Outlet)
+       r.calculate()
+       return r.ksi_loc
+
+   # Idel'chik 2008, Diagramme 11.1 p. 719 : sortie libre d'un tube droit.
+   # Profil uniforme : zeta = 1,0. Profil en puissance w/wmax = (1 - y/R0)^(1/m),
+   # tube circulaire (courbe 1), table « Values of zeta ».
+   print(f"uniforme : publié 1.00 / modèle {zeta('uniform'):.2f}")
+   for m, publie in [(1.00, 2.70), (1.35, 2.00), (2.00, 1.50), (3.00, 1.25), (4.00, 1.15), (7.00, 1.06)]:
+       print(f"puissance m = {m:4.2f} : publié {publie:.2f} / modèle {zeta('power_law', m):.3f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   uniforme : publié 1.00 / modèle 1.00
+   puissance m = 1.00 : publié 2.70 / modèle 2.700
+   puissance m = 1.35 : publié 2.00 / modèle 1.995
+   puissance m = 2.00 : publié 1.50 / modèle 1.507
+   puissance m = 3.00 : publié 1.25 / modèle 1.255
+   puissance m = 4.00 : publié 1.15 / modèle 1.156
+   puissance m = 7.00 : publié 1.06 / modèle 1.058
+
+**Pourquoi l'écart.** La table est arrondie à deux décimales ; le modèle applique
+la formule exacte de la même page.
+
+**Limite.** Seul le tube circulaire (courbe 1) est modélisé. Le tube plan
+(courbe 2), le profil sinusoïdal et le profil parabolique (ζ = 2,0, p. 720) ne le
+sont pas ; pour un écoulement laminaire établi, utiliser ``m_profile = 1`` donne
+2,70 et non 2,0 : saisir ζ = 2,0 à la main.
+
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Idel'chik, Diagramme 11.1 p. 719, relu
    :class: validation
 
-   **Idel'chik, section 11 : sortie de conduit**, toute l'énergie cinétique du jet est perdue.
+   **Source** : I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4ᵉ éd., Begell
+   House, 2008, Diagramme 11.1 p. 719. **Montage** : ζ du modèle aux m imprimés.
 
-   Source : **I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, section 11.
+   .. list-table::
+      :header-rows: 1
 
+      * - Profil
+        - Publié
+        - Modèle
+        - Écart
+      * - uniforme
+        - 1,00
+        - 1,00
+        - 0
+      * - puissance, m = 2
+        - 1,50
+        - 1,507
+        - +0,007
+      * - puissance, m = 7
+        - 1,06
+        - 1,058
+        - −0,002
+
+   **Conclusion.** Validé (détail : :ref:`validation_sortie_libre_idelchik`).

@@ -1166,9 +1166,9 @@
    "recul": null
   },
   "docs/source/004-hydraulic/sortie_libre.rst": {
-   "blocs": 4,
-   "empreinte": "ffba26a5b7afb26e",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 5,
+   "empreinte": "28dd24fd8497b264",
+   "mesure": "2026-12-08T20:27",
    "figures": [
     "../images/schema_freedischarge.svg"
    ],
