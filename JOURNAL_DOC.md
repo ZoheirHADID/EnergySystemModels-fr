@@ -2214,3 +2214,10 @@ expliqués dans la page.
 - **Fait.** Çengel & Ghajar Table A-15 p. 926 relue. `Sensor` : ρ de l'air à 0/15/25/60 °C et Nm³/h à ≤ 0,09 %. Ancien encadré (« aucune corrélation publique ») remplacé. Signals / PIDController sans cas publié (Åström & Hägglund au registre : piste pour plus tard).
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** `chaudiere_biomasse`.
+
+## 2026-12-08 (nuit, 27) — entree_conduite après correction d'EntranceShaft (lib 10d006ec)
+
+- **Unité.** `004-hydraulic/entree_conduite.rst`.
+- **Fait.** github-38 a corrigé VB3. Validation relancée : schémas 1, 2, 4, 6 exacts aux cinq h/D0. Variante réécrite (schémas 1-2 refusés à h/D 0,1, try/except) et réexécutée ; piège « h/D figé » passé au schéma 4 (toujours vrai pour 3-6). BUGS_LIB : entrée du 08/12 marquée corrigée, entrée du 24/11 mise à jour. github-38 a ouvert VB11 (StratifiedStorageTank).
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** `chaudiere_biomasse`.

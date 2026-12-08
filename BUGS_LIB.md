@@ -1166,6 +1166,8 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - Traitement dans le guide : « Pièges » de `004-hydraulic/elargissement_section.rst`.
 
 ## Hydraulic.EntranceShaft : h/D sous la table figé, schémas non décrits (relevé le 2026-11-24)
+
+- **Mise à jour 2026-12-08** : depuis lib 10d006ec, les schémas 1 et 2 refusent h/D0 < 0,2 ; les schémas 3 à 6 ramènent toujours h/D < 0,1 à la borne sans message.
 - `h_over_D` < 0,1 reçoit le zeta de 0,1 (schéma 2 : 48,0 à 0,02 comme à 0,1), sans avertissement (`_lin_interp` borne). Attendu : refus ou avertissement hors du domaine du diagramme 3.18.
 - La docstring ne décrit pas les six profils (`scheme` 1..6) ni la cote `h` : l'utilisateur ne peut pas choisir le schéma sans l'ouvrage. Une ligne par schéma dans la docstring suffirait.
 - `scheme = "4"` (texte) refusé avec le même message qu'un schéma inexistant.
@@ -1279,7 +1281,9 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - Attendu : `orient_to_flow` ne retourne pas un symbole de source dont la sortie est déjà du côté aval.
 - Constaté en régénérant les figures du guide (`tools/scenes_exemple.py`, qui range désormais chaque scène par cette fonction avant l'export).
 
-## Hydraulic.EntranceShaft : schémas 1 et 2 décalés d'une colonne (relevé le 2026-12-08)
+## ✅ CORRIGÉ le 2026-12-08 (lib 10d006ec) — Hydraulic.EntranceShaft : schémas 1 et 2 décalés d'une colonne (relevé le 2026-12-08)
+
+- **Corrigé** : schémas 1 et 2 recalés (4,40 et 48,0 à h/D0 = 0,2), h/D0 < 0,2 refusé pour ces deux schémas. Revérifié par la doc : schémas 1, 2, 4, 6 exacts.
 - Idel'chik 2008, Diagramme 3.18, **p. 211** (le module dit seulement « Diagram 3.18 ») : la table « Values of ζ » imprime « – » à h/D0 = 0,1 pour les schémas 1 (tête plane) et 2 (tête conique) ; leurs valeurs commencent à h/D0 = 0,2.
 - `_zeta_table[1]` et `[2]` placent la première valeur imprimée (4,40 ; 48,0) à h/D0 = 0,1 : toute la ligne est **décalée d'une colonne vers la gauche**, la dernière valeur (1,06) étant dupliquée. Mesuré : schéma 1, h/D0 = 0,2 → 2,15 au lieu de 4,40 (−51 %) ; 0,5 → 1,35 au lieu de 1,58 (−15 %) ; schéma 2, 0,2 → 6,40 au lieu de 48,0 (−87 %) ; 0,3 → 2,72 au lieu de 6,40 (−58 %). La perte est sous-estimée.
 - Schémas 3 à 6 conformes à l'impression.

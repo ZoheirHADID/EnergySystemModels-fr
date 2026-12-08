@@ -126,28 +126,32 @@ Même gaine, même débit ; on parcourt la table.
     # variante : cote h/D et schéma (à la suite de l'exemple ; dP en Pa)
     print("h/D   " + "".join(f"  sch.{s}" for s in range(1, 7)))
     for hd in [0.1, 0.2, 0.3, 0.5, 0.7, 1.0]:
-        ligne = []
+        ligne = ""
         for s in range(1, 7):
             ENT.scheme, ENT.h_over_D = s, hd
-            ENT.calculate()
-            ligne.append(ENT.delta_P)
-        print(f"{hd:3.1f}  " + "".join(f"{x:7.1f}" for x in ligne))
+            try:
+                ENT.calculate()
+                ligne += f"{ENT.delta_P:7.1f}"
+            except ValueError:              # schémas 1 et 2 : pas de valeur sous h/D 0,2
+                ligne += "  refus"
+        print(f"{hd:3.1f}  " + ligne)
 
 Sortie réelle :
 
 .. code-block:: text
 
    h/D     sch.1  sch.2  sch.3  sch.4  sch.5  sch.6
-   0.1    116.5 1271.3   69.7   56.4   76.8   35.0
-   0.2     56.9  169.5   48.5   34.4   50.3   20.4
-   0.3     47.1   72.0   40.5   25.2   42.1   15.9
-   0.5     35.8   38.9   34.7   19.9   35.2   10.9
-   0.7     29.9   30.7   30.5   17.2   30.5    7.7
+   0.1    refus  refus   69.7   56.4   76.8   35.0
+   0.2    116.5 1271.3   48.5   34.4   50.3   20.4
+   0.3     56.9  169.5   40.5   25.2   42.1   15.9
+   0.5     41.8   45.8   34.7   19.9   35.2   10.9
+   0.7     32.6   33.4   30.5   17.2   30.5    7.7
    1.0     28.1   28.1   28.1   15.9   28.1    6.6
 
 Lecture : à ``h/D`` ≥ 0,7, le choix du schéma fait passer la perte de 6,6 à
-30 Pa ; à ``h/D`` = 0,1, une même gaine perd de 35 Pa à 1,27 kPa selon le
-profil. Une petite cote ``h`` peut coûter plus cher que tout le reste du
+33 Pa ; à ``h/D`` = 0,2, une même gaine perd de 20 Pa à 1,27 kPa selon le
+profil. Les schémas 1 et 2 (têtes sans chapeau) n'ont pas de valeur publiée sous
+``h/D`` = 0,2 : le modèle refuse. Une petite cote ``h`` peut coûter plus cher que tout le reste du
 réseau d'aspiration : vérifiez-la sur le diagramme avant de figer l'entrée.
 
 Cas limites refusés
@@ -180,22 +184,23 @@ Pièges
 .. code-block:: python
 
     # à la suite : h/D hors du tableau (0,1 à 1) ramené à la borne
-    ENT.scheme = 2
+    ENT.scheme = 4
     for hd in [0.02, 0.05, 0.1]:
         ENT.h_over_D = hd
         ENT.calculate()
-        print(f"schéma 2, h/D {hd:4.2f} : zeta = {ENT.ksi_loc:5.1f}")
+        print(f"schéma 4, h/D {hd:4.2f} : zeta = {ENT.ksi_loc:5.2f}")
 
 Sortie réelle :
 
 .. code-block:: text
 
-   schéma 2, h/D 0.02 : zeta =  48.0
-   schéma 2, h/D 0.05 : zeta =  48.0
-   schéma 2, h/D 0.10 : zeta =  48.0
+   schéma 4, h/D 0.02 : zeta =  2.13
+   schéma 4, h/D 0.05 : zeta =  2.13
+   schéma 4, h/D 0.10 : zeta =  2.13
 
-* **Sous h/D = 0,1, ζ est figé à la valeur de 0,1 sans message** : la perte
-  réelle d'une entrée encore plus obstruée est sous-estimée.
+* **Schémas 3 à 6 : sous h/D = 0,1, ζ est figé à la valeur de 0,1 sans message** :
+  la perte réelle d'une entrée encore plus obstruée est sous-estimée. Les
+  schémas 1 et 2, eux, refusent tout h/D < 0,2.
 * **scheme doit être un entier** : ``"4"`` (texte, par exemple lu dans un
   fichier) est refusé avec le même message qu'un schéma inexistant.
 * **Le message ne liste pas les profils** : il faut le diagramme 3.18 pour
@@ -254,52 +259,20 @@ Sortie réelle :
 
    h/D0 :          0.2    0.3    0.5    0.7    1.0
    schéma 1 publié :  4.40   2.15   1.58   1.23   1.06
-   schéma 1 modèle :  2.15   1.78   1.35   1.13   1.06
+   schéma 1 modèle :  4.40   2.15   1.58   1.23   1.06
    schéma 2 publié : 48.00   6.40   1.73   1.26   1.06
-   schéma 2 modèle :  6.40   2.72   1.47   1.16   1.06
+   schéma 2 modèle : 48.00   6.40   1.73   1.26   1.06
    schéma 4 publié :  1.30   0.95   0.75   0.65   0.60
    schéma 4 modèle :  1.30   0.95   0.75   0.65   0.60
    schéma 6 publié :  0.77   0.60   0.41   0.29   0.25
    schéma 6 modèle :  0.77   0.60   0.41   0.29   0.25
 
-.. list-table:: Écarts
-   :header-rows: 1
-   :widths: 34 22 22 22
+**Résultat.** Les quatre schémas reproduisent la table exactement, aux cinq h/D0
+imprimés. Sous h/D0 = 0,2, les schémas 1 et 2 sont refusés (« – » dans la table).
 
-   * - Schéma, h/D0
-     - Publié
-     - Modèle
-     - Écart
-   * - 4 et 6, tous les points
-     - —
-     - —
-     - **0**
-   * - 1 (tête plane), 0,2
-     - 4,40
-     - **2,15**
-     - **−51 %**
-   * - 1 (tête plane), 0,5
-     - 1,58
-     - **1,35**
-     - **−15 %**
-   * - 2 (tête conique), 0,2
-     - 48,0
-     - **6,40**
-     - **−87 %**
-
-**Ce que les chiffres disent.**
-
-- Les schémas à chapeau (3 à 6) reproduisent la table imprimée exactement :
-  l'exemple de cette page (schéma 4) est validé.
-- Les schémas 1 et 2 portent leur ligne **décalée d'une colonne** : la valeur
-  imprimée à h/D0 = 0,2 est placée à 0,1, celle de 0,3 à 0,2, etc. Le modèle
-  **sous-estime** la perte, d'autant plus que la tête est basse ; il rend aussi une
-  valeur à h/D0 = 0,1, où l'ouvrage n'en publie pas. Défaut consigné dans
-  ``BUGS_LIB.md``.
-
-**Conclusion.** Validé pour les schémas 3 à 6. Pour une tête plane ou conique
-(schémas 1, 2), lire ζ dans la table de la p. 211 tant que la bibliothèque n'est pas
-corrigée.
+*Historique* : jusqu'au 08/12/2026, les schémas 1 et 2 portaient leur ligne décalée
+d'une colonne (2,15 au lieu de 4,40, 6,40 au lieu de 48,0 à h/D0 = 0,2) ; corrigé
+dans la bibliothèque (commit 10d006ec).
 
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
 
@@ -322,12 +295,11 @@ Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
         - 0
       * - 1, 0,2
         - 4,40
-        - 2,15
-        - −51 %
+        - 4,40
+        - 0
       * - 2, 0,2
         - 48,0
-        - 6,40
-        - −87 %
+        - 48,0
+        - 0
 
-   **Conclusion.** Validé pour les schémas 3 à 6 ; schémas 1 et 2 décalés d'une
-   colonne (détail : :ref:`validation_entree_puits`).
+   **Conclusion.** Validé pour les schémas 1, 2, 4 et 6 (détail : :ref:`validation_entree_puits`).
