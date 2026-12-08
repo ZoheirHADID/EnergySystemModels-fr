@@ -307,12 +307,122 @@ Sortie réelle :
 * **delta_P_static est signé** (négatif = la pression baisse) ;
   ``delta_P_friction`` est la seule perte irréversible.
 
+.. _validation_retrecissements_idelchik:
+
+Validation chiffrée : Diagrammes 4.9 et 5.23 d'Idel'chik
+--------------------------------------------------------
+
+**Résultat.** Les deux modèles retrouvent les tables d'Idel'chik à 0,002 près en ζ.
+
+**Sources** (relues le 08/12/2026) : I. E. Idel'chik, *Handbook of Hydraulic
+Resistance*, 4ᵉ éd., Begell House, 2008 :
+
+- **Diagramme 4.9, p. 254-255** — rétrécissement brusque à arêtes vives :
+  ζ = 0,5·a, avec a imprimé en fonction de F0/F1 ;
+- **Diagramme 5.23, p. 375** — confuseur conique à parois droites, Re ≥ 10⁵ :
+  table de ζ en fonction de n0 = F0/F1 et de l'angle α.
+
+ζ est rapporté à la vitesse dans la petite section, sans le frottement de la partie
+droite qui suit (à ajouter par une conduite).
+
+.. code-block:: python
+
+   import math
+   from ThermodynamicCycles.Source import Source
+   from ThermodynamicCycles.Connect import Fluid_connect, reset_network
+   from ThermodynamicCycles.Hydraulic import SuddenContraction, GradualContraction
+
+   def source():
+       reset_network()
+       s = Source.Object()
+       s.fluid, s.Ti_degC, s.Pi_bar, s.F_m3h = "water", 20, 3.0, 15
+       s.calculate()
+       return s
+
+   # 1) Idel'chik 2008, Diagramme 4.9 p. 254-255 : rétrécissement brusque, arêtes vives,
+   #    zeta = 0,5 a (hors frottement), a imprimé en fonction de F0/F1
+   A_PUBLIE = {0.2: 0.850, 0.4: 0.680, 0.6: 0.503, 0.8: 0.300, 0.9: 0.178}
+   print("Rétrécissement brusque, F0/F1 : zeta publié (0,5 a) / modèle")
+   for n, a in A_PUBLIE.items():
+       r = SuddenContraction.Object()
+       r.d_hyd_large = 0.100
+       r.d_hyd_small = 0.100 * math.sqrt(n)
+       Fluid_connect(r.Inlet, source().Outlet)
+       r.calculate()
+       print(f"  {n:.1f} : {0.5 * a:.3f} / {r.ksi_loc:.3f}")
+
+   # 2) Diagramme 5.23 p. 375 : confuseur conique à parois droites, Re >= 1e5,
+   #    table « Values of zeta » en fonction de n0 = F0/F1 et de l'angle alpha
+   D5_23 = [(0.64, 10, 0.054), (0.45, 30, 0.050), (0.45, 90, 0.138),
+            (0.25, 55, 0.068), (0.10, 180, 0.427)]
+   print("Confuseur conique, n0 / alpha : zeta publié / modèle")
+   for n0, alpha, publie in D5_23:
+       g = GradualContraction.Object()
+       g.d_hyd_large = 0.100
+       g.d_hyd_small = 0.100 * math.sqrt(n0)
+       g.angle_deg = alpha
+       Fluid_connect(g.Inlet, source().Outlet)
+       g.calculate()
+       print(f"  {n0:.2f} / {alpha:3d}° : {publie:.3f} / {g.ksi_loc:.3f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Rétrécissement brusque, F0/F1 : zeta publié (0,5 a) / modèle
+     0.2 : 0.425 / 0.423
+     0.4 : 0.340 / 0.341
+     0.6 : 0.252 / 0.251
+     0.8 : 0.150 / 0.150
+     0.9 : 0.089 / 0.089
+   Confuseur conique, n0 / alpha : zeta publié / modèle
+     0.64 /  10° : 0.054 / 0.054
+     0.45 /  30° : 0.050 / 0.050
+     0.45 /  90° : 0.138 / 0.138
+     0.25 /  55° : 0.068 / 0.068
+     0.10 / 180° : 0.427 / 0.427
+
+.. list-table:: Synthèse
+   :header-rows: 1
+   :widths: 40 30 30
+
+   * - Modèle
+     - Points comparés
+     - Écart maximal
+   * - ``SuddenContraction`` (4.9)
+     - 5 rapports F0/F1
+     - 0,002 en ζ (formule contre table arrondie)
+   * - ``GradualContraction`` (5.23, défaut ``idelchik``)
+     - 5 couples (n0, α)
+     - 0
+
+**Limite.** Le modèle de rétrécissement brusque ne traite que l'arête vive (cas 1
+du diagramme) ; une entrée arrondie ou chanfreinée (cas 2 et 3) n'est pas
+modélisée. La variante Hooper 1988 (``correlation="hooper"``) n'est pas validée ici :
+l'article n'est pas détenu.
+
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Idel'chik, Diagrammes 4.9 p. 255 et 5.23 p. 375, relus
    :class: validation
 
-   **Idel'chik, section 3 : rétrécissements** ; **Hooper 1988** pour les raccords filetés.
+   **Source** : I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4ᵉ éd., Begell
+   House, 2008. **Montage** : ζ des modèles aux points des tables imprimées.
 
-   Source : **I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, section 3 ; **W. B. Hooper, *Chem. Eng.* (1988)**.
+   .. list-table::
+      :header-rows: 1
 
+      * - Cas
+        - Publié
+        - Modèle
+        - Écart
+      * - Brusque, F0/F1 = 0,4
+        - 0,340
+        - 0,341
+        - +0,001
+      * - Conique, n0 0,45, 90°
+        - 0,138
+        - 0,138
+        - 0
+
+   **Conclusion.** Validé (détail : :ref:`validation_retrecissements_idelchik`).

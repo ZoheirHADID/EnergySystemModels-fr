@@ -1104,9 +1104,9 @@
    "recul": null
   },
   "docs/source/004-hydraulic/reduction_section.rst": {
-   "blocs": 7,
-   "empreinte": "339f80134256538e",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 8,
+   "empreinte": "df415d00dc5822c9",
+   "mesure": "2026-12-08T20:17",
    "figures": [
     "../images/assemblage_suddencontraction.svg",
     "../images/schema_gradualcontraction.svg",

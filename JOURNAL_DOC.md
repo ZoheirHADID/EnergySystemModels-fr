@@ -2137,3 +2137,10 @@ expliqués dans la page.
 - **Fait.** Remarque de Zoheir : texte incompréhensible, « trop de blabla littéraire ». Réécrit en consigne directe : écrire `correlation='cengel'` sous 1 m de haut ; table mesurée legacy / cengel (cube 0,3 m : 3 039 / 206 W ; 0,6 m : 16 816 / 790 W) ; pourquoi (Ra < 10⁹) ; contrôle d'ordre de grandeur ; limite de `cengel` (dessus Ra > 1,2·10⁷ refusé, l'exemple de tête de page le déclenche). Erreur corrigée : les 217 W/m²·K venaient d'un autre montage que « le même cube ».
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** Même style direct dans les autres encadrés ; F8 `reduction_section`.
+
+## 2026-12-08 (soir, 16) — F8 : rétrécissements contre Idel'chik 4.9 et 5.23
+
+- **Unité.** `004-hydraulic/reduction_section.rst`.
+- **Fait.** Diagrammes relus (4.9 p. 254-255, 5.23 p. 375 ; table du confuseur conforme). SuddenContraction à 0,002 en ζ, GradualContraction exact. Section écrite au style direct (résultat d'abord). Hooper 1988 non détenu, dit. Message de github-b5 : n'est pas la loop lib (demande de corrections à router vers la bonne session).
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** F8 : `regulateur_dp`.
