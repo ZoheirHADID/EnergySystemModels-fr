@@ -361,8 +361,8 @@
   },
   "docs/source/002-thermodynamic_cycles/froid_absorption.rst": {
    "blocs": 8,
-   "empreinte": "b78ebd315dea9161",
-   "mesure": "2026-12-03T19:36",
+   "empreinte": "3bf8e086e12558ef",
+   "mesure": "2026-12-08T09:33",
    "figures": [
     "../images/schema_absorption.svg"
    ],

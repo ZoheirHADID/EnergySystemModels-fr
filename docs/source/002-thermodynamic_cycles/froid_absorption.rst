@@ -741,3 +741,142 @@ Fonctions bas niveau utilisables directement :
 
    Source : **ASHRAE Handbook** (enthalpie de la solution LiBr-H2O) ; **R. Gicquel, *Energy Systems***, ch.10.
 
+Quatre ancres de propriétés, puis un cycle simple effet
+--------------------------------------------------------
+
+La validation se fait en deux temps : d'abord les **propriétés de la solution**
+LiBr-H₂O (équilibre ASHRAE), puis le **cycle** qui les consomme. Si les propriétés
+sont fausses, aucun COP ne peut être juste.
+
+**1. L'équilibre LiBr-H₂O**, testé par aller-retour :
+
+.. list-table:: Propriétés de la solution, aller-retour
+   :header-rows: 1
+   :widths: 34 20 20 26
+
+   * - Grandeur
+     - Ancre
+     - Calculé
+     - Écart
+   * - Température de réfrigérant t′(40 °C, 60 %)
+     - 1,300 °C
+     - **1,2999 °C**
+     - **−0,0001 K**
+   * - Pression à t′
+     - 0,7095 kPa
+     - **0,7095 kPa**
+     - **0**
+   * - Retour : T(P, 60 %) → 40 °C
+     - 40,0 °C
+     - **40,0000 °C**
+     - **0**
+   * - Retour : X(40 °C, t′) → 60 %
+     - 60,0 %
+     - **60,0000 %**
+     - **0**
+
+L'aller-retour est la seule façon de valider une paire de corrélations inverses :
+une erreur de signe dans l'une se compense parfois dans l'autre, mais **les deux
+sens** doivent rendre la valeur de départ.
+
+**2. Le cycle simple effet** à T_évap = 5 °C, T_cond = T_abs = 35 °C,
+T_gen = 90 °C, avec un rendement exergétique η_II = 0,46 imposé et 100 kW de froid.
+
+.. list-table:: Cycle simple effet, contre les ancres
+   :header-rows: 1
+   :widths: 34 22 22 22
+
+   * - Grandeur
+     - Attendu
+     - Calculé
+     - Écart
+   * - COP réversible (Carnot)
+     - **1,4042**
+     - **1,4042**
+     - **0**
+   * - COP réel
+     - 0,46 × 1,4042 = **0,6459**
+     - **0,6459**
+     - **0**
+   * - Chaleur au générateur
+     - 100 / 0,6459 = **154,8 kW**
+     - **154,813 kW**
+     - +0,01 %
+   * - Chaleur rejetée
+     - 100 + 154,8 = **254,8 kW**
+     - **254,813 kW**
+     - +0,01 %
+   * - P_évap
+     - < P_cond
+     - **0,8726 kPa**
+     - ✓ (5,6290)
+   * - Titres de la solution
+     - 45 à 70 %
+     - **55,65 / 64,72 %**
+     - ✓
+   * - Plage de dégazage
+     - > 1 point
+     - **9,07 points**
+     - ✓
+   * - Taux de circulation
+     - > 1
+     - **7,14**
+     - ✓
+
+**Le COP réversible mérite qu'on s'y arrête.** Il vaut, pour une machine à
+absorption, le produit des deux rapports de température :
+
+.. math::
+
+   COP_{rev} = \frac{T_{evap}}{T_{cond} - T_{evap}} \cdot \frac{T_{gen} - T_{abs}}{T_{gen}}
+   = \frac{278{,}15}{30} \cdot \frac{55}{363{,}15} = 1{,}4042
+
+Le premier facteur est le **COP du froid** (278,15 K produits pour 30 K d'écart),
+le second le **rendement de Carnot du moteur thermique** qui l'entraîne. Une
+machine réelle en atteint **46 %** (0,6459), ce qui est l'ordre de grandeur d'un
+simple effet LiBr-H₂O.
+
+**Le bilan ferme exactement** : `Q_rejet = Q_gen + Q_évap`, vérifié à **10⁻⁶ W**
+près. C'est l'invariant qui prouve que le cycle est cohérent, indépendamment des
+corrélations.
+
+**3. La sensibilité au générateur**, qui est la propriété qu'on attend d'une
+machine à absorption :
+
+.. list-table:: Effet de la température de générateur
+   :header-rows: 1
+   :widths: 24 24 26 26
+
+   * - T générateur
+     - COP
+     - Plage de dégazage
+     - Lecture
+   * - **80 °C**
+     - 0,5435
+     - **4,84 points**
+     - la machine fonctionne, mais faiblement
+   * - **90 °C**
+     - 0,6459
+     - **9,07 points**
+     - régime nominal
+   * - **100 °C**
+     - 0,7429
+     - **12,99 points**
+     - meilleur COP, plus de dégazage
+
+**Le COP et la plage de dégazage croissent ensemble, et c'est le même mécanisme** :
+un générateur plus chaud désorbe **plus de vapeur d'eau** par kilogramme de
+solution, ce qui augmente à la fois la quantité de froid produite (COP) et l'écart
+de concentration entre entrée et sortie (plage). C'est pourquoi une machine à
+absorption se pilote par la **température du générateur** — et pourquoi elle
+décroche quand la source chaude baisse : à 80 °C, le COP perd **15,9 %** par rapport
+à 90 °C.
+
+**Conclusion.** La machine à absorption LiBr-H₂O est validée sur **quatre ancres de
+propriétés** (aller-retour compris), **quatre grandeurs de cycle** au dixième de
+kilowatt, et **quatre invariants physiques** (P_évap < P_cond, titres dans le
+domaine ASHRAE, plage > 1 point, bilan fermé à 10⁻⁶). La sensibilité au générateur
+est monotone sur les trois températures testées, avec un COP qui passe de 0,54 à
+0,74 entre 80 et 100 °C.
+
+
