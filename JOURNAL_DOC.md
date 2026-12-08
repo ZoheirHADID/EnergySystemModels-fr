@@ -1961,3 +1961,28 @@ expliqués dans la page.
   dont le générateur réécrit la colonne Documentation FR avec le banc du 03/12.
 - **Build.** `sphinx -W --keep-going` : 0 warning.
 - **Suivant.** F8 sur les autres pages du chapitre 004 ; F7 `DoublePipe`.
+
+## 2026-12-08 (après-midi) — F8 robinetterie ; F9 : une page par scène, validée ou non
+
+- **Unité.** Demandes de l'utilisateur : (1) montrer l'écart aux exemples publiés
+  pour toutes les classes ; (2) une scène = une page, pas une page pour toutes ;
+  (3) chaque scène validée par l'exemple de calcul d'un article.
+- **Fait (1).** `vanne_isolement`, `vanne_soupape`, `vanne_boule`,
+  `clapet_anti_retour`, `vanne_papillon` : K publié = n·f_T (Crane TP-410 éd. 2009,
+  p. A-27 à A-29 **relues**), modèle `source='crane'` (écart nul) et défaut `legacy`
+  (×3,4 ; ×0,55 ; ×6,5 ; battant +5 à +33 % et soupape ×0,4 à ×0,5 ; ×0,52), un bloc
+  exécuté par page. Le f_T de l'édition 2009 est 0,016 à 4" (pas 0,017).
+- **Fait (2)(3).** `tools/scenes_exemple.py` réécrit : index + 117 pages. Les 59
+  scènes du catalogue des cas publiés de la bibliothèque ont leur table publié /
+  scène / écart, relue sur les nœuds après **Simuler** (lecture identique au test) :
+  59/59 dans la tolérance. Les 58 autres le disent ; la page précédente ne décrivait
+  que 49 scènes sur 117 (périmée). Une scène décrite a disparu de la bibliothèque
+  (« Batiment 7 - debit variable ») : ignorée avec un avertissement. 69 exports SVG
+  de scènes ajoutés (3,8 Mo).
+- **Banc.** Robinetterie : 5 pages au cran 5, 0 recul. Pages de scène : prose
+  (cran 0, hors échelle). Banc complet : 280 pages, 127 au cran 5, 0 non mesurée ;
+  `refrigerant_transcritique.rst` (autre session, jamais mesurée) entre au cran 4
+  (manquent table de personnalisation et variante).
+- **Build.** `sphinx -W --keep-going` : 0 warning, avec les 117 pages de scène.
+- **Suivant.** F8 sur les autres pages du chapitre 004 (coudes et tés ASHRAE,
+  méthodes 2K/3K, dimensionnement des vannes) ; F10 relève de la bibliothèque.

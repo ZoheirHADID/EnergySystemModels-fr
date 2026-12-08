@@ -1,0 +1,93 @@
+.. _scene_reseau_synthetique_164_noeuds:
+
+Reseau synthetique - 164 noeuds
+===============================
+
+.. Page GÉNÉRÉE par tools/scenes_exemple.py — ne pas éditer à la main.
+
+.. figure:: ../../images/scene_reseau_synthetique_164_noeuds.svg
+   :alt: Scène Reseau synthetique - 164 noeuds
+   :align: center
+   :width: 100%
+
+   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
+   SVG… » de l'IHM.
+
+**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+
+**Nœuds employés** (164 nœuds, 163 liaisons) : Tuyau droit ×65, Coude courbe ×60, Capteur ×18, Vanne TA ×9, Retrecissement ×4, Elargissement ×4, Source, Sortie, Té divergent, Pompe.
+
+**Ouvrir.** Menu **File > Exemples > 3 - Hydraulique > Reseau synthetique - 164 noeuds**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
+
+**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+
+Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
+
+.. list-table::
+   :header-rows: 1
+   :widths: 26 16 58
+
+   * - Nœud
+     - Type
+     - Valeurs affichées
+   * - Noeud synthetique 1
+     - Capteur
+     - 11.63 bar
+   * - Noeud synthetique 2
+     - Capteur
+     - 9.83 bar
+   * - Noeud synthetique 3
+     - Capteur
+     - 9.82 bar
+   * - Noeud synthetique 4
+     - Capteur
+     - 8.94 bar
+   * - Noeud synthetique 5
+     - Capteur
+     - 7.64 bar
+   * - Noeud synthetique 6
+     - Capteur
+     - 1.47 bar
+   * - Noeud synthetique 7
+     - Capteur
+     - 1.23 bar
+   * - Noeud synthetique 8
+     - Capteur
+     - 7.3 bar
+   * - Noeud synthetique 9
+     - Capteur
+     - 1.6 Nm³/h
+   * - Noeud synthetique 10
+     - Capteur
+     - 11.7 bar
+   * - Noeud synthetique 11
+     - Capteur
+     - 10.1 bar
+   * - Noeud synthetique 12
+     - Capteur
+     - 11.7 bar
+   * - Noeud synthetique 13
+     - Capteur
+     - 11.7 bar
+   * - Noeud synthetique 14
+     - Capteur
+     - 11.6 bar
+   * - …
+     - 
+     - 5 autres nœuds non reproduits
+
+Validation
+----------
+
+**Aucun exemple publié n'est rejoué dans cette scène.** Elle montre le
+fonctionnement des nœuds qu'elle assemble ; ses valeurs ne sont confrontées à
+aucun article ni à aucun exemple résolu. Les modèles qu'elle emploie peuvent
+l'être séparément : voir l'encadré *Validation* de leur page. Une scène de
+validation par un cas publié reste **à construire** pour cette configuration
+(demande du 08/12/2026, suivie dans la feuille de route du guide).
+
+Voir aussi
+----------
+
+- :doc:`../scenes` — toutes les scènes livrées et leur état de validation ;
+- :doc:`../noeuds` — les nœuds de la palette.

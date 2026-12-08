@@ -354,11 +354,25 @@ sans page**, traités un par tour dans cet ordre :
   2026-12-08) : source → montage → table publié / modèle / écart → ce que disent les
   chiffres → conclusion (modèle : `002-thermodynamic_cycles/pompe.rst`). Une
   validation qui n'en est pas une (source non détenue, test hors sujet) se dit
-  telle. Faits le 2026-12-08 : `004-hydraulic/perte_pression_lineaire.rst`
+  telle. Faits le 2026-12-08 : les 5 pages de robinetterie (Crane A-27 à A-29),
+  `004-hydraulic/perte_pression_lineaire.rst`
   (Crane 7-10, Çengel 3-8), `004-hydraulic/TA_valve.rst` (tables Kv non validées,
   loi ΔP–Kv contre ISA éq. 1 : +2,8 % à 80 °C). Reste : les autres pages du
   chapitre 004, puis le reste du guide (audit du 2026-12-08 : 107 validations sur
   115 sans un nombre ; une douzaine converties le matin du 08/12).
+- `fait` **F9 — une page par scène** (demande de l'utilisateur, 2026-12-08) :
+  `tools/scenes_exemple.py` écrit `interface/scenes.rst` (index par famille, état de
+  validation de chaque scène) et `interface/scenes/<scène>.rst` (117 pages). Chaque
+  page a sa section **Validation** : pour les 59 scènes qui rejouent un cas publié
+  (catalogue `EnergySystemModels/test/PyqtSimulator/validation_publications.py`),
+  source, énoncé, table publié / scène / écart / tolérance, écart déclaré,
+  conclusion — 59/59 dans la tolérance le 2026-12-08 ; pour les 58 autres, la page
+  dit qu'aucun article n'est rejoué. Régénérer après tout ajout de scène.
+- `ouvert, côté bibliothèque` **F10 — une scène validée par article pour chaque
+  configuration** (demande de l'utilisateur, 2026-12-08) : 58 scènes de démonstration
+  sans cas publié, dont **les 19 scènes hydrauliques** (aucune validée). La
+  construction des scènes de validation appartient à `/loop-energysystemmodels`
+  (`validation_publications.py`) ; le guide reprend chaque nouvelle scène par F9.
 - `à faire` **F5 — `docs/generate_scene_figures.py`** (cf. D2).
 - `à faire` **F3 — cliquet** : un test qui interdit le retour de
   `energysystemmodels.` et des classes fictives dans `docs/source/`.

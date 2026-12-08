@@ -126,6 +126,8 @@ class Mesure:
 def mesurer(chemin: Path, relatif: str) -> Mesure:
     from PyqtSimulator.calc_sub_window import CalculatorSubWindow
 
+    from ThermodynamicCycles.Connect import reset_network
+    reset_network()              # registre hydraulique propre, comme une ouverture neuve
     fenetre = CalculatorSubWindow()
     etats: list[dict] = []
     fenetre.calculationStateChanged.connect(etats.append)
@@ -149,7 +151,9 @@ def mesurer(chemin: Path, relatif: str) -> Mesure:
             "valeur": _plat(nd.value),
         })
     etat = etats[-1] if etats else {}
-    return Mesure(relatif, etat, noeuds, len(fenetre.scene.edges))
+    m = Mesure(relatif, etat, noeuds, len(fenetre.scene.edges))
+    m.fenetre = fenetre          # nœuds vivants : lecture des cas publiés (get_result_text)
+    return m
 
 
 # --------------------------------------------------------------------------- #
@@ -965,94 +969,253 @@ def _fiche(relatif: str, m: Mesure, image: str, montre: str, observation: str) -
     return L
 
 
-def ecrire(mesures: dict[str, Mesure], images: dict[str, str]) -> str:
-    L: list[str] = []
-    a = L.append
-    n = len(mesures)
-    a(".. _interface_scenes:")
-    a("")
-    a("Scènes d'exemple")
-    a("================")
-    a("")
-    a(".. Page GÉNÉRÉE par tools/scenes_exemple.py — ne pas éditer à la main.")
-    a("")
-    a(f"La bibliothèque livre **{n} scènes** prêtes à ouvrir dans ``PyqtSimulator`` :")
-    a("des cycles, des machines frigorifiques, des réseaux hydrauliques et quelques")
-    a("chaînes de composants. Elles sont installées avec ``pip install")
-    a("energysystemmodels`` et se trouvent dans le menu **File > Exemples**, rangées en")
-    a("quatre dossiers. C'est le moyen le plus rapide de voir un modèle travailler sans")
-    a("écrire une ligne de Python — et un bon point de départ pour son propre schéma.")
-    a("")
-    a(f"Chaque fiche ci-dessous a été produite le {date.today().isoformat()} en ouvrant la scène")
-    a("**comme le fait l'IHM**, puis en cliquant sur **Simuler** : l'export de la scène, les nœuds qu'elle emploie et les")
-    a("valeurs que ses nœuds affichent sont relevés, pas recopiés. Quand une scène ne")
-    a("calcule pas ce qu'elle annonce, la fiche le dit.")
-    a("")
-    a("Ouvrir et lancer une scène")
-    a("--------------------------")
-    a("")
-    a("1. Lancer l'interface : ``python -m PyqtSimulator`` (voir :doc:`../gui_tools`).")
-    a("2. Menu **File > Exemples**, puis le dossier et la scène : le sous-menu reproduit")
-    a("   l'arborescence ``PyqtSimulator/json/``.")
-    a("3. **La scène s'ouvre sans calcul** (depuis le 16/11/2026, comme dans ProSim")
-    a("   Plus) : cliquer sur **Simuler** (F5). Le moteur est choisi par la scène : un")
-    a("   réseau hydraulique que le solveur nodal sait traduire est résolu par lui ;")
-    a("   toute autre scène, ou partie de scène, passe par le moteur historique.")
-    a("4. Après une modification, cliquer de nouveau sur **Simuler**.")
-    a("5. **Double-cliquer sur un nœud** ouvre sa fenêtre : onglet *Résultats* (ce que le")
-    a("   nœud a calculé) et onglet *Configuration* (ses réglages).")
-    a("")
-    a("La barre d'outils affiche un statut après chaque calcul. « Convergé » veut dire que")
-    a("le point fixe a été **constaté** ; le moteur historique, qui fait une passe unique,")
-    a("affiche honnêtement « convergence non mesurée » : ses résultats ne sont pas faux")
-    a("pour autant, mais rien ne les a recoupés.")
-    a("")
-    a("La simulation dans le temps (niveau d'une bâche, régulation PID) et le coup de")
-    a("bélier ont leurs propres boutons ; ils sont décrits dans")
-    a(":doc:`../013-simulation-temporelle/index`.")
-    a("")
-    a("Ce qu'il faut savoir avant d'exploiter une scène")
-    a("------------------------------------------------")
-    a("")
-    a("Relevé en ouvrant les scènes, et consigné dans le suivi des défauts de la")
-    a("bibliothèque :")
-    a("")
-    a("- **Le moteur historique ne résout pas une boucle fermée** : sans nœud *Sortie* ni")
-    a("  *Capteur*, il n'a pas de point de départ, et une boucle sans coupure ne se calcule")
-    a("  pas. « Absorption a simple effet » ne calcule donc rien ; « Machine frigorifique")
-    a("  bi-etagee » ouvre sa boucle HP par une **source de coupure** dont les valeurs ont été")
-    a("  convergées à la main.")
-    a("- Le nœud *Source* lit l'unité de débit « m³/h » écrite avec exposant comme « m3/h »")
-    a("  et **refuse** une unité inconnue (le nœud passe en erreur) au lieu de la prendre,")
-    a("  sans le dire, pour des kg/s (corrigé le 28/09/2026).")
-    a("- **Sur une scène résolue par le solveur nodal, le nœud Source continue d'afficher")
-    a("  15 °C et 1,013 bar**, ses valeurs de construction : lire la température et la")
-    a("  pression réelles sur un capteur. Les tableaux ci-dessous omettent donc ces sources.")
-    a("- Un **titre de nœud** est un libellé saisi (« Pompe à courbe — point réseau")
-    a("  25,87 m³/h ») : il ne suit pas le calcul.")
-    a("")
+# --------------------------------------------------------------------------- #
+# Une page par scène, et la validation de chacune
+# --------------------------------------------------------------------------- #
+
+PAGES = SOURCE / "interface" / "scenes"
+CATALOGUE_CAS = LIB_SRC.parent / "test" / "PyqtSimulator"
+TEST_CAS = "test/PyqtSimulator/test_scenes_validation_publications.py"
+
+
+def _cas_publies() -> dict:
+    """Cas publiés rejoués dans une scène, par chemin de scène (catalogue de la
+    bibliothèque : ``test/PyqtSimulator/validation_publications.py``)."""
+    sys.path.insert(0, str(CATALOGUE_CAS))
+    import validation_publications as vp
+    return {vp.chemin_relatif(c): c for c in vp.CAS}
+
+
+def _source_lisible(cle: str) -> str:
+    from ThermodynamicCycles.References import registry
+    s = registry.get_source(cle)
+    titre = getattr(s, "title", "") or ""
+    morceaux = [getattr(s, "author", "") or "", f"*{titre}*" if titre else "",
+                getattr(s, "edition", "") or "", str(getattr(s, "year", "") or "")]
+    vus, out = set(), []
+    for x in morceaux:
+        if x and x not in vus:
+            vus.add(x)
+            out.append(x)
+    return ", ".join(out)
+
+
+def _controles(fenetre, cas) -> list[tuple]:
+    """(check, valeur lue | None, motif) — lecture identique à celle du test."""
+    par_titre = {n.title: n for n in fenetre.scene.nodes}
+    out = []
+    for c in cas.checks:
+        try:
+            if c.mesure is not None:
+                lu = float(c.mesure(par_titre))
+            else:
+                texte = str(par_titre[c.noeud].get_result_text(c.cle)).split("/")[c.partie]
+                lu = float(texte.split()[0].replace(",", "."))
+            out.append((c, lu, ""))
+        except Exception as exc:  # la page le dit, le test échoue de son côté
+            out.append((c, None, f"non lu ({type(exc).__name__})"))
+    return out
+
+
+def _tolerance(c) -> float:
+    rel = c.rel_tol if c.rel_tol is not None else 1e-6
+    return max(c.abs_tol or 0.0, rel * abs(c.publie))
+
+
+def _nb(x: float) -> str:
+    if x == 0:
+        return "0"
+    a = abs(x)
+    nd = 0 if a >= 1000 else 1 if a >= 100 else 2 if a >= 10 else 3 if a >= 1 else 4
+    return f"{x:,.{nd}f}".replace(",", " ").replace(".", ",").replace("-", "−")
+
+
+def _section_validation(cas, controles) -> list[str]:
+    if cas is None:
+        return ["Validation", "----------", "",
+                "**Aucun exemple publié n'est rejoué dans cette scène.** Elle montre le",
+                "fonctionnement des nœuds qu'elle assemble ; ses valeurs ne sont confrontées à",
+                "aucun article ni à aucun exemple résolu. Les modèles qu'elle emploie peuvent",
+                "l'être séparément : voir l'encadré *Validation* de leur page. Une scène de",
+                "validation par un cas publié reste **à construire** pour cette configuration",
+                "(demande du 08/12/2026, suivie dans la feuille de route du guide).", ""]
+    titre = f"Validation : {cas.reference}"
+    L = [titre, "-" * len(titre), ""]
+    L += [f"**Source.** {_source_lisible(cas.source)} — {cas.reference} "
+          f"(clé de registre ``{cas.source}``).", ""]
+    L += [f"**L'exemple publié.** {cas.enonce}", ""]
+    L += [".. list-table:: Valeurs publiées contre valeurs affichées par la scène après **Simuler**",
+          "   :header-rows: 1", "   :widths: 34 16 16 16 18", "",
+          "   * - Grandeur", "     - Publié", "     - Scène", "     - Écart", "     - Tolérance du test"]
+    dans = 0
+    for c, lu, motif in controles:
+        tol = _tolerance(c)
+        if lu is None:
+            ecart = motif
+        else:
+            d = lu - c.publie
+            ecart = (f"{d / c.publie * 100:+.2f} %".replace(".", ",").replace("-", "−")
+                     if c.publie else _nb(d))
+            dans += abs(d) <= tol * (1 + 1e-9)
+        tol_txt = (f"± {_nb(c.abs_tol)}" if c.abs_tol is not None else "") + \
+                  (f"{' / ' if c.abs_tol is not None else '± '}{c.rel_tol * 100:g} %".replace(".", ",")
+                   if c.rel_tol is not None else "")
+        L += [f"   * - {_cellule(c.libelle or (c.noeud + ' — ' + c.cle))}", f"     - {_nb(c.publie)}",
+              f"     - **{_nb(lu)}**" if lu is not None else "     - —",
+              f"     - **{ecart}**", f"     - {tol_txt or '—'}"]
+    L.append("")
+    if cas.ecart:
+        L += [f"**Écart connu du modèle, déclaré.** {cas.ecart}", ""]
+    n = len(controles)
+    if dans == n:
+        concl = (f"les **{n} grandeurs** publiées sont retrouvées dans la tolérance du test. "
+                 "La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même.")
+    else:
+        concl = (f"**{dans} grandeur(s) sur {n}** dans la tolérance : la scène ne retrouve "
+                 "pas tout l'exemple publié (voir les écarts ci-dessus).")
+    L += [f"**Conclusion.** Relevé du {date.today().isoformat()} : {concl} Vérifié à chaque "
+          f"exécution de la suite de la bibliothèque par ``{TEST_CAS}``.", ""]
+    return L
+
+
+def _page(relatif: str, m: Mesure, image: str, montre: str, observation: str,
+          cas, controles, slug: str) -> str:
+    nom = relatif.rsplit("/", 1)[1][:-5]
+    fiche = _fiche(relatif, m, image, montre, observation)[3:]   # sans le titre de section
+    texte = "\n".join(fiche).replace("../images/", "../../images/")
+    texte = re.sub(r":doc:`\.\./", ":doc:`../../", texte)
+    L = [f".. _scene_{slug}:", "", nom, "=" * max(len(nom), 3), "",
+         ".. Page GÉNÉRÉE par tools/scenes_exemple.py — ne pas éditer à la main.", "",
+         texte.rstrip(), ""]
+    L += _section_validation(cas, controles)
+    L += ["Voir aussi", "----------", "",
+          "- :doc:`../scenes` — toutes les scènes livrées et leur état de validation ;",
+          "- :doc:`../noeuds` — les nœuds de la palette.", ""]
+    return "\n".join(L)
+
+
+ENTETE = """.. _interface_scenes:
+
+Scènes d'exemple
+================
+
+.. Page GÉNÉRÉE par tools/scenes_exemple.py — ne pas éditer à la main.
+
+La bibliothèque livre **{n} scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
+des cycles, des machines frigorifiques, des réseaux hydrauliques et des chaînes
+de composants. Elles sont installées avec ``pip install energysystemmodels`` et
+se trouvent dans le menu **File > Exemples**, rangées en quatre dossiers. Chaque
+scène a **sa page** ci-dessous.
+
+**{v} scènes sur {n} rejouent un exemple publié** (article, ouvrage ou norme) : leur
+page compare les valeurs publiées à celles que la scène affiche, avec l'écart.
+Les autres sont des scènes de démonstration, **sans validation par un cas
+publié** ; leur page le dit.
+
+Chaque page a été produite le {jour} en ouvrant la scène **comme le fait
+l'IHM**, puis en cliquant sur **Simuler** : l'export de la scène, les nœuds
+qu'elle emploie et les valeurs que ses nœuds affichent sont relevés, pas
+recopiés. Quand une scène ne calcule pas ce qu'elle annonce, sa page le dit.
+
+Ouvrir et lancer une scène
+--------------------------
+
+1. Lancer l'interface : ``python -m PyqtSimulator`` (voir :doc:`../gui_tools`).
+2. Menu **File > Exemples**, puis le dossier et la scène : le sous-menu reproduit
+   l'arborescence ``PyqtSimulator/json/``.
+3. **La scène s'ouvre sans calcul** (depuis le 16/11/2026, comme dans ProSim
+   Plus) : cliquer sur **Simuler** (F5). Le moteur est choisi par la scène : un
+   réseau hydraulique que le solveur nodal sait traduire est résolu par lui ;
+   toute autre scène, ou partie de scène, passe par le moteur historique.
+4. Après une modification, cliquer de nouveau sur **Simuler**.
+5. **Double-cliquer sur un nœud** ouvre sa fenêtre : onglet *Résultats* (ce que le
+   nœud a calculé) et onglet *Configuration* (ses réglages).
+
+La barre d'outils affiche un statut après chaque calcul. « Convergé » veut dire que
+le point fixe a été **constaté** ; le moteur historique, qui fait une passe unique,
+affiche honnêtement « convergence non mesurée » : ses résultats ne sont pas faux
+pour autant, mais rien ne les a recoupés.
+
+La simulation dans le temps (niveau d'une bâche, régulation PID) et le coup de
+bélier ont leurs propres boutons ; ils sont décrits dans
+:doc:`../013-simulation-temporelle/index`.
+
+Ce qu'il faut savoir avant d'exploiter une scène
+------------------------------------------------
+
+Relevé en ouvrant les scènes, et consigné dans le suivi des défauts de la
+bibliothèque :
+
+- **Le moteur historique ne résout pas une boucle fermée** : sans nœud *Sortie* ni
+  *Capteur*, il n'a pas de point de départ, et une boucle sans coupure ne se calcule
+  pas.
+- Le nœud *Source* lit l'unité de débit « m³/h » écrite avec exposant comme « m3/h »
+  et **refuse** une unité inconnue (le nœud passe en erreur) au lieu de la prendre,
+  sans le dire, pour des kg/s (corrigé le 28/09/2026).
+- **Sur une scène résolue par le solveur nodal, le nœud Source continue d'afficher
+  15 °C et 1,013 bar**, ses valeurs de construction : lire la température et la
+  pression réelles sur un capteur. Les tableaux des pages omettent donc ces sources.
+- Un **titre de nœud** est un libellé saisi (« Pompe à courbe — point réseau
+  25,87 m³/h ») : il ne suit pas le calcul.
+"""
+
+
+def ecrire(mesures: dict, images: dict, cas_par_scene: dict, controles: dict) -> tuple[str, dict]:
+    """Rend (index, {chemin de page: texte})."""
+    publies = {r for r in mesures if r in cas_par_scene}
+    pages: dict[Path, str] = {}
+    slugs: dict[str, str] = {}
+    for relatif in mesures:
+        slug = _slug(Path(relatif).stem)
+        if slug in slugs.values():
+            slug = _slug(relatif.split("/", 1)[0][:1] + "_" + Path(relatif).stem)
+        slugs[relatif] = slug
+    L = [ENTETE.format(n=len(mesures), v=len(publies), jour=date.today().isoformat())]
     par_famille = collections.defaultdict(list)
     for relatif in mesures:
         par_famille[relatif.split("/", 1)[0]].append(relatif)
     for dossier, titre in FAMILLES.items():
         if dossier not in par_famille:
             continue
-        a(titre)
-        a("-" * len(titre))
-        a("")
-        for relatif in par_famille[dossier]:
-            montre, observer = SCENES[relatif]
-            L.extend(_fiche(relatif, mesures[relatif], images[relatif], montre,
-                            observer(mesures[relatif])))
-    a("Voir aussi")
-    a("----------")
-    a("")
-    a("- :doc:`noeuds` — tous les nœuds de la palette, famille par famille ;")
-    a("- :doc:`../gui_tools` — l'interface, les connexions, l'écriture d'un nœud ;")
-    a("- :doc:`../004-hydraulic/index` — les modèles des scènes hydrauliques ;")
-    a("- :doc:`../013-simulation-temporelle/index` — simulation temporelle et régulation.")
-    a("")
-    return "\n".join(L)
+        rel = par_famille[dossier]
+        nv = sum(r in publies for r in rel)
+        L += [titre, "-" * len(titre), "",
+              f"{len(rel)} scènes, dont **{nv}** validées par un exemple publié.", "",
+              ".. list-table::", "   :header-rows: 1", "   :widths: 44 56", "",
+              "   * - Scène", "     - Validation"]
+        for r in rel:
+            cas = cas_par_scene.get(r)
+            if cas is None:
+                etat = "aucune (scène de démonstration)"
+            else:
+                ctrl = controles[r]
+                ok = sum(lu is not None and abs(lu - c.publie) <= _tolerance(c) * (1 + 1e-9)
+                         for c, lu, _ in ctrl)
+                etat = f"{cas.reference} — {ok}/{len(ctrl)} grandeurs retrouvées"
+            L += [f"   * - :doc:`scenes/{slugs[r]}`", f"     - {_cellule(etat)}"]
+        L += ["", ".. toctree::", "   :hidden:", ""]
+        L += [f"   scenes/{slugs[r]}" for r in rel]
+        L.append("")
+        for r in rel:
+            cas = cas_par_scene.get(r)
+            if r in SCENES:
+                montre, observer = SCENES[r]
+                obs = observer(mesures[r])
+            elif cas is not None:
+                montre = cas.enonce
+                obs = ("les valeurs publiées et celles que la scène affiche sont comparées "
+                       "dans la section *Validation* ci-dessous.")
+            else:
+                montre = "scène livrée dont la description reste à rédiger."
+                obs = "voir les valeurs affichées ci-dessous."
+            pages[PAGES / f"{slugs[r]}.rst"] = _page(r, mesures[r], images[r], montre, obs,
+                                                     cas, controles.get(r, []), slugs[r])
+    L += ["Voir aussi", "----------", "",
+          "- :doc:`noeuds` — tous les nœuds de la palette, famille par famille ;",
+          "- :doc:`../gui_tools` — l'interface, les connexions, l'écriture d'un nœud ;",
+          "- :doc:`../004-hydraulic/index` — les modèles des scènes hydrauliques ;",
+          "- :doc:`../013-simulation-temporelle/index` — simulation temporelle et régulation.", ""]
+    return "\n".join(L), pages
 
 
 def main() -> None:
@@ -1062,27 +1225,36 @@ def main() -> None:
     app = QApplication.instance() or QApplication(sys.argv)  # noqa: F841
     racine = Path(PyqtSimulator.__file__).resolve().parent / "json"
     os.chdir(tempfile.gettempdir())
+    cas_par_scene = _cas_publies()
     livrees = sorted(p.relative_to(racine).as_posix() for p in racine.rglob("*.json"))
-    inconnues = set(livrees) - set(SCENES)
     disparues = set(SCENES) - set(livrees)
-    if inconnues or disparues:
-        raise SystemExit(f"scènes à décrire : {sorted(inconnues)} ; disparues : {sorted(disparues)}")
+    if disparues:   # retirées de la bibliothèque : leur description reste ici, sans page
+        print(f"scènes décrites mais plus livrées (ignorées) : {sorted(disparues)}")
 
     partagees = {Path(k).as_posix(): v for k, v in generate_scene_exports.SCENES.items()}
-    mesures, images = {}, {}
+    mesures, images, controles = {}, {}, {}
     for relatif in livrees:
         chemin = racine / relatif
-        mesures[relatif] = mesurer(chemin, relatif)
+        m = mesurer(chemin, relatif)
+        mesures[relatif] = m
+        if relatif in cas_par_scene:
+            controles[relatif] = _controles(m.fenetre, cas_par_scene[relatif])
         image = partagees.get(relatif) or f"scene_{_slug(Path(relatif).stem)}.svg"
-        if relatif not in partagees:
+        if relatif not in partagees and not (IMAGES / image).exists():
             tampon = io.StringIO()
             with contextlib.redirect_stdout(tampon), contextlib.redirect_stderr(tampon):
                 generate_scene_exports.exporter(chemin, IMAGES / image)
         images[relatif] = image
-        print(f"{relatif} : {len(mesures[relatif].noeuds)} nœuds, {mesures[relatif].etat.get('status')}")
-    SORTIE.parent.mkdir(parents=True, exist_ok=True)
-    SORTIE.write_text(ecrire(mesures, images), encoding="utf-8")
-    print(f"{SORTIE.relative_to(RACINE)} écrit ({len(mesures)} scènes)")
+        print(f"{relatif} : {len(m.noeuds)} nœuds, {m.etat.get('status')}")
+    index, pages = ecrire(mesures, images, cas_par_scene, controles)
+    PAGES.mkdir(parents=True, exist_ok=True)
+    for ancienne in PAGES.glob("*.rst"):
+        if ancienne not in pages:
+            ancienne.unlink()
+    for chemin, texte in pages.items():
+        chemin.write_text(texte, encoding="utf-8")
+    SORTIE.write_text(index, encoding="utf-8")
+    print(f"{SORTIE.relative_to(RACINE)} + {len(pages)} pages de scène écrites")
 
 
 if __name__ == "__main__":

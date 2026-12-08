@@ -1,0 +1,66 @@
+.. _scene_series_chronologiques_autoconsommation_pv_avec_batterie:
+
+Series chronologiques - autoconsommation PV avec batterie
+=========================================================
+
+.. Page GÉNÉRÉE par tools/scenes_exemple.py — ne pas éditer à la main.
+
+.. figure:: ../../images/scene_series_chronologiques_autoconsommation_pv_avec_batterie.svg
+   :alt: Scène Series chronologiques - autoconsommation PV avec batterie
+   :align: center
+   :width: 100%
+
+   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
+   SVG… » de l'IHM.
+
+**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+
+**Nœuds employés** (6 nœuds, 6 liaisons) : Séries chronologiques, Générateur PV, Onduleur, Charges du site, Nœud électrique, Stockage électrique.
+
+**Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Series chronologiques - autoconsommation PV avec batterie**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : not_converged.
+
+**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+
+Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
+
+.. list-table::
+   :header-rows: 1
+   :widths: 26 16 58
+
+   * - Nœud
+     - Type
+     - Valeurs affichées
+   * - Series chronologiques
+     - Séries chronologiques
+     - Pas de temps = 48 ; Instant courant (s) = 0 ; Indice courant = 0
+   * - Generateur PV
+     - Générateur PV
+     - Puissance débitée (kVA) = 0.000 ; Tension de chaîne (V) = 440.00 ; Courant d'une chaîne (A) = 0.00
+   * - Onduleur
+     - Onduleur
+     - Puissance reçue (kVA) = 0.000 ; Puissance fournie (kVA) = 0.000 ; Pertes (kW) = 0.000
+   * - Charges du site
+     - Charges du site
+     - Puissance apparente absorbée (kVA) = 1.500 ; Origine de la charge = champ
+   * - Noeud electrique
+     - Nœud électrique
+     - Puissance entrante (kVA) = 0.000 ; Puissance appelée à l'aval (kVA) = 1.500 ; Bilan (kVA, + excédent) = -1.500
+   * - Batterie
+     - Stockage électrique
+     - Puissance au nœud (kVA, + décharge) = 0.949 ; État de charge (-) = 0.1000 ; Énergie stockée (kWh) = 1.000
+
+Validation
+----------
+
+**Aucun exemple publié n'est rejoué dans cette scène.** Elle montre le
+fonctionnement des nœuds qu'elle assemble ; ses valeurs ne sont confrontées à
+aucun article ni à aucun exemple résolu. Les modèles qu'elle emploie peuvent
+l'être séparément : voir l'encadré *Validation* de leur page. Une scène de
+validation par un cas publié reste **à construire** pour cette configuration
+(demande du 08/12/2026, suivie dans la feuille de route du guide).
+
+Voir aussi
+----------
+
+- :doc:`../scenes` — toutes les scènes livrées et leur état de validation ;
+- :doc:`../noeuds` — les nœuds de la palette.

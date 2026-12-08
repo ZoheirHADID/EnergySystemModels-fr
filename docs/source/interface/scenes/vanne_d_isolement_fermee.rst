@@ -1,0 +1,81 @@
+.. _scene_vanne_d_isolement_fermee:
+
+Vanne d isolement fermee
+========================
+
+.. Page GÉNÉRÉE par tools/scenes_exemple.py — ne pas éditer à la main.
+
+.. figure:: ../../images/scene_vanne_d_isolement_fermee.svg
+   :alt: Scène Vanne d isolement fermee
+   :align: center
+   :width: 100%
+
+   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
+   SVG… » de l'IHM.
+
+**Ce qu'elle montre.** Deux circuits en parallèle, dont l'un est fermé par sa vanne d'isolement.
+
+**Nœuds employés** (14 nœuds, 14 liaisons) : Tuyau droit ×3, Vanne d'isolement (Gate) ×2, Vanne TA ×2, Capteur ×2, Source, Pompe, Té divergent, Té convergent, Sortie.
+
+**Ouvrir.** Menu **File > Exemples > 3 - Hydraulique > Regulation > Vanne d isolement fermee**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
+
+**Ce qu'on observe.** La vanne B est fermée : le circuit B affiche 0,0 m³/h et tout le débit passe par A (24,8 m³/h). La pompe remonte sur sa courbe : 24,80 m³/h sous 25,9 m de HMT. Modèle : :doc:`../../004-hydraulic/vanne_isolement`.
+
+Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
+
+.. list-table::
+   :header-rows: 1
+   :widths: 26 16 58
+
+   * - Nœud
+     - Type
+     - Valeurs affichées
+   * - Pompe
+     - Pompe
+     - P refoulement (bar) = 4.5333 ; Puissance à l'arbre (kW) = 2.396 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
+   * - Départ
+     - Té divergent
+     - Débit sortie straight (kg/s) = 6.8754
+   * - Circuit A
+     - Tuyau droit
+     - Vitesse (m/s) = 3.5077 ; Reynolds (-) = 174807 ; Perte de charge (Pa) = 103459.83
+   * - Vanne A (ouverte)
+     - Vanne d'isolement (Gate)
+     - Vitesse (m/s) = 3.5077 ; Reynolds (-) = 174807 ; Perte de charge (Pa) = 3224.24
+   * - Équilibrage A
+     - Vanne TA
+     - Perte de charge (Pa) = 132996.93 ; Pression sortie (bar) = 2.1365 ; Kv (-) = 21.500
+   * - Circuit B
+     - Tuyau droit
+     - Vitesse (m/s) = 0.0000 ; Reynolds (-) = 0 ; Perte de charge (Pa) = 0.00
+   * - Vanne B (FERMÉE)
+     - Vanne d'isolement (Gate)
+     - Vitesse (m/s) = 0.0000 ; Reynolds (-) = 0 ; Perte de charge (Pa) = 0.00
+   * - Équilibrage B
+     - Vanne TA
+     - Perte de charge (Pa) = 0.00 ; Pression sortie (bar) = 4.5118 ; Kv (-) = 21.500
+   * - Retour
+     - Tuyau droit
+     - Vitesse (m/s) = 2.0756 ; Reynolds (-) = 134467 ; Perte de charge (Pa) = 13649.64
+   * - Q circuit A
+     - Capteur
+     - 24.8 m³/h
+   * - Q circuit B
+     - Capteur
+     - 0.0 m³/h
+
+Validation
+----------
+
+**Aucun exemple publié n'est rejoué dans cette scène.** Elle montre le
+fonctionnement des nœuds qu'elle assemble ; ses valeurs ne sont confrontées à
+aucun article ni à aucun exemple résolu. Les modèles qu'elle emploie peuvent
+l'être séparément : voir l'encadré *Validation* de leur page. Une scène de
+validation par un cas publié reste **à construire** pour cette configuration
+(demande du 08/12/2026, suivie dans la feuille de route du guide).
+
+Voir aussi
+----------
+
+- :doc:`../scenes` — toutes les scènes livrées et leur état de validation ;
+- :doc:`../noeuds` — les nœuds de la palette.
