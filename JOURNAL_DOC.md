@@ -2228,3 +2228,10 @@ expliqués dans la page.
 - **Fait.** Validation existante (classeur EN 12952-15, 13 grandeurs, 6,3·10⁻⁵) gardée ; test lib relancé (31 passés). Encadré au format commun ; « Pourquoi ce cas est le plus dur », « c'est normal… fait perdre un marché », conclusion longue remplacés par Résultat / À retenir (citer le PCS) / Pourquoi.
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** `chaudiere_electrique`.
+
+## 2026-12-08 (nuit, 29) — grille_plaque après correction de ThickGridPlate (lib 21a49399)
+
+- **Unité.** `004-hydraulic/grille_plaque.rst`.
+- **Fait.** github-38 a corrigé VB4. Validation relancée : τ et ζ1 exacts sur six points (≤ 0,3 %). p. 594 relue : coquilles 976 et 2382 confirmées ; formule imprimée (2,4 − l̄)^φ ne redonne pas la colonne τ, (2,4 − l̄)·10^(−φ) oui. `tau_model` ajouté à la fiche. BUGS_LIB marqué corrigé.
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** `chaudiere_electrique`.

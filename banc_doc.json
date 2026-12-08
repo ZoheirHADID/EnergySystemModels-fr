@@ -985,8 +985,8 @@
   },
   "docs/source/004-hydraulic/grille_plaque.rst": {
    "blocs": 7,
-   "empreinte": "275a202fdae86d2d",
-   "mesure": "2026-12-08T19:02",
+   "empreinte": "a5a03dcc23bf1cac",
+   "mesure": "2026-12-08T22:55",
    "figures": [
     "../images/schema_screengrid.svg",
     "../images/schema_thickgridplate.svg"

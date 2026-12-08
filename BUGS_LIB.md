@@ -1289,7 +1289,9 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - Schémas 3 à 6 conformes à l'impression.
 - Attendu : lignes 1 et 2 recalées (première valeur à 0,2) et h/D0 < 0,2 refusé pour ces deux schémas (aucune valeur publiée), page citée. Mesure : `validation_entree_puits` de `004-hydraulic/entree_conduite.rst`.
 
-## Hydraulic.ThickGridPlate : coefficient τ faux (produit au lieu d'une puissance de 10), pages PDF (relevé le 2026-12-08)
+## ✅ CORRIGÉ le 2026-12-08 (lib 21a49399) — Hydraulic.ThickGridPlate : coefficient τ faux (produit au lieu d'une puissance de 10), pages PDF (relevé le 2026-12-08)
+
+- **Corrigé** : τ lu dans la colonne imprimée (défaut `tau_model='table'`), options `'formule'` ((2,4 − l̄)·10^(−φ), bornée à 0) et `'legacy'`. Revérifié par la doc : six points à ≤ 0,3 %. Coquilles de l'ouvrage relues p. 594 : 976 (l̄ 0,2, f 0,08) et 2382 (l̄ 0,6, f 0,04).
 - Idel'chik 2008, Diagramme 8.3 « Grid made of thickened laths or perforated thick plate », relu à la **p. 594** de l'ouvrage (le module cite p. 617 / 630 / 638 : numéros du PDF + 1).
 - La table imprime τ = 1,35 ; 1,22 ; 1,10 ; 0,84 ; 0,42 ; 0,24 ; 0,10 ; 0,02 ; 0 pour l/dh = 0 ; 0,2 ; 0,4 ; 0,6 ; 0,8 ; 1,0 ; 1,4 ; 2,0 ; ≥ 3. Ces valeurs (à l/dh ≤ 1) sont celles de τ = (2,4 − l̄)·10^(−φ(l̄)) : à l̄ = 0, 2,4 × 10^(−0,25) = 1,35.
 - `_tau_formula` calcule `(2.4 - lbar) * phi` (produit) : 0,55 au lieu de 1,22 à l̄ = 0,2 ; 1,06 au lieu de 0,24 à l̄ = 1 ; **négatif** au-delà de l̄ = 2,4 (−0,46 à l̄ = 3, publié 0). `min(lbar, 1.0)` dans φ n'est pas non plus dans l'ouvrage.

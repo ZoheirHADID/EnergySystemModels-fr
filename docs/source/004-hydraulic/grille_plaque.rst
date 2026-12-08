@@ -267,6 +267,9 @@ Lignes du ``df`` de sortie : ``fluid``, ``F_kgs``, ``d_hyd_mm``, ``porosity``, `
    * - ``tau_override``
      - ``None``
      - —
+   * - ``tau_model``
+     - ``'table'``
+     - ``'table'`` (colonne τ imprimée) \| ``'formule'`` \| ``'legacy'`` (avant le 08/12/2026)
    * - ``apply_handbook_corrections``
      - ``False``
      - —
@@ -352,12 +355,12 @@ Sortie réelle :
      0.80 :   0.32 /   0.32 /   0.06
      0.90 :   0.14 /   0.14 /   0.01
    Plaque épaisse (ThickGridPlate), l/dh, f : tau publié / modèle ; zeta1 publié / modèle
-     0.2, 0.50 : 1.22 / +0.55 ;   4.08 /   3.05 (-25 %)
-     0.4, 0.50 : 1.10 / +0.51 ;   3.92 /   3.01 (-23 %)
-     1.0, 0.50 : 0.24 / +1.06 ;   2.64 /   3.91 (+48 %)
-     2.0, 0.50 : 0.02 / +0.30 ;   2.38 /   2.82 (+18 %)
-     3.0, 0.50 : 0.00 / -0.46 ;   2.43 /   1.73 (-29 %)
-     1.0, 0.20 : 0.24 / +1.06 ;  31.40 /  46.63 (+49 %)
+     0.2, 0.50 : 1.22 / +1.22 ;   4.08 /   4.09 (+0 %)
+     0.4, 0.50 : 1.10 / +1.10 ;   3.92 /   3.92 (-0 %)
+     1.0, 0.50 : 0.24 / +0.24 ;   2.64 /   2.64 (-0 %)
+     2.0, 0.50 : 0.02 / +0.02 ;   2.38 /   2.38 (+0 %)
+     3.0, 0.50 : 0.00 / +0.00 ;   2.43 /   2.43 (-0 %)
+     1.0, 0.20 : 0.24 / +0.24 ;  31.40 /  31.49 (+0 %)
 
 .. list-table:: Synthèse
    :header-rows: 1
@@ -372,9 +375,9 @@ Sortie réelle :
    * - ``ScreenGrid``, ``"legacy"`` (défaut)
      - −39 % à f = 0,5 ; −81 % à f = 0,8 ; −93 % à f = 0,9
      - **à ne pas utiliser**
-   * - ``ThickGridPlate``
-     - −29 % à +49 % selon l/dh
-     - **faux** (τ mal calculé)
+   * - ``ThickGridPlate`` (``tau_model = "table"``, défaut)
+     - ≤ 0,3 % (31,49 contre 31,4 à l/dh 1, f 0,2)
+     - **validé**
 
 **Ce que les chiffres disent.**
 
@@ -382,16 +385,19 @@ Sortie réelle :
   l'arrondi près : c'est le réglage de l'exemple de cette page. Le défaut
   ``legacy`` n'a que le terme (1/f − 1)² : il sous-estime d'autant plus que la
   grille est ouverte (défaut déjà consigné dans ``BUGS_LIB.md``).
-- ``ThickGridPlate`` calcule τ comme un **produit** (2,4 − l̄)·φ là où la table
-  imprimée correspond à (2,4 − l̄)·10^(−φ) : son τ vaut 0,55 au lieu de 1,22 à
-  l/dh = 0,2, 1,06 au lieu de 0,24 à l/dh = 1, et devient **négatif** au-delà de
-  l/dh = 2,4. La perte de charge est fausse de −29 % à +49 % sur les points
-  comparés. Défaut consigné dans ``BUGS_LIB.md``.
+- ``ThickGridPlate`` lit τ dans la colonne imprimée et retrouve ζ1 à 0,3 % près.
+  Hors de la colonne, ``tau_model = "formule"`` applique (2,4 − l̄)·10^(−φ), bornée
+  à 0 : c'est la forme qui redonne la colonne (0,243 pour 0,24 à l̄ = 1). L'ouvrage
+  imprime (2,4 − l̄)^φ, qui donnerait 1,29.
+- **Deux coquilles probables dans la table p. 594** : 976 (l̄ 0,2, f 0,08) et
+  2 382 (l̄ 0,6, f 0,04), là où les lignes voisines appellent environ 376 et
+  1 383. Ne pas lire ces deux cases.
+
+*Historique* : jusqu'au 08/12/2026, ``ThickGridPlate`` calculait τ = (2,4 − l̄)·φ
+(−29 % à +49 % sur ζ1) ; corrigé dans la bibliothèque (commit 21a49399).
 
 **Conclusion.** ``ScreenGrid`` validé en mode ``idelchik`` seulement — régler
-``zeta_model = "idelchik"``. ``ThickGridPlate`` n'est **pas** validé : lire ζ1 dans
-la table de la p. 594, ou imposer ``tau_override`` à la valeur de la colonne τ
-imprimée, tant que la bibliothèque n'est pas corrigée.
+``zeta_model = "idelchik"``. ``ThickGridPlate`` validé avec son défaut.
 
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
 
@@ -418,8 +424,8 @@ Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
         - −55 %
       * - Plaque, l/dh 1, f 0,5
         - 2,64
-        - 3,91
-        - +48 %
+        - 2,64
+        - 0
 
    **Conclusion.** ``ScreenGrid`` validé en mode ``idelchik`` ; ``ThickGridPlate``
-   faux, τ mal calculé (détail : :ref:`validation_grilles_idelchik`).
+   validé (détail : :ref:`validation_grilles_idelchik`).
