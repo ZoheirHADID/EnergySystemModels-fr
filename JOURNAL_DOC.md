@@ -2055,3 +2055,15 @@ expliqués dans la page.
 - **Banc.** Page au cran 5, aucun recul.
 - **Build.** 0 warning.
 - **Suivant.** F8 : `valve_3_voies`.
+
+## 2026-12-08 (soir, 6) — F8 : vanne 3 voies contre ASHRAE S&E 2024 ch. 46
+
+- **Unité.** `004-hydraulic/valve_3_voies.rst` (classe `Valve3Way`).
+- **Fait.** Quota contrôlé d'abord (24 % pour un budget de 57 %, jour 4). ASHRAE
+  HVAC S&E 2024 (SI) p. 46.10 relue : éq. (2), 2,27 m³/h sous 6,9 kPa → Kv 8,63.
+  Bloc exécuté : `check_sizing` (autorité 0,5) rend un Kvs recommandé de 8,627
+  (−0,04 %, arrondi de la racine dans l'ouvrage). Renvoi à la page de scène du
+  même cas. L'ancien encadré (ISA-75.01 et Crane, non rejoués) est remplacé.
+- **Banc.** Page au cran 5, aucun recul.
+- **Build.** 0 warning.
+- **Suivant.** F8 : fin du chapitre 004 à inventorier (`tools/audit_val`), puis F7.

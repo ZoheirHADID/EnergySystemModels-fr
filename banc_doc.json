@@ -1199,9 +1199,9 @@
    "recul": null
   },
   "docs/source/004-hydraulic/valve_3_voies.rst": {
-   "blocs": 5,
-   "empreinte": "302c7b31be1f1948",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 6,
+   "empreinte": "bff8c252c33da430",
+   "mesure": "2026-12-08T16:26",
    "figures": [
     "../images/schema_valve_3_voies.svg"
    ],

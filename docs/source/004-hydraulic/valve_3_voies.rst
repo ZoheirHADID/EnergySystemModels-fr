@@ -281,6 +281,80 @@ Sortie réelle :
    l'autorité et au DN conseillé** (DN40 ici : le DN dont le Kvs est le plus
    proche du Kvs visé), pas au mot du verdict. Défaut consigné dans ``BUGS_LIB.md``.
 
+.. _validation_vanne_3_voies_ashrae:
+
+Validation chiffrée : le Kv d'ASHRAE HVAC Systems and Equipment 2024, ch. 46
+----------------------------------------------------------------------------
+
+**Source.** *ASHRAE Handbook — HVAC Systems and Equipment*, 2024 (SI), ch. 46
+« Valves », p. 46.10, relue le 08/12/2026 :
+
+- éq. (1) : Kv = Q·(SG / 0,01·Δp)^0,5, Q en m³/h, Δp en kPa, SG densité relative
+  (1 pour l'eau) ;
+- éq. (2) : vanne dimensionnée pour 6,9 kPa, débit 2,27 m³/h :
+  Kv = 2,27 / (0,069)^0,5 = 2,27 / 0,263 = **8,63**.
+
+**Montage.** Vanne 3 voies grande ouverte, eau à 20 °C, débit de dimensionnement
+2,27 m³/h, perte de la branche à débit variable 0,069 bar. ``check_sizing`` vise
+une autorité de 0,5, donc une perte de vanne égale à celle de la branche
+(6,9 kPa) : son « Kvs recommandé » est le Kv de l'éq. (2).
+
+.. code-block:: python
+
+   from CoolProp.CoolProp import PropsSI
+   from ThermodynamicCycles.Valve3Way import Valve3Way
+
+   # ASHRAE HVAC Systems and Equipment 2024 (SI), ch. 46, éq. (1)-(2) p. 46.10 :
+   # Kv = Q (SG / 0,01 Δp)^0,5 ; 2,27 m3/h sous 6,9 kPa -> 2,27 / 0,263 = 8,63
+   rho = PropsSI("D", "T", 293.15, "P", 2e5, "water")       # eau à 20 °C
+   h20 = PropsSI("H", "T", 293.15, "P", 2e5, "water")
+   debit = 2.27 * rho / 3600                                # kg/s
+
+   V = Valve3Way.Object(mode="mixing")
+   V.mounting = "melange"
+   V.F_secondary = debit
+   V.alpha = 1.0                                            # grande ouverte
+   V.Inlet1.fluid, V.Inlet1.h = "water", h20
+   V.Inlet2.fluid, V.Inlet2.h = "water", h20
+   V.design_flow_kg_s = debit
+   V.dp_control_branch_bar = 0.069                          # autorité visée 0,5 : ΔP vanne = ΔP branche
+   V.calculate()
+   s = V.check_sizing()
+   kv_pub = 8.63
+   print(f"Kvs recommandé {s['recommended_Kvs']:.3f} m3/h (publié {kv_pub}), "
+         f"écart {(s['recommended_Kvs'] / kv_pub - 1) * 100:+.2f} %")
+   print(f"Kv de l'éq. (2) avec SG = 1 et racine non arrondie : {2.27 / (0.01 * 6.9) ** 0.5:.3f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Kvs recommandé 8.627 m3/h (publié 8.63), écart -0.04 %
+   Kv de l'éq. (2) avec SG = 1 et racine non arrondie : 8.642
+
+.. list-table:: Publié contre modèle
+   :header-rows: 1
+   :widths: 40 20 20 20
+
+   * - Grandeur
+     - Publié (éq. 2)
+     - Modèle
+     - Écart
+   * - Kvs pour 2,27 m³/h sous 6,9 kPa (m³/h)
+     - 8,63
+     - **8,627**
+     - **−0,04 %**
+
+**Ce que les chiffres disent.** L'écart est celui de l'impression : l'ouvrage
+arrondit la racine à 0,263 (8,63) ; la formule non arrondie donne 8,642 pour
+SG = 1, et le modèle, qui prend la masse volumique réelle de l'eau à 20 °C,
+tombe entre les deux. Le même cas est livré comme scène de l'IHM :
+:doc:`../interface/scenes/vanne_3_voies_kv_ashrae_hvac_2024_ch_46`.
+
+**Conclusion.** Le dimensionnement par le Kv de ``Valve3Way.check_sizing`` est
+validé contre l'éq. (2) d'ASHRAE (−0,04 %). Le mot du ``verdict`` reste inversé
+(voir l'avertissement plus haut) : ce cas ne le corrige pas.
+
 Signaux publiés par la vanne 3 voies
 ------------------------------------
 
@@ -487,11 +561,25 @@ parasite — et le débit y est **7,3 m³/h**, contre 3,9 en mélange : la vanne
 ``vanne3v_montage_injection.json``,
 ``vanne3v_montage_repartition_decharge.json``.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : ASHRAE HVAC Systems and Equipment 2024, ch. 46, éq. (2), relue
    :class: validation
 
-   **ISA-75.01.01-2002 / IEC 60534-2-1 : Kv et autorité d'une vanne 3 voies**, avec propagation de la perte dans le réseau.
+   **Source** : ASHRAE HVAC S&E 2024 (SI), ch. 46, p. 46.10, éq. (1)-(2) : 2,27 m³/h
+   sous 6,9 kPa, Kv 8,63. **Montage** : vanne grande ouverte, eau à 20 °C,
+   ``check_sizing`` avec une branche de 0,069 bar.
 
-   Vérifié par ``test/ThermodynamicCycles/test_Valve3Way_authority.py``.
+   .. list-table::
+      :header-rows: 1
 
-   Source : **ANSI/ISA-75.01.01-2002 ; CEI/IEC 60534-2-1** ; **Crane, Technical Paper No. 410, éd. 2009**, pour la perte.
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - Kvs recommandé (m³/h)
+        - 8,63
+        - 8,627
+        - −0,04 %
+
+   **Conclusion.** Validé à l'arrondi de l'ouvrage (détail :
+   :ref:`validation_vanne_3_voies_ashrae`). L'autorité est aussi vérifiée par
+   ``test/ThermodynamicCycles/test_Valve3Way_authority.py``.

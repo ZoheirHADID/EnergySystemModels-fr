@@ -354,7 +354,8 @@ sans page**, traités un par tour dans cet ordre :
   2026-12-08) : source → montage → table publié / modèle / écart → ce que disent les
   chiffres → conclusion (modèle : `002-thermodynamic_cycles/pompe.rst`). Une
   validation qui n'en est pas une (source non détenue, test hors sujet) se dit
-  telle. Faits le 2026-12-08 : `vanne_generique` (ISA ex. 1-2, +3,4 % mesuré),
+  telle. Faits le 2026-12-08 : `valve_3_voies` (ASHRAE S&E 2024 ch. 46 éq. 2),
+  `vanne_generique` (ISA ex. 1-2, +3,4 % mesuré),
   `dimensionnement_vannes` (ISA-75.01.01 ex. 1-3),
   `methodes_2k_3k` (recoupement `fluids`, sources
   Hooper/Darby non détenues — à fournir), `te_jonction` (Idel'chik 7.4/7.18/7.20),
