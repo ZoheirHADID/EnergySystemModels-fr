@@ -579,3 +579,105 @@ Sortie réelle :
 
    Source : **I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, section 4 (orifices) ; états CoolProp.
 
+.. _servovalve_scene:
+
+La scène livrée : choisir une servovalve de catalogue
+-----------------------------------------------------
+
+**Où la trouver.** Menu **Fichier > Exemples > 4 - Composants et utilités >
+Distributeur servovalve (Guillon 1991 TI B 6071)**. Quatre nœuds : deux sources
+(vérin et retour), la **servovalve** (op 650) et une note.
+
+C'est la seule scène du guide qui traite le distributeur comme un **organe de
+catalogue** et non comme un routage logique : elle répond à la question que pose
+tout hydraulicien — *quelle servovalve commander ?*
+
+**Paramètres**, relevés dans le fichier livré :
+
+.. list-table:: Paramètres de la scène
+   :header-rows: 1
+   :widths: 26 22 52
+
+   * - Paramètre
+     - Valeur
+     - Sens
+   * - Source « haute pression »
+     - 150 bar, 40 °C, 0,15 kg/s
+     - ce que l'installation peut fournir
+   * - Source « retour vérin »
+     - **10 bar**, 40 °C, 0,15 kg/s
+     - la contre-pression, à ne pas oublier
+   * - Servovalve ``qn``
+     - **300 cm³/s**
+     - le débit **du catalogue**, sous 200 bar
+   * - Servovalve ``dpn``
+     - **200 bar**
+     - la chute de pression **nominale** du catalogue
+   * - Servovalve ``force``
+     - **900 N** (en unités CGS : 900)
+     - la charge sur le vérin
+   * - Servovalve ``section``
+     - **10 cm²**
+     - la section utile du vérin
+   * - Servovalve ``choice_route``
+     - *P-A / B-T*
+     - vérin en extension
+
+**Paramètres et valeurs de la scène livrée** (relevé du 07/12/2026) :
+
+.. code-block:: text
+
+   État : converged, point fixe constaté (la passe reproduit les mêmes valeurs)
+
+   Haute pression (10)  t_eff = 40,000 °C   p_eff = 150,000 bar
+   Retour vérin   (10)  t_eff = 40,000 °C   p_eff =  10,000 bar
+   Servovalve     (650) dpdispo = 50,000    (bar)
+                        qdispo  = 150,00    (cm3/s)
+                        vverin  = 15,000    (cm/s)
+                        active  = A
+                        supply  = 0,1500    (kg/s)
+                        return  = 0,1500    (kg/s)
+
+**Le calcul, refait à la main, en trois lignes.** C'est là que la scène est
+pédagogique : elle fait le raisonnement d'un bureau d'études.
+
+.. code-block:: text
+
+   charge ramenee en pression : F/S = 900 / 10 = 90 bar
+   dp disponible  : 150 - 10 - 90 =     50 bar   (et non 140 !)
+   debit obtenu   : 300 x racine(50/200) = 150 cm3/s
+   vitesse verin  : 150 / 10 =           15 cm/s, soit 150 mm/s
+
+**Les trois pièges que ce calcul met à jour.**
+
+**1. La contre-pression se retire, l'effort aussi.** Un débutant prend 150 bar
+pour la chute de pression de la servovalve. Il y a **deux** soustractions à faire :
+le retour (10 bar) et, surtout, **l'effort de la charge divisé par la section** —
+90 bar, l'essentiel du total. Confondre les deux fait croire à **140 bar**
+disponibles au lieu de **50**, soit un débit surestimé de **67 %**
+(√(140/50) = 1,67).
+
+**2. Le catalogue ne donne jamais le débit au point de fonctionnement.** Il donne
+`qn` sous `dpn` (300 cm³/s sous 200 bar). Le débit réel suit une racine : ici la
+moitié seulement, **150 cm³/s**. C'est la loi d'orifice de Guillon
+(§ 1.1.1) : *Q = Qn·√(Δp/Δpn)*.
+
+**3. Les unités de la scène sont en CGS.** `vverin = 15,000` est en **cm/s**
+(150 mm/s), pas en mm/s ni en m/s. La cohérence est respectée de bout en bout —
+force en N avec section en cm², débit en cm³/s, vitesse en cm/s — mais un lecteur
+pressé qui lit « 15 » comme des mm/s se trompe d'un facteur 10.
+
+**À retenir pour un choix de matériel** : si l'on voulait les **150 mm/s**
+avec cette charge, il faudrait une servovalve de
+**300 × √(200/50) = 600 cm³/s** au catalogue — le double. C'est exactement la
+démarche inverse que propose ``debit_nominal_requis`` dans le module.
+
+.. admonition:: Ce que cette section ne prétend pas
+   :class: note
+
+   La scène illustre la **loi d'orifice d'un distributeur de catalogue** ; elle ne
+   valide pas un dimensionnement de vérin. Elle ne modélise ni les fuites internes,
+   ni la dynamique du tiroir, ni la compressibilité de l'huile — pour cela, il faut
+   un modèle de servovalve à deux étages, hors du périmètre de ce module.
+
+
