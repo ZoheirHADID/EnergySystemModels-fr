@@ -350,3 +350,139 @@ Ce que le modèle ne fait pas
    Power 2015**.
 
 
+Les trois règles de balayage, chiffrées
+----------------------------------------
+
+La validation ci-dessus détaille le cas Gibbs. Le module applique **trois règles**
+de plus, chacune sourcée, et le test les asservit séparément.
+
+**Règle 1 — durée minimale de balayage (NFPA 85)** : au moins **300 s**.
+
+**Règle 2 — cinq renouvellements du foyer** : la durée doit suffire à renouveler
+**cinq fois** le volume du foyer au débit d'air de balayage.
+
+**Règle 3 — la plus longue l'emporte**. Les deux règles précédentes ne
+s'additionnent pas : on prend le **maximum**.
+
+.. list-table:: Les deux règles de durée, sur deux foyers
+   :header-rows: 1
+   :widths: 22 16 18 20 24
+
+   * - Foyer
+     - Débit d'air
+     - Cinq volumes
+     - Durée retenue
+     - Règle qui l'emporte
+   * - **100 m³**
+     - 0,5 m³/s
+     - 5 × 100 / 0,5 = **1 000 s**
+     - **1 000 s**
+     - les cinq renouvellements
+   * - **1 m³**
+     - 0,5 m³/s
+     - 5 × 1 / 0,5 = **10 s**
+     - **300 s**
+     - la durée minimale NFPA
+
+**Ce que ce petit tableau montre.** Sur un **grand foyer**, c'est le
+**renouvellement** qui commande : 1 000 s, soit **16 min 40** — bien plus que les
+5 min réglementaires. Sur un **petit foyer**, les cinq volumes se font en 10 s et
+c'est le **plancher** de 300 s qui protège. Une implémentation qui aurait pris
+seulement la règle des 5 min aurait sous-balayé le grand foyer d'un facteur 3,3 —
+et c'est précisément le cas où une explosion de foyer est possible.
+
+**Le rendement corrigé baisse de façon monotone avec la fréquence de cycle.** À
+fréquence nulle, il ne reste que les pertes de tirage permanentes (q_s de Gibbs),
+qui servent de référence ; chaque cycle ajoute **du balayage ET un arrêt refroidi**.
+C'est pourquoi une chaudière qui cycle perd plus que la somme de ses pertes à
+l'arrêt : elle paie aussi l'air de balayage, qu'elle réchauffe sans rien produire.
+
+**Ce qui est garanti par le test, et qui compte pour l'utilisateur** : au réglage
+par défaut, **aucune ligne de cycle n'apparaît** dans le ``df`` et le rendement est
+**identique au bit près** à celui d'avant l'option. Les trois classes de chaudière
+(gaz, fioul, solide) sont vérifiées sur ce point : ajouter une option ne doit pas
+déplacer un résultat existant.
+
+**Conclusion.** Les pertes de cycle sont validées sur **trois règles sourcées**
+(NFPA 85 pour la durée minimale, cinq renouvellements pour le volume, Gibbs éq. 3
+pour la perte de veille) et sur **43 tests** qui couvrent aussi l'invariance du cas
+permanent. La règle du maximum entre durée minimale et renouvellements est celle qui
+a le plus de conséquence pratique : elle triple le balayage d'un grand foyer.
+
+
+
+
+Ce qu'on personnalise
+---------------------
+
+.. list-table:: Les réglages du calcul de cycle
+   :header-rows: 1
+   :widths: 30 16 54
+
+   * - Attribut
+     - Défaut
+     - Ce qu'il change, et à quoi le reconnaître
+   * - ``charge_moyenne_kW``
+     - 300
+     - La charge **réellement demandée**, contre ``puissance_nominale_kW`` = 1 000.
+       C'est elle qui décide du nombre de démarrages : à 30 % du nominal, une
+       chaudière à deux allures cycle beaucoup plus qu'à 80 %.
+   * - ``type_bruteur``
+     - ``2_allures``
+     - Deux allures, tout-ou-rien ou modulant. Avec ``2_allures``, la **première
+       allure** (``p_min_fraction`` = 0,60) fixe le seuil sous lequel un arrêt
+       survient.
+   * - ``t_purge_s``
+     - **300 s**
+     - La durée de balayage. Le **plancher NFPA 85** s'applique si
+       ``appliquer_regle_nfpa`` est vrai ; les cinq renouvellements du foyer
+       peuvent l'allonger, jamais le raccourcir.
+   * - ``tau_refroidissement_s``
+     - **60 s**
+     - La constante de temps du refroidissement à l'arrêt (Gibbs). C'est le τ de
+       l'équation (3) : plus elle est grande, plus la chaudière met à refroidir et
+       moins l'arrêt coûte en transitoire.
+   * - ``qs_fraction``
+     - **1,5 %**
+     - La perte de **veille** (tirage), en fraction du nominal. C'est le terme
+       dominant d'une heure d'arrêt : 54 000 kJ sur 56 700.
+   * - ``cycles_par_heure``
+     - ``None``
+     - Si on l'impose, il **fait foi** et le profil simulé est ignoré.
+   * - ``profil_demande`` / ``pas_profil_s``
+     - ``None`` / 60 s
+     - Un profil de charge pas à pas, qui fait **simuler** le cycle au lieu de le
+       postuler.
+
+Variante exécutée : la règle du maximum entre NFPA et renouvellements
+----------------------------------------------------------------------
+
+Deux foyers, même débit d'air de balayage, et la durée retenue :
+
+.. code-block:: python
+
+   # variante : la duree de balayage est le MAXIMUM des deux regles
+   from ThermodynamicCycles.Combustion.CyclingLosses import (
+       Object as Cycle, DUREE_MIN_S, RENOUVELLEMENTS_MIN)
+
+   for volume in (100.0, 1.0):
+       c = Cycle()
+       c.volume_foyer_m3 = volume
+       c.debit_air_balayage_m3s = 0.5
+       cinq_volumes = RENOUVELLEMENTS_MIN * volume / 0.5
+       print(f"foyer {volume:6.1f} m3 : cinq volumes {cinq_volumes:7.1f} s "
+             f"-> retenu {c.duree_balayage_s():7.1f} s")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   foyer  100.0 m3 : cinq volumes  1000.0 s -> retenu  1000.0 s
+   foyer    1.0 m3 : cinq volumes    10.0 s -> retenu   300.0 s
+
+**Ce que la variante montre.** Sur le **grand foyer**, c'est le renouvellement qui
+commande : 1 000 s, soit **16 min 40**, quand le plancher NFPA n'en demande que
+300. Sur le **petit foyer**, les cinq volumes se font en 10 s et c'est le
+**plancher** qui protège. Une implémentation qui n'aurait retenu que la règle des
+5 minutes aurait **sous-balayé le grand foyer d'un facteur 3,33** — et c'est
+précisément le cas où une explosion de foyer reste possible.

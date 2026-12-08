@@ -502,6 +502,19 @@
    "cran_max": 5,
    "recul": null
   },
+  "docs/source/002-thermodynamic_cycles/pertes_cycle.rst": {
+   "blocs": 4,
+   "empreinte": "6fcf980831ada28c",
+   "mesure": "2026-12-08T09:25",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/002-thermodynamic_cycles/pompe.rst": {
    "blocs": 7,
    "empreinte": "943d7243cc2ae508",
