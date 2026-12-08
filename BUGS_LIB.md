@@ -1298,3 +1298,10 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Proposition** : défaut `table` dans son domaine, ou plancher λ_el ≥ λ du tube droit.
 - **Doc** : `004-hydraulic/serpentin.rst` § validation_serpentin_idelchik conseille `table`.
 - **Transmis** à loop-energysystemmodels (sprint/demande-loop-doc-fr-corrections-2026-12-08.md).
+
+### `Hydraulic.TA_Valve` / `DpRegulator` — Kv max STAP / STAM / STAP-R sans source (08/12/2026)
+
+- **Constat** : `TA_Valve.kv_values` porte les Kv max des STAP (DN15-100), STAM (DN15-50) et STAP-R sans citer la fiche IMI TA (les STAD et STAF, eux, citent leur PDF). Invariant n° 1 de la lib (aucune valeur sans citation).
+- **Bibliothèque** : aucune fiche STAP/STAM dans `A:\OneDrive\Bibliographie` (recherche complète du 08/12).
+- **Doc** : `004-hydraulic/regulateur_dp.rst` déclare la validation non faite et conseille `kv_max` relevé sur la fiche.
+- **Transmis** à loop-energysystemmodels (sprint/demande-loop-doc-fr-corrections-2026-12-08.md).

@@ -449,9 +449,19 @@ Pour aller plus loin
   pression de référence est celle du nœud d'arrivée de la branche.
 * :doc:`index` — tous les modèles hydrauliques.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : non faite, source non détenue
    :class: validation
 
-   **ISA-75.01.01-2002 / IEC 60534-2-1 : Kv du régulateur**, autorité et débit réglé.
+   **État.** Aucune valeur de cette page n'est confrontée à une source publiée.
 
-   Source : **ANSI/ISA-75.01.01-2002 ; CEI/IEC 60534-2-1**.
+   - Les **Kv max** des STAP / STAM / STAP-R (6,3 pour un STAP-DN25…) viennent du
+     catalogue de ``TA_Valve``, qui ne cite pas la fiche IMI TA dont ils sont tirés.
+     La fiche n'est pas dans la bibliothèque (recherche du 08/12/2026).
+   - L'ancien encadré renvoyait à ANSI/ISA-75.01.01 et CEI 60534-2-1 : ces normes
+     définissent le Kv d'une vanne, pas le comportement d'un régulateur de ΔP.
+
+   **Consigne.** Pour un dimensionnement, relever le Kv max sur la fiche du
+   fabricant et le saisir dans ``kv_max`` plutôt que de passer par ``dn``.
+
+   **Ce qui est vérifié par l'exemple** : la loi du modèle elle-même
+   (ΔP_reg = max(ΔP_open, P_in − p_return − dp_setpoint)), pas une valeur externe.

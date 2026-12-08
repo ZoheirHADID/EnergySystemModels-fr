@@ -2165,3 +2165,10 @@ expliqués dans la page.
 - **Fait.** Crane TP-410 éq. 6-24 p. 6-5 relue : Kv en série / parallèle résolus par `HydraulicNetwork`, ΔP et partage exacts. Piège de la source signalé (1/K_tot = Σ 1/K imprimé, incohérent avec Cv_tot = Σ Cv). `regulateur_dp` : aucune fiche IMI STAP/STAM dans la bibliothèque (recherche complète) → à déclarer non détenue.
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** `regulateur_dp` (source non détenue, le dire), puis encadrés des autres chapitres.
+
+## 2026-12-08 (nuit, 20) — F8 : régulateur de ΔP, source non détenue
+
+- **Unité.** `004-hydraulic/regulateur_dp.rst`.
+- **Fait.** Kv max STAP/STAM sans source dans la lib, fiche IMI TA absente de la bibliothèque : encadré « non faite, source non détenue », consigne `kv_max` relevé sur fiche ; ancien renvoi ISA/CEI (hors sujet) retiré. BUGS_LIB + demande loop lib. github-38 a pris la demande (VB2-VB9, a4d3ab7e) ; VB7-VB9 (bascule ScreenGrid/Orifice/Coil) attendent Zoheir.
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** F8 chapitre 004 terminé hors `methodes_2k_3k` (sans cas publié) ; encadrés des autres chapitres.
