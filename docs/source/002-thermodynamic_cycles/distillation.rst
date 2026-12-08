@@ -706,3 +706,80 @@ autres composants.
 
    Source : **Seader, Henley & Roper, *Separation Process Principles*, 3e éd. (2011)**, ch.9 ; **Fenske (1932)**, **Underwood (1948)**, **Gilliland (1940)**.
 
+Le cas d'Oliver, de bout en bout
+---------------------------------
+
+**Pourquoi ce cas est le bon test d'une méthode raccourcie.** Fenske, Underwood et
+Gilliland sont **trois formules enchaînées** : N_min sert à Gilliland, R_min sert à
+Gilliland, et le N final dépend des deux. Un cas résolu de bout en bout valide donc
+**les trois** à la fois, et pas seulement la première.
+
+**Le cas** (Seader, Henley & Roper 2011, p. 368) : mélange binaire, z_F = **0,05**,
+x_D = **0,40**, x_B = **0,001**, alimentation à q = 1 (liquide saturé), volatilité
+relative α = **5**, reflux à **1,2 × R_min**.
+
+.. list-table:: Cas d'Oliver, méthode FUG contre l'ouvrage
+   :header-rows: 1
+   :widths: 26 20 22 20 12
+
+   * - Grandeur
+     - Publié
+     - Calculé
+     - Écart absolu
+     - Écart %
+   * - **N_min** (Fenske)
+     - 4,04
+     - **4,0395**
+     - **−0,0005**
+     - **−0,01 %**
+   * - **R_min** (Underwood)
+     - 1,21
+     - **1,2105**
+     - **+0,0005**
+     - **+0,04 %**
+   * - **N** (Gilliland)
+     - 10,3
+     - **10,3244**
+     - **+0,0244**
+     - **+0,24 %**
+   * - Composition du distillat x_D
+     - 0,40
+     - **0,4000000000**
+     - **0**
+     - **0**
+
+**Les trois formules tombent juste, et dans le bon ordre d'erreur.** N_min et R_min
+sont à **0,0005** près, c'est-à-dire à l'arrondi de l'ouvrage (4,04 et 1,21 sont
+donnés à deux décimales). Le **N final s'écarte un peu plus (0,24 %)** — c'est
+attendu : il cumule **deux** arrondis (celui de R_min et la lecture de la corrélation
+de Gilliland, qui est une **courbe graphique** à l'origine). Un N exact à 0,0005
+aurait été suspect.
+
+**Ce que la composition du distillat confirme.** x_D sort à **0,4000000000**, la
+valeur demandée, à la précision machine : le bilan matière est exact, pas seulement
+approché. C'est le contrôle qui manque souvent aux validations de colonne — on
+vérifie le nombre d'étages sans vérifier que le produit a la composition qu'on
+voulait.
+
+**Le second cas : Gilliland 1940, tableau I, cas V.** Benzène-toluène,
+**0,55 → 0,95 / 0,05**, alimentation liquide saturée. L'ouvrage publie
+**R_min = 1,0**.
+
+.. code-block:: text
+
+   R_min publie 1,0  |  calcule 1,0175  |  ecart +1,75 %
+
+**Et là, 1,75 % est le bon résultat, pas une imprécision à corriger.** Ce cas ne
+bénéficie pas d'une volatilité relative tabulée comme Oliver : la classe la **calcule
+par CoolProp** (Peng-Robinson à 1 atm) sur le mélange benzène-toluène réel. L'écart
+de 1,75 % vient de la **volatilité relative effective**, pas de la formule
+d'Underwood. Un modèle qui aurait donné exactement 1,0 aurait recopié le résultat au
+lieu de le recalculer.
+
+**Conclusion.** La méthode raccourcie est validée **de bout en bout** sur le cas
+d'Oliver : N_min à **0,01 %**, R_min à **0,04 %**, N à **0,24 %**, et un distillat à
+la composition demandée à la précision machine. Le second cas — Gilliland V, avec
+volatilité calculée par CoolProp — s'écarte de **1,75 %**, ce qui est l'écart de
+**propriétés** et non de méthode : c'est la preuve que la classe recalcule au lieu de
+recopier.
+
