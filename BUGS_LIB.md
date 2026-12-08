@@ -1282,3 +1282,10 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - `_zeta_table[1]` et `[2]` placent la première valeur imprimée (4,40 ; 48,0) à h/D0 = 0,1 : toute la ligne est **décalée d'une colonne vers la gauche**, la dernière valeur (1,06) étant dupliquée. Mesuré : schéma 1, h/D0 = 0,2 → 2,15 au lieu de 4,40 (−51 %) ; 0,5 → 1,35 au lieu de 1,58 (−15 %) ; schéma 2, 0,2 → 6,40 au lieu de 48,0 (−87 %) ; 0,3 → 2,72 au lieu de 6,40 (−58 %). La perte est sous-estimée.
 - Schémas 3 à 6 conformes à l'impression.
 - Attendu : lignes 1 et 2 recalées (première valeur à 0,2) et h/D0 < 0,2 refusé pour ces deux schémas (aucune valeur publiée), page citée. Mesure : `validation_entree_puits` de `004-hydraulic/entree_conduite.rst`.
+
+## Hydraulic.ThickGridPlate : coefficient τ faux (produit au lieu d'une puissance de 10), pages PDF (relevé le 2026-12-08)
+- Idel'chik 2008, Diagramme 8.3 « Grid made of thickened laths or perforated thick plate », relu à la **p. 594** de l'ouvrage (le module cite p. 617 / 630 / 638 : numéros du PDF + 1).
+- La table imprime τ = 1,35 ; 1,22 ; 1,10 ; 0,84 ; 0,42 ; 0,24 ; 0,10 ; 0,02 ; 0 pour l/dh = 0 ; 0,2 ; 0,4 ; 0,6 ; 0,8 ; 1,0 ; 1,4 ; 2,0 ; ≥ 3. Ces valeurs (à l/dh ≤ 1) sont celles de τ = (2,4 − l̄)·10^(−φ(l̄)) : à l̄ = 0, 2,4 × 10^(−0,25) = 1,35.
+- `_tau_formula` calcule `(2.4 - lbar) * phi` (produit) : 0,55 au lieu de 1,22 à l̄ = 0,2 ; 1,06 au lieu de 0,24 à l̄ = 1 ; **négatif** au-delà de l̄ = 2,4 (−0,46 à l̄ = 3, publié 0). `min(lbar, 1.0)` dans φ n'est pas non plus dans l'ouvrage.
+- Effet mesuré sur ζ1 (λ = 0,02, f = 0,5) contre la table imprimée : −25 % (l/dh 0,2), −23 % (0,4), **+48 %** (1,0), +18 % (2,0), −29 % (3,0) ; f = 0,2, l/dh 1 : 46,6 au lieu de 31,4 (+49 %).
+- Attendu : τ lu dans la colonne imprimée (interpolée) ou τ = (2,4 − l̄)·10^(−φ), borné à 0 ; page 594. Mesure : `validation_grilles_idelchik` de `004-hydraulic/grille_plaque.rst`.

@@ -279,12 +279,147 @@ Lignes du ``df`` de sortie : ``fluid``, ``F_kgs``, ``d_hyd_mm``, ``porosity``, `
 
 Lignes du ``df`` de sortie : ``fluid``, ``F_kgs``, ``d_hyd_mm``, ``free_area_ratio``, ``l_over_dh``, ``lambda_fric``, ``tau``, ``V_ms``, ``Re``, ``ksi_loc_base``, ``ksi_loc``, ``dP_Pa``.
 
+.. _validation_grilles_idelchik:
+
+Validation chiffrée : Diagrammes 8.6 et 8.3 d'Idel'chik
+-------------------------------------------------------
+
+**Source.** I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4ᵉ éd. revue et
+augmentée, Begell House, 2008, relu le 08/12/2026 (la bibliothèque cite p. 634 et
+p. 617, qui sont les numéros du fichier PDF) :
+
+- **Diagramme 8.6 « Screens », p. 598** — toile de fil métallique circulaire,
+  Re ≥ 10³ : ζwir = 1,3 (1 − f) + (1/f − 1)², avec sa table de f = 0,05 à 1 ;
+- **Diagramme 8.3, p. 594** — grille à lattes épaisses ou plaque perforée épaisse,
+  Re ≥ 10⁵ : table « Values of ζ1 at λ = 0,02 » en fonction de l/dh et f, avec la
+  colonne du coefficient τ.
+
+**Montage.** ``ScreenGrid`` dans ses deux modes (``idelchik``, et ``legacy``, le
+défaut) aux taux de vide imprimés ; ``ThickGridPlate`` à six points de la table,
+λ = 0,02, en affichant aussi son τ.
+
+.. code-block:: python
+
+   from ThermodynamicCycles.Source import Source
+   from ThermodynamicCycles.Connect import Fluid_connect
+   from ThermodynamicCycles.Hydraulic import ScreenGrid, ThickGridPlate
+
+   def source():
+       s = Source.Object()
+       s.fluid, s.Ti_degC, s.Pi_bar, s.F_m3h = "water", 20, 3.0, 30
+       s.calculate()
+       return s
+
+   # 1) Idel'chik 2008, Diagramme 8.6 p. 598 : toile de fil métallique circulaire,
+   #    Re >= 1e3, zeta_wir = 1,3 (1 - f) + (1/f - 1)^2 ; table imprimée
+   D8_6 = {0.10: 82.0, 0.20: 17.0, 0.40: 3.00, 0.50: 1.65, 0.60: 0.97, 0.80: 0.32, 0.90: 0.14}
+   print("Toile (ScreenGrid), f : publié / idelchik / legacy (défaut)")
+   for f, publie in D8_6.items():
+       z = {}
+       for mode in ("idelchik", "legacy"):
+           g = ScreenGrid.Object()
+           g.d_hyd, g.porosity, g.zeta_model, g.k0 = 0.10, f, mode, 1.3
+           Fluid_connect(g.Inlet, source().Outlet)
+           g.calculate()
+           z[mode] = g.ksi_loc
+       print(f"  {f:.2f} : {publie:6.2f} / {z['idelchik']:6.2f} / {z['legacy']:6.2f}")
+
+   # 2) Diagramme 8.3 p. 594 : grille épaisse / plaque perforée, Re >= 1e5,
+   #    table « Values of zeta1 at lambda = 0,02 » et sa colonne tau
+   D8_3 = [  # (l/dh, tau imprimé, f, zeta1 imprimé)
+       (0.2, 1.22, 0.50, 4.08), (0.4, 1.10, 0.50, 3.92), (1.0, 0.24, 0.50, 2.64),
+       (2.0, 0.02, 0.50, 2.38), (3.0, 0.00, 0.50, 2.43), (1.0, 0.24, 0.20, 31.4),
+   ]
+   print("Plaque épaisse (ThickGridPlate), l/dh, f : tau publié / modèle ; zeta1 publié / modèle")
+   for l, tau, f, publie in D8_3:
+       p = ThickGridPlate.Object()
+       p.d_hyd, p.free_area_ratio, p.l_over_dh, p.lambda_fric = 0.10, f, l, 0.02
+       Fluid_connect(p.Inlet, source().Outlet)
+       p.calculate()
+       print(f"  {l:3.1f}, {f:.2f} : {tau:4.2f} / {p.tau:+5.2f} ; {publie:6.2f} / {p.ksi_loc:6.2f}"
+             f" ({(p.ksi_loc / publie - 1) * 100:+.0f} %)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Toile (ScreenGrid), f : publié / idelchik / legacy (défaut)
+     0.10 :  82.00 /  82.17 /  81.00
+     0.20 :  17.00 /  17.04 /  16.00
+     0.40 :   3.00 /   3.03 /   2.25
+     0.50 :   1.65 /   1.65 /   1.00
+     0.60 :   0.97 /   0.96 /   0.44
+     0.80 :   0.32 /   0.32 /   0.06
+     0.90 :   0.14 /   0.14 /   0.01
+   Plaque épaisse (ThickGridPlate), l/dh, f : tau publié / modèle ; zeta1 publié / modèle
+     0.2, 0.50 : 1.22 / +0.55 ;   4.08 /   3.05 (-25 %)
+     0.4, 0.50 : 1.10 / +0.51 ;   3.92 /   3.01 (-23 %)
+     1.0, 0.50 : 0.24 / +1.06 ;   2.64 /   3.91 (+48 %)
+     2.0, 0.50 : 0.02 / +0.30 ;   2.38 /   2.82 (+18 %)
+     3.0, 0.50 : 0.00 / -0.46 ;   2.43 /   1.73 (-29 %)
+     1.0, 0.20 : 0.24 / +1.06 ;  31.40 /  46.63 (+49 %)
+
+.. list-table:: Synthèse
+   :header-rows: 1
+   :widths: 40 30 30
+
+   * - Modèle
+     - Écart à la table imprimée
+     - Verdict
+   * - ``ScreenGrid``, ``zeta_model = "idelchik"``
+     - ≤ 1 % (arrondi d'impression : 3,03 contre 3,00 à f = 0,4)
+     - **validé**
+   * - ``ScreenGrid``, ``"legacy"`` (défaut)
+     - −39 % à f = 0,5 ; −81 % à f = 0,8 ; −93 % à f = 0,9
+     - **à ne pas utiliser**
+   * - ``ThickGridPlate``
+     - −29 % à +49 % selon l/dh
+     - **faux** (τ mal calculé)
+
+**Ce que les chiffres disent.**
+
+- La forme complète d'Idel'chik (``zeta_model = "idelchik"``) retrouve la table à
+  l'arrondi près : c'est le réglage de l'exemple de cette page. Le défaut
+  ``legacy`` n'a que le terme (1/f − 1)² : il sous-estime d'autant plus que la
+  grille est ouverte (défaut déjà consigné dans ``BUGS_LIB.md``).
+- ``ThickGridPlate`` calcule τ comme un **produit** (2,4 − l̄)·φ là où la table
+  imprimée correspond à (2,4 − l̄)·10^(−φ) : son τ vaut 0,55 au lieu de 1,22 à
+  l/dh = 0,2, 1,06 au lieu de 0,24 à l/dh = 1, et devient **négatif** au-delà de
+  l/dh = 2,4. La perte de charge est fausse de −29 % à +49 % sur les points
+  comparés. Défaut consigné dans ``BUGS_LIB.md``.
+
+**Conclusion.** ``ScreenGrid`` validé en mode ``idelchik`` seulement — régler
+``zeta_model = "idelchik"``. ``ThickGridPlate`` n'est **pas** validé : lire ζ1 dans
+la table de la p. 594, ou imposer ``tau_override`` à la valeur de la colonne τ
+imprimée, tant que la bibliothèque n'est pas corrigée.
+
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Idel'chik, Diagrammes 8.6 p. 598 et 8.3 p. 594, relus
    :class: validation
 
-   **Idel'chik, diagramme 8.6 p. 634 : grille perforée**, forme complète.
+   **Source** : I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4ᵉ éd., Begell
+   House, 2008. **Montage** : ζ des modèles aux points des tables imprimées.
 
-   Source : **I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, diagramme 8.6, p. 634.
+   .. list-table::
+      :header-rows: 1
 
+      * - Cas
+        - Publié
+        - Modèle
+        - Écart
+      * - Toile, f = 0,6, ``idelchik``
+        - 0,97
+        - 0,96
+        - −1 %
+      * - Toile, f = 0,6, ``legacy``
+        - 0,97
+        - 0,44
+        - −55 %
+      * - Plaque, l/dh 1, f 0,5
+        - 2,64
+        - 3,91
+        - +48 %
+
+   **Conclusion.** ``ScreenGrid`` validé en mode ``idelchik`` ; ``ThickGridPlate``
+   faux, τ mal calculé (détail : :ref:`validation_grilles_idelchik`).

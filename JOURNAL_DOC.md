@@ -2109,3 +2109,10 @@ expliqués dans la page.
 - **Fait.** Quota INCONNU à l'ouverture (mesure illisible, JSONDecodeError) : itération menée, signalé. Diagramme 3.18 relu p. 211. Schémas 3-6 exacts ; schémas 1 et 2 décalés d'une colonne (−51 % et −87 % à h/D0 = 0,2), valeur rendue à 0,1 où l'ouvrage n'en publie pas. BUGS_LIB : nouvelle entrée.
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** F8 : `grille_plaque`.
+
+## 2026-12-08 (soir, 12) — F8 : grilles (ScreenGrid, ThickGridPlate) contre Idel'chik 8.6 et 8.3
+
+- **Unité.** `004-hydraulic/grille_plaque.rst`.
+- **Fait.** Diagrammes relus : 8.6 p. 598, 8.3 p. 594 (la bibliothèque cite les pages du PDF). ScreenGrid `idelchik` à ≤ 1 % ; `legacy` (défaut) −39 à −93 %. ThickGridPlate : τ calculé comme un produit au lieu de 10^(−φ), négatif au-delà de l/dh 2,4 ; ζ1 faux de −29 % à +49 %. BUGS_LIB : nouvelle entrée ThickGridPlate.
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** F8 : `lit_grains`.
