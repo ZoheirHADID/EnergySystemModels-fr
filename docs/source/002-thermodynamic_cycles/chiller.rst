@@ -716,6 +716,55 @@ Le refus est juste : au-dessus de 31 °C, le CO\ :sub:`2` ne se condense plus.
 Un groupe au CO\ :sub:`2` en climat chaud (refroidisseur de gaz, haute pression
 optimisée) n'est pas modélisé par ``Chiller``.
 
+.. _validation_chiller:
+
+Validation chiffrée : cycle idéal de Moran, Exemple 8.5
+-------------------------------------------------------
+
+**Résultat.** COP 9,236 pour 9,24 publié ; puissances à +0,8 % au plus.
+
+**Source** (relue) : M. J. Moran *et al.*, *Introduction to Thermal Systems
+Engineering*, Wiley, 2003, **Example 8.5, p. 211-213** : R-134a, vapeur saturée à
+0 °C à l'aspiration, liquide saturé à 26 °C en sortie de condenseur, 0,08 kg/s,
+compression isentropique. Publié : h1 = 247,23, h2s = 264,7, h3 = h4 = 85,75 kJ/kg.
+
+Montage : ``surchauff = 0``, ``subcooling = 0``, ``eta_is = 1`` et
+``Tdischarge_target`` relevé pour ne pas refroidir le compresseur.
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Chiller import Object as Chiller
+
+    # Moran et al. (2003), Example 8.5 p. 211-213 : cycle idéal à compression de vapeur,
+    # R-134a, vapeur saturée à 0 °C, liquide saturé à 26 °C, 0,08 kg/s, compression isentropique.
+    PUBLIE = {"compresseur (kW)": 0.08 * (264.7 - 247.23), "froid (kW)": 0.08 * (247.23 - 85.75), "COP": 9.24}
+
+    ch = Chiller(
+        fluid="R134a",
+        evap_params={"Ti_degC": 0, "surchauff": 0, "F": 0.08},
+        comp_params={"Tcond_degC": 26, "eta_is": 1.0, "Tdischarge_target": 150},
+        cond_params={"subcooling": 0},
+    )
+    ch.calculate_cycle()
+    modele = {"compresseur (kW)": ch.COMP.Q_comp / 1e3,
+              "froid (kW)": ch.EVAP.Q_evap / 1e3,
+              "COP": ch.EVAP.Q_evap / ch.COMP.Q_comp}
+    for k, ref in PUBLIE.items():
+        print(f"{k:18s} publié {ref:7.3f} / modèle {modele[k]:7.3f}  ({100 * (modele[k] / ref - 1):+.1f} %)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    compresseur (kW)   publié   1.398 / modèle   1.409  (+0.8 %)
+    froid (kW)         publié  12.918 / modèle  13.010  (+0.7 %)
+    COP                publié   9.240 / modèle   9.236  (-0.0 %)
+
+**Pourquoi l'écart sur les puissances.** Les tables de Moran (Table T-6) et
+CoolProp ne donnent pas la même différence d'enthalpie : 162,6 kJ/kg à
+l'évaporateur avec CoolProp contre 161,5 dans la table. Le COP, rapport de deux
+différences, n'est pas touché (−0,04 %).
+
 Pièges
 ------
 
@@ -914,10 +963,31 @@ Méthodes
 * ``ch.summary()`` — Synthèse technique du cycle
 * ``Chiller.parametric_study(...)`` — Étude paramétrique COP, EER, lift et puissance compresseur
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Moran et al. 2003, Example 8.5 p. 211-213, relu
    :class: validation
 
-   **Çengel & Boles, exemple 11-1 : cycle frigorifique idéal à vapeur.** Le COP et l'état de chaque point sont comparés au cycle résolu du manuel.
+   **Source** : Moran et al., *Introduction to Thermal Systems Engineering*, 2003.
+   **Montage** : cycle idéal R-134a, 0 °C / 26 °C, 0,08 kg/s, compression isentropique.
 
-   Source : **Çengel & Boles, *Thermodynamics: An Engineering Approach*,** exemple 11-1.
+   .. list-table::
+      :header-rows: 1
 
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - COP
+        - 9,24
+        - 9,236
+        - −0,04 %
+      * - Puissance frigorifique
+        - 12,92 kW
+        - 13,01 kW
+        - +0,7 %
+      * - Puissance compresseur
+        - 1,398 kW
+        - 1,409 kW
+        - +0,8 %
+
+   **Conclusion.** Cycle validé ; écart des puissances dû aux tables de propriétés
+   (détail : :ref:`validation_chiller`).

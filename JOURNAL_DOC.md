@@ -2249,3 +2249,10 @@ expliqués dans la page.
 - **Fait.** Section exécutée contre le classeur « Fuel Oil EN1295X rev20190718 » (6 cellules affichées, 12 au test lib, 24 tests passés) : rendements à 5·10⁻⁵, perte fumées à 2,3·10⁻⁴, rayonnement et rosée exacts. Ancien encadré (norme citée sans chiffre) remplacé.
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** `chiller`.
+
+## 2026-12-08 (nuit, 32) — F8 chapitre 002 : chiller
+
+- **Unité.** `002-thermodynamic_cycles/chiller.rst`.
+- **Fait.** L'ancien encadré citait Çengel & Boles Ex. 11-1, ouvrage **non détenu** (seul le manuel de solutions l'est) et sans chiffre. Remplacé par Moran et al. 2003, Example 8.5 p. 211-213, relu : COP 9,236 pour 9,24 ; puissances +0,7/+0,8 % (Δh CoolProp 162,6 contre 161,5 kJ/kg en Table T-6).
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** VB5 EdgedBend livré en option (lib 43f944f1) : mettre à jour la page coude ; puis la suite du chapitre 002.
