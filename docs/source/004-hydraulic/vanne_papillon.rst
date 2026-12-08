@@ -248,9 +248,82 @@ Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
 .. admonition:: Validation : l'exemple publié
    :class: validation
 
-   **Crane p. A-29, matrice n(disque, plage de DN)** ; **Idel'chik, diagramme 9.18**.
+   **Crane TP-410, p. A-29, BUTTERFLY VALVES** : matrice n(type de disque, plage de taille) — centré 45 / 35 / 25, double excentration 74 / 52 / 43, triple excentration 218 / 96 / 55 f_T ; f_T de la table de la p. A-27.
+   Le modèle en mode ``source='crane'`` contre le défaut ``legacy`` : section
+   suivante.
 
    Vérifié par ``test/Hydraulic/test_crane_valve_coefficients.py``.
 
-   Source : **Crane, Technical Paper No. 410, éd. 2009**, p. A-29, BUTTERFLY VALVES ; **I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, diagramme 9.18.
+   Source : **Crane Co., Technical Paper No. 410, éd. 2009**, p. A-27 à A-29. Idel'chik, diagramme 9.18 :
+   cité par le module, non rejoué ici.
 
+Validation chiffrée : les K de Crane TP-410
+-------------------------------------------
+
+**Ce qui est confronté.** Crane ne publie pas un exemple résolu pour chaque
+robinet : il publie un **coefficient** K = n·f_T, avec n lu sur le dessin de la
+famille et f_T (frottement en turbulence complète, acier Sch 40) lu dans la table
+de la p. A-27 (pages relues le 08/12/2026). Le modèle est évalué à 2", 4" et
+6" sur de l'eau à 20 °C à 2 m/s (Re de 1,05·10⁵ à 3,07·10⁵, turbulent), dans ses
+deux modes : ``source='crane'`` et le défaut ``source='legacy'``.
+
+.. code-block:: python
+
+   from ThermodynamicCycles.Hydraulic import crane_valves
+
+   for taille in (2.0, 4.0, 6.0):                  # pouces
+       print(taille, round(crane_valves.butterfly_zeta("centric", taille), 3))
+
+Sortie réelle :
+
+.. code-block:: text
+
+   2.0 0.855
+   4.0 0.72
+   6.0 0.675
+
+.. list-table:: Vanne papillon à disque centré (Crane p. A-29 : K = 45 f_T de 2" à 8")
+   :header-rows: 1
+   :widths: 10 8 8 14 14 10 14 14
+
+   * - Taille
+     - n (Crane)
+     - f_T (A-27)
+     - K publié = n·f_T
+     - K modèle ``source='crane'``
+     - Écart
+     - K modèle par défaut (``legacy``)
+     - Écart du défaut
+   * - 2"
+     - 45
+     - 0,019
+     - 0,855
+     - **0,855**
+     - **0**
+     - 0,450
+     - **−47 %** (×0,53)
+   * - 4"
+     - 45
+     - 0,016
+     - 0,720
+     - **0,720**
+     - **0**
+     - 0,375
+     - **−48 %** (×0,52)
+   * - 6"
+     - 45
+     - 0,015
+     - 0,675
+     - **0,675**
+     - **0**
+     - 0,350
+     - **−48 %** (×0,52)
+
+**Ce que les chiffres disent.** En mode ``crane``, le modèle rend le K publié
+**exactement** (écart nul aux trois tailles) : c'est une transcription contrôlée de
+la table, pas une corrélation ajustée. Le défaut ``legacy`` donne la moitié (×0,52) de la valeur publiée pour le disque centré, et il ne connaît pas le disque à **triple excentration**, dont Crane publie un K **4,8 fois** plus fort à 4" (218 contre 45 f_T) : le type de disque n'est pas un détail. ``source = 'crane'`` avec ``crane_disc_type`` le prend en compte.
+
+**Conclusion.** Validé contre Crane TP-410 en mode ``source='crane'`` (écart
+nul). Le **défaut** ``legacy`` n'est **pas** validé et s'écarte de la
+source dans les proportions ci-dessus ; il est conservé pour ne pas changer les
+résultats des scènes existantes (décision de la bibliothèque). Pour un calcul de projet, poser ``source = 'crane'``.

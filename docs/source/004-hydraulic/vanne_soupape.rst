@@ -214,9 +214,81 @@ Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
 .. admonition:: Validation : l'exemple publié
    :class: validation
 
-   **Crane p. A-28, K = n f_T** : n = 340 (corps droit), 55 (version coudée).
+   **Crane TP-410, p. A-28, GLOBE AND ANGLE VALVES** : K₁ = 340 f_T pour le corps droit (1er dessin), f_T de la table de la p. A-27.
+   Le modèle en mode ``source='crane'`` contre le défaut ``legacy`` : section
+   suivante.
 
    Vérifié par ``test/Hydraulic/test_crane_valve_coefficients.py``.
 
-   Source : **Crane, Technical Paper No. 410, éd. 2009**, p. A-28, GLOBE AND ANGLE VALVES.
+   Source : **Crane Co., Technical Paper No. 410, éd. 2009**, p. A-27 à A-29.
 
+Validation chiffrée : les K de Crane TP-410
+-------------------------------------------
+
+**Ce qui est confronté.** Crane ne publie pas un exemple résolu pour chaque
+robinet : il publie un **coefficient** K = n·f_T, avec n lu sur le dessin de la
+famille et f_T (frottement en turbulence complète, acier Sch 40) lu dans la table
+de la p. A-27 (pages relues le 08/12/2026). Le modèle est évalué à 2", 4" et
+6" sur de l'eau à 20 °C à 2 m/s (Re de 1,05·10⁵ à 3,07·10⁵, turbulent), dans ses
+deux modes : ``source='crane'`` et le défaut ``source='legacy'``.
+
+.. code-block:: python
+
+   from ThermodynamicCycles.Hydraulic import crane_valves
+
+   for taille in (2.0, 4.0, 6.0):                  # pouces
+       print(taille, round(crane_valves.zeta("globe_z", taille), 3))
+
+Sortie réelle :
+
+.. code-block:: text
+
+   2.0 6.46
+   4.0 5.44
+   6.0 5.1
+
+.. list-table:: Robinet à soupape droit (Crane p. A-28 : K₁ = 340 f_T)
+   :header-rows: 1
+   :widths: 10 8 8 14 14 10 14 14
+
+   * - Taille
+     - n (Crane)
+     - f_T (A-27)
+     - K publié = n·f_T
+     - K modèle ``source='crane'``
+     - Écart
+     - K modèle par défaut (``legacy``)
+     - Écart du défaut
+   * - 2"
+     - 340
+     - 0,019
+     - 6,460
+     - **6,460**
+     - **0**
+     - 3,600
+     - **−44 %** (×0,56)
+   * - 4"
+     - 340
+     - 0,016
+     - 5,440
+     - **5,440**
+     - **0**
+     - 3,000
+     - **−45 %** (×0,55)
+   * - 6"
+     - 340
+     - 0,015
+     - 5,100
+     - **5,100**
+     - **0**
+     - 2,800
+     - **−45 %** (×0,55)
+
+**Ce que les chiffres disent.** En mode ``crane``, le modèle rend le K publié
+**exactement** (écart nul aux trois tailles) : c'est une transcription contrôlée de
+la table, pas une corrélation ajustée. Le défaut ``legacy`` **sous-estime** le robinet à soupape de moitié (×0,55) : c'est l'organe le plus résistant d'un réseau, et l'erreur va dans le sens dangereux (pompe sous-dimensionnée). ``source = 'crane'`` rend la valeur publiée. La variante « angle » est reliée par le mode ``crane`` au corps en Y (55 f_T), ce qui reste à vérifier (voir les pièges de la page).
+
+**Conclusion.** Validé contre Crane TP-410 en mode ``source='crane'`` (écart
+nul). Le **défaut** ``legacy`` n'est **pas** validé et s'écarte de la
+source dans les proportions ci-dessus ; il est conservé pour ne pas changer les
+résultats des scènes existantes (décision de la bibliothèque). Pour un calcul de projet, poser ``source = 'crane'``.
