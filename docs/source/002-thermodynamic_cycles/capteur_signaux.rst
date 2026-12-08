@@ -127,6 +127,60 @@ Sortie réelle :
    density_kgm3                  1.184318
    relative_humidity_percent         None
 
+.. _validation_capteur_cengel:
+
+Validation chiffrée : masse volumique de l'air (Çengel, Table A-15)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Résultat.** Le capteur convertit les kg/s en m³/h et en Nm³/h avec la masse
+volumique de l'air publiée, à 0,09 % près.
+
+**Source** (relue) : Y. A. Çengel & A. J. Ghajar, *Heat and Mass Transfer*, 5ᵉ éd.
+SI, 2015, **Table A-15, p. 926** (air à 1 atm).
+
+.. code-block:: python
+
+   from ThermodynamicCycles.Source import Source
+   from ThermodynamicCycles.Sensor import Sensor
+
+   # Çengel & Ghajar (2015), Table A-15 p. 926 : air sec à 1 atm,
+   # masse volumique publiée en fonction de la température.
+   PUBLIE = {0: 1.292, 15: 1.225, 25: 1.184, 60: 1.059}
+
+   def capteur(T_degC):
+       s = Source.Object()
+       s.fluid, s.Pi_bar, s.Ti_degC, s.F = "air", 1.01325, T_degC, 1.0
+       s.calculate()
+       c = Sensor.Object()
+       c.Inlet = s.Outlet
+       c.measurement_type = "Débit en m3/h"
+       c.calculate()
+       return c
+
+   for T, rho in PUBLIE.items():
+       c = capteur(T)
+       print(f"{T:3d} °C : rho publié {rho:.3f} / capteur {c.density_kgm3:.4f} kg/m3, "
+             f"débit {c.volume_flow_m3h:.1f} m3/h pour 1 kg/s")
+
+   # Débit normal (0 °C, 101 325 Pa par défaut) : 1 kg/s doit valoir 3600 / 1,292 Nm3/h
+   c = capteur(25)
+   print(f"Nm3/h : publié {3600 / 1.292:.1f} / capteur {c.normal_volume_flow_Nm3h:.1f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+     0 °C : rho publié 1.292 / capteur 1.2931 kg/m3, débit 2784.1 m3/h pour 1 kg/s
+    15 °C : rho publié 1.225 / capteur 1.2255 kg/m3, débit 2937.5 m3/h pour 1 kg/s
+    25 °C : rho publié 1.184 / capteur 1.1843 kg/m3, débit 3039.7 m3/h pour 1 kg/s
+    60 °C : rho publié 1.059 / capteur 1.0596 kg/m3, débit 3397.4 m3/h pour 1 kg/s
+   Nm3/h : publié 2786.4 / capteur 2784.1
+
+**Limite.** Le capteur ne mesure rien par lui-même : il lit l'état du port. Sa
+justesse est celle des propriétés du fluide (CoolProp) et des conditions normales
+choisies (0 °C et 101 325 Pa par défaut ; 15 °C pour les conditions dites
+« standard » du gaz naturel).
+
 Signals
 -------
 
@@ -550,10 +604,32 @@ Voir aussi
 - :doc:`../013-simulation-temporelle/signaux_operations` — générateurs de
   consignes, opérations et afficheur.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Çengel & Ghajar, Table A-15 p. 926, relue
    :class: validation
 
-   **Capteur et signaux** : la mesure est comparée à la valeur du port (grandeur / unité), sans corrélation propre.
+   **Source** : Çengel & Ghajar, *Heat and Mass Transfer*, 5ᵉ éd. SI (2015), Table A-15.
+   **Montage** : ``Sensor`` sur une source d'air à 1 atm, 1 kg/s ; masse volumique
+   et débits volumiques comparés à la table.
 
-   Source : **Modèle de signal de la bibliothèque** (grandeur, unité) ; aucune corrélation publique.
+   .. list-table::
+      :header-rows: 1
 
+      * - Grandeur
+        - Publié
+        - Capteur
+        - Écart
+      * - ρ à 0 °C
+        - 1,292 kg/m³
+        - 1,2931 kg/m³
+        - +0,09 %
+      * - ρ à 25 °C
+        - 1,184 kg/m³
+        - 1,1843 kg/m³
+        - +0,03 %
+      * - Débit normal de 1 kg/s
+        - 2 786,4 Nm³/h
+        - 2 784,1 Nm³/h
+        - −0,08 %
+
+   **Conclusion.** ``Sensor`` validé. ``Signals`` et ``PIDController`` ne portent pas
+   de valeur physique publiée (détail : :ref:`validation_capteur_cengel`).

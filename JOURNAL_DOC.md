@@ -2207,3 +2207,10 @@ expliqués dans la page.
 - **Fait.** Aucun cas publié (la « source » était le modèle Modelica traduit ; Duffie & Beckman non détenu). Deux contrôles sans source : volume mélangé au repos et conservation à U = 0. Défaut trouvé : conductance d'interface différente des deux côtés (λS/0,4 contre λS/0,15) → +1,85 kWh en 48 h. Consigne `lamda = 0` au repos. Inversion non mélangée signalée. BUGS_LIB + demande loop lib.
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** `capteur_signaux`, puis chaudières.
+
+## 2026-12-08 (nuit, 26) — F8 chapitre 002 : capteur
+
+- **Unité.** `002-thermodynamic_cycles/capteur_signaux.rst`.
+- **Fait.** Çengel & Ghajar Table A-15 p. 926 relue. `Sensor` : ρ de l'air à 0/15/25/60 °C et Nm³/h à ≤ 0,09 %. Ancien encadré (« aucune corrélation publique ») remplacé. Signals / PIDController sans cas publié (Åström & Hägglund au registre : piste pour plus tard).
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** `chaudiere_biomasse`.
