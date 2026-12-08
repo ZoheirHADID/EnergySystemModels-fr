@@ -223,23 +223,46 @@ total ne pourrait pas tomber juste.
 
 .. warning::
 
-   **Ce que la voie historique coûtait.** Avec ``correlation='legacy'``, le même
-   cube rend **30 394 W**, soit **46,7 fois** la valeur publiée. La cause est
-   connue : les quatre faces verticales d'une enceinte ordinaire travaillent sous
-   Ra = 10⁹, la branche où la corrélation élève au carré une forme laminaire qui ne
-   l'est pas.
+   **Pour une boîte de moins d'un mètre de haut, écrire** ``correlation='cengel'``.
 
-   Le contrôle qui aurait suffi ne demandait **aucune source savante** : sur ce
-   cube, la voie historique donne un coefficient apparent de **217 W/m²·K**, quand
-   la Table 1-5 p. 26 plafonne la convection libre des **gaz** à **25** — neuf fois
-   moins, dans le domaine de la convection forcée de liquides.
+   Le réglage par défaut, ``correlation='legacy'``, surestime beaucoup les pertes
+   des petites boîtes :
 
-   Et l'écart **disparaît avec la taille** : passé un mètre, les faces verticales
-   franchissent Ra = 10⁹ et la voie historique bascule sur la bonne équation. Elle
-   est donc fausse sur les **petites** enceintes et juste sur les grandes —
-   l'inverse de ce qu'on chercherait, et probablement pourquoi personne ne l'avait
-   vu.
+   .. list-table::
+      :header-rows: 1
+      :widths: 40 20 20 20
 
+      * - Boîte (toutes faces à 35 K au-dessus de l'air)
+        - ``legacy`` (défaut)
+        - ``cengel``
+        - Rapport
+      * - cube de 0,3 m
+        - 3 039 W
+        - 206 W
+        - × 15
+      * - cube de 0,6 m
+        - 16 816 W
+        - 790 W
+        - × 21
+
+   Sur le cube de l'exemple 9-2 ci-dessus (90 °C dans l'air à 30 °C), ``legacy``
+   donne 30 394 W au lieu des 652 W publiés, soit 47 fois trop.
+
+   **Pourquoi.** La formule ``legacy`` est fausse pour une face verticale de moins
+   d'un mètre environ (Ra < 10⁹). Au-delà, elle redevient juste : l'exemple en tête
+   de page (faces de 1,5 m de haut) n'est donc pas touché.
+
+   **Comment le voir sans calcul.** Ramené à la surface, le résultat ``legacy``
+   correspond à un coefficient d'échange de 217 W/m²·K (cube de 0,6 m, 35 K,
+   rayonnement exclu). Or la convection naturelle dans l'air ne dépasse pas
+   25 W/m²·K (Çengel, Table 1-5 p. 26). ``cengel`` donne 4,65 W/m²·K.
+
+   **Limite de** ``'cengel'`` : il refuse une face du dessus trop grande
+   (Ra > 1,2·10⁷, hors du domaine de son éq. 9-22), par exemple le dessus de
+   0,6 × 0,8 m à 60 °C de l'exemple en tête de page. Dans ce cas, ``legacy``
+   reste utilisable : juste sur les faces verticales de plus d'un mètre et sur le
+   dessus, il surestime le dessous d'un facteur 1,9 (mesuré sur le cube de
+   l'exemple 9-2).
 
    Vérifié par ``test/HeatTransfer/test_corps_parallelepipedique_cengel.py``.
 

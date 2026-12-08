@@ -2130,3 +2130,10 @@ expliqués dans la page.
 - **Fait.** L'encadré citait l'exemple 7-29 sans le rejouer. Example 7-12 p. 7-7 relu ; option `orifice_type = "crane"` (Cd de l'abaque A-21) rejouée par un Source : K 4,336 / 7,136 / 5,838 pour 4,34 / 7,14 / 5,84 (≤ 0,10 %). Défaut `thin` −87 % (contraction seule, documenté par la bibliothèque). Option `crane` présentée dans la page.
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** F8 : `reduction_section`.
+
+## 2026-12-08 (soir, 15) — Avertissement « voie historique » de corps_parallelepipedique réécrit
+
+- **Unité.** `001-heat_transfer/corps_parallelepipedique.rst`.
+- **Fait.** Remarque de Zoheir : texte incompréhensible, « trop de blabla littéraire ». Réécrit en consigne directe : écrire `correlation='cengel'` sous 1 m de haut ; table mesurée legacy / cengel (cube 0,3 m : 3 039 / 206 W ; 0,6 m : 16 816 / 790 W) ; pourquoi (Ra < 10⁹) ; contrôle d'ordre de grandeur ; limite de `cengel` (dessus Ra > 1,2·10⁷ refusé, l'exemple de tête de page le déclenche). Erreur corrigée : les 217 W/m²·K venaient d'un autre montage que « le même cube ».
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** Même style direct dans les autres encadrés ; F8 `reduction_section`.
