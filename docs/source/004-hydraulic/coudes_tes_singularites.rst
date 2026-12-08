@@ -217,6 +217,11 @@ Ce qu'on personnalise
      - Angle de déviation (voir :ref:`angle_deviation_coude`) ;
        ``math.radians(45)`` pour un coude à 45°
      - 0 à π (180°)
+   * - ``zeta_model`` (``'historique'``)
+     - ``'idelchik_6_7'`` applique le facteur A d'Idel'chik (Diagramme 6.7) :
+       ζ ×1,20 de 90° à 180°, ×1,87 à 45°. L'exemple passe de 521 à 625 Pa.
+       Le défaut omet A (voir :ref:`validation_coudes_idelchik`)
+     - ``'idelchik_6_7'`` pour un chiffrage de projet
    * - ``apply_handbook_corrections`` (``False``)
      - Active un multiplicateur sur ``ksi_loc`` : ×1,1 si Re > 4·10⁴ (rugosité),
        et ×1,05 si ``handbook_aspect_ratio`` sort de 0,6 – 1,7
@@ -693,11 +698,13 @@ les abscisses R₀/D₀). Les tables publiées sont recopiées dans le bloc.
        return c
 
    print("Coude vif (EdgedBend), Diagramme 6.7")
-   print(" angle  zeta publié = A·zeta_loc   modèle   écart")
+   print(" angle  zeta publié = A·zeta_loc   défaut (écart)     idelchik_6_7 (écart)")
    for a in ZETA_LOC:
        z_pub = A_PUB[a] * ZETA_LOC[a]
        z = coude(EdgedBend, a).ksi_loc
-       print(f"  {a:3d}°   {A_PUB[a]:.2f} × {ZETA_LOC[a]:.2f} = {z_pub:.3f}   {z:.3f}   {(z / z_pub - 1) * 100:+5.1f} %")
+       z67 = coude(EdgedBend, a, zeta_model="idelchik_6_7").ksi_loc
+       print(f"  {a:3d}°   {A_PUB[a]:.2f} × {ZETA_LOC[a]:.2f} = {z_pub:.3f}   {z:.3f} ({(z / z_pub - 1) * 100:+5.1f} %)"
+             f"   {z67:.3f} ({(z67 / z_pub - 1) * 100:+5.1f} %)")
 
    print()
    print("Coude cintré R0 = 1,0 D (CurvedBend), Diagramme 6.1 : A1 publié / A1 modèle")
@@ -711,17 +718,17 @@ Sortie réelle :
 .. code-block:: text
 
    Coude vif (EdgedBend), Diagramme 6.7
-    angle  zeta publié = A·zeta_loc   modèle   écart
-      20°   2.50 × 0.05 = 0.125   0.031   -75.6 %
-      30°   2.22 × 0.07 = 0.155   0.073   -53.1 %
-      45°   1.87 × 0.17 = 0.318   0.183   -42.4 %
-      60°   1.50 × 0.37 = 0.555   0.366   -34.1 %
-      75°   1.28 × 0.63 = 0.806   0.634   -21.4 %
-      90°   1.20 × 0.99 = 1.188   0.988   -16.9 %
-     110°   1.20 × 1.56 = 1.872   1.560   -16.6 %
-     130°   1.20 × 2.16 = 2.592   2.163   -16.5 %
-     150°   1.20 × 2.67 = 3.204   2.671   -16.6 %
-     180°   1.20 × 3.00 = 3.600   3.000   -16.7 %
+    angle  zeta publié = A·zeta_loc   défaut (écart)     idelchik_6_7 (écart)
+      20°   2.50 × 0.05 = 0.125   0.031 (-75.6 %)   0.076 (-39.0 %)
+      30°   2.22 × 0.07 = 0.155   0.073 (-53.1 %)   0.162 ( +4.1 %)
+      45°   1.87 × 0.17 = 0.318   0.183 (-42.4 %)   0.342 ( +7.7 %)
+      60°   1.50 × 0.37 = 0.555   0.366 (-34.1 %)   0.548 ( -1.2 %)
+      75°   1.28 × 0.63 = 0.806   0.634 (-21.4 %)   0.811 ( +0.6 %)
+      90°   1.20 × 0.99 = 1.188   0.988 (-16.9 %)   1.185 ( -0.3 %)
+     110°   1.20 × 1.56 = 1.872   1.560 (-16.6 %)   1.873 ( +0.0 %)
+     130°   1.20 × 2.16 = 2.592   2.163 (-16.5 %)   2.596 ( +0.2 %)
+     150°   1.20 × 2.67 = 3.204   2.671 (-16.6 %)   3.205 ( +0.0 %)
+     180°   1.20 × 3.00 = 3.600   3.000 (-16.7 %)   3.600 ( +0.0 %)
 
    Coude cintré R0 = 1,0 D (CurvedBend), Diagramme 6.1 : A1 publié / A1 modèle
       20°   0.31   0.308    -0.7 %   zeta_loc 0.0646 = A1·B1 (0.0646), B1 0.210, Re 3.81e+05
@@ -742,23 +749,23 @@ Sortie réelle :
    * - Angle
      - ζ publié (A·ζ_loc, p. 433)
      - ζ_loc publié seul
-     - ζ modèle
+     - ζ modèle, défaut / ``idelchik_6_7``
      - Écart au ζ publié
    * - 90°
      - 1,20 × 0,99 = 1,188
      - 0,99
-     - **0,988**
-     - **−16,9 %**
+     - 0,988 / **1,185**
+     - −16,9 % / **−0,3 %**
    * - 45°
      - 1,87 × 0,17 = 0,318
      - 0,17
-     - **0,183**
-     - **−42,4 %**
+     - 0,183 / **0,342**
+     - −42,4 % / **+7,7 %**
    * - 20°
      - 2,50 × 0,05 = 0,125
      - 0,05
-     - **0,031**
-     - **−75,6 %**
+     - 0,031 / **0,076**
+     - −75,6 % / **−39 %**
 
 **Ce que les chiffres disent.**
 
@@ -767,20 +774,22 @@ Sortie réelle :
   écart notable, **+6,1 % à 45°** (0,636 contre 0,60), vient de la source
   elle-même : la formule « tentative » 0,9 sin δ, que le modèle applique comme
   Idel'chik l'écrit, ne passe pas par le point imprimé de la table.
-- **Coude vif : le facteur A manque.** Le modèle rend ζ_loc, pas ζ = A·ζ_loc. À
-  partir de 90°, A vaut 1,20 : le modèle sous-estime la perte de **17 %**. En
-  dessous, A croît (1,87 à 45°, 2,50 à 20°) et l'écart aussi : **−42 % à 45°**.
-  À 20°, la forme approchée de ζ_loc s'écarte en plus de sa propre table (0,031
-  contre 0,05), d'où −76 %. C'est l'explication de l'anomalie relevée plus haut :
-  multiplié par A = 1,87, le coude vif DN50 à 45° du tableau plus haut coûterait
-  96,6 × 1,87 ≈ 181 Pa au lieu de 96,6, au-dessus du coude cintré (104,8 Pa).
-  Le défaut est consigné dans ``BUGS_LIB.md`` ; la bibliothèque n'est pas corrigée
-  ici.
+- **Coude vif, défaut** (``zeta_model = "historique"``) : le facteur A manque.
+  −17 % de 90° à 180° (A = 1,20), −42 % à 45°, −76 % à 20°. Le défaut est figé
+  par la baseline de la bibliothèque ; le basculer est un arbitrage en attente.
+- **Coude vif, option** ``zeta_model = "idelchik_6_7"`` (bibliothèque 43f944f1) :
+  ζ = C₁·A·ζ_loc, A lu dans la table. Exact à 0,3 % de 60° à 180°. Sous 60°,
+  l'option garde la **forme approchée** de ζ_loc, qui s'écarte de la table
+  imprimée : +7,7 % à 45° (0,183 contre 0,17), −39 % à 20° (0,031 contre 0,05).
+  Écart signalé à la bibliothèque.
+- Le coude vif DN50 à 45° du tableau plus haut coûte 96,6 Pa par défaut ; avec
+  le facteur A (×1,87) il dépasse le coude cintré (104,8 Pa) : c'est l'ordre
+  attendu.
 
 **Conclusion.** CurvedBend reproduit le Diagramme 6.1 (écart ≤ 0,7 %, +6 % à 45°
-hérité de la formule publiée). EdgedBend **sous-estime** la perte d'un coude vif
-de 17 % à 90° et au-delà, et davantage aux petits angles : pour chiffrer une perte
-de projet, multiplier ``ksi_loc`` par le facteur A de la p. 433 (1,20 dès 90°).
+hérité de la formule publiée). Pour un coude vif, régler
+``zeta_model = "idelchik_6_7"`` : exact de 60° à 180°. Sous 60°, lire ζ_loc dans
+la table de la p. 433 et le multiplier par A.
 
 Pour aller plus loin
 ~~~~~~~~~~~~~~~~~~~~
@@ -812,16 +821,17 @@ Pour aller plus loin
         - 1,00 / 0,60
         - 1,000 / 0,636
         - 0 / +6,1 %
-      * - ζ du coude vif à 90°
+      * - ζ du coude vif à 90°, défaut / ``idelchik_6_7``
         - 1,188
-        - 0,988
-        - −16,9 %
-      * - ζ du coude vif à 45°
+        - 0,988 / 1,185
+        - −16,9 % / −0,3 %
+      * - ζ du coude vif à 45°, défaut / ``idelchik_6_7``
         - 0,318
-        - 0,183
-        - −42,4 %
+        - 0,183 / 0,342
+        - −42,4 % / +7,7 %
 
-   **Conclusion.** Le coude cintré est validé ; le coude vif omet le facteur A de
-   la p. 433 et sous-estime sa perte (détail : :ref:`validation_coudes_idelchik`).
+   **Conclusion.** Le coude cintré est validé ; le coude vif est validé de 60° à
+   180° avec ``zeta_model = "idelchik_6_7"``, son défaut omet le facteur A
+   (détail : :ref:`validation_coudes_idelchik`).
    Les pièces de gaine ASHRAE sont vérifiées par
    ``test/Hydraulic/test_element_singularite_ashrae.py`` (ASHRAE 2001 ch. 34, CD3-1).

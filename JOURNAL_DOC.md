@@ -2256,3 +2256,10 @@ expliqués dans la page.
 - **Fait.** L'ancien encadré citait Çengel & Boles Ex. 11-1, ouvrage **non détenu** (seul le manuel de solutions l'est) et sans chiffre. Remplacé par Moran et al. 2003, Example 8.5 p. 211-213, relu : COP 9,236 pour 9,24 ; puissances +0,7/+0,8 % (Δh CoolProp 162,6 contre 161,5 kJ/kg en Table T-6).
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** VB5 EdgedBend livré en option (lib 43f944f1) : mettre à jour la page coude ; puis la suite du chapitre 002.
+
+## 2026-12-09 (nuit, 33) — coudes après l'option EdgedBend `idelchik_6_7` (lib 43f944f1)
+
+- **Unité.** `004-hydraulic/coudes_tes_singularites.rst`.
+- **Fait.** Validation réexécutée avec une colonne `idelchik_6_7` : exacte à 0,3 % de 60° à 180° ; sous 60°, l'option garde la forme approchée de ζ_loc (+7,7 % à 45°, −39 % à 20°), signalé à la lib (sprint, demande du 09/12). `zeta_model` ajouté à la table des paramètres (exemple 521 → 625 Pa). Synthèse, conclusion, encadré refaits ; défaut `historique` décrit comme en attente d'arbitrage. BUGS_LIB mis à jour.
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** `005-aeraulic/coude_aeraulique.rst` (même option, `model='idelchik_6_7'`), puis chapitre 002.
