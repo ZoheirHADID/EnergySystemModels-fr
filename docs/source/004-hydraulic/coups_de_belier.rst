@@ -183,12 +183,133 @@ Sortie réelle :
 * **Ajoutez la pression de service** : la surpression s'ajoute à la pression
   statique en régime permanent pour vérifier la tenue (PN) de la conduite.
 
+.. _validation_coups_de_belier_frelin:
+
+Validation chiffrée : l'exemple résolu de Frelin
+------------------------------------------------
+
+**Source.** M. Frelin, « Coups de bélier », *Techniques de l'Ingénieur*, traité
+Génie mécanique, **BM 4 176**, 2002 : énoncé au §4.5 p. 12-13, solution exacte par
+la méthode des caractéristiques sans frottement, **tableau 7 p. 25**. C'est la
+source primaire du module (``transient.py``), relue par la bibliothèque le
+24/09/2026. Les valeurs ci-dessous sont celles que le test de la bibliothèque
+(``test/Hydraulic/test_coup_de_belier.py``) transcrit de ce tableau ; le PDF n'a pas
+été retrouvé dans la bibliothèque lors de la rédaction de cette page, la
+transcription n'a donc pas été relue une seconde fois ici.
+
+**Énoncé.** Conduite d'alimentation de 600 m, D = 0,5 m, célérité 1 200 m/s, charge
+153 m au réservoir ; la vanne aval se ferme en 2,1 s selon ξ = 635 q²/(1 − t/T)².
+Les anciennes références de cette page (Allievi, Joukowsky, Wylie & Streeter)
+n'étaient pas rejouées : elles sont remplacées par cet exemple.
+
+.. code-block:: python
+
+   import math
+   from ThermodynamicCycles.Hydraulic.transient import (
+       TransientNetwork, linear_closure, joukowsky_head)
+
+   # Frelin, BM 4 176 (2002), §4.5 p. 12 : conduite 600 m, D 0,5 m, c 1 200 m/s,
+   # charge 153 m, vanne fermée en 2,1 s selon xi = 635 q²/(1 - t/T)², sans frottement
+   net = TransientNetwork(fluid="water", T_K=293.15)
+   net.add_node("R", head=153.0)          # réservoir
+   net.add_node("V")                      # vanne
+   net.add_node("ATM", head=0.0)          # rejet à l'atmosphère
+   net.add_pipe("conduite", "R", "V", L=600.0, D=0.5, c=1200.0, friction_factor=0.0)
+   net.add_valve("vanne", "V", "ATM", linear_closure(635.0, 2.1))
+   dt = 0.025
+   r = net.run(5.0, dt=dt)
+
+   # Tableau 7 p. 25 : hauteur (m) et débit (m³/s) à la vanne
+   TABLEAU_7 = [(0.5, 195.46, 0.423), (1.0, 252.87, 0.331), (1.5, 259.99, 0.183),
+                (2.0, 240.79, 0.029), (2.5, 159.90, 0.0), (3.0, 83.48, 0.0),
+                (4.0, 222.52, 0.0)]
+   print("  t (s)   H publié   H modèle   écart (m)   q publié   q modèle")
+   for t, h, q in TABLEAU_7:
+       k = round(t / dt)
+       H, Q = r.node_heads["V"][k], r.valve_flows["vanne"][k]
+       print(f"  {t:4.1f}   {h:8.2f}   {H:8.2f}   {H - h:+8.2f}    {q:7.3f}    {Q:7.3f}")
+
+   A = math.pi * 0.5**2 / 4
+   print(f"Surpression max. (loi progressive) : {r.max_head('V') - 153:.1f} m")
+   print(f"Joukowsky, fermeture instantanée : {joukowsky_head(1200.0, math.sqrt(153/635)/A):.1f} m")
+
+Sortie réelle :
+
+.. code-block:: text
+
+     t (s)   H publié   H modèle   écart (m)   q publié   q modèle
+      0.5     195.46     195.47      +0.01      0.423      0.423
+      1.0     252.87     252.90      +0.03      0.331      0.331
+      1.5     259.99     260.03      +0.04      0.183      0.183
+      2.0     240.79     240.84      +0.05      0.029      0.029
+      2.5     159.90     159.91      +0.01      0.000      0.000
+      3.0      83.48      83.44      -0.04      0.000      0.000
+      4.0     222.52     222.56      +0.04      0.000      0.000
+   Surpression max. (loi progressive) : 107.2 m
+   Joukowsky, fermeture instantanée : 305.9 m
+
+.. list-table:: Synthèse
+   :header-rows: 1
+   :widths: 46 18 18 18
+
+   * - Grandeur
+     - Publié
+     - Modèle
+     - Écart
+   * - Hauteur à la vanne, 7 dates du tableau 7
+     - 83,48 à 259,99 m
+     - 83,44 à 260,03 m
+     - **≤ 0,05 m**
+   * - Débit à la vanne
+     - 0,423 à 0 m³/s
+     - identique au millième
+     - **0**
+   * - Surpression de Joukowsky (fermeture instantanée, p. 13)
+     - 306 m
+     - 305,9 m
+     - **−0,03 %**
+
+**Ce que les chiffres disent.**
+
+- La méthode des caractéristiques du module retrouve la solution exacte à
+  **5 cm près** sur 250 m de hauteur, soit moins de 0,02 %. Frelin arrondit g à
+  9,81 et ses coefficients à quatre chiffres : l'écart est de cet ordre.
+- La fermeture progressive en 2,1 s limite la surpression à **107 m**, contre
+  306 m pour une fermeture instantanée : c'est la conclusion chiffrée de l'exemple.
+- Le frottement est nul dans cet exemple ; la loi avec perte de Darcy
+  (éq. 90-91) n'est pas confrontée à un cas publié.
+
+**Conclusion.** Validé sur l'exemple résolu de Frelin (tableau 7), écart maximal
+0,05 m sur la hauteur et nul sur le débit, sans frottement.
+
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Frelin, BM 4 176, tableau 7 p. 25
    :class: validation
 
-   **Allievi / Joukowsky** pour la surpression en coup brutal (éq. 13 et 40 : célérité dans une conduite mince déformable).
+   **Source** : M. Frelin, « Coups de bélier », *Techniques de l'Ingénieur* BM 4 176,
+   2002, §4.5 p. 12-13 et tableau 7 p. 25. **Montage** : conduite de 600 m, vanne
+   fermée en 2,1 s, méthode des caractéristiques sans frottement.
 
-   Source : **Allievi (1913) ; Joukowsky (1898)** ; **Wylie & Streeter, *Fluid Transients in Systems* (1993)**.
+   .. list-table::
+      :header-rows: 1
 
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - H vanne à 1,5 s
+        - 259,99 m
+        - 260,03 m
+        - +0,04 m
+      * - H vanne à 3,0 s
+        - 83,48 m
+        - 83,44 m
+        - −0,04 m
+      * - Joukowsky instantané
+        - 306 m
+        - 305,9 m
+        - −0,03 %
+
+   **Conclusion.** Validé, écart ≤ 0,05 m sur la hauteur (détail :
+   :ref:`validation_coups_de_belier_frelin`).

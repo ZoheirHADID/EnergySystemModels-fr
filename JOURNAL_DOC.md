@@ -2088,3 +2088,10 @@ expliqués dans la page.
 - **Banc.** Pages de scènes inchangées (texte identique), aucun recul.
 - **Build.** 0 warning.
 - **Suivant.** F8 : `coups_de_belier`.
+
+## 2026-12-08 (soir, 9) — F8 : coups de bélier contre Frelin BM 4 176
+
+- **Unité.** `004-hydraulic/coups_de_belier.rst`.
+- **Fait.** L'encadré citait Allievi / Joukowsky / Wylie & Streeter sans rien rejouer ; la source réelle du module est Frelin (TI BM 4 176, 2002). Exemple résolu rejoué (§4.5, tableau 7 p. 25) : hauteur à la vanne à ≤ 0,05 m, débit identique, Joukowsky 305,9 m pour 306. Valeurs prises de la transcription du test de la bibliothèque : PDF non retrouvé dans la bibliothèque (index SQLite muet), dit dans la page.
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** F8 : `elargissement_section`. À faire : retrouver le PDF de Frelin pour relire le tableau 7.
