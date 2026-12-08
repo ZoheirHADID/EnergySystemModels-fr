@@ -281,10 +281,93 @@ Pour aller plus loin
 .. admonition:: Validation : l'exemple publié
    :class: validation
 
-   **Hadid (2012), section 6 du chapitre 2 : modèle validé sur 60 essais de maquettes M01-M04** (Briggs-Young recalée, ±8 % ; fonction de Lewis, ±15 % ; Vampola pour la perte de charge).
+   **Hadid (2012), section 6 du chapitre 2 : modèle validé sur 60 essais de maquettes
+   M01-M04** (Briggs-Young recalée, ±8 % ; fonction de Lewis, ±15 % ; Vampola pour
+   la perte de charge), plus une **trajectoire de givrage figée** sur une heure.
 
    Vérifié par ``test/ThermodynamicCycles/test_CroissanceDuGivre.py``.
 
    Source : **M. Hadid, *Gazéification du GNL par cycle de Brayton associé à une
    boucle caloportrice et une pompe à chaleur*, thèse de doctorat, MINES
-   ParisTech, 2012** (HAL `tel-01674498`), ch.2 §6, éq. 2.90 à 2.92.
+   ParisTech, 2012** (HAL `tel-01674498`), ch. 2 §6, éq. 2.90 à 2.92.
+
+Une heure de givrage, quatre grandeurs
+---------------------------------------
+
+**Le cas**, porté du Modelica `Croissance_Du_Givre` : une **ailette à −25 °C**
+(248 K) dans de l'air à **13 °C** (286 K) et **3,9 g/kg** d'humidité absolue, à
+**2,12 m/s**. La couche de givre est discrétisée en **10 nœuds**, intégrée en Euler
+explicite à **60 s** sur **une heure**.
+
+Le modèle couple deux objets à chaque pas : `Air` calcule les flux sensible et
+latent, `Frost` fait croître la couche, puis la température de surface revient à
+l'air — **couplage décalé d'un pas**.
+
+.. list-table:: Trajectoire de givrage sur une heure
+   :header-rows: 1
+   :widths: 30 18 22 16 14
+
+   * - Grandeur
+     - Départ
+     - Après 1 h
+     - Attendu
+     - Écart
+   * - Épaisseur δ_f
+     - 0,100 mm
+     - **1,381849 mm**
+     - 1,381849
+     - **< 10⁻⁵**
+   * - Masse volumique ρ_f
+     - 25,0 kg/m³
+     - **71,439741 kg/m³**
+     - 71,439741
+     - **< 10⁻⁵**
+   * - Givre déposé
+     - 0
+     - **14,8008 g**
+     - 14,801
+     - **< 10⁻⁵**
+   * - Température de surface
+     - —
+     - **−19,72 °C**
+     - −19,72
+     - **< 5 × 10⁻⁵ K**
+
+**Ce que la trajectoire raconte.** L'épaisseur est **multipliée par 13,8** en une
+heure, et la masse volumique **par 2,86**. Le givre fraîchement déposé est **poreux**
+(25 kg/m³ au départ, proche de la neige fraîche) et se **densifie** au contact de la
+couche existante. Une paroi à −25 °C dans de l'air à 13 °C et 42 % d'HR givre donc
+**1,4 mm par heure** — l'ordre de grandeur qui impose un dégivrage cyclique sur un
+évaporateur.
+
+**La température de surface remonte à −19,72 °C**, soit **5,3 K** au-dessus de la
+paroi. C'est le givre qui isole : il ajoute une résistance thermique, et c'est cette
+résistance qui fait **décroître** le flux et donc la vitesse de croissance avec le
+temps. Le procédé est auto-limitant, mais pas assez pour se stabiliser : il faut
+dégivrer.
+
+**Conclusion.** Le modèle de croissance du givre reproduit **quatre grandeurs** de
+la trajectoire — épaisseur, masse volumique, masse déposée et température de
+surface — à mieux que **10⁻⁵ en relatif**. Le point important est que ce n'est pas
+un point isolé mais une **intégration sur 60 pas** : une erreur de 0,1 % par pas
+dériverait d'un facteur visible au bout d'une heure.
+
+.. warning::
+
+   **Deux paramètres sont strictement morts, et le bilan ne se ferme pas.** Détecté
+   en écrivant ce test, et écrit ici pour que personne ne s'y fie :
+
+   * **``k_par``** (paramètre de Mu, Le Gall) : le second terme de la résistance à
+     la diffusion est multiplié par un ``F`` codé **en dur à 0,0**. ``k_par`` peut
+     valoir 0, 10 ou 1 000 — ``Mu``, ``δ_f`` et la masse déposée sont identiques
+     **au bit près**. Le paramètre est exposé et n'agit pas.
+   * **``rho_ff()``** (corrélation Hayashi 1977, dans ``correlations.py``) n'est
+     **appelée nulle part** : la masse volumique est **intégrée**, jamais corrélée.
+     C'est un choix défendable, mais la fonction laisse croire le contraire.
+
+   Le bilan d'énergie ``Q_fin ≈ Q_sens + Q_lat`` ne se ferme pas non plus : l'écart
+   **croît avec le temps**, de +0,50 % à 1 min à **+2,22 % à 60 min**. Ce n'est pas
+   la discrétisation — passer à 40 nœuds ne le réduit pas, il le **stabilise**. La
+   cause est dans le couplage décalé d'un pas, et elle est déclarée plutôt que
+   masquée.
+
