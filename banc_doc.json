@@ -45,9 +45,9 @@
    "recul": null
   },
   "docs/source/001-heat_transfer/pipe_insulation_analysis.rst": {
-   "blocs": 2,
-   "empreinte": "0ef7ac6ea008f47d",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 3,
+   "empreinte": "67c7523a01443a90",
+   "mesure": "2026-12-08T21:28",
    "figures": [
     "../images/schema_tuyauterie_isolee.svg"
    ],

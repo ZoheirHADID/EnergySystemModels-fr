@@ -2179,3 +2179,10 @@ expliqués dans la page.
 - **Fait.** Encadré au format commun (Çengel 9-2 : 650,9 W pour 652,2 W avec `cengel`, × 47 avec `legacy`), montage précisé (`correlation='cengel'`, propriétés de l'exemple, e = 0), paragraphes « Ce que le tableau fait apparaître » et « Conclusion » réécrits en style direct. Test de la lib relancé : 10 passés. `composite_wall_heat_transfer` sauté : VB1 (lame d'air) en cours côté lib.
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** `pipe_insulation_analysis` (Çengel 9-1), puis `reseau_thermique`.
+
+## 2026-12-08 (nuit, 22) — F8 chapitre 001 : isolation des tuyauteries
+
+- **Unité.** `001-heat_transfer/pipe_insulation_analysis.rst`.
+- **Fait.** Section de validation exécutée (Çengel 9-1 : Nu 17,39, Q 442,4 W pour 442). Ce que le cas ne couvre pas, dit avec chiffres du test lib : air à T_amb, h −15 % à 200 °C, −76 % à 300 °C ; consigne pour tuyau nu chaud. BUGS_LIB + demande loop lib.
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** `reseau_thermique`, puis chapitre 002.

@@ -1305,3 +1305,10 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Bibliothèque** : aucune fiche STAP/STAM dans `A:\OneDrive\Bibliographie` (recherche complète du 08/12).
 - **Doc** : `004-hydraulic/regulateur_dp.rst` déclare la validation non faite et conseille `kv_max` relevé sur la fiche.
 - **Transmis** à loop-energysystemmodels (sprint/demande-loop-doc-fr-corrections-2026-12-08.md).
+
+### `HeatTransfer.PipeInsulationAnalysis` — propriétés de l'air à T_amb, h faux au-delà de 120 °C (08/12/2026)
+
+- **Source relue** : Çengel & Ghajar 2015, exemple 9-1 p. 545 (propriétés à T_film).
+- **Constat** (documenté dans `test/HeatTransfer/test_conduite_calorifugee_cengel.py`, non corrigé) : β = 0,0034 en dur, µ/k/Cp à T_amb, ρ humide à l'HR de la pièce évaluée à T_film. h : −0,2 % à 70 °C, −15 % à 200 °C, −76 % à 300 °C. Dittus-Boelter intérieur avec n = 0,4 pour un fluide refroidi (0,3) et bascule à Re 2 300.
+- **Doc** : `001-heat_transfer/pipe_insulation_analysis.rst` § validation_conduite_cengel_9_1 (consigne : tuyau nu chaud à recalculer).
+- **Transmis** à loop-energysystemmodels.

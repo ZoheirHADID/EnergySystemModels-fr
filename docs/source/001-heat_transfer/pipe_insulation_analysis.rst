@@ -221,16 +221,97 @@ Le modèle détermine automatiquement :
 - Les coefficients de transfert thermique appropriés
 - La température de surface par itération (équilibre thermique)
 
-.. admonition:: Validation : l'exemple publié
+.. _validation_conduite_cengel_9_1:
+
+Validation chiffrée : Çengel & Ghajar, exemple 9-1
+--------------------------------------------------
+
+**Résultat.** La corrélation de convection extérieure du module retrouve
+l'exemple 9-1 à 0,1 % près (Nu 17,39, Q 442 W), quand on lui donne les propriétés
+de l'air de l'énoncé.
+
+**Source** (relue) : Y. A. Çengel & A. J. Ghajar, *Heat and Mass Transfer*, 5ᵉ éd.
+SI, McGraw-Hill, 2015, **exemple 9-1 p. 545** (cylindre horizontal, Churchill & Chu,
+éq. 9-25).
+
+.. code-block:: python
+
+   import math
+   from HeatTransfer import PipeInsulationAnalysis
+
+   # Çengel & Ghajar, Heat and Mass Transfer, 5e éd. SI (2015), exemple 9-1 p. 545 :
+   # tube horizontal de 8 cm sur 6 m, surface à 70 °C, air de la pièce à 20 °C.
+   # Propriétés de l'air à T_film = 45 °C, telles que l'énoncé les donne.
+   D, L, TS, TA = 0.08, 6.0, 70.0, 20.0
+   K, PR, NU = 0.02699, 0.7241, 1.750e-5
+
+   beta = 1 / ((TS + TA) / 2 + 273.15)
+   Ra = 9.81 * beta * (TS - TA) * D**3 / NU**2 * PR          # éq. 9-17
+   Nu = PipeInsulationAnalysis.nusselt_cylindre_horizontal(Ra, PR)   # éq. 9-25
+   h = Nu * K / D
+   Q = h * math.pi * D * L * (TS - TA)
+   print(f"Ra : publié 1.867e6 / calculé {Ra:.4g}")
+   print(f"Nu : publié 17.39   / modèle {Nu:.4f}")
+   print(f"h  : publié 5.867   / modèle {h:.3f} W/m².K")
+   print(f"Q  : publié 442     / modèle {Q:.1f} W")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Ra : publié 1.867e6 / calculé 1.866e+06
+   Nu : publié 17.39   / modèle 17.3917
+   h  : publié 5.867   / modèle 5.868 W/m².K
+   Q  : publié 442     / modèle 442.4 W
+
+**Ce que ce cas ne couvre pas : le calcul complet.** ``PipeInsulationAnalysis.Object``
+ne prend pas les propriétés de l'air à T_film comme le livre : β fixé à 0,0034 1/K,
+µ, k et Cp à la température ambiante, ρ en air humide. Écart sur le coefficient
+extérieur h, mesuré par ``test/HeatTransfer/test_conduite_calorifugee_cengel.py`` :
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 30
+
+   * - Surface (air à 20 °C)
+     - Écart sur h
+   * - 70 °C (exemple 9-1)
+     - −0,2 %
+   * - 200 °C
+     - −15 %
+   * - 300 °C
+     - −76 %
+
+**Consigne.** Le calcul est fiable pour une surface isolée (au-dessous d'environ
+120 °C). Pour un tuyau nu ou mal isolé plus chaud, la perte côté air est
+sous-estimée : la recalculer à part avec la corrélation ci-dessus et les
+propriétés à T_film.
+
+**Pourquoi l'écart reste faible à 70 °C.** Les erreurs sur Ra (+16 %) et sur k se
+compensent dans h = Nu·k/D ; la compensation cesse au-delà de 120 °C environ.
+
+.. admonition:: Validation : Çengel & Ghajar, exemple 9-1 p. 545, relu
    :class: validation
 
-   **Çengel & Ghajar, exemple 9-1 p. 545** (convection naturelle sur cylindre horizontal, Churchill & Chu,
-   éq. 9-25) : tube de 8 cm sur 6 m à 70 °C dans une pièce à 20 °C, Nu = 17,39 publié, 17,3933 retrouvé.
-   Écart connu, documenté et non corrigé : les propriétés de l'air prises à T_amb au lieu de T_film donnent
-   Ra +16,4 % et Nu +4,1 %, compensés sur h (−0,2 %) jusque vers 120 °C ; au-delà, −15 % à 200 °C et −76 % à 300 °C.
+   **Source** : Çengel & Ghajar, *Heat and Mass Transfer*, 5ᵉ éd. SI (2015), exemple 9-1.
+   **Montage** : corrélation extérieure du module, propriétés de l'air de l'énoncé.
 
-   Vérifié par ``test/HeatTransfer/test_conduite_calorifugee_cengel.py``.
+   .. list-table::
+      :header-rows: 1
 
-   Source : **Çengel & Ghajar, *Heat and Mass Transfer*, 5e éd. SI (2015)**, exemple 9-1 p. 545, éq. 9-25 et
-   Table 9-1 p. 542 ; Dittus-Boelter éq. 8-68 p. 496 ; laminaire Table 8-1 p. 491.
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - Nu
+        - 17,39
+        - 17,39
+        - 0
+      * - Q convection
+        - 442 W
+        - 442,4 W
+        - +0,1 %
 
+   **Conclusion.** Corrélation validée. Le calcul complet prend l'air à T_amb :
+   h −0,2 % à 70 °C, −15 % à 200 °C, −76 % à 300 °C
+   (détail : :ref:`validation_conduite_cengel_9_1`).
