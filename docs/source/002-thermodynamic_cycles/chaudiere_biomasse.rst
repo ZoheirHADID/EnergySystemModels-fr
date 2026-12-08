@@ -406,29 +406,43 @@ Voir aussi
 * :doc:`../ports_connexions` — les ports eau et fumées (``FluidPort``, mélange de
   gaz humide).
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : classeur EN 12952-15 « EN1295X rev20190717 »
    :class: validation
 
-   **EN 12952-15 §4.2 : méthode indirecte** — le bilan complet (combustible, fumées,
-   imbrûlés, rayonnement, condensation) comparé au **classeur de calcul officiel**
-   fourni avec la norme, sur une chaudière à tubes d'eau de 100 MW.
+   **Source** : classeur de calcul fourni avec EN 12952-15 §4.2 (méthode indirecte),
+   registre ``en12952_15_boiler_excel_solid_2019``. **Montage** : biomasse à 30 %
+   d'humidité, 100 MW, fumées à 40 °C (condensation), 13 grandeurs comparées.
 
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Classeur
+        - Modèle
+        - Écart
+      * - Rendement sur PCS
+        - 0,939703
+        - 0,939701
+        - −2·10⁻⁶
+      * - Débit de combustible
+        - 26 376,6 kg/h
+        - 26 375,0 kg/h
+        - −6·10⁻⁵
+      * - Débit de fumées
+        - 118 948 Nm³/h
+        - 118 940 Nm³/h
+        - −6·10⁻⁵
+
+   **Conclusion.** Validé : écart maximal 6,3·10⁻⁵ sur 13 grandeurs.
    Vérifié par ``test/Combustion/test_SolidFuel_Boiler_Efficiency_EN1295X.py``.
-
-   Source : classeur **« Solid fuel boiler efficiency — EN1295X — rev20190717 »**
-   (registre ``en12952_15_boiler_excel_solid_2019``) ; **EN 12952-15** §4.2 et
-   **EN 12953-11**.
 
 Le classeur de la norme, cellule par cellule
 ---------------------------------------------
 
-**Pourquoi ce cas est le plus dur du guide.** La plupart des validations comparent
-à un exemple de manuel, arrondi à trois chiffres. Ici la référence est un **classeur
-Excel de calcul professionnel**, avec **quinze cellules** de résultats intermédiaires
-et finaux. Et la tolérance appliquée est de **10⁻⁴ en relatif** — cent fois plus
-serré qu'un exemple de livre.
+**Résultat.** Le modèle retrouve les 13 grandeurs du classeur officiel de la norme
+à 6,3·10⁻⁵ près en relatif (tolérance du test : 10⁻⁴).
 
-**Le cas** : biomasse à **30 % d'humidité**, composition sèche CHONS + 5 % de
+**Montage** : biomasse à **30 % d'humidité**, composition sèche CHONS + 5 % de
 cendres, PCI sur brut **12 000 kJ/kg**, chaudière **100 MW** à tubes d'eau, fumées
 refroidies à **40 °C** (donc **condensation**), O₂ mesuré **3,415 %** sec, CO
 **100 mg/Nm³**, trois arrivées d'air à 70 °C.
@@ -494,23 +508,11 @@ refroidies à **40 °C** (donc **condensation**), O₂ mesuré **3,415 %** sec, 
      - **13 589,557**
      - −5,8 × 10⁻⁵
 
-**Le rendement dépasse 100 % sur PCI, et c'est normal.** 1,0791 sur PCI signifie
-que la chaudière récupère **107,9 %** de l'énergie du combustible **hors condensation
-de l'eau** — parce qu'elle **condense** : les 9 221 kW récupérés par condensation
-s'ajoutent au PCI. Sur PCS, la même chaudière rend **93,97 %**, ce qui est le chiffre
-à citer dans un appel d'offres. C'est le genre de confusion qui fait perdre un
-marché.
+**À retenir : citer le rendement sur PCS.** Une chaudière à condensation dépasse
+100 % sur PCI (ici 107,9 %), parce que la chaleur de condensation (9 221 kW) ne
+fait pas partie du PCI. Sur PCS, la même chaudière rend 93,97 % : c'est le chiffre
+à comparer entre offres.
 
-**Les écarts sont du même ordre partout, environ 6 × 10⁻⁵**, sauf le rayonnement
-qui tombe à **10⁻¹⁶** — c'est-à-dire exactement le même calcul, à l'arrondi machine
-près. Cette uniformité n'est pas un hasard : elle vient de **CoolProp contre les
-polynômes du classeur** pour l'enthalpie des fumées. Le modèle ne recopie pas les
-tables du classeur, il recalcule les propriétés avec une bibliothèque
-thermodynamique de référence.
-
-**Conclusion.** Le bilan indirect EN 12952-15 est validé sur **treize grandeurs**
-du classeur officiel, avec un écart relatif maximal de **6,3 × 10⁻⁵** — sous la
-tolérance de **10⁻⁴** que le test s'impose. La seule grandeur exacte à la précision
-machine, le rayonnement, est aussi celle qui ne dépend pas des propriétés du gaz :
-c'est exactement ce qu'on attend d'un modèle qui recalcule les propriétés au lieu de
-les tabuler.
+**Pourquoi les écarts valent tous ≈ 6·10⁻⁵.** Le modèle calcule l'enthalpie des
+fumées avec CoolProp, le classeur avec ses polynômes. La perte par rayonnement, qui
+ne dépend pas des propriétés du gaz, tombe à l'arrondi machine (10⁻¹⁶).

@@ -121,8 +121,8 @@
   },
   "docs/source/002-thermodynamic_cycles/chaudiere_biomasse.rst": {
    "blocs": 3,
-   "empreinte": "b0391f01a2b194e1",
-   "mesure": "2026-12-08T14:07",
+   "empreinte": "ea093e6c24c31c70",
+   "mesure": "2026-12-08T22:34",
    "figures": [
     "../images/002_chaudiere_biomasse_bilan.svg"
    ],

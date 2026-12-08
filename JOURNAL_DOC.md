@@ -2221,3 +2221,10 @@ expliqués dans la page.
 - **Fait.** github-38 a corrigé VB3. Validation relancée : schémas 1, 2, 4, 6 exacts aux cinq h/D0. Variante réécrite (schémas 1-2 refusés à h/D 0,1, try/except) et réexécutée ; piège « h/D figé » passé au schéma 4 (toujours vrai pour 3-6). BUGS_LIB : entrée du 08/12 marquée corrigée, entrée du 24/11 mise à jour. github-38 a ouvert VB11 (StratifiedStorageTank).
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** `chaudiere_biomasse`.
+
+## 2026-12-08 (nuit, 28) — F8 chapitre 002 : chaudière biomasse
+
+- **Unité.** `002-thermodynamic_cycles/chaudiere_biomasse.rst`.
+- **Fait.** Validation existante (classeur EN 12952-15, 13 grandeurs, 6,3·10⁻⁵) gardée ; test lib relancé (31 passés). Encadré au format commun ; « Pourquoi ce cas est le plus dur », « c'est normal… fait perdre un marché », conclusion longue remplacés par Résultat / À retenir (citer le PCS) / Pourquoi.
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** `chaudiere_electrique`.
