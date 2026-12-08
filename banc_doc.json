@@ -1013,9 +1013,9 @@
    "recul": null
   },
   "docs/source/004-hydraulic/lit_grains.rst": {
-   "blocs": 4,
-   "empreinte": "beb9dbc75ab44808",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 5,
+   "empreinte": "d3f89923c7c8edd8",
+   "mesure": "2026-12-08T19:26",
    "figures": [
     "../images/schema_ergunpackedbed.svg"
    ],

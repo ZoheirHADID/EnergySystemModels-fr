@@ -220,12 +220,120 @@ Sortie réelle :
 * **d_hyd est le diamètre de la cuve** : y mettre la taille des grains donne
   une vitesse absurde sans message.
 
+.. _validation_lit_ergun:
+
+Validation chiffrée : l'exemple 15.4 de Towler & Sinnott
+--------------------------------------------------------
+
+**Source.** G. Towler, R. Sinnott, *Chemical Engineering Design*, 3ᵉ éd.,
+Butterworth-Heinemann, 2022, **Example 15.4, p. 551-552** (relu le 08/12/2026) :
+perte de charge du dernier lit (R150) d'un réacteur catalytique à six lits par
+l'équation d'Ergun (éq. 15.28). Données de la Table 15.8 p. 551 : ρ = 4,37 kg/m³,
+μ = 1,65·10⁻⁵ Pa·s, 10 151 m³/h ; lit de 1,262 m pour un diamètre de 1,829 m,
+billes de 1,588 mm, ε = 0,4. Résultat publié : u = 1,073 m/s, **ΔP = 73 027 Pa**
+(0,73 bar).
+
+**Montage.** La relation d'Ergun s'obtient avec ``A_lam = 300`` et
+``Bprime = 3,5`` (150 et 1,75 de l'éq. 15.28 multipliés par 2, car le modèle
+rapporte ζ à ρw²/2). Le gaz de l'exemple (mélange hydrogène-hydrocarbures) n'est
+pas un fluide CoolProp : seules ρ et μ entrent dans la relation, on prend donc un
+fluide de substitution qui a exactement ces deux valeurs. Le même lit est ensuite
+calculé avec les constantes par défaut du modèle, celles d'Idel'chik (360 ; 1,8).
+
+.. code-block:: python
+
+   from ThermodynamicCycles.Source import Source
+   from ThermodynamicCycles.Connect import Fluid_connect, reset_network
+   from ThermodynamicCycles.Hydraulic import ErgunPackedBed
+
+   # Towler & Sinnott, Chemical Engineering Design, 3e éd. (2022), Example 15.4,
+   # lit R150, p. 551-552 : rho = 4,37 kg/m3, mu = 1,65e-5 Pa.s (Table 15.8),
+   # 10 151 m3/h, lit de 1,262 m, diamètre 1,829 m, billes de 1,588 mm, eps = 0,4.
+   # Seules rho et mu entrent dans la relation : on prend un fluide de SUBSTITUTION
+   # qui a exactement ces deux valeurs (hydrogène à 450,74 °C et 135,293 bar).
+   def lit(A_lam, Bprime):
+       reset_network()
+       s = Source.Object()
+       s.fluid, s.Ti_degC, s.Pi_bar = "Hydrogen", 723.8886740852996 - 273.15, 135.29298376304098
+       s.F_m3h = 10151
+       s.calculate()
+       b = ErgunPackedBed.Object()
+       b.d_hyd, b.epsilon_prime, b.dgr, b.phi1, b.l0 = 1.829, 0.4, 0.001588, 1.0, 1.262
+       b.A_lam, b.Bprime = A_lam, Bprime
+       Fluid_connect(b.Inlet, s.Outlet)
+       b.calculate()
+       return b
+
+   ergun = lit(300.0, 3.5)          # constantes d'Ergun (150 et 1,75, éq. 15.28)
+   print(f"rho = {ergun.rho:.3f} kg/m3, mu = {ergun.mu:.3e} Pa.s, u = {ergun.w1:.4f} m/s")
+   print(f"Ergun (A_lam 300, B' 3,5) : dP = {ergun.delta_P:.0f} Pa   (publié 73 027 Pa, "
+         f"{(ergun.delta_P / 73027 - 1) * 100:+.2f} %)")
+   idel = lit(360.0, 1.8)           # défaut du modèle : constantes d'Idel'chik
+   print(f"Idel'chik (défaut 360, 1,8) : dP = {idel.delta_P:.0f} Pa   "
+         f"({(idel.delta_P / 73027 - 1) * 100:+.1f} %)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   rho = 4.370 kg/m3, mu = 1.650e-05 Pa.s, u = 1.0732 m/s
+   Ergun (A_lam 300, B' 3,5) : dP = 73104 Pa   (publié 73 027 Pa, +0.10 %)
+   Idel'chik (défaut 360, 1,8) : dP = 42723 Pa   (-41.5 %)
+
+.. list-table:: Synthèse
+   :header-rows: 1
+   :widths: 40 20 20 20
+
+   * - Réglage
+     - Publié
+     - Modèle
+     - Écart
+   * - ``A_lam = 300``, ``Bprime = 3,5`` (Ergun)
+     - 73 027 Pa
+     - 73 104 Pa
+     - **+0,10 %**
+   * - défaut ``360`` / ``1,8`` (Idel'chik)
+     - 73 027 Pa
+     - 42 723 Pa
+     - **−41,5 %**
+
+**Ce que les chiffres disent.**
+
+- Réglé sur les constantes d'Ergun, le modèle retrouve l'exemple à 0,10 % ; le
+  reste vient de la vitesse, arrondie à 1,073 m/s dans l'ouvrage (1,0732 ici).
+- Avec ses constantes par défaut (Idel'chik, lit de grains lisses), il donne
+  41,5 % de moins. Ce n'est pas une erreur de calcul mais un écart **entre deux
+  corrélations** : Idel'chik annonce lui-même une précision de ±20 à 35 % pour les
+  lits granulaires (*Handbook of Hydraulic Resistance*, 2008, p. 582, relu).
+
+**Conclusion.** Validé contre l'exemple 15.4 avec les constantes d'Ergun. Pour un
+lit de billes ou de catalyseur dimensionné « à la Ergun », régler
+``A_lam = 300`` et ``Bprime = 3.5`` ; le défaut reste celui d'Idel'chik.
+
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Towler & Sinnott 2022, Example 15.4 p. 552
    :class: validation
 
-   **Idel'chik, section 8, éq. 8.7 : milieu granulaire** (type Ergun).
+   **Source** : G. Towler, R. Sinnott, *Chemical Engineering Design*, 3ᵉ éd., 2022,
+   Example 15.4 (lit R150), p. 551-552, éq. 15.28 d'Ergun. **Montage** : même lit,
+   ``A_lam = 300``, ``Bprime = 3,5``.
 
-   Source : **I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, section 8, éq. 8.7.
+   .. list-table::
+      :header-rows: 1
 
+      * - Réglage
+        - Publié
+        - Modèle
+        - Écart
+      * - Ergun (300 ; 3,5)
+        - 73 027 Pa
+        - 73 104 Pa
+        - +0,10 %
+      * - Défaut Idel'chik
+        - 73 027 Pa
+        - 42 723 Pa
+        - −41,5 %
+
+   **Conclusion.** Validé avec les constantes d'Ergun (détail :
+   :ref:`validation_lit_ergun`).

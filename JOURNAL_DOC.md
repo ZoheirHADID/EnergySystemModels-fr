@@ -2116,3 +2116,10 @@ expliqués dans la page.
 - **Fait.** Diagrammes relus : 8.6 p. 598, 8.3 p. 594 (la bibliothèque cite les pages du PDF). ScreenGrid `idelchik` à ≤ 1 % ; `legacy` (défaut) −39 à −93 %. ThickGridPlate : τ calculé comme un produit au lieu de 10^(−φ), négatif au-delà de l/dh 2,4 ; ζ1 faux de −29 % à +49 %. BUGS_LIB : nouvelle entrée ThickGridPlate.
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** F8 : `lit_grains`.
+
+## 2026-12-08 (soir, 13) — F8 : lit de grains (ErgunPackedBed) contre Towler & Sinnott Ex. 15.4
+
+- **Unité.** `004-hydraulic/lit_grains.rst`.
+- **Fait.** Quota INCONNU à l'ouverture (usage absent de la mesure), itération menée. Example 15.4 relu p. 551-552 (Table 15.8, éq. 15.28) ; rejoué par un Source à fluide de substitution (ρ, μ exacts) : 73 104 Pa pour 73 027 (+0,10 %) avec A_lam 300 / B' 3,5 ; défaut Idel'chik −41,5 % (écart entre corrélations, ±20-35 % relu p. 582). Encadré au format commun.
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** F8 : `orifice`. Ajouter `A_lam` à la table des paramètres de la page (option du 08/12, absente).
