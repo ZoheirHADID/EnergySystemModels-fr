@@ -225,6 +225,168 @@ entre à 60 °C au lieu de 20 ?
 **Validation** : ``test/ThermodynamicCycles/test_ventilateur_courbe.py``
 (2026-12-02), sur l'exemple général du § 3.4 et les lois de similitude du § 2.
 
+Exemple exécuté : le point du banc d'essai
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La courbe ci-dessous passe par le point du § 3.4 de Mérigoux (2,78 m³/s,
+800 Pa, η = 0,73 à 2 450 tr/min). Le débit-masse est **imposé par le port
+d'aspiration** : la classe en déduit le débit-volume avec la masse volumique de
+l'air aspiré, puis lit la courbe.
+
+.. code-block:: python
+
+   from CoolProp.CoolProp import PropsSI
+   from ThermodynamicCycles.Aeraulic import Fan
+
+   def ventilateur(T_air_C=40.0, qv_m3s=2.78, N=2450.0):
+       f = Fan.Object()
+       # courbe constructeur relevée à 2 450 tr/min, air à 1,128 kg/m3
+       f.qv_curve = [1.5, 2.78, 3.5]          # m3/s
+       f.dp_curve = [1100.0, 800.0, 550.0]    # Pa, surpression totale
+       f.eta_curve = [0.80, 0.73, 0.62]       # rendement interne
+       f.N_ref, f.rho_ref, f.N = 2450.0, 1.128, N
+       f.transmission_losses = 0.05           # courroie : 5 %
+       T = T_air_C + 273.15
+       rho = PropsSI('D', 'P', 101325.0, 'T', T, 'Air')
+       f.Inlet.fluid, f.Inlet.P = 'Air', 101325.0
+       f.Inlet.h = PropsSI('H', 'P', 101325.0, 'T', T, 'Air')
+       f.Inlet.F = qv_m3s * rho               # débit-masse imposé par l'amont
+       return f.calculate()
+
+   f = ventilateur()
+   print(f"rho aspiration : {f.rho_in:.4f} kg/m3")
+   print(f"q_v            : {f.qv:.3f} m3/s")
+   print(f"dp             : {f.dp:.1f} Pa")
+   print(f"rendement      : {f.eta:.3f}")
+   print(f"P arbre        : {f.P_shaft:.0f} W")
+   print(f"P moteur       : {f.P_motor:.0f} W")
+   print(f"T refoulement  : {PropsSI('T','P',f.Outlet.P,'H',f.Outlet.h,'Air')-273.15:.2f} C")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   rho aspiration : 1.1274 kg/m3
+   q_v            : 2.780 m3/s
+   dp             : 799.6 Pa
+   rendement      : 0.730
+   P arbre        : 3045 W
+   P moteur       : 3205 W
+   T refoulement  : 40.97 C
+
+**Lecture.** L'air à 40 °C pèse 1,1274 kg/m³ selon CoolProp, contre 1,128 pour
+la courbe : la surpression est donc ramenée de 800 à **799,6 Pa** (Δp ∝ ρ). La
+puissance à l'arbre vaut q_v·Δp/η = **3 045 W** (« 3 kW » lus sur la Fig. 39 du
+livre), **3 205 W** au moteur avec 5 % de transmission. Toute la puissance passe
+à l'air : il sort à **40,97 °C**, soit près d'un kelvin d'échauffement — c'est
+le terme qu'un bilan de CTA oublie quand il prend le ventilateur pour neutre.
+
+**Ce qu'on peut changer.**
+
+.. list-table:: Les réglages de ``Fan.Object``
+   :header-rows: 1
+   :widths: 24 22 54
+
+   * - Attribut
+     - Plage
+     - Effet
+   * - ``qv_curve``, ``dp_curve``, ``eta_curve``
+     - ≥ 2 points, débits strictement croissants, η dans ]0 ; 1]
+     - courbe constructeur, **interpolée linéairement** entre ses points
+   * - ``N_ref``, ``rho_ref``
+     - vitesse (tr/min) et masse volumique (kg/m³) de la courbe
+     - à relever sur la fiche : sans eux, la transposition n'a pas de sens
+   * - ``N``
+     - tr/min (``None`` = ``N_ref``)
+     - variateur : q_v ∝ N, Δp ∝ N², P ∝ N³
+   * - ``transmission_losses``
+     - [0 ; 1[ (0 = entraînement direct)
+     - P moteur = P arbre / (1 − pertes)
+   * - ``Inlet`` (T, P, F)
+     - état de l'air aspiré
+     - fixe le débit-volume **et** la masse volumique (air chaud : moins de Δp)
+
+Variante exécutée : variateur, air chaud, et le réseau
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+À la suite du bloc précédent : même débit réduit par la vitesse, même débit sur
+de l'air à 60 °C, puis le **point de fonctionnement** réel sur un réseau
+quadratique Δp = k·q_v², celui qui passe par le point nominal.
+
+.. code-block:: python
+
+   for T, N in [(40, 2450), (40, 2000), (60, 2450)]:
+       g = ventilateur(T_air_C=T, qv_m3s=2.78 * N / 2450, N=N)
+       print(f"{T:3d} C {N:5.0f} tr/min : q_v {g.qv:.3f} m3/s  dp {g.dp:6.1f} Pa  P arbre {g.P_shaft:6.0f} W")
+
+   k = 800.0 / 2.78 ** 2                       # Pa/(m3/s)^2
+   for N in (2450.0, 2200.0, 2000.0):
+       q, dp = f.operating_point(k, N=N)       # rho = rho_ref par défaut
+       print(f"{N:5.0f} tr/min : q_v {q:.3f} m3/s  dp {dp:6.1f} Pa")
+   q, dp = f.operating_point(k, N=2000.0, rho=f.rho_in)
+   print(f"2000 tr/min, rho aspiration : q_v {q:.3f} m3/s  dp {dp:6.1f} Pa")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    40 C  2450 tr/min : q_v 2.780 m3/s  dp  799.6 Pa  P arbre   3045 W
+    40 C  2000 tr/min : q_v 2.269 m3/s  dp  532.9 Pa  P arbre   1657 W
+    60 C  2450 tr/min : q_v 2.780 m3/s  dp  751.5 Pa  P arbre   2862 W
+    2450 tr/min : q_v 2.780 m3/s  dp  800.0 Pa
+    2200 tr/min : q_v 2.496 m3/s  dp  645.1 Pa
+    2000 tr/min : q_v 2.269 m3/s  dp  533.1 Pa
+   2000 tr/min, rho aspiration : q_v 2.269 m3/s  dp  532.9 Pa
+
+**Lecture.** Passer de 2 450 à 2 000 tr/min (− 18,4 %) fait tomber la puissance
+à l'arbre de 3 045 à **1 657 W** (− 45,6 %, le cube de 0,816) : c'est le gain du
+variateur sur un réseau sans pression statique. Sur de l'air à 60 °C, à même
+débit-volume, le ventilateur produit **751,5 Pa** au lieu de 799,6 : la courbe
+d'un constructeur relevée à 20 °C surestime la pression disponible sur un
+extracteur d'air chaud. Sur le réseau, le point glisse sur la parabole : à
+2 000 tr/min, 2,269 m³/s sous 533 Pa — le même débit que la boucle précédente,
+ce qui est la similitude.
+
+Cas limite refusé
+~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+   try:
+       ventilateur(qv_m3s=4.0)
+   except Fan.FanCurveError as e:
+       print("FanCurveError :", e)
+   try:
+       f.operating_point(1e5)
+   except Fan.FanCurveError as e:
+       print("FanCurveError :", e)
+
+Sortie réelle :
+
+.. code-block:: text
+
+   FanCurveError : q_v = 4 m3/s hors de la courbe [1.5 ; 3.5] à 2450 tr/min
+   FanCurveError : la courbe du ventilateur et celle du réseau ne se coupent pas sur [1.5 ; 3.5] m3/s
+
+La classe **n'extrapole pas** la courbe : au-delà du dernier point relevé, elle
+lève ``FanCurveError`` plutôt que de prolonger une droite que le constructeur n'a
+pas mesurée. De même, un réseau trop résistant (k = 10⁵) ne coupe la courbe
+nulle part : pas de point de fonctionnement inventé.
+
+**Pièges.**
+
+* ``operating_point`` calcule avec ``rho_ref`` **par défaut**, pas avec l'air
+  aspiré : à 2 000 tr/min il rend 533,1 Pa, contre 532,9 Pa avec
+  ``rho=f.rho_in``. L'écart est négligeable à 40 °C, il ne l'est plus sur un
+  extracteur à 150 °C — passer ``rho`` explicitement.
+* La surpression est **totale** et portée sur la pression du port : la pression
+  dynamique n'est pas séparée.
+* Le rendement est **invariant** avec la vitesse (similitude) : à très bas
+  régime, le rendement réel chute et la puissance calculée est optimiste.
+* Les trois points de la courbe ci-dessus sont ceux de l'exemple de validation,
+  pas ceux d'un ventilateur du commerce : remplacer par la fiche constructeur.
+
+
 .. admonition:: Ce que cette section ne prétend pas
    :class: note
 

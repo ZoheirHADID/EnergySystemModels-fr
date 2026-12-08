@@ -1903,3 +1903,30 @@ expliqués dans la page.
 3. Une table de la tour de refroidissement tronquée par mon insertion, rétablie.
 
 
+
+## 2026-12-08 — F6 : l'état des lieux par classe se met à jour seul ; F7 : `Fan.Object`
+
+- **Unité.** (1) Demande de l'utilisateur : tenir à jour, à chaque itération,
+  `EnergySystemModels/sprint/sources-a-fournir-et-etat-doc-fr-par-classe-2026-12-05.html`.
+  Sa colonne « Documentation FR » datait du banc du 03/12 et était fausse dans
+  ~70 cas (`BuildingRC`, `ShortcutColumn`, `GibbsReactor`, les contrats d'énergie
+  donnés partiels ou absents alors qu'ils sont au cran 5). (2) Première classe
+  réelle sans exemple : `ThermodynamicCycles.Aeraulic.Fan`.
+- **Fait.** `tools/etat_doc_par_classe.py` : recalcule les colonnes Documentation
+  FR et Illustration FR depuis `banc_doc.json` et le texte des pages, ajoute la
+  ligne de bilan, régénère la page HTML avec le convertisseur de la bibliothèque ;
+  ne touche à aucune autre colonne. `005-aeraulic/ventilateur.rst` : la section
+  « La classe ``Fan`` » avait la physique et la validation, **aucun exemple** ;
+  ajout d'un exemple exécuté (banc de Mérigoux : ρ 1,1274, Δp 799,6 Pa, 3 045 W
+  arbre, 3 205 W moteur, air refoulé à 40,97 °C), d'une table de personnalisation,
+  d'une variante (2 000 tr/min : 1 657 W, −45,6 % ; air à 60 °C : 751,5 Pa ;
+  point de fonctionnement sur réseau quadratique) et du cas refusé
+  (`FanCurveError` hors courbe, réseau sans intersection). Piège nommé :
+  `operating_point` prend `rho_ref` par défaut (533,1 contre 532,9 Pa avec
+  `rho=f.rho_in`). Aucun défaut de la bibliothèque trouvé.
+- **Banc.** `ventilateur.rst` reste au cran 5 (5 blocs) ; 161 pages, 127 au cran 5,
+  0 recul, 0 au cran 1.
+- **État des lieux.** ✅ 247 complète · 🟡 53 partielle · ❌ 131 absente · 54 sans
+  objet ; `Fan.Object` passe de ❌ à ✅.
+- **Build.** `sphinx -W --keep-going` : 0 warning, 0 error.
+- **Suivant.** F7 : `SteamLine.Object` (validé, sans page), puis `DoublePipe`.

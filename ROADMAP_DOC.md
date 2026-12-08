@@ -25,9 +25,9 @@
 
 | Mesure | Valeur |
 |---|---|
-| Pages `.rst` au banc | **160** (toutes mesurées ; 10 entrées fantômes purgées) |
-| Cran 5 (`personnalisable`) | **124** |
-| Cran 4 (`figure réelle`) | 2 |
+| Pages `.rst` au banc | **161** (toutes mesurées, 2026-12-08) |
+| Cran 5 (`personnalisable`) | **127** (2026-12-08) |
+| Cran 4 (`figure réelle`) | **0** (2026-12-08) |
 | Cran 2 (`exécuté`) | **0** |
 | Cran 1 (`plante`) | **0** |
 | Cran 0 (prose / index / extraits) | 34 |
@@ -333,6 +333,23 @@ sans page**, traités un par tour dans cet ordre :
   `PyqtSimulator`, pages qui le citent. `--fiche`, `--sans-page`, `--paquet` ;
   état dans `inventaire_modeles.json`. C'est **la première moitié de la fiche de
   lecture** de l'étape 6.0 de la boucle.
+- `fait` **F6 — `tools/etat_doc_par_classe.py`** (2026-12-08, demande de l'utilisateur) :
+  met à jour, **à chaque itération**, les colonnes « Documentation FR » et
+  « Illustration FR » de l'état des lieux par classe
+  (`EnergySystemModels/sprint/sources-a-fournir-et-etat-doc-fr-par-classe-2026-12-05.md`
+  et sa page `.html`, régénérée par `sprint/md2html_sources_par_classe.py`), depuis
+  `banc_doc.json` et les pages. Complète = cran ≥ 4, une figure, un encadré de
+  validation. Ne touche à aucune autre colonne. **Étape obligatoire de fin
+  d'itération**, après la mesure au banc et avant le commit (commit du rapport par
+  pathspec dans le dépôt de la bibliothèque, `sprint/` seulement).
+  Mesure du 2026-12-08 : ✅ 247 complète · 🟡 53 partielle · ❌ 131 absente
+  (dont une majorité d'exceptions, de classes internes et du noyau `energysystemmodels`)
+  · 54 sans objet.
+- `en cours` **F7 — classes réelles sans page** (lister avec l'outil F6) : une classe
+  par tour, fiche de lecture + nominal / variante / refus. Fait : `Fan.Object`
+  (2026-12-08). Suivantes : `SteamLine.Object`, `DoublePipe`,
+  `part_load.GroupeFroidChargePartielle`, `avant_projet.Batiment`,
+  `EnergyBill.Object`, `SegmentedTubeCondenser.Object`, `network.*PumpElement`.
 - `à faire` **F5 — `docs/generate_scene_figures.py`** (cf. D2).
 - `à faire` **F3 — cliquet** : un test qui interdit le retour de
   `energysystemmodels.` et des classes fictives dans `docs/source/`.
