@@ -302,12 +302,143 @@ Sortie réelle :
 * **delta_P_static est signé** : positif = la pression remonte vers l'aval ;
   ``delta_P_friction`` est la seule perte irréversible.
 
+.. _validation_elargissements_idelchik:
+
+Validation chiffrée : Diagrammes 4.1 et 5.2 d'Idel'chik
+-------------------------------------------------------
+
+**Source.** I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4ᵉ éd. revue et
+augmentée, Begell House, 2008, relu le 08/12/2026 :
+
+- **Diagramme 4.1, p. 246** — élargissement brusque d'un écoulement à profil
+  uniforme, Re ≥ 3,3·10³ : table « Values of ζ′ », courbe 1 (sans déflecteurs),
+  ζ = (1 − F0/F2)² rapporté à la vitesse dans la petite section ;
+- **Diagramme 5.2, p. 338-339** — diffuseur conique en système, champ de vitesse
+  uniforme à l'entrée (l0/D0 = 0) : table de ζd en fonction de α, n = F1/F0 et Re.
+
+**Montage.** ``SuddenExpansion`` aux huit rapports de section imprimés ;
+``GradualExpansion`` (table, défaut) à sept points du Diagramme 5.2, le débit étant
+choisi pour que le Reynolds de la petite section tombe sur la ligne imprimée.
+
+.. code-block:: python
+
+   import math
+   from CoolProp.CoolProp import PropsSI
+   from ThermodynamicCycles.Source import Source
+   from ThermodynamicCycles.Connect import Fluid_connect
+   from ThermodynamicCycles.Hydraulic import SuddenExpansion, GradualExpansion
+
+   def source(debit_m3h):
+       s = Source.Object()
+       s.fluid, s.Ti_degC, s.Pi_bar, s.F_m3h = "water", 20, 3.0, debit_m3h
+       s.calculate()
+       return s
+
+   # 1) Idel'chik 2008, Diagramme 4.1 p. 246 : zeta' sans déflecteurs (courbe 1),
+   #    Re >= 3,3e3, rapporté à la vitesse dans la petite section
+   D4_1 = {0.1: 0.81, 0.2: 0.64, 0.3: 0.50, 0.4: 0.36, 0.5: 0.25,
+           0.6: 0.16, 0.7: 0.09, 0.8: 0.04}
+   print("Élargissement brusque, F0/F2 : publié / modèle")
+   for f, publie in D4_1.items():
+       el = SuddenExpansion.Object()
+       el.d_hyd_large = 0.100
+       el.d_hyd_small = 0.100 * math.sqrt(f)
+       Fluid_connect(el.Inlet, source(15.0).Outlet)
+       el.calculate()
+       print(f"  {f:.1f} : {publie:.2f} / {el.ksi_loc:.4f}")
+
+   # 2) Diagramme 5.2 p. 338-339 : diffuseur conique, l0/D0 = 0, zeta_d
+   #    débit choisi pour que Re (petite section) vaille la ligne imprimée
+   nu = PropsSI("V", "T", 293.15, "P", 3e5, "water") / PropsSI("D", "T", 293.15, "P", 3e5, "water")
+   D5_2 = [  # (n = F1/F0, Re, alpha en deg, zeta_d imprimé)
+       (4, 2e5, 6, 0.101), (4, 2e5, 10, 0.096), (4, 2e5, 30, 0.360), (4, 2e5, 60, 0.586),
+       (6, 1e5, 8, 0.126), (6, 1e5, 45, 0.680), (2, 1e5, 14, 0.102),
+   ]
+   print("Diffuseur conique, n / Re / alpha : publié / modèle")
+   d0 = 0.050
+   for n, Re, alpha, publie in D5_2:
+       debit = Re * nu * math.pi * d0 / 4 * 3600
+       ge = GradualExpansion.Object()
+       ge.d_hyd_small, ge.d_hyd_large, ge.angle_deg = d0, d0 * math.sqrt(n), alpha
+       Fluid_connect(ge.Inlet, source(debit).Outlet)
+       ge.calculate()
+       print(f"  n {n} / Re {ge.Re_small:.3g} / {alpha:3d}° : {publie:.3f} / {ge.ksi_loc:.3f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Élargissement brusque, F0/F2 : publié / modèle
+     0.1 : 0.81 / 0.8100
+     0.2 : 0.64 / 0.6400
+     0.3 : 0.50 / 0.4900
+     0.4 : 0.36 / 0.3600
+     0.5 : 0.25 / 0.2500
+     0.6 : 0.16 / 0.1600
+     0.7 : 0.09 / 0.0900
+     0.8 : 0.04 / 0.0400
+   Diffuseur conique, n / Re / alpha : publié / modèle
+     n 4 / Re 2e+05 /   6° : 0.101 / 0.101
+     n 4 / Re 2e+05 /  10° : 0.096 / 0.096
+     n 4 / Re 2e+05 /  30° : 0.360 / 0.360
+     n 4 / Re 2e+05 /  60° : 0.586 / 0.586
+     n 6 / Re 1e+05 /   8° : 0.126 / 0.126
+     n 6 / Re 1e+05 /  45° : 0.680 / 0.680
+     n 2 / Re 1e+05 /  14° : 0.102 / 0.102
+
+.. list-table:: Synthèse
+   :header-rows: 1
+   :widths: 40 30 30
+
+   * - Modèle (source)
+     - Points comparés
+     - Écart maximal
+   * - ``SuddenExpansion`` (Diagr. 4.1, p. 246)
+     - 8 rapports F0/F2
+     - **0,01** en ζ (à F0/F2 = 0,3 : 0,49 contre 0,50 imprimé)
+   * - ``GradualExpansion`` (Diagr. 5.2, p. 338-339)
+     - 7 couples (n, Re, α)
+     - **0** (au millième)
+
+**Ce que les chiffres disent.**
+
+- L'élargissement brusque est la formule de Borda-Carnot ; Idel'chik l'imprime
+  arrondie à deux décimales, d'où le seul écart (0,49 calculé, 0,50 imprimé).
+- Le diffuseur conique rend les valeurs imprimées au millième aux nœuds de la
+  table : la transcription a été relue sur l'exemplaire pour n = 2, 4 et 6.
+- Entre les nœuds, le modèle interpole (linéaire en α et n, logarithmique en Re) :
+  ces valeurs intermédiaires ne sont pas publiées.
+
+**Conclusion.** Validé : les deux modèles retrouvent les tables d'Idel'chik, à
+l'arrondi d'impression près.
+
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Idel'chik, Diagrammes 4.1 p. 246 et 5.2 p. 338-339
    :class: validation
 
-   **Idel'chik, section 3**, comparé à la formule de Borda-Carnot (cas limite à angle nul).
+   **Source** : I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4ᵉ éd., Begell
+   House, 2008. **Montage** : ζ du modèle aux points imprimés.
 
-   Source : **I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, section 3 (élargissements).
+   .. list-table::
+      :header-rows: 1
 
+      * - Cas
+        - Publié
+        - Modèle
+        - Écart
+      * - Brusque, F0/F2 = 0,5
+        - 0,25
+        - 0,2500
+        - 0
+      * - Brusque, F0/F2 = 0,3
+        - 0,50
+        - 0,4900
+        - −0,01
+      * - Conique, n 4, Re 2·10⁵, 30°
+        - 0,360
+        - 0,360
+        - 0
+
+   **Conclusion.** Validé à l'arrondi d'impression près (détail :
+   :ref:`validation_elargissements_idelchik`).

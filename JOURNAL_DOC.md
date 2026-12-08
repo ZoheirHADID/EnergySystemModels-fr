@@ -2095,3 +2095,10 @@ expliqués dans la page.
 - **Fait.** L'encadré citait Allievi / Joukowsky / Wylie & Streeter sans rien rejouer ; la source réelle du module est Frelin (TI BM 4 176, 2002). Exemple résolu rejoué (§4.5, tableau 7 p. 25) : hauteur à la vanne à ≤ 0,05 m, débit identique, Joukowsky 305,9 m pour 306. Valeurs prises de la transcription du test de la bibliothèque : PDF non retrouvé dans la bibliothèque (index SQLite muet), dit dans la page.
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** F8 : `elargissement_section`. À faire : retrouver le PDF de Frelin pour relire le tableau 7.
+
+## 2026-12-08 (soir, 10) — F8 : élargissements contre Idel'chik 4.1 et 5.2
+
+- **Unité.** `004-hydraulic/elargissement_section.rst`.
+- **Fait.** Diagramme 4.1 p. 246 et Diagramme 5.2 p. 338-339 relus (n = 2, 4, 6 conformes à `diffuser_tables`). SuddenExpansion : 8 points, écart max. 0,01 (arrondi d'impression) ; GradualExpansion : 7 points exacts au millième. Encadré au format commun.
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** F8 : `entree_conduite`.

@@ -952,9 +952,9 @@
    "recul": null
   },
   "docs/source/004-hydraulic/elargissement_section.rst": {
-   "blocs": 6,
-   "empreinte": "94927a973507a3fd",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 7,
+   "empreinte": "78464aa107a702ab",
+   "mesure": "2026-12-08T18:17",
    "figures": [
     "../images/assemblage_suddenexpansion.svg",
     "../images/schema_gradualexpansion.svg",

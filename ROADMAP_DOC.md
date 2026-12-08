@@ -354,7 +354,7 @@ sans page**, traités un par tour dans cet ordre :
   2026-12-08) : source → montage → table publié / modèle / écart → ce que disent les
   chiffres → conclusion (modèle : `002-thermodynamic_cycles/pompe.rst`). Une
   validation qui n'en est pas une (source non détenue, test hors sujet) se dit
-  telle. Faits le 2026-12-08 : `coups_de_belier` (Frelin BM 4 176, ≤ 0,05 m), `clapet_volet` (Idel'chik 4.23, 2 types sur 3 faux),
+  telle. Faits le 2026-12-08 : `elargissement_section` (Idel'chik 4.1 et 5.2, exact), `coups_de_belier` (Frelin BM 4 176, ≤ 0,05 m), `clapet_volet` (Idel'chik 4.23, 2 types sur 3 faux),
   `valve_3_voies` (ASHRAE S&E 2024 ch. 46 éq. 2),
   `vanne_generique` (ISA ex. 1-2, +3,4 % mesuré),
   `dimensionnement_vannes` (ISA-75.01.01 ex. 1-3),
