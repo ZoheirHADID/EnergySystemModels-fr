@@ -2158,3 +2158,10 @@ expliqués dans la page.
 - **Fait.** Diagramme 6.2 relu p. 426-427 (formules et table conformes au code). `table` exact sur 5 points ; défaut `auto` −14 % à −48 %, sous le tube droit à R0/D0 40, Re 3·10⁴. Consigne écrite : `lambda_source="table"`. BUGS_LIB + ajout à la demande pour la loop lib.
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** `regulateur_dp` (fiche IMI TA à trouver), `resolution_circuit`.
+
+## 2026-12-08 (soir, 19) — F8 : solveur nodal contre Crane éq. 6-24
+
+- **Unité.** `004-hydraulic/resolution_circuit.rst`.
+- **Fait.** Crane TP-410 éq. 6-24 p. 6-5 relue : Kv en série / parallèle résolus par `HydraulicNetwork`, ΔP et partage exacts. Piège de la source signalé (1/K_tot = Σ 1/K imprimé, incohérent avec Cv_tot = Σ Cv). `regulateur_dp` : aucune fiche IMI STAP/STAM dans la bibliothèque (recherche complète) → à déclarer non détenue.
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** `regulateur_dp` (source non détenue, le dire), puis encadrés des autres chapitres.

@@ -195,6 +195,67 @@ Sortie réelle :
    branche vide      refusée : la branche 'vide' n'a aucun element
    sans référence    refusé  : aucun noeud a pression imposee : le niveau de pression est indetermine (ajouter
 
+.. _validation_solveur_nodal_crane:
+
+Validation chiffrée : coefficients en série et en parallèle (Crane éq. 6-24)
+----------------------------------------------------------------------------
+
+**Résultat.** Le solveur nodal retrouve exactement la perte de charge et la
+répartition des débits calculées à la main par les règles de Crane.
+
+**Source** (relue le 08/12/2026) : Crane Co., *Flow of Fluids through Valves,
+Fittings and Pipe*, Technical Paper No. 410, 2009, **éq. 6-24, p. 6-5** : en série
+1/Cv_tot² = Σ 1/Cv_i², en parallèle Cv_tot = Σ Cv_i (mêmes relations en Kv).
+
+.. code-block:: python
+
+   import math
+   from ThermodynamicCycles.Hydraulic.network import HydraulicNetwork, KvElement
+
+   # Crane TP-410 (2009), éq. 6-24, p. 6-5 : coefficients en série et en parallèle,
+   #   série     1/Cv_tot² = Σ 1/Cv_i²
+   #   parallèle Cv_tot    = Σ Cv_i
+   # (mêmes relations en Kv). Montage : branche A = Kv 5 puis Kv 8 en série,
+   # branche B = Kv 6, A et B en parallèle, 10 m³/h d'eau à 20 °C.
+   KV_A = 1 / math.sqrt(1 / 5**2 + 1 / 8**2)
+   KV_TOT = KV_A + 6
+   Q = 10.0                                   # m³/h
+   net = HydraulicNetwork(fluid="water", T_K=293.15)
+   RHO = net.rho                              # kg/m³, eau à 20 °C (CoolProp)
+   net.add_node("amont", demand=-Q * RHO / 3600)
+   net.add_node("aval", fixed_pressure=3.0e5)
+   net.add_branch("A", "amont", "aval", [KvElement(5), KvElement(8)])
+   net.add_branch("B", "amont", "aval", [KvElement(6)])
+   r = net.solve()
+
+   dp_modele = r.branch_dp["B"]
+   dp_crane = (Q / KV_TOT) ** 2 * 1e5          # définition du Kv : m³/h d'eau sous 1 bar
+   qa = r.flows["A"] * 3600 / RHO
+   print(f"Kv équivalent (Crane)  : A {KV_A:.3f}, total {KV_TOT:.3f}")
+   print(f"dP amont-aval : Crane {dp_crane:.0f} Pa / solveur {dp_modele:.0f} Pa")
+   print(f"débit branche A : Crane {Q * KV_A / KV_TOT:.3f} m³/h / solveur {qa:.3f} m³/h")
+   print(f"convergé {r.converged}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Kv équivalent (Crane)  : A 4.240, total 10.240
+   dP amont-aval : Crane 95368 Pa / solveur 95368 Pa
+   débit branche A : Crane 4.141 m³/h / solveur 4.141 m³/h
+   convergé True
+
+**Pourquoi c'est exact.** Pour des Kv purs, la loi dp = (Q/Kv)²·1 bar donne les
+mêmes équations que la règle de Crane ; le solveur ne fait aucune approximation
+de plus.
+
+**Piège de la source.** La même page imprime, pour K en parallèle,
+1/K_tot = Σ 1/K_i. Avec K ∝ 1/Cv², la règle Cv_tot = Σ Cv_i donne
+1/√K_tot = Σ 1/√K_i : se fier à la relation en Cv.
+
+**Limite.** Ce cas ne valide que l'algèbre des Kv (aucun frottement de conduite) ;
+les lois de conduite sont validées sur leurs pages (:doc:`perte_pression_lineaire`).
+
 Pièges
 ------
 
@@ -215,10 +276,26 @@ Pièges
 Des réseaux complets, prêts à ouvrir, sont livrés avec l'IHM : voir la liste des
 17 scènes en fin de :doc:`index`.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Crane TP-410, éq. 6-24 p. 6-5, relue
    :class: validation
 
-   **Loi des nœuds et résolution par branches** : le circuit de la page est résolu et ses pressions mesurées.
+   **Source** : Crane TP-410 (2009), éq. 6-24. **Montage** : Kv 5 et 8 en série,
+   en parallèle avec Kv 6, 10 m³/h d'eau, résolu par ``HydraulicNetwork``.
 
-   Source : **Crane TP-410** (perte par branche) ; **lois de Kirchhoff** pour la distribution des débits.
+   .. list-table::
+      :header-rows: 1
 
+      * - Grandeur
+        - Crane (à la main)
+        - Solveur
+        - Écart
+      * - ΔP amont-aval
+        - 95 368 Pa
+        - 95 368 Pa
+        - 0
+      * - Débit branche série
+        - 4,141 m³/h
+        - 4,141 m³/h
+        - 0
+
+   **Conclusion.** Validé (détail : :ref:`validation_solveur_nodal_crane`).
