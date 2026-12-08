@@ -204,12 +204,130 @@ Sortie réelle :
 Voir aussi : :doc:`sortie_libre` (perte à la sortie d'une conduite) et
 :doc:`coudes_tes_singularites`.
 
+.. _validation_entree_puits:
+
+Validation chiffrée : le Diagramme 3.18 d'Idel'chik
+---------------------------------------------------
+
+**Source.** I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4ᵉ éd. revue et
+augmentée, Begell House, 2008, **Diagramme 3.18 « Straight intake circular shafts »,
+p. 211**, Re > 10⁴ (relu le 08/12/2026). Table « Values of ζ » : six schémas de
+tête, ζ en fonction de h/D0 ; les schémas 1 et 2 n'ont **pas de valeur imprimée à
+h/D0 = 0,1** (« – »).
+
+**Montage.** ζ du modèle aux h/D0 imprimés pour quatre schémas : les deux têtes
+sans chapeau (1, 2) et deux têtes à chapeau (4, celui de l'exemple, et 6).
+
+.. code-block:: python
+
+   from ThermodynamicCycles.Source import Source
+   from ThermodynamicCycles.Connect import Fluid_connect
+   from ThermodynamicCycles.Hydraulic import EntranceShaft
+
+   # Idel'chik 2008, Diagramme 3.18 p. 211 : « Values of zeta », Re > 1e4
+   H_D = (0.2, 0.3, 0.5, 0.7, 1.0)
+   PUBLIE = {  # schéma : zeta imprimé aux h/D0 ci-dessus
+       1: (4.40, 2.15, 1.58, 1.23, 1.06),   # tête plane
+       2: (48.0, 6.40, 1.73, 1.26, 1.06),   # tête conique
+       4: (1.30, 0.95, 0.75, 0.65, 0.60),   # chapeau, bord d'entrée épaissi
+       6: (0.77, 0.60, 0.41, 0.29, 0.25),   # entrée convergente et chapeau
+   }
+
+   def zeta(schema, h_sur_d):
+       s = Source.Object()
+       s.fluid, s.Ti_degC, s.Pi_bar, s.F_m3h = "air", 20, 1.01325, 3000
+       s.calculate()
+       e = EntranceShaft.Object()
+       e.d_hyd, e.scheme, e.h_over_D = 0.40, schema, h_sur_d
+       Fluid_connect(e.Inlet, s.Outlet)
+       e.calculate()
+       return e.ksi_loc
+
+   print("h/D0 :        " + "  ".join(f"{x:5.1f}" for x in H_D))
+   for schema, ligne in PUBLIE.items():
+       print(f"schéma {schema} publié : " + "  ".join(f"{z:5.2f}" for z in ligne))
+       print(f"schéma {schema} modèle : " + "  ".join(f"{zeta(schema, x):5.2f}" for x in H_D))
+
+Sortie réelle :
+
+.. code-block:: text
+
+   h/D0 :          0.2    0.3    0.5    0.7    1.0
+   schéma 1 publié :  4.40   2.15   1.58   1.23   1.06
+   schéma 1 modèle :  2.15   1.78   1.35   1.13   1.06
+   schéma 2 publié : 48.00   6.40   1.73   1.26   1.06
+   schéma 2 modèle :  6.40   2.72   1.47   1.16   1.06
+   schéma 4 publié :  1.30   0.95   0.75   0.65   0.60
+   schéma 4 modèle :  1.30   0.95   0.75   0.65   0.60
+   schéma 6 publié :  0.77   0.60   0.41   0.29   0.25
+   schéma 6 modèle :  0.77   0.60   0.41   0.29   0.25
+
+.. list-table:: Écarts
+   :header-rows: 1
+   :widths: 34 22 22 22
+
+   * - Schéma, h/D0
+     - Publié
+     - Modèle
+     - Écart
+   * - 4 et 6, tous les points
+     - —
+     - —
+     - **0**
+   * - 1 (tête plane), 0,2
+     - 4,40
+     - **2,15**
+     - **−51 %**
+   * - 1 (tête plane), 0,5
+     - 1,58
+     - **1,35**
+     - **−15 %**
+   * - 2 (tête conique), 0,2
+     - 48,0
+     - **6,40**
+     - **−87 %**
+
+**Ce que les chiffres disent.**
+
+- Les schémas à chapeau (3 à 6) reproduisent la table imprimée exactement :
+  l'exemple de cette page (schéma 4) est validé.
+- Les schémas 1 et 2 portent leur ligne **décalée d'une colonne** : la valeur
+  imprimée à h/D0 = 0,2 est placée à 0,1, celle de 0,3 à 0,2, etc. Le modèle
+  **sous-estime** la perte, d'autant plus que la tête est basse ; il rend aussi une
+  valeur à h/D0 = 0,1, où l'ouvrage n'en publie pas. Défaut consigné dans
+  ``BUGS_LIB.md``.
+
+**Conclusion.** Validé pour les schémas 3 à 6. Pour une tête plane ou conique
+(schémas 1, 2), lire ζ dans la table de la p. 211 tant que la bibliothèque n'est pas
+corrigée.
+
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Idel'chik, Diagramme 3.18 p. 211, relu
    :class: validation
 
-   **Idel'chik, diagramme 3.18 : entrée de conduite** (avec ou sans arrondi).
+   **Source** : I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4ᵉ éd., Begell
+   House, 2008, Diagramme 3.18 p. 211. **Montage** : ζ du modèle aux h/D0 imprimés.
 
-   Source : **I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, diagramme 3.18.
+   .. list-table::
+      :header-rows: 1
 
+      * - Schéma, h/D0
+        - Publié
+        - Modèle
+        - Écart
+      * - 4, 0,5 (exemple)
+        - 0,75
+        - 0,75
+        - 0
+      * - 1, 0,2
+        - 4,40
+        - 2,15
+        - −51 %
+      * - 2, 0,2
+        - 48,0
+        - 6,40
+        - −87 %
+
+   **Conclusion.** Validé pour les schémas 3 à 6 ; schémas 1 et 2 décalés d'une
+   colonne (détail : :ref:`validation_entree_puits`).

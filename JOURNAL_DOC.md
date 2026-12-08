@@ -2102,3 +2102,10 @@ expliqués dans la page.
 - **Fait.** Diagramme 4.1 p. 246 et Diagramme 5.2 p. 338-339 relus (n = 2, 4, 6 conformes à `diffuser_tables`). SuddenExpansion : 8 points, écart max. 0,01 (arrondi d'impression) ; GradualExpansion : 7 points exacts au millième. Encadré au format commun.
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** F8 : `entree_conduite`.
+
+## 2026-12-08 (soir, 11) — F8 : entrée en puits (EntranceShaft) contre Idel'chik 3.18
+
+- **Unité.** `004-hydraulic/entree_conduite.rst`.
+- **Fait.** Quota INCONNU à l'ouverture (mesure illisible, JSONDecodeError) : itération menée, signalé. Diagramme 3.18 relu p. 211. Schémas 3-6 exacts ; schémas 1 et 2 décalés d'une colonne (−51 % et −87 % à h/D0 = 0,2), valeur rendue à 0,1 où l'ouvrage n'en publie pas. BUGS_LIB : nouvelle entrée.
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** F8 : `grille_plaque`.

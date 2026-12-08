@@ -1276,3 +1276,9 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - Scène « Roue de recuperation (ASHRAE 2008 ch. 25 ex. 1) » : à l'ouverture, les deux nœuds d'entrée d'air (flèche) pointent vers la droite, dans le sens du fluide ; après « Arranger » (`CalculatorSubWindow.arrangeScene`), ils sont retournés en miroir et pointent vers la gauche, alors que leur prise de sortie reste à droite et le fluide part vers la droite. Les valeurs ne changent pas (positions seules).
 - Attendu : `orient_to_flow` ne retourne pas un symbole de source dont la sortie est déjà du côté aval.
 - Constaté en régénérant les figures du guide (`tools/scenes_exemple.py`, qui range désormais chaque scène par cette fonction avant l'export).
+
+## Hydraulic.EntranceShaft : schémas 1 et 2 décalés d'une colonne (relevé le 2026-12-08)
+- Idel'chik 2008, Diagramme 3.18, **p. 211** (le module dit seulement « Diagram 3.18 ») : la table « Values of ζ » imprime « – » à h/D0 = 0,1 pour les schémas 1 (tête plane) et 2 (tête conique) ; leurs valeurs commencent à h/D0 = 0,2.
+- `_zeta_table[1]` et `[2]` placent la première valeur imprimée (4,40 ; 48,0) à h/D0 = 0,1 : toute la ligne est **décalée d'une colonne vers la gauche**, la dernière valeur (1,06) étant dupliquée. Mesuré : schéma 1, h/D0 = 0,2 → 2,15 au lieu de 4,40 (−51 %) ; 0,5 → 1,35 au lieu de 1,58 (−15 %) ; schéma 2, 0,2 → 6,40 au lieu de 48,0 (−87 %) ; 0,3 → 2,72 au lieu de 6,40 (−58 %). La perte est sous-estimée.
+- Schémas 3 à 6 conformes à l'impression.
+- Attendu : lignes 1 et 2 recalées (première valeur à 0,2) et h/D0 < 0,2 refusé pour ces deux schémas (aucune valeur publiée), page citée. Mesure : `validation_entree_puits` de `004-hydraulic/entree_conduite.rst`.
