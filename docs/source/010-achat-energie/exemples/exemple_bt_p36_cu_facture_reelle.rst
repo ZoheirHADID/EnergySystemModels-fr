@@ -178,4 +178,90 @@ Pièges
 3. **Poste pointe.** Il n'existe pas en BT > 36 kVA : ne pas renseigner
    ``PS_pointe`` ni ``kWh_pointe``.
 
+Ce qu'on personnalise
+~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Les entrées qui changent le résultat
+   :header-rows: 1
+   :widths: 26 22 52
+
+   * - Entrée
+     - Valeur ici
+     - Ce qu'elle change, et à quoi la reconnaître
+   * - ``domaine_tension``
+     - *BT > 36 kVA*
+     - La grille TURPE appliquée **et** la structure de la facture. En BT > 36
+       kVA il n'y a **pas de poste pointe** : le renseigner fausse le calcul.
+   * - ``PS_HPH`` / ``PS_HCH`` / …
+     - 140 kVA ×4
+     - Les puissances souscrites, par poste horaire. Elles portent le **soutirage
+       fixe** (17,61 EUR/kVA/an) : c'est le premier poste variable de la facture.
+   * - ``version_utilisation``
+     - *CU*
+     - Courte utilisation. *LU* (longue utilisation) change la grille et ajoute
+       les termes ``b1``/``b2``/``b3``.
+   * - ``facturation_fixe``
+     - *"mois"*
+     - **Le piège n° 1 de cette facture** — voir la variante. Sans lui, les
+       composantes fixes passent au prorata des jours.
+   * - ``c_euro_kwh_CSPE_TICFE``
+     - 0,02579
+     - L'accise **lue sur la facture**. Sans elle, la grille s'applique et
+       ``AcciseNonVerifieeWarning`` prévient que le taux n'est pas sourcé.
+   * - ``start`` / ``end``
+     - 09/12 → 09/01
+     - 32 jours. La durée pilote le prorata, mais aussi **la date** qui choisit
+       la grille TURPE et le taux de CTA.
+
+Variante exécutée : ce que coûte un ``facturation_fixe`` oublié
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La même facture, au même prix, avec et sans ``facturation_fixe="mois"`` :
+
+.. code-block:: python
+
+   # variante : le meme releve, avec et sans l'option de facturation au mois
+   from Facture.TURPE import input_Contrat, TurpeCalculator, input_Facture, input_Tarif
+
+   def total(facturation_fixe):
+       contrat = input_Contrat(
+           domaine_tension="BT > 36 kVA", version_utilisation="CU",
+           cadre_contractuel="contrat unique",
+           PS_HPH=140, PS_HCH=140, PS_HPB=140, PS_HCB=140,
+           pourcentage_ENR=0, abonnement_annuel=0)
+       tarif = input_Tarif(c_euro_kWh_HPH=0.102462, c_euro_kWh_HCH=0.102462,
+                           c_euro_kwh_CSPE_TICFE=0.02579)
+       kw = dict(start="2025-12-09", end="2026-01-09",
+                 kWh_HPH=9337, kWh_HCH=1405)
+       if facturation_fixe:
+           kw["facturation_fixe"] = facturation_fixe
+       calc = TurpeCalculator(contrat, tarif, input_Facture(**kw))
+       calc.calculate_turpe()
+       return calc.df_totaux.set_index("Ligne").loc["= Total HTVA", "Résultat"]
+
+   print("au mois  :", round(total("mois"), 2), "EUR")
+   print("au prorata:", round(total(None), 2), "EUR")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   au mois   : 2383.45 EUR
+   au prorata: 2399.12 EUR
+
+**Ce que la variante mesure, au centime.** L'oubli de ``facturation_fixe="mois"``
+coûte **15,67 EUR HTVA** sur cette facture de 32 jours — et **18,80 EUR TTC**.
+Avec un seul poste ailleurs :
+
+* l'**acheminement** passe de 951,55 à **964,40 EUR** (+12,85) ;
+* les **taxes** suivent, de 331,25 à **334,07 EUR** (+2,82), parce que la CTA
+  s'applique à l'assiette d'acheminement : l'erreur se compose avec elle-même.
+
+**Pourquoi 15,67 EUR et pas 10,70.** Le prorata porte sur **32 jours**, alors
+qu'un douzième de mois ne vaut que 1/12 d'année. L'écart dépend donc du nombre de
+jours du relevé : sur un mois de 30 jours il s'inverse presque, sur 32 il
+pénalise. C'est bien une **convention du fournisseur**, pas une règle du domaine
+de tension — d'où l'importance de lire l'en-tête des lignes fixes.
+
+
 Voir aussi : :doc:`exemple_bt_p36_cu`, :doc:`../guide_audit_facture`.

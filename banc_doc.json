@@ -1676,16 +1676,16 @@
    "recul": null
   },
   "docs/source/010-achat-energie/exemples/exemple_bt_p36_cu_facture_reelle.rst": {
-   "blocs": 1,
-   "empreinte": "fea2c462e26650f2",
-   "mesure": "2026-12-03T19:45",
+   "blocs": 2,
+   "empreinte": "2d658096dfb3010d",
+   "mesure": "2026-12-08T08:03",
    "figures": [],
    "blocage": null,
-   "motif": "manque : table de personnalisation et variante exécutée",
+   "motif": "",
    "extraits": null,
-   "cran": 4,
-   "nom": "figure réelle",
-   "cran_max": 4,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
    "recul": null
   },
   "docs/source/010-achat-energie/exemples/exemple_hta_cu_pf.rst": {
