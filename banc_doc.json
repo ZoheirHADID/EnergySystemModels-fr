@@ -92,9 +92,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/ballon_stratifie.rst": {
-   "blocs": 2,
-   "empreinte": "72124af7e819c639",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 3,
+   "empreinte": "d5e4ab516eb6833c",
+   "mesure": "2026-12-08T22:09",
    "figures": [
     "../images/schema_ballon_stratifie.svg"
    ],

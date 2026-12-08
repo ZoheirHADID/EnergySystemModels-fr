@@ -1314,3 +1314,12 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Constat** (documenté dans `test/HeatTransfer/test_conduite_calorifugee_cengel.py`, non corrigé) : β = 0,0034 en dur, µ/k/Cp à T_amb, ρ humide à l'HR de la pièce évaluée à T_film. h : −0,2 % à 70 °C, −15 % à 200 °C, −76 % à 300 °C. Dittus-Boelter intérieur avec n = 0,4 pour un fluide refroidi (0,3) et bascule à Re 2 300.
 - **Doc** : `001-heat_transfer/pipe_insulation_analysis.rst` § validation_conduite_cengel_9_1 (consigne : tuyau nu chaud à recalculer).
 - **Transmis** à loop-energysystemmodels.
+
+### `Tank.StratifiedStorageTank` — conduction non conservative aux couches d'extrémité (08/12/2026)
+
+- **Constat** : `coef_diff_1 = λ·S/Hstr_1` (couche 1) mais la couche 2 cède `coef_diff_i·(T2−T1)` avec `coef_diff_i = λ·S/Hstr` ; Hstr_1 = 0,4 m, Hstr = 0,15 m (défauts). Les deux flux d'une même interface diffèrent : énergie créée ou détruite. Idem en bas (`coef_diff_N`).
+- **Mesure** : U = 0, sans débit, après 2 h de charge à 70 °C : **+1,85 kWh en 48 h** (attendu 0). Au repos 60 → 12 °C, 72 h : moyenne 51,065 °C pour 51,281 (volume mélangé) ; avec λ = 0 : 51,393 (écart physique attendu, de signe opposé).
+- **Proposition** : une seule conductance par interface, λ·S / ((H_i + H_{i+1})/2), appliquée avec des signes opposés aux deux couches.
+- **Limite associée** : aucune correction d'inversion (haut 55,6 °C au-dessus de couches à 57,8 °C au repos).
+- **Doc** : `002-thermodynamic_cycles/ballon_stratifie.rst` § validation_ballon_stratifie (consigne `lamda = 0` au repos).
+- **Transmis** à loop-energysystemmodels.

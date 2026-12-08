@@ -240,16 +240,102 @@ plus froide que la couche du dessous. Dans un vrai ballon, cette eau plus dense
 redescendrait et brasserait le haut ; le modèle ne représente pas ce brassage
 par flottabilité.
 
+.. _validation_ballon_stratifie:
+
+Contrôles chiffrés : solution exacte et conservation de l'énergie
+-----------------------------------------------------------------
+
+**Résultat.** Aucun cas publié n'est encore confronté à ce modèle. Deux contrôles
+sans source externe montrent un défaut : **la conduction entre la couche
+d'extrémité et sa voisine crée ou détruit de l'énergie** (+1,85 kWh en 48 h sur un
+ballon de 5 m³ isolé parfaitement).
+
+**Consigne.** Pour un bilan d'énergie au repos sur plusieurs jours, écrire
+``lamda = 0`` (pas de conduction entre couches) : l'écart à la solution exacte
+tombe alors à 0,1 K en 72 h. En charge ou décharge, l'advection domine et
+l'effet est faible.
+
+.. code-block:: python
+
+   import math
+   from ThermodynamicCycles.Tank import StratifiedStorageTank
+   from ThermodynamicCycles.FluidPort.FluidPort import ThermoPropsSI
+
+   # 1) Ballon au repos, uniforme à 60 °C, pièce à 12 °C, 72 h.
+   #    Volume mélangé : T(t) = Ta + (T0 - Ta).exp(-UA.t / (rho.V.C))
+   for lam in (0.62, 0.0):
+       b = StratifiedStorageTank.Object()
+       b.N, b.Tinit_degC, b.Tamb_degC, b.U, b.t, b.lamda = 10, 60.0, 12.0, 1.0, 3600, lam
+       for _ in range(72):
+           b.calculate()
+       UA = b.U * (b.A1 + b.An + b.Ai * (b.N - 2))
+       exacte = 12 + 48 * math.exp(-72 * 3600 * UA / (b.rho * b.V * b.C))
+       moyenne = 60 + b.Delta_u_kWh * 3.6e6 / (b.rho * b.V * b.C)
+       print(f"lamda {lam}: moyenne 72 h {moyenne:.3f} °C, volume mélangé {exacte:.3f} °C")
+
+   # 2) Conservation : sans pertes (U = 0) et sans débit, l'énergie doit rester constante.
+   b = StratifiedStorageTank.Object()
+   b.N, b.Tinit_degC, b.Tamb_degC, b.U, b.t = 10, 20.0, 20.0, 0.0, 3600
+   P = 3e5
+   b.port_hot_a.fluid, b.port_hot_a.P, b.port_hot_a.F = "water", P, 0.2
+   b.port_hot_a.h = ThermoPropsSI("H", "P", P, "T", 70 + 273.15, "water")
+   b.calculate(); b.calculate()          # 2 h de charge : profil stratifié
+   b.port_hot_a.F = 1e-12                # puis arrêt
+   E0 = b.cumul_Qstr_kWh
+   for _ in range(48):
+       b.calculate()
+   print(f"U = 0, 48 h au repos : énergie gagnée {b.cumul_Qstr_kWh - E0:.2f} kWh (attendu 0)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   lamda 0.62: moyenne 72 h 51.065 °C, volume mélangé 51.281 °C
+   lamda 0.0: moyenne 72 h 51.393 °C, volume mélangé 51.281 °C
+   U = 0, 48 h au repos : énergie gagnée 1.85 kWh (attendu 0)
+
+**Pourquoi.** La couche du haut (épaisseur 0,4 m) reçoit λ·S·ΔT/0,4 de sa voisine,
+qui en cède λ·S·ΔT/0,15 (épaisseur des couches internes). Les deux flux devraient
+être égaux, calculés sur la distance entre les centres des couches.
+
+**Lecture du cas 1.** Avec ``lamda = 0``, la moyenne reste au-dessus de la solution
+exacte (+0,11 K) : les couches d'extrémité, plus exposées, refroidissent plus vite
+et perdent ensuite moins. Avec ``lamda = 0.62``, la fuite numérique fait passer la
+moyenne en dessous (−0,22 K).
+
+**Limite.** Au repos, le haut refroidi (55,6 °C) reste au-dessus de couches plus
+chaudes (57,8 °C) : le modèle ne mélange pas une inversion de température, que la
+flottabilité mélangerait en réalité.
+
 Voir aussi
 ----------
 
 - :doc:`../013-simulation-temporelle/ballon_stratifie_temps` — une journée de
   charge et de puisage, le nœud de l'IHM et le choix du nombre de couches.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : aucun cas publié ; contrôles de conservation
    :class: validation
 
-   **Ballon stratifié** : traduction du modèle Modelica ``StratifiedStorageTank.mo`` (N couches, convection upwind, conduction, pertes).
+   **Source** : aucune confrontation à un cas publié (la référence citée, le modèle
+   Modelica ``StratifiedStorageTank.mo``, est le modèle traduit, pas une validation).
+   **Montage** : ballon de 5 m³ au repos, solution exacte du volume mélangé et
+   bilan d'énergie à pertes nulles.
 
-   Source : **Modelica, *Fluid.Storage.StratifiedStorageTank*.**
+   .. list-table::
+      :header-rows: 1
 
+      * - Contrôle
+        - Attendu
+        - Modèle
+        - Écart
+      * - Moyenne à 72 h, ``lamda = 0``
+        - 51,281 °C
+        - 51,393 °C
+        - +0,11 K
+      * - Énergie, U = 0, 48 h
+        - 0 kWh
+        - +1,85 kWh
+        - conduction non conservative
+
+   **Conclusion.** Non validé. Défaut de conservation consigné dans ``BUGS_LIB.md``
+   (détail : :ref:`validation_ballon_stratifie`).

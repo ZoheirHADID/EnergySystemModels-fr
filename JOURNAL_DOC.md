@@ -2200,3 +2200,10 @@ expliqués dans la page.
 - **Fait.** github-38 a corrigé VB2. Graphes c (lignes 1,0 et ∞) et e relus p. 271-272. Validation relancée : quatre types exacts sur 9 lignes l/b × 7 angles ; l/b 3 refusé au graphe d. Variante réexécutée (axe central 17 951 Pa à 15°). Type `double_top_bottom_hinged` ajouté aux tables d'entrée. BUGS_LIB marqué corrigé.
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** Chapitre 002, `ballon_stratifie`.
+
+## 2026-12-08 (nuit, 25) — F8 chapitre 002 : ballon stratifié
+
+- **Unité.** `002-thermodynamic_cycles/ballon_stratifie.rst`.
+- **Fait.** Aucun cas publié (la « source » était le modèle Modelica traduit ; Duffie & Beckman non détenu). Deux contrôles sans source : volume mélangé au repos et conservation à U = 0. Défaut trouvé : conductance d'interface différente des deux côtés (λS/0,4 contre λS/0,15) → +1,85 kWh en 48 h. Consigne `lamda = 0` au repos. Inversion non mélangée signalée. BUGS_LIB + demande loop lib.
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** `capteur_signaux`, puis chaudières.
