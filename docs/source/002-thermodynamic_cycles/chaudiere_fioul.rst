@@ -316,6 +316,65 @@ Pièges
   barre « Pertes cendres » (toujours nulle) pour le fioul, hérités du modèle
   parent — défaut signalé dans ``BUGS_LIB.md`` ; les valeurs tracées sont justes.
 
+.. _validation_chaudiere_fioul:
+
+Validation chiffrée : le classeur de la norme EN 12952-15
+---------------------------------------------------------
+
+**Résultat.** Le modèle retrouve les cellules du classeur officiel à 2,3·10⁻⁴ près
+au pire (perte aux fumées) ; les rendements à 5·10⁻⁵.
+
+**Source** : classeur de calcul « Fuel Oil boiler efficiency EN1295X —
+rev20190718 » fourni avec EN 12952-15 §4.2 (registre
+``en12952_15_boiler_excel_fuel_oil_2019``) : chaudière à tubes d'eau de 69 MW,
+6 800 l/h de fioul à 140 °C, fumées à 140 °C, O₂ 3 % sec, CO 40 ppm.
+
+.. code-block:: python
+
+   from ThermodynamicCycles.Combustion.FuelOil_Boiler_Efficiency_EN1295X import FuelOil_Boiler_Efficiency
+
+   # Cas fourni avec le classeur de calcul de la norme EN 12952-15
+   # « Fuel Oil boiler efficiency EN1295X - rev20190718 » : cellules calculées du classeur.
+   CLASSEUR = {
+       "efficiency_LHV":    ("rendement PCI", 0.9452377814),
+       "efficiency_HHV":    ("rendement PCS", 0.8775148159),
+       "flue_gas_loss_HHV": ("perte fumées PCS (kW)", 8611.595942),
+       "radiation_loss":    ("perte rayonnement (kW)", 218.9136323),
+       "T_condensation":    ("rosée des fumées (°C)", 49.95501897),
+       "air_flow_Nm3h":     ("débit d'air (Nm3/h)", 73668.99455),
+   }
+   FIOUL = {"C": 0.857071588924919, "H": 0.13868795210775753, "O": 0.000997755051134946,
+            "N": 0.000947867298578199, "S": 0.0022948366176103797}
+
+   b = FuelOil_Boiler_Efficiency(
+       fuel_composition=FIOUL, fuel_LHV_kWh_kg=11.818, fuel_flow_l_h=6800,
+       fuel_density_kg_l=0.81774, fuel_temperature_C=140, fuel_cp_kJ_kgK=2.0,
+       flue_gas_temperature_C=140, O2_measured=0.03, CO_ppm=40,
+       ambient_temperature_C=27, ambient_RH=0.35, air_temperature_C=60,
+       boiler_type="water_tube", design_useful_heat_kW=69000)
+   b.calculate()
+   for attr, (nom, ref) in CLASSEUR.items():
+       v = getattr(b, attr)
+       print(f"{nom:24s} classeur {ref:12.6g} / modèle {v:12.6g}  ({(v / ref - 1):+.1e})")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   rendement PCI            classeur     0.945238 / modèle     0.945284  (+4.9e-05)
+   rendement PCS            classeur     0.877515 / modèle     0.877549  (+3.9e-05)
+   perte fumées PCS (kW)    classeur       8611.6 / modèle      8609.59  (-2.3e-04)
+   perte rayonnement (kW)   classeur      218.914 / modèle      218.914  (-3.5e-11)
+   rosée des fumées (°C)    classeur       49.955 / modèle       49.955  (+2.8e-11)
+   débit d'air (Nm3/h)      classeur        73669 / modèle      73668.6  (-5.7e-06)
+
+**Pourquoi les écarts.** Le modèle calcule l'enthalpie des fumées avec CoolProp,
+le classeur avec ses polynômes. Les grandeurs qui n'en dépendent pas (rayonnement,
+point de rosée) tombent à l'arrondi machine.
+
+Vérifié par ``test/Combustion/test_FuelOil_Boiler_Efficiency_EN1295X.py``
+(12 cellules).
+
 Voir aussi
 ----------
 
@@ -327,9 +386,27 @@ Voir aussi
 * :doc:`../ports_connexions` — les ports eau et fumées (``FluidPort``, mélange de
   gaz humide).
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : classeur EN 12952-15 « Fuel Oil EN1295X rev20190718 »
    :class: validation
 
-   **EN 12952-15 §4.2 et EN 12953-11, méthode indirecte** : pertes par les fumées, les imbrûlés, le rayonnement et la condensation.
+   **Source** : classeur de calcul fourni avec EN 12952-15 §4.2, registre
+   ``en12952_15_boiler_excel_fuel_oil_2019``. **Montage** : chaudière 69 MW,
+   6 800 l/h, fumées à 140 °C ; 12 cellules comparées.
 
-   Source : **EN 12952-15 et EN 12953-11** (méthode indirecte du rendement).
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Classeur
+        - Modèle
+        - Écart
+      * - Rendement PCS
+        - 0,877515
+        - 0,877549
+        - +4·10⁻⁵
+      * - Perte aux fumées PCS
+        - 8 611,6 kW
+        - 8 609,6 kW
+        - −2,3·10⁻⁴
+
+   **Conclusion.** Validé (détail : :ref:`validation_chaudiere_fioul`).

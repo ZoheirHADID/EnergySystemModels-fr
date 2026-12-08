@@ -2242,3 +2242,10 @@ expliqués dans la page.
 - **Fait.** Moran et al. 2003, Table T-2 p. 522 relue (h_f 251,13 et 334,91 kJ/kg). Chaleur utile 921,8 kW pour 921,6 (+0,02 %, eau à 3 bar contre saturée). Ancien encadré (« aucune corrélation publiée ») remplacé ; rendement déclaré donnée constructeur.
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** `chaudiere_fioul`.
+
+## 2026-12-08 (nuit, 31) — F8 chapitre 002 : chaudière fioul
+
+- **Unité.** `002-thermodynamic_cycles/chaudiere_fioul.rst`.
+- **Fait.** Section exécutée contre le classeur « Fuel Oil EN1295X rev20190718 » (6 cellules affichées, 12 au test lib, 24 tests passés) : rendements à 5·10⁻⁵, perte fumées à 2,3·10⁻⁴, rayonnement et rosée exacts. Ancien encadré (norme citée sans chiffre) remplacé.
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** `chiller`.

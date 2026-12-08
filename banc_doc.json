@@ -148,9 +148,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/chaudiere_fioul.rst": {
-   "blocs": 3,
-   "empreinte": "b297c5c423c1c92c",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 4,
+   "empreinte": "6f277c63d47c00dc",
+   "mesure": "2026-12-08T23:20",
    "figures": [
     "../images/002_chaudiere_fioul_bilan.svg"
    ],
