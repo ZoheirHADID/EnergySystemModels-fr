@@ -157,25 +157,39 @@ Pour chaque face, le modèle :
 - Calcule les flux de convection et de rayonnement
 - Somme les contributions pour obtenir le transfert total
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Çengel & Ghajar, exemple 9-2 p. 546-547, relu
    :class: validation
 
-   **Çengel & Ghajar, exemple 9-2 p. 546-547** (convection naturelle) : les trois
-   orientations d'une plaque de 0,6 × 0,6 m à 90 °C dans une pièce à 30 °C, puis le
-   cube qui les assemble.
+   **Source** : Çengel & Ghajar, *Heat and Mass Transfer*, 5ᵉ éd. SI (2015), exemple 9-2.
+   **Montage** : cube de 0,6 m à 90 °C dans l'air à 30 °C, ``correlation='cengel'``,
+   propriétés de l'air de l'exemple, rayonnement exclu.
 
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - Total du cube
+        - 652,2 W
+        - 650,9 W
+        - −0,20 %
+      * - Avec le défaut ``legacy``
+        - 652,2 W
+        - 30 394 W
+        - × 47
+
+   **Conclusion.** Validé avec ``correlation='cengel'`` ; le défaut ``legacy`` est faux
+   sur une petite boîte (voir l'avertissement ci-dessous).
    Vérifié par ``test/HeatTransfer/test_corps_parallelepipedique_cengel.py``.
-
-   Source : **Çengel & Ghajar, *Heat and Mass Transfer*, 5e éd. SI (2015)**,
-   exemple 9-2 p. 546-547 ; Table 1-5 p. 26 (plages du coefficient de convection).
 
 Six faces, trois orientations, un total
 ----------------------------------------
 
-**Le montage.** Un **cube de 0,6 m** à 90 °C dans une pièce à 30 °C (ΔT = 60 K),
-dont chaque face est exactement la plaque de l'exemple 9-2. Les quatre faces
-verticales valent la plaque verticale, le dessus la plaque chauffante vers le haut,
-le dessous la plaque chauffante vers le bas.
+**Montage.** Cube de 0,6 m à 90 °C dans une pièce à 30 °C (ΔT = 60 K),
+``correlation='cengel'``. Chaque face est la plaque de l'exemple 9-2 : quatre faces
+verticales, un dessus chauffant vers le haut, un dessous chauffant vers le bas.
 
 .. list-table:: Exemple 9-2, face par face
    :header-rows: 1
@@ -207,19 +221,12 @@ le dessous la plaque chauffante vers le bas.
      - **650,887**
      - **−0,20 %**
 
-**Ce que le tableau fait apparaître, et qu'un total seul cacherait.** Le dessous
-évacue **presque exactement moitié moins** que le dessus (64,2 contre 128), et les
-faces verticales se placent entre les deux. C'est la physique de la convection
-naturelle : une face chaude qui regarde le plafond est **aidée** par le panache,
-une face qui regarde le sol est **gênée** par sa propre couche limite. Les écarts du
-modèle (−0,37, +0,30, −0,01) alternent autour de ces trois régimes sans en
-privilégier un — c'est ce qu'on demande à une corrélation.
+**Résultat.** Les trois orientations sont retrouvées à mieux que 0,4 %, le total
+à 0,20 % (650,9 W pour 652,2 W).
 
-**Conclusion.** Le corps parallélépipédique reproduit les **trois orientations**
-publiées à mieux que **0,4 %**, et le total du cube à **0,20 %** (650,887 W contre
-652,2 W publiés). La validation est d'autant plus forte qu'elle porte sur **quatre
-grandeurs indépendantes** : si une seule corrélation d'orientation était fausse, le
-total ne pourrait pas tomber juste.
+**À retenir.** Le dessous évacue moitié moins que le dessus (64 W contre 128 W) :
+l'air chaud monte librement au-dessus de la face supérieure et reste piégé sous la
+face inférieure. Ne pas appliquer un même coefficient aux six faces.
 
 .. warning::
 

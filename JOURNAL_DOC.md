@@ -2172,3 +2172,10 @@ expliqués dans la page.
 - **Fait.** Kv max STAP/STAM sans source dans la lib, fiche IMI TA absente de la bibliothèque : encadré « non faite, source non détenue », consigne `kv_max` relevé sur fiche ; ancien renvoi ISA/CEI (hors sujet) retiré. BUGS_LIB + demande loop lib. github-38 a pris la demande (VB2-VB9, a4d3ab7e) ; VB7-VB9 (bascule ScreenGrid/Orifice/Coil) attendent Zoheir.
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** F8 chapitre 004 terminé hors `methodes_2k_3k` (sans cas publié) ; encadrés des autres chapitres.
+
+## 2026-12-08 (nuit, 21) — F8 chapitre 001 : corps parallélépipédique
+
+- **Unité.** `001-heat_transfer/corps_parallelepipedique.rst`.
+- **Fait.** Encadré au format commun (Çengel 9-2 : 650,9 W pour 652,2 W avec `cengel`, × 47 avec `legacy`), montage précisé (`correlation='cengel'`, propriétés de l'exemple, e = 0), paragraphes « Ce que le tableau fait apparaître » et « Conclusion » réécrits en style direct. Test de la lib relancé : 10 passés. `composite_wall_heat_transfer` sauté : VB1 (lame d'air) en cours côté lib.
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** `pipe_insulation_analysis` (Çengel 9-1), puis `reseau_thermique`.
