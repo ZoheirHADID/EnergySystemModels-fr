@@ -1264,7 +1264,9 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - `D_in_pouces` est commenté « diamètre nominal » dans les deux modules ; la documentation de `fluids.Hooper2K` définit `Di` comme le diamètre **intérieur** en pouces (celle de `Darby3K` prend bien le NPS). En DN50 série 40 (2,067"), le terme turbulent de Hooper varie de 1,1 %. À trancher sur la publication de Hooper (source à fournir), non affirmé ici.
 - Traitement dans le guide : section `validation_2k_3k` de `004-hydraulic/methodes_2k_3k.rst`.
 
-## Hydraulic.MovableFlap : deux tables sur trois attribuées au mauvais type de volet, pages fausses (relevé le 2026-12-08)
+## ✅ CORRIGÉ le 2026-12-08 (lib 7b9733b2) — Hydraulic.MovableFlap : deux tables sur trois attribuées au mauvais type de volet, pages fausses (relevé le 2026-12-08)
+
+- **Corrigé** : graphes c et d réaffectés, lignes « ∞ » inventées retirées (l/b > 2 refusé au graphe d), graphe e ajouté (`double_top_bottom_hinged`), pages 270-272. Revérifié par la doc : quatre types exacts sur toutes les lignes imprimées.
 - Idel'chik 2008, Diagramme 4.23, relu : il est aux pages imprimées **270-272** (le module et `test_idelchik_singularities.py` citent « p.306-308 » / « p.306 », qui sont les numéros de page du PDF + 1, pas ceux de l'ouvrage).
 - `single_top_hinged` = graphe a (extraction, volet simple articulé en haut) : **exact** sur les lignes 1,0 / 2,0 / ∞.
 - `double_top_hinged` porte les lignes 1,0 et 2,0 du **graphe b** (p. 271, sans légende de type dans l'exemplaire), pas celles du graphe d « Double, top-hinged flaps ». Écart au graphe d : 16 contre 14 à 15° (l/b 1) ; 21 contre 31 (−32 %), 13 contre 21 à 20° (l/b 2).

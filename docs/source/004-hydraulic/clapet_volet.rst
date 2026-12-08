@@ -74,7 +74,7 @@ Entrées du modèle
      - —
    * - ``flap_type``
      - ``'single_top_hinged'``
-     - single_top_hinged \| double_top_hinged \| single_center_hinged
+     - single_top_hinged \| double_top_hinged \| single_center_hinged \| double_top_bottom_hinged
    * - ``alpha_deg``
      - ``45.0``
      - —
@@ -109,8 +109,8 @@ Paramètres à personnaliser
      - Premier facteur : ζ passe de 11 à 2 entre 15 et 90° pour un volet
        carré articulé en haut.
    * - ``flap_type``
-     - ``"single_top_hinged"``, ``"double_top_hinged"`` ou
-       ``"single_center_hinged"``
+     - ``"single_top_hinged"``, ``"double_top_hinged"``,
+       ``"single_center_hinged"`` ou ``"double_top_bottom_hinged"``
      - Change la table de ζ.
    * - ``l_over_b``
      - longueur / largeur du volet (1 à 10 ; au-delà, traité comme 10)
@@ -146,15 +146,15 @@ Sortie réelle :
 .. code-block:: text
 
    angle   un volet haut   deux volets haut   axe central   (dP en Pa)
-     15°           4293              6244          5463
-     20°           2458              4293          3512
-     30°           1561              2224          1912
-     45°           1171              1444          1483
-     60°            976              1210          1171
-     90°            780              1015           937
+     15°           4293              5463         17951
+     20°           2458              3512         10146
+     30°           1561              1912          4293
+     45°           1171              1483          1951
+     60°            976              1171          1171
+     90°            780               937           780
 
 Lecture : un clapet entrouvert à 15° perd 5,5 fois plus qu'ouvert à 90° (4,3
-contre 0,8 kPa ici). Pour un clapet anti-retour, c'est le débit qui fixe
+contre 0,8 kPa ici) ; un volet pivotant au centre, 23 fois plus (18 kPa). Pour un clapet anti-retour, c'est le débit qui fixe
 l'angle d'ouverture : à faible débit, le volet reste peu ouvert et la perte
 relative est la plus forte. Le modèle ne calcule pas cet équilibre : l'angle
 est une **donnée**.
@@ -227,7 +227,7 @@ fonction de l'angle α et de l/b :
   (l/b = 1,0 ; 2,0) ;
 - **c** — volet simple pivotant au centre (« single center-hinged », l/b = 1,0 ; ∞) ;
 - **d** — deux volets articulés en haut (« double, top-hinged », l/b = 1,0 ; 2,0) ;
-- **e** — deux volets, l'un en haut, l'autre en bas (non modélisé).
+- **e** — deux volets, l'un en haut, l'autre en bas (l/b = 1,0 ; 2,0 ; ∞).
 
 **Montage.** Chaque type du modèle est confronté au graphe que son nom désigne,
 sur les sept angles imprimés.
@@ -244,9 +244,14 @@ sur les sept angles imprimés.
        ("single_top_hinged", "a, volet simple articulé en haut", 1.0): (11, 6.3, 4.5, 4.0, 3.0, 2.5, 2.0),
        ("single_top_hinged", "a, volet simple articulé en haut", 2.0): (17, 12, 8.5, 6.9, 4.0, 3.1, 2.5),
        ("single_center_hinged", "c, volet simple pivotant au centre", 1.0): (46, 26, 16, 11, 5.0, 3.0, 2.0),
+       ("single_center_hinged", "c, volet simple pivotant au centre", 10.0): (59, 35, 21, 14, 5.0, 3.0, 2.4),
        ("double_top_hinged", "d, deux volets articulés en haut", 1.0): (14, 9.0, 6.0, 4.9, 3.8, 3.0, 2.4),
        ("double_top_hinged", "d, deux volets articulés en haut", 2.0): (31, 21, 14, 9.8, 5.2, 3.5, 2.4),
+       ("double_top_bottom_hinged", "e, deux volets, haut et bas", 1.0): (19, 13, 8.5, 6.3, 3.8, 3.0, 2.4),
+       ("double_top_bottom_hinged", "e, deux volets, haut et bas", 2.0): (44, 24, 15, 11, 6.0, 4.0, 2.8),
+       ("double_top_bottom_hinged", "e, deux volets, haut et bas", 10.0): (59, 36, 24, 17, 8.6, 5.7, 2.8),
    }
+   # l/b = 10 : la ligne « ∞ » imprimée (le modèle la place à l/b = 10)
 
    def zeta(type_volet, l_sur_b, angle):
        src = Source.Object()
@@ -277,61 +282,39 @@ Sortie réelle :
      modèle :  17.0   12.0    8.5    6.9    4.0    3.1    2.5
    single_center_hinged, l/b = 1 — graphe c, volet simple pivotant au centre
      publié :  46.0   26.0   16.0   11.0    5.0    3.0    2.0
-     modèle :  14.0    9.0    6.0    4.9    3.8    3.0    2.4
+     modèle :  46.0   26.0   16.0   11.0    5.0    3.0    2.0
+   single_center_hinged, l/b = 10 — graphe c, volet simple pivotant au centre
+     publié :  59.0   35.0   21.0   14.0    5.0    3.0    2.4
+     modèle :  59.0   35.0   21.0   14.0    5.0    3.0    2.4
    double_top_hinged, l/b = 1 — graphe d, deux volets articulés en haut
      publié :  14.0    9.0    6.0    4.9    3.8    3.0    2.4
-     modèle :  16.0   11.0    8.0    5.7    3.7    3.1    2.6
+     modèle :  14.0    9.0    6.0    4.9    3.8    3.0    2.4
    double_top_hinged, l/b = 2 — graphe d, deux volets articulés en haut
      publié :  31.0   21.0   14.0    9.8    5.2    3.5    2.4
-     modèle :  21.0   13.0    9.3    6.9    4.0    3.2    2.6
+     modèle :  31.0   21.0   14.0    9.8    5.2    3.5    2.4
+   double_top_bottom_hinged, l/b = 1 — graphe e, deux volets, haut et bas
+     publié :  19.0   13.0    8.5    6.3    3.8    3.0    2.4
+     modèle :  19.0   13.0    8.5    6.3    3.8    3.0    2.4
+   double_top_bottom_hinged, l/b = 2 — graphe e, deux volets, haut et bas
+     publié :  44.0   24.0   15.0   11.0    6.0    4.0    2.8
+     modèle :  44.0   24.0   15.0   11.0    6.0    4.0    2.8
+   double_top_bottom_hinged, l/b = 10 — graphe e, deux volets, haut et bas
+     publié :  59.0   36.0   24.0   17.0    8.6    5.7    2.8
+     modèle :  59.0   36.0   24.0   17.0    8.6    5.7    2.8
 
-.. list-table:: Écart à 15° (là où il est le plus grand)
-   :header-rows: 1
-   :widths: 40 15 15 15 15
+**Résultat.** Les quatre types reproduisent leur graphe exactement, sur les sept
+angles et toutes les lignes l/b imprimées (graphes a, c, d, e).
 
-   * - Type du modèle (graphe désigné)
-     - l/b
-     - Publié
-     - Modèle
-     - Écart
-   * - ``single_top_hinged`` (a)
-     - 1,0 et 2,0
-     - 11 ; 17
-     - **11 ; 17**
-     - **0** (sept angles)
-   * - ``single_center_hinged`` (c)
-     - 1,0
-     - 46
-     - **14**
-     - **−70 %**
-   * - ``double_top_hinged`` (d)
-     - 1,0
-     - 14
-     - **16**
-     - **+14 %**
-   * - ``double_top_hinged`` (d)
-     - 2,0
-     - 31
-     - **21**
-     - **−32 %**
+**Graphe b non modélisé** : volet simple articulé en haut, sans légende de type
+dans l'exemplaire ; ses valeurs restent accessibles en lisant la table p. 271.
 
-**Ce que les chiffres disent.**
+**Limite.** Hors des lignes imprimées, le modèle refuse : ``double_top_hinged``
+avec l/b = 3 lève ``ValueError`` (graphe d publié jusqu'à 2). La ligne « ∞ » est
+placée à l/b = 10.
 
-- ``single_top_hinged`` reproduit le graphe a **exactement**, sur les sept angles
-  et les deux rapports l/b imprimés : c'est le cas de l'exemple de cette page.
-- ``single_center_hinged`` rend **la table des volets doubles** (graphe d), pas
-  celle du volet pivotant au centre : 14 au lieu de 46 à 15°, 4,9 au lieu de 11 à
-  30°. Un volet pivotant presque fermé est **sous-estimé de 55 à 70 %**.
-- ``double_top_hinged`` rend **la table du graphe b** (volet simple), pas celle
-  des volets doubles : l'erreur change de signe selon l/b.
-- Les lignes « l/b infini » de ces deux types ne sont imprimées dans aucun graphe.
-  Le défaut est consigné dans ``BUGS_LIB.md``.
-
-**Conclusion.** Validé pour ``single_top_hinged`` seulement. Pour un volet
-pivotant au centre ou un clapet à deux volets, **ne pas utiliser** les types
-``single_center_hinged`` / ``double_top_hinged`` tant que la bibliothèque n'est
-pas corrigée : lire ζ dans les graphes c ou d de la p. 271 et le saisir sur un
-modèle à ζ imposé.
+*Historique* : jusqu'au 08/12/2026, ``single_center_hinged`` et ``double_top_hinged``
+portaient les tables d'autres graphes (−70 % à 15° pour le volet pivotant) ;
+corrigé dans la bibliothèque (commit 7b9733b2).
 
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
 
@@ -339,8 +322,8 @@ Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
    :class: validation
 
    **Source** : I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4ᵉ éd., Begell
-   House, 2008, Diagramme 4.23, graphes a, c, d. **Montage** : ζ du modèle aux
-   sept angles imprimés, pour chaque type.
+   House, 2008, Diagramme 4.23, graphes a, c, d, e. **Montage** : ζ du modèle aux
+   sept angles imprimés, pour chaque type et chaque l/b.
 
    .. list-table::
       :header-rows: 1
@@ -349,18 +332,21 @@ Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
         - Publié à 15°
         - Modèle
         - Écart
-      * - ``single_top_hinged`` (a)
+      * - ``single_top_hinged`` (a), l/b 1
         - 11
         - 11
         - 0
-      * - ``single_center_hinged`` (c)
+      * - ``single_center_hinged`` (c), l/b 1
         - 46
-        - 14
-        - −70 %
+        - 46
+        - 0
       * - ``double_top_hinged`` (d), l/b 2
         - 31
-        - 21
-        - −32 %
+        - 31
+        - 0
+      * - ``double_top_bottom_hinged`` (e), l/b ∞
+        - 59
+        - 59
+        - 0
 
-   **Conclusion.** Validé pour ``single_top_hinged`` ; les deux autres types
-   portent la table d'un autre graphe (détail : :ref:`validation_clapet_volet`).
+   **Conclusion.** Validé pour les quatre types (détail : :ref:`validation_clapet_volet`).

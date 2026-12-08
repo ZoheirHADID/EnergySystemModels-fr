@@ -2193,3 +2193,10 @@ expliqués dans la page.
 - **Fait.** Encadré au format commun (ex. 9-2 trois orientations + ex. 13-7 plaques parallèles, 3 626 pour 3 625 W/m²). Quatre paragraphes littéraires remplacés par « Résultat / À retenir ». Erreur corrigée : le rayonnement (182 W) était comparé à « la convection totale des trois orientations (115 W) » ; 115 W est la seule face verticale.
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** Chapitre 001 fait hors `composite_wall_heat_transfer` (attend VB1) ; chapitre 002, `ballon_stratifie`.
+
+## 2026-12-08 (nuit, 24) — clapet_volet après correction de MovableFlap (lib 7b9733b2)
+
+- **Unité.** `004-hydraulic/clapet_volet.rst`.
+- **Fait.** github-38 a corrigé VB2. Graphes c (lignes 1,0 et ∞) et e relus p. 271-272. Validation relancée : quatre types exacts sur 9 lignes l/b × 7 angles ; l/b 3 refusé au graphe d. Variante réexécutée (axe central 17 951 Pa à 15°). Type `double_top_bottom_hinged` ajouté aux tables d'entrée. BUGS_LIB marqué corrigé.
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** Chapitre 002, `ballon_stratifie`.
