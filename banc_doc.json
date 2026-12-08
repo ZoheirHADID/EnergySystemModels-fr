@@ -286,8 +286,8 @@
   },
   "docs/source/002-thermodynamic_cycles/echangeur_calandre.rst": {
    "blocs": 2,
-   "empreinte": "e3908fb854b5b220",
-   "mesure": "2026-12-03T19:35",
+   "empreinte": "1b89ede0b385e853",
+   "mesure": "2026-12-08T09:30",
    "figures": [
     "../images/schema_echangeur_calandre.svg"
    ],
