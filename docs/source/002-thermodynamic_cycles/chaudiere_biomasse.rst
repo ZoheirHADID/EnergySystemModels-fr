@@ -409,6 +409,108 @@ Voir aussi
 .. admonition:: Validation : l'exemple publié
    :class: validation
 
-   **EN 12952-15 §4.2 : méthode indirecte** (combustible, fumées, imbrûlés, rayonnement, condensation) : le bilan matière et énergie suit la norme.
+   **EN 12952-15 §4.2 : méthode indirecte** — le bilan complet (combustible, fumées,
+   imbrûlés, rayonnement, condensation) comparé au **classeur de calcul officiel**
+   fourni avec la norme, sur une chaudière à tubes d'eau de 100 MW.
 
-   Source : **EN 12952-15** (chaudières à tubes d'eau - essais de réception), §4.2 ; **EN 12953-11** (méthode indirecte).
+   Vérifié par ``test/Combustion/test_SolidFuel_Boiler_Efficiency_EN1295X.py``.
+
+   Source : classeur **« Solid fuel boiler efficiency — EN1295X — rev20190717 »**
+   (registre ``en12952_15_boiler_excel_solid_2019``) ; **EN 12952-15** §4.2 et
+   **EN 12953-11**.
+
+Le classeur de la norme, cellule par cellule
+---------------------------------------------
+
+**Pourquoi ce cas est le plus dur du guide.** La plupart des validations comparent
+à un exemple de manuel, arrondi à trois chiffres. Ici la référence est un **classeur
+Excel de calcul professionnel**, avec **quinze cellules** de résultats intermédiaires
+et finaux. Et la tolérance appliquée est de **10⁻⁴ en relatif** — cent fois plus
+serré qu'un exemple de livre.
+
+**Le cas** : biomasse à **30 % d'humidité**, composition sèche CHONS + 5 % de
+cendres, PCI sur brut **12 000 kJ/kg**, chaudière **100 MW** à tubes d'eau, fumées
+refroidies à **40 °C** (donc **condensation**), O₂ mesuré **3,415 %** sec, CO
+**100 mg/Nm³**, trois arrivées d'air à 70 °C.
+
+.. list-table:: Classeur EN1295X contre le calcul
+   :header-rows: 1
+   :widths: 34 22 22 16
+
+   * - Grandeur
+     - Classeur
+     - Calculé
+     - Écart relatif
+   * - Rendement sur **PCI**
+     - 1,079112
+     - **1,079101**
+     - −1,0 × 10⁻⁵
+   * - Rendement sur **PCS**
+     - 0,939703
+     - **0,939701**
+     - −2,1 × 10⁻⁶
+   * - Rendement PCS, purge comptée en perte
+     - 0,935484
+     - **0,935482**
+     - −2,1 × 10⁻⁶
+   * - Débit de combustible
+     - 26 376,5589 kg/h
+     - **26 375,0417**
+     - −5,8 × 10⁻⁵
+   * - Récupération par condensation
+     - 9 221,634 kW
+     - **9 221,101**
+     - −5,8 × 10⁻⁵
+   * - Perte aux fumées (PCS)
+     - 4 638,094 kW
+     - **4 638,320**
+     - +4,9 × 10⁻⁵
+   * - Perte par rayonnement
+     - 791,244 kW
+     - **791,244**
+     - **−1,1 × 10⁻¹⁶**
+   * - Perte au CO
+     - 26,565 kW
+     - **26,564**
+     - −5,8 × 10⁻⁵
+   * - Perte par condensats
+     - 236,680 kW
+     - **236,666**
+     - −5,8 × 10⁻⁵
+   * - Température de rosée des fumées
+     - 60,843427 °C
+     - **60,843432**
+     - +7,7 × 10⁻⁸
+   * - Débit d'air
+     - 97 250,52 Nm³/h
+     - **97 244,37**
+     - −6,3 × 10⁻⁵
+   * - Débit de fumées
+     - 118 947,94 Nm³/h
+     - **118 940,42**
+     - −6,3 × 10⁻⁵
+   * - Condensats
+     - 13 590,343 kg/h
+     - **13 589,557**
+     - −5,8 × 10⁻⁵
+
+**Le rendement dépasse 100 % sur PCI, et c'est normal.** 1,0791 sur PCI signifie
+que la chaudière récupère **107,9 %** de l'énergie du combustible **hors condensation
+de l'eau** — parce qu'elle **condense** : les 9 221 kW récupérés par condensation
+s'ajoutent au PCI. Sur PCS, la même chaudière rend **93,97 %**, ce qui est le chiffre
+à citer dans un appel d'offres. C'est le genre de confusion qui fait perdre un
+marché.
+
+**Les écarts sont du même ordre partout, environ 6 × 10⁻⁵**, sauf le rayonnement
+qui tombe à **10⁻¹⁶** — c'est-à-dire exactement le même calcul, à l'arrondi machine
+près. Cette uniformité n'est pas un hasard : elle vient de **CoolProp contre les
+polynômes du classeur** pour l'enthalpie des fumées. Le modèle ne recopie pas les
+tables du classeur, il recalcule les propriétés avec une bibliothèque
+thermodynamique de référence.
+
+**Conclusion.** Le bilan indirect EN 12952-15 est validé sur **treize grandeurs**
+du classeur officiel, avec un écart relatif maximal de **6,3 × 10⁻⁵** — sous la
+tolérance de **10⁻⁴** que le test s'impose. La seule grandeur exacte à la précision
+machine, le rayonnement, est aussi celle qui ne dépend pas des propriétés du gaz :
+c'est exactement ce qu'on attend d'un modèle qui recalcule les propriétés au lieu de
+les tabuler.
