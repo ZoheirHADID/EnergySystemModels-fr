@@ -121,6 +121,53 @@ Pièges
 * **Aucune valeur par défaut** pour le rendement ni la puissance : ce sont des
   données constructeur. Le modèle n'en suppose aucune.
 
+.. _validation_chaudiere_electrique:
+
+Validation chiffrée : chaleur utile contre une table de vapeur
+--------------------------------------------------------------
+
+**Résultat.** La chaleur utile de l'exemple est celle que donne la table de l'eau
+saturée de Moran, à 0,02 % près.
+
+**Source** (relue) : M. J. Moran, H. N. Shapiro, B. R. Munson, D. P. DeWitt,
+*Introduction to Thermal Systems Engineering*, Wiley, 2003, **Table T-2, p. 522**
+(enthalpie du liquide saturé h_f).
+
+.. code-block:: python
+
+   from ThermodynamicCycles.Source import Source
+   from ThermodynamicCycles.ElectricBoiler import ElectricBoiler
+   from ThermodynamicCycles.Connect import Fluid_connect
+
+   # Moran et al. (2003), Table T-2 p. 522 : eau saturée, enthalpie du liquide h_f
+   H_F = {60: 251.13, 80: 334.91}            # kJ/kg
+   M, ETA = 11.0, 0.99                        # kg/s, rendement constructeur
+
+   src = Source.Object()
+   src.fluid, src.Ti_degC, src.Pi_bar, src.F = "water", 60, 3, M
+   src.calculate()
+   ch = ElectricBoiler.Object()
+   ch.P_max_kW, ch.efficiency, ch.To = 1000, ETA, 80
+   Fluid_connect(ch.Inlet, src.Outlet)
+   ch.calculate()
+
+   q_table = M * (H_F[80] - H_F[60])
+   print(f"Chaleur utile : table {q_table:.1f} kW / modèle {ch.Q_useful_kW:.1f} kW")
+   print(f"Électricité   : table {q_table / ETA:.1f} kW / modèle {ch.P_elec_kW:.1f} kW")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Chaleur utile : table 921.6 kW / modèle 921.8 kW
+   Électricité   : table 930.9 kW / modèle 931.1 kW
+
+**Pourquoi l'écart.** La table donne l'eau saturée ; le modèle calcule l'eau à
+3 bar (CoolProp). L'écart d'enthalpie qui en résulte est de 0,02 kJ/kg sur 83,8.
+
+**Limite.** Le rendement (0,99) est une donnée constructeur : le modèle ne le
+calcule pas et ne le vérifie pas.
+
 Dans PyqtSimulator
 ------------------
 
@@ -131,12 +178,27 @@ caractéristiques (``P_max_kW``, ``efficiency``, ``P_min_kW``,
 ``response_time_s``) à l'optimiseur d'appoint électrique : voir
 :doc:`../010-achat-energie/appoint_electrique_spot`.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Moran et al. 2003, Table T-2 p. 522, relue
    :class: validation
 
-   **Rendement saisi et bilan électrique** : la classe convertit une puissance électrique en chaleur utile avec un rendement déclaré, sans autre source que la fiche du constructeur.
+   **Source** : Moran et al., *Introduction to Thermal Systems Engineering*, 2003,
+   Table T-2. **Montage** : 11 kg/s d'eau de 60 à 80 °C, rendement constructeur 0,99.
 
-   Vérifié par ``test/ThermodynamicCycles/ElectricBoiler``.
+   .. list-table::
+      :header-rows: 1
 
-   Source : **Fiche constructeur** (rendement) ; aucune corrélation publiée n'intervient dans ce modèle.
+      * - Grandeur
+        - Table
+        - Modèle
+        - Écart
+      * - Chaleur utile
+        - 921,6 kW
+        - 921,8 kW
+        - +0,02 %
+      * - Puissance électrique
+        - 930,9 kW
+        - 931,1 kW
+        - +0,02 %
 
+   **Conclusion.** Bilan côté eau validé ; le rendement reste une donnée constructeur
+   (détail : :ref:`validation_chaudiere_electrique`).

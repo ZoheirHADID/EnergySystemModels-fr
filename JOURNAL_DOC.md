@@ -2235,3 +2235,10 @@ expliqués dans la page.
 - **Fait.** github-38 a corrigé VB4. Validation relancée : τ et ζ1 exacts sur six points (≤ 0,3 %). p. 594 relue : coquilles 976 et 2382 confirmées ; formule imprimée (2,4 − l̄)^φ ne redonne pas la colonne τ, (2,4 − l̄)·10^(−φ) oui. `tau_model` ajouté à la fiche. BUGS_LIB marqué corrigé.
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** `chaudiere_electrique`.
+
+## 2026-12-08 (nuit, 30) — F8 chapitre 002 : chaudière électrique
+
+- **Unité.** `002-thermodynamic_cycles/chaudiere_electrique.rst`.
+- **Fait.** Moran et al. 2003, Table T-2 p. 522 relue (h_f 251,13 et 334,91 kJ/kg). Chaleur utile 921,8 kW pour 921,6 (+0,02 %, eau à 3 bar contre saturée). Ancien encadré (« aucune corrélation publiée ») remplacé ; rendement déclaré donnée constructeur.
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** `chaudiere_fioul`.

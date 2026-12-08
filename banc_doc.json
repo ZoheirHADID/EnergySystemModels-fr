@@ -135,9 +135,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/chaudiere_electrique.rst": {
-   "blocs": 2,
-   "empreinte": "2f98fa1b56281c2d",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 3,
+   "empreinte": "270b83de22ad6ce0",
+   "mesure": "2026-12-08T22:58",
    "figures": [],
    "blocage": null,
    "motif": "",
