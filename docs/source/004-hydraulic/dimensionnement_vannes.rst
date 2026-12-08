@@ -187,12 +187,140 @@ Sortie réelle :
 
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
 
-.. admonition:: Validation : l'exemple publié
+.. _validation_isa_75_01:
+
+Validation chiffrée : les exemples résolus de la norme ISA-75.01.01
+--------------------------------------------------------------------
+
+**Source.** ANSI/ISA-75.01.01-2002 (IEC 60534-2-1 Mod), *Flow Equations for
+Sizing Control Valves*, annexe d'exemples, pages relues le 08/12/2026 sur
+l'exemplaire détenu (image sans couche texte, lue par rendu) :
+
+- **Exemple 1, p. 55-56** — eau à 363 K (ρ₁/ρ₀ = 0,965, pv = 70,1 kPa,
+  pc = 22 120 kPa), 360 m³/h, 680 → 220 kPa, vanne à soupape F_L = 0,90 :
+  F_L²(P₁ − F_F·pv) = 497,2 kPa > ΔP = 460 kPa, **non bloqué**, C = 165 m³/h
+  pour un Kv (éq. 1) ;
+- **Exemple 2, p. 57-58** — même eau, vanne à boisseau segmenté F_L = 0,60 :
+  F_F = 0,944, F_L²(P₁ − F_F·pv) = 221 kPa < 460 kPa, **bloqué**, C = 238 m³/h
+  pour un Kv (éq. 3) ;
+- **Exemple 3, p. 60-64** — CO₂ avec convergent et divergent, C = 72,2 m³/h
+  pour un Kv (éq. 11), F_γ·x_TP = 0,582 > x = 0,544 : non bloqué.
+
+**Montage.** Les données publiées sont saisies telles quelles. Le module
+n'exprime le débit bloqué qu'en Cv (constante N1 de Fisher) : le Kv s'en déduit
+par ``cv_to_kv``. Le débit bloqué par unité de Cv est donné par
+``q_max_liquid(1.0, …)``.
+
+.. code-block:: python
+
+   from ThermodynamicCycles.Hydraulic import control_valve as cv
+
+   # ANSI/ISA-75.01.01-2002, exemples 1 (p. 55-56) et 2 (p. 57-58) : eau à 363 K
+   P1, P2 = 680.0, 220.0          # kPa abs
+   PV, PC = 70.1, 22120.0         # kPa : pression de vapeur, pression critique
+   GF = 0.965                     # rho1/rho0
+   Q = 360.0                      # m3/h
+   N1 = cv.n_constant("N1_m3h_kPa", "Cv")      # constante de la bibliothèque, pour un Cv
+
+   ff = cv.ff_factor(PV, PC)
+   print(f"FF = {ff:.3f}")
+   for nom, fl in (("Exemple 1, FL = 0,90", 0.90), ("Exemple 2, FL = 0,60", 0.60)):
+       dp_max = cv.dp_max_liquid(P1, PV, PC, fl=fl)
+       etat = cv.cavitation_state(P1 - P2, dp_max, P2, PV)
+       if etat == "aucune":                                    # éq. 1 : non bloqué
+           c_v = Q / N1 * (GF / (P1 - P2)) ** 0.5
+       else:                                                   # éq. 3 : bloqué
+           c_v = Q / cv.q_max_liquid(1.0, P1, PV, PC, GF, n1=N1, fl=fl)
+       print(f"{nom} : dp_max = {dp_max:.1f} kPa, état {etat}, "
+             f"Cv = {c_v:.1f}, Kv = {cv.cv_to_kv(c_v):.1f} m3/h")
+
+   # Exemple 3 (p. 60-64) : CO2 avec raccords, C publié 72,2 m3/h pour un Kv
+   n9 = cv.n_constant("N9_m3h_kPa_0C", "Kv")
+   c3 = cv.c_compressible_molar(3800.0, n9, 0.868, 680.0, 0.674, 44.01, 433.0, 0.988, 0.544)
+   print(f"Exemple 3, CO2 : Kv = {c3:.1f} m3/h, bloqué : {cv.is_choked(0.544, 1.0, 0.582)}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   FF = 0.944
+   Exemple 1, FL = 0,90 : dp_max = 497.2 kPa, état aucune, Cv = 190.6, Kv = 164.9 m3/h
+   Exemple 2, FL = 0,60 : dp_max = 221.0 kPa, état cavitation, Cv = 275.0, Kv = 237.9 m3/h
+   Exemple 3, CO2 : Kv = 72.2 m3/h, bloqué : False
+
+.. list-table:: Publié contre modèle
+   :header-rows: 1
+   :widths: 40 20 20 20
+
+   * - Grandeur
+     - Publié
+     - Modèle
+     - Écart
+   * - F_F (éq. 31), exemples 1 et 2
+     - 0,944
+     - **0,944**
+     - **0**
+   * - ΔP max. avant blocage, ex. 1 (kPa)
+     - 497,2
+     - **497,19**
+     - **0,00 %**
+   * - ΔP max. avant blocage, ex. 2 (kPa)
+     - 221
+     - **221,0**
+     - **0,0 %**
+   * - Kv, ex. 1, non bloqué (m³/h)
+     - 165
+     - **164,89**
+     - **−0,07 %**
+   * - Kv, ex. 2, bloqué (m³/h)
+     - 238
+     - **237,90**
+     - **−0,04 %**
+   * - Kv, ex. 3, CO₂ avec raccords (m³/h)
+     - 72,2
+     - **72,24**
+     - **+0,05 %**
+
+**Ce que les chiffres disent.** Les six grandeurs sont retrouvées à moins de
+0,1 %, c'est-à-dire à l'arrondi de l'impression. Le passage par le Cv ne coûte
+rien de visible : la constante N1 de Fisher (0,0865) et le rapport Kv/Cv
+(0,865) redonnent la constante N1 = 0,1 de la norme pour un Kv. Le diagnostic
+« bloqué / non bloqué » est celui de la norme dans les trois cas ; l'exemple 2
+est qualifié de **cavitation** parce que la pression aval (220 kPa) reste
+au-dessus de la pression de vapeur (70,1 kPa).
+
+**Conclusion.** Le module ``control_valve`` reproduit les trois exemples résolus
+de l'ANSI/ISA-75.01.01-2002 à l'arrondi près : validé pour le liquide, bloqué ou
+non, et pour le gaz avec raccords. Les nombres de Reynolds de vanne publiés
+(éq. 28) ne sont pas rejoués : le module ne les calcule pas.
+
+.. admonition:: Validation : trois exemples résolus de l'ANSI/ISA-75.01.01-2002, relus
    :class: validation
 
-   **ANSI/ISA-75.01.01-2002, exemple 3 p. 64** : écoulement compressible avec raccords, rejoué tel qu'imprimé.
+   **Source** : ANSI/ISA-75.01.01-2002, exemples 1 (p. 55-56), 2 (p. 57-58) et 3
+   (p. 60-64). **Montage** : données publiées saisies telles quelles.
 
-   Vérifié par ``test/Reference/test_ansi_isa_examples.py``.
+   .. list-table::
+      :header-rows: 1
 
-   Source : **ANSI/ISA-75.01.01-2002**, Example 3, p. 64 ; **CEI/IEC 60534-2-1**.
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - Kv, eau non bloquée (ex. 1)
+        - 165
+        - 164,89
+        - −0,07 %
+      * - Kv, eau bloquée (ex. 2)
+        - 238
+        - 237,90
+        - −0,04 %
+      * - Kv, CO₂ avec raccords (ex. 3)
+        - 72,2
+        - 72,24
+        - +0,05 %
+
+   **Conclusion.** Validé à l'arrondi de l'impression (détail :
+   :ref:`validation_isa_75_01`). Vérifié aussi par
+   ``test/Reference/test_ansi_isa_examples.py`` (exemple 3).
 

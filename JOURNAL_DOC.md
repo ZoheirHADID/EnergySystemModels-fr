@@ -2031,3 +2031,15 @@ expliqués dans la page.
 - **Build.** 0 warning.
 - **Suivant.** F8 : `dimensionnement_vannes`, puis `vanne_generique`,
   `valve_3_voies`.
+
+## 2026-12-08 (soir, 4) — F8 : dimensionnement des vannes contre l'ISA-75.01.01
+
+- **Unité.** `004-hydraulic/dimensionnement_vannes.rst` (module `control_valve`).
+- **Fait.** ANSI/ISA-75.01.01-2002 relue par rendu d'image : exemples 1 (p. 55-56,
+  eau non bloquée), 2 (p. 57-58, bloquée) et 3 (p. 60-64, CO₂ avec raccords).
+  Bloc exécuté : F_F 0,944 ; ΔP max. 497,19 / 221,0 kPa ; Kv 164,89 / 237,90 /
+  72,24 pour 165 / 238 / 72,2 publiés (≤ 0,07 %). Diagnostic bloqué / non bloqué
+  conforme. Reynolds de vanne (éq. 28) non rejoué : non calculé par le module.
+- **Banc.** Page au cran 5, aucun recul.
+- **Build.** 0 warning.
+- **Suivant.** F8 : `vanne_generique`, `valve_3_voies`.
