@@ -3,8 +3,8 @@
  "pages": {
   "docs/source/001-heat_transfer/composite_wall_heat_transfer.rst": {
    "blocs": 4,
-   "empreinte": "514772ac6abcc8a3",
-   "mesure": "2026-12-03T19:33",
+   "empreinte": "06a0c1079159a7a6",
+   "mesure": "2026-12-08T09:03",
    "figures": [
     "../images/schema_mur_composite.svg"
    ],

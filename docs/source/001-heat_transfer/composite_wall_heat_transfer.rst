@@ -282,9 +282,85 @@ Le modèle permet de :
 .. admonition:: Validation : l'exemple publié
    :class: validation
 
-   **Çengel & Ghajar, exemples 3-2 et 3-3** (paroi plane) : résistances en série, température de peau et densité de flux rejouées.
+   **Çengel & Ghajar, exemples 3-2 et 3-3** (paroi plane) : deux cas de vitrage,
+   avec la puissance **et** la température de peau publiées.
 
    Vérifié par ``test/HeatTransfer/test_mur_composite_cengel.py``.
 
-   Source : **Çengel & Ghajar, *Heat and Mass Transfer*, 5e éd. SI (2015)**, ch.3, exemples 3-2 et 3-3.
+   Source : **Çengel & Ghajar, *Heat and Mass Transfer*, 5e éd. SI (2015)**, ch. 3,
+   exemple 3-2 p. 151 et exemple 3-3 p. 152.
+
+Deux vitrages : la puissance et la température de peau
+------------------------------------------------------
+
+**Le montage**, identique aux deux exemples : une fenêtre de **0,8 × 1,5 m**
+(1,2 m²), 20 °C à l'intérieur, **−10 °C** dehors, convection intérieure
+h_i = 10 W/m²·K et extérieure h_e = 40 W/m²·K (rayonnement inclus, comme dans
+l'énoncé).
+
+**Exemple 3-2** — vitrage simple, verre de **8 mm** (k = 0,78 W/m·K).
+**Exemple 3-3** — double vitrage **4/10/4 mm**, la lame d'air de 10 mm traitée en
+**conduction pure** (k = 0,026 W/m·K), ce qui lui donne une résistance de
+**0,385 m²·K/W**.
+
+.. list-table:: Exemples 3-2 et 3-3, contre le calcul
+   :header-rows: 1
+   :widths: 16 24 20 16 16
+
+   * - Exemple
+     - Grandeur
+     - Publié
+     - Calculé
+     - Écart
+   * - **3-2**
+     - Puissance Q
+     - 266 W
+     - **266,16 W**
+     - **+0,06 %**
+   * - 3-2
+     - Température de peau intérieure
+     - −2,2 °C
+     - **−2,18 °C**
+     - **+0,02 K**
+   * - **3-3**
+     - Puissance Q
+     - 69,2 W
+     - **69,25 W**
+     - **+0,07 %**
+   * - 3-3
+     - Température de peau intérieure
+     - 14,2 °C
+     - **14,23 °C**
+     - **+0,03 K**
+
+**Les quatre nombres sont justes**, puissance et température. Le module retrouve
+les résistances en série, les résistances de surface et le profil de température
+de proche en proche.
+
+**Ce que le double vitrage gagne, et où.** La puissance passe de **266 W** à
+**69,2 W**, soit **−74 %**. La peau intérieure monte de **−2,2 °C à 14,2 °C**, soit
+**16,4 K** de mieux — c'est ce qui décide de la condensation et du confort près de
+la vitre, bien plus que la facture de chauffage.
+
+**L'écart de 0,06 % est du deuxième ordre**, et il a une cause identifiée : les
+valeurs publiées sont arrondies à trois chiffres significatifs par le livre
+(266 et 69,2), quand le calcul garde les décimales de k et des h.
+
+**Conclusion.** La paroi plane est validée sur **deux cas** et **quatre grandeurs**
+— la puissance et la température de peau de chaque vitrage — avec des écarts
+inférieurs à **0,1 %** et **0,03 K**. C'est une validation de la chaîne complète :
+résistances de surface, conductions en série, et remontée du profil jusqu'à la
+dernière interface.
+
+.. warning::
+
+   **Ce que cette validation ne couvre pas.** L'exemple 3-3 idéalise la lame d'air
+   en **conduction pure**. La table de lames du module, elle, donne une résistance
+   nettement plus faible (0,14 au lieu de 0,385 m²·K/W) parce qu'une lame réelle
+   transmet aussi par **rayonnement et convection**. Le sens de l'écart est
+   physiquement juste, mais la table n'est pas sourcée : elle vient
+   vraisemblablement d'EN ISO 6946, **non détenue**. Sur l'exemple 3-3, le calcul
+   avec la lame tabulée donne **130,8 W** au lieu de 69,2 W — c'est un autre
+   modèle, pas une erreur.
+
 
