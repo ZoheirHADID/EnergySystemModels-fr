@@ -598,4 +598,113 @@ temporelle des créneaux de charge.
    n'a **pas de régime permanent**. Pour un dimensionnement long terme, il faut la
    superposition temporelle (exercices 5.2 et 5.3) ou un modèle de puits fini (FLS).
 
+Le capteur plan : une journée entière de Kalogirou 2014
+-------------------------------------------------------
+
+Le second volet de la page — le solaire thermique — porte lui aussi une validation
+publiée que le guide ne citait pas.
+
+**Source** : S. A. Kalogirou, *Solar Energy Engineering*, **2ᵉ éd. (2014)**,
+exemple **4.2**, p. 244-245 : un capteur plan de **2 m²**, d'équation de rendement
+η = 0,76 K_θ − 5,6 (T_i − T_a)/G_t, fluide entrant à **50 °C**, un **16 juin**.
+
+**Ce qui rend ce cas fort.** L'ouvrage ne donne pas un point mais **neuf**, heure
+par heure, avec pour chacun l'angle d'incidence K_θ lu au tableau 4.4. C'est une
+**journée complète** qui est reproduite, pas un régime figé.
+
+.. list-table:: Exemple 4.2 de Kalogirou, heure par heure
+   :header-rows: 1
+   :widths: 8 10 10 12 20 20 12
+
+   * - h
+     - T_a (°C)
+     - G_t (W/m²)
+     - K_θ
+     - Q_u publié (kJ)
+     - Q_u calculé (kJ)
+     - Écart
+   * - 8
+     - 28
+     - 250
+     - 0,806
+     - 215,6
+     - **215,6**
+     - −0,01 %
+   * - 9
+     - 30
+     - 400
+     - 0,910
+     - 1 185,4
+     - **1 185,4**
+     - 0,00 %
+   * - 10
+     - 32
+     - 600
+     - 0,952
+     - 2 399,8
+     - **2 399,8**
+     - 0,00 %
+   * - 11
+     - 34
+     - 800
+     - 0,971
+     - 3 605,5
+     - **3 605,5**
+     - 0,00 %
+   * - 12
+     - 35
+     - 950
+     - 0,976
+     - 4 460,8
+     - **4 468,8**
+     - **+0,18 %**
+   * - 13
+     - 34
+     - 800
+     - 0,971
+     - 3 605,5
+     - **3 605,5**
+     - 0,00 %
+   * - 14-16
+     - 32, 30, 28
+     - 600, 400, 250
+     - 0,952, 0,910, 0,806
+     - 2 399,8 ; 1 185,4 ; 215,6
+     - identiques
+     - 0,00 %
+   * - **Total**
+     - —
+     - —
+     - —
+     - **19 273,4**
+     - **19 281,5**
+     - **+0,042 %**
+
+**Les huit heures symétriques sont exactes au centième de pourcent.** Seule **12 h**
+s'écarte, de **+0,18 %**, et la raison est dans le livre : il arrondit le rapport
+(T_i − T_a)/G_t à **trois décimales** avant de multiplier. À midi, ce rapport vaut
+15/950 = **0,015789…**, que l'arrondi à **0,016** gonfle de **1,33 %**. Le terme
+correctif passe alors de 5,6 × 0,015789 = 0,08842 à 5,6 × 0,016 = 0,08960, soit
+**0,00118** de rendement en moins — d'où les +0,18 % sur l'énergie de cette heure,
+la seule où le rayonnement est le plus fort.
+
+**Le total de la journée absorbe cet écart** : +0,042 % sur 19,3 MJ. Autrement dit,
+l'arrondi du livre ne biaise pas l'énergie journalière, il ne déplace qu'une heure.
+
+**Ce que la page retient** : une validation sur **neuf points** et une **grandeur
+intégrée** (l'énergie du jour) est beaucoup plus exigeante qu'une validation sur un
+point de régime. Elle attrape à la fois la loi de rendement, l'angle d'incidence et
+la conversion W → kJ sur un pas horaire.
+
+**Vérifié par** ``test/ThermodynamicCycles/test_solar_collector_kalogirou_ex4_2.py``.
+
+.. note::
+
+   **Le ballon, même auteur.** L'exemple **5.2** du même ouvrage valide le stockage
+   mixte (option ``Q_in_W``), et il est vérifié par
+   ``test/ThermodynamicCycles/test_mixed_storage_kalogirou_ex5_2.py``. Les deux
+   validations viennent du même livre, ce qui rend cohérent un système
+   capteur + ballon entièrement tracé à une seule référence.
+
+
 
