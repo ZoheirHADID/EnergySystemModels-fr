@@ -2003,3 +2003,17 @@ expliqués dans la page.
 - **Banc.** Page au cran 5 (7 blocs), aucun recul.
 - **Build.** 0 warning.
 - **Suivant.** F8 : `te_jonction`, `methodes_2k_3k`, `dimensionnement_vannes`.
+
+## 2026-12-08 (soir, 2) — F8 : tés (ConvergingTee, DivergingTee) contre Idel'chik
+
+- **Unité.** `004-hydraulic/te_jonction.rst`, encadré Validation au format commun.
+- **Fait.** Idel'chik 2008 relu : Diagramme 7.4 p. 504, 7.18 p. 523, 7.20 p. 525 ;
+  les tables transcrites dans les modules sont conformes. Bloc exécuté :
+  corrélation `'idelchik'` (défaut) contre trois tables, écart max. 0,015 / 0,030
+  / 0,002 en ζ (formules approchées de la source elle-même). Coquille de la source
+  relevée (7.20, ligne Fs/Fc > 0,4, « 0.21 » pour 0,0216). L'ancien encadré
+  citait ASHRAE 2021 ch. 22 et un test de jonction aéraulique sans rapport :
+  remplacé.
+- **Banc.** Page au cran 5 (7 blocs), aucun recul.
+- **Build.** 0 warning.
+- **Suivant.** F8 : `methodes_2k_3k`, `dimensionnement_vannes`.

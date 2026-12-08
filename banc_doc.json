@@ -1181,9 +1181,9 @@
    "recul": null
   },
   "docs/source/004-hydraulic/te_jonction.rst": {
-   "blocs": 6,
-   "empreinte": "e1efa4a0953bcc00",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 7,
+   "empreinte": "4a6ca28e3c548a45",
+   "mesure": "2026-12-08T14:49",
    "figures": [
     "../images/assemblage_convergingtee.svg",
     "../images/assemblage_divergingtee.svg",

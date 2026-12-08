@@ -305,14 +305,161 @@ Sortie réelle :
 * **ConvergingTee** (té convergent) n'a pas de variante sur cette page : ses
   entrées sont dans la fiche ci-dessous.
 
+.. _validation_tes_idelchik:
+
+Validation chiffrée : Idel'chik, diagrammes 7.4, 7.18 et 7.20
+-------------------------------------------------------------
+
+**Source.** I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4ᵉ éd. revue et
+augmentée, Begell House, 2008 (exemplaire détenu, pages relues le 08/12/2026) :
+
+- **Diagramme 7.4, p. 504** — té convergent à 90°, Fst = Fc : table de ζc.st
+  (passage droit) en fonction de Qs/Qc, et table de ζ'c.s (branche, avant le
+  facteur A de la Table 7.1) pour sept rapports Fs/Fc ;
+- **Diagramme 7.18, p. 523** — té divergent, branche latérale : table de ζc.s en
+  fonction de ws/wc, colonne α = 90°, hs/hc = 1,0 ;
+- **Diagramme 7.20, p. 525** — té divergent, passage droit : ζc.st = τst·(Qs/Qc)².
+
+**Montage.** Les coefficients sont lus par les fonctions que les deux modèles
+appellent eux-mêmes dans ``calculate()`` (corrélation ``'idelchik'``, le défaut).
+Pour la branche du té divergent, ws/wc = (Qs/Qc)·(Fc/Fs) : jusqu'à 1 on prend
+Fs = Fc, au-delà une branche de demi-section. Les tables publiées sont recopiées
+dans le bloc.
+
+.. code-block:: python
+
+   from ThermodynamicCycles.Hydraulic import ConvergingTee, DivergingTee
+
+   # Idel'chik 2008, Diagramme 7.4 p. 504 : té convergent à 90°, Fst = Fc
+   CONV_ST = {0.0: 0.0, 0.1: 0.16, 0.2: 0.27, 0.3: 0.38, 0.4: 0.46, 0.5: 0.53,
+              0.6: 0.57, 0.7: 0.59, 0.8: 0.60, 0.9: 0.59, 1.0: 0.55}
+   CONV_S06 = {0.0: -1.00, 0.1: -0.59, 0.2: -0.17, 0.3: 0.27, 0.4: 0.75, 0.5: 1.20,
+               0.6: 1.68, 0.7: 2.20, 0.8: 2.70, 0.9: 3.20, 1.0: 3.80}   # ζ'c.s, Fs/Fc = 0,6
+   # Idel'chik 2008, Diagramme 7.18 p. 523 : té divergent à 90°, branche, hs/hc = 1
+   DIV_S_H1 = {0.2: 1.01, 0.4: 1.05, 0.6: 1.11, 0.8: 1.19, 1.0: 1.30,
+               1.2: 1.43, 1.4: 1.59, 1.6: 1.77, 2.0: 2.20}              # clé : ws/wc
+
+   def ligne(x, pub, mod):
+       ecart = mod - pub
+       rel = f"{ecart / pub * 100:+6.1f} %" if abs(pub) > 0.05 else "      —"
+       print(f"  {x:4.1f}   {pub:6.2f}   {mod:7.3f}   {ecart:+7.3f}   {rel}")
+
+   print("Té convergent, passage droit : ζc.st publié / modèle / écart")
+   for q, pub in CONV_ST.items():
+       ligne(q, pub, ConvergingTee.zeta_converging_idelchik(q, 1.0)[1])
+
+   print("Té convergent, branche, Fs/Fc = 0,6 : ζ'c.s (avant A)")
+   for q, pub in CONV_S06.items():
+       z_s, _, A = ConvergingTee.zeta_converging_idelchik(q, 0.6)
+       ligne(q, pub, z_s / A)
+
+   print("Té divergent, branche, hs/hc = 1 : ζc.s en fonction de ws/wc")
+   fs = 1.0                       # Fs = Fc : ws/wc = Qs/Qc
+   for w, pub in DIV_S_H1.items():
+       if w <= 1.0:
+           ligne(w, pub, DivergingTee.zeta_diverging_idelchik(w, fs, height_ratio=1.0)[0])
+       else:                      # ws/wc > 1 : branche plus petite, Fs/Fc = 0,5
+           ligne(w, pub, DivergingTee.zeta_diverging_idelchik(w * 0.5, 0.5, height_ratio=1.0)[0])
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Té convergent, passage droit : ζc.st publié / modèle / écart
+      0.0     0.00     0.000    +0.000         —
+      0.1     0.16     0.145    -0.015     -9.4 %
+      0.2     0.27     0.270    +0.000     +0.0 %
+      0.3     0.38     0.375    -0.005     -1.3 %
+      0.4     0.46     0.460    +0.000     +0.0 %
+      0.5     0.53     0.525    -0.005     -0.9 %
+      0.6     0.57     0.570    +0.000     +0.0 %
+      0.7     0.59     0.595    +0.005     +0.8 %
+      0.8     0.60     0.600    +0.000     +0.0 %
+      0.9     0.59     0.585    -0.005     -0.8 %
+      1.0     0.55     0.550    +0.000     +0.0 %
+   Té convergent, branche, Fs/Fc = 0,6 : ζ'c.s (avant A)
+      0.0    -1.00    -1.000    +0.000     -0.0 %
+      0.1    -0.59    -0.592    -0.002     +0.4 %
+      0.2    -0.17    -0.169    +0.001     -0.7 %
+      0.3     0.27     0.270    +0.000     +0.0 %
+      0.4     0.75     0.724    -0.026     -3.4 %
+      0.5     1.20     1.194    -0.006     -0.5 %
+      0.6     1.68     1.680    +0.000     +0.0 %
+      0.7     2.20     2.181    -0.019     -0.9 %
+      0.8     2.70     2.698    -0.002     -0.1 %
+      0.9     3.20     3.230    +0.030     +0.9 %
+      1.0     3.80     3.778    -0.022     -0.6 %
+   Té divergent, branche, hs/hc = 1 : ζc.s en fonction de ws/wc
+      0.2     1.01     1.012    +0.002     +0.2 %
+      0.4     1.05     1.048    -0.002     -0.2 %
+      0.6     1.11     1.108    -0.002     -0.2 %
+      0.8     1.19     1.192    +0.002     +0.2 %
+      1.0     1.30     1.300    +0.000     +0.0 %
+      1.2     1.43     1.432    +0.002     +0.1 %
+      1.4     1.59     1.588    -0.002     -0.1 %
+      1.6     1.77     1.768    -0.002     -0.1 %
+      2.0     2.20     2.200    +0.000     +0.0 %
+
+.. list-table:: Écart maximal du modèle à chaque table publiée
+   :header-rows: 1
+   :widths: 40 20 20 20
+
+   * - Table (Idel'chik 2008)
+     - Points
+     - Écart absolu max.
+     - Écart relatif max.
+   * - 7.4, ζc.st, passage droit
+     - 11
+     - **0,015** (Qs/Qc = 0,1)
+     - **−9,4 %** (0,145 pour 0,16)
+   * - 7.4, ζ'c.s, branche, Fs/Fc = 0,6
+     - 11
+     - **0,030** (Qs/Qc = 0,9)
+     - **−3,4 %** (0,724 pour 0,75)
+   * - 7.18, ζc.s, branche, hs/hc = 1
+     - 9
+     - **0,002**
+     - **±0,2 %**
+
+**Ce que les chiffres disent.**
+
+- Les deux tés appliquent les **formules** qu'Idel'chik imprime à côté de ses
+  tables (ζc.st ≈ 1,55 q − q², ζ'c.s = 1 + (q/f)² − 2(1 − q)², ζc.s = 1 + 0,3 w²).
+  Les écarts ne sont donc pas des erreurs du code : c'est l'écart entre la
+  formule approchée et la table, **dans la source elle-même**. Le plus grand, −9,4 %
+  sur le passage droit du convergent à Qs/Qc = 0,1, porte sur un coefficient de
+  0,16 : 0,015 de ζ, soit 15 Pa sur 1 000 Pa de pression dynamique.
+- La branche du convergent **change de signe** comme la table (−0,59 à q = 0,1 :
+  la branche aspirée par le courant principal).
+- **Coquille relevée dans la source** : la ligne « Fs/Fc > 0,4 » du Diagramme 7.20
+  imprime 0.21 à Qs/Qc = 0,6, quand la formule de la même page,
+  0,3 (2q − 1)·q², donne 0,0216 et que ses voisines (0,059 ; 0,115 ; 0,194 ; 0,30)
+  la suivent à 0,001 près. Le modèle applique la formule.
+
+**Conclusion.** En corrélation ``'idelchik'`` (défaut), ConvergingTee et
+DivergingTee retrouvent les tables des Diagrammes 7.4 et 7.18 à 0,03 près en ζ :
+validés. Garder en tête que le modèle isolé reçoit la répartition Qs/Qc comme une
+**donnée** ; dans un réseau, c'est le solveur nodal qui la calcule.
+
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Idel'chik, diagrammes 7.4, 7.18 et 7.20, relus
    :class: validation
 
-   **ASHRAE Fundamentals 2021 ch.22 Table 3** : tés et raccords (K publiés), vérifiés contre les tables.
+   **Source** : I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4ᵉ éd., Begell
+   House, 2008, p. 504 (té convergent à 90°), p. 523 et 525 (té divergent).
 
-   Vérifié par ``test/Hydraulic/test_element_jonction_ashrae.py``.
+   .. list-table::
+      :header-rows: 1
 
-   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.22, Table 3.
+      * - Table publiée
+        - Écart max. du modèle
+      * - 7.4 passage droit (11 points)
+        - 0,015 en ζ (−9,4 % à Qs/Qc = 0,1)
+      * - 7.4 branche, Fs/Fc = 0,6 (11 points)
+        - 0,030 en ζ (−3,4 %)
+      * - 7.18 branche, hs/hc = 1 (9 points)
+        - 0,002 en ζ (±0,2 %)
 
+   **Conclusion.** Validés : les écarts sont ceux des formules approchées que la
+   source imprime à côté de ses tables (détail : :ref:`validation_tes_idelchik`).
