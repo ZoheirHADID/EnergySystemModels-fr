@@ -2017,3 +2017,17 @@ expliqués dans la page.
 - **Banc.** Page au cran 5 (7 blocs), aucun recul.
 - **Build.** 0 warning.
 - **Suivant.** F8 : `methodes_2k_3k`, `dimensionnement_vannes`.
+
+## 2026-12-08 (soir, 3) — F8 : méthodes 2K / 3K
+
+- **Unité.** `004-hydraulic/methodes_2k_3k.rst`.
+- **Fait.** Hooper 1981, Darby 1999 et le Perry cherchés dans la bibliothèque :
+  absents. La page le dit ; formules recoupées contre `fluids` 1.3.1 (implémentation
+  indépendante, pas une publication) : écart < 1e-4 sur ζ de Re 240 à 2,4·10⁵.
+  Ambiguïté du diamètre de Hooper (intérieur selon `fluids`, « nominal » dans le
+  code) consignée, non tranchée. Encadré : Crane validé (renvoi aux pages des
+  robinets), 2K/3K « conformes, non validés ».
+- **Banc.** Page au cran 5 (9 blocs), aucun recul.
+- **Build.** 0 warning.
+- **Suivant.** F8 : `dimensionnement_vannes`, puis `vanne_generique`,
+  `valve_3_voies`.

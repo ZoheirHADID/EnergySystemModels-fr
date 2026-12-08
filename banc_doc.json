@@ -1043,9 +1043,9 @@
    "recul": null
   },
   "docs/source/004-hydraulic/methodes_2k_3k.rst": {
-   "blocs": 8,
-   "empreinte": "697af7801236ec5f",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 9,
+   "empreinte": "7eafe9090cfc52e7",
+   "mesure": "2026-12-08T15:24",
    "figures": [
     "../images/schema_methodes_k.svg"
    ],

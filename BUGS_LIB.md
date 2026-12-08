@@ -1257,3 +1257,8 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - Mesuré, STAF-DN100 à 3,8 tours (Kv 55,4), 40 m³/h : le modèle rend **52 131,5 Pa à toute température** ; l'éq. 1 donne 52 178,4 / 52 029,0 / 51 558,6 / 50 711,1 Pa à 7 / 25 / 50 / 80 °C, soit un écart du modèle de **−0,09 / +0,20 / +1,11 / +2,80 %**. Négligeable en eau glacée, ~3 % sur un réseau de chauffage à 80 °C (surestimation de ΔP, donc réglage en tours légèrement trop ouvert).
 - Attendu : `delta_P = (q/kv)**2 * (rho/rho0) * 1e5`, rho0 cité (eau à 15 °C), en option si le défaut doit rester bit à bit (arbitrage de Zoheir). La valeur de N₁ (Table 1 de la norme) n'a pas été relue ici.
 - Traitement dans le guide : encadré « Validation » de `004-hydraulic/TA_valve.rst`.
+
+## Hydraulic.HooperMethod2K / DarbyMethod3K : sources non détenues, diamètre de Hooper ambigu (relevé le 2026-12-08)
+- Hooper (*Chem. Eng.*, 17/08/1981) et Darby (1999) ne sont ni au registre `References` ni dans la bibliothèque (le Perry, qui reproduit les constantes, non plus) : les formules sont appliquées sans `cite(...)` (invariant n°1) et sans cas publié. Recoupées contre `fluids` 1.3.1 (`Hooper2K`, `Darby3K`) : écart < 1e-4 sur ζ de Re = 240 à 2,4e5.
+- `D_in_pouces` est commenté « diamètre nominal » dans les deux modules ; la documentation de `fluids.Hooper2K` définit `Di` comme le diamètre **intérieur** en pouces (celle de `Darby3K` prend bien le NPS). En DN50 série 40 (2,067"), le terme turbulent de Hooper varie de 1,1 %. À trancher sur la publication de Hooper (source à fournir), non affirmé ici.
+- Traitement dans le guide : section `validation_2k_3k` de `004-hydraulic/methodes_2k_3k.rst`.

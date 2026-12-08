@@ -182,6 +182,88 @@ Sortie réelle :
   complète : pour une vanne partiellement fermée ou un robinet à passage
   réduit, les formules de la p. A-27 ne sont pas implémentées.
 
+.. _validation_2k_3k:
+
+Validation : ce qui est vérifié pour 2K et 3K, et ce qui ne l'est pas
+----------------------------------------------------------------------
+
+**Les publications d'origine ne sont pas détenues.** Hooper (*Chemical
+Engineering*, 17 août 1981) et Darby (1999), ni le Perry qui reproduit leurs
+constantes, ne figurent dans la bibliothèque de référence (recherche du
+08/12/2026). Aucune valeur n'en est donc citée ici, et **aucune constante K1 /
+K∞ / Kd n'est fournie par la bibliothèque** : c'est l'utilisateur qui les saisit.
+
+**Ce qui peut être vérifié : la formule.** On la recoupe contre une
+implémentation **indépendante**, la bibliothèque ``fluids`` (C. Bell, version
+1.3.1), qui porte les tables de constantes de Hooper et de Darby. Ce n'est pas une
+validation par un cas publié : c'est la preuve que les deux modèles appliquent
+la même formule qu'un code tiers, aux mêmes constantes.
+
+**Montage.** Coude à 90° soudé, R/D = 1, DN50 (2"), eau à 20 °C, débit de 0,01 à
+10 kg/s pour balayer Re de 240 (laminaire, où le terme K1/Re domine) à 2,4·10⁵.
+
+.. code-block:: python
+
+   from fluids.fittings import Hooper, Darby, Hooper2K, Darby3K
+   from ThermodynamicCycles.Source import Source
+   from ThermodynamicCycles.Hydraulic import HooperMethod2K, DarbyMethod3K
+   from ThermodynamicCycles.Connect import Fluid_connect
+
+   NOM_H = "Elbow, 90°, Standard (R/D = 1), Flanged/welded"   # coude 90° soudé, R/D = 1
+   NOM_D = "Elbow, 90°, flanged, welded, bends, (r/D = 1)"   # le même, nommé par Darby
+   K1_H, KINF_H = Hooper[NOM_H]
+   K1_D, KI_D, KD_D = Darby[NOM_D]
+   print(f"Constantes reprises de fluids : Hooper K1 = {K1_H}, K∞ = {KINF_H} ; "
+         f"Darby K1 = {K1_D}, Ki = {KI_D}, Kd = {KD_D}")
+
+   def singularite(classe, debit, **constantes):
+       src = Source.Object()
+       src.fluid = "water"; src.Pi_bar = 3.0; src.Ti_degC = 20; src.F = debit
+       src.calculate()
+       s = classe.Object()
+       Fluid_connect(s.Inlet, src.Outlet)
+       s.d_hyd = 0.0525           # m : DN50, schedule 40 (52,5 mm intérieur)
+       s.D_in_pouces = 2.0
+       for k, v in constantes.items():
+           setattr(s, k, v)
+       s.calculate()
+       return s
+
+   print("  débit kg/s     Re     2K modèle  2K fluids    3K modèle  3K fluids")
+   for F in (0.01, 0.1, 1.0, 10.0):
+       h = singularite(HooperMethod2K, F, K1=K1_H, K_inf=KINF_H)
+       d = singularite(DarbyMethod3K, F, K1=K1_D, K_inf=KI_D, Kd=KD_D)
+       print(f"  {F:8.2f}  {h.Re:9.0f}   {h.zeta:8.4f}  {Hooper2K(Di=2.0, Re=h.Re, K1=K1_H, Kinfty=KINF_H):8.4f}"
+             f"     {d.zeta:8.4f}  {Darby3K(NPS=2.0, Re=d.Re, K1=K1_D, Ki=KI_D, Kd=KD_D):8.4f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Constantes reprises de fluids : Hooper K1 = 800.0, K∞ = 0.25 ; Darby K1 = 800.0, Ki = 0.091, Kd = 4.0
+     débit kg/s     Re     2K modèle  2K fluids    3K modèle  3K fluids
+         0.01        242     3.6787    3.6787       3.6904    3.6904
+         0.10       2422     0.7054    0.7054       0.7170    0.7170
+         1.00      24215     0.4080    0.4080       0.4197    0.4197
+        10.00     242150     0.3783    0.3783       0.3900    0.3900
+
+**Ce que les chiffres disent.** Les deux modèles rendent le coefficient de
+``fluids`` **à 10⁻⁴ près** sur quatre décades de Reynolds : la formule est
+correctement appliquée. Le même coude coûte 3,7 en laminaire et 0,38 en
+turbulent : c'est tout l'intérêt de ces méthodes par rapport à un K constant.
+
+**Piège.** La documentation de ``fluids`` définit le diamètre de Hooper comme le
+diamètre **intérieur** en pouces, et celui de Darby comme le diamètre
+**nominal** ; les deux modèles appellent ``D_in_pouces`` un « diamètre
+nominal ». En DN50 série 40 (2,067" intérieur), l'écart sur le terme turbulent
+de Hooper est de 1,1 %. À trancher sur la publication de Hooper, non détenue.
+
+**Conclusion.** Formules 2K et 3K **conformes** à une implémentation
+indépendante ; **non validées** contre les publications d'origine, absentes de
+la bibliothèque — sources à fournir. Les coefficients Crane de la même page
+sont, eux, validés page à page : :doc:`vanne_isolement`, :doc:`vanne_soupape`,
+:doc:`vanne_boule`, :doc:`clapet_anti_retour`, :doc:`vanne_papillon`.
+
 Fiches des modèles
 ------------------
 
@@ -270,12 +352,14 @@ Lignes du ``df`` de sortie : ``fluid``, ``V (m/s)``, ``Re``, ``ζ (-)``, ``ΔP (
 
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Crane validé ; 2K et 3K recoupés, sans publication détenue
    :class: validation
 
-   **Crane p. A-26 à A-29 : coefficients publiés**, recopiés page à page.
+   - **Coefficients Crane** (``crane_valves``, ``crane_data``) : Crane TP-410
+     éd. 2009, p. A-26 à A-29, relus ; modèle à écart nul (pages des robinets).
+   - **2K (Hooper 1981) et 3K (Darby 1999)** : publications non détenues. Formules
+     recoupées contre ``fluids`` 1.3.1 : écart < 10⁻⁴ sur ζ de Re = 240 à 2,4·10⁵
+     (:ref:`validation_2k_3k`).
 
-   Vérifié par ``test/Hydraulic/test_crane_data.py``.
-
-   Source : **Crane, Technical Paper No. 410, éd. 2009**, p. A-26 à A-29.
-
+   **Conclusion.** Les formules sont conformes ; la validation contre les cas
+   publiés de Hooper et de Darby reste à faire, sources à fournir.

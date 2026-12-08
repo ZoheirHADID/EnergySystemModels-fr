@@ -354,7 +354,8 @@ sans page**, traités un par tour dans cet ordre :
   2026-12-08) : source → montage → table publié / modèle / écart → ce que disent les
   chiffres → conclusion (modèle : `002-thermodynamic_cycles/pompe.rst`). Une
   validation qui n'en est pas une (source non détenue, test hors sujet) se dit
-  telle. Faits le 2026-12-08 : `te_jonction` (Idel'chik 7.4/7.18/7.20),
+  telle. Faits le 2026-12-08 : `methodes_2k_3k` (recoupement `fluids`, sources
+  Hooper/Darby non détenues — à fournir), `te_jonction` (Idel'chik 7.4/7.18/7.20),
   `coudes_tes_singularites` (Idel'chik 6.1/6.7),
   les 5 pages de robinetterie (Crane A-27 à A-29),
   `004-hydraulic/perte_pression_lineaire.rst`
