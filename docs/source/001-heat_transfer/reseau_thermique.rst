@@ -214,9 +214,118 @@ début du pas**, et le nœud l'affiche.
 .. admonition:: Validation : l'exemple publié
    :class: validation
 
-   **Çengel & Ghajar, chapitres 3 et 9** : réseau de résistances et convection naturelle (Churchill & Chu, éq. 9-25).
+   **Çengel & Ghajar, chapitres 3 et 9** : réseau de résistances, puis convection
+   naturelle sur plaque (Churchill & Chu, éq. 9-25) sur les trois orientations de
+   l'exemple 9-2.
 
    Vérifié par ``test/HeatTransfer/test_convection_naturelle_cengel.py``.
 
-   Source : **Çengel & Ghajar, *Heat and Mass Transfer*, 5e éd. SI (2015)**, ch.3 et ch.9.
+   Source : **Çengel & Ghajar, *Heat and Mass Transfer*, 5e éd. SI (2015)**, ch. 3 ;
+   ch. 9, Table 9-1 p. 542 et exemple 9-2 p. 546-547.
+
+Trois orientations, quatre grandeurs par orientation
+-----------------------------------------------------
+
+**Le cas.** Une plaque mince de **0,6 × 0,6 m** dans une pièce à 30 °C, une face à
+**90 °C**, l'autre isolée. L'ouvrage donne **quatre** grandeurs par orientation :
+le nombre de Rayleigh, le Nusselt, le coefficient d'échange et la puissance. C'est
+rare, et c'est ce qui rend ce cas exigeant — une corrélation peut donner le bon `h`
+pour la mauvaise raison si `Ra` est faux.
+
+Propriétés de l'air à T_f = 60 °C et 1 atm (Table A-15) : k = 0,02808 W/m·K,
+Pr = 0,7202, ν = 1,896 × 10⁻⁵ m²/s, β = 1/333 K.
+
+.. list-table:: Nombre de Rayleigh et de Nusselt
+   :header-rows: 1
+   :widths: 26 16 16 14 16 16 14
+
+   * - Orientation
+     - Ra publié
+     - Ra calculé
+     - Écart
+     - Nu publié
+     - Nu calculé
+     - Écart
+   * - **Verticale**
+     - 7,649 × 10⁸
+     - **7,649 × 10⁸**
+     - **0,00 %**
+     - 113,3
+     - **113,345**
+     - **+0,04 %**
+   * - **Face chaude vers le haut**
+     - 1,195 × 10⁷
+     - **1,195 × 10⁷**
+     - **+0,01 %**
+     - 31,75
+     - **31,750**
+     - **0,00 %**
+   * - **Face chaude vers le bas**
+     - 1,195 × 10⁷
+     - **1,195 × 10⁷**
+     - **+0,01 %**
+     - 15,87
+     - **15,875**
+     - **+0,03 %**
+
+.. list-table:: Coefficient d'échange et puissance
+   :header-rows: 1
+   :widths: 26 18 18 14 18 18 14
+
+   * - Orientation
+     - h publié (W/m²·K)
+     - h calculé
+     - Écart
+     - Q publié (W)
+     - Q calculé
+     - Écart
+   * - **Verticale**
+     - 5,302
+     - **5,305**
+     - **+0,05 %**
+     - 115,0
+     - **114,578**
+     - **−0,37 %**
+   * - **Face chaude vers le haut**
+     - 5,944
+     - **5,944**
+     - **−0,01 %**
+     - 128,0
+     - **128,384**
+     - **+0,30 %**
+   * - **Face chaude vers le bas**
+     - 2,971
+     - **2,972**
+     - **+0,03 %**
+     - 64,2
+     - **64,192**
+     - **−0,01 %**
+
+**Ce que les écarts disent, et pourquoi ils sont plus grands sur Q.** Ra, Nu et h
+sont reproduits à mieux que **0,05 %** — c'est la corrélation elle-même. La
+puissance, elle, s'écarte jusqu'à **0,37 %** : elle cumule quatre grandeurs
+(arrondis de Ra, de Nu, de h, et la géométrie), et l'ouvrage publie 115,0 W alors
+que le calcul donne 114,578 W, soit **0,42 W** d'écart — l'épaisseur d'un arrondi
+au watt.
+
+**Le rapport entre orientations est le vrai test.** Le dessous évacue **64,2 W**
+contre **128,0 W** pour le dessus, soit **0,502** — la moitié exactement. Le calcul
+donne 64,192 contre 128,384, soit **0,500**. Un modèle qui aurait la bonne moyenne
+mais le mauvais rapport passerait inaperçu sur un total, pas ici.
+
+**Le rayonnement, et pourquoi il domine.** L'ouvrage note, dans la discussion
+p. 547, que sur une plaque **noire (ε = 1)** le rayonnement vaut **182 W**. C'est
+**plus que la convection totale des trois orientations** (115 W). Sur une surface
+chaude à 90 °C, le rayonnement n'est donc pas un terme correctif : il est le
+**premier** mécanisme. La classe le calcule séparément, et le test vérifie son
+second ordre (`e = 0` pour les comparaisons de convection).
+
+**Conclusion.** La convection naturelle sur plaque est validée sur **trois
+orientations** et **douze grandeurs** (Ra, Nu, h, Q pour chacune), avec des écarts
+inférieurs à **0,05 %** sur les grandeurs de corrélation et **0,4 %** sur la
+puissance. Les trois orientations ne sont pas des variantes décoratives : elles
+exercent trois régimes physiques distincts (laminaire vertical, plaque chauffante
+au-dessus, plaque chauffante en dessous), et c'est leur **rapport** qui valide le
+modèle.
+
 

@@ -61,8 +61,8 @@
   },
   "docs/source/001-heat_transfer/reseau_thermique.rst": {
    "blocs": 3,
-   "empreinte": "9896cc8dab0acba8",
-   "mesure": "2026-12-03T19:33",
+   "empreinte": "eac87f22c48a2f07",
+   "mesure": "2026-12-08T09:16",
    "figures": [
     "../images/schema_reseau_thermique.svg"
    ],
