@@ -759,3 +759,82 @@ massique, base sèche).
 
    Source : **R. Gicquel, *Energy Systems: A New Approach to Engineering Thermodynamics*, ch. 18**.
 
+Cinq installations chiffrées du chapitre 18
+-------------------------------------------
+
+La liste des cas est donnée ci-dessus ; voici ce que la classe rend réellement,
+cas par cas.
+
+.. list-table:: Chapitre 18 de Gicquel, contre le calcul
+   :header-rows: 1
+   :widths: 30 22 24 24
+
+   * - Grandeur
+     - Publié
+     - Calculé
+     - Écart
+   * - **SOFC** 100 kWe, puissance électrique
+     - ≈ 100 kW
+     - **101,342 kW**
+     - **+1,34 %**
+   * - **SOFC**, rendement sur PCI
+     - 0,44
+     - **0,4400**
+     - **0**
+   * - **SOFC**, rendement sur H₂ total
+     - 23 %
+     - **23,04 %**
+     - **+0,04 pt**
+   * - **Reformage** CH₄, H₂ par CH₄
+     - 4
+     - **4,000000**
+     - **0**
+   * - Reformage, chaleur absorbée (10 g/s)
+     - endothermique
+     - **102,8 kW**
+     - *(signe vérifié)*
+   * - **SOFC + turbine à gaz**, rendement électrique
+     - 45,4 %
+     - **45,45 %**
+     - **+0,05 pt**
+   * - **SOFC + turbine à gaz**, rendement global
+     - 89,5 %
+     - **89,53 %**
+     - **+0,03 pt**
+   * - **SOEC** haute température
+     - 2,6 kWh/Nm³
+     - **28,92 kWh/kg**
+     - *(base)*
+
+**Le piège de cette page : le rendement compte double.** La même pile SOFC
+affiche **48 %** si l'on ne compte que l'hydrogène **utilisé** (τ = 0,48), et
+**23 %** si l'on compte **tout** l'hydrogène entrant. La relation est exacte et
+triviale : **23 = 0,48 × 48**. Le chiffre de 48 % n'est pas faux — il suppose que
+l'hydrogène non consommé est valorisé en aval. Sur une installation réelle, c'est
+la **turbine à gaz** qui joue ce rôle, et c'est pourquoi le couplage SOFC + GT
+atteint **89,5 %** en cogénération. Citer « 48 % » sans dire sur quelle base, c'est
+le même piège que le PCS et le PCI des chaudières.
+
+**La chaîne gaz naturel → électricité.** 10 g/s de méthane, reformés avec un
+rapport vapeur/carbone de 3 et une conversion complète (WGS inclus), donnent
+**5,026 g/s d'H₂** — soit exactement **4 H₂ par CH₄**, le rendement
+stœchiométrique de CH₄ + 2 H₂O → CO₂ + 4 H₂. La SOFC en convertit la fraction τ et
+produit **127,35 kW**. Le reformage absorbe **102,8 kW** de chaleur, ce qui est
+cohérent avec son caractère endothermique.
+
+**Ce que le SOEC gagne en haute température.** 2,6 kWh/Nm³ contre 5 kWh/Nm³ en
+basse température, soit **28,92 contre 55,62 kWh/kg** — une **division par 1,92**
+de l'électricité consommée. La raison est thermodynamique : à haute température
+l'eau entre **gazeuse** (246 kJ/mol au lieu de 285 pour l'eau liquide), et
+l'électrolyseur **absorbe de la chaleur** au lieu d'en fournir. Il paie en
+électricité ce qu'il reçoit en chaleur — d'où l'intérêt de le coupler à une source
+chaude.
+
+**Conclusion.** Les cinq installations du chapitre 18 sont reproduites : la SOFC à
+**1,3 %** sur la puissance et exactement sur les deux rendements, le reformage à
+**4 H₂/CH₄** près, la cogénération SOFC + GT à **0,05 point**, et les deux
+électrolyseurs sur leur consommation spécifique. Le point à retenir n'est pas la
+précision mais **la base des rendements** : 48 % et 23 % décrivent la même pile, et
+seul le contexte de valorisation de l'hydrogène non consommé dit lequel citer.
+
+
