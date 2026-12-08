@@ -649,9 +649,146 @@ l'aller seul.
 .. admonition:: Validation : l'exemple publié
    :class: validation
 
-   **KSB Etanorm 150-125-315, courbe constructeur** : six points de 100 à 350 m³/h (livret de courbes, p. 93), rejoués par le modèle de pompe.
+   **KSB Etanorm 150-125-315, courbe constructeur** : quatorze points de 35 à
+   350 m³/h relevés sur la courbe (livret p. 93), dont **six donnés au modèle** et
+   **cinq gardés en contrôle**.
 
    Vérifié par ``test/Reference/test_ksb_etanorm_150_125_315.py``.
 
-   Source : **KSB, livret de courbes 1311.45/12-FR (2025)**, p. 93, feuille K1311.454/52/2 ; notice p. 4.
+   Source : **KSB, livret de courbes 1311.45/12-FR (2025)**, p. 93, feuille
+   K1311.454/52/2 ; notice p. 4.
+
+Validation croisée : six points pour la courbe, cinq pour la juger
+------------------------------------------------------------------
+
+**Le protocole.** La courbe de pompe est un polynôme de degré 5 : six points
+suffisent à la définir. Le modèle reçoit donc les points de **100, 150, 200, 250,
+300 et 350 m³/h**, et les cinq points intermédiaires — **125, 175, 225, 275 et
+325 m³/h** — servent à le **juger**. C'est plus exigeant qu'un simple aller-retour :
+un modèle qui interpolerait exactement ses entrées peut très bien se tromper entre.
+
+.. list-table:: Courbe KSB, roue de 334 mm, n = 1450 tr/min
+   :header-rows: 1
+   :widths: 13 9 13 13 12 12 12 12
+
+   * - Rôle
+     - Q (m³/h)
+     - H catalogue (m)
+     - H modèle (m)
+     - Écart (m)
+     - η catalogue
+     - η modèle
+     - Écart η
+   * - donnée
+     - 100
+     - 39,66
+     - 39,660
+     - **0,000**
+     - 0,6036
+     - 0,6036
+     - 0
+   * - donnée
+     - 150
+     - 39,04
+     - 39,040
+     - **0,000**
+     - 0,7365
+     - 0,7365
+     - 0
+   * - donnée
+     - 200
+     - 37,65
+     - 37,650
+     - **0,000**
+     - 0,8104
+     - 0,8104
+     - 0
+   * - donnée
+     - 250
+     - 35,62
+     - 35,620
+     - **0,000**
+     - 0,8411
+     - 0,8411
+     - 0
+   * - donnée
+     - 300
+     - 33,20
+     - 33,200
+     - **0,000**
+     - 0,8452
+     - 0,8452
+     - 0
+   * - donnée
+     - 350
+     - 30,16
+     - 30,160
+     - **0,000**
+     - 0,8242
+     - 0,8242
+     - 0
+   * - **contrôle**
+     - **125**
+     - 39,43
+     - 39,433
+     - **+0,003**
+     - 0,6788
+     - 0,6779
+     - **−0,0009**
+   * - **contrôle**
+     - **175**
+     - 38,45
+     - 38,443
+     - **−0,007**
+     - 0,7800
+     - 0,7801
+     - **+0,0001**
+   * - **contrôle**
+     - **225**
+     - 36,69
+     - 36,695
+     - **+0,005**
+     - 0,8298
+     - 0,8300
+     - **+0,0002**
+   * - **contrôle**
+     - **275**
+     - 34,47
+     - 34,455
+     - **−0,015**
+     - 0,8466
+     - 0,8459
+     - **−0,0008**
+   * - **contrôle**
+     - **325**
+     - 31,78
+     - 31,807
+     - **+0,027**
+     - 0,8379
+     - 0,8388
+     - **+0,0009**
+
+**Ce que les chiffres disent.**
+
+* Sur les **six points fournis**, l'écart est **exactement nul** — le polynôme passe
+  par ses nœuds, comme il doit. Ce n'est pas une validation, c'est un contrôle de
+  calcul.
+* Sur les **cinq points de contrôle**, qui sont la vraie épreuve, le pire écart de
+  hauteur atteint **0,027 m sur 31,78 m**, soit **0,08 %**. Le pire écart de
+  rendement est de **0,09 point**.
+* **Les signes alternent** (+0,003, −0,007, +0,005, −0,015, +0,027) : le polynôme
+  oscille autour du tracé, il ne dérive pas d'un côté. C'est la signature d'un
+  ajustement sain sur une courbe lisse.
+
+**Pourquoi ce n'est pas une coïncidence.** Le relevé se contrôle lui-même : le
+catalogue imprime un rendement maximal de **84,6 %** pour cette roue, et le
+recalcul ρ·g·Q·H/P sur les points relevés culmine à **84,66 %**, au débit où le
+constructeur pose son étiquette. Trois courbes relevées séparément (H, P, et
+l'étiquette de rendement) se recoupent à **0,1 point**.
+
+**Conclusion.** La courbe de pompe du modèle reproduit le catalogue KSB sur les
+points qu'on ne lui a pas donnés, avec un écart maximal de **0,03 m** (0,08 %) et
+**0,09 point** de rendement. Les six points fournis rendent zéro par construction ;
+ce sont les cinq points de contrôle qui valident le modèle.
+
 
