@@ -527,3 +527,75 @@ Sortie réelle :
 
    Source : **R. Gicquel, *Energy Systems*, chap. 22**.
 
+Le puits géothermique : trois exercices de Chiasson 2016
+---------------------------------------------------------
+
+À côté de Gicquel, la bibliothèque porte une validation **beaucoup plus serrée**
+de ``BoreholeHeatExchanger``, sur un manuel qui fait autorité sur les pompes à
+chaleur géothermiques. Le guide ne la citait pas.
+
+**Source** : J. D. Chiasson, *Geothermal Heat Pump and Heat Engine Systems*,
+**Wiley 2016**, ch. 5. Les trois exercices 5.1, 5.2 et 5.3 portent sur la **même
+sonde** : 100 m de profondeur, diamètre 125 mm, schiste (λ = 2,0 W/m·K,
+ρ·c_p = 2 500 × 1 000), sol à 15 °C, résistance de forage R_b = 0,100 m·K/W, et
+une extraction de **5 000 W**.
+
+.. list-table:: Exemple 5.1 de Chiasson, contre le calcul
+   :header-rows: 1
+   :widths: 40 26 26 8
+
+   * - Grandeur
+     - Publié
+     - Calculé
+     - Écart
+   * - (b) temps du régime permanent t_s = H²/9α
+     - **44 ans**
+     - **44,04 ans**
+     - +0,1 %
+   * - (d) fluide moyen après 50 h
+     - **1,21 °C**
+     - **1,2006 °C**
+     - **−0,0094 K**
+   * - (d) longueur retrouvée, limite 1,21 °C
+     - 100 m
+     - **100,07 m**
+     - +0,07 %
+   * - (e) fluide moyen à t = t_s
+     - **−16,6 °C**
+     - **−16,59 °C**
+     - +0,01 K
+
+**Pourquoi −0,0094 K et pas zéro.** L'ouvrage calcule son intégrale de charge avec
+l'**approximation logarithmique** g ≈ ln(H/2r_b) + ½ln(t/t_s), tandis que la classe
+utilise la solution **E1 complète**. Les deux ne diffèrent que par des termes
+d'ordre supérieur, et l'écart reste sous le centième de kelvin : c'est la
+précision de l'approximation du livre, pas une imprécision du modèle.
+
+**Le point que la page doit dire, et qui surprend.** À t = t_s, le modèle rend
+**−16,59 °C**, soit les **−16,6 °C publiés** : on croit à une validation parfaite
+du régime permanent. **Ce n'en est pas une.** Le modèle source linéaire (ILS —
+*infinite line source*) **n'a pas de régime permanent** : il continue de dériver. À
+`4 × t_s`, il donne **−19,35 °C**, soit **2,76 K de plus** que la valeur publiée à t_s.
+
+Autrement dit : les deux nombres coïncident **parce que t_s est l'instant où les
+deux courbes se croisent**, pas parce que le modèle plafonne. Un utilisateur qui
+extrapole une simulation à dix ans avec ce modèle obtiendra une température qui
+s'effondre, alors que le sol réel se stabilise. La classe le dit dans sa docstring ;
+la page ne le disait pas.
+
+**Les exercices 5.2 et 5.3**, eux, portent sur la **superposition** : -5 000 W
+pendant 25 h puis 0 (→ T_f = T_b = 13,62 °C), puis -5 000 W pendant 25 h suivi de
++5 000 W (→ T_b = 21,03 °C, T_f = 26,03 °C). C'est l'option de superposition
+temporelle des créneaux de charge.
+
+**Vérifié par** ``test/ThermodynamicCycles/BoreholeHeatExchanger/test_bhe_chiasson_2016.py``.
+
+.. note::
+
+   **Ce que l'ILS ne fait pas.** Il suppose un sol homogène, une sonde infiniment
+   longue et un débit de chaleur constant. Il ignore l'écoulement réel du fluide
+   dans les deux jambes de la sonde (qui crée un court-circuit thermique), et il
+   n'a **pas de régime permanent**. Pour un dimensionnement long terme, il faut la
+   superposition temporelle (exercices 5.2 et 5.3) ou un modèle de puits fini (FLS).
+
+
