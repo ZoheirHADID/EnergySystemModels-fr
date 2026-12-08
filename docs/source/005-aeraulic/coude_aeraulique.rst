@@ -20,6 +20,9 @@ section, l'angle de déviation et le débit d'air ; le modèle rend
 - ``model = 'idelchik'`` (**défaut**) : une seule corrélation d'Idel'chik,
   :math:`\xi = 0{,}95 \sin^2(\theta/2) + 2{,}05 \sin^4(\theta/2)`. Elle ne
   connaît **que l'angle** : ni rayon de cintrage, ni gorges, ni forme de section.
+  Elle omet le facteur A d'Idel'chik : −17 % à 90° (voir la validation).
+- ``model = 'idelchik_6_7'`` : le Diagramme 6.7 complet, ζ = C₁·A·ζ_loc. À
+  préférer à ``'idelchik'`` pour un coude vif.
 - ``model = 'ashrae'`` : le coefficient est lu dans le catalogue de singularités
   ASHRAE (Handbook-Fundamentals 2001, ch. 34), par le **code de construction** du
   coude (``'CD3-1'`` embouti, ``'CD3-9'`` à gorges, ``'CR3-1'`` rectangulaire…).
@@ -100,7 +103,7 @@ Ce qu'on personnalise
      - degrés, défaut ``90.0``
    * - ``model``
      - Source du coefficient
-     - ``'idelchik'`` (défaut) ou ``'ashrae'``
+     - ``'idelchik'`` (défaut), ``'idelchik_6_7'`` ou ``'ashrae'``
    * - ``ashrae_code``
      - Type de coude du catalogue ASHRAE (mode ``'ashrae'`` seulement)
      - ``'CD3-1'``, ``'CD3-9'``, ``'CD3-17'``, ``'CR3-1'``…
@@ -180,7 +183,59 @@ Sortie réelle :
 
 .. code-block:: text
 
-   refusé : model='ashrea' inconnu : attendu 'idelchik' (defaut) ou 'ashrae'. Pas de repli silencieux sur le defaut -- une faute de frappe rendrait un resultat plausible et non demande.
+   refusé : model='ashrea' inconnu : attendu 'idelchik' (defaut), 'idelchik_6_7' ou 'ashrae'. Pas de repli silencieux sur le defaut -- une faute de frappe rendrait un resultat plausible et non demande.
+
+.. _validation_coude_aeraulique:
+
+Validation chiffrée : Idel'chik, Diagramme 6.7
+----------------------------------------------
+
+**Résultat.** ``'idelchik_6_7'`` retrouve la table à 1,2 % près de 60° à 180°.
+Le défaut ``'idelchik'`` sous-estime : −17 % à 90°, −42 % à 45°.
+
+**Source** (relue le 08/12/2026) : I. E. Idel'chik, *Handbook of Hydraulic
+Resistance*, 4ᵉ éd., Begell House, 2008, **Diagramme 6.7, p. 433** : coude à
+angle vif, ζ = C₁·A·ζ_loc, A et ζ_loc imprimés en table.
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Aeraulic import EdgedBend
+
+    # Idel'chik 2008, Diagramme 6.7 p. 433 : coude vif, zeta = C1 . A . zeta_loc (C1 = 1, gaine ronde)
+    PUBLIE = {20: (2.50, 0.05), 45: (1.87, 0.17), 60: (1.50, 0.37), 90: (1.20, 0.99), 180: (1.20, 3.00)}
+
+    print(" angle   publié A·zeta_loc   'idelchik' (défaut)   'idelchik_6_7'")
+    for angle, (A, zloc) in PUBLIE.items():
+        pub = A * zloc
+        xi = {}
+        for model in ("idelchik", "idelchik_6_7"):
+            c = EdgedBend()
+            c.d_hyd = 0.250
+            c.angle_deg = angle
+            c.model = model
+            xi[model] = c.xi()
+        print(f"  {angle:3d}°   {A:.2f} × {zloc:.2f} = {pub:.3f}"
+              f"     {xi['idelchik']:.3f} ({100 * (xi['idelchik'] / pub - 1):+5.1f} %)"
+              f"      {xi['idelchik_6_7']:.3f} ({100 * (xi['idelchik_6_7'] / pub - 1):+5.1f} %)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+     angle   publié A·zeta_loc   'idelchik' (défaut)   'idelchik_6_7'
+       20°   2.50 × 0.05 = 0.125     0.031 (-75.6 %)      0.076 (-39.0 %)
+       45°   1.87 × 0.17 = 0.318     0.183 (-42.4 %)      0.342 ( +7.7 %)
+       60°   1.50 × 0.37 = 0.555     0.366 (-34.1 %)      0.548 ( -1.2 %)
+       90°   1.20 × 0.99 = 1.188     0.988 (-16.9 %)      1.185 ( -0.3 %)
+      180°   1.20 × 3.00 = 3.600     3.000 (-16.7 %)      3.600 ( +0.0 %)
+
+**Pourquoi.** Le défaut ne calcule que ζ_loc, sans le facteur A (1,20 dès 90°,
+1,87 à 45°). Sous 60°, ``'idelchik_6_7'`` garde la forme approchée de ζ_loc, qui
+s'écarte de la table imprimée (0,183 contre 0,17 à 45°) : écart signalé à la
+bibliothèque. Sous 60°, lire ζ_loc dans la table de la p. 433.
+
+**Consigne.** Coude vif de gaine : ``model = 'idelchik_6_7'``. Coude de catalogue
+(embouti, à gorges) : ``model = 'ashrae'``.
 
 Pour aller plus loin
 --------------------
@@ -189,12 +244,33 @@ Pour aller plus loin
 - Sources : Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd. (2008) ;
   ASHRAE Handbook-Fundamentals 2001 (SI), ch. 34.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Idel'chik 2008, Diagramme 6.7 p. 433, relu
    :class: validation
 
-   **ASHRAE Fundamentals 2021 ch.21 : coudes de gaine** (tableaux de C par rapport ailettes/diamètre).
+   **Source** : Idel'chik, *Handbook of Hydraulic Resistance*, 4ᵉ éd., 2008.
+   **Montage** : gaine Ø 250 mm, ξ comparé à A·ζ_loc imprimé.
 
-   Vérifié par ``test/ThermodynamicCycles/Aeraulic/test_ashrae_elbows.py``.
+   .. list-table::
+      :header-rows: 1
 
-   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.21 (fittings), Table 14 et suivantes.
+      * - Cas
+        - Publié
+        - Modèle
+        - Écart
+      * - 90°, ``'idelchik'`` (défaut)
+        - 1,188
+        - 0,988
+        - −16,9 %
+      * - 90°, ``'idelchik_6_7'``
+        - 1,188
+        - 1,185
+        - −0,3 %
+      * - 45°, ``'idelchik_6_7'``
+        - 0,318
+        - 0,342
+        - +7,7 %
 
+   **Conclusion.** ``'idelchik_6_7'`` validé de 60° à 180° ; le défaut omet A
+   (détail : :ref:`validation_coude_aeraulique`). Les coefficients ASHRAE sont
+   vérifiés par ``test/ThermodynamicCycles/Aeraulic/test_ashrae_elbows.py``
+   (ASHRAE Fundamentals 2001 ch. 34 p. 34.29-34.31).

@@ -2263,3 +2263,10 @@ expliqués dans la page.
 - **Fait.** Validation réexécutée avec une colonne `idelchik_6_7` : exacte à 0,3 % de 60° à 180° ; sous 60°, l'option garde la forme approchée de ζ_loc (+7,7 % à 45°, −39 % à 20°), signalé à la lib (sprint, demande du 09/12). `zeta_model` ajouté à la table des paramètres (exemple 521 → 625 Pa). Synthèse, conclusion, encadré refaits ; défaut `historique` décrit comme en attente d'arbitrage. BUGS_LIB mis à jour.
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** `005-aeraulic/coude_aeraulique.rst` (même option, `model='idelchik_6_7'`), puis chapitre 002.
+
+## 2026-12-09 (nuit, 34) — coude aéraulique : option `idelchik_6_7`
+
+- **Unité.** `005-aeraulic/coude_aeraulique.rst`.
+- **Fait.** Option `model='idelchik_6_7'` ajoutée (intro, table, message de refus réexécuté). Section de validation contre Idel'chik 6.7 p. 433 : défaut −16,9 % à 90°, option −0,3 % (≤ 1,2 % de 60° à 180°, +7,7 % à 45° par la forme approchée de ζ_loc). Ancien encadré (ASHRAE 2021 ch. 21 non relu) remplacé ; test ASHRAE de la lib cité avec ses pages.
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** Chapitre 002 F8 : page suivante après `chiller`.
