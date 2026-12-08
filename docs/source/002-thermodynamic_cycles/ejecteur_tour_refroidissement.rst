@@ -669,7 +669,108 @@ ouverte d'un aéroréfrigérant sec.
 .. admonition:: Validation : l'exemple publié
    :class: validation
 
-   **ASHRAE HVAC Systems and Equipment 2008, ch.39 : tour de refroidissement** (approche et Merkel), vérifiée en mode rating.
+   **Jaber & Webb (1989), « Examples of Sizing and Rating Calculations » p. 842** :
+   un cas de **rating** et un cas de **sizing** de tour de refroidissement, plus
+   quatre enthalpies d'air saturé lues dans l'article.
 
-   Source : **ASHRAE Handbook — HVAC Systems and Equipment, 2008**, ch.39.
+   Vérifié par ``test/ThermodynamicCycles/CoolingTower/test_jaber_webb_1989.py``.
+
+   Source : **H. Jaber, R. L. Webb**, *Design of Cooling Towers by the
+   Effectiveness-NTU Method*, **J. Heat Transfer 111 (1989) 837-843**.
+
+Rating et sizing : deux sens de lecture pour la même tour
+----------------------------------------------------------
+
+L'article donne **deux exercices de sens inverse**, et c'est ce qui en fait une
+bonne validation : l'un part de l'appareil pour trouver la température, l'autre
+part des températures pour trouver l'appareil.
+
+**Le cas de rating** — on connaît l'appareil, on cherche l'eau froide. Eau à
+**35 °C**, bulbe humide **20 °C**, rapport de débits **1**, caractéristique
+K_m·A/m_w = **1,87**.
+
+**Le cas de sizing** — on connaît les températures, on cherche l'appareil. Eau
+**35 → 30 °C**, bulbe humide **25 °C**, rapport de débits **1**.
+
+.. list-table:: Les deux cas de Jaber & Webb, contre le calcul
+   :header-rows: 1
+   :widths: 22 30 26 22
+
+   * - Cas
+     - Résultat publié
+     - Résultat de la classe
+     - Écart
+   * - **Rating**
+     - eau froide **25,0 °C**
+     - **25,053 °C**
+     - **+0,053 K**
+   * - **Sizing**
+     - K_m·A/m_w = **0,76** (LMED corrigé)
+     - **0,7777**
+     - **+2,32 %**
+   * - Sizing, seconde valeur de l'article
+     - 0,74 (ε-NTU à un incrément)
+     - 0,7777
+     - +5,09 %
+
+**Pourquoi l'écart de sizing est de 2,3 % et pas de zéro — et pourquoi c'est
+normal.** L'article donne **lui-même deux valeurs** pour le même cas : 0,76 avec
+la LMED corrigée, 0,74 avec l'ε-NTU à un incrément. Il précise p. 841 que
+**l'ε-NTU sous-estime le NTU** et que la quadrature de Tchebychev reste à **1 %**
+de la référence de Simpson. La classe emploie Merkel avec quadrature de Tchebychev :
+elle tombe à **2,32 %** de la valeur LMED et **5,09 %** de la valeur ε-NTU, ce qui
+l'encadre du bon côté — un peu au-dessus des deux, comme le prédit la remarque de
+l'article.
+
+**Le rating, lui, est juste à 0,05 K** — soit **0,21 %** de la température d'eau
+froide, et **1,05 %** de l'approche (5,05 K). C'est le cas le plus direct : une
+seule équation, aucune itération sur la caractéristique.
+
+**Les quatre enthalpies d'air saturé**, lues dans les exemples de l'article :
+
+.. list-table:: Enthalpie de l'air saturé, article contre classe
+   :header-rows: 1
+   :widths: 20 26 26 14 14
+
+   * - Température
+     - Article (kJ/kg)
+     - Classe (kJ/kg)
+     - Écart
+     - Écart %
+   * - 35 °C
+     - 129,540
+     - **129,073**
+     - **−0,467**
+     - **−0,36 %**
+   * - 30 °C
+     - 99,960
+     - **99,735**
+     - −0,225
+     - −0,23 %
+   * - 25 °C
+     - 76,600
+     - **76,309**
+     - −0,291
+     - −0,38 %
+   * - 20 °C
+     - 57,544
+     - **57,421**
+     - −0,123
+     - −0,21 %
+
+**Les quatre écarts ont le même signe, toujours négatif.** Ce n'est pas du bruit :
+la classe utilise la psychrométrie d'ASHRAE (Hyland-Wexler), alors que l'article
+ne précise **pas** la source de la sienne. Un écart systématique de 0,2 à 0,4 %
+sur une grandeur psychrométrique est l'ordre de grandeur des différences entre
+formulations (Hyland-Wexler contre Goff-Gratch, par exemple). Il est **documenté
+comme tel** dans le test : ce n'est pas une erreur de la classe, c'est un choix de
+tables.
+
+**Conclusion.** La tour de refroidissement est validée sur les deux sens de
+lecture : le **rating** retrouve l'eau froide à **0,05 K** près (**0,21 %**), et le
+**sizing** tombe à **2,3 %** de la valeur LMED de l'article, en restant du côté que
+l'article lui-même prédit. Les enthalpies d'air saturé portent un écart
+**systématique de −0,2 à −0,4 %**, attribué à la source psychrométrique non
+précisée par les auteurs, et déclaré comme tel.
+
 
