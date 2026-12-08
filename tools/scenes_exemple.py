@@ -39,6 +39,7 @@ from datetime import date
 from pathlib import Path
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+os.environ.setdefault("QT_QPA_FONTDIR", "C:/Windows/Fonts")   # polices de l'IHM hors écran
 
 RACINE = Path(__file__).resolve().parent.parent
 SOURCE = RACINE / "docs" / "source"
@@ -128,7 +129,14 @@ def mesurer(chemin: Path, relatif: str) -> Mesure:
 
     from ThermodynamicCycles.Connect import reset_network
     reset_network()              # registre hydraulique propre, comme une ouverture neuve
+    from PyQt5.QtWidgets import QApplication
     fenetre = CalculatorSubWindow()
+    # Fenêtre AFFICHÉE (hors écran) : sans show(), les widgets intégrés aux
+    # nœuds (afficheur des capteurs, titres) ne sont pas mis en page et la
+    # figure exportée montre des capteurs vides.
+    fenetre.resize(1600, 1000)
+    fenetre.show()
+    QApplication.processEvents()
     etats: list[dict] = []
     fenetre.calculationStateChanged.connect(etats.append)
     tampon = io.StringIO()
@@ -137,8 +145,14 @@ def mesurer(chemin: Path, relatif: str) -> Mesure:
             raise RuntimeError(f"{relatif} : la scène ne s'ouvre pas")
         # Depuis le 16/11/2026, l'IHM ouvre toute scène SANS calcul (état
         # « deferred ») : on clique donc sur « Simuler », comme l'utilisateur.
+        QApplication.processEvents()
         if etats and etats[-1].get("state") == "deferred":
             fenetre.simulate()
+        QApplication.processEvents()
+        # Rangement par la fonction de l'IHM (bouton « Arranger ») : positions
+        # seules, aucune valeur touchée ; la figure exportée est lisible.
+        fenetre.arrangeScene()
+        QApplication.processEvents()
     noeuds = []
     for nd in fenetre.scene.nodes:
         libelles = dict((r[0], r[1]) for r in (getattr(type(nd), "RESULTS", None) or []))
@@ -1240,10 +1254,15 @@ def main() -> None:
         if relatif in cas_par_scene:
             controles[relatif] = _controles(m.fenetre, cas_par_scene[relatif])
         image = partagees.get(relatif) or f"scene_{_slug(Path(relatif).stem)}.svg"
-        if relatif not in partagees and not (IMAGES / image).exists():
-            tampon = io.StringIO()
-            with contextlib.redirect_stdout(tampon), contextlib.redirect_stderr(tampon):
-                generate_scene_exports.exporter(chemin, IMAGES / image)
+        # Export de la scène SIMULÉE et rangée (valeurs des capteurs affichées,
+        # aucun nœud resté rouge faute de calcul), depuis la fenêtre mesurée.
+        tampon = io.StringIO()
+        with contextlib.redirect_stdout(tampon), contextlib.redirect_stderr(tampon):
+            generate_scene_exports.exporter_fenetre(m.fenetre, IMAGES / image,
+                                                    Path(relatif).stem)
+        m.fenetre.close()                # une seule fenêtre affichée à la fois
+        m.fenetre.deleteLater()
+        m.fenetre = None
         images[relatif] = image
         print(f"{relatif} : {len(m.noeuds)} nœuds, {m.etat.get('status')}")
     index, pages = ecrire(mesures, images, cas_par_scene, controles)

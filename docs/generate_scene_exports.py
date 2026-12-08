@@ -19,6 +19,7 @@ import tempfile
 from pathlib import Path
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+os.environ.setdefault("QT_QPA_FONTDIR", "C:/Windows/Fonts")
 
 IMAGES = Path(__file__).resolve().parent / "source" / "images"
 
@@ -28,14 +29,14 @@ SCENES = {
 }
 
 
-def exporter(scene: Path, sortie: Path) -> None:
+def exporter_fenetre(fenetre, sortie: Path, titre: str) -> None:
+    """Rend en SVG la scène d'une fenêtre DÉJÀ ouverte, dans l'état où elle est
+    (calculée ou non, rangée ou non) : même chemin que « Exporter la scène en
+    SVG… » de l'IHM, moins la boîte de dialogue."""
     from PyQt5.QtCore import QRect, QRectF, QSize, Qt
     from PyQt5.QtGui import QPainter
     from PyQt5.QtSvg import QSvgGenerator
-    from PyqtSimulator.calc_sub_window import CalculatorSubWindow
 
-    fenetre = CalculatorSubWindow()
-    fenetre.fileLoad(str(scene))
     gr_scene = fenetre.scene.grScene
     source = gr_scene.itemsBoundingRect().adjusted(-24, -24, 24, 24)
     taille = source.size().toSize()
@@ -45,8 +46,8 @@ def exporter(scene: Path, sortie: Path) -> None:
     gen.setFileName(str(sortie))
     gen.setSize(QSize(largeur, hauteur))
     gen.setViewBox(QRect(0, 0, largeur, hauteur))
-    gen.setTitle(scene.stem)
-    gen.setDescription("Scène PyqtSimulator : " + scene.stem)
+    gen.setTitle(titre)
+    gen.setDescription("Scène PyqtSimulator : " + titre)
     peintre = QPainter(gen)
     peintre.setRenderHint(QPainter.Antialiasing, True)
     gr_scene._suppress_background = True
@@ -54,6 +55,29 @@ def exporter(scene: Path, sortie: Path) -> None:
         gr_scene.render(peintre, QRectF(0, 0, largeur, hauteur), source, Qt.KeepAspectRatio)
     finally:
         peintre.end()
+
+
+def exporter(scene: Path, sortie: Path) -> None:
+    """Ouvre la scène comme l'utilisateur, la range (bouton « Arranger » de
+    l'IHM), clique sur « Simuler », puis l'exporte : la figure montre les
+    valeurs calculées, pas une scène vide."""
+    from PyqtSimulator.calc_sub_window import CalculatorSubWindow
+    from ThermodynamicCycles.Connect import reset_network
+
+    from PyQt5.QtWidgets import QApplication
+
+    reset_network()
+    fenetre = CalculatorSubWindow()
+    fenetre.resize(1600, 1000)
+    fenetre.show()                      # widgets des nœuds mis en page
+    QApplication.processEvents()
+    fenetre.fileLoad(str(scene))
+    QApplication.processEvents()
+    fenetre.simulate()
+    QApplication.processEvents()
+    fenetre.arrangeScene()
+    QApplication.processEvents()
+    exporter_fenetre(fenetre, sortie, scene.stem)
 
 
 def main() -> None:

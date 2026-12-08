@@ -2080,3 +2080,11 @@ expliqués dans la page.
 - **Banc.** Page au cran 5, aucun recul.
 - **Build.** 0 warning.
 - **Suivant.** F8 : `coups_de_belier`, `elargissement_section`, `entree_conduite`…
+
+## 2026-12-08 (soir, 8) — Figures des scènes : simulées et rangées
+
+- **Unité.** `tools/scenes_exemple.py`, `docs/generate_scene_exports.py`, 117 figures `images/scene_*.svg`.
+- **Fait.** Remarque de Zoheir : capteurs sans valeur et équipements rouges sur les figures. Cause : export de la scène ouverte non calculée, fenêtre non affichée (widgets des nœuds non mis en page). Désormais : fenêtre affichée hors écran, « Simuler », puis rangement par `arrangeScene` (bouton « Arranger » de l'IHM), puis export de cette fenêtre. Polices Windows chargées hors écran. Défaut d'`arrange_scene` (flèches d'entrée retournées) consigné dans BUGS_LIB.
+- **Banc.** Pages de scènes inchangées (texte identique), aucun recul.
+- **Build.** 0 warning.
+- **Suivant.** F8 : `coups_de_belier`.

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg width="250.825mm" height="265.994mm"
- viewBox="0 0 711 754"
+<svg width="165.453mm" height="162.631mm"
+ viewBox="0 0 469 461"
  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"  version="1.2" baseProfile="tiny">
 <title>Compresseur a piston ouvert (Winandy 2002 R12)</title>
 <desc>Scène PyqtSimulator : Compresseur a piston ouvert (Winandy 2002 R12)</desc>
@@ -18,270 +18,46 @@ font-family="Helvetica" font-size="12" font-weight="400" font-style="normal"
 >
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,444,444)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,444,436)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="none" stroke="#ffffff" stroke-opacity="0.27451" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="bevel" transform="matrix(1,0,0,1,444,444)"
+<g fill="none" stroke="#ffffff" stroke-opacity="0.27451" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="bevel" transform="matrix(1,0,0,1,444,436)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
-<path vector-effect="none" fill-rule="evenodd" d="M-348,-114 C-196,-114 -196,-84 -44,-84 "/>
+<path vector-effect="none" fill-rule="evenodd" d="M-348,-376 C-328,-376 -327,-376 -307,-376 "/>
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="2" stroke-linecap="round" stroke-linejoin="bevel" transform="matrix(1,0,0,1,444,444)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="2" stroke-linecap="round" stroke-linejoin="bevel" transform="matrix(1,0,0,1,444,436)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
-<path vector-effect="none" fill-rule="evenodd" d="M-348,-114 C-196,-114 -196,-84 -44,-84 "/>
+<path vector-effect="none" fill-rule="evenodd" d="M-348,-376 C-328,-376 -327,-376 -307,-376 "/>
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,444,444)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,444,444)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,444,436)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="none" stroke="#ffffff" stroke-opacity="0.27451" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="bevel" transform="matrix(1,0,0,1,444,444)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-<path vector-effect="none" fill-rule="evenodd" d="M-348,186 C-196,186 -196,216 -44,216 "/>
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="2" stroke-linecap="round" stroke-linejoin="bevel" transform="matrix(1,0,0,1,444,444)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-<path vector-effect="none" fill-rule="evenodd" d="M-348,186 C-196,186 -196,216 -44,216 "/>
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,444,444)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,444,436)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,294)"
+<g fill="none" stroke="#ffffff" stroke-opacity="0.27451" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="bevel" transform="matrix(1,0,0,1,444,436)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
+<path vector-effect="none" fill-rule="evenodd" d="M-348,-254 C-328,-254 -327,-254 -307,-254 "/>
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,294)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="2" stroke-linecap="round" stroke-linejoin="bevel" transform="matrix(1,0,0,1,444,436)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
-<image x="0" y="0" width="72" height="72" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAACXBIWXMAAA9hAAAPYQGoP6dpAAADhElEQVR4nO3aS2hcdRTH8c80VSNKq/UVoptS8dHaYAURxTdoUStYFKTqRtSdoNaCUnxsCoLiwoW6LNTiRoSiFaniA2tRUCq2FESKogVrfYuvVtOMi5MwyTCTe2fmmknj+cKQyf/+/2fO/eX/P487IUmSJEmSJEmSJEmSJEmSpCy1CmzMw8VYjctwOk7Fz/gGH2ML3sLBCj5vRulFoBpW4kksxw94G/vwPU7AsBBtMfbjMWzE4R4+94hgEJtRF6JchYE2c2sYwSaM4QMMzYCPfeNEfIhfcJPOduEK7MXXOLd61/rPfLwpjtHZXdpYhB34AidX5Nes4Qn8hQsmja0WR+125XfTKfgKb3SwZtazBH9jbdP4g0KgOrbjvJL2rhhfc2NVDvabF8RffbBp/H4NgUZFhnoaC0rYfA27zYFddCx+x6Mtrk0WaOI1hgO4zfQ3f934/OVVOluCa0WtVhmrxI2MtLjWSqC62El1vIdlbewOCuEfr9LZAk7S8PEWBbt3Xkmjy3BIHIeyTNi+BLu0PnYH8an2Av4XHDXp/UvYKuLraa0mzy9pdFi0DfUuHJooIB8QAX6lyF4T/IGL8EgXtrvh+KbfV4rarI478OLki2UFOg5/9uxasMZUgRbhDDxckf0imo/UwKTxC3Up0H69tQdjon5aj+earv2Ibbi+B/udMCTuh8i6A3gdX+Kp5sllBdongttC/NqBM4fHHdiMh/BtizmL8W4HNqtkN+7CJ70aWiLO6K0trrVL83XsEd18O87UyCYzxdHYKXZzuwa7K3bh5RbjzQKNitR9n+Idul4cvebAeURypxBgRdP4hECj4z83KRevFor480yFPvaVAVGzvG9qLbFW4zhd3oG9Z0U8m1Md/fmibnleI10OiZaibMCHu4Woayr1bpZwswjCG3FMh2trWDe+fkPFfs0qVuE3kQ2uLrlmKV4V4qwzBzr4IpbiHXFUdojnQiPikWxNZKazRJ3xiqiJPsM1/XC2X9Rwg9gZhzRS/T+m1kTbcY/O4tSsoMptvkA0ncOiM/5JNLg7ta6gkyRJkgKmC9JX4tISNj4X6byIvaJ7L2IbPioxr+9s0PphfPNrS8l5W0vOu3cmbq4sZR/a/29JgQpIgQpIgQpIgQpIgQpIgQpIgQqYrpI+R7nK94A2X/w38Z1y/3KyR3zLmSRJkiRJkiRJkiRJ0gX/AkYo0xw6g9AHAAAAAElFTkSuQmCC" />
+<path vector-effect="none" fill-rule="evenodd" d="M-348,-254 C-328,-254 -327,-254 -307,-254 "/>
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,294)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,96,330)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="#a86db1" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,96,330)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-<circle cx="0" cy="0" r="4"/>
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,96,330)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,60,330)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="#dbe220" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,60,330)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-<circle cx="0" cy="0" r="4"/>
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,60,330)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,364,294)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,364,294)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-<image x="0" y="0" width="72" height="72" preserveAspectRatio="none" xlink:href="data:image/png;base64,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" />
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,364,294)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,400,360)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="#0056a6" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,400,360)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-<circle cx="0" cy="0" r="4"/>
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,400,360)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,400,300)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="#52e220" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,400,300)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-<circle cx="0" cy="0" r="4"/>
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,400,300)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,400,330)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="#dbe220" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,400,330)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-<circle cx="0" cy="0" r="4"/>
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,400,330)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,594)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,594)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-<image x="0" y="0" width="72" height="72" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAACXBIWXMAAA9hAAAPYQGoP6dpAAADhElEQVR4nO3aS2hcdRTH8c80VSNKq/UVoptS8dHaYAURxTdoUStYFKTqRtSdoNaCUnxsCoLiwoW6LNTiRoSiFaniA2tRUCq2FESKogVrfYuvVtOMi5MwyTCTe2fmmknj+cKQyf/+/2fO/eX/P487IUmSJEmSJEmSJEmSJEmSpCy1CmzMw8VYjctwOk7Fz/gGH2ML3sLBCj5vRulFoBpW4kksxw94G/vwPU7AsBBtMfbjMWzE4R4+94hgEJtRF6JchYE2c2sYwSaM4QMMzYCPfeNEfIhfcJPOduEK7MXXOLd61/rPfLwpjtHZXdpYhB34AidX5Nes4Qn8hQsmja0WR+125XfTKfgKb3SwZtazBH9jbdP4g0KgOrbjvJL2rhhfc2NVDvabF8RffbBp/H4NgUZFhnoaC0rYfA27zYFddCx+x6Mtrk0WaOI1hgO4zfQ3f934/OVVOluCa0WtVhmrxI2MtLjWSqC62El1vIdlbewOCuEfr9LZAk7S8PEWBbt3Xkmjy3BIHIeyTNi+BLu0PnYH8an2Av4XHDXp/UvYKuLraa0mzy9pdFi0DfUuHJooIB8QAX6lyF4T/IGL8EgXtrvh+KbfV4rarI478OLki2UFOg5/9uxasMZUgRbhDDxckf0imo/UwKTxC3Up0H69tQdjon5aj+earv2Ibbi+B/udMCTuh8i6A3gdX+Kp5sllBdongttC/NqBM4fHHdiMh/BtizmL8W4HNqtkN+7CJ70aWiLO6K0trrVL83XsEd18O87UyCYzxdHYKXZzuwa7K3bh5RbjzQKNitR9n+Idul4cvebAeURypxBgRdP4hECj4z83KRevFor480yFPvaVAVGzvG9qLbFW4zhd3oG9Z0U8m1Md/fmibnleI10OiZaibMCHu4Woayr1bpZwswjCG3FMh2trWDe+fkPFfs0qVuE3kQ2uLrlmKV4V4qwzBzr4IpbiHXFUdojnQiPikWxNZKazRJ3xiqiJPsM1/XC2X9Rwg9gZhzRS/T+m1kTbcY/O4tSsoMptvkA0ncOiM/5JNLg7ta6gkyRJkgKmC9JX4tISNj4X6byIvaJ7L2IbPioxr+9s0PphfPNrS8l5W0vOu3cmbq4sZR/a/29JgQpIgQpIgQpIgQpIgQpIgQpIgQqYrpI+R7nK94A2X/w38Z1y/3KyR3zLmSRJkiRJkiRJkiRJ0gX/AkYo0xw6g9AHAAAAAElFTkSuQmCC" />
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,594)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,96,630)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="#a86db1" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,96,630)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-<circle cx="0" cy="0" r="4"/>
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,96,630)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,60,630)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="#dbe220" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,60,630)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-<circle cx="0" cy="0" r="4"/>
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,60,630)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,364,594)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,364,594)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-<image x="0" y="0" width="72" height="72" preserveAspectRatio="none" xlink:href="data:image/png;base64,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" />
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,364,594)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,400,660)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="#0056a6" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,400,660)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-<circle cx="0" cy="0" r="4"/>
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,400,660)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,400,600)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="#52e220" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,400,600)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-<circle cx="0" cy="0" r="4"/>
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,400,600)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,400,630)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="#dbe220" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,400,630)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-<circle cx="0" cy="0" r="4"/>
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,400,630)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,444,436)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
@@ -291,53 +67,297 @@ font-family="Helvetica" font-size="12" font-weight="400" font-style="normal"
 >
 </g>
 
-<g fill="#313131" fill-opacity="1" stroke="none" transform="matrix(1,0,0,1,24,24)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,24)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+<image x="0" y="0" width="72" height="72" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAACXBIWXMAAA9hAAAPYQGoP6dpAAADqUlEQVR4nO3aS2hcVRzH8c8kVSNKozVqjG5KRbE1wQoiCj5BQ7VCi4JWuxF1rdaCUnxsBEFxIbWKq0INbkQRH4iKD6xFF6Vii9BFVbRgFN+oNdU04+I/w0zGGXNn5iYzmZ4vhMycc+///u8v5/wfN5dEIpFIJBKJRCKRSCQSiUQikchKIQcbfbgE63EZzsRp+AXfYjdewbuYyuF6C0o7AhUwjscxih/xHg7iB5yEESHackziYWzHkTauuygYwASKQpSr0N/g2ALGsAMz+BjDC+BjxzgZn+BXrNPcKlyNA/gG5+XvWudZgnfENjq3RRvLsAtfYignv7qGx/AXLqwaWy+22m2yr6ZT8TXebuKcrmcF/sammvH7hEBF7MT5Ge1dUTrnhrwc7DTPi7/6QM34PSoCTYsM9SSWZrD5BvbpgVV0PP7AQ3XmqgUq/8zge9zq/29+Ten40TydzcC1olbLjbXiRsbqzNUTqChWUhEfYlUDuwNC+EfydHYOTlHx8SZzrN6+jEZX4bDYDlkp274Ue9XfdlP4TGMB54Njqj6/iNdFfD293sFLMhodEW1DsQWHygXkvSLAj4vsVeZPXIwHW7DdCifWfB8XtVkRG/FC9WRWgU7AobZdCzaYLdAynIUHcrI/F7Vbqr9q/CItCjSpvfZgRtRPW/BMzdxPeAvXtWG/GYbF/RBZtx9v4is8UXtwVoEOiuA2iN+acOZIyYEJ3I/v6hyzHB80YTNP9uEOfNquoRVij95cZ65Rmi/ic9HNN+JslWyyUByLPWI1N2qwW2IvXqozXivQtEjdd5t7hW4RW682cC5KbhcCrK4ZLws0Xfq9Q7Z4NSjiz1M5+thR+kXN8pHZtcQmle10eRP2tol41lMd/QWibnlWJV0Oi5Yia8CHO4WoG3L1rku4UQTh7TiuyXML2Fw6/9Gc/eoq1uJ3kQ2uznjOSrwmxNmsBzr4uViJ98VW2SWeC42JR7IFkZnOEXXGq6Im2o9rOuFspyjgerEyDquk+n/Mrol24i7NxamuIM9lvlQ0nSOiM/5ZNLh71K+gE4lEIpFIzCt5pPl+nFH1fVIUhX0i5Zc5JFL/UceQKAgnRfuxtTQ+KF6JmS6NP90R77qAskBDogGdqJnfjVsW2qm8yPp/saOWPAUa1YMvRuXZPG4V8WZbjjY7Tp4CXSmCck8xXzFoo3iotujJQ6ApPGf2K77rxDMheBlf5HCdnmKN/75olUgkEolEIpFIJBKJRCIP/gV9YcZA9ThO5gAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,24)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,96,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#a86db1" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,96,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+<circle cx="0" cy="0" r="4"/>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,96,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,60,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#dbe220" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,60,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+<circle cx="0" cy="0" r="4"/>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,60,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,131,24)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,131,24)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0,1,-1,0,203,24)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+<image x="0" y="0" width="72" height="72" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAACXBIWXMAAA9hAAAPYQGoP6dpAAAE4ElEQVR4nO2cTWhcVRTHf3EmGRdCY6AJ0YgZKVSoG6sjKW6sIqgIxUWMtbssVBQa2oWruiuILmwqxY0UXCh+bNyIVGLqpiA2uPSjLkxFa0hQidRancaOi/99zDh9M+/d9+6bey3vBw+G3HfPO3Pe/Tjn3JOBkpKSEn8M+Vagg2HgRfP5VeCKR12CZB/QMtc+z7oEyQ5gC42cHZ51CZZPzRUMVd8KdLHlW4FubvCtQOiUBkqgNFACpYESKA2UQGmgBHyGGqPAY0AD2AlMAHeatm+BdeAccBb4GPjdg44DN9Ao8BTwBLAXxV8bwM/AGm2/bAuYBG4BxpF3/RnwIfAesDlQrQdADTgM/Ia+/DJwEJhO0Xfa3Lts+v5qZNUK0NMLs8Aq0ASOAdtzyNpuZDSNzNnc2nmkCryOovO3gbpD2XUjswUcp8CQqag1aAz4ALgfmAfe7Wi7DRgB/rGUWUEj58eOvz0NnATOAHNoCgfPGNqFfgLujWlv0s772F7NGHkN4IJ55pjD7wG4H0FV4BTarmeQkbrZBJaAdyxlHwAeRjthN1PAF8DXwKMEmBWIOA5cJn7kRPwCHM0g+6jp24uGefZiBtkD4Uk0DfYn3FeUgUBrUosAd7cacB7tLEkUaSDQ1F3FkZ/kKhZ7AXm+RxzJy8MR4FbgeRfCXBjoZqTUG2gU+WYV6fIS8Qv6wHkO7RppPeQraJ3YtLxawNWUzxg3Oj2b8v6euNjmP0Hb+0Mp72/lfF5anZfRy3gk5/NyMWqUOGjR5yrZHcW0IwhgATmW2yz6OCfaVm+36DMoA02Tzu3oS95FuoHyOT/klFME55FujTxC8kbBO1Gyy4ZoDYkrTqjQe6QMY79mriEdM5PXQBNGCRsuAV8Bn8e0zaM3fzqmbQ+wy/JZa0hHb3yH0g029PKkJ9Dome/RL60n3clJlNfOTEinGtFacdarFl3kNdBFFGK44D40/b5xJA+U9L+YR0BeA63jzkAN4EvsM439mEQ6Ziavgc6ht5SXITSCXE+vSTyvQSso7pm26LOO/JNO7kDp0n4G2sBuNNSNbisWfZyTJdSocq0/s59kj3wIO7ckiFADFKwu55TxGhohLnPkyyg/7h3bdEccZ4CP3KgDOEx3uGAUnUcdy9h/GPgTOYIPmOumnDotoiPqIBJmoLPyJtlOT+9G689ftKP2SyiNm2XK1Y0uhzL0LYwaSnWmSdp3Ex0hLwJ3metl5A89k0Ge06S9S2axz7/ciN52XIz1CvCHuSctwR77RKQ5OOxkBn2hx2PaGqZtJqWs4A8OQX7KEjpynkpx/z30NsIe07Y7hZwpdD6/RHjF8dcQFS9cIDmbN4J2wBMxbSdM20iCjEKLF4piDP3PxWW0LvQjWjfeRGV5e83nNOvZAbT7LfE/Mk5EFa1JLbSz9HMB5pAnHW3zG+isvxd1IzPa/YKfVv3oLMFbRF5uHBXa23ylxz3jRsZ1UYLXSQ05bp1FnAukL+Jc4L9FnIcYkJ/jowx4DpUBP0i7DHjNXJE+LZTLmaRdBnwalQG/zwDLgH0Wkm8jXSH5Ch4LyUPjFIGkKCJCOtUIktJACZQGSqA0UAKlgRIoDZRAaDFMaPoERfTTFFsE9NMUIU2xXShIrWBfB1QYvaJmH3wP/I1irrewq0csKSkpuS75F0dQQGEvpWkxAAAAAElFTkSuQmCC" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,131,24)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,131,24)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,137,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#0056a6" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,137,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+<circle cx="0" cy="0" r="4"/>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,137,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,197,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#52e220" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,197,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+<circle cx="0" cy="0" r="4"/>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,197,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,167,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#dbe220" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,167,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+<circle cx="0" cy="0" r="4"/>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,167,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,146)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,146)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+<image x="0" y="0" width="72" height="72" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAACXBIWXMAAA9hAAAPYQGoP6dpAAADqUlEQVR4nO3aS2hcVRzH8c8kVSNKozVqjG5KRbE1wQoiCj5BQ7VCi4JWuxF1rdaCUnxsBEFxIbWKq0INbkQRH4iKD6xFF6Vii9BFVbRgFN+oNdU04+I/w0zGGXNn5iYzmZ4vhMycc+///u8v5/wfN5dEIpFIJBKJRCKRSCQSiUQikchKIQcbfbgE63EZzsRp+AXfYjdewbuYyuF6C0o7AhUwjscxih/xHg7iB5yEESHackziYWzHkTauuygYwASKQpSr0N/g2ALGsAMz+BjDC+BjxzgZn+BXrNPcKlyNA/gG5+XvWudZgnfENjq3RRvLsAtfYignv7qGx/AXLqwaWy+22m2yr6ZT8TXebuKcrmcF/sammvH7hEBF7MT5Ge1dUTrnhrwc7DTPi7/6QM34PSoCTYsM9SSWZrD5BvbpgVV0PP7AQ3XmqgUq/8zge9zq/29+Ten40TydzcC1olbLjbXiRsbqzNUTqChWUhEfYlUDuwNC+EfydHYOTlHx8SZzrN6+jEZX4bDYDlkp274Ue9XfdlP4TGMB54Njqj6/iNdFfD293sFLMhodEW1DsQWHygXkvSLAj4vsVeZPXIwHW7DdCifWfB8XtVkRG/FC9WRWgU7AobZdCzaYLdAynIUHcrI/F7Vbqr9q/CItCjSpvfZgRtRPW/BMzdxPeAvXtWG/GYbF/RBZtx9v4is8UXtwVoEOiuA2iN+acOZIyYEJ3I/v6hyzHB80YTNP9uEOfNquoRVij95cZ65Rmi/ic9HNN+JslWyyUByLPWI1N2qwW2IvXqozXivQtEjdd5t7hW4RW682cC5KbhcCrK4ZLws0Xfq9Q7Z4NSjiz1M5+thR+kXN8pHZtcQmle10eRP2tol41lMd/QWibnlWJV0Oi5Yia8CHO4WoG3L1rku4UQTh7TiuyXML2Fw6/9Gc/eoq1uJ3kQ2uznjOSrwmxNmsBzr4uViJ98VW2SWeC42JR7IFkZnOEXXGq6Im2o9rOuFspyjgerEyDquk+n/Mrol24i7NxamuIM9lvlQ0nSOiM/5ZNLh71K+gE4lEIpFIzCt5pPl+nFH1fVIUhX0i5Zc5JFL/UceQKAgnRfuxtTQ+KF6JmS6NP90R77qAskBDogGdqJnfjVsW2qm8yPp/saOWPAUa1YMvRuXZPG4V8WZbjjY7Tp4CXSmCck8xXzFoo3iotujJQ6ApPGf2K77rxDMheBlf5HCdnmKN/75olUgkEolEIpFIJBKJRCIP/gV9YcZA9ThO5gAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,146)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,96,182)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#a86db1" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,96,182)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+<circle cx="0" cy="0" r="4"/>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,96,182)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,60,182)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#dbe220" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,60,182)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+<circle cx="0" cy="0" r="4"/>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,60,182)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,131,146)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,131,146)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0,1,-1,0,203,146)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+<image x="0" y="0" width="72" height="72" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAACXBIWXMAAA9hAAAPYQGoP6dpAAAE4ElEQVR4nO2cTWhcVRTHf3EmGRdCY6AJ0YgZKVSoG6sjKW6sIqgIxUWMtbssVBQa2oWruiuILmwqxY0UXCh+bNyIVGLqpiA2uPSjLkxFa0hQidRancaOi/99zDh9M+/d9+6bey3vBw+G3HfPO3Pe/Tjn3JOBkpKSEn8M+Vagg2HgRfP5VeCKR12CZB/QMtc+z7oEyQ5gC42cHZ51CZZPzRUMVd8KdLHlW4FubvCtQOiUBkqgNFACpYESKA2UQGmgBHyGGqPAY0AD2AlMAHeatm+BdeAccBb4GPjdg44DN9Ao8BTwBLAXxV8bwM/AGm2/bAuYBG4BxpF3/RnwIfAesDlQrQdADTgM/Ia+/DJwEJhO0Xfa3Lts+v5qZNUK0NMLs8Aq0ASOAdtzyNpuZDSNzNnc2nmkCryOovO3gbpD2XUjswUcp8CQqag1aAz4ALgfmAfe7Wi7DRgB/rGUWUEj58eOvz0NnATOAHNoCgfPGNqFfgLujWlv0s772F7NGHkN4IJ55pjD7wG4H0FV4BTarmeQkbrZBJaAdyxlHwAeRjthN1PAF8DXwKMEmBWIOA5cJn7kRPwCHM0g+6jp24uGefZiBtkD4Uk0DfYn3FeUgUBrUosAd7cacB7tLEkUaSDQ1F3FkZ/kKhZ7AXm+RxzJy8MR4FbgeRfCXBjoZqTUG2gU+WYV6fIS8Qv6wHkO7RppPeQraJ3YtLxawNWUzxg3Oj2b8v6euNjmP0Hb+0Mp72/lfF5anZfRy3gk5/NyMWqUOGjR5yrZHcW0IwhgATmW2yz6OCfaVm+36DMoA02Tzu3oS95FuoHyOT/klFME55FujTxC8kbBO1Gyy4ZoDYkrTqjQe6QMY79mriEdM5PXQBNGCRsuAV8Bn8e0zaM3fzqmbQ+wy/JZa0hHb3yH0g029PKkJ9Dome/RL60n3clJlNfOTEinGtFacdarFl3kNdBFFGK44D40/b5xJA+U9L+YR0BeA63jzkAN4EvsM439mEQ6Ziavgc6ht5SXITSCXE+vSTyvQSso7pm26LOO/JNO7kDp0n4G2sBuNNSNbisWfZyTJdSocq0/s59kj3wIO7ckiFADFKwu55TxGhohLnPkyyg/7h3bdEccZ4CP3KgDOEx3uGAUnUcdy9h/GPgTOYIPmOumnDotoiPqIBJmoLPyJtlOT+9G689ftKP2SyiNm2XK1Y0uhzL0LYwaSnWmSdp3Ex0hLwJ3metl5A89k0Ge06S9S2axz7/ciN52XIz1CvCHuSctwR77RKQ5OOxkBn2hx2PaGqZtJqWs4A8OQX7KEjpynkpx/z30NsIe07Y7hZwpdD6/RHjF8dcQFS9cIDmbN4J2wBMxbSdM20iCjEKLF4piDP3PxWW0LvQjWjfeRGV5e83nNOvZAbT7LfE/Mk5EFa1JLbSz9HMB5pAnHW3zG+isvxd1IzPa/YKfVv3oLMFbRF5uHBXa23ylxz3jRsZ1UYLXSQ05bp1FnAukL+Jc4L9FnIcYkJ/jowx4DpUBP0i7DHjNXJE+LZTLmaRdBnwalQG/zwDLgH0Wkm8jXSH5Ch4LyUPjFIGkKCJCOtUIktJACZQGSqA0UAKlgRIoDZRAaDFMaPoERfTTFFsE9NMUIU2xXShIrWBfB1QYvaJmH3wP/I1irrewq0csKSkpuS75F0dQQGEvpWkxAAAAAElFTkSuQmCC" />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,131,146)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,131,146)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,137,182)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#0056a6" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,137,182)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+<circle cx="0" cy="0" r="4"/>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,137,182)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,197,182)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#52e220" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,197,182)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+<circle cx="0" cy="0" r="4"/>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,197,182)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,167,182)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#dbe220" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,167,182)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+<circle cx="0" cy="0" r="4"/>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,167,182)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,260)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#313131" fill-opacity="1" stroke="none" transform="matrix(1,0,0,1,24,260)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 <path vector-effect="none" fill-rule="evenodd" d="M0,6 L0.305884,4.10354 L1.15765,2.45648 L2.45648,1.15765 L4.10354,0.305884 L6,0 L274,0 L275.896,0.305884 L277.544,1.15765 L278.842,2.45648 L279.694,4.10354 L280,6 L280,24 L0,24 L0,6"/>
 </g>
 
-<g fill="#212121" fill-opacity="0.890196" stroke="none" transform="matrix(1,0,0,1,24,24)"
+<g fill="#212121" fill-opacity="0.890196" stroke="none" transform="matrix(1,0,0,1,24,260)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 <path vector-effect="none" fill-rule="evenodd" d="M6,24 L280,24 L280,128 L279.694,129.896 L278.842,131.544 L277.544,132.842 L275.896,133.694 L274,134 L6,134 L4.10354,133.694 L2.45648,132.842 L1.15765,131.544 L0.305884,129.896 L0,128 L0,24 L6,24"/>
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="0.498039" stroke-width="2" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,24)"
+<g fill="none" stroke="#000000" stroke-opacity="0.498039" stroke-width="2" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,260)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 <path vector-effect="none" fill-rule="evenodd" d="M-1,5 L-0.694116,3.10354 L0.157652,1.45648 L1.45648,0.157652 L3.10354,-0.694116 L5,-1 L275,-1 L276.896,-0.694116 L278.544,0.157652 L279.842,1.45648 L280.694,3.10354 L281,5 L281,129 L280.694,130.896 L279.842,132.544 L278.544,133.842 L276.896,134.694 L275,135 L5,135 L3.10354,134.694 L1.45648,133.842 L0.157652,132.544 L-0.694116,130.896 L-1,129 L-1,5"/>
 <image x="-10" y="-10" width="24" height="24" preserveAspectRatio="none" xlink:href="data:image/png;base64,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" />
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,24)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,260)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,32,24)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,32,260)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,32,24)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,32,260)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,32,24)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,32,260)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="none" stroke="#ffffff" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,32,24)"
+<g fill="none" stroke="#ffffff" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,32,260)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 <text fill="#ffffff" fill-opacity="1" stroke="none" xml:space="preserve" x="4" y="18" font-family="Ubuntu" font-size="10" font-weight="400" font-style="normal" 
  >Référence</text>
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,32,24)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,32,260)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
@@ -347,38 +367,38 @@ font-family="Helvetica" font-size="12" font-weight="400" font-style="normal"
 >
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,32,24)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,32,260)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,32,24)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,32,260)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,32,24)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,32,260)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,48)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,284)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,56)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,292)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="#000000" fill-opacity="0" stroke="none" transform="matrix(1,0,0,1,24,56)"
+<g fill="#000000" fill-opacity="0" stroke="none" transform="matrix(1,0,0,1,24,292)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 <rect x="0" y="0" width="18" height="18"/>
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,56)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,292)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
@@ -388,34 +408,34 @@ font-family="Helvetica" font-size="12" font-weight="400" font-style="normal"
 >
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,48)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,284)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,56)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,292)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 <image x="0" y="0" width="18" height="18" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAACXBIWXMAAA9hAAAPYQGoP6dpAAABJElEQVQ4jZXUTyuEURTH8c/DRBklTWGWs7QZSxsNKVuzs5HyCuyUN+ANsLOSsmGvLEjJQin5syBlYTOzoAn5t8HimanpyR3P81vdfuecb+ee27mRWGOYxIhsquMIl7kmZBpbeM8I6sMiRFjCNp5QwBy+AoWjWMdDm1fAfE58nVYnFXziLAAawioW2rw3FHOJxB/c4yoAmsABdrDSzAVdgYKQdvGCc8y2B5IdtTSM7kDsBI/i2fwLqmIgEHvGTdIMgTYCfkuVtKBlDAZiDZymBa0JP8Q3xtOCquhPeHc4DuQHQRfoSXiNEKQT6LZTURpQhJJ47zqphNckqC7e4g/xDOb8McyEerHXPOdRi1DGDDbFC5hFefE3sh81jTKmUMwIquEQ178PlzNIP/safwAAAABJRU5ErkJggg==" />
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,48)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,284)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,74)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,310)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="#000000" fill-opacity="0" stroke="none" transform="matrix(1,0,0,1,24,74)"
+<g fill="#000000" fill-opacity="0" stroke="none" transform="matrix(1,0,0,1,24,310)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
-<rect x="0" y="0" width="323" height="17"/>
+<rect x="0" y="0" width="220" height="21"/>
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,74)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,310)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
@@ -425,35 +445,35 @@ font-family="Helvetica" font-size="12" font-weight="400" font-style="normal"
 >
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,48)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,284)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,74)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,310)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
-<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="17" font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="63" y="17" font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
  >Double-clic: config</text>
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,48)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,284)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,177,91)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,331)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="#000000" fill-opacity="0" stroke="none" transform="matrix(1,0,0,1,177,91)"
+<g fill="#000000" fill-opacity="0" stroke="none" transform="matrix(1,0,0,1,24,331)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
-<rect x="0" y="0" width="220" height="17"/>
+<rect x="0" y="0" width="220" height="61"/>
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,177,91)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,331)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
@@ -463,34 +483,38 @@ font-family="Helvetica" font-size="12" font-weight="400" font-style="normal"
 >
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,48)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,284)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,177,91)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,331)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
-<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="42" y="17" font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
- >Winandy,</text>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="19.5" y="17" font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+ >Winandy, Saavedra &amp; Lebrun, Int. J.</text>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="9.5" y="37" font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+ >Therm. Sci. 41 (2002) 183, Table 1 p. 187</text>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="12" y="57" font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+ >Compresseur ouvert 2 cylindres, 680</text>
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,48)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,48)"
-font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
->
-</g>
-
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,444,444)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,284)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,444,444)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,284)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,444,436)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,444,436)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>

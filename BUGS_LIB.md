@@ -1271,3 +1271,8 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - `single_center_hinged` porte les lignes du **graphe d** (volets doubles), pas celles du graphe c « Single center-hinged flap » : 14 contre 46 à 15° (−70 %), 4,9 contre 11 à 30° (−55 %), 2,4 contre 2,0 à 90° (l/b 1).
 - La troisième ligne (« ∞ », approchée par l/b = 10) de `double_top_hinged` (30, 18, 12, 8,0, 4,5, 3,0, 2,4) et de `single_center_hinged` (45, 28, 18, 12, 6,0, 3,8, 2,4) n'est imprimée dans aucun des graphes b, c, d. Le graphe c publie une ligne ∞ (59, 35, 21, 14, 5,0, 3,0, 2,4) ; le graphe e (un volet en haut, l'autre en bas) n'est pas modélisé.
 - Attendu : tables réaffectées à leur graphe, lignes non publiées retirées (refus hors table), page 270-272. Mesure : section `validation_clapet_volet` de `004-hydraulic/clapet_volet.rst`.
+
+## PyqtSimulator.scene_layout.arrange_scene : flèches d'entrée d'air retournées à contre-courant (relevé le 2026-12-08)
+- Scène « Roue de recuperation (ASHRAE 2008 ch. 25 ex. 1) » : à l'ouverture, les deux nœuds d'entrée d'air (flèche) pointent vers la droite, dans le sens du fluide ; après « Arranger » (`CalculatorSubWindow.arrangeScene`), ils sont retournés en miroir et pointent vers la gauche, alors que leur prise de sortie reste à droite et le fluide part vers la droite. Les valeurs ne changent pas (positions seules).
+- Attendu : `orient_to_flow` ne retourne pas un symbole de source dont la sortie est déjà du côté aval.
+- Constaté en régénérant les figures du guide (`tools/scenes_exemple.py`, qui range désormais chaque scène par cette fonction avant l'export).
