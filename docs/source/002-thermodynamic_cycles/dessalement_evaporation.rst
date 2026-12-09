@@ -162,6 +162,75 @@ Sortie réelle :
    Économie     : 2.58
    ESC          : 214.0 kWh/t
 
+.. _validation_evaporateur_simple_effet:
+
+Validation chiffrée : évaporateur simple effet, Gicquel ch. 17
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Résultat.** En simple effet, ``MultiEffectEvaporator`` retrouve les deux
+exemples du livre : jus d'orange à 0,2 % près sur la vapeur, eau de mer à 0,3 %
+près sur la puissance et à 0,06 K sur l'ébullition.
+
+**Source** (relue) : R. Gicquel, *Energy Systems*, 2ᵉ éd., CRC Press, 2021,
+ch. 17, **p. 471-472** (jus d'orange) et **p. 478 avec la Fig. 17.2** (eau de
+mer, états lus sur le synoptique).
+
+.. code-block:: python
+
+    from ThermodynamicCycles.MultiEffectEvaporator import MultiEffectEvaporator
+
+    # Gicquel (2021), Energy Systems, ch. 17 p. 471-472 : jus d'orange concentré en simple effet,
+    # 1,22 kg/s à 11,7 % de matière sèche porté à 16 %, vapeur saturée de chauffe à 1,08 bar.
+    # Publié : 0,487 kg/s de vapeur vive, 0,328 kg/s d'eau évaporée, OSC 1,48, ESC 825 kWh/t.
+    evap = MultiEffectEvaporator.Object()
+    evap.mdot_feed = 1.22
+    evap.x_in, evap.x_out = 0.117, 0.16
+    evap.n_effects = 1
+    evap.calculate()
+
+    print(f"Eau évaporée : {evap.mdot_vapor:.3f} kg/s (publié 0,328)")
+    print(f"Vapeur vive  : {evap.mdot_steam:.3f} kg/s (publié 0,487)")
+    print(f"OSC          : {evap.OSC:.3f} (publié 1,48)")
+    print(f"ESC          : {evap.ESC_kWh_per_t:.0f} kWh/t (publié 825)")
+
+    # p. 478 et Fig. 17.2 : eau de mer à 35 g/l, 2 kg/s préchauffée à 70 °C, 1 kg/s d'eau douce,
+    # vapeur de chauffe à 12 bar (2 782,75 -> 798 kJ/kg). Publié : 2 513 kW, ébullition à 101,1 °C,
+    # OSC 1,27, ESC 705 kWh/t. Le cp de l'eau de mer (4,0) est une hypothèse : le livre ne le donne pas.
+    mer = MultiEffectEvaporator.Object()
+    mer.mdot_feed, mer.x_in, mer.x_out = 2.0, 0.035, 0.07
+    mer.T_feed_in_degC, mer.feed_cp_kJ_kgK = 70, 4.0
+    mer.P_steam_bar, mer.P_evap_bar = 12, 1.01
+    mer.Lv_eff_kJ_kg = 2782.75 - 798            # condensation de la vapeur de chauffe
+    mer.M_solute_kg_mol, mer.i_vant_hoff = 0.05844, 2   # NaCl, loi de Raoult
+    mer.calculate()
+
+    print(f"Ébullition   : {mer.T_boil_degC:.2f} °C (publié 101,1)")
+    print(f"Puissance    : {mer.Q_single_kW:.0f} kW (publié 2 513)")
+    print(f"OSC          : {mer.OSC:.3f} (publié 1,27)")
+    print(f"ESC          : {mer.ESC_kWh_per_t:.0f} kWh/t (publié 705)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    Eau évaporée : 0.328 kg/s (publié 0,328)
+    Vapeur vive  : 0.486 kg/s (publié 0,487)
+    OSC          : 1.482 (publié 1,48)
+    ESC          : 819 kWh/t (publié 825)
+    Ébullition   : 101.16 °C (publié 101,1)
+    Puissance    : 2506 kW (publié 2 513)
+    OSC          : 1.262 (publié 1,27)
+    ESC          : 696 kWh/t (publié 705)
+
+**Pourquoi les écarts.** Pour le jus, les défauts du code (alimentation à
+23,2 °C, cp 3,8 kJ/(kg·K), chaleur latente 1 990 kJ/kg) ne figurent pas dans le
+texte relu : ils viennent du modèle Thermoptim de l'auteur et l'ESC en hérite
+(819 pour 825). Pour l'eau de mer, le cp de 4,0 est une hypothèse ; l'OSC et
+l'ESC restent 0,6 et 1,3 % sous les valeurs publiées.
+
+**Limite.** Le multi-effet n'est pas validé : le livre décrit un triple effet
+« dans des conditions proches » sans en publier toutes les données.
+
 MVR (recompression mécanique de vapeur)
 ---------------------------------------
 
@@ -712,10 +781,33 @@ Sortie réelle :
    Air sortie      : 89.1 °C, HR 8.3 %
    Conso spécifique: 2667.0 kJ/kg
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Gicquel 2021, ch. 17 p. 471-472 et 478, relu
    :class: validation
 
-   **Gicquel, chapitre 17 : dessalement (MSF, évaporation à compression mécanique)**, exemples du chapitre.
+   **Source** : Gicquel, *Energy Systems*, 2021. **Montage** : évaporateur simple
+   effet, jus d'orange (1,22 kg/s, 11,7 → 16 %) et eau de mer (2 kg/s, 35 → 70 g/kg).
 
-   Source : **R. Gicquel, *Energy Systems*, chap. 17**, sections MSF et MVR.
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - Vapeur vive
+        - 0,487 kg/s
+        - 0.486
+        - −0,2 %
+      * - Puissance
+        - 2 513 kW
+        - 2506
+        - −0,3 %
+      * - Ébullition
+        - 101,1 °C
+        - 101.16
+        - +0,06 K
+
+   **Conclusion.** Simple effet validé (détail :
+   :ref:`validation_evaporateur_simple_effet`) ; multi-effet, MVR, osmose
+   inverse et MSF non confrontés sur cette page.
 
