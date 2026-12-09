@@ -300,9 +300,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/echangeurs.rst": {
-   "blocs": 11,
-   "empreinte": "83adc22f5af5514f",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 12,
+   "empreinte": "9a8b02d40ef18a3e",
+   "mesure": "2026-12-09T05:58",
    "figures": [
     "../images/schema_echangeurs_familles.svg",
     "../images/schema_echangeurs_connexions.svg",

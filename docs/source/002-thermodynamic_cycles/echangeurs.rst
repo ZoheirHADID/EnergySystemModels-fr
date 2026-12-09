@@ -208,6 +208,62 @@ Sortie réelle :
 
    NUT = 1.1950141358690467  eff = 0.5448707182655325  Qth = 136786.0099501253 W
 
+.. _validation_ntu_shah:
+
+Validation chiffrée : Shah & Sekulic, Example 3.2
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**Résultat.** Le mode NUT retrouve l'exemple résolu à l'arrondi : NTU 1,989,
+efficacité 0,736, sortie d'eau 77,6 °C.
+
+**Source** (relue) : R. K. Shah, D. P. Sekulic, *Fundamentals of Heat Exchanger
+Design*, Wiley, 2003, **Example 3.2, p. 133-135**, cas (a) contre-courant.
+
+.. code-block:: python
+
+    from ThermodynamicCycles.HEX import TwoStreamEffectivenessNTUHEX
+    from ThermodynamicCycles.FluidPort.FluidPort import ThermoPropsSI
+
+    # Shah & Sekulic (2003), Example 3.2 p. 133-135 : huile (C = 3 700 W/K) à 100 °C contre
+    # eau (C = 2 514 W/K) à 15 °C, U = 500 W/m².K, A = 10 m², contre-courant.
+    # Publié : NTU 1,989, C* 0,679, efficacité 0,736, eau 77,6 °C, huile 57,5 °C, 157,4 kW.
+    # L'huile n'est pas dans CoolProp : on fait porter les deux capacités publiées par de
+    # l'eau (sous 3 bar), débit = C / cp à l'entrée, puisque le modèle prend cp à l'entrée.
+    P = 3e5
+    h_in = lambda T: ThermoPropsSI("H", "P", P, "T", T + 273.15, "water")
+    cp_in = lambda T: ThermoPropsSI("C", "P", P, "T", T + 273.15, "water")
+
+    ech = TwoStreamEffectivenessNTUHEX()
+    ech.Inlet1.fluid, ech.Inlet1.P, ech.Inlet1.h = "water", P, h_in(100)
+    ech.Inlet1.F = 3700 / cp_in(100)          # côté « huile »
+    ech.Inlet2.fluid, ech.Inlet2.P, ech.Inlet2.h = "water", P, h_in(15)
+    ech.Inlet2.F = 2514 / cp_in(15)           # côté eau
+    ech.UA = 500 * 10
+    ech.calculate()
+
+    print(f"NTU = {ech.NUT:.3f} (publié 1,989)")
+    print(f"Eff = {ech.Eff:.3f} (publié 0,736)")
+    print(f"Q   = {ech.Qth / 1e3:.1f} kW (publié 157,4)")
+    print(f"Tc,o = {ThermoPropsSI('T', 'P', P, 'H', ech.Outlet2.h, 'water') - 273.15:.1f} °C (publié 77,6)")
+    print(f"Th,o = {ThermoPropsSI('T', 'P', P, 'H', ech.Outlet1.h, 'water') - 273.15:.1f} °C (publié 57,5)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    NTU = 1.989 (publié 1,989)
+    Eff = 0.736 (publié 0,736)
+    Q   = 157.2 kW (publié 157,4)
+    Tc,o = 77.6 °C (publié 77,6)
+    Th,o = 57.3 °C (publié 57,5)
+
+**Pourquoi 0,2 K sur l'huile.** L'efficacité utilise le cp d'entrée ; la
+température de sortie est relue sur l'enthalpie réelle de l'eau, dont le cp
+baisse entre 100 et 57 °C. Le livre garde un cp constant.
+
+**Consigne.** Pour un fluide absent de CoolProp (huile, glycol du catalogue),
+reproduire sa capacité thermique ``C = ṁ·cp`` avec un fluide voisin, comme ici.
+
 TwoStreamLMTDInverseDesignHEX — DTLM inverse
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -860,10 +916,33 @@ Sortie réelle :
    suppose une entrée effectivement surchauffée (:math:`h_{in} > h_{sv}`) pour
    que :math:`Q_{desurch} > 0`.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Shah & Sekulic 2003, Example 3.2 p. 133-135, relu
    :class: validation
 
-   **Efficacité NUT-ε (Kays & London) et DTLM**, comparées aux abaques et aux cas limites (C = 0, C = 1, contre-courant, courants croisés).
+   **Source** : Shah & Sekulic, *Fundamentals of Heat Exchanger Design*, 2003.
+   **Montage** : ``TwoStreamEffectivenessNTUHEX``, contre-courant, C = 3 700 et
+   2 514 W/K, UA = 5 000 W/K.
 
-   Source : **W. M. Kays & A. L. London, *Compact Heat Exchangers*, 3e éd.** ; **Shah & Sekulic, *Fundamentals of Heat Exchanger Design* (2003)**, Table 3.3.
+   .. list-table::
+      :header-rows: 1
 
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - Eff
+        - 0,736
+        - 0.736
+        - 0
+      * - Q
+        - 157,4 kW
+        - 157.2
+        - −0,1 %
+      * - Th,o
+        - 57,5 °C
+        - 57.3
+        - −0,2 K
+
+   **Conclusion.** Mode NUT validé en contre-courant (détail :
+   :ref:`validation_ntu_shah`). Kays & London, cité auparavant, n'a pas été relu ;
+   les autres modèles de la page ne sont pas confrontés à un cas publié ici.

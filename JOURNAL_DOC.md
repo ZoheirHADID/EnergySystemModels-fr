@@ -2354,3 +2354,10 @@ expliqués dans la page.
 - **Fait.** Žukauskas 1972 p. 144 relu (éq. 39-41). La section Žukauskas, sans code, est remplacée par un exemple exécuté de `HeatTransfer.TubeBankCrossflow.nusselt` : quatre cas à l'identité, saut de 0,5 % à a/b = 2 conservé. Corrigé : les libellés de la table annonçaient a/b = 1,3 / 2,5 / 2,6 pour des rapports réels de 1 / 1,92 / 2,89. Ancien encadré (Bell-Delaware, Serth & Lestina, non détenu) retiré ; nouvel encadré qui déclare le côté calandre Kern non confronté (Kern 1950 non détenu → BUGS_LIB).
 - **Banc.** Cran 5. **Build.** 0 warning.
 - **Suivant.** `echangeurs` ; VB13 dans `collecteur_distributeur`.
+
+## 2026-12-09 (nuit, 47) — F8 chapitre 002 : échangeurs
+
+- **Unité.** `002-thermodynamic_cycles/echangeurs.rst`.
+- **Fait.** Shah & Sekulic 2003 Ex. 3.2 relu (p. 133-135). TwoStreamEffectivenessNTUHEX en contre-courant, capacités publiées portées par de l'eau à 3 bar : NTU 1,989, ε 0,736, eau 77,6 °C (exacts à l'arrondi), Q 157,2 pour 157,4 kW, huile 57,3 pour 57,5 °C (cp variable de l'eau contre cp constant du livre). Ancien encadré (Kays & London non relu, sans chiffre) remplacé.
+- **Banc.** Cran 5. **Build.** 0 warning.
+- **Suivant.** `ejecteur_tour_refroidissement` ; VB13 dans `collecteur_distributeur`.
