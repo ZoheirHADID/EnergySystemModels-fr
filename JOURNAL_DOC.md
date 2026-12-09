@@ -2487,3 +2487,10 @@ expliqués dans la page.
 - **Fait.** Encadré générique (« References (bilan) ») remplacé par une validation exécutée : enthalpie publiée de Moran T-4 p. 525 (10 bar, saturé et 240 °C) imposée au puits. v 0,2274 / 0,2275 et 0,1946 / 0,1944 ; T 239,78 / 240,0 °C et 180,24 / 179,91 °C, écart expliqué : h_g Moran 2 778,1 contre IAPWS-95 2 777,1 kJ/kg, soit 0,37 K au bord du dôme. Recul trouvé et réparé : la lib (b4667f4d) passe le message de refus par `logging` (stderr) ; sortie réelle et texte du cas limite mis à jour.
 - **Banc.** 5 → 2 (lib) → 5. **Build.** 0 warning.
 - **Suivant.** `turbine` (encadré Varbanov à vérifier) ; VB6 dès le push lib.
+
+## 2026-12-09 (après-midi, 66) — turbine : encadré Varbanov chiffré, sources relues sur image
+
+- **Unité.** `002-thermodynamic_cycles/turbine.rst` (SteamTurbineWillans).
+- **Fait.** Validation exécutée déjà présente ; Table 9 p. 574 et Fig. 24 (p. 574) / 25 (p. 575) relues sur le rendu des pages (L, B, débits, puissances confirmés). Encadré générique remplacé par le format Publié / Modèle / Écart (4 points), ancre `validation_turbine_varbanov` ajoutée ; ligne blanche manquante devant `turbine_willans_scene` rétablie.
+- **Banc.** 5 → 5. **Build.** 0 warning.
+- **Suivant.** Chapitre 002 du F8 terminé pour refrigeration/separation/sink/turbine ; reprendre `raccords_fittings` (débloqué par VB5), VB6 dès le push lib.

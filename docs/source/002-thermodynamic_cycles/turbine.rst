@@ -241,19 +241,50 @@ débit, et garde celui de la source dans ``TB30.F_upstream``.
    - Dans ``PyqtSimulator``, le champ « Coefficient Stodola K » du nœud vaut
      encore 1,0 par défaut : en mode « simulation », renseignez-le.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Varbanov, Doyle & Smith 2004, Table 9 et Fig. 24-25, relu
    :class: validation
 
-   **Varbanov, Doyle & Smith 2004 : droite de Willans** (W = n·m − W_int), validée sur les réseaux d'utilités de l'article.
+   **Source** : P. S. Varbanov, S. Doyle, R. Smith, *Chem. Eng. Res. Des.*
+   82(A5) (2004) 561-578, Table 9 p. 574, Fig. 24 p. 574 et Fig. 25 p. 575.
+   **Montage** : turbines T3 et T4, HP 42 bara / 400 °C → MP 9,6 bara,
+   droite de Willans de la Table 9.
 
-   Source : **P. S. Varbanov, S. Doyle, R. Smith, *Modelling and Optimization of Utility Systems*, Chem. Eng. Res. Des. 82(A5) (2004) 561-578**, p. 563-566, éq. 11 et 12.
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Publié (MW)
+        - Modèle
+        - Écart
+      * - T3, Fig. 25 (63,6 t/h)
+        - 4,545
+        - 4.5427
+        - −0,05 %
+      * - T4, Fig. 25 (67,4 t/h)
+        - 4,686
+        - 4.6831
+        - −0,06 %
+      * - T3, Fig. 24 (20,0 t/h)
+        - 0,092
+        - 0.0925
+        - +0,59 %
+      * - T4, Fig. 24 (20,9 t/h)
+        - 0,520
+        - 0.5184
+        - −0,30 %
+
+   **Conclusion.** Droite de Willans validée : 0,06 % à pleine charge, 0,6 % au
+   plus à charge partielle (détail : :ref:`validation_turbine_varbanov`).
+
+.. _validation_turbine_varbanov:
 
 Exemple de l'article — étude de cas de ``ThermodynamicCycles.Turbine.SteamTurbineWillans``
 ------------------------------------------------------------------------------------------
 
 Les valeurs ci-dessous sont celles de l'article, pas un cas choisi par nous :
-Table 9 p. 574 (``L`` et ``B`` des turbines T3 et T4), Fig. 24 (fonctionnement
-initial) et Fig. 25 (après optimisation). La vapeur vient du collecteur HP
+Table 9 p. 574 (``L`` et ``B`` des turbines T3 et T4), Fig. 24 p. 574
+(fonctionnement initial) et Fig. 25 p. 575 (après optimisation), relues sur
+l'image des pages. La vapeur vient du collecteur HP
 (42 bara, 400 °C) et s'échappe au collecteur MP (9,6 bara) ; ``m_max`` est le
 débit de pleine charge publié, ``eta_machine`` = 0,994 celui de l'article.
 
@@ -300,6 +331,7 @@ Lecture : à pleine charge les quatre points de l'article sont retrouvés à
 débit intermédiaire (40 t/h sur T3) n'est **pas** un point de l'article : la
 bibliothèque le calcule (2,134 MW à 63 % de charge) par la droite de Willans,
 mais il n'a pas de valeur publiée à confronter.
+
 .. _turbine_willans_scene:
 
 La scène livrée : les quatre points de Varbanov dans l'interface

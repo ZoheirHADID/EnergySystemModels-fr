@@ -603,8 +603,8 @@
   },
   "docs/source/002-thermodynamic_cycles/turbine.rst": {
    "blocs": 7,
-   "empreinte": "072b829d11f3451e",
-   "mesure": "2026-12-08T14:07",
+   "empreinte": "ed1557a89f08ea58",
+   "mesure": "2026-12-09T12:48",
    "figures": [
     "../images/schema_turbine.svg"
    ],
