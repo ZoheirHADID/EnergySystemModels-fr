@@ -252,6 +252,11 @@ Les trois objets d'entrée, et ce que chaque attribut change.
      - défaut 0 ; kW, négatif = baisse ; ``None`` = pas de simulation
      - Changement de puissance souscrite simulé avec la facture, sur toutes les
        plages (:ref:`turpe_hausse_ps_contrat`)
+   * - ``tarif_reduit_accise``
+     - ``None`` (tarif normal) ; ``"électro-intensif"``, ``"concurrence
+       internationale"``, ``"électro-sensible"``, ``"grand consommateur"``
+     - Tarif réduit d'accise du site, au taux DGFiP des dates de la facture
+       (:ref:`turpe_accise_tarifs_reduits`)
 
 **Versions d'utilisation livrées**
 
@@ -302,7 +307,10 @@ la bibliothèque : elles ne sont pas calculables.
      - Prix de fourniture par poste
    * - ``c_euro_kwh_CSPE_TICFE``
      - ≥ 0 EUR/kWh, ou ``None``
-     - Accise sur l'électricité ; ``None`` = taux de la grille, signalé par ``AcciseNonVerifieeWarning``
+     - Accise sur l'électricité ; un taux saisi l'emporte toujours. ``None`` : tarif
+       officiel DGFiP (normal, ou réduit si ``tarif_reduit_accise``) pour une
+       facture qui finit à partir du 01/08/2025, taux de la grille signalé par
+       ``AcciseNonVerifieeWarning`` avant (:ref:`turpe_accise_tarifs_reduits`)
    * - ``c_euro_kWh_certif_capacite_<poste>``
      - ≥ 0 EUR/kWh
      - Obligation de capacité, par poste
@@ -1086,6 +1094,169 @@ grilles, comme sur une facture réelle de fournisseur (août 2026). Ailleurs,
 aucune facture réelle n'a encore établi la règle : le message donne la date
 où découper, et il faut calculer les deux morceaux séparément.
 
+.. _turpe_accise_tarifs_reduits:
+
+Accise sur l'électricité : tarif normal et tarifs réduits
+---------------------------------------------------------
+
+L'accise sur l'électricité (ex-CSPE / TICFE) se paie au MWh consommé. Son taux
+dépend de la **catégorie fiscale du site**, pas de la grille TURPE. Un site
+industriel peut bénéficier d'un **tarif réduit** s'il remplit une condition
+d'**intensité énergétique en valeur ajoutée** (coût de l'électricité rapporté
+à la valeur ajoutée), attestée auprès de son fournisseur.
+
+**Source** (relue) : DGFiP, tableau « Accise sur l'électricité » 2026
+(impots.gouv.fr, ``table_accise_electricite_2026.pdf``), articles L312-37
+(tarifs normaux) et L312-65 / L312-71 / L312-72 (tarifs réduits) du code des
+impositions sur les biens et services (CIBS).
+
+**Les taux que la bibliothèque applique** (€/MWh) :
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 14 22 34
+
+   * - ``tarif_reduit_accise``
+     - Code DGFiP
+     - Condition d'intensité
+     - Taux
+   * - ``None`` (tarif normal)
+     - —
+     - —
+     - PME et haute puissance : 25,79 (08/2025 – 01/2026), 26,58 (02 – 07/2026),
+       26,35 (08/2026 – 01/2027) ; ménages et assimilés (BT ≤ 36 kVA) : 29,98,
+       30,85, 30,62
+   * - ``"grand consommateur"``
+     - E23
+     - ≥ 0,5 %
+     - 5,50 à compter du 01/01/2026
+   * - ``"électro-sensible"``
+     - E24
+     - ≥ 2,25 %
+     - 3,00 à compter du 01/01/2026
+   * - ``"électro-intensif"``
+     - E25 (E08 avant 2026)
+     - ≥ 6,75 %
+     - 0,50
+   * - ``"concurrence internationale"``
+     - E30 (E11 à E13 avant 2026)
+     - ≥ 0,5 %, secteur exposé
+     - 0,50
+
+Les tarifs normaux incluent la majoration ZNI depuis le 01/08/2025 (L312-37-1).
+Avant le 1er janvier 2026, tous les tarifs réduits industriels valaient
+0,50 €/MWh, et les profils « électro-sensible » et « grand consommateur »
+n'existaient pas.
+
+**Exemple : la même facture HTA de mars 2026 (900 MWh) selon le profil du
+site.**
+
+.. code-block:: python
+
+   from Facture.TURPE import input_Contrat, input_Facture, input_Tarif, TurpeCalculator
+
+   postes = ["pointe", "HPH", "HCH", "HPB", "HCB"]
+   def facture_mars_2026(tarif_reduit_accise=None, taux_saisi=None):
+       contrat = input_Contrat(domaine_tension="HTA", version_utilisation="LU_pf",
+                               cadre_contractuel="CARD",
+                               **{f"PS_{p}": 2000 for p in postes},
+                               tarif_reduit_accise=tarif_reduit_accise)
+       facture = input_Facture(start="2026-03-01", end="2026-03-31",
+                               kWh_pointe=150000, kWh_HPH=450000, kWh_HCH=300000)
+       calc = TurpeCalculator(contrat, input_Tarif(c_euro_kwh_CSPE_TICFE=taux_saisi), facture)
+       calc.calculate_turpe(hausse_PS_kW=None)
+       return calc
+
+   print(f"{'profil':28s} {'EUR/MWh':>8s} {'accise EUR':>11s}  source")
+   for profil in [None, "grand consommateur", "électro-sensible",
+                  "électro-intensif", "concurrence internationale"]:
+       c = facture_mars_2026(tarif_reduit_accise=profil)
+       print(f"{str(profil):28s} {1000 * c.c_euro_kwh_CSPE_TICFE_applique:8.2f} "
+             f"{c.euro_CSPE_TICFE:11.2f}  {c.source_accise}")
+
+   c = facture_mars_2026(taux_saisi=0.0)          # exonération : taux de la facture saisi
+   print(f"{'saisi 0 (exonération)':28s} {1000 * c.c_euro_kwh_CSPE_TICFE_applique:8.2f} "
+         f"{c.euro_CSPE_TICFE:11.2f}  {c.source_accise}")
+
+Sortie réelle (bibliothèque ``energysystemmodels`` 6a8a9911) :
+
+.. code-block:: text
+
+   profil                        EUR/MWh  accise EUR  source
+   None                            26.58    23922.00  tarif normal PME
+   grand consommateur               5.50     4950.00  tarif réduit grand consommateur (E23, L312-65 / L312-71)
+   électro-sensible                 3.00     2700.00  tarif réduit électro-sensible (E24, L312-65 / L312-71)
+   électro-intensif                 0.50      450.00  tarif réduit électro-intensif (E25, L312-65 / L312-71)
+   concurrence internationale       0.50      450.00  tarif réduit concurrence internationale (E30, L312-65 / L312-72)
+   saisi 0 (exonération)            0.00        0.00  saisi
+
+Ce qu'il faut lire :
+
+- **Sans profil**, le site paie le tarif normal PME : 26,58 €/MWh, soit
+  23 922 € sur le mois. Un électro-intensif paie 450 € : **53 fois moins**.
+- ``source_accise`` dit d'où vient le taux : « tarif normal PME », « tarif
+  réduit … (code, articles) », « saisi », ou « grille TURPE x, non vérifié »
+  pour une facture d'avant le 01/08/2025.
+- **Un taux saisi l'emporte toujours** sur le profil. C'est la voie pour les
+  cas que les profils ne couvrent pas : exonérations (E01 à E07, E20 : 0 €/MWh),
+  centres de stockage de données (E16 : 10,00 €/MWh en 2026), transports
+  (E15, E19 : 0,50), aérodromes (E17 : 5,50)… Saisissez alors le taux de la
+  facture.
+
+**Variante et cas limites** : une facture à cheval sur un changement de tarif
+est calculée au prorata des jours (détail dans ``accise_morceaux``) ; un
+profil qui n'existait pas à la date de la facture, ou une période sans tarif
+publié, est refusé.
+
+.. code-block:: python
+
+   from Facture.TURPE import input_Contrat, input_Facture, input_Tarif, TurpeCalculator
+
+   postes = ["pointe", "HPH", "HCH", "HPB", "HCB"]
+   def calcul(debut, fin, profil=None):
+       contrat = input_Contrat(domaine_tension="HTA", version_utilisation="LU_pf",
+                               cadre_contractuel="CARD", **{f"PS_{p}": 2000 for p in postes},
+                               tarif_reduit_accise=profil)
+       facture = input_Facture(start=debut, end=fin, kWh_HPB=600000, kWh_HCB=300000)
+       calc = TurpeCalculator(contrat, input_Tarif(), facture)
+       calc.calculate_turpe(hausse_PS_kW=None)
+       return calc
+
+   # variante : une facture à cheval sur le 1er février 2026 (25,79 puis 26,58 EUR/MWh)
+   c = calcul("2026-01-16", "2026-02-15")
+   print(f"taux moyen {1000 * c.c_euro_kwh_CSPE_TICFE_applique:.4f} EUR/MWh")
+   for debut, fin, taux, libelle in c.accise_morceaux:
+       print(f"  {debut} au {fin} : {taux:.2f} EUR/MWh ({libelle})")
+
+   # cas limites refusés
+   for debut, fin, profil in [("2025-09-01", "2025-09-30", "électro-sensible"),
+                              ("2027-01-01", "2027-12-31", None)]:
+       try:
+           calcul(debut, fin, profil)
+       except ValueError as e:
+           print("refusé :", str(e)[:150], "…")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   taux moyen 26.1723 EUR/MWh
+     2026-01-16 au 2026-01-31 : 25.79 EUR/MWh (PME)
+     2026-02-01 au 2026-02-15 : 26.58 EUR/MWh (PME)
+   refusé : Accise électricité : aucun tarif réduit « électro-sensible » publié pour toute la période 2025-09-01 au 2025-09-30 (tableau DGFiP : 2026-01-01 au 2027 …
+   refusé : Accise électricité : aucun tarif normal « PME » publié pour toute la période 2027-01-01 au 2027-12-31 (tableau DGFiP : 2024-02-01 au 2025-01-31, 2025- …
+
+**Pièges.**
+
+- **Une facture 2027 complète est refusée** : le tarif du 1er février 2027
+  n'est pas encore publié. Saisissez le taux de la facture ou découpez-la au
+  31/01/2027.
+- **Le profil est une déclaration fiscale**, pas une option de calcul : il
+  suppose que le site a attesté son intensité énergétique auprès de son
+  fournisseur. Pour un audit, vérifiez le code tarif imprimé sur la facture.
+- **Catégorie par défaut** : BT ≤ 36 kVA → « ménages et assimilés », sinon
+  « PME » (même taux que « haute puissance » depuis le 01/08/2025).
+
 Pièges
 ------
 
@@ -1098,14 +1269,14 @@ Pièges
    même date d'effet lèvent ``GrilleTURPEAmbigueError``. Avant le 28/09/2026,
    la première du fichier l'emportait. Contrôlez la ligne « Grille
    tarifaire » de ``calc.df_contrat``.
-3. **Accise.** Le taux porté par la grille n'est pas sourcé et varie d'une
-   grille à l'autre pour une même période (0,0005 à 0,0337 EUR/kWh) ; l'accise
-   dépend en réalité de la catégorie fiscale du site (au 1er février 2025 :
-   0,03370 EUR/kWh « ménages et assimilés », 0,02623 « PME », 0,02250 « haute
-   puissance », impots.gouv.fr). Saisissez le taux de la facture dans
-   ``c_euro_kwh_CSPE_TICFE`` ; sans saisie, ``AcciseNonVerifieeWarning`` le
-   rappelle. Le taux saisi s'applique partout : ligne accise, total des taxes,
-   total HTVA et graphiques.
+3. **Accise.** Sans taux saisi, une facture qui finit à partir du 01/08/2025
+   est taxée au **tarif normal** DGFiP de sa catégorie : un site au tarif
+   réduit doit le déclarer (``tarif_reduit_accise``) ou saisir son taux, sinon
+   l'accise est surestimée d'un facteur 5 à 50. Avant le 01/08/2025, le taux
+   vient de la grille, n'est pas sourcé (0,0005 à 0,0337 EUR/kWh selon la
+   grille) et ``AcciseNonVerifieeWarning`` le rappelle : saisissez le taux de la
+   facture. Le taux retenu s'applique partout : ligne accise, total des taxes,
+   total HTVA et graphiques (:ref:`turpe_accise_tarifs_reduits`).
 4. **Poste pointe en BT.** Les grilles BT ont quatre postes : des
    ``kWh_pointe`` saisis lèvent une ``ValueError`` (reportez-les en HPH) ; voir
    :doc:`exemples/exemple_bt_m36_cu4`.

@@ -163,18 +163,10 @@ ligne de ``df_acheminement`` à la facture Enedis.
    calc.plot()          # anneau : fourniture / TURPE / taxes
    calc.plot_detail()   # cascades détaillées
 
-Sortie réelle (étapes intermédiaires ``euro_…`` résumées par « … ») :
+Sortie réelle :
 
 .. code-block:: text
 
-   euro_an_CS_fixe = 2826.0  =  14.13 * 100 + 14.13 * ( 200 - 100 )+ 14.13 * ( 200 - 200 ) + 14.13 * ( 200 - 200 ) + 14.13 * ( 200 - 200 )
-   euro_CS_variable_pointe =  338.0  = round( 0.0676  *  5000 , 2)
-   euro_CS_variable_HPH =  1452.0  = round( 0.0484  *  30000 , 2)
-   euro_CS_variable_HCH =  566.0  = round( 0.0283  *  20000 , 2)
-   euro_CS_variable_HPB =  205.0  = round( 0.0082  *  25000 , 2)
-   euro_CS_variable_HCB =  81.0  = round( 0.0054  *  15000 , 2)
-   euro_an_CS_fixe = 2826.0  =  14.13 * 100 + 14.13 * ( 200 - 100 )+ 14.13 * ( 200 - 200 ) + 14.13 * ( 200 - 200 ) + 14.13 * ( 200 - 200 )
-   euro_an_CS_fixe = 2826.0  =  14.13 * 100 + 14.13 * ( 200 - 100 )+ 14.13 * ( 200 - 200 ) + 14.13 * ( 200 - 200 ) + 14.13 * ( 200 - 200 )
    === ACHEMINEMENT (TURPE) ===
                           Ligne                                         Formule       Entrée(s)                 Coefficient Résultat    Annuel
      Composante de Gestion (CG) CG_annuel x 1/12 (grille TURPE 6 du 2025-02-01)   440.76 EUR/an                    31 jours    36.73    440.76
@@ -559,7 +551,7 @@ Sortie réelle :
 
 .. code-block:: text
 
-   TURPE {'df_contrat': 17, 'df_fourniture_detail': 6, 'df_acheminement': 16, 'df_taxes': 3, 'df_totaux': 10}
+   TURPE {'df_contrat': 17, 'df_fourniture_detail': 6, 'df_acheminement': 16, 'df_taxes': 3, 'df_totaux': 10, 'df': 56, 'df_simulation_PS': 2, 'df_comparaison_PS': 14, 'df_postes_PS': 6}
    ATR gaz {'df_contrat': 17, 'df_fourniture': 1, 'df_transport': 6, 'df_distribution': 5, 'df_taxes': 5, 'df_totaux': 10, 'df_results': 44}
    Sonalgaz élec {'df_contrat': 8, 'df_fourniture_detail': 8, 'df_taxes': 3, 'df_totaux': 7, 'df_simulation_tarifs': 0}
 
@@ -644,10 +636,16 @@ Pièges
    c = 0,0369) masquait la TURPE 6 HTA CU_pf d'août 2021 à janvier 2025 ; elle
    est retirée. Une période sans grille lève ``GrilleTURPEIntrouvableError``.
 
-2. **Accise.** Saisissez ``c_euro_kwh_CSPE_TICFE`` : le taux de la grille
-   n'est pas sourcé (``AcciseNonVerifieeWarning``). Le taux saisi s'applique à
-   la ligne accise, au total des taxes et au total HTVA (voir
-   :doc:`contrat_electricite`).
+2. **Accise.** Vérifiez le **code tarif** imprimé sur la facture. Sans
+   saisie, une facture qui finit à partir du 01/08/2025 est calculée au tarif
+   normal DGFiP (26,58 €/MWh en PME de février à juillet 2026) : un site
+   électro-intensif (0,50 €/MWh), électro-sensible (3,00) ou grand consommateur
+   (5,50) doit déclarer ``input_Contrat(tarif_reduit_accise=...)``, sinon
+   l'accise est surestimée de 5 à 53 fois. Un taux saisi dans
+   ``c_euro_kwh_CSPE_TICFE`` l'emporte toujours (exonérations, centres de
+   données…). Avant le 01/08/2025, le taux vient de la grille, non sourcé
+   (``AcciseNonVerifieeWarning``) : saisissez-le. Détail et taux :
+   :ref:`turpe_accise_tarifs_reduits`.
 
 3. **Gaz : grilles jusqu'en 2026.** Les coefficients ATRT s'arrêtent au
    31 mars 2026 et les coefficients ATRD au 30 juin 2026 : une facture

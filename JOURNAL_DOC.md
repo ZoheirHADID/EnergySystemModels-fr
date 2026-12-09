@@ -2607,3 +2607,10 @@ expliqués dans la page.
 - **Fait.** Example 4 p. 1.14 relu. Section exécutée : part d'air repris 0,742 (exacte), t3 19,63 / 19,5 °C, t3* 14,56 / 14,6 °C ; piège pondération air sec / volume (0,742 et non 0,758). Encadré au format.
 - **Banc.** 5 → 5. **Build.** 0 warning.
 - **Suivant.** Demande de Zoheir : taux réduits de l'accise électricité dans la page TURPE ; puis `composant_humidificateur` (ASHRAE ch. 1 Ex. 5).
+
+## 2026-12-09 (soir, 82) — accise électricité : tarif normal et tarifs réduits (demande de Zoheir)
+
+- **Unité.** `010-achat-energie/contrat_electricite.rst` et `guide_audit_facture.rst`.
+- **Fait.** Tableau DGFiP « Accise sur l'électricité » 2026 relu (PDF image, impots.gouv.fr) : tarifs normaux (PME 25,79 / 26,58 / 26,35 €/MWh, ménages 29,98 / 30,85 / 30,62), réduits E23 5,50, E24 3,00, E25 0,50, E30 0,50 au 01/01/2026, E08-E14 0,50 avant ; table de la lib (6a8a9911) conforme. Section `turpe_accise_tarifs_reduits` exécutée (facture HTA de mars 2026, 900 MWh : 23 922 € au normal contre 450 € en électro-intensif ; prorata au 01/02/2026 26,1723 €/MWh ; refus électro-sensible 2025 et facture 2027 complète) ; ligne `tarif_reduit_accise` au tableau du contrat ; ligne `c_euro_kwh_CSPE_TICFE` et piège 3 réécrits. Guide d'audit : piège accise réécrit ; recul 2 → 5 rattrapé (la lib n'imprime plus les lignes `euro_…` ; `get_dataframes()` a 9 tableaux).
+- **Banc.** contrat_electricite 5 → 5 (14 blocs) ; guide_audit_facture 2 → 5. **Build.** 0 warning.
+- **Suivant.** `composant_humidificateur` (ASHRAE ch. 1 Ex. 5).
