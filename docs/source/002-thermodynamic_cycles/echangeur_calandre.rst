@@ -392,83 +392,83 @@ c'est un défaut mesuré et documenté de la librairie (voir
 préchargé garderait son ancienne pression. Ce modèle ne fait pas exception, il
 se branche comme les autres.
 
-.. admonition:: Validation : l'exemple publié
-   :class: validation
+.. _validation_zukauskas:
 
-   **Bell-Delaware** (facteurs de correction de la calandre) : la méthode est celle de Serth & Lestina, appliquée aux faisceaux de l'article de Žukauskas pour le côté tubes.
+Validation chiffrée : faisceau en courant croisé, Žukauskas 1972
+-----------------------------------------------------------------
 
-   Vérifié par ``test/HeatTransfer/test_faisceau_zukauskas_1972.py``.
+**Ce que couvre cette section.** La fonction ``nusselt`` de
+``HeatTransfer.TubeBankCrossflow`` (faisceau de tubes balayé par un fluide).
+Elle n'est **pas** utilisée par ``EchangeurCalandreDesignHEX``, dont le côté
+calandre suit Kern.
 
-   Source : **Serth & Lestina, *Process Heat Transfer* (2014)**, ch.5 ; **Žukauskas (1972)**, éq. 38-43.
+**Résultat.** Les équations 39 à 41 sont reproduites à l'identité, et le saut
+de 0,5 % à a/b = 2 vient de l'article.
 
-Les quatre équations de Žukauskas, et la discontinuité assumée
----------------------------------------------------------------
+**Source** (relue) : A. Žukauskas, « Heat Transfer from Tubes in Crossflow »,
+*Advances in Heat Transfer* 8, 1972, **p. 144, éq. 39 à 41**. Quinconce :
+``Nu = 0,35 (a/b)^0,2 Re^0,60 Pr^0,36 (Pr_f/Pr_w)^0,25`` pour a/b < 2,
+coefficient 0,40 sans facteur de pas au-delà.
 
-La validation porte ici sur un cas particulier : les valeurs attendues sont **les
-équations elles-mêmes** de l'article, recalculées, et non un exemple chiffré. C'est
-la bonne façon de valider une corrélation — on vérifie qu'on applique bien la
-formule publiée, avec les bons exposants et les bonnes bornes.
+.. code-block:: python
 
-.. list-table:: Équations 39 à 41 de Žukauskas (1972)
-   :header-rows: 1
-   :widths: 34 26 26 14
+    from HeatTransfer.TubeBankCrossflow import nusselt
 
-   * - Cas
-     - Équation publiée
-     - Calculé
-     - Écart
-   * - **Éq. 39** en ligne, régime mixte
-     - 0,27 · Re^0,63 · Pr^0,36 = **180,135396**
-     - **180,135396**
-     - **0**
-   * - **Éq. 40** quinconce, a/b = 1,3
-     - 0,35 · Re^0,60 · Pr^0,36 = **116,865236**
-     - **116,865236**
-     - **0**
-   * - **Éq. 40** quinconce, a/b = 2,5
-     - 0,35 · (2,5/1,3)^0,2 · Re^0,60 · Pr^0,36 = **133,194003**
-     - **133,194003**
-     - **0**
-   * - **Éq. 41** quinconce, a/b = 2,6
-     - 0,40 · Re^0,60 · Pr^0,36 = **133,560270**
-     - **133,560270**
-     - **0**
+    # Žukauskas (1972), Adv. Heat Transfer 8, p. 144, éq. 39 à 41 (Pr_f/Pr_w pris égal à 1).
+    # Arguments : Re, Pr, disposition, a (pas transversal / d), b (pas longitudinal / d).
+    cas = [("Éq.39 en ligne a/b=1", 1e4, "inline", 2.0, 2.0, 0.27 * 1e4**0.63 * 7**0.36),
+           ("Éq.40 quinconce a/b=1", 5e3, "staggered", 1.3, 1.3, 0.35 * 5e3**0.60 * 7**0.36),
+           ("Éq.40 quinconce a/b=1,92", 5e3, "staggered", 2.5, 1.3,
+            0.35 * (2.5 / 1.3)**0.2 * 5e3**0.60 * 7**0.36),
+           ("Éq.41 quinconce a/b=2,89", 5e3, "staggered", 2.6, 0.9, 0.40 * 5e3**0.60 * 7**0.36)]
+    for nom, Re, dispo, a, b, publie in cas:
+        nu = nusselt(Re, 7.0, dispo, a, b)
+        print(f"{nom:26s} Nu = {nu:.6f}  formule publiée {publie:.6f}  écart {nu / publie - 1:+.1e}")
 
-(à Re = 10⁴ ou 5 × 10³, Pr = 7.)
+    print(f"a/b = 1,999 : Nu = {nusselt(5e3, 7.0, 'staggered', 1.999, 1.0):.6f}")
+    print(f"a/b = 2,000 : Nu = {nusselt(5e3, 7.0, 'staggered', 2.0, 1.0):.6f}")
 
-**L'exposant (a/b)^0,2 est le cœur de l'affaire.** L'équation 40 corrige le
-coefficient 0,35 par le rapport des pas : à a/b = 2,5, le facteur vaut
-(2,5/1,3)^0,2 = **1,144**, ce qui fait passer le Nusselt de 116,9 à **133,2** —
-**+14 %**. Ignorer ce terme, c'est se tromper de 14 % sur le coefficient d'échange
-d'un faisceau quinconce, et donc sur la surface d'un échangeur.
-
-**Et une discontinuité que l'article porte lui-même.** À a/b = 2, la formule 40
-donne 0,35 × 2^0,2 = **0,402044**, tandis que l'équation 41 plafonne le
-coefficient à **0,40**. Les deux courbes ne se raccordent donc pas exactement :
+Sortie réelle :
 
 .. code-block:: text
 
-   a/b = 1,999  ->  Nu = 134,229478
-   a/b = 2,000  ->  Nu = 133,560270   (saut de -0,50 %)
-   a/b = 2,001  ->  Nu = 133,560270
+    Éq.39 en ligne a/b=1       Nu = 180.135396  formule publiée 180.135396  écart +0.0e+00
+    Éq.40 quinconce a/b=1      Nu = 116.865236  formule publiée 116.865236  écart +0.0e+00
+    Éq.40 quinconce a/b=1,92   Nu = 133.194003  formule publiée 133.194003  écart +0.0e+00
+    Éq.41 quinconce a/b=2,89   Nu = 133.560270  formule publiée 133.560270  écart +0.0e+00
+    a/b = 1,999 : Nu = 134.229478
+    a/b = 2,000 : Nu = 133.560270
 
-**Le saut de −0,50 %** à la borne n'est pas une erreur d'implémentation : il est
-**dans l'article**. Le test le verrouille explicitement plutôt que de lisser la
-formule — lisser aurait été plus joli et aurait inventé une corrélation que
-Žukauskas n'a pas publiée.
+**Pourquoi le saut à a/b = 2.** À a/b = 2, l'éq. 40 donne 0,35 × 2^0,2 = 0,402 et
+l'éq. 41 donne 0,40 : les deux formules ne se raccordent pas. Le code suit
+l'article sans lisser.
 
-**Conclusion.** Les quatre équations du faisceau en courant croisé sont reproduites
-**à l'identité** (écart nul), exposants et bornes compris. La seule anomalie est
-une **discontinuité de 0,5 %** à a/b = 2, qui appartient à la source et que le code
-reproduit fidèlement au lieu de la corriger. C'est le comportement attendu d'une
-implémentation de corrélation publiée : elle suit l'article, elle ne l'améliore pas.
+**Piège.** a/b est le rapport des pas transversal et longitudinal, et non le pas
+transversal seul : a = 2,5 et b = 1,3 donnent a/b = 1,92, donc l'éq. 40.
 
-.. note::
+.. admonition:: Validation : Žukauskas 1972, p. 144, éq. 39-41, relu
+   :class: validation
 
-   **Ce que cette validation ne dit pas.** Elle vérifie l'application de la
-   **corrélation côté tubes**, pas la méthode Bell-Delaware du côté calandre. Les
-   facteurs de correction de calandre (fuites, contournement, chicane) ne sont pas
-   couverts par ce test : ils le sont par la voie Serth & Lestina, qui n'a pas ici
-   de cas publié chiffré.
+   **Source** : Žukauskas, *Advances in Heat Transfer* 8, 1972. **Montage** :
+   ``nusselt`` contre les formules publiées, Re = 5·10³ à 10⁴, Pr = 7.
 
+   .. list-table::
+      :header-rows: 1
 
+      * - Cas
+        - Publié (formule)
+        - Modèle
+        - Écart
+      * - Éq.39 en ligne a/b=1
+        - 180,135396
+        - 180.135396
+        - 0
+      * - Éq.40 quinconce a/b=1,92
+        - 133,194003
+        - 133.194003
+        - 0
+
+   **Conclusion.** Corrélation de Žukauskas validée (détail :
+   :ref:`validation_zukauskas`). Le côté calandre de
+   ``EchangeurCalandreDesignHEX`` (Kern 1950) n'est **pas** confronté : Kern et
+   Serth & Lestina (Bell-Delaware) ne sont pas dans la bibliothèque.

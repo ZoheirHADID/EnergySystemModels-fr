@@ -2347,3 +2347,10 @@ expliqués dans la page.
 - **Fait.** Seader 2011 relu : le cas d'Oliver est p. 369 (la page disait 368). Code exécuté ajouté (ShortcutColumn) : Nmin 4,0395, Rmin 1,2105, N 10,3244, xD 0,400000 ; Example 9.6 rejoué par `gilliland_stages` : 17,86 pour 17,85. Limite publiée ajoutée : calcul exact 15,7 étages, Gilliland 34 % trop bas sur ce cas. Ancien encadré « l'exemple publié » au milieu de la page retiré ; encadré au format en fin de page.
 - **Banc.** Cran 5. **Build.** 0 warning.
 - **Suivant.** `echangeur_calandre` ; VB13 dans `collecteur_distributeur`.
+
+## 2026-12-09 (nuit, 46) — F8 chapitre 002 : échangeur à calandre
+
+- **Unité.** `002-thermodynamic_cycles/echangeur_calandre.rst`.
+- **Fait.** Žukauskas 1972 p. 144 relu (éq. 39-41). La section Žukauskas, sans code, est remplacée par un exemple exécuté de `HeatTransfer.TubeBankCrossflow.nusselt` : quatre cas à l'identité, saut de 0,5 % à a/b = 2 conservé. Corrigé : les libellés de la table annonçaient a/b = 1,3 / 2,5 / 2,6 pour des rapports réels de 1 / 1,92 / 2,89. Ancien encadré (Bell-Delaware, Serth & Lestina, non détenu) retiré ; nouvel encadré qui déclare le côté calandre Kern non confronté (Kern 1950 non détenu → BUGS_LIB).
+- **Banc.** Cran 5. **Build.** 0 warning.
+- **Suivant.** `echangeurs` ; VB13 dans `collecteur_distributeur`.

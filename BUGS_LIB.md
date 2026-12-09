@@ -1336,3 +1336,10 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Limite associée** : aucune correction d'inversion (haut 55,6 °C au-dessus de couches à 57,8 °C au repos).
 - **Doc** : `002-thermodynamic_cycles/ballon_stratifie.rst` § validation_ballon_stratifie (consigne `lamda = 0` au repos).
 - **Transmis** à loop-energysystemmodels.
+
+## 2026-12-09 — `EchangeurCalandreDesignHEX` (ShellAndTubeDesignHEX.py) : Kern 1950 cité sans `cite()` et non détenu
+
+- **Constat.** Les corrélations côté calandre (`h = 0,36 (λ/d_eq) Re^0,55 Pr^(1/3)`, frottement `exp(0,576 − 0,19 ln Re)`) sont attribuées à Kern, *Process Heat Transfer*, 1950, § 7, en commentaire seulement : aucune clé `kern` dans le registre, aucun appel `cite()`, et l'ouvrage n'est pas dans la bibliothèque (recherche du 09/12 dans les rubriques 200, 400 et 600).
+- **Effet.** Invariant n° 1 non tenu ; le côté calandre ne peut pas être confronté à une source relue. La doc le déclare (page `echangeur_calandre`, encadré final).
+- **À faire (lib).** Acquérir Kern 1950 ou une source secondaire détenue reprenant ces corrélations, puis ajouter la clé et les `cite()`.
+- **Statut.** ouvert.
