@@ -76,29 +76,29 @@ Utilisation
     Outlet.w (g/kgdry)         4.314
     Outlet.Pv_sat (Pa)      2338.800
     Q_th (kW)                 15.900
-                         Humidifier
-    ID                          None
-    Outlet.T (C)                20.5
-    Outlet.RH (%)               53.3
-    Outlet.F (kg/s)            1.056
-    Outlet.F_dry (kg/s)        1.048
-    Outlet.P (Pa)             101325
-    Outlet.P/10^5 (bar)          1.0
-    Outlet.h (kJ/kg)            40.9
-    Outlet.w (g/kgdry)             8
-    Outlet.Pv_sat (Pa)        2412.2
-    HumidType                 vapeur
-    F_water (kg/s)          0.003863
-    Q_th (kW)                   0.01
+                        Humidifier
+    ID                        None
+    Outlet.T (C)              20.5
+    Outlet.RH (%)             53.3
+    Outlet.F (kg/s)          1.056
+    Outlet.F_dry (kg/s)      1.048
+    Outlet.P (Pa)           101325
+    Outlet.P/10^5 (bar)        1.0
+    Outlet.h (kJ/kg)          40.9
+    Outlet.w (g/kgdry)           8
+    Outlet.Pv_sat (Pa)      2412.2
+    HumidType               vapeur
+    F_water (kg/s)        0.003863
+    Q_th (kW)               10.336
 
 Lecture : pour réchauffer 3 000 m³/h d'air de 5 °C à 20 °C il faut **15,9 kW** ;
 pour amener ensuite l'air à 8 g/kg il faut injecter **0,0039 kg/s de vapeur**
 (≈ 14 kg/h), soit une dérive de température de seulement 0,5 K.
 
-**Piège : la ligne ``Q_th (kW)`` de l'humidificateur affiche 0.01.** Le
-``df`` divise par 1000 une puissance déjà en kW : la vapeur apporte en réalité
-``HMD.Q_th`` = 10,3 kW (1,048 kg/s × (40,9 − 31,1) kJ/kg). Lisez
-``HMD.Q_th``, pas la ligne du tableau (défaut signalé à la bibliothèque).
+**Lecture de ``Q_th (kW)``.** La vapeur apporte aussi de l'énergie :
+10,3 kW (1,048 kg/s × (40,9 − 31,1) kJ/kg), dans la même unité que la
+batterie. Avant la version 516db3e3 de la bibliothèque, le tableau de
+l'humidificateur affichait cette ligne divisée par 1000 (0.01).
 
 Paramètres possibles
 --------------------

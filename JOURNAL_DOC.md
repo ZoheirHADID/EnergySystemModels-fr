@@ -2656,3 +2656,10 @@ expliqués dans la page.
 - **Fait.** Page tombée de 5 à 2 (h vapeur délégué à CoolProp, lib 9e74f862) : sortie de l'humidificateur rejouée (h 40,9, Pv_sat 2 412,2). Défaut trouvé : `Humidifier.df` divise `Q_th` par 1000 sous l'étiquette kW (0,01 au lieu de 10,34) → BUGS_LIB + piège dans la page. Encadré générique (« récupérateur, ventilateur, NUT-ε », absents de la chaîne) remplacé par les validations par composant (FreshAir Ex. 2, Humidifier Ex. 5, éq. 41).
 - **Banc.** 2 → 5, mesuré contre le HEAD de la lib (WIP `Air_rho_hum` non committé dans le working tree). **Build.** 0 warning.
 - **Suivant.** `generic_ahu`, `refroidisseur_evaporatif` ; rejeu des pages en `F_m3h` au commit `Air_rho_hum`.
+
+## 2026-12-09 (soir, 89) — CTA d'air neuf : `Humidifier.df` en kW (lib 516db3e3)
+
+- **Unité.** `003-ahu_modules/cta_air_neuf.rst`.
+- **Fait.** Défaut `Q_th (kW)` ÷ 1000 corrigé par la lib (516db3e3) : sortie rejouée (10.336 kW), piège remplacé par une note de lecture datée ; BUGS_LIB clos.
+- **Banc.** 5 → 5 (contre le HEAD de la lib). **Build.** 0 warning.
+- **Suivant.** `generic_ahu`.

@@ -1394,7 +1394,7 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **À faire (lib).** Corriger le commentaire (kW) ; aucun changement de valeur.
 - **Statut.** ouvert.
 
-## 2026-12-09 — `Humidifier.df` : ligne `Q_th (kW)` divisée par 1000
+## 2026-12-09 — `Humidifier.df` : ligne `Q_th (kW)` divisée par 1000 — ✅ CORRIGÉ (lib 516db3e3, 09/12/2026 : df en kW, page rejouée)
 
 - **Fichier.** `src/AHU/Humidification/Humidifier.py` l. 246 : `round(self.Q_th/1000, 3)` sous l'étiquette `'Q_th (kW)'` (l. 249), alors que `Q_th = (h_o − h_i) × F_dry` (l. 225) est déjà en kW.
 - **Mesure (exécutée).** CTA d'air neuf de la doc (3 000 m³/h, 5 °C / 80 %, batterie à 20 °C, vapeur à 8 g/kg) : `HMD.Q_th` = 10,336 kW, `HMD.df` affiche `Q_th (kW) 0.01`.
