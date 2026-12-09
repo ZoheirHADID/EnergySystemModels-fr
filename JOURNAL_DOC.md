@@ -2550,3 +2550,10 @@ expliqués dans la page.
 - **Fait.** L'exemple minimal rejouait déjà l'exemple 8, mais l'encadré citait ASHRAE 2021 ch. 21 sans chiffre. Table 12 p. 34.25 relue (ligne « Fan and system interaction », ED7-2, 0,60) ; encadré au format Publié / Modèle / Écart (0,60 / 0.6 / 0).
 - **Banc.** 5 → 5. **Build.** 0 warning.
 - **Suivant.** `filtre`, `obstruction`, `registre_iris`, `ventilateur` ; VB6 dès le push lib.
+
+## 2026-12-09 (après-midi, 74) — obstruction : table CD6-1 d'ASHRAE 2001 exécutée
+
+- **Unité.** `005-aeraulic/obstruction.rst` (Obstruction).
+- **Fait.** Encadré générique remplacé. Table CD6-1 p. 34.31 relue ; section exécutée : 5 cellules (dont l'écran de l'Ex. 8, 0,58, Table 12 p. 34.24) retrouvées exactement ; piège du taux de vide (0,58 → 1,65 de n = 0,70 à 0,50).
+- **Banc.** 5 → 5. **Build.** 0 warning.
+- **Suivant.** `filtre` (fiche constructeur, pas de source publiée chiffrée à vérifier), `registre_iris`, `ventilateur` ; VB6 dès le push lib.

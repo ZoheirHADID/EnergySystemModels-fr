@@ -202,6 +202,48 @@ Sortie réelle :
 
    refusé : le code 'CR6-1' est une obstruction rectangular, mais la section resolue est circular.
 
+.. _validation_obstruction_ashrae:
+
+Validation chiffrée : table CD6-1 d'ASHRAE 2001
+-----------------------------------------------
+
+**Résultat.** Aux cinq points relus, dont l'écran de l'exemple 8, le modèle rend
+le coefficient imprimé, exactement.
+
+**Source** (relue) : *ASHRAE Handbook — Fundamentals*, 2001 SI, ch. 34,
+**table CD6-1 p. 34.31** (écran seul, Co selon A1/Ao et n) ; **exemple 8,
+Table 12 p. 34.24** (section 2, écran CD6-1, n = 0,70, A1/Ao = 1 : 0,58).
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Aeraulic import Obstruction
+
+    # ASHRAE Fundamentals 2001 SI, ch. 34, table CD6-1 p. 34.31 (écran en conduit rond)
+    # et exemple 8, Table 12 p. 34.24 : écran n = 0,70, A1/Ao = 1 -> Co = 0,58.
+    PUBLIE = {(0.70, 1.0): 0.58, (0.50, 1.0): 1.65, (0.30, 0.2): 155.00,
+              (0.90, 1.4): 0.07, (0.60, 0.5): 3.88}
+    for (n, a1_ao), co_pub in PUBLIE.items():
+        ecran = Obstruction()
+        ecran.d_hyd = 0.315
+        ecran.ashrae_code = "CD6-1"
+        ecran.free_area_ratio = n       # taux de vide
+        ecran.area_ratio = a1_ao        # A1/Ao
+        print(f"n{n}_A1/Ao{a1_ao} {ecran.xi():.2f}   (publié {co_pub:.2f})")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    n0.7_A1/Ao1.0 0.58   (publié 0.58)
+    n0.5_A1/Ao1.0 1.65   (publié 1.65)
+    n0.3_A1/Ao0.2 155.00   (publié 155.00)
+    n0.9_A1/Ao1.4 0.07   (publié 0.07)
+    n0.6_A1/Ao0.5 3.88   (publié 3.88)
+
+**Piège.** Le coefficient croît très vite quand le taux de vide baisse : 0,58 à
+n = 0,70, 1,65 à n = 0,50 (A1/Ao = 1). Un grillage encrassé change d'ordre de
+grandeur ; saisir le taux de vide mesuré, pas celui du catalogue neuf.
+
 Pour aller plus loin
 --------------------
 
@@ -210,10 +252,31 @@ Pour aller plus loin
 - Sources : ASHRAE Handbook-Fundamentals 2001 (SI), ch. 34, tables CD6 et CR6 ;
   Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd. (2008).
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : ASHRAE Fundamentals 2001 SI, ch. 34, table CD6-1 p. 34.31, relu
    :class: validation
 
-   **Obstruction et effet système** : réduction de section et perte locale selon Idel'chik, effet système selon ASHRAE.
+   **Montage** : écran CD6-1 dans un conduit rond, cinq cellules de la table,
+   dont celle de l'exemple 8.
 
-   Source : **I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, sections 3 et 4 ; **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.21 (system effect).
+   .. list-table::
+      :header-rows: 1
 
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - Co, n = 0,70, A1/Ao = 1 (Ex. 8)
+        - 0,58
+        - 0.58
+        - 0
+      * - Co, n = 0,50, A1/Ao = 1
+        - 1,65
+        - 1.65
+        - 0
+      * - Co, n = 0,30, A1/Ao = 0,2
+        - 155,00
+        - 155.00
+        - 0
+
+   **Conclusion.** Lecture de la table validée (détail :
+   :ref:`validation_obstruction_ashrae`).
