@@ -2691,3 +2691,10 @@ expliqués dans la page.
 - **Fait.** Ex. 3-2 et 3-3 relus dans le PDF (p. 150-152 : 266 W, −2,2 °C ; 69,2 W, 14,2 °C). Le tableau publié / calculé était recopié : il est maintenant précédé du code exécuté et de sa sortie (266,16 / −2,18 / 69,25 / 14,23). Ancien encadré générique remplacé par l'encadré au format commun, qui dit aussi ce qui n'est pas validé (lames d'air, conductivités).
 - **Banc.** 5 → 5 (contre le HEAD de la lib). **Build.** 0 warning.
 - **Suivant.** F8 : 34 pages à l'ancien encadré (hors pinch, verrouillé, et vannes, en attente de VB6).
+
+## 2026-12-09 (soir, 94) — rejeu de l'air humide après la correction de `Air_rho_hum` (lib 52a74ab0)
+
+- **Unité.** 12 pages qui convertissent des débits d'air : `003-ahu_modules` (air_humide, batteries, composants air neuf, capteur, humidificateur, mélange, récupérateurs à plaques et à roue, cta_air_neuf, generic_ahu), `pipe_insulation_analysis`, `ports_connexions`.
+- **Fait.** Nouvel outil `tools/rafraichir_sorties.py` : il réexécute les blocs d'une page comme le banc et remplace une sortie publiée seulement si elle est publiée en entier (même nombre de lignes, sans élision). Sorties rafraîchies, puis la prose qui cite les valeurs a été corrigée à la main (15,9 → 16,0 kW ; 62,5 → 62,6 ; 60,8 → 60,9 ; 21,98 → 22,03 ; 53,5 → 53,6 ; 1,048 → 1,050 kg/s ; pertes de la conduite isolée). Capteur d'air : volume massique 0,8962 pour 0,896, encadré passé à « validé ». BUGS_LIB : entrée marquée CORRIGÉ.
+- **Banc.** 12 pages à 5 (elles étaient tombées à 2). **Build.** 0 warning.
+- **Suivant.** F8 (encadrés au format commun) ; en attente de la lib : grille TURPE BT ≤ 36 kVA d'août 2021 et scènes de cycles frigorifiques validées.

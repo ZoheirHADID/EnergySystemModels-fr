@@ -117,7 +117,7 @@ Sortie réelle :
 
 .. code-block:: text
 
-   11.87 58.11 0.008216740601793176 0.0
+   11.87 58.11 0.00823436244562168 0.0
 
 **Au-delà de la saturation, une exception.** En humidification adiabatique,
 l'air suit une enthalpie constante et se refroidit en s'humidifiant ; il finit
@@ -192,7 +192,7 @@ Variante : même consigne, humidification vapeur
 
 Même consigne (5 g/kg), autre technologie : l'adiabatique refroidit l'air
 (11,87 degres C, enthalpie conservée, ``Q_th = 0``), la vapeur le réchauffe
-(18,34 degres C) en apportant 21,98 kW. L'eau consommée est identique - c'est la
+(18,34 degres C) en apportant 22,03 kW. L'eau consommée est identique - c'est la
 même masse à évaporer.
 
 .. code-block:: python
@@ -215,7 +215,7 @@ Sortie réelle :
 
 .. code-block:: text
 
-   18.34 38.32 0.008217 21.98
+   18.34 38.32 0.008234 22.03
 
 .. _validation_humidifier_ashrae_ex5:
 

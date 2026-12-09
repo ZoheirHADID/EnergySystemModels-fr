@@ -52,10 +52,10 @@ Sortie réelle :
    T_wb Stull [°C]   17.998
    T_dp [°C]         13.86
    xH2O [-]          0.0156
-   rho_hum [kg/m3]   1.1745
-   v_hum [m3/kg]     0.8514
-   rho_dry [kg/m3]   1.163
-   v_dry [m3/kg_as]  0.8599
+   rho_hum [kg/m3]   1.177
+   v_hum [m3/kg]     0.8496
+   rho_dry [kg/m3]   1.1654
+   v_dry [m3/kg_as]  0.858
 
 Les fonctions sont : ``Air_Pv_sat`` (pression de vapeur saturante),
 ``Air_w`` (humidité absolue), ``Air_RH``, ``Air_h`` (enthalpie),
@@ -114,7 +114,7 @@ Sortie réelle :
 
    w [g/kg]        11.878
    h [kJ/kg]       55.409
-   rho_hum [kg/m3] 0.979
+   rho_hum [kg/m3] 0.9811
    T_wb [°C]       17.46
 
 À 1 500 m l'air contient **20 % d'eau en plus** par kg d'air sec (11,9 contre
@@ -300,7 +300,7 @@ Sortie réelle :
    h_kJ/kg  56.73   (lu 56.7)
    T_dp_C   7.44   (lu 7)
    RH_%     14.0   (lu 14)
-   v_m3/kg  0.8982   (lu 0.896, par kg d'air sec)
+   v_m3/kg  0.8962   (lu 0.896, par kg d'air sec)
    T_wb_C   20.000   (retour : 20)
 
 **Pourquoi les écarts.** Le livre lit le diagramme (W à 0,1 g/kg près, t_d au
@@ -345,8 +345,8 @@ Voir aussi
         - 0
       * - v_m3/kg
         - 0,896
-        - 0.8982
-        - +0,2 %
+        - 0.8962
+        - +0,02 %
 
    **Conclusion.** Psychrométrie validée à la précision de lecture du
    diagramme (détail : :ref:`validation_air_humide_ashrae_ex1`). La température

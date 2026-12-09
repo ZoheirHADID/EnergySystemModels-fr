@@ -94,7 +94,7 @@ Sortie réelle :
 
 .. code-block:: text
 
-   5000.0 m³/h
+   5000.000000000001 m³/h
 
 Paramètres à personnaliser
 --------------------------
@@ -150,7 +150,7 @@ Sortie réelle :
    Température            20.000 °C
    Humidité relative      50.000 %
    Débit volumique        5000.000 m³/h
-   Débit air sec          1.650 kg air sec/s
+   Débit air sec          1.653 kg air sec/s
    Enthalpie              38.552 kJ/kg air sec
    Pression               1.013 bar
 
@@ -161,8 +161,8 @@ Validation chiffrée : ASHRAE 2021, ch. 1, exemple 1 (état d'air)
 
 **Résultat.** Enthalpie et humidité relative mesurées sur l'air de l'exemple
 sont retrouvées (56,73 kJ/kg pour 56,7 ; 14,0 % pour 14). L'humidité absolue
-est à −1,5 % de la lecture sur diagramme. Le volume massique est trop haut de
-0,22 % : c'est un défaut connu, documenté et non corrigé.
+est à −1,5 % de la lecture sur diagramme. Le volume massique est retrouvé
+(0,8962 pour 0,896).
 
 **Source** (relue) : *ASHRAE Handbook — Fundamentals*, 2021 SI, ch. 1,
 **Example 1 p. 1.12** : air à 40 °C sec, 20 °C humide, 101,325 kPa ; lu sur le
@@ -205,19 +205,19 @@ Sortie réelle :
    W_g/kg    6.40   (publié 6.5)
    h_kJ/kg   56.73   (publié 56.7)
    HR_%      14.0   (publié 14)
-   v_m3/kg   0.8982   (publié 0.896)
+   v_m3/kg   0.8962   (publié 0.896)
 
 **Pourquoi W = 6,40 et non 6,5.** L'humidité absolue tirée de la température
 humide suit l'éq. (35) d'ASHRAE (gaz parfaits), qui donne 6,40 g/kg ; le
 diagramme se lit au demi-g/kg près. L'enthalpie publiée, 56,7 kJ/kg, est
 cohérente avec 6,40 et non avec 6,5 (qui donnerait 57,0).
 
-**Pourquoi v = 0,8982 et non 0,896 : défaut documenté, non corrigé.**
-``Air_rho_hum`` prend pour l'air sec R = 287,66 J/kg·K, sans source, au lieu de
-287,042 (éq. 28) : l'écart de 0,22 % est exactement le rapport des deux. Toutes
-les conversions m³/h ↔ kg/s (``FreshAir.F_m3h``, ``Débit volumique``,
-``Débit normal``) héritent de cet écart. Défaut transmis à la bibliothèque
-(``BUGS_LIB.md``, 09/12/2026).
+**Volume massique : défaut corrigé le 09/12/2026.** ``Air_rho_hum`` prenait
+pour l'air sec R = 287,66 J/kg·K, sans source, et donnait 0,8982 m³/kg (+0,22 %).
+Depuis la bibliothèque 52a74ab0, il prend les constantes de l'éq. (28) d'ASHRAE
+(287,042 et 461,523 J/kg·K) et rend 0,8962. Toutes les conversions m³/h ↔ kg/s
+(``FreshAir.F_m3h``, ``Débit volumique``, ``Débit normal``) en profitent.
+L'ancien calcul reste disponible avec ``constantes_gaz="historique"``.
 
 **Piège.** Le capteur lit le port sans rien recalculer : il rend la précision
 du composant amont, pas plus.
@@ -249,9 +249,9 @@ du composant amont, pas plus.
         - −1,5 % (lecture du diagramme)
       * - v_m3/kg
         - 0,896
-        - 0.8982
-        - +0,22 % (R de l'air sec, défaut documenté)
+        - 0.8962
+        - +0,02 %
 
-   **Conclusion.** Enthalpie et humidité relative validées. Volume massique
-   **documenté, non corrigé** : +0,22 % (détail :
+   **Conclusion.** Enthalpie, humidité relative et volume massique validés
+   (détail :
    :ref:`validation_airsensor_ashrae_ex1`).

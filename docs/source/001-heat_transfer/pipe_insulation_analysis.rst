@@ -43,13 +43,13 @@ Utilisation
 
 Résultats ::
 
-  Déperditions totales: 8050.03 W
-  Température de surface: 28.87 °C
+  Déperditions totales: 8051.45 W
+  Température de surface: 28.86 °C
                                                            0
   Fluid                                                water
   Regime                                           turbulent
   T_fluid (°C)                                            70
-  v (m/s)                                           1.080789
+  v (m/s)                                           1.080788
   F_m3h (m3/h)                                            20
   DN                                                    80.0
   di (m)                                              0.0809
@@ -62,29 +62,29 @@ Résultats ::
   Tamb (°C)                                               20
   Humidity (%)                                            40
   Flow Regime                                      turbulent
-  Tc (°C)                                          28.868999
-  Tf (°C)                                          24.434499
+  Tc (°C)                                          28.861788
+  Tf (°C)                                          24.430894
   Outer Diameter with Insulation (m)                  0.1689
   Prandtl Number (Pr)                               2.562899
-  External Surface Area (m²)                      265.307276
-  Rayleigh Number                             4226671.100079
-  Nusselt Number                                   21.942496
-  Average Heat Transfer Coefficient (W/m².K)        3.361376
-  Convective Heat Transfer (W)                   7909.350594
-  Radiative Heat Transfer (W)                      140.67688
-  Total Heat Transfer (W)                        8050.027474
-  Convective Resistance (K/W)                       0.001121
-  Radiative Resistance (K/W)                        0.063045
-  Equivalent Resistance (K/W)                       0.001102
-  Internal Surface Area (m²)                      127.077315
-  Reynolds Number (Re_fluid)                   211849.962282
-  velocity (m/s)                                    1.080789
-  Nusselt Number (self.Nu_fluid)                  611.002747
-  Heat Transfer Coefficient (self.h_fluid)       4982.869046
+  External Surface Area (m²)                        265.3075
+  Rayleigh Number                             4241339.584536
+  Nusselt Number                                   21.964602
+  Average Heat Transfer Coefficient (W/m².K)        3.364762
+  Convective Heat Transfer (W)                   7910.888153
+  Radiative Heat Transfer (W)                     140.557459
+  Total Heat Transfer (W)                        8051.445612
+  Convective Resistance (K/W)                        0.00112
+  Radiative Resistance (K/W)                        0.063047
+  Equivalent Resistance (K/W)                       0.001101
+  Internal Surface Area (m²)                      127.077423
+  Reynolds Number (Re_fluid)                    211849.78334
+  velocity (m/s)                                    1.080788
+  Nusselt Number (self.Nu_fluid)                  611.002334
+  Heat Transfer Coefficient (self.h_fluid)       4982.865678
   Internal Convective Resistance (K/W)              0.000002
-  Internal Wall Temperature (°C)                   69.987287
-  External Wall Temperature (°C)                   69.982454
-  Insulation Temperature (°C)                      28.868999
+  Internal Wall Temperature (°C)                   69.987285
+  External Wall Temperature (°C)                   69.982451
+  Insulation Temperature (°C)                      28.861788
   Conductive Resistance of Bare Tube (K/W)          0.000001
 
 Le calcul retourne :
@@ -148,10 +148,10 @@ Paramètres à personnaliser
      - Effet mesuré (eau 70 °C, DN 80, 500 m, ``Tamb`` = 20 °C)
    * - ``insulation_thickness``
      - 0,02 / 0,04 / 0,08 m
-     - 11 974,5 / 8 050,0 / 5 486,7 W ; surface à 34,6 / 28,9 / 25,0 °C
+     - 11 978,0 / 8 051,4 / 5 487,2 W ; surface à 34,6 / 28,9 / 25,0 °C
    * - ``insulation``
      - ``'aucun isolant'`` (épaisseur 0)
-     - 40 726,5 W, surface à 69,9 °C : le tuyau nu perd 5 fois plus
+     - 40 774,5 W, surface à 69,9 °C : le tuyau nu perd 5 fois plus
    * - ``insulation``
      - nom de la table ci-dessous
      - fixe la conductivité ; un nom inconnu lève ``ValueError``
@@ -185,10 +185,10 @@ Sortie réelle :
 
 .. code-block:: text
 
-    0.02 laine minérale 11974.5 34.57
-    0.04 laine minérale 8050.0 28.87
-    0.08 laine minérale 5486.7 25.04
-    0.0 aucun isolant 40726.5 69.91
+    0.02 laine minérale 11978.0 34.56
+    0.04 laine minérale 8051.4 28.86
+    0.08 laine minérale 5487.2 25.03
+    0.0 aucun isolant 40774.5 69.91
 
 Doubler l'isolant de 4 à 8 cm retire 32 % de la perte ; l'isolation d'une ligne de
 500 m évite 32,7 kW de perte par rapport au tuyau nu (à 2 cm : 28,8 kW évités).

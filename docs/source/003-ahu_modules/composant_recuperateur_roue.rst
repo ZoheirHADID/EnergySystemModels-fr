@@ -90,7 +90,7 @@ Sortie réelle :
 
 .. code-block:: text
 
-   13.22 6.22 15.425817241376377
+   13.22 6.22 15.458928491498146
 
 Paramètres à personnaliser
 --------------------------
@@ -145,7 +145,7 @@ Sortie réelle :
 
 .. code-block:: text
 
-   9.57 5.381 12.374 84.686
+   9.57 5.381 12.401 84.866
 
 .. admonition:: Validation : méthode de référence (pas encore d'exemple publié rejoué)
    :class: validation

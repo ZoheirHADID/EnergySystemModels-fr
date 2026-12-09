@@ -481,33 +481,32 @@ Sortie réelle :
 .. code-block:: text
 
    port d'air à l'entrée de la batterie :
-     F     : 1.0526 kg/s d'air humide
-     F_dry : 1.048 kg/s d'air sec
+     F     : 1.0548 kg/s d'air humide
+     F_dry : 1.0503 kg/s d'air sec
      P     : 101325 Pa
      h     : 15.859 kJ/kg d'air sec
      w     : 4.314 g/kg d'air sec
      T     : 5.0 °C
      RH    : 80.0 %
-
                         HeatingCoil
    ID                         2.000
    Outlet.T (C)              20.000
    Outlet.RH (%)             29.800
-   Outlet.F (kg/s)            1.053
-   Outlet.F_dry (kg/s)        1.048
+   Outlet.F (kg/s)            1.055
+   Outlet.F_dry (kg/s)        1.050
    Outlet.P (Pa)         101325.000
    Outlet.P/10^5 (bar)        1.000
    Outlet.h (kJ/kg)          31.100
    Outlet.w (g/kgdry)         4.314
    Outlet.Pv_sat (Pa)      2338.800
-   Q_th (kW)                 15.900
+   Q_th (kW)                 16.000
 
 Le chauffage est **sensible** : ``w`` ne bouge pas (4,314 g/kg avant comme après),
 l'humidité relative tombe de 80 à 29,8 % parce que l'air chaud peut contenir plus
-de vapeur, et la puissance vaut 15,9 kW — soit le débit d'air sec multiplié par
+de vapeur, et la puissance vaut 16,0 kW — soit le débit d'air sec multiplié par
 l'écart d'enthalpie. Le ``df`` arrondit l'enthalpie de sortie à 31,1 ; le port
 porte 31,070 kJ/kg (voir la variante ci-dessous), d'où
-1,048 × (31,070 − 15,859) = 15,94 kW.
+1,050 × (31,070 − 15,859) = 15,98 kW.
 
 ----
 
@@ -569,12 +568,12 @@ Sortie réelle :
 
 .. code-block:: text
 
-   To_target = 20.0 °C -> h sortie = 31.070 kJ/kg, w = 4.314 g/kg, RH = 29.8 %, Q_th = 15.94 kW
-   To_target = 24.0 °C -> h sortie = 35.126 kJ/kg, w = 4.314 g/kg, RH = 23.4 %, Q_th = 20.19 kW
-   To_target = 28.0 °C -> h sortie = 39.182 kJ/kg, w = 4.314 g/kg, RH = 18.4 %, Q_th = 24.44 kW
+   To_target = 20.0 °C -> h sortie = 31.070 kJ/kg, w = 4.314 g/kg, RH = 29.8 %, Q_th = 15.98 kW
+   To_target = 24.0 °C -> h sortie = 35.126 kJ/kg, w = 4.314 g/kg, RH = 23.4 %, Q_th = 20.24 kW
+   To_target = 28.0 °C -> h sortie = 39.182 kJ/kg, w = 4.314 g/kg, RH = 18.4 %, Q_th = 24.50 kW
 
-Chaque tranche de 4 °C coûte 4,25 kW de plus : l'enthalpie de sortie monte de
-4,056 kJ/kg d'air sec par palier, multipliée par les 1,048 kg/s d'air sec. Le
+Chaque tranche de 4 °C coûte 4,26 kW de plus : l'enthalpie de sortie monte de
+4,056 kJ/kg d'air sec par palier, multipliée par les 1,050 kg/s d'air sec. Le
 lien est linéaire parce que le chauffage est sensible (``w`` constant) — dès
 qu'une batterie froide condense, ce n'est plus vrai.
 

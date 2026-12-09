@@ -94,7 +94,7 @@ Sortie réelle :
 
 .. code-block:: text
 
-   -5.0 1.979 -0.099 3.644504818131823
+   -5.0 1.979 -0.099 3.6523276847401136
 
 Paramètres à personnaliser
 --------------------------
@@ -149,7 +149,7 @@ Sortie réelle :
 
 .. code-block:: text
 
-   22.0 7.392 40.922 1.6502
+   22.0 7.392 40.922 1.6537
 
 .. _validation_freshair_ashrae_ex2:
 
@@ -186,7 +186,7 @@ Sortie réelle :
 
    W1_g/kg    4.364   (publié 4.38)
    h1_kJ/kg   12.94   (publié 13.0)
-   F_dry_kg/s 12.71   (publié 12.74)
+   F_dry_kg/s 12.74   (publié 12.74)
 
 **Pourquoi −0,4 %.** Les valeurs publiées sont lues sur le diagramme
 psychrométrique (W au centième de g/kg, v au millième de m³/kg) ; le modèle
@@ -220,7 +220,7 @@ de l'objet : un débit donné aux conditions normales doit être converti avant.
         - −0,06
       * - F_dry_kg/s
         - 12,74
-        - 12.71
+        - 12.74
         - −0,2 %
 
    **Conclusion.** État d'entrée et débit d'air sec validés à la précision de

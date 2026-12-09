@@ -1379,6 +1379,8 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 
 ## 2026-12-09 — `Air_rho_hum` : constantes des gaz non sourcées (Ra = 287,66, Rv = 461), volume massique +0,22 %
 
+**CORRIGÉ** (lib 52a74ab0, 09/12/2026) : éq. (28) d'ASHRAE 2021 par défaut (287,042 / 461,523) ; ancien calcul par `constantes_gaz="historique"`. Doc rejouée le même jour : 12 pages, sorties rafraîchies, v = 0,8962 pour 0,896.
+
 - **Fichier.** `src/AHU/air_humide/air_humide.py`, `Air_rho_hum` l. 448-449.
 - **Source relue.** ASHRAE Fundamentals 2021 SI, ch. 1, éq. (28) p. 1.10 : v = 0,287 042 (t + 273,15)(1 + 1,607 858 W)/p, soit R_da = 287,042 J/kg·K et R_w = R_da × 1,607 858 = 461,52.
 - **Mesure (exécutée).** Example 1 p. 1.12 (40 °C sec, 20 °C humide) : volume massique tiré de `FreshAir` + `AirSensor` (débit volumique / débit d'air sec) 0,8982 m³/kg ; éq. (28) avec W du modèle 0,8962 ; publié 0,896 ; CoolProp `Vda` 0,8961. Écart +0,22 % = 287,66 / 287,042.

@@ -143,17 +143,17 @@ Sortie réelle (air neuf 5 °C / 80 % HR, 3000 m³/h) :
    ID                         2.000
    Outlet.T (C)              20.000
    Outlet.RH (%)             29.800
-   Outlet.F (kg/s)            1.053
-   Outlet.F_dry (kg/s)        1.048
+   Outlet.F (kg/s)            1.055
+   Outlet.F_dry (kg/s)        1.050
    Outlet.P (Pa)         101325.000
    Outlet.P/10^5 (bar)        1.000
    Outlet.h (kJ/kg)          31.100
    Outlet.w (g/kgdry)         4.314
    Outlet.Pv_sat (Pa)      2338.800
-   Q_th (kW)                 15.900
+   Q_th (kW)                 16.000
 
 L'humidité absolue reste à 4,314 g/kg (chauffage sensible) ; la HR chute de 80 %
-à 29,8 % et la batterie fournit 15,9 kW.
+à 29,8 % et la batterie fournit 16,0 kW.
 
 Batterie chaude à eau (NUT-ε) — ``HeatingCoilNUT``
 --------------------------------------------------
@@ -267,15 +267,15 @@ Sortie réelle (air 5 °C / 90 % HR, 5000 m³/h ; eau 80 °C, 1 m³/h ; S=10, U=
 
                         HeatingCoilNUT
    ID                            2.000
-   Outlet.T (C)                 17.400
-   Outlet.RH (%)                39.600
-   Outlet.F (kg/s)               1.754
-   Outlet.F_dry (kg/s)           1.745
+   Outlet.T (C)                 17.300
+   Outlet.RH (%)                39.700
+   Outlet.F (kg/s)               1.757
+   Outlet.F_dry (kg/s)           1.749
    Outlet.P (Pa)            101325.000
    Outlet.P/10^5 (bar)           1.000
-   Outlet.h (kJ/kg)             29.800
+   Outlet.h (kJ/kg)             29.700
    Outlet.w (g/kgdry)            4.858
-   Outlet.Pv_sat (Pa)         1982.600
+   Outlet.Pv_sat (Pa)         1980.100
    Q_th (kW)                    21.700
    NUT (-)                       0.980
    Effectiveness (-)             0.570
@@ -384,17 +384,17 @@ Sortie réelle :
                         CoolingCoil
    Outlet.T (C)              11.200
    Outlet.RH (%)             96.500
-   Outlet.F (kg/s)            1.586
-   Outlet.F_dry (kg/s)        1.573
+   Outlet.F (kg/s)            1.589
+   Outlet.F_dry (kg/s)        1.577
    Outlet.P (Pa)         101325.000
    Outlet.h (kJ/kg)          31.500
    Outlet.w (g/kgdry)         8.000
-   Q_th (kW)                -62.500
+   Q_th (kW)                -62.600
    Eff                        0.818
    FB                         0.182
 
 L'humidité passe de 16,0 à 8,0 g/kg (déshumidification), l'air ressort à 11,2 °C
-proche de la saturation (96,5 % HR) ; la batterie extrait 62,5 kW pour une
+proche de la saturation (96,5 % HR) ; la batterie extrait 62,6 kW pour une
 efficacité de 0,818 (facteur de bypass 0,182).
 
 Batterie froide sensible (consigne T) — ``CoolingCoil_Tc``
@@ -445,14 +445,14 @@ Sortie réelle :
                         CoolingCoil_Tc
    Outlet.T (C)                 18.000
    Outlet.RH (%)               123.400
-   Outlet.F (kg/s)               1.599
-   Outlet.F_dry (kg/s)           1.573
+   Outlet.F (kg/s)               1.602
+   Outlet.F_dry (kg/s)           1.577
    Outlet.P (Pa)            101325.000
    Outlet.h (kJ/kg)             58.800
    Outlet.w (g/kgdry)           16.042
    Q_th (kW)                   -19.600
-   Eff                           0.478
-   FB                            0.522
+   Eff                           0.522
+   FB                            0.478
 
 Batterie sensible à ``w`` constant — ``CoolingCoil_Sensible``
 -------------------------------------------------------------
@@ -494,12 +494,12 @@ Sortie réelle :
 
 .. code-block:: text
 
-   self.F_dry= 1.5732946116359037 self.Inlet.P= 101325 self.F= 1.598533403795767
+   self.F_dry= 1.576600018107948 self.Inlet.P= 101325 self.F= 1.601891835598436
                        CoolingCoil_Sensible
    T_in (C)                          30.000
    To_target (C)                     24.000
-   Outlet.F (kg/s)                    1.599
-   F_dry (kg/s)                       1.573
+   Outlet.F (kg/s)                    1.602
+   F_dry (kg/s)                       1.577
    Outlet.P (Pa)                 101325.000
    ho (kJ/kg)                        65.000
    Outlet.w (g/kgdry)                16.042
@@ -581,16 +581,16 @@ Sortie réelle :
                         CoolingCoil_Expert
    Outlet.T (C)                     12.300
    Outlet.RH (%)                    90.000
-   Outlet.F (kg/s)                   1.586
-   Outlet.F_dry (kg/s)               1.573
+   Outlet.F (kg/s)                   1.589
+   Outlet.F_dry (kg/s)               1.577
    Outlet.P (Pa)                101325.000
    Outlet.h (kJ/kg)                 32.600
    Outlet.w (g/kgdry)                8.000
-   Q_th (kW)                       -60.800
+   Q_th (kW)                       -60.900
    Eff                               0.818
    FB                                0.182
 
-L'air sort à 8 g/kg et 90 % HR, soit 12,3 °C, pour 60,8 kW extraits — à 2 kW
+L'air sort à 8 g/kg et 90 % HR, soit 12,3 °C, pour 60,9 kW extraits — à 2 kW
 près la puissance de ``CoolingCoil`` sur le même air. ``Eff`` est rapportée à
 la teneur en eau : ``(w_in − w_out)/(w_in − w_sat)``.
 
@@ -624,8 +624,8 @@ Sortie réelle :
                         CoolingCoil_Expert
    Outlet.T (C)                     18.000
    Outlet.RH (%)                    41.100
-   Outlet.F (kg/s)                   1.609
-   Outlet.F_dry (kg/s)               1.600
+   Outlet.F (kg/s)                   1.612
+   Outlet.F_dry (kg/s)               1.604
    Outlet.P (Pa)                101325.000
    Outlet.h (kJ/kg)                 31.400
    Outlet.w (g/kgdry)                5.257
@@ -721,13 +721,13 @@ Sortie réelle :
 .. code-block:: text
 
    T_sat   T sortie   HR sortie   Q_th (kW)   Eff
-       5       11.2        96.8       -62.6   0.756
-       7       11.2        96.5       -62.5   0.818
-       9       11.1        97.5       -62.7   0.902
+       5       11.2        96.8       -62.7   0.756
+       7       11.2        96.5       -62.6   0.818
+       9       11.1        97.5       -62.9   0.902
       11       30.0        60.0         0.0   0.000
 
 Ce qui fixe l'air soufflé, c'est ``w_target`` : de 5 à 9 °C, la sortie reste à
-11,2 °C et la puissance à 62,5 kW environ. ``T_sat`` ne change que
+11,2 °C et la puissance à 62,6 kW environ. ``T_sat`` ne change que
 l'**efficacité** demandée à la batterie — plus elle est chaude, moins elle peut
 laisser passer d'air non traité (0,76 à 0,90). À 11 °C, l'air saturé au contact
 de la batterie contient déjà plus de 8 g/kg : la consigne est hors d'atteinte,

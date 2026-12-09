@@ -129,7 +129,7 @@ Sortie réelle :
 
    hiver
    condensation
-   13.22 66.89734277373128 47.39700554449382
+   13.22 67.04093676388445 47.39796950262319
 
 Paramètres à personnaliser
 --------------------------
@@ -160,7 +160,7 @@ Variante : efficacité abaissée à 60 %
 -------------------------------------
 
 Moins d'efficacité, moins de récupération : l'air neuf sort à 9,57 degres C au
-lieu de 16,6 degres C, l'air extrait à 8,84 degres C, et le transfert tombe à 53,5 kW.
+lieu de 16,6 degres C, l'air extrait à 8,84 degres C, et le transfert tombe à 53,6 kW.
 Le plafond ``T_target`` ne joue pas ici : l'efficacité demandée est déjà
 plus faible que celle qu'il imposerait.
 
@@ -188,7 +188,7 @@ Sortie réelle :
 
    hiver
    condensation
-   9.57 8.84 60 53.519
+   9.57 8.84 60 53.631
 
 .. _validation_heatplate_ashrae_ex5:
 
