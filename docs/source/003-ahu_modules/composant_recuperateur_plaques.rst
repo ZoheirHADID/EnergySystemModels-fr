@@ -251,8 +251,9 @@ le modèle travaille en enthalpies d'air humide (c_p ≈ 1,006 plus la vapeur) :
 148,6 kW côté air neuf, puis t4 par le bilan en enthalpie côté air extrait,
 −1,54 °C contre −1,7 au c_p constant.
 
-**Piège.** ``heat_transfer`` est en **kW** (Δh en kJ/kg × kg/s d'air sec), même
-si le commentaire du code annonce des W.
+**Piège.** ``heat_transfer`` est en **kW** (Δh en kJ/kg × kg/s d'air sec) ;
+avant la version 3e760e1e de la bibliothèque, le commentaire du code annonçait
+des W.
 
 .. admonition:: Validation : ASHRAE HVAC S&E 2024 SI, ch. 26, Ex. 5 p. 26.33-26.34, relu
    :class: validation

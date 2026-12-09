@@ -1386,7 +1386,7 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **À faire (lib).** Prendre R_da = 287,042 et R_w = 461,524 (ou déléguer à CoolProp), avec `cite()` ; ancien calcul en option si des scènes en dépendent.
 - **Statut.** ouvert, transmis à la loop lib.
 
-## 2026-12-09 — `Heat_plate_exchanger.heat_transfer` annoncé en W, calculé en kW
+## 2026-12-09 — `Heat_plate_exchanger.heat_transfer` annoncé en W, calculé en kW — ✅ CORRIGÉ (lib 3e760e1e, 09/12/2026 : commentaire en kW, valeurs inchangées)
 
 - **Fichier.** `src/AHU/HeatRecovery/Heat_plate_exchanger.py` l. 49 (`# Transfert de chaleur (W)`), calcul l. 78 et 117 : `(Outlet1.h - Inlet1.h) * Inlet1.F_dry`, en kJ/kg × kg/s, donc en **kW**.
 - **Preuve (exécutée).** ASHRAE HVAC S&E 2024, ch. 26, Example 5 p. 26.33-26.34 : 148 kW publiés, `heat_transfer` = 148,6.
