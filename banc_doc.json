@@ -226,9 +226,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/condenseur_evaporateur.rst": {
-   "blocs": 8,
-   "empreinte": "e8308479ab689862",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 9,
+   "empreinte": "deb6be94f383d25a",
+   "mesure": "2026-12-09T03:55",
    "figures": [
     "../images/schema_condenser.svg",
     "../images/schema_evaporator.svg"

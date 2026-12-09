@@ -614,6 +614,101 @@ Sortie réelle :
   liquide ou un diphasique, pas une vapeur déjà surchauffée.
 * **Q_evap est en W** sur l'objet ; ``df`` l'affiche en kW.
 
+.. _validation_condenseur_evaporateur:
+
+Validation chiffrée : condenseur et évaporateur, Moran et al., Example 8.5
+--------------------------------------------------------------------------
+
+**Résultat.** Sur le cycle idéal de Moran, le condenseur et l'évaporateur
+rendent les puissances publiées à +0,7 % près.
+
+**Source** (relue) : M. J. Moran *et al.*, *Introduction to Thermal Systems
+Engineering*, Wiley, 2003, **Example 8.5, p. 211-213** : R-134a, 0,08 kg/s,
+vapeur saturée à 0 °C en sortie d'évaporateur, liquide saturé à 26 °C en sortie
+de condenseur, compression isentropique. Le même exemple valide le cycle
+complet dans :ref:`la page du groupe froid <chiller>`.
+
+**Montage.** Chaque échangeur est alimenté par une ``Source`` qui reproduit son
+état d'entrée publié : vapeur au refoulement isentropique (6,85 bar) pour le
+condenseur, liquide saturé à 26 °C pour l'évaporateur (détente isenthalpe).
+
+.. code-block:: python
+
+    import contextlib, io
+    from CoolProp.CoolProp import PropsSI
+    from ThermodynamicCycles.Source import Source
+    from ThermodynamicCycles.Condenser import Condenser
+    from ThermodynamicCycles.Evaporator import Evaporator
+    from ThermodynamicCycles.Connect import Fluid_connect
+
+    # Moran et al. (2003), Example 8.5 p. 211-213 : R-134a, 0,08 kg/s,
+    # évaporation à 0 °C (vapeur saturée en sortie), condensation à 26 °C (liquide saturé).
+    # Publié : h1 = 247,23 ; h2s = 264,7 ; h3 = h4 = 85,75 kJ/kg.
+    F, fl = 0.08, "R134a"
+    P_cond = PropsSI("P", "T", 299.15, "Q", 0, fl)
+    s1 = PropsSI("S", "T", 273.15, "Q", 1, fl)
+    T2s = PropsSI("T", "P", P_cond, "S", s1, fl)       # refoulement isentropique
+
+    def source(T_degC, P_bar):
+        s = Source.Object()
+        s.fluid, s.Ti_degC, s.Pi_bar, s.F = fl, T_degC, P_bar, F
+        with contextlib.redirect_stdout(io.StringIO()):
+            s.calculate()
+        return s
+
+    COND = Condenser.Object()
+    Fluid_connect(COND.Inlet, source(T2s - 273.15, P_cond / 1e5).Outlet)
+    COND.subcooling = 0                               # liquide saturé en sortie
+    COND.calculate()
+
+    EVAP = Evaporator.Object()
+    Fluid_connect(EVAP.Inlet, source(25.999, P_cond / 1e5 + 0.01).Outlet)  # liquide à 26 °C
+    EVAP.Ti_degC = 0
+    EVAP.surchauff = 0                                # vapeur saturée en sortie
+    EVAP.calculate()
+
+    print(f"Condenseur  : {COND.Q_cond / 1e3:.3f} kW (publié 0,08 x (264,7 - 85,75) = 14.316)")
+    print(f"Évaporateur : {EVAP.Q_evap / 1e3:.3f} kW (publié 0,08 x (247,23 - 85,75) = 12.918)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    Condenseur  : 14.419 kW (publié 0,08 x (264,7 - 85,75) = 14.316)
+    Évaporateur : 13.011 kW (publié 0,08 x (247,23 - 85,75) = 12.918)
+
+**Pourquoi +0,7 %.** Les tables du livre (Table T-6) et CoolProp ne donnent pas
+la même différence d'enthalpie : 162,6 kJ/kg à l'évaporateur avec CoolProp
+contre 161,5 dans la table. L'écart est le même sur les deux échangeurs.
+
+**Consigne.** ``subcooling = 0`` et ``surchauff = 0`` pour retrouver un cycle de
+manuel ; les défauts (0 et 2 K) ne sont pas ceux des exemples publiés.
+
+.. admonition:: Validation : Moran et al. 2003, Example 8.5 p. 211-213, relu
+   :class: validation
+
+   **Source** : Moran et al., *Introduction to Thermal Systems Engineering*, 2003.
+   **Montage** : R-134a, 0,08 kg/s, évaporation 0 °C, condensation 26 °C.
+
+   .. list-table::
+      :header-rows: 1
+
+      * - Échangeur (kW)
+        - Publié
+        - Modèle
+        - Écart
+      * - Condenseur
+        - 14.316
+        - 14.419
+        - +0,7 %
+      * - Évaporateur
+        - 12.918
+        - 13.011
+        - +0,7 %
+
+   **Conclusion.** Validé à +0,7 % ; l'écart vient des tables de propriétés
+   (détail : :ref:`validation_condenseur_evaporateur`).
+
 .. _evaporative_cooler:
 
 EvaporativeCooler (Refroidisseur évaporatif)
@@ -927,7 +1022,7 @@ Le DataFrame ``df`` fournit ``Tp_degC``, ``Ts_degC``, ``A_T_m2``, ``delta_f_mm``
 ``rho_f_kgm3``, ``Frost_kg``, ``m_f_mgs``, ``m_delta_mgs``, ``m_rho_mgs``,
 ``Mu``, ``Kff_W_mK``, ``Q_fin_W``.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Hadid 2012 (thèse), relue, non rejouée ici
    :class: validation
 
    **Hadid (2012), thèse détenue et lue.** Deux validations y sont publiées :
@@ -943,4 +1038,7 @@ Le DataFrame ``df`` fournit ``Tp_degC``, ``Ts_degC``, ``A_T_m2``, ``delta_f_mm``
    Source : **Z. Hadid, *Gazéification du GNL par cycle de Brayton associé à une
    boucle caloportrice et une pompe à chaleur*, thèse de doctorat, MINES
    ParisTech, 2012** (HAL tel-01674498), ch.2 §5.2.4 p.86-87 et Tableau 2.2.
+
+   **Conclusion.** Écarts publiés par la thèse (±8 à ±15 %) ; aucun essai n'est
+   rejoué sur cette page, le modèle n'est donc pas re-mesuré ici.
 

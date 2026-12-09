@@ -2319,3 +2319,10 @@ expliqués dans la page.
 - **Fait.** Encadré « l'exemple publié » (Çengel & Boles, non détenu) remplacé par Moran et al. 2003, Example 7.12 relu : R22 3,5 → 14 bar, 0,07 kg/s, η_is 0,8058 imposé ; puissance 3,109 kW pour 3,11, refoulement 74,6 °C pour 75, Δh isentropique 35,79 pour 35,83 kJ/kg. Piège `Tdischarge_target` (80 °C par défaut) nommé.
 - **Banc.** Cran 5. **Build.** 0 warning.
 - **Suivant.** `condenseur_evaporateur`.
+
+## 2026-12-09 (nuit, 42) — F8 chapitre 002 : condenseur et évaporateur
+
+- **Unité.** `002-thermodynamic_cycles/condenseur_evaporateur.rst`.
+- **Fait.** Section « Validation chiffrée » ajoutée : Moran 2003 Ex. 8.5 relu, chaque échangeur alimenté par son état d'entrée publié ; condenseur 14,419 kW pour 14,316, évaporateur 13,011 pour 12,918 (+0,7 %, tables T-6 contre CoolProp). Encadré givrage Hadid 2012 retitré « non rejouée ici », conclusion ajoutée.
+- **Banc.** Cran 5. **Build.** 0 warning.
+- **Suivant.** `dessalement_evaporation` ; puis ajouter `idelchik_supply_header_zeta_table` (VB13, lib f5b00b5d) à `collecteur_distributeur`.
