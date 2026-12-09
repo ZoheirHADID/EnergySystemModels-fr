@@ -470,12 +470,81 @@ Méthodes FlueGasPort
      - Chaleur récupérable par condensation
      - (kW/(Nm3/h), kg/(Nm3/h))
 
-.. admonition:: Validation : l'exemple publié
+.. _validation_ng_boiler_normes:
+
+Validation chiffrée : pertes par rayonnement, EN 12953-11 et EN 12952-15
+------------------------------------------------------------------------
+
+**Résultat.** Validation **partielle** : la perte par rayonnement et convection
+suit exactement la loi des deux normes. Le bilan complet n'est confronté à aucun
+exemple publié : les deux normes n'en donnent pas.
+
+**Sources** (relues) : NF EN 12953-11:2003, **éq. (8.5-4), p. 20** (tubes de
+fumées, Q_RC = 0,0072 Q_E^0,6) ; NF EN 12952-15:2003, **éq. (8.3-42), p. 40**
+(tubes d'eau, Q_RC = 0,0113 Q_N^0,7). Q en MW, C pour le fioul et le gaz naturel.
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Combustion.NG_Boiler_Efficiency_EN1295X import NG_Boiler_Efficiency
+
+    # Pertes par rayonnement et convection des normes :
+    # NF EN 12953-11:2003 éq. (8.5-4) p. 20 (tubes de fumées) : Q_RC = 0,0072 Q_E^0,6
+    # NF EN 12952-15:2003 éq. (8.3-42) p. 40 (tubes d'eau)   : Q_RC = 0,0113 Q_N^0,7
+    # Q en MW ; C pour le fioul et le gaz naturel.
+    gas = {'CH4': 0.9489, 'C2H6': 0.01235, 'C3H8': 0.00935, 'n-C4H10': 0.00614,
+           'i-C5H12': 0.00162, 'n-C6H14': 0.00056, 'N2': 0.00839, 'CO2': 0.01269}
+    NORME = {'fire_tube': (0.0072, 0.6), 'water_tube': (0.0113, 0.7)}
+
+    for type_, (C, n) in NORME.items():
+        for Q_MW in (2.0, 22.0):
+            b = NG_Boiler_Efficiency(gas_composition=gas, ng_flow_Nm3h=2000,
+                                     flue_gas_temperature_C=180, O2_measured=0.035,
+                                     boiler_type=type_, design_useful_heat_kW=Q_MW * 1000)
+            b.calculate()
+            print(f"{type_}_{Q_MW:.0f}MW : Q_RC = {b.radiation_loss:.2f} kW "
+                  f"(norme {C * Q_MW ** n * 1000:.2f})")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    fire_tube_2MW : Q_RC = 10.91 kW (norme 10.91)
+    fire_tube_22MW : Q_RC = 46.00 kW (norme 46.00)
+    water_tube_2MW : Q_RC = 18.36 kW (norme 18.36)
+    water_tube_22MW : Q_RC = 98.35 kW (norme 98.35)
+
+**Consigne.** Renseigner ``design_useful_heat_kW`` avec la puissance **nominale**
+(tubes de fumées) ou **utile maximale** (tubes d'eau), pas la charge du moment :
+la perte par rayonnement en dépend directement.
+
+**Pourquoi c'est un écart déclaré.** Les normes définissent Q_E et Q_N
+différemment ; la classe prend une seule entrée pour les deux.
+
+.. admonition:: Validation : NF EN 12953-11 éq. 8.5-4 p. 20 et NF EN 12952-15 éq. 8.3-42 p. 40, relues
    :class: validation
 
-   **EN 12952-15 / EN 12953-11, méthode indirecte** : rendement par les pertes (fumées, imbrûlés, rayonnement, condensation).
+   **Montage** : ``NG_Boiler_Efficiency``, chaudières de 2 et 22 MW, deux types.
 
-   Source : **EN 12952-15 et EN 12953-11**.
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Publié (loi de la norme)
+        - Modèle
+        - Écart
+      * - fire_tube_22MW
+        - 46,00 kW
+        - 46.00
+        - 0
+      * - water_tube_22MW
+        - 98,35 kW
+        - 98.35
+        - 0
+
+   **Conclusion.** Pertes par rayonnement validées (détail :
+   :ref:`validation_ng_boiler_normes`). Pertes par les fumées, imbrûlés et
+   condensation : confrontées au seul classeur EN 1295X de 2019, pas à un exemple
+   publié.
 
 .. _chaudiere_scene:
 
@@ -568,4 +637,5 @@ et celle qui publie le plus de grandeurs — **trente-cinq signaux**.
    :class: note
 
    La scène **montre** une chaudière en fonctionnement. La validation porte sur
-   les classeurs EN 1295X et la composition du gaz (encadré ci-dessous).
+   les pertes par rayonnement des normes (:ref:`validation_ng_boiler_normes`) ;
+   le reste du bilan, sur le seul classeur EN 1295X.

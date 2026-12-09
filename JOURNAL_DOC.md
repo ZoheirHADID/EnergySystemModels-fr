@@ -2410,3 +2410,10 @@ expliqués dans la page.
 - **Fait.** Gicquel 2021 ch. 18 p. 496-503 relu. SOFC exécutée avec les entrées du livre (4 g/s H₂, τ 0,48, ε 0,44) : 101,34 kW pour 101,16 kW (Table 18.1 p. 501, +0,18 %) ; l'ancienne ligne comparait à « ≈ 100 kW ». Rendement sur H₂ total : la classe donne 21,12 % (τ·ε), la page affichait 23,04 % issu de 0,48 × 48 ; corrigé. Couplage SOFC + GT et SOEC requalifiés « arithmétique du livre, non calculés ». Ancien encadré retiré. BUGS_LIB : test lib arithmétique.
 - **Banc.** Cran 5. **Build.** 0 warning.
 - **Suivant.** `ng_boiler_efficiency` ; VB13 dans `collecteur_distributeur`.
+
+## 2026-12-09 (nuit, 55) — F8 chapitre 002 : rendement de chaudière gaz
+
+- **Unité.** `002-thermodynamic_cycles/ng_boiler_efficiency.rst`.
+- **Fait.** NF EN 12953-11:2003 éq. (8.5-4) p. 20 et NF EN 12952-15:2003 éq. (8.3-42) p. 40 relues (exposants 0,6 et 0,7 vérifiés sur l'image de l'équation). NG_Boiler_Efficiency exécuté à 2 et 22 MW, deux types : pertes par rayonnement identiques à la loi (46,00 et 98,35 kW à 22 MW). Validation partielle déclarée : les normes ne donnent pas d'exemple chiffré du bilan complet (VA73 côté lib). Ancien encadré sans chiffre retiré ; renvoi « encadré ci-dessous » orphelin redirigé.
+- **Banc.** Cran 5. **Build.** 0 warning.
+- **Suivant.** `ng_heating_value` ; VB13 dans `collecteur_distributeur`.
