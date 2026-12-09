@@ -2593,3 +2593,10 @@ expliqués dans la page.
 - **Fait.** Mérigoux, T.I. BM 4 500 (1999) p. 28-29 relu (q_v 2,78 m³/s, Δp_t 800 Pa, point M à 2 450 tr/min, P = 3 kW lu, 3,15 kW avec 5 %, η 0,73). Encadré générique remplacé, chiffré sur la sortie déjà exécutée de la page : η 0,730 / 0,73, P arbre 3 045 / 3 000 W (+1,5 %), P moteur 3 205 / 3 150 W (+1,7 %) ; écart de convention expliqué (le livre ajoute 5 %, le modèle divise par 0,95). Plus aucun encadré générique dans 005-aeraulic.
 - **Banc.** 5 → 5. **Build.** 0 warning.
 - **Suivant.** `003-ahu_modules` (encadrés génériques), puis vannes après VB6.
+
+## 2026-12-09 (soir, 80) — air humide : ASHRAE 2021 ch. 1 exemple 1 exécuté
+
+- **Unité.** `003-ahu_modules/air_humide.rst` (fonctions psychrométriques).
+- **Fait.** Example 1 p. 1.12 relu (40 °C / 20 °C humide, valeurs lues sur le diagramme). Section exécutée : w 6,40 / 6,5 g/kg, h 56,73 / 56,7 kJ/kg, t_d 7,44 / 7 °C, RH 14,0 / 14 %, v 0,8982 / 0,896 m³/kg air sec, retour T_wb 20,000 °C ; piège v air sec / air humide. Encadré au format ; titre « Voir aussi » en double supprimé.
+- **Banc.** 5 → 5. **Build.** 0 warning.
+- **Suivant.** `composant_air_neuf`, `composant_melange`, `composant_humidificateur` (003-ahu_modules).

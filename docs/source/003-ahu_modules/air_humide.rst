@@ -263,8 +263,52 @@ Validation
    calculer sa condensation **à température connue**
    (``condensate_PT``), pas par un flash enthalpique.
 
-Voir aussi
-----------
+.. _validation_air_humide_ashrae_ex1:
+
+Validation chiffrée : ASHRAE 2021, ch. 1, exemple 1
+---------------------------------------------------
+
+**Résultat.** Air à 40 °C sec et 20 °C humide : les fonctions retrouvent les
+valeurs lues sur le diagramme psychrométrique à la précision de lecture, et
+``Air_T_wb`` revient exactement à 20 °C.
+
+**Source** (relue) : *ASHRAE Handbook — Fundamentals*, 2021 SI, ch. 1
+« Psychrometrics », **Example 1 p. 1.12** (40 °C, 20 °C humide thermodynamique,
+101,325 kPa ; lu sur le diagramme n° 1 : W = 6,5 g/kg, h = 56,7 kJ/kg,
+t_d = 7 °C, φ = 14 %, v = 0,896 m³/kg air sec).
+
+.. code-block:: python
+
+   from AHU.air_humide import air_humide as ah
+
+   # ASHRAE Fundamentals 2021 SI, ch. 1, Example 1 p. 1.12 : air à 40 °C sec,
+   # 20 °C humide (thermodynamique), 101,325 kPa ; valeurs lues sur le diagramme n° 1.
+   w = ah.Air_w(T_db=40, T_wb=20)
+   RH = ah.Air_RH(w=w, T_db=40)
+   print(f"w_g/kg   {w:.2f}   (lu 6.5)")
+   print(f"h_kJ/kg  {ah.Air_h(T_db=40, w=w):.2f}   (lu 56.7)")
+   print(f"T_dp_C   {ah.Air_T_dp(w=w):.2f}   (lu 7)")
+   print(f"RH_%     {RH:.1f}   (lu 14)")
+   print(f"v_m3/kg  {ah.Air_v_dry(T_db=40, w=w):.4f}   (lu 0.896, par kg d'air sec)")
+   print(f"T_wb_C   {ah.Air_T_wb(T_db=40, w=w):.3f}   (retour : 20)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   w_g/kg   6.40   (lu 6.5)
+   h_kJ/kg  56.73   (lu 56.7)
+   T_dp_C   7.44   (lu 7)
+   RH_%     14.0   (lu 14)
+   v_m3/kg  0.8982   (lu 0.896, par kg d'air sec)
+   T_wb_C   20.000   (retour : 20)
+
+**Pourquoi les écarts.** Le livre lit le diagramme (W à 0,1 g/kg près, t_d au
+degré) ; le modèle calcule. L'humidité absolue 6,40 g/kg est sous la lecture
+6,5 : c'est elle qui place la rosée à 7,44 °C au lieu de « 7 ».
+
+**Piège.** ``v`` publié est le volume **par kg d'air sec** : comparez-le à
+``Air_v_dry``, pas à ``Air_v_hum`` (par kg d'air humide).
 
 Voir aussi
 ----------
@@ -274,10 +318,37 @@ Voir aussi
 * :doc:`nomenclature` — symboles et unités
 * :doc:`index` — index des modules AHU
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : ASHRAE Fundamentals 2021 SI, ch. 1, Ex. 1 p. 1.12, relu
    :class: validation
 
-   **ASHRAE Fundamentals 2021, ch.1 : fonctions psychrométriques.** Chaque fonction est comparée à ``HAPropsSI`` et aux équations du chapitre (écart ramené de −0,20 K à 0,013 K sur la température humide).
+   **Montage** : air à 40 °C sec, 20 °C humide, 101,325 kPa ; valeurs du livre
+   lues sur le diagramme n° 1.
 
-   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1, éq. 31, 33 et 35, p.1.10.
+   .. list-table::
+      :header-rows: 1
 
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - w_g/kg
+        - 6,5
+        - 6.40
+        - −0,10
+      * - h_kJ/kg
+        - 56,7
+        - 56.73
+        - +0,03
+      * - RH_%
+        - 14
+        - 14.0
+        - 0
+      * - v_m3/kg
+        - 0,896
+        - 0.8982
+        - +0,2 %
+
+   **Conclusion.** Psychrométrie validée à la précision de lecture du
+   diagramme (détail : :ref:`validation_air_humide_ashrae_ex1`). La température
+   humide (éq. 31 p. 1.10) est aussi recoupée avec ``HAPropsSI`` : 0,013 K au
+   pire.
