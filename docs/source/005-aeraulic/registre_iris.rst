@@ -183,12 +183,31 @@ Pour aller plus loin
 - :doc:`coude_aeraulique`, :doc:`te_aeraulique`, :doc:`perte_pression_lineaire` —
   même raccordement.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Pithoud, cours BTS FED 2 (2019/20), p. 18, abaque IRIS 080, relu
    :class: validation
 
-   **Registre à iris** : le couple débit / perte suit la courbe du constructeur (angle d'ouverture).
+   **Montage** : registre IRIS 080 de STIK Industrie en position 1, Kt = 9,1,
+   deux points lus sur l'abaque Δp_t(q_v).
 
-   Source : **Fiche constructeur** (courbe du registre à iris).
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Publié (lu)
+        - Modèle
+        - Écart
+      * - Δp_t à 70 l/s (Pa)
+        - 60
+        - 59.17
+        - −1,4 %
+      * - Δp_t à 50 l/s (Pa)
+        - 30
+        - 30.19
+        - +0,6 %
+
+   **Conclusion.** Loi Kt validée à la précision de lecture de l'abaque ; le
+   ``Kt`` vaut pour ce registre et cette position seulement (détail
+   ci-dessous). Test : ``test/ThermodynamicCycles/Aeraulic/test_irisdamper_pithoud_2019.py``.
 
 Le cas publié, et pourquoi 9,1 est sourcé
 ------------------------------------------
@@ -237,10 +256,28 @@ la valeur par défaut de ``Kt``.
 
 **Et le modèle, avec ``Kt = 9,1``, redonne-t-il les points ?**
 
+.. code-block:: python
+
+    from ThermodynamicCycles.Aeraulic import IrisDamper
+
+    # Pithoud, cours BTS FED 2 (2019/20), p. 18 : registre IRIS 080 de STIK Industrie,
+    # position 1, abaque Δp_t(q_v) ; Kt = 70/√60 ≈ 50/√30 ≈ 9,1.
+    for qv_l_s, dp_publie in [(70.0, 60.0), (50.0, 30.0)]:
+        iris = IrisDamper()
+        iris.d_hyd = 0.080                  # IRIS 080
+        iris.Kt = 9.1                       # position 1
+        iris.rho_override = 1.2
+        iris.Inlet.F = qv_l_s / 1000 * 1.2  # kg/s
+        iris.calculate()
+        ecart = 100 * (iris.delta_P / dp_publie - 1)
+        print(f"qv {qv_l_s:.0f} l/s : dP {iris.delta_P:.2f} Pa   (lu {dp_publie:.0f})   écart {ecart:+.2f} %")
+
+Sortie réelle :
+
 .. code-block:: text
 
-   qv  70,0 l/s : Δp calculé  59,172 Pa   publié 60,0   écart −1,38 %
-   qv  50,0 l/s : Δp calculé  30,190 Pa   publié 30,0   écart +0,63 %
+   qv 70 l/s : dP 59.17 Pa   (lu 60)   écart -1.38 %
+   qv 50 l/s : dP 30.19 Pa   (lu 30)   écart +0.63 %
 
 **Les écarts changent de signe** d'un point à l'autre. Ce n'est pas une erreur de
 modèle — 9,1 arrondit 9,037 et 9,129, et les deux erreurs ne peuvent pas être

@@ -1379,9 +1379,9 @@
    "recul": null
   },
   "docs/source/005-aeraulic/registre_iris.rst": {
-   "blocs": 3,
-   "empreinte": "5814a882df4fef3f",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 4,
+   "empreinte": "e710ddbff6258221",
+   "mesure": "2026-12-09T16:28",
    "figures": [
     "../images/schema_irisdamper_air.svg"
    ],

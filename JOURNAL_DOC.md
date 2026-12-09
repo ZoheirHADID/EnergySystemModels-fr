@@ -2579,3 +2579,10 @@ expliqués dans la page.
 - **Fait.** La lib (1b3bb857, demande de Zoheir) a remplacé la section « Simulation PS » par des colonnes par scénario sur les lignes de la facture (`Entrée(s)/Résultat/Annuel/Δ Résultat/Δ Annuel/Effet [nom]`). Exemple rejoué : CS Fixe Pointe Δ Annuel [+500 kW] = 16 005 €/an, TOTAL TURPE Δ Résultat 1 359,33 € ; table des colonnes et tableau des sorties réécrits. Grilles remises à jour (254, TURPE 5 BT ≤ 36 kVA 2018-2021 ajouté, lib 32983a0a) ; exemple d'erreur déplacé en 2017.
 - **Banc.** 5 → 5 (recul 2 rattrapé). **Build.** 0 warning.
 - **Suivant.** `registre_iris`, `ventilateur`.
+
+## 2026-12-09 (fin d'après-midi, 78) — registre iris : abaque Pithoud p. 18 exécutée
+
+- **Unité.** `005-aeraulic/registre_iris.rst` (IrisDamper).
+- **Fait.** Page 18 du cours Pithoud relue sur son image (abaque IRIS 080 STIK, position 1, Kt ≈ 70/√60 ≈ 50/√30 ≈ 9,1). Le bloc « Δp calculé » non exécuté est remplacé par un code exécuté (59,17 Pa pour 60, −1,38 % ; 30,19 Pa pour 30, +0,63 %) ; encadré générique (« fiche constructeur, angle d'ouverture ») remplacé par la source exacte au format Publié / Modèle / Écart.
+- **Banc.** 5 → 5. **Build.** 0 warning.
+- **Suivant.** `ventilateur`, puis 003-ahu_modules.
