@@ -587,9 +587,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/sink.rst": {
-   "blocs": 4,
-   "empreinte": "93d0a1cc94907336",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 5,
+   "empreinte": "381789ac9346a3ba",
+   "mesure": "2026-12-09T12:22",
    "figures": [
     "../images/schema_sink.svg"
    ],

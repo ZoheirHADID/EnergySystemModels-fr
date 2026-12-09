@@ -143,19 +143,71 @@ Cas limite refusé : puits non raccordé
     from ThermodynamicCycles.Sink import Sink
 
     SINK = Sink.Object()       # rien n'est raccordé
-    SINK.calculate()           # pas d'exception : un message imprimé
+    SINK.calculate()           # pas d'exception : un message de journal (logging)
     print("résultat vide :", SINK.df.empty)
 
 Sortie réelle :
 
 .. code-block:: text
 
-   Error! please connect the sink to another model or check that:
-   are known
    résultat vide : True
 
-Le refus est un **message imprimé**, pas une exception : un script continue
-avec un ``df`` vide et ``To_degC`` à 0.
+Le refus n'est pas une exception : le puits émet un message d'erreur par
+``logging`` (« Error! please connect the sink… Inlet.fluid, Inlet.F, Inlet.P and
+Inlet.h are known », sur la sortie d'erreur, hors de la sortie ci-dessus) et le
+script continue avec un ``df`` vide et ``To_degC`` à 0. Tester ``SINK.df.empty``
+après ``calculate()``.
+
+.. _validation_sink_moran:
+
+Validation chiffrée : vapeur à 10 bar, Moran Table T-4
+------------------------------------------------------
+
+**Résultat.** À l'enthalpie publiée, le puits rend le volume massique à 0,1 %
+près et la température à 0,3 K près.
+
+**Source** (relue) : M. J. Moran et al., *Introduction to Thermal Systems
+Engineering*, Wiley, 2003, **Table T-4, p. 525**, colonne p = 10,0 bar :
+vapeur saturée (179,91 °C ; 0,1944 m³/kg ; 2 778,1 kJ/kg) et 240 °C
+(0,2275 m³/kg ; 2 920,4 kJ/kg).
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Sink import Sink
+
+    # Moran et al. (2003), Table T-4 p. 525, colonne p = 10,0 bar :
+    #   vapeur saturée : Tsat 179,91 °C, v 0,1944 m3/kg, h 2778,1 kJ/kg
+    #   240 °C         : v 0,2275 m3/kg, h 2920,4 kJ/kg
+    # On donne au puits l'enthalpie publiée ; il doit rendre T et v publiés.
+    for cle, h_kJ, T_pub, v_pub in (("sat", 2778.1, 179.91, 0.1944),
+                                    ("240C", 2920.4, 240.0, 0.2275)):
+        SINK = Sink.Object()
+        SINK.Inlet.fluid = "water"
+        SINK.Inlet.F = 1.0              # kg/s
+        SINK.Inlet.P = 10e5             # Pa
+        SINK.Inlet.h = h_kJ * 1000      # J/kg
+        SINK.calculate()
+        v = SINK.F_m3h / 3600 / SINK.Inlet.F
+        print(f"T_{cle} {SINK.To_degC:.2f}   (publié {T_pub})")
+        print(f"v_{cle} {v:.4f}   (publié {v_pub})")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    T_sat 180.24   (publié 179.91)
+    v_sat 0.1946   (publié 0.1944)
+    T_240C 239.78   (publié 240.0)
+    v_240C 0.2274   (publié 0.2275)
+
+**Pourquoi +0,33 K à saturation.** La table de Moran donne h_g = 2 778,1 kJ/kg ;
+CoolProp (IAPWS-95), qu'emploie le puits, donne 2 777,1. Le kJ/kg d'écart place
+le point publié juste au-dessus du dôme, où 1 kJ/kg vaut 0,37 K (cp ≈ 2,7
+kJ/kg·K). Ce n'est pas une erreur du puits, c'est l'écart entre deux tables.
+
+**Consigne.** Près de la saturation, lire l'état par ``fluid_quality`` et
+``Q``, pas par ``To_degC`` : une enthalpie à 1 kJ/kg près déplace la
+température de plusieurs dixièmes de kelvin.
 
 Pièges
 ------
@@ -203,7 +255,7 @@ Sortie réelle :
 * **Un mélange liquide-vapeur n'a pas de df.** Le titre (0,5) et le débit
   volumique sont bien calculés, mais le calcul final de la masse volumique
   échoue sur la saturation : le message « Error! please connect the sink… »
-  s'imprime alors que le puits **est** raccordé, et ``df`` reste vide. Lisez
+  est journalisé alors que le puits **est** raccordé, et ``df`` reste vide. Lisez
   les attributs (``SINK.Q``, ``SINK.F_m3h``, ``SINK.H``) plutôt que le ``df``.
 * **Le message d'erreur ne dit pas la cause** : fluide inconnu (``"eau"`` au
   lieu de ``"water"``), port non renseigné ou mélange diphasique donnent le
@@ -212,10 +264,32 @@ Sortie réelle :
 Voir aussi : :doc:`fluid_source` pour l'autre extrémité d'une ligne, et
 :doc:`../ports_connexions` pour ``Fluid_connect``.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Moran et al. 2003, Table T-4 p. 525, relu
    :class: validation
 
-   **Bilan de sortie d'un puits** : la pression et l'enthalpie sont celles du port amont ; le contrôle est la conservation de la masse et de l'énergie.
+   **Source** : Moran et al., *Introduction to Thermal Systems Engineering*,
+   2003. **Montage** : eau à 10 bar, 1 kg/s, enthalpie publiée imposée.
 
-   Source : **ThermodynamicCycles.References** (bilan) ; états CoolProp.
+   .. list-table::
+      :header-rows: 1
 
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - v_240C (m³/kg)
+        - 0,2275
+        - 0.2274
+        - −0,04 %
+      * - T_240C (°C)
+        - 240,0
+        - 239.78
+        - −0,22 K
+      * - v_sat (m³/kg)
+        - 0,1944
+        - 0.1946
+        - +0,10 %
+
+   **Conclusion.** État lu par le puits validé ; l'écart en température vient
+   de l'écart de 1 kJ/kg entre la table de Moran et IAPWS-95 (détail :
+   :ref:`validation_sink_moran`).

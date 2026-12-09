@@ -2480,3 +2480,10 @@ expliqués dans la page.
 - **Fait.** L'encadré affirmait un rejeu « chiffre par chiffre » sans aucune valeur publiée dans la page. Valeurs relues (p. 167, 184-185, 188) et section exécutée ajoutée : cristaux 549,1 / 550 lb, P 4,372 / 4,38 psia, extraction 2 étages 0,8908 / 0,891, V1 637,2 / 637,275. Écarts nC4 fA +0,8 % (A arrondi à 1,06 dans le livre, recalculé) et huile y1 +6 % (non établi) écrits.
 - **Banc.** 5 → 5. **Build.** 0 warning.
 - **Suivant.** `sink`, `turbine` ; VB6 dès le push lib.
+
+## 2026-12-09 (midi, 65) — sink : état lu contre Moran T-4 ; refus désormais journalisé
+
+- **Unité.** `002-thermodynamic_cycles/sink.rst`.
+- **Fait.** Encadré générique (« References (bilan) ») remplacé par une validation exécutée : enthalpie publiée de Moran T-4 p. 525 (10 bar, saturé et 240 °C) imposée au puits. v 0,2274 / 0,2275 et 0,1946 / 0,1944 ; T 239,78 / 240,0 °C et 180,24 / 179,91 °C, écart expliqué : h_g Moran 2 778,1 contre IAPWS-95 2 777,1 kJ/kg, soit 0,37 K au bord du dôme. Recul trouvé et réparé : la lib (b4667f4d) passe le message de refus par `logging` (stderr) ; sortie réelle et texte du cas limite mis à jour.
+- **Banc.** 5 → 2 (lib) → 5. **Build.** 0 warning.
+- **Suivant.** `turbine` (encadré Varbanov à vérifier) ; VB6 dès le push lib.
