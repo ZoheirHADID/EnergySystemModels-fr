@@ -742,12 +742,88 @@ Validation (ANSI/AHRI 540-2015, annexe F)
 
      isentropique local et ``regime`` le signale.
 
-.. admonition:: Validation : l'exemple publié
+.. _validation_compresseur:
+
+Validation chiffrée : Moran et al., Example 7.12
+------------------------------------------------
+
+**Résultat.** Au rendement publié, le compresseur retrouve la puissance (3,109 kW
+pour 3,11) et la température de refoulement (74,6 °C pour 75) d'un compresseur
+de R22 résolu dans le livre.
+
+**Source** (relue) : M. J. Moran *et al.*, *Introduction to Thermal Systems
+Engineering*, Wiley, 2003, ch. 7, **Example 7.12** « Evaluating the Isentropic
+Compressor Efficiency » (page non numérotée dans l'exemplaire, PDF p. 236-237).
+R22, 3,5 bar et −5 °C à l'aspiration, 14 bar au refoulement, 0,07 kg/s ;
+η_is = 0,81 par les tables, 80,58 % par le logiciel du livre.
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Source import Source
+    from ThermodynamicCycles.Compressor import Compressor
+    from ThermodynamicCycles.Connect import Fluid_connect
+
+    # Moran et al. (2003), Example 7.12 : R22 comprimé adiabatiquement de 3,5 bar, -5 °C à 14 bar,
+    # 0,07 kg/s. Publié : h1 = 249,75, h2s = 285,58, h2 = 294,17 kJ/kg, T2 = 75 °C,
+    # puissance 3,11 kW, rendement isentropique 0,81 (80,58 % avec le logiciel IT).
+    SOURCE = Source.Object()
+    SOURCE.fluid, SOURCE.Pi_bar, SOURCE.Ti_degC, SOURCE.F = "R22", 3.5, -5, 0.07
+    SOURCE.calculate()
+
+    C = Compressor.Object()
+    Fluid_connect(C.Inlet, SOURCE.Outlet)
+    C.HP_bar = 14
+    C.eta_is = 0.8058                 # le rendement publié, imposé
+    C.Tdischarge_target = 150         # au-dessus de 75 °C : compresseur non refroidi
+    C.calculate()
+
+    h1 = C.Inlet.h / 1e3
+    print(f"Delta h isentropique : {C.df.loc['H3is(kJ/kg)'].iloc[0] - h1:.2f} kJ/kg (publié {285.58 - 249.75:.2f})")
+    print(f"Delta h réel         : {C.Outlet.h / 1e3 - h1:.2f} kJ/kg (publié {294.17 - 249.75:.2f})")
+    print(f"Refoulement          : {C.Outlet.T - 273.15:.1f} °C (publié 75)")
+    print(f"Puissance            : {C.Q_comp / 1e3:.3f} kW (publié 3,11)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    Delta h isentropique : 35.79 kJ/kg (publié 35.83)
+    Delta h réel         : 44.41 kJ/kg (publié 44.42)
+    Refoulement          : 74.6 °C (publié 75)
+    Puissance            : 3.109 kW (publié 3,11)
+
+**Pourquoi les écarts.** Les tables du livre (Table T-14) et CoolProp diffèrent
+de 0,04 kJ/kg sur la compression isentropique ; le refoulement publié (75 °C) est
+une donnée arrondie.
+
+**Piège.** ``Tdischarge_target`` vaut 80 °C par défaut : au-delà, le modèle
+refroidit le compresseur et la chaleur retirée sort du bilan (``Q_losses``).
+Pour un compresseur adiabatique, le relever au-dessus du refoulement attendu.
+
+.. admonition:: Validation : Moran et al. 2003, Example 7.12, relu
    :class: validation
 
-   **Compression adiabatique d'un gaz réel** : CoolProp pour l'état de refoulement, et le rendement isentropique du compresseur centrifuge de Çengel & Boles.
+   **Source** : Moran et al., *Introduction to Thermal Systems Engineering*, 2003.
+   **Montage** : R22, 3,5 → 14 bar, 0,07 kg/s, η_is publié imposé (0,8058).
 
-   Source : **Çengel & Boles, *Thermodynamics: An Engineering Approach*,** ch.7 (compresseurs) ; **Moran & Shapiro 2003**, § 6.11.
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - Puissance (kW)
+        - 3,11
+        - 3,109
+        - −0,03 %
+      * - Refoulement (°C)
+        - 75
+        - 74,6
+        - −0,4 K
+
+   **Conclusion.** Validé (détail : :ref:`validation_compresseur`). L'ancien encadré
+   citait Çengel & Boles, ouvrage non détenu.
 
 .. _compresseur_scene:
 

@@ -2312,3 +2312,10 @@ expliqués dans la page.
 - **Fait.** OxyCombustion : Gicquel 2021 p. 432-434 relu ; travail de séparation 1 334 kJ/kg pour 1 335, rendements nets des quatre cycles de la Table 15.3 à 0,01 point. Température de flamme déclarée non confrontée. Retirés : deux encadrés « Gicquel ch. 8 » sans chiffre (dont un mal formé, `:class:` orphelin) et une note dupliquée en fin de page. Encadré au format ajouté pour Gibbs (WJD 1958, valeurs déjà mesurées sur la page). Renvois « section suivante » corrigés en « précédente ».
 - **Banc.** Cran 5. **Build.** 0 warning.
 - **Suivant.** `compressor`.
+
+## 2026-12-09 (nuit, 41) — F8 chapitre 002 : compresseur
+
+- **Unité.** `002-thermodynamic_cycles/compressor.rst`.
+- **Fait.** Encadré « l'exemple publié » (Çengel & Boles, non détenu) remplacé par Moran et al. 2003, Example 7.12 relu : R22 3,5 → 14 bar, 0,07 kg/s, η_is 0,8058 imposé ; puissance 3,109 kW pour 3,11, refoulement 74,6 °C pour 75, Δh isentropique 35,79 pour 35,83 kJ/kg. Piège `Tdischarge_target` (80 °C par défaut) nommé.
+- **Banc.** Cran 5. **Build.** 0 warning.
+- **Suivant.** `condenseur_evaporateur`.
