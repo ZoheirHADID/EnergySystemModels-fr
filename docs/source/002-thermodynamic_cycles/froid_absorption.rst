@@ -732,15 +732,6 @@ Fonctions bas niveau utilisables directement :
     h_liq = AW.h_liquid(Tb, x)                  # J/kg
     h_vap = AW.h_vapor(Td, y)                   # J/kg
 
-.. admonition:: Validation : l'exemple publié
-   :class: validation
-
-   **Équations ASHRAE de la solution LiBr-H₂O** (enthalpie et équilibre) pour un bilan cohérent ; les cycles sont ceux de Gicquel, chapitre 10.
-
-   Vérifié par ``test/ThermodynamicCycles/AbsorptionChiller/test_AbsorptionChiller.py``.
-
-   Source : **ASHRAE Handbook** (enthalpie de la solution LiBr-H2O) ; **R. Gicquel, *Energy Systems***, ch.10.
-
 Quatre ancres de propriétés, puis un cycle simple effet
 --------------------------------------------------------
 
@@ -872,11 +863,93 @@ absorption se pilote par la **température du générateur** — et pourquoi ell
 décroche quand la source chaude baisse : à 80 °C, le COP perd **15,9 %** par rapport
 à 90 °C.
 
-**Conclusion.** La machine à absorption LiBr-H₂O est validée sur **quatre ancres de
-propriétés** (aller-retour compris), **quatre grandeurs de cycle** au dixième de
-kilowatt, et **quatre invariants physiques** (P_évap < P_cond, titres dans le
-domaine ASHRAE, plage > 1 point, bilan fermé à 10⁻⁶). La sensibilité au générateur
-est monotone sur les trois températures testées, avec un COP qui passe de 0,54 à
-0,74 entre 80 et 100 °C.
+**Ce que ces contrôles valent.** Les ancres ci-dessus sont des contrôles de
+**cohérence** (aller-retour, Carnot, bilan fermé), pas une comparaison à une
+machine publiée. La comparaison publiée est la section suivante.
 
+.. _validation_absorption_ashrae:
 
+Validation chiffrée : ASHRAE Fundamentals 2021, ch. 2, Table 8
+---------------------------------------------------------------
+
+**Résultat.** Validation **partielle** : pressions et titre concentré retrouvés,
+titre dilué +0,91 point, COP non calculé par le cycle.
+
+**Source** (relue) : *ASHRAE Handbook — Fundamentals* 2021 (SI), ch. 2,
+**Tables 7 et 8, p. 2.18** : chiller LiBr-H₂O simple effet de 2 148 kW, simulé
+avec les UA de la Table 7.
+
+.. code-block:: python
+
+    from ThermodynamicCycles.AbsorptionChiller.AbsorptionChiller import Object
+
+    # ASHRAE Handbook-Fundamentals 2021 (SI), ch. 2, Tables 7 et 8 p. 2.18 : chiller LiBr-H2O
+    # simple effet, 2 148 kW. Publié : 0,697 et 10,2 kPa, solution diluée 59,6 %,
+    # concentrée 64,6 %, 0,93 kg/s de vapeur pour 12 kg/s de solution diluée, COP 0,68.
+    m = Object()
+    m.T_evap_degC, m.T_cond_degC = 1.8, 46.2      # vapeur à l'évaporateur, liquide au condenseur
+    m.T_abs_degC, m.T_gen_degC = 40.7, 103.5      # solution diluée (absorbeur), concentrée (générateur)
+    m.Q_evap_W = 2148e3
+    m.calculate()
+
+    print(f"P_evap  = {m.P_evap_kPa:.3f} kPa (publié 0.697)")
+    print(f"P_cond  = {m.P_cond_kPa:.2f} kPa (publié 10.2)")
+    print(f"X_conc  = {m.X_concentrated:.2f} % (publié 64.6)")
+    print(f"X_dil   = {m.X_dilute:.2f} % (publié 59.6)")
+    print(f"débit dilué / vapeur = {m.circulation_ratio:.2f} (publié 12 / 0,93 = 12.90)")
+    print(f"COP     = {m.COP_out:.3f} (publié 0.68 ; ici eta_II x COP réversible)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    P_evap  = 0.696 kPa (publié 0.697)
+    P_cond  = 10.20 kPa (publié 10.2)
+    X_conc  = 64.60 % (publié 64.6)
+    X_dil   = 60.51 % (publié 59.6)
+    débit dilué / vapeur = 15.80 (publié 12 / 0,93 = 12.90)
+    COP     = 0.475 (publié 0.68 ; ici eta_II x COP réversible)
+
+**Pourquoi le titre dilué s'écarte.** La classe tire la pression de CoolProp,
+puis la température de réfrigérant t′ de l'équation d'équilibre inverse, qui
+donne 1,05 °C pour 0,697 kPa au lieu de 1,8 °C ; ASHRAE résout avec la
+corrélation de Hellman et Grossman (1996). Le titre dilué et le rapport de
+circulation en héritent.
+
+**Pourquoi le COP ne se compare pas.** La classe ne calcule pas le COP à partir
+du cycle : elle applique un rendement exergétique imposé (0,46) au COP
+réversible. Il faudrait 0,659 pour retrouver 0,68.
+
+.. admonition:: Validation : ASHRAE Fundamentals 2021, ch. 2 Table 8 p. 2.18, relu
+   :class: validation
+
+   **Source** : *ASHRAE Handbook — Fundamentals* 2021 (SI). **Montage** :
+   ``AbsorptionChiller`` aux quatre températures de la Table 8, 2 148 kW de froid.
+
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - P_cond
+        - 10,2 kPa
+        - 10.20
+        - 0
+      * - X_conc
+        - 64,6 %
+        - 64.60
+        - 0
+      * - X_dil
+        - 59,6 %
+        - 60.51
+        - +0,91 point
+      * - COP
+        - 0,68
+        - 0.475
+        - non calculé par le cycle
+
+   **Conclusion.** Validation partielle (détail :
+   :ref:`validation_absorption_ashrae`). Pressions et titre concentré exacts ;
+   titre dilué et COP déclarés, non corrigés dans la bibliothèque (VA67).

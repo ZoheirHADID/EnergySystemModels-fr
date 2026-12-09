@@ -2382,3 +2382,10 @@ expliqués dans la page.
 - **Fait.** Moran 2003 Table T-4 p. 525 relue : vapeur à 10 bar, 200 °C. Source donne h = 2 828,3 kJ/kg (publié 2 827,9) et v = 0,2060 m³/kg (exact). Ancien encadré (ASHRAE ch. 1 / HAPropsSI, sans chiffre) remplacé ; conversions Nm³/Sm³ déclarées non confrontées.
 - **Banc.** Cran 5. **Build.** 0 warning.
 - **Suivant.** `froid_absorption` (VA67 côté lib) ; VB13 dans `collecteur_distributeur`.
+
+## 2026-12-09 (nuit, 51) — F8 chapitre 002 : froid à absorption
+
+- **Unité.** `002-thermodynamic_cycles/froid_absorption.rst`.
+- **Fait.** ASHRAE Fundamentals 2021 ch. 2 Tables 7-8 p. 2.18 relues (VA67 côté lib). AbsorptionChiller exécuté aux quatre températures publiées : P_evap 0,696 (0,697), P_cond 10,20 (10,2), X concentré 64,60 (64,6), X dilué 60,51 (59,6, +0,91 point), rapport de circulation 15,80 (12,9), COP 0,475 (0,68, η_II imposé : non calculé par le cycle). Section « validation partielle » ajoutée ; la conclusion « validée » des ancres est requalifiée en contrôles de cohérence ; ancien encadré (Gicquel ch. 10, sans chiffre) retiré.
+- **Banc.** Cran 5. **Build.** 0 warning.
+- **Suivant.** `geothermie_solaire` ; VB13 dans `collecteur_distributeur`.
