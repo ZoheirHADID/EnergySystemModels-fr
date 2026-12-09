@@ -2424,3 +2424,10 @@ expliqués dans la page.
 - **Fait.** Dewerdt 1984 (TI A 1 755) exemple p. 6 relu sur l'image : Σ x·Hs 1 047,44, Z 0,99608, PCS 46,9157 MJ/m³. Code exécuté ajouté (la section existante citait les valeurs sans code) : ATG 1983 46,9146 (−0,0024 %), jeu par défaut 46,8217 (−0,20 %). Ancien encadré (ISO 6976 / Hassi R'Mel, non rejoué) retiré.
 - **Banc.** Cran 5. **Build.** 0 warning.
 - **Suivant.** `outils_diagrammes` ; VB13 dans `collecteur_distributeur`.
+
+## 2026-12-09 (nuit, 57) — F8 chapitre 002 : outils d'analyse
+
+- **Unité.** `002-thermodynamic_cycles/outils_diagrammes.rst`.
+- **Fait.** Moran 2003 ch. 6 Ex. 6.1 et 6.2 p. 133-135 relus sur l'image. EER_Analysis : EER_Carnot 9,93 pour 9,9 (−5/22 °C, arrondi 268 K du livre) ; Efficiency_Analysis : η_Carnot 0,4000 pour 0,40. Piège nommé : un ratio > 1 (annonce de 41 % jugée impossible par Moran) est accepté sans alerte → BUGS_LIB. Ancien encadré (diagrammes ASHRAE/CoolProp, non rejoué) retiré.
+- **Banc.** Cran 5. **Build.** 0 warning.
+- **Suivant.** `pertes_cycle` ; VB13 dans `collecteur_distributeur`.

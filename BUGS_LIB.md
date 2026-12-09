@@ -1351,3 +1351,11 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Effet.** Le test laisse croire que la bibliothèque reproduit la cogénération SOFC + GT et le rendement de 23 %.
 - **À faire (lib).** Comparer P_el à 101,16 kW ; supprimer ou requalifier les contrôles arithmétiques ; convertir en test `pytest`.
 - **Statut.** ouvert.
+
+## 2026-12-09 — `Carnot_Cycle_Analysis` : point au-delà de Carnot accepté sans alerte
+
+- **Fichier.** `src/ThermodynamicCycles/Carnot_Cycle_Analysis.py` (`COP_Analysis`, `EER_Analysis`, `Efficiency_Analysis`, `add_machine`).
+- **Constat.** Moran 2003 Ex. 6.1 p. 133-134 : rendement annoncé 0,41 entre 300 et 500 K, η_max 0,40, « the claim cannot be valid ». `Efficiency_Analysis.add_machine(..., eta=0.41)` l'enregistre avec `ratio_carnot = 1,025`, sans avertissement ni exception.
+- **Effet.** Une mesure physiquement impossible (erreur de capteur, d'unité ou de base PCS/PCI) apparaît sur le tracé comme une machine « meilleure que Carnot ».
+- **À faire (lib).** Lever une exception explicite (ou un avertissement nommé) quand le ratio dépasse 1 ; décision à prendre par la loop lib.
+- **Statut.** ouvert.

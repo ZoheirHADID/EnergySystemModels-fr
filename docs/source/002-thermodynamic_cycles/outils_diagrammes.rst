@@ -478,10 +478,72 @@ Sortie réelle :
    des cycles, tri topologique) et se place strictement au-dessus des composants
    et de ``Fluid_connect`` existants.
 
-.. admonition:: Validation : l'exemple publié
+.. _validation_carnot_moran:
+
+Validation chiffrée : limites de Carnot, Moran Ex. 6.1 et 6.2
+-------------------------------------------------------------
+
+**Résultat.** ``EER_Analysis`` rend 9,93 pour β_max = 9,9 publié (Ex. 6.2) ;
+``Efficiency_Analysis`` rend 0,4000 pour η_max = 0,40 (Ex. 6.1).
+
+**Source** (relue) : M. J. Moran *et al.*, *Introduction to Thermal Systems
+Engineering*, 2003, ch. 6, **Ex. 6.1 et 6.2, p. 133-135**.
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Carnot_Cycle_Analysis import EER_Analysis, Efficiency_Analysis
+
+    # Moran et al. (2003), ch. 6 p. 133-135.
+    # Ex. 6.2 : congélateur à -5 °C (268 K), air à 22 °C (295 K), 8 000 kJ/h extraits
+    #           pour 3 200 kJ/h : beta = 2,5 ; beta_max = 9,9.
+    e = EER_Analysis()
+    e.add_machine("Moran Ex 6.2", Tc=-5, Th=22, EER=8000 / 3200)
+    r = e.df.iloc[0]
+    print(f"Ex6.2 : EER = {r['EER']:.2f}  EER_Carnot = {r['EER_carnot']:.2f}  ratio = {r['ratio']:.3f}")
+
+    # Ex. 6.1 : cycle moteur entre 500 K et 300 K, rendement annoncé 0,41 ; eta_max = 0,40.
+    m = Efficiency_Analysis()
+    m.add_machine("Moran Ex 6.1", Tc=300 - 273.15, Th=500 - 273.15, eta=0.41)
+    r = m.df.iloc[0]
+    print(f"Ex6.1 : eta = {r['eta']:.2f}  eta_Carnot = {r['eta_carnot']:.4f}  ratio = {r['ratio_carnot']:.3f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    Ex6.2 : EER = 2.50  EER_Carnot = 9.93  ratio = 0.252
+    Ex6.1 : eta = 0.41  eta_Carnot = 0.4000  ratio = 1.025
+
+**Piège.** Un ratio supérieur à 1 signale une mesure **impossible** : Moran
+conclut que l'annonce de 41 % entre 300 et 500 K « ne peut pas être valide ».
+``add_machine`` l'accepte sans avertissement : vérifier ``ratio_carnot < 1``
+(ou ``ratio < 1``) avant d'exploiter un point.
+
+**Consigne.** Donner les températures en °C : la classe ajoute 273,15. Le livre
+arrondit 268,15 K à 268 K, d'où 9,9 contre 9,93.
+
+.. admonition:: Validation : Moran et al. 2003, Ex. 6.1 et 6.2 p. 133-135, relu
    :class: validation
 
-   **Diagrammes (T-s, h-s, psychrométrique)** : les isovaleurs sont comparées à CoolProp et aux équations ASHRAE ch.1.
+   **Montage** : ``EER_Analysis`` (−5 / 22 °C, β = 2,5) et
+   ``Efficiency_Analysis`` (300 / 500 K, η = 0,41).
 
-   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1 ; **CoolProp**.
+   .. list-table::
+      :header-rows: 1
 
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - Ex6.2
+        - β_max 9,9
+        - 9.93
+        - arrondi du livre
+      * - Ex6.1
+        - η_max 0,40
+        - 0.4000
+        - 0
+
+   **Conclusion.** Limites de Carnot validées (détail :
+   :ref:`validation_carnot_moran`). Curzon-Ahlborn, diagrammes T-s, Merkel et
+   ``FlowsheetSolver`` ne sont pas confrontés ici à une valeur publiée.
