@@ -1407,5 +1407,5 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Fichier.** `src/Facture/coefficients_elec.json` (commit 32983a0a).
 - **Constat (exécuté, annexe `grilles_turpe`).** Pour les 5 versions BT < 36 kVA (CU, CU4, MU4, MUDT, LU) et les 2 cadres, la grille TURPE 5 du 01/08/2020 s'arrête au 31/07/2021 et la suivante commence au 01/08/2022 (TURPE 6) : la première année du TURPE 6 (entré en vigueur le 01/08/2021) manque. Les autres domaines n'ont aucun trou.
 - **Effet.** Toute facture BT ≤ 36 kVA d'août 2021 à juillet 2022 lève `GrilleTURPEIntrouvableError`.
-- **À faire (lib).** Ajouter la grille TURPE 6 BT ≤ 36 kVA du 01/08/2021 (délibération CRE n° 2021-13 du 21 janvier 2021), relue.
+- **À faire (lib).** Ajouter la grille TURPE 6 BT ≤ 36 kVA du 01/08/2021, relue dans la délibération de la CRE qui l'a fixée (référence non relue ici).
 - **Statut.** ouvert, transmis à la loop lib.
