@@ -2670,3 +2670,10 @@ expliqués dans la page.
 - **Fait.** Example 4 p. 1.14 rejoué par la CTA complète réduite au recyclage (29 700 m³/h, 75,76 % repris en volume) : t3 19,63 / 19,5, twb 14,56 / 14,6 — identique au composant de mélange. Piège : `Mix Recycled Air [%]` partage le débit volumique, le mélange pèse 74,2 % d'air repris en air sec (7,27 / 9,80 kg/s). Encadré générique remplacé (tableau + renvois aux validations des maillons).
 - **Banc.** 5 → 5 (contre le HEAD de la lib). **Build.** 0 warning.
 - **Suivant.** `refroidisseur_evaporatif`.
+
+## 2026-12-09 (soir, 91) — refroidisseur évaporatif : ASHRAE HVAC S&E 2008 ch. 40 Fig. 5 exécutée
+
+- **Unité.** `003-ahu_modules/refroidisseur_evaporatif.rst` (EvaporativeCooler).
+- **Fait.** Fig. 5 p. 40.3-40.4 relue (air neuf 39 / 21,1 °C humide → 23 °C sec / 15,8 °C humide, reprise 24 / 17 °C humide). Section exécutée : WBDE 16/22, twb de sortie 15,85 / 15,8. L'exemple principal n'imprimait rien (valeurs en commentaires) : il imprime maintenant les `df` direct et indirect (22,45 °C / 81,9 % / 0,0062 kg/s d'eau ; 22,4 °C / 51,9 %). Encadré générique remplacé par le tableau publié / modèle.
+- **Banc.** 5 → 5 (contre le HEAD de la lib). **Build.** 0 warning.
+- **Suivant.** 003-ahu_modules terminé hors pages en `F_m3h` à rejouer au commit `Air_rho_hum` ; reprendre la feuille de route au premier item ouvert.

@@ -816,9 +816,9 @@
    "recul": null
   },
   "docs/source/003-ahu_modules/refroidisseur_evaporatif.rst": {
-   "blocs": 2,
-   "empreinte": "c061e771dfd63d4a",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 3,
+   "empreinte": "69b1f420ba9281c2",
+   "mesure": "2026-12-09T21:10",
    "figures": [],
    "blocage": null,
    "motif": "",
