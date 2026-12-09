@@ -2494,3 +2494,10 @@ expliqués dans la page.
 - **Fait.** Validation exécutée déjà présente ; Table 9 p. 574 et Fig. 24 (p. 574) / 25 (p. 575) relues sur le rendu des pages (L, B, débits, puissances confirmés). Encadré générique remplacé par le format Publié / Modèle / Écart (4 points), ancre `validation_turbine_varbanov` ajoutée ; ligne blanche manquante devant `turbine_willans_scene` rétablie.
 - **Banc.** 5 → 5. **Build.** 0 warning.
 - **Suivant.** Chapitre 002 du F8 terminé pour refrigeration/separation/sink/turbine ; reprendre `raccords_fittings` (débloqué par VB5), VB6 dès le push lib.
+
+## 2026-12-09 (après-midi, 67) — raccords_fittings : mélangeur contre Çengel Ex. 6-9
+
+- **Unité.** `002-thermodynamic_cycles/raccords_fittings.rst` (Mixer, Splitter, Separator_Simple, SteamTrap). Page de raccords de mélange, pas de coudes : VB5 sans effet ici.
+- **Fait.** Encadré « Modelica.Fluid.Fittings », sans valeur, remplacé. Validation exécutée ajoutée : Çengel 2008 Ex. 6-9 p. 221 (douche 20 psia, 140/50 °F, y = 2) → 110,00 °F contre 110 °F publié. Purgeur (Taplin Table 14.1, déjà présent) repris dans l'encadré ; répartiteur et séparateur statique déclarés sans cas publié.
+- **Banc.** 5 → 5. **Build.** 0 warning.
+- **Suivant.** Pages du chapitre 004/005 non encore confrontées ; VB6 dès le push lib.

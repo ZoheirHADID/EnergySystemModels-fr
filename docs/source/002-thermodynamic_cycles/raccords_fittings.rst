@@ -290,6 +290,57 @@ Sortie réelle :
    F_c = 3.00 kg/s
    T_c = 60.0 °C
 
+.. _validation_mixer_cengel:
+
+Validation chiffrée : mélangeur, Çengel Ex. 6-9
+-----------------------------------------------
+
+**Résultat.** Le mélangeur retrouve la température de sortie publiée :
+110,00 °F pour 110 °F.
+
+**Source** (relue) : Y. A. Çengel, *Introduction to Thermodynamics and Heat
+Transfer*, 2ᵉ éd., McGraw-Hill, 2008, **Exemple 6-9, p. 221** : douche à
+20 psia, eau chaude à 140 °F et froide à 50 °F ; pour sortir à 110 °F, le
+rapport des débits chaud/froid vaut y = 2,0. On impose y = 2 et on lit la
+température.
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Source import Source
+    from ThermodynamicCycles.Fittings import Mixer
+    from ThermodynamicCycles.Connect import Fluid_connect
+
+    # Çengel 2008, Exemple 6-9 p. 221 : douche à 20 psia, eau chaude 140 °F et froide
+    # 50 °F, rapport de débits chaud/froid y = 2,0 publié pour sortir à 110 °F.
+    F_to_C = lambda f: (f - 32) / 1.8
+    P_bar = 20 * 0.0689476                 # 20 psia
+
+    chaud = Source.Object(); chaud.fluid = "water"; chaud.Ti_degC = F_to_C(140)
+    chaud.Pi_bar = P_bar; chaud.F = 2.0; chaud.calculate()
+    froid = Source.Object(); froid.fluid = "water"; froid.Ti_degC = F_to_C(50)
+    froid.Pi_bar = P_bar; froid.F = 1.0; froid.calculate()
+
+    mix = Mixer.Object()
+    Fluid_connect(mix.Inlet_a, chaud.Outlet)
+    Fluid_connect(mix.Inlet_b, froid.Outlet)
+    mix.calculate()
+
+    T_F = mix.T_degC * 1.8 + 32
+    print(f"T_melange_F {T_F:.2f}   (publié 110)")
+    print(f"F_sortie {mix.Outlet.F:.3f}   (2 + 1 kg/s)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    T_melange_F 110.00   (publié 110)
+    F_sortie 3.000   (2 + 1 kg/s)
+
+**Pourquoi exact.** Le livre assimile chaque courant au liquide saturé à sa
+température (h_f) ; le modèle prend l'eau comprimée à 20 psia (CoolProp). À
+cette pression, la différence d'enthalpie est sous 0,01 % : sans effet sur le
+résultat.
+
 Exemple (répartiteur)
 ---------------------
 
@@ -621,10 +672,28 @@ Le nœud correspondant dans ``PyqtSimulator`` est le **nœud 709** ; pour la
 séparation seule, voir le séparateur ci-dessus ; pour la détente **et** la
 séparation, la :ref:`bouteille flash <flashtank>`.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Çengel 2008 Ex. 6-9 p. 221 et Taplin 2014 Table 14.1, relus
    :class: validation
 
-   **Modelica.Fluid.Fittings : mélangeurs et raccords sans perte**, comparés au mélangeur multi-entrées de la bibliothèque (bilan par constituant).
+   **Sources** : Çengel, *Introduction to Thermodynamics and Heat Transfer*,
+   2ᵉ éd., 2008 (mélangeur) ; Taplin, *Boiler Plant and Distribution System
+   Optimization Manual*, 3ᵉ éd., 2014, Table 14.1 p. 265 (purgeur).
+   **Montage** : douche, chaud/froid = 2 à 20 psia ; purgeur ouvert à 100 psi.
 
-   Source : **Modelica Standard Library, Fluid.Fittings** ; **ThermodynamicCycles.Mixer** (bilan par constituant).
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - T_melange_F
+        - 110
+        - 110.00
+        - 0
+
+   **Conclusion.** Mélangeur validé (détail : :ref:`validation_mixer_cengel`) ;
+   purgeur retrouvé à −0,4 % (1/8") et −0,8 % (1/2") sur l'estimation haute,
+   sauf la valeur 1/4" haute de la table, incohérente dans la source. Répartiteur et séparateur statique : pas de cas publié confronté.
+
 

@@ -531,9 +531,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/raccords_fittings.rst": {
-   "blocs": 5,
-   "empreinte": "28836f5a2f61d572",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 6,
+   "empreinte": "22d6a73b0ea179a8",
+   "mesure": "2026-12-09T13:16",
    "figures": [
     "../images/schema_raccords.svg"
    ],
