@@ -2508,3 +2508,17 @@ expliqués dans la page.
 - **Fait.** Recensement : 54 encadrés « Validation : l'exemple publié » sans tableau. Deux mis au format Publié / Modèle / Écart, à partir des validations chiffrées déjà présentes dans la page : KSB Etanorm (points de contrôle 325 / 275 m³/h, +0,08 % / −0,04 %, η +0,09 point) et Crane 7-10 (Re +1,0 %, ΔP −0,09 % à même f) + Çengel & Ghajar 3-8 (121 / 120,79 W/m). Ancres `validation_pompe_ksb` et `validation_conduite_crane_cengel` ajoutées.
 - **Banc.** 5 → 5 (×2). **Build.** 0 warning.
 - **Suivant.** 52 encadrés restants : 005-aeraulic (hors vannes VB6), 003-ahu_modules ; VB6 dès le push lib.
+
+## 2026-12-09 (après-midi, 69) — TURPE : usage de `TurpeCalculator` complété (demande de Zoheir)
+
+- **Unité.** `010-achat-energie/contrat_electricite.rst`.
+- **Fait.** Comparaison page / `src/Facture/TURPE.py` : quatre fonctions non documentées ou mal décrites. Ajouts, tous exécutés :
+  - section « Lire les résultats » (6 tableaux, attributs, `get_dataframes`, `plot`/`plot_detail` renvoyés aux figures des exemples) ;
+  - variante CMDPS HTA (Σ ΔP² = 500 kW² → 11,23 EUR, vérifié à la main) ;
+  - variante CTA datée (21,93 % → 15 % au 01/02/2026) ;
+  - variante facture à cheval sur deux grilles (BT > 36 kVA découpée TURPE 6 / TURPE 7, HTA refusée avec la date de coupe) ;
+  - ligne `facturation_fixe` dans la table de `input_Facture`.
+
+  Piège 1 corrigé (il niait le découpage BT > 36 kVA, en place depuis le 26/10/2026) ; pièges 6 (CTA à cheval) et 7 (lignes imprimées) ajoutés. Encadré générique « TURPE 6 » remplacé par la facture réelle n° 1142858E, reproduite au centime. Défaut trouvé : CTA d'une facture à cheval sur le 01/02/2026 au taux du dernier jour avec `facturation_fixe` à `None` ou `"mois"` (15 % contre 18,80 % au jour) → BUGS_LIB.
+- **Banc.** 5 → 5. **Build.** 0 warning.
+- **Suivant.** Reprise de la boucle : encadrés génériques aérauliques ; VB6 dès le push lib.

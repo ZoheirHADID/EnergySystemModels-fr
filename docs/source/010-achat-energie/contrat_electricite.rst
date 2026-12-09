@@ -458,6 +458,13 @@ la bibliothèque : elles ne sont pas calculables.
    * - ``heures_depassement``
      - ≥ 0 h (BT > 36 kVA)
      - CMDPS BT = coefficient de la grille × heures
+   * - ``facturation_fixe``
+     - ``None`` (défaut), ``"jour"``, ``"mois"``
+     - Comment le fournisseur facture CG, CC, soutirage fixe et CACS : au
+       prorata des jours (``"jour"``, EDF) ou au douzième par mois facturé
+       (``"mois"``, une période de 28 à 33 jours compte pour un mois). ``None`` :
+       CG et CC au douzième de 28 à 31 jours, le reste au jour. Voir
+       :doc:`exemples/exemple_bt_p36_cu_facture_reelle`
 
 Variante : la même facture en février 2025
 ------------------------------------------
@@ -488,13 +495,231 @@ Sortie réelle (étapes intermédiaires résumées par « … ») :
    septembre 2025  TURPE 7  CS fixe annuel  3602.50 EUR/an  CS variable   661.50 EUR  TURPE  1025.28 EUR
    février 2025    TURPE 6  CS fixe annuel  3532.50 EUR/an  CS variable   531.00 EUR  TURPE   870.70 EUR
 
+.. _turpe_lire_resultats:
+
+Lire les résultats
+------------------
+
+``calculate_turpe()`` remplit six tableaux et une série d'attributs. Même
+site que plus haut, avec cette fois des prix de fourniture :
+
+.. code-block:: python
+
+   from Facture.TURPE import input_Contrat, TurpeCalculator, input_Facture, input_Tarif
+
+   contrat = input_Contrat(domaine_tension="HTA", version_utilisation="CU_pf",
+                           PS_pointe=250, PS_HPH=250, PS_HCH=250, PS_HPB=250, PS_HCB=250)
+   tarif = input_Tarif(c_euro_kWh_HPB=0.12, c_euro_kWh_HCB=0.09, c_euro_kwh_CSPE_TICFE=0.0225)
+   facture = input_Facture(start="2025-09-01", end="2025-09-30", kWh_HPB=45000, kWh_HCB=30000)
+
+   calc = TurpeCalculator(contrat, tarif, facture)
+   calc.calculate_turpe()
+
+   # 1. la synthèse : fourniture, réseau, taxes, totaux et coûts unitaires
+   print(calc.df_totaux.to_string(index=False))
+
+   # 2. tous les tableaux d'un coup
+   print(list(calc.get_dataframes()))
+
+   # 3. les montants, en attributs
+   print(f"jours facturés {calc.nb_jour}, TURPE {calc.euro_TURPE} EUR, "
+         f"CTA {calc.euro_CTA:.2f} EUR au taux {calc.taux_CTA_applique:.2%}, "
+         f"accise {calc.euro_CSPE_TICFE} EUR ({calc.source_accise}), total HTVA {calc.euro_total} EUR")
+   print(f"TURPE annualisé {calc.euro_an_TURPE} EUR/an")
+
+Sortie réelle (lignes de calcul intermédiaires résumées par « … ») :
+
+.. code-block:: text
+
+   …
+                         Ligne                    Formule Entrée(s) Coefficient  Résultat Annuel
+                    Fourniture                                                    8100.00
+          Acheminement (TURPE)                                                    1025.28
+        Taxes et contributions                                                    1767.28
+                  = Total HTVA Fourniture + TURPE + Taxes                        10892.56
+                       TVA 20%           Total_HTVA x 20%                         2178.51
+                   = Total TTC                 HTVA + TVA                        13071.07
+           Coût HTVA (EUR/MWh)           Total_HTVA / MWh 75.00 MWh                145.23
+     Coût fourniture (EUR/MWh)           Fourniture / MWh                          108.00
+   Coût distribution (EUR/MWh)                TURPE / MWh                           13.67
+          Coût taxes (EUR/MWh)                Taxes / MWh                           23.56
+   ['df_contrat', 'df_fourniture_detail', 'df_acheminement', 'df_taxes', 'df_totaux', 'df']
+   jours facturés 30, TURPE 1025.28 EUR, CTA 79.78 EUR au taux 21.93%, accise 1687.5 EUR (saisi), total HTVA 10892.56 EUR
+   TURPE annualisé 12352.61 EUR/an
+
+.. list-table:: Ce que rend ``TurpeCalculator`` après ``calculate_turpe()``
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Sortie
+     - Contenu
+   * - ``df_contrat``
+     - Domaine, version, cadre, **grille retenue** (ligne « Grille tarifaire »),
+       période, puissances souscrites
+   * - ``df_fourniture_detail``
+     - kWh × prix par poste, capacité, ENR, ARENH, abonnement
+   * - ``df_acheminement``
+     - CG, CC, tranches de soutirage fixe, soutirage variable par poste, CMDPS,
+       total TURPE ; formule, entrée et coefficient sur chaque ligne
+   * - ``df_taxes``
+     - CTA (assiette, taux appliqué) et accise (taux, origine « saisi » ou
+       « grille … non vérifié »)
+   * - ``df_totaux``
+     - Fourniture, TURPE, taxes, HTVA, TVA 20 %, TTC et coûts en EUR/MWh
+   * - ``df``
+     - Les sections ci-dessus dans un seul tableau (colonne ``Section``), plus
+       une section « Annuel » ; ``get_dataframes()`` les rend toutes en
+       dictionnaire
+   * - ``euro_TURPE``, ``euro_CTA``, ``euro_CSPE_TICFE``, ``euro_fourniture``, ``euro_total``
+     - Montants de la période, en EUR HTVA
+   * - ``euro_CG``, ``euro_CC``, ``euro_CS_fixe``, ``euro_CS_variable``, ``euro_mois_CMDPS``, ``euro_CACS``
+     - Composantes du TURPE sur la période
+   * - ``euro_an_TURPE``, ``euro_an_CTA``, ``euro_an_CS_fixe``
+     - Équivalents annuels (part variable et CMDPS × 12)
+   * - ``nb_jour``, ``segments``, ``taux_CTA_applique``, ``source_accise``
+     - Jours facturés (bornes incluses), grilles par sous-période, taux de CTA
+       et origine de l'accise effectivement employés
+   * - ``plot()``, ``plot_detail()``
+     - Anneau fourniture / réseau / taxes, et trois cascades détaillées
+       (matplotlib) ; figures dans :doc:`exemples/exemple_hta_cu_pf`
+
+Le TURPE annualisé (12 352,61 EUR/an) suppose douze mois identiques à celui
+facturé : c'est un ordre de grandeur, pas un budget.
+
+Variante : un dépassement de puissance souscrite (HTA)
+------------------------------------------------------
+
+En HTA, chaque dépassement de la puissance souscrite sur un pas de 10 minutes
+est relevé par le compteur ; la facture porte, par poste, la **somme des
+carrés** des dépassements (kW²). C'est cette somme qu'on saisit :
+
+.. code-block:: python
+
+   from Facture.TURPE import input_Contrat, TurpeCalculator, input_Facture, input_Tarif
+
+   contrat = input_Contrat(domaine_tension="HTA", version_utilisation="CU_pf",
+                           PS_pointe=250, PS_HPH=250, PS_HCH=250, PS_HPB=250, PS_HCB=250)
+   tarif = input_Tarif(c_euro_kwh_CSPE_TICFE=0.0225)
+
+   # variante : deux dépassements en heures pleines de saison basse,
+   # 20 kW et 10 kW sur deux pas de 10 minutes -> somme des carrés 20² + 10² = 500 kW²
+   for nom, depassement in (("sans dépassement", 0), ("avec dépassement", 20**2 + 10**2)):
+       facture = input_Facture(start="2025-09-01", end="2025-09-30",
+                               kWh_HPB=45000, kWh_HCB=30000,
+                               depassement_PS_HPB=depassement)
+       calc = TurpeCalculator(contrat, tarif, facture)
+       calc.calculate_turpe()
+       print(f"{nom:18s} CMDPS {calc.euro_mois_CMDPS:6.2f} EUR   TURPE {calc.euro_TURPE:8.2f} EUR")
+
+Sortie réelle (lignes intermédiaires résumées) :
+
+.. code-block:: text
+
+   …
+   sans dépassement   CMDPS   0.00 EUR   TURPE  1025.28 EUR
+   …
+   avec dépassement   CMDPS  11.23 EUR   TURPE  1036.51 EUR
+
+Vérification à la main : 0,04 × 12,55 EUR/kW/an (coefficient b du poste HPB,
+TURPE 7) × √500 = 11,23 EUR. Le dépassement entre dans le total TURPE, pas
+dans l'assiette de la CTA (part fixe seulement).
+
+.. _turpe_cta_date:
+
+Variante : la CTA suit la date, pas la grille
+---------------------------------------------
+
+Le taux de CTA sur la part fixe de distribution est passé de 21,93 % à 15 %
+au 1er février 2026 (arrêté du 28 janvier 2026), en cours de grille TURPE 7.
+La bibliothèque le choisit d'après la date de la facture :
+
+.. code-block:: python
+
+   from Facture.TURPE import input_Contrat, TurpeCalculator, input_Facture, input_Tarif
+
+   contrat = input_Contrat(domaine_tension="HTA", version_utilisation="CU_pf",
+                           PS_pointe=250, PS_HPH=250, PS_HCH=250, PS_HPB=250, PS_HCB=250)
+   tarif = input_Tarif(c_euro_kwh_CSPE_TICFE=0.0225)
+
+   # même grille TURPE 7, trois mois d'hiver : le taux de CTA suit la date
+   for debut, fin in (("2026-01-01", "2026-01-31"), ("2026-02-01", "2026-02-28"),
+                      ("2026-01-15", "2026-02-14")):
+       facture = input_Facture(start=debut, end=fin, kWh_HPH=50000, kWh_HCH=30000)
+       calc = TurpeCalculator(contrat, tarif, facture)
+       calc.calculate_turpe()
+       print(f"{debut} au {fin} : assiette {calc.euro_eligible_CTA:7.2f} EUR, "
+             f"taux {calc.taux_CTA_applique:.2%}, CTA {calc.euro_CTA:6.2f} EUR")
+
+Sortie réelle (lignes intermédiaires résumées) :
+
+.. code-block:: text
+
+   …
+   2026-01-01 au 2026-01-31 : assiette  373.65 EUR, taux 21.93%, CTA  81.94 EUR
+   …
+   2026-02-01 au 2026-02-28 : assiette  344.04 EUR, taux 15.00%, CTA  51.61 EUR
+   …
+   2026-01-15 au 2026-02-14 : assiette  373.65 EUR, taux 15.00%, CTA  56.05 EUR
+
+Janvier est à 21,93 %, février à 15 %. La troisième facture, du 15 janvier au
+14 février, prend **15 % sur toute la période** : voir le piège 3 ci-dessous.
+
+Variante : une facture à cheval sur deux grilles
+------------------------------------------------
+
+Un relevé du 15 juillet au 14 août 2025 chevauche l'entrée en vigueur de la
+grille TURPE 7 (1er août 2025). En BT > 36 kVA, la facture est découpée à
+cette date ; en HTA, elle est refusée :
+
+.. code-block:: python
+
+   from Facture.TURPE import (input_Contrat, TurpeCalculator, input_Facture, input_Tarif,
+                              GrilleTURPEIntrouvableError)
+
+   tarif = input_Tarif(c_euro_kwh_CSPE_TICFE=0.0225)
+   # relevé du 15/07 au 14/08/2025 : la grille TURPE 7 prend effet le 01/08
+   facture = input_Facture(start="2025-07-15", end="2025-08-14", kWh_HPB=20000, kWh_HCB=10000)
+
+   # BT > 36 kVA : la facture est découpée à la date d'effet de la nouvelle grille
+   bt = input_Contrat(domaine_tension="BT > 36 kVA", version_utilisation="CU",
+                      PS_HPH=140, PS_HCH=140, PS_HPB=140, PS_HCB=140)
+   calc = TurpeCalculator(bt, tarif, facture)
+   calc.calculate_turpe()
+   for debut, fin, grille in calc.segments:
+       print(f"BT > 36 kVA : {debut} -> {fin}  {grille['TURPE']}")
+   print(f"BT > 36 kVA : TURPE {calc.euro_TURPE} EUR")
+
+   # HTA : pas de règle de découpage établie, la facture est refusée
+   hta = input_Contrat(domaine_tension="HTA", version_utilisation="CU_pf",
+                       PS_pointe=250, PS_HPH=250, PS_HCH=250, PS_HPB=250, PS_HCB=250)
+   try:
+       TurpeCalculator(hta, tarif, facture).calculate_turpe()
+   except GrilleTURPEIntrouvableError as e:
+       print("HTA refusée :", str(e)[:60], "…")
+       print("…", str(e)[str(e).index("découpez"):])
+
+Sortie réelle (lignes intermédiaires résumées) :
+
+.. code-block:: text
+
+   BT > 36 kVA : 2025-07-15 -> 2025-07-31  TURPE 6
+   BT > 36 kVA : 2025-08-01 -> 2025-08-14  TURPE 7
+   BT > 36 kVA : TURPE 899.44 EUR
+   HTA refusée : Aucune grille TURPE HTA / CU_pf / contrat unique ne couvre t …
+   … découpez-la en 2025-07-15 → 2025-07-31 et 2025-08-01 → 2025-08-14.
+
+En BT > 36 kVA, les kWh sont répartis au prorata des jours entre les deux
+grilles, comme sur une facture réelle de fournisseur (août 2026). Ailleurs,
+aucune facture réelle n'a encore établi la règle : le message donne la date
+où découper, et il faut calculer les deux morceaux séparément.
+
 Pièges
 ------
 
-1. **Période couverte par une seule grille.** Une facture à cheval sur deux
-   grilles (du 15 juillet au 14 août 2025, par exemple) n'en trouve aucune et
-   lève ``GrilleTURPEIntrouvableError`` ; le message donne la date où la
-   découper. La bibliothèque ne proratise pas une facture entre deux grilles.
+1. **Facture à cheval sur deux grilles.** En BT > 36 kVA, elle est découpée à
+   la date d'effet de la nouvelle grille (depuis le 26/10/2026). Dans les
+   autres domaines, elle lève ``GrilleTURPEIntrouvableError`` ; le message
+   donne la date où la découper. Contrôlez ``calc.segments``.
 2. **Grilles qui se chevauchent.** Si plusieurs grilles couvrent la période,
    la plus récente (date d'effet la plus tardive) l'emporte ; deux grilles de
    même date d'effet lèvent ``GrilleTURPEAmbigueError``. Avant le 28/09/2026,
@@ -514,7 +739,17 @@ Pièges
 5. **Gestion et comptage.** Pour un mois de 28 à 31 jours, CG et CC valent le
    douzième de l'annuel ; hors de cette plage, le prorata au jour. Le total
    TURPE est la somme des lignes de ``df_acheminement`` (depuis le 28/09/2026 ;
-   il reproratisait auparavant CG et CC au jour).
+   il reproratisait auparavant CG et CC au jour). Si votre fournisseur
+   facture au jour ou au mois, dites-le par ``facturation_fixe``.
+6. **CTA d'une facture à cheval sur le 1er février 2026.** Avec
+   ``facturation_fixe`` à ``None`` ou ``"mois"``, une facture de 28 à 31 jours
+   prend le taux du **dernier jour** sur toute la période : du 15/01 au
+   14/02/2026, 15 % au lieu de 21,93 % sur la moitié des jours (voir
+   :ref:`turpe_cta_date`). Avec ``facturation_fixe="jour"``, le taux est la
+   moyenne jour par jour. Défaut signalé dans ``BUGS_LIB.md``.
+7. **Lignes de calcul imprimées.** ``calculate_turpe()`` imprime ses calculs
+   intermédiaires (``euro_an_CS_fixe = …``) sur la sortie standard ; les
+   tableaux ``df_…`` en sont la version lisible.
 
 Exemples par option tarifaire
 -----------------------------
@@ -533,9 +768,34 @@ Exemples par option tarifaire
    exemples/exemple_bt_p36_cu_facture_reelle
    
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : facture réelle BT > 36 kVA n° 1142858E, relue
    :class: validation
 
-   **TURPE 6 (tarif d'utilisation du réseau public d'électricité).** Les composantes (gestion, comptage, soutirage) et leurs barèmes sont ceux du texte réglementaire en vigueur.
+   **Source** : facture d'électricité d'un fournisseur, contrat unique
+   BT > 36 kVA CU, 140 kVA, relevé du 09/12/2025 au 09/01/2026, 10 742 kWh ;
+   grille TURPE 7 (délibération CRE n° 2025-78). **Montage** :
+   ``facturation_fixe="mois"``, accise de la facture saisie.
 
-   Source : **TURPE 6**, délibération de la CRE et arrêté tarifaire ; barèmes publiés par Enedis.
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Publié (facture)
+        - Modèle
+        - Écart
+      * - Accès au réseau (TURPE)
+        - 951,55 EUR
+        - 951,55
+        - 0
+      * - CTA
+        - 54,21 EUR
+        - 54,21
+        - 0
+      * - Total TTC
+        - 2 860,14 EUR
+        - 2 860,14
+        - 0
+
+   **Conclusion.** Chaque montant imprimé est reproduit au centime (détail :
+   :doc:`exemples/exemple_bt_p36_cu_facture_reelle`). Les domaines HTA et
+   BT < 36 kVA ne sont pas encore confrontés à une facture réelle.

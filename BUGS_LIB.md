@@ -1368,3 +1368,11 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Effet.** Pression de refoulement optimale d'un cycle CO₂ surestimée d'environ 19 bar : COP et dimensionnement faux.
 - **À faire (lib).** Rétablir les signes, corriger le test (101,78 bar), ajouter un contrôle éq. (13) à K/C 0 ≈ éq. (15). Erreur de recopie avérée, pas un choix de modèle : pas d'option « legacy » nécessaire.
 - **Statut.** ouvert, transmis à la loop lib.
+
+## 2026-12-09 — `TurpeCalculator` : CTA d'une facture à cheval sur le 01/02/2026 au taux du dernier jour
+
+- **Fichier.** `src/Facture/TURPE.py`, `calculate_euro_CTA` (l. 1295-1315) et `_mois_factures` (l. 334-358).
+- **Constat (exécuté).** HTA CU_pf 250 kW, facture du 15/01 au 14/02/2026 (31 jours) : `facturation_fixe=None` → taux 15,00 % ; `"mois"` → 15,00 % ; `"jour"` → 18,80 % (moyenne jour par jour, 17 j à 21,93 % + 14 j à 15 %). Avec `None`, la facture de 28 à 31 jours est traitée « au mois » pour la CTA (appel `_mois_factures()` avec la composante par défaut "CG") et prend le taux de `facture.end`.
+- **Pourquoi c'est un défaut.** Avec `None`, seuls CG et CC sont au douzième ; le soutirage fixe, qui pèse le plus dans l'assiette, reste au jour. Le taux appliqué à cette part n'a pas de raison d'être celui du dernier jour. Source de la règle de facturation de la CTA à cheval sur un changement de taux : non relue ici.
+- **Attendu.** Soit une moyenne au jour pour la part proratisée au jour, soit une règle sourcée (facture réelle à cheval sur le 01/02/2026).
+- **Doc.** Piège 6 de `010-achat-energie/contrat_electricite.rst`.
