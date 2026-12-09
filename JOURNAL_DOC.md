@@ -2270,3 +2270,10 @@ expliqués dans la page.
 - **Fait.** Option `model='idelchik_6_7'` ajoutée (intro, table, message de refus réexécuté). Section de validation contre Idel'chik 6.7 p. 433 : défaut −16,9 % à 90°, option −0,3 % (≤ 1,2 % de 60° à 180°, +7,7 % à 45° par la forme approchée de ζ_loc). Ancien encadré (ASHRAE 2021 ch. 21 non relu) remplacé ; test ASHRAE de la lib cité avec ses pages.
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** Chapitre 002 F8 : page suivante après `chiller`.
+
+## 2026-12-09 (nuit, 35) — vanne générique après VB6 (`densite_relative`, lib 27a29a53)
+
+- **Unité.** `004-hydraulic/vanne_generique.rst`.
+- **Fait.** Validation ISA-75.01.01 réexécutée avec l'option : exemple 1 459,8 kPa pour 460 (−0,04 %) contre 475,8 par défaut. Option ajoutée à la table, limite et conclusion réécrites, encadré refait. BUGS_LIB : entrées densité de GeneralValve et TA_Valve marquées « corrigé en option ».
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** `TA_valve.rst` (même option).

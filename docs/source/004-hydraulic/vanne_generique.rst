@@ -121,6 +121,10 @@ Ce qu'on personnalise
        jamais ΔP
      - —
      - Fisher CVH p. 113
+   * - ``densite_relative``
+     - ``False`` (défaut) ; ``True`` multiplie ΔP par ρ₁/ρ₀ (ρ₀ = 999,10 kg/m³)
+     - ``True`` hors eau froide
+     - ISA-75.01.01 éq. 1
 
 Variante exécutée : le Kvs, puis l'ouverture.
 
@@ -263,11 +267,10 @@ trois.
 Limites connues
 ---------------
 
-* **La densité du fluide n'entre pas dans ΔP.** Le code applique
-  ΔP = (Q/Kv)²·10⁵ avec Q en m³/h ; la définition du Kv comporte aussi la densité
-  relative ρ/1000. Pour l'eau à 20 °C (998,6 kg/m³), le code surestime ΔP de
-  0,1 % ; pour une eau glycolée à 30 % (1038 kg/m³, mesuré par CoolProp), il le
-  **sous-estime de 3,7 %**.
+* **Par défaut, la densité du fluide n'entre pas dans ΔP.** Le code applique
+  ΔP = (Q/Kv)²·10⁵ avec Q en m³/h. Régler ``densite_relative = True`` pour
+  appliquer ρ₁/ρ₀ de la définition du Kv : sans elle, +2,8 % sur l'eau à 80 °C,
+  **−4,4 %** sur un MEG à 30 %.
 * **La loi d'ouverture n'a pas de source.** Le code le déclare lui-même : les
   constantes de la courbe exponentielle (3,5 et le plancher 0,001) ne viennent
   d'aucune référence identifiée. Pour un calcul d'autorité de vanne, fournissez
@@ -304,7 +307,7 @@ maximal admissible (exemple 2) qu'elle calcule.
 
    # ANSI/ISA-75.01.01-2002, exemples 1 (p. 55-56) et 2 (p. 57-58) :
    # eau à 363 K, rho1 = 965,4 kg/m3, 360 m3/h, P1 = 680 kPa abs
-   def vanne(kv, fl):
+   def vanne(kv, fl, densite_relative=False):
        src = Source.Object()
        src.fluid = "water"
        src.Pi_bar = 6.80
@@ -317,12 +320,15 @@ maximal admissible (exemple 2) qu'elle calcule.
        v.ouverture = 1.0
        v.D_mm = 100
        v.F_L, v.p_v, v.p_c = fl, 70.1e3, 22120e3
+       v.densite_relative = densite_relative   # True : dP x rho1/rho0 (ISA éq. 1)
        v.calculate()
        return v
 
    v1 = vanne(165.0, 0.90)
    print(f"Exemple 1 : Q = {v1.Q_m3_h:.1f} m3/h, rho = {v1.rho:.1f} kg/m3, "
          f"dP = {v1.delta_P / 1e3:.1f} kPa (publié 460), bloqué : {v1.choked}")
+   v1d = vanne(165.0, 0.90, densite_relative=True)
+   print(f"Exemple 1, densite_relative=True : dP = {v1d.delta_P / 1e3:.1f} kPa (publié 460)")
    v2 = vanne(238.0, 0.60)
    print(f"Exemple 2 : dp_max = {v2.dp_max / 1e3:.1f} kPa (publié 221), bloqué : {v2.choked}, "
          f"{v2.cavitation_state}, q_max = {v2.q_max:.1f} m3/h (publié 360)")
@@ -332,6 +338,7 @@ Sortie réelle :
 .. code-block:: text
 
    Exemple 1 : Q = 359.9 m3/h, rho = 965.7 kg/m3, dP = 475.8 kPa (publié 460), bloqué : False
+   Exemple 1, densite_relative=True : dP = 459.8 kPa (publié 460)
    Exemple 2 : dp_max = 221.0 kPa (publié 221), bloqué : True, cavitation, q_max = 360.0 m3/h (publié 360)
 
 .. list-table:: Publié contre modèle
@@ -342,10 +349,14 @@ Sortie réelle :
      - Publié
      - Modèle
      - Écart
-   * - ΔP à 360 m³/h, Kv 165 (ex. 1, kPa)
+   * - ΔP à 360 m³/h, Kv 165 (ex. 1, kPa), défaut
      - 460
-     - **475,8**
-     - **+3,4 %**
+     - 475,8
+     - +3,4 %
+   * - Idem, ``densite_relative = True``
+     - 460
+     - **459,8**
+     - **−0,04 %**
    * - ΔP max. avant blocage, F_L 0,60 (ex. 2, kPa)
      - 221
      - **221,0**
@@ -356,17 +367,14 @@ Sortie réelle :
      - **0,0 %**
 
 **Ce que les chiffres disent.** Le dimensionnement en écoulement bloqué
-(``F_L``, ``p_v``, ``p_c``) est **exact** : la vanne retrouve le débit maximal et
-la perte de charge maximale de la norme. La perte de charge **non bloquée**,
-elle, est surestimée de 3,4 % : la norme écrit ΔP = (Q/Kv)²·(ρ₁/ρ₀), le modèle
-omet ρ₁/ρ₀ = 0,965. Pour de l'eau à 20 °C l'écart tombe à 0,2 % ; il grandit
-avec la température ; pour un fluide plus dense que l'eau, il change de sens
-(−3,7 % pour un MEG 30 %, mesure de ``BUGS_LIB.md``). Le défaut est consigné dans ``BUGS_LIB.md`` (même défaut
-que :doc:`TA_valve`).
+(``F_L``, ``p_v``, ``p_c``) est **exact**. La perte de charge ordinaire l'est
+avec ``densite_relative = True`` (bibliothèque 27a29a53) : ΔP = (Q/Kv)²·ρ₁/ρ₀,
+ρ₀ = 999,10 kg/m³ (eau à 15 °C, ISA éq. 1). Le défaut omet ρ₁/ρ₀ : +3,4 % ici,
++0,08 % sur l'eau à 20 °C, +2,8 % à 80 °C, −4,4 % sur un MEG à 30 %. Il est
+conservé au bit près pour les scènes enregistrées.
 
-**Conclusion.** Écoulement bloqué : validé. Perte de charge ordinaire : écart
-**connu et mesuré** de 1 − ρ₀/ρ₁ ; pour un calcul de projet sur eau chaude ou
-glycolée, multiplier ``delta_P`` par ρ₁/1000.
+**Conclusion.** Validé avec ``densite_relative = True``. Le régler pour tout
+calcul sur eau chaude ou glycolée.
 
 Pour aller plus loin
 --------------------
@@ -493,10 +501,14 @@ son intérêt pédagogique.
         - Publié
         - Modèle
         - Écart
-      * - ΔP non bloqué, Kv 165 (kPa)
+      * - ΔP non bloqué, Kv 165 (kPa), défaut
         - 460
         - 475,8
         - +3,4 %
+      * - Idem, ``densite_relative = True``
+        - 460
+        - 459,8
+        - −0,04 %
       * - ΔP max. avant blocage (kPa)
         - 221
         - 221,0
@@ -506,6 +518,5 @@ son intérêt pédagogique.
         - 360,0
         - 0,0 %
 
-   **Conclusion.** Écoulement bloqué validé ; la perte de charge ordinaire omet
-   ρ₁/ρ₀ (+3,4 % ici), défaut consigné (détail :
-   :ref:`validation_vanne_generique_isa`).
+   **Conclusion.** Validé avec ``densite_relative = True`` ; le défaut omet ρ₁/ρ₀
+   (+3,4 % ici) (détail : :ref:`validation_vanne_generique_isa`).

@@ -170,7 +170,9 @@ un composant (désurchauffeur ou condenseur) évalue `h(P, T)` exactement à
 - **À vérifier** : la redevance fixe du T41 (38 673,35 DA/mois) vaut 75 fois celle des
   T42 à T44 (515,65) et décide seule de la simulation par cadrans.
 
-## `Hydraulic.GeneralValve` — ΔP = (Q/Kv)²·10⁵ sans la densité relative
+## ✅ CORRIGÉ EN OPTION le 2026-12-09 (lib 27a29a53) — `Hydraulic.GeneralValve` — ΔP = (Q/Kv)²·10⁵ sans la densité relative
+
+- **Option** `densite_relative=True` (classe et nœud) : ΔP = (Q/Kv)²·ρ₁/ρ₀, ρ₀ = 999,10 kg/m³ (ISA-75.01.01 éq. 1). Défaut inchangé au bit près (arbitrage de Zoheir). Revérifié par la doc : ISA exemple 1, 459,8 kPa pour 460.
 
 - **Origine** : reste de l'entrée « aucun garde-fou quand ΔP dépasse la pression
   amont », corrigée le 28/09/2026 (voir « Corrigés depuis »).
@@ -1256,7 +1258,9 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - `plot()` est hérité tel quel de `SolidFuel_Boiler_Efficiency` : sur une chaudière fioul, le titre affiche « Chaudière combustible solide — rendement … » et le tracé garde une barre « Pertes cendres » toujours nulle (le modèle fioul retire pourtant les lignes `Ash loss` de son `df`). Mesuré sur le cas du classeur (69 MW) : titre « Chaudière combustible solide — rendement LHV 94.53 % ». Les valeurs tracées sont justes. Attendu : titre paramétré par la classe (attribut de libellé) et barre des cendres omise quand `ash_loss` est nul par construction.
 - Traitement dans le guide : légende de la figure et « Pièges » de `002-thermodynamic_cycles/chaudiere_fioul.rst`.
 
-## Hydraulic.TA_Valve : ΔP = (q/Kv)² sans le rapport de masse volumique ρ₁/ρ₀ de la définition du Kv (relevé le 2026-12-08)
+## ✅ CORRIGÉ EN OPTION le 2026-12-09 (lib 27a29a53) — Hydraulic.TA_Valve : ΔP = (q/Kv)² sans le rapport de masse volumique ρ₁/ρ₀ de la définition du Kv (relevé le 2026-12-08)
+
+- **Option** `densite_relative=True` (classe et nœud) : ΔP = (Q/Kv)²·ρ₁/ρ₀, ρ₀ = 999,10 kg/m³ (ISA-75.01.01 éq. 1). Défaut inchangé au bit près (arbitrage de Zoheir). Revérifié par la doc : ISA exemple 1, 459,8 kPa pour 460.
 - `calculate()` et `calculate_inverse()` posent `delta_P = (q / kv)**2 * 1e5` (Pa) : la perte de charge ne dépend pas de la masse volumique. ANSI/ISA-75.01.01-2002 (IEC 60534-2-1 Mod), § 6.1.1.1, **éq. 1 p. 14** : C = (Q/N₁)·√((ρ₁/ρ₀)/ΔP), soit ΔP proportionnel à ρ₁/ρ₀ (ρ₀ = eau à 15 °C).
 - Mesuré, STAF-DN100 à 3,8 tours (Kv 55,4), 40 m³/h : le modèle rend **52 131,5 Pa à toute température** ; l'éq. 1 donne 52 178,4 / 52 029,0 / 51 558,6 / 50 711,1 Pa à 7 / 25 / 50 / 80 °C, soit un écart du modèle de **−0,09 / +0,20 / +1,11 / +2,80 %**. Négligeable en eau glacée, ~3 % sur un réseau de chauffage à 80 °C (surestimation de ΔP, donc réglage en tours légèrement trop ouvert).
 - Attendu : `delta_P = (q/kv)**2 * (rho/rho0) * 1e5`, rho0 cité (eau à 15 °C), en option si le défaut doit rester bit à bit (arbitrage de Zoheir). La valeur de N₁ (Table 1 de la norme) n'a pas été relue ici.
