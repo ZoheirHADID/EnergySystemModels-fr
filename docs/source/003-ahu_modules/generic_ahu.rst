@@ -245,9 +245,90 @@ débits, ``P[Pa]``. Les puissances thermiques sont ``HC_Q_th[kW]``,
    Les tests de référence sont ``test/AHU/test_GenericAHU_recycling.py`` et
    ``test/AHU/test_GenericAHU_recovery.py``.
 
-.. admonition:: Validation : l'exemple publié
+.. _validation_generic_ahu_ashrae_ex4:
+
+Validation chiffrée : ASHRAE 2021, ch. 1, exemple 4 (recyclage)
+---------------------------------------------------------------
+
+**Résultat.** Le caisson de mélange de ``AirRecyclingAHU`` rend 19,63 °C pour
+19,5 publiés et 14,56 °C humide pour 14,6 : le même résultat que le composant
+de mélange seul (:ref:`validation_airmix_ashrae_ex4`).
+
+**Source** (relue) : *ASHRAE Handbook — Fundamentals*, 2021 SI, ch. 1,
+**Example 4 p. 1.14** : 2 m³/s d'air extérieur à 4 °C sec / 2 °C humide
+mélangés à 6,25 m³/s d'air repris à 25 °C / 50 % ; point de mélange lu sur le
+diagramme : t3 = 19,5 °C, température humide 14,6 °C.
+
+.. code-block:: python
+
+   import pandas as pd
+   from AHU.air_humide import air_humide as ah
+   from AHU.GenericAHU.AirRecyclingAHU import Object as AirRecyclingAHU
+
+   # ASHRAE Fundamentals 2021 SI, ch. 1, Example 4 p. 1.14 : 2 m³/s d'air extérieur
+   # à 4 °C sec / 2 °C humide mélangés à 6,25 m³/s d'air repris à 25 °C / 50 %.
+   # Publié (diagramme) : t3 = 19,5 °C, température humide 14,6 °C.
+   config = {"recycling": True, "pre_heating_coil": False, "heating_coil": False,
+             "cooling_coil": False, "humidifier": False,
+             "humidifier_type": "adiabatique", "post_heating_coil": False}
+   data = pd.DataFrame({
+       "Timestamp": [pd.Timestamp("2024-01-15 00:00")],
+       "Supply Air flow [m3/h]": [(2 + 6.25) * 3600],
+       "Mix Recycled Air [%]": [100 * 6.25 / 8.25],
+       "Fresh Air [T°C]": [4.0],
+       "Fresh Air [HR %]": [ah.Air_RH(T_db=4, T_wb=2)],
+       "Recycled Air [T°C]": [25.0],
+       "Recycled Air [HR %]": [50.0],
+       "Supply Air Set Point [T°C]": [18.0],
+       "Supply Air Set Point [HR %]": [50.0],
+       "Defrost Coil Set Point [T°C]": [5.0],
+   })
+   ahu = AirRecyclingAHU(config=config, data=data)
+   ahu.calculate()
+   ligne = ahu.df.iloc[0]
+   t3 = ligne["MXA_Outlet_T[°C]"]
+   print(f"t3_C     {t3:.2f}   (publié 19.5)")
+   print(f"t3_wb_C  {ah.Air_T_wb(T_db=t3, RH=ligne['MXA_Outlet_RH[%]']):.2f}   (publié 14.6)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   t3_C     19.63   (publié 19.5)
+   t3_wb_C  14.56   (publié 14.6)
+
+**Pourquoi +0,13 K.** Le livre place le point de mélange à la règle sur le
+diagramme ; le modèle fait le bilan d'enthalpie exact sur les débits d'air sec.
+
+**Piège.** ``Mix Recycled Air [%]`` partage le débit **volumique** de
+soufflage (ici 6,25 / 8,25 = 75,76 %) ; chaque part est ensuite convertie en
+air sec à sa propre masse volumique. Le mélange obtenu pèse donc 74,2 % d'air
+repris en masse d'air sec, pas 75,76 %.
+
+.. admonition:: Validation : ASHRAE Fundamentals 2021 SI, ch. 1, Ex. 4 p. 1.14, relu
    :class: validation
 
-   **Centrale de traitement d'air : bilans de masse et d'enthalpie** de l'air humide autour de chaque composant, avec la droite de saturation et le by-pass pour les batteries.
+   **Montage** : ``AirRecyclingAHU`` réduit au recyclage (toutes les batteries
+   et l'humidificateur désactivés), 29 700 m³/h dont 75,76 % repris.
 
-   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1 ; **ASHRAE Handbook — HVAC Systems and Equipment, 2008**, ch.23.
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - t3_C
+        - 19,5
+        - 19.63
+        - +0,13 K
+      * - t3_wb_C
+        - 14,6
+        - 14.56
+        - −0,04 K
+
+   **Conclusion.** Caisson de mélange de la CTA validé à la précision de
+   lecture du diagramme (détail : :ref:`validation_generic_ahu_ashrae_ex4`).
+   Les autres maillons sont validés sur leur page : air neuf (Ex. 2 p. 1.12),
+   humidificateur vapeur (Ex. 5 p. 1.15), récupérateur à plaques (ASHRAE
+   HVAC S&E 2024, ch. 26, Ex. 5).

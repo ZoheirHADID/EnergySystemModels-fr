@@ -2663,3 +2663,10 @@ expliqués dans la page.
 - **Fait.** Défaut `Q_th (kW)` ÷ 1000 corrigé par la lib (516db3e3) : sortie rejouée (10.336 kW), piège remplacé par une note de lecture datée ; BUGS_LIB clos.
 - **Banc.** 5 → 5 (contre le HEAD de la lib). **Build.** 0 warning.
 - **Suivant.** `generic_ahu`.
+
+## 2026-12-09 (soir, 90) — CTA paramétrable : ASHRAE 2021 ch. 1 exemple 4 par AirRecyclingAHU
+
+- **Unité.** `003-ahu_modules/generic_ahu.rst`.
+- **Fait.** Example 4 p. 1.14 rejoué par la CTA complète réduite au recyclage (29 700 m³/h, 75,76 % repris en volume) : t3 19,63 / 19,5, twb 14,56 / 14,6 — identique au composant de mélange. Piège : `Mix Recycled Air [%]` partage le débit volumique, le mélange pèse 74,2 % d'air repris en air sec (7,27 / 9,80 kg/s). Encadré générique remplacé (tableau + renvois aux validations des maillons).
+- **Banc.** 5 → 5 (contre le HEAD de la lib). **Build.** 0 warning.
+- **Suivant.** `refroidisseur_evaporatif`.
