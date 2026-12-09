@@ -1409,9 +1409,9 @@
    "recul": null
   },
   "docs/source/005-aeraulic/te_aeraulique.rst": {
-   "blocs": 3,
-   "empreinte": "09d57196d28e7919",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 4,
+   "empreinte": "8d27d5cd11e4017b",
+   "mesure": "2026-12-09T14:45",
    "figures": [
     "../images/schema_teejunction_air.svg"
    ],

@@ -2529,3 +2529,10 @@ expliqués dans la page.
 - **Fait.** L'encadré renvoyait au seul test. Énoncé (p. 21.6) et Table 2 (p. 21.7, et non 21.6 comme écrit) relus ; section exécutée ajoutée : 7,61 Pa / 7,7 Pa (−1,2 %), 9,575 / 9,6 m/s ; piège rugosité (0,09 mm → −4,3 %). Encadré au format ; renvoi de la section « scène » mis à jour.
 - **Banc.** 5 → 5. **Build.** 0 warning.
 - **Suivant.** `te_aeraulique` (ASHRAE junctions), `registre_lames`, `effet_systeme` ; VB6 dès le push lib.
+
+## 2026-12-09 (après-midi, 71) — té aéraulique : ASHRAE 2001 Ex. 8, ED5-1, exécuté
+
+- **Unité.** `005-aeraulic/te_aeraulique.rst` (TeeJunction).
+- **Fait.** L'encadré citait « ASHRAE 2021 ch. 21 (junctions) », alors que les coefficients viennent du catalogue 2001 ch. 34. Table 12 p. 34.24 relue (PDF de la norme) ; section exécutée ajoutée : ED5-1 Cb −1,8754 / −1,88, Cs 0,1016 / 0,10 ; écart expliqué (Qb/Qc imprimé 0,25 contre 250/950 = 0,263) ; piège du coefficient négatif.
+- **Banc.** 5 → 5. **Build.** 0 warning.
+- **Suivant.** `registre_lames`, `effet_systeme`, `filtre`, `obstruction` ; VB6 dès le push lib.

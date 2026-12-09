@@ -203,6 +203,57 @@ Sortie réelle :
 
    refusé : q_ratio_branch = 1 hors de ]0 ; 1[. Qb/Qc = 0 ou 1 n'est pas un point de table : les coefficients de jonction divergent vers zero (SD5-1 : 73.59 a Qb/Qc = 0.1). Aucune valeur n'est bornee ni extrapolee.
 
+.. _validation_te_ashrae_ex8:
+
+Validation chiffrée : ASHRAE 2001, exemple 8, té ED5-1
+------------------------------------------------------
+
+**Résultat.** Le té de reprise de l'exemple rend Cb = −1,875 pour −1,88
+publié et Cs = 0,102 pour 0,10.
+
+**Source** (relue) : *ASHRAE Handbook — Fundamentals*, 2001 SI, ch. 34,
+exemple 8, **Table 12 p. 34.24** : té à 30° ED5-1, As/Ac = 1,0,
+Ab/Ac = 0,444, coefficient de branche −1,88 (section 2), de passage 0,10
+(section 1).
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Aeraulic import TeeJunction
+
+    # ASHRAE Fundamentals 2001 SI, ch. 34, exemple 8, Table 12 p. 34.24 :
+    # té de reprise à 30° ED5-1, As/Ac = 1,0, Ab/Ac = 0,444 (200 mm sur 300 mm) ;
+    # branche 250 L/s, commun 950 L/s. Publié : Cb = -1,88 et Cs = 0,10.
+    def te(mode):
+        t = TeeJunction()
+        t.model = "ashrae"
+        t.ashrae_code = "ED5-1"
+        t.junction_type = "converging"
+        t.d_hyd = 0.200
+        t.mode = mode                         # "branch" ou "straight"
+        t.q_ratio_branch = 0.250 / 0.950      # Qb/Qc
+        t.area_ratio_branch = (0.200 / 0.300) ** 2
+        t.area_ratio_straight = 1.0
+        return t.xi()
+
+    print(f"Cb {te('branch'):.4f}   (publié -1.88)")
+    print(f"Cs {te('straight'):.4f}   (publié 0.10)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    Cb -1.8754   (publié -1.88)
+    Cs 0.1016   (publié 0.10)
+
+**Pourquoi l'écart de 0,005.** La table imprime Qb/Qc = 0,25 ; les débits de
+l'exemple donnent 250/950 = 0,263. Le modèle interpole linéairement la table
+ED5-1 à ce rapport ; le livre arrondit à deux chiffres.
+
+**Piège.** Un coefficient **négatif** n'est pas une erreur : sur une jonction
+convergente, le courant lent gagne de l'énergie par mélange (ch. 34,
+p. 34.11). La perte de la section 2 en tient compte : ΣC = 1,54 − 1,88 =
+−0,34.
+
 Pour aller plus loin
 --------------------
 
@@ -210,12 +261,28 @@ Pour aller plus loin
 - Source : ASHRAE Handbook-Fundamentals 2001 (SI), ch. 34 (tables de jonction) ;
   convention de vitesse de référence de la 2021 (SI), ch. 21, éq. (32) et (33).
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : ASHRAE Fundamentals 2001 SI, ch. 34, Ex. 8, Table 12 p. 34.24, relu
    :class: validation
 
-   **ASHRAE Fundamentals 2021 ch.21 : tés de gaine** (C selon le débit et la géométrie de branche).
+   **Montage** : té de reprise ED5-1, branche 200 mm / 250 L/s, commun
+   300 mm / 950 L/s, ``model = 'ashrae'``.
 
-   Vérifié par ``test/ThermodynamicCycles/Aeraulic/test_ashrae_junctions.py``.
+   .. list-table::
+      :header-rows: 1
 
-   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.21 (junctions).
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - Cb
+        - −1,88
+        - -1.8754
+        - +0,005
+      * - Cs
+        - 0,10
+        - 0.1016
+        - +0,002
 
+   **Conclusion.** Coefficients de jonction ASHRAE validés à l'arrondi du livre
+   (détail : :ref:`validation_te_ashrae_ex8`). Test :
+   ``test/ThermodynamicCycles/Aeraulic/test_ashrae_junctions.py``.
