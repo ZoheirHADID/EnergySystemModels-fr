@@ -255,9 +255,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/detente_distributeurs.rst": {
-   "blocs": 7,
-   "empreinte": "7d2b791cb4a65692",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 8,
+   "empreinte": "ed71959716e74151",
+   "mesure": "2026-12-09T04:40",
    "figures": [
     "../images/schema_expansion_valve.svg"
    ],

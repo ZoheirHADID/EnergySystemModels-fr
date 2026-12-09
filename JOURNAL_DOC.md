@@ -2333,3 +2333,10 @@ expliqués dans la page.
 - **Fait.** Gicquel 2021 ch. 17 relu (p. 471-472, 478, Fig. 17.2). MultiEffectEvaporator en simple effet : jus d'orange, vapeur 0,486 kg/s pour 0,487, OSC 1,482 pour 1,48, ESC 819 pour 825 ; eau de mer (Raoult NaCl, cp 4,0 supposé), 2 506 kW pour 2 513, ébullition 101,16 °C pour 101,1, OSC 1,262 pour 1,27. Défauts du code (23,2 °C, cp 3,8) déclarés absents du texte. Encadré « l'exemple publié » remplacé ; multi-effet, MVR, osmose inverse et MSF déclarés non confrontés.
 - **Banc.** Cran 5. **Build.** 0 warning.
 - **Suivant.** `detente_distributeurs` ; VB13 dans `collecteur_distributeur`.
+
+## 2026-12-09 (nuit, 44) — F8 chapitre 002 : détente et distributeurs
+
+- **Unité.** `002-thermodynamic_cycles/detente_distributeurs.rst`.
+- **Fait.** Moran 2003 Ex. 5.9 (calorimètre à laminage) relu : titre publié 0,957 imposé à 300 lbf/in², sortie 249,4 °F pour 250 et h 1 168,5 pour 1 168,8 Btu/lb. Ancien encadré (loi d'orifice Idel'chik, sans objet pour un détendeur isenthalpe, sans chiffre) retiré ; distributeurs déclarés sans valeur publiée à confronter.
+- **Banc.** Cran 5. **Build.** 0 warning.
+- **Suivant.** `distillation` ; VB13 dans `collecteur_distributeur`.

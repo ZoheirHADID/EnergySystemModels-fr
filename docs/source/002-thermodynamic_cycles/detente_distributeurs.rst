@@ -287,6 +287,84 @@ Sortie réelle :
   isenthalpique, pas un résultat de calcul. La perte du détendeur se lit dans
   le gaz de flash, pas dans ``Q_exp``.
 
+.. _validation_detendeur:
+
+Validation chiffrée : calorimètre à laminage, Moran et al., Example 5.9
+-----------------------------------------------------------------------
+
+**Résultat.** Le détendeur retrouve la sortie d'un calorimètre à laminage
+publié : 249,4 °F pour 250, enthalpie 1 168,5 Btu/lb pour 1 168,8.
+
+**Source** (relue) : M. J. Moran *et al.*, *Introduction to Thermal Systems
+Engineering*, Wiley, 2003, **Example 5.9 « Measuring Steam Quality »,
+p. 115-116**. Vapeur humide à 300 lbf/in² laminée jusqu'à 14,7 lbf/in² ; la
+sortie mesurée (250 °F) donne un titre de 0,957.
+
+**Montage.** Le livre remonte de la sortie au titre ; ici on impose le titre
+publié à l'entrée et on compare la sortie calculée.
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Expansion_Valve import Expansion_Valve
+    from ThermodynamicCycles.FluidPort.FluidPort import ThermoPropsSI
+
+    # Moran et al. (2003), Example 5.9 p. 115-116 : calorimètre à laminage sur une conduite de
+    # vapeur à 300 lbf/in² ; la vapeur sort à 14,7 lbf/in² et 250 °F. Titre publié : 0,957.
+    # Ici le sens est inversé : on impose le titre publié et on retrouve la sortie.
+    PSI = 6894.757
+    P1, P2 = 300 * PSI, 14.7 * PSI
+    ev = Expansion_Valve.Object()
+    ev.Inlet.fluid, ev.Inlet.F = "water", 1.0
+    ev.Inlet.P = P1
+    ev.Inlet.h = ThermoPropsSI("H", "P", P1, "Q", 0.957, "water")
+    ev.Outlet.P = P2
+    ev.calculate()
+
+    T2_F = (ev.Outlet.T - 273.15) * 9 / 5 + 32
+    print(f"Sortie : {T2_F:.1f} °F (publié 250), {ev.Outlet.T - 273.15:.1f} °C")
+    print(f"h2 = h1 : {ev.Outlet.h / 2326:.1f} Btu/lb (publié 1168.8)")
+    print(f"État de sortie : {'vapeur surchauffée' if ev.Outlet.T > ThermoPropsSI('T', 'P', P2, 'Q', 1, 'water') else 'diphasique'}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    Sortie : 249.4 °F (publié 250), 120.8 °C
+    h2 = h1 : 1168.5 Btu/lb (publié 1168.8)
+    État de sortie : vapeur surchauffée
+
+**Pourquoi 0,6 °F d'écart.** Le titre publié est arrondi à trois chiffres :
+0,001 de titre vaut environ 0,8 Btu/lb, soit l'écart observé.
+
+**Consigne.** Le détendeur sert aussi hors du froid : vapeur, gaz naturel,
+tout fluide CoolProp. La sortie peut être surchauffée, comme ici.
+
+.. admonition:: Validation : Moran et al. 2003, Example 5.9 p. 115-116, relu
+   :class: validation
+
+   **Source** : Moran et al., *Introduction to Thermal Systems Engineering*, 2003.
+   **Montage** : eau, 300 → 14,7 lbf/in², titre d'entrée 0,957 imposé.
+
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - Sortie (°F)
+        - 250
+        - 249.4
+        - −0,6 °F
+      * - h2 = h1 (Btu/lb)
+        - 1168,8
+        - 1168.5
+        - −0,03 %
+
+   **Conclusion.** Détente isenthalpe validée (détail :
+   :ref:`validation_detendeur`). Les distributeurs directionnels ne font que
+   recopier l'état : aucune valeur publiée à confronter.
+
 .. _directional_control:
 
 Distributeurs directionnels (``DirectionalControl``)
@@ -572,12 +650,6 @@ Sortie réelle :
    n'appliquent aucune perte de charge ni loi :math:`K_v`. Pour un réglage
    hydraulique avec perte de charge et autorité, voir la :ref:`valve_3_voies`.
 
-.. admonition:: Validation : l'exemple publié
-   :class: validation
-
-   **Détente isenthalpique et loi d'orifice** : CoolProp pour l'état détendu, orifice critique selon Idel'chik pour le débit bloqué.
-
-   Source : **I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, section 4 (orifices) ; états CoolProp.
 
 .. _servovalve_scene:
 
