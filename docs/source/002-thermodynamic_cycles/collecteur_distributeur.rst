@@ -212,6 +212,70 @@ Pièges
   charges diffèrent : c'est elle qui décide de quel côté circule le débit du
   collecteur, donc des tronçons qui portent le plus de pertes.
 
+.. _validation_collecteur:
+
+Validation chiffrée : Idel'chik, Diagramme 7.40
+-----------------------------------------------
+
+**Résultat.** Collecteur bien dimensionné (A₁′ ≤ 1) : le modèle retrouve la
+résistance publiée à 3 % près. Collecteur sous-dimensionné : le modèle est en
+dessous, jusqu'à −26 % à A₁′ = 1,6.
+
+**Source** (relue le 09/12/2026) : I. E. Idel'chik, *Handbook of Hydraulic
+Resistance*, 4ᵉ éd., Begell House, 2008, **Diagramme 7.40, p. 567** :
+distributeur à section constante (K₁ = 0), piquages à 90°, L/D ≤ 150,
+Re ≥ 10⁴. ζ = Δp/(ρw²/2) rapporté à la vitesse d'entrée, tabulé en fonction de
+A₁′ = f̄/√(0,6 + (f_s/f_a)² + ζ_sec + ζ_app), f̄ = n·f_s/F_in.
+
+**Montage.** Six collecteurs du test de la bibliothèque, chaque piquage débouchant
+librement (ζ de sortie 1, plus ζ_b) ; table de la ligne K₁ = 0, L/D = 5-10,
+interpolée linéairement.
+
+.. code-block:: python
+
+    import numpy as np
+    from ThermodynamicCycles.Hydraulic import Manifold as M
+
+    # Idel'chik 2008, Diagramme 7.40 p. 567 : distributeur à section constante (K1 = 0),
+    # piquages à 90°, L/Dh = 5 à 10. Table de zeta = dp / (rho.w_in^2/2) en fonction de A1'.
+    A1_TAB = [0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.2, 2.4, 2.6]
+    ZETA_TAB = [2.40, 2.10, 2.00, 1.80, 1.65, 1.60, 1.50, 1.38, 1.30, 1.20, 1.13, 1.07]
+
+    print(" n  d_piq  d_coll  pas   zeta_b  L/Dh  A1'    table   modèle   écart")
+    for n, d_tap, d_h, pas, zeta_b in [(6, 0.10, 0.20, 0.30, 1.0), (8, 0.08, 0.20, 0.20, 0.0),
+                                       (6, 0.10, 0.20, 0.30, 0.0), (10, 0.10, 0.25, 0.25, 0.0),
+                                       (12, 0.10, 0.20, 0.15, 0.5), (8, 0.10, 0.20, 0.20, 0.0)]:
+        a1 = M.idelchik_header_characteristic(n, d_tap, d_h, zeta_b)
+        table = np.interp(a1, A1_TAB, ZETA_TAB)
+        o = M.Object()
+        o.spec = M.ManifoldSpec("distributor", d_h, [pas * (i + 1) for i in range(n)], d_tap)
+        o.tap_load_zeta = 1.0 + zeta_b          # sortie libre (1) + résistance du départ
+        o.F = 40.0                              # kg/s d'eau
+        o.calculate()
+        print(f"{n:2d}  {d_tap:.2f}   {d_h:.2f}    {pas:.2f}  {zeta_b:4.1f}   {pas * n / d_h:4.1f}  "
+              f"{a1:.3f}  {table:.3f}   {o.zeta_total:.3f}   {100 * (o.zeta_total / table - 1):+.0f} %")
+
+Sortie réelle :
+
+.. code-block:: text
+
+     n  d_piq  d_coll  pas   zeta_b  L/Dh  A1'    table   modèle   écart
+     6  0.10   0.20    0.30   1.0    9.0  0.930  1.870   1.888   +1 %
+     8  0.08   0.20    0.20   0.0    8.0  1.012  1.791   1.744   -3 %
+     6  0.10   0.20    0.30   0.0    9.0  1.186  1.661   1.472   -11 %
+    10  0.10   0.25    0.25   0.0   10.0  1.265  1.634   1.335   -18 %
+    12  0.10   0.20    0.15   0.5    9.0  2.070  1.265   1.017   -20 %
+     8  0.10   0.20    0.20   0.0    8.0  1.581  1.509   1.122   -26 %
+
+**Pourquoi l'écart.** Il croît avec A₁′, donc avec l'inégalité de répartition.
+Cause non établie : le diagramme interpole des essais (réf. 50 de l'ouvrage, non
+détenue) sans définir Δp, et le té divergent du modèle porte déjà +23 % d'écart
+à sa propre table (:doc:`../004-hydraulic/coudes_tes_singularites`).
+
+**Consigne.** Pour un collecteur dont la section des piquages cumulée approche
+celle du collecteur (A₁′ > 1), majorer la perte du collecteur de 20 à 30 % ou la
+lire dans la table de la p. 567.
+
 Voir aussi
 ----------
 
@@ -219,10 +283,31 @@ Voir aussi
 * :doc:`../ports_connexions` — les ports fluides du réseau nodal
   (``HydraulicNetwork``, ``LocalLossElement``).
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Idel'chik 2008, Diagramme 7.40 p. 567, relu
    :class: validation
 
-   **Répartition dans un collecteur à piquages** : le solveur nodal retrouve la répartition de Menon (éq. 2.38) à 2e-3 près.
+   **Source** : Idel'chik, *Handbook of Hydraulic Resistance*, 4ᵉ éd., 2008.
+   **Montage** : distributeur à section constante, piquages en sortie libre, ζ total
+   comparé à la table (K₁ = 0, L/D = 5-10).
 
-   Source : **P. N. Menon, *Piping Calculations Manual* (2005)**, éq. 2.38.
+   .. list-table::
+      :header-rows: 1
 
+      * - A₁′ (8 piquages sur DN200)
+        - Table
+        - Modèle
+        - Écart
+      * - 1.012
+        - 1,791
+        - 1,744
+        - −3 %
+      * - 1.581
+        - 1,509
+        - 1,122
+        - −26 %
+
+   Piquages DN80 (A₁′ = 1,01) puis DN100 (A₁′ = 1,58).
+
+   **Conclusion.** Validé pour un collecteur bien dimensionné (A₁′ ≤ 1) ; sous-estimé
+   au-delà, écart documenté (détail : :ref:`validation_collecteur`). L'ancien
+   encadré citait Menon éq. 2.38 : ce test vérifie le solveur maillé, pas ce modèle.

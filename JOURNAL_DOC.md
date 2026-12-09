@@ -2298,3 +2298,10 @@ expliqués dans la page.
 - **Fait.** Validations réexécutées : option `idelchik_6_7` exacte aux dix angles (0,125 à 20°, 0,318 à 45°, 1,188 à 90°). Puces, conclusions, encadrés et exemple (627 Pa) mis à jour. BUGS_LIB : résidu ζ_loc fermé, défaut toujours ouvert.
 - **Banc.** Cran 5 sur les deux pages. **Build.** 0 warning.
 - **Suivant.** Reprise F8 chapitre 002 après `chiller`.
+
+## 2026-12-09 (nuit, 39) — F8 chapitre 002 : collecteur / distributeur
+
+- **Unité.** `002-thermodynamic_cycles/collecteur_distributeur.rst`.
+- **Fait.** L'ancien encadré citait Menon éq. 2.38, qui vérifie le solveur maillé et non `Manifold`. Idel'chik 2008, Diagramme 7.40 p. 567 relu ; six collecteurs du test lib comparés à la **table** (K1 = 0, L/D 5-10) : +1 / −3 % pour A1' ≤ 1, −11 à −26 % au-delà. La lib compare à la formule d'interpolation (−11 à −37 %) : demande envoyée (sprint). Consigne : majorer de 20-30 % ou lire la table pour A1' > 1. Clés de l'encadré mises sous une forme que le banc retrouve dans la sortie.
+- **Banc.** Cran 5. **Build.** 0 warning.
+- **Suivant.** `combustion_moteurs`.
