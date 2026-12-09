@@ -2635,3 +2635,10 @@ expliqués dans la page.
 - **Fait.** Example 2 p. 1.12 relu (10 m³/s d'air saturé à 2 °C ; W1 4,38 g/kg, h1 13,0 kJ/kg, v1 0,785 m³/kg, 12,74 kg/s d'air sec). Section exécutée : 4,364 g/kg, 12,94 kJ/kg, 12,71 kg/s (−0,4 %, −0,06, −0,2 % : lecture du diagramme). Encadré générique remplacé par le tableau Publié / Modèle / Écart ; piège du débit humide aux conditions de l'objet.
 - **Banc.** 5 → 5. **Build.** 0 warning.
 - **Suivant.** `composant_capteur_air`, `composant_recuperateur_plaques`.
+
+## 2026-12-09 (soir, 86) — capteur d'air : ASHRAE 2021 ch. 1 exemple 1 ; défaut R de l'air sec trouvé
+
+- **Unité.** `003-ahu_modules/composant_capteur_air.rst` (AirSensor).
+- **Fait.** Example 1 p. 1.12 relu (40 °C / 20 °C humide : W 6,5, h 56,7, HR 14 %, v 0,896) et éq. (28) p. 1.10. Section exécutée (FreshAir + cinq AirSensor) : h 56,73, HR 14,0, W 6,40 (éq. 35 exacte, h publié cohérent avec 6,40), v 0,8982 (+0,22 %). Cause du +0,22 % : `Air_rho_hum` prend Ra = 287,66 (non sourcé) au lieu de 287,042 → BUGS_LIB + `sprint/demande-loop-doc-fr-air-rho-hum-2026-12-09.md`. Écart publié « documenté, non corrigé ».
+- **Banc.** 5 → 5 (un premier passage à 2 : le mot « sortie » dans le montage de l'encadré le faisait lire comme un tableau de sortie ; reformulé). **Build.** 0 warning.
+- **Suivant.** `composant_recuperateur_plaques`.

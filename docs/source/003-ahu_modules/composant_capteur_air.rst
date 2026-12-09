@@ -154,10 +154,104 @@ Sortie réelle :
    Enthalpie              38.552 kJ/kg air sec
    Pression               1.013 bar
 
-.. admonition:: Validation : l'exemple publié
+.. _validation_airsensor_ashrae_ex1:
+
+Validation chiffrée : ASHRAE 2021, ch. 1, exemple 1 (état d'air)
+----------------------------------------------------------------
+
+**Résultat.** Enthalpie et humidité relative mesurées sur l'air de l'exemple
+sont retrouvées (56,73 kJ/kg pour 56,7 ; 14,0 % pour 14). L'humidité absolue
+est à −1,5 % de la lecture sur diagramme. Le volume massique est trop haut de
+0,22 % : c'est un défaut connu, documenté et non corrigé.
+
+**Source** (relue) : *ASHRAE Handbook — Fundamentals*, 2021 SI, ch. 1,
+**Example 1 p. 1.12** : air à 40 °C sec, 20 °C humide, 101,325 kPa ; lu sur le
+diagramme : W = 6,5 g/kg, h = 56,7 kJ/kg, HR = 14 %, v = 0,896 m³/kg d'air
+sec. Volume massique : éq. (28) p. 1.10,
+v = 0,287 042 (t + 273,15)(1 + 1,607 858 W)/p.
+
+.. code-block:: python
+
+   from AHU.air_humide import air_humide as ah
+   from AHU.FreshAir.FreshAir import Object as FreshAir
+   from AHU.Sensor.AirSensor import Object as AirSensor
+
+   # ASHRAE Fundamentals 2021 SI, ch. 1, Example 1 p. 1.12 : air à 40 °C sec,
+   # 20 °C humide, 101,325 kPa. Publié (diagramme) : W = 6,5 g/kg, h = 56,7 kJ/kg,
+   # HR = 14 %, v = 0,896 m³/kg d'air sec.
+   air = FreshAir()
+   air.T, air.RH = 40.0, ah.Air_RH(T_db=40, T_wb=20)   # état fixé par T sèche et T humide
+   air.F_m3h = 3600                                    # 1 m³/s
+   air.calculate()
+
+   mesure = {}
+   for grandeur in ("Humidité absolue", "Enthalpie", "Humidité relative",
+                    "Débit volumique", "Débit air sec"):
+       capteur = AirSensor()
+       capteur.Inlet = air.Outlet
+       capteur.measurement_type = grandeur
+       mesure[grandeur] = capteur.calculate()
+
+   print(f"W_g/kg    {mesure['Humidité absolue']:.2f}   (publié 6.5)")
+   print(f"h_kJ/kg   {mesure['Enthalpie']:.2f}   (publié 56.7)")
+   print(f"HR_%      {mesure['Humidité relative']:.1f}   (publié 14)")
+   v = mesure["Débit volumique"] / 3600 / mesure["Débit air sec"]
+   print(f"v_m3/kg   {v:.4f}   (publié 0.896)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   W_g/kg    6.40   (publié 6.5)
+   h_kJ/kg   56.73   (publié 56.7)
+   HR_%      14.0   (publié 14)
+   v_m3/kg   0.8982   (publié 0.896)
+
+**Pourquoi W = 6,40 et non 6,5.** L'humidité absolue tirée de la température
+humide suit l'éq. (35) d'ASHRAE (gaz parfaits), qui donne 6,40 g/kg ; le
+diagramme se lit au demi-g/kg près. L'enthalpie publiée, 56,7 kJ/kg, est
+cohérente avec 6,40 et non avec 6,5 (qui donnerait 57,0).
+
+**Pourquoi v = 0,8982 et non 0,896 : défaut documenté, non corrigé.**
+``Air_rho_hum`` prend pour l'air sec R = 287,66 J/kg·K, sans source, au lieu de
+287,042 (éq. 28) : l'écart de 0,22 % est exactement le rapport des deux. Toutes
+les conversions m³/h ↔ kg/s (``FreshAir.F_m3h``, ``Débit volumique``,
+``Débit normal``) héritent de cet écart. Défaut transmis à la bibliothèque
+(``BUGS_LIB.md``, 09/12/2026).
+
+**Piège.** Le capteur lit le port sans rien recalculer : il rend la précision
+du composant amont, pas plus.
+
+.. admonition:: Validation : ASHRAE Fundamentals 2021 SI, ch. 1, Ex. 1 p. 1.12, relu
    :class: validation
 
-   **Grandeurs mesurables d'un état d'air humide** : T, T humide, humidité relative, comparées à ``HAPropsSI``.
+   **Montage** : ``FreshAir`` à 40 °C (HR tirée de la température humide de
+   20 °C), cinq ``AirSensor`` branchés sur son ``Outlet``.
 
-   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1 ; **CoolProp** (``HAPropsSI``).
+   .. list-table::
+      :header-rows: 1
 
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - h_kJ/kg
+        - 56,7
+        - 56.73
+        - +0,03
+      * - HR_%
+        - 14
+        - 14.0
+        - 0
+      * - W_g/kg
+        - 6,5
+        - 6.40
+        - −1,5 % (lecture du diagramme)
+      * - v_m3/kg
+        - 0,896
+        - 0.8982
+        - +0,22 % (R de l'air sec, défaut documenté)
+
+   **Conclusion.** Enthalpie et humidité relative validées. Volume massique
+   **documenté, non corrigé** : +0,22 % (détail :
+   :ref:`validation_airsensor_ashrae_ex1`).
