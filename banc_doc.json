@@ -762,8 +762,8 @@
   },
   "docs/source/003-ahu_modules/cta_air_neuf.rst": {
    "blocs": 2,
-   "empreinte": "ac401b61ea99ca61",
-   "mesure": "2026-12-08T14:07",
+   "empreinte": "4ab9c40fcc9eb390",
+   "mesure": "2026-12-09T20:15",
    "figures": [
     "../images/schema_cta_air_neuf.svg",
     "../images/003_cta_air_neuf_psychrometrique.svg"

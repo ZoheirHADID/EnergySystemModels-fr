@@ -84,9 +84,9 @@ Utilisation
     Outlet.F_dry (kg/s)        1.048
     Outlet.P (Pa)             101325
     Outlet.P/10^5 (bar)          1.0
-    Outlet.h (kJ/kg)            41.0
+    Outlet.h (kJ/kg)            40.9
     Outlet.w (g/kgdry)             8
-    Outlet.Pv_sat (Pa)        2415.2
+    Outlet.Pv_sat (Pa)        2412.2
     HumidType                 vapeur
     F_water (kg/s)          0.003863
     Q_th (kW)                   0.01
@@ -94,6 +94,11 @@ Utilisation
 Lecture : pour réchauffer 3 000 m³/h d'air de 5 °C à 20 °C il faut **15,9 kW** ;
 pour amener ensuite l'air à 8 g/kg il faut injecter **0,0039 kg/s de vapeur**
 (≈ 14 kg/h), soit une dérive de température de seulement 0,5 K.
+
+**Piège : la ligne ``Q_th (kW)`` de l'humidificateur affiche 0.01.** Le
+``df`` divise par 1000 une puissance déjà en kW : la vapeur apporte en réalité
+``HMD.Q_th`` = 10,3 kW (1,048 kg/s × (40,9 − 31,1) kJ/kg). Lisez
+``HMD.Q_th``, pas la ligne du tableau (défaut signalé à la bibliothèque).
 
 Paramètres possibles
 --------------------
@@ -238,9 +243,16 @@ La fonction ``Air_connect()`` permet de chaîner les composants en connectant la
 - **Humidification vapeur** : Ligne quasi-horizontale (T légèrement augmente)
 - **Humidification adiabatique** : Ligne isoenthalpique (h constant)
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : par composant, sur des exemples publiés
    :class: validation
 
-   **Récupérateur, batterie et ventilateur** : le bilan d'un caisson neuf suit ASHRAE ch.1 (air humide) et le NUT-ε de Kays & London.
+   La chaîne n'a pas d'exemple publié d'un seul tenant ; chaque maillon est
+   validé sur sa page :
 
-   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1 ; **Kays & London** (NUT-ε).
+   * air neuf — ASHRAE Fundamentals 2021, ch. 1, Ex. 2 p. 1.12
+     (:ref:`validation_freshair_ashrae_ex2`) ;
+   * humidification à la vapeur — ASHRAE Fundamentals 2021, ch. 1, Ex. 5
+     p. 1.15 (:ref:`validation_humidifier_ashrae_ex5`).
+
+   Le chauffage à humidité absolue constante suit l'éq. (41) du même
+   chapitre (Ex. 2 p. 1.12) : Q = ṁ_as (h2 − h1).

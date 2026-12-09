@@ -1393,3 +1393,11 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Effet.** La doc FR écrivait « 53,5 W » pour 53,5 kW (corrigé côté doc). Un utilisateur qui lit le commentaire se trompe d'un facteur 1000.
 - **À faire (lib).** Corriger le commentaire (kW) ; aucun changement de valeur.
 - **Statut.** ouvert.
+
+## 2026-12-09 — `Humidifier.df` : ligne `Q_th (kW)` divisée par 1000
+
+- **Fichier.** `src/AHU/Humidification/Humidifier.py` l. 246 : `round(self.Q_th/1000, 3)` sous l'étiquette `'Q_th (kW)'` (l. 249), alors que `Q_th = (h_o − h_i) × F_dry` (l. 225) est déjà en kW.
+- **Mesure (exécutée).** CTA d'air neuf de la doc (3 000 m³/h, 5 °C / 80 %, batterie à 20 °C, vapeur à 8 g/kg) : `HMD.Q_th` = 10,336 kW, `HMD.df` affiche `Q_th (kW) 0.01`.
+- **Effet.** Le tableau d'un humidificateur vapeur annonce une puissance mille fois trop faible ; `HeatingCoil.df` affiche bien des kW (15,9), d'où une incohérence dans la même CTA.
+- **À faire (lib).** Retirer `/1000` (ou renommer l'étiquette en MW, peu utile).
+- **Statut.** ouvert, transmis à la loop lib.

@@ -2649,3 +2649,10 @@ expliqués dans la page.
 - **Fait.** Example 5 p. 26.33-26.34 relu (6 kg/s de chaque côté, −18 °C / 60 % et 23 °C / 10 %, ε 60 %, c_p 1) : t2 6,60 / 6,7 (le livre arrondit q à 148 avant de calculer t2), t4 −1,54 / −1,7 (c_p constant du livre), q 148,6 / 148 kW. Encadré Kays & London / ε-NUT remplacé : le modèle impose l'efficacité, il ne fait pas d'ε-NUT. Unité corrigée dans la variante : 53,5 kW (et non W) ; commentaire de la lib en W → BUGS_LIB.
 - **Banc.** 5 → 5, mesuré contre le HEAD de la lib (`git archive`) : le working tree de la lib porte le correctif non committé de `Air_rho_hum` (github-38), qui décale les sorties en `F_m3h` (exemple 1 : 66,897 → 67,041). **Build.** 0 warning.
 - **Suivant.** Pages en `F_m3h` à rejouer au commit `Air_rho_hum` ; puis `cta_air_neuf`.
+
+## 2026-12-09 (soir, 88) — CTA d'air neuf : recul rattrapé, défaut Q_th du df
+
+- **Unité.** `003-ahu_modules/cta_air_neuf.rst`.
+- **Fait.** Page tombée de 5 à 2 (h vapeur délégué à CoolProp, lib 9e74f862) : sortie de l'humidificateur rejouée (h 40,9, Pv_sat 2 412,2). Défaut trouvé : `Humidifier.df` divise `Q_th` par 1000 sous l'étiquette kW (0,01 au lieu de 10,34) → BUGS_LIB + piège dans la page. Encadré générique (« récupérateur, ventilateur, NUT-ε », absents de la chaîne) remplacé par les validations par composant (FreshAir Ex. 2, Humidifier Ex. 5, éq. 41).
+- **Banc.** 2 → 5, mesuré contre le HEAD de la lib (WIP `Air_rho_hum` non committé dans le working tree). **Build.** 0 warning.
+- **Suivant.** `generic_ahu`, `refroidisseur_evaporatif` ; rejeu des pages en `F_m3h` au commit `Air_rho_hum`.
