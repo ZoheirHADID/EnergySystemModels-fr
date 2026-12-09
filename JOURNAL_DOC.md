@@ -2572,3 +2572,10 @@ expliqués dans la page.
 - **Fait.** Demande de Zoheir transmise à la loop lib (sprint/demande-loop-doc-fr-turpe-df-simulation-ps-2026-12-09.md), livrée en 3adacb90 (PyPI 202612090009). Bloc exécuté : section « Simulation PS » de `df` (+500 kW : Δ TURPE période 1 359,33 €, Δ soutirage fixe annuel 16 005 €/an, Δ TURPE + CTA annuel 19 514,90 €/an, Δ 0 €/MWh par poste) ; table de lecture des lignes ; phrase « df reste celui du contrat actuel » corrigée ; tableau des sorties complété.
 - **Banc.** 5 → 5 (12 blocs). **Build.** 0 warning.
 - **Suivant.** `registre_iris` (validation Pithoud p. 18 à exécuter dans la page), `ventilateur`.
+
+## 2026-12-09 (fin d'après-midi, 77) — TURPE : simulation PS en colonnes de `df`
+
+- **Unité.** `010-achat-energie/contrat_electricite.rst`.
+- **Fait.** La lib (1b3bb857, demande de Zoheir) a remplacé la section « Simulation PS » par des colonnes par scénario sur les lignes de la facture (`Entrée(s)/Résultat/Annuel/Δ Résultat/Δ Annuel/Effet [nom]`). Exemple rejoué : CS Fixe Pointe Δ Annuel [+500 kW] = 16 005 €/an, TOTAL TURPE Δ Résultat 1 359,33 € ; table des colonnes et tableau des sorties réécrits. Grilles remises à jour (254, TURPE 5 BT ≤ 36 kVA 2018-2021 ajouté, lib 32983a0a) ; exemple d'erreur déplacé en 2017.
+- **Banc.** 5 → 5 (recul 2 rattrapé). **Build.** 0 warning.
+- **Suivant.** `registre_iris`, `ventilateur`.

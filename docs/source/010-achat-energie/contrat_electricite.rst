@@ -101,8 +101,9 @@ Sortie réelle :
 
 .. code-block:: text
 
-   224 grilles
+   254 grilles
    domaine_tension   TURPE                   versions      debut        fin  grilles
+       BT < 36 kVA TURPE 5     CU, CU4, LU, MU4, MUDT 2018-08-01 2021-07-31       30
        BT < 36 kVA TURPE 6     CU, CU4, LU, MU4, MUDT 2022-08-01 2025-07-31       40
        BT < 36 kVA TURPE 7     CU, CU4, LU, MU4, MUDT 2025-08-01 2029-07-31       20
        BT > 36 kVA TURPE 4                 CU, LU, MU 2014-01-01 2017-07-31       14
@@ -120,13 +121,13 @@ grilles TURPE 7 couvrent les trois domaines, toutes leurs versions et les deux
 cadres (contrat unique et CARD) jusqu'au 31 juillet 2029. Une période sans
 grille lève ``GrilleTURPEIntrouvableError`` (une ``LookupError``), dont le
 message liste les grilles de la combinaison demandée ; par exemple BT < 36 kVA
-avant le 1er août 2022 :
+avant le 1er août 2018 :
 
 .. code-block:: text
 
    GrilleTURPEIntrouvableError : Aucune grille TURPE BT < 36 kVA / CU / contrat unique
-   ne couvre toute la période du 2021-01-01 au 2021-01-31 ; grilles disponibles :
-   TURPE 6 du 2022-08-01 au 2023-07-31, TURPE 6 du 2023-08-01 au 2024-…
+   ne couvre toute la période du 2017-01-01 au 2017-01-31 ; grilles disponibles :
+   TURPE 5 du 2018-08-01 au 2019-07-31, TURPE 5 du 2019-08-01 au 2020-07-31, …
 
 Le TURPE 7 HTA-BT est entré en vigueur le 1er août 2025 (CRE, délibération
 n° 2025-78 du 13 mars 2025) : les grilles TURPE 6 s'arrêtent au 31 juillet
@@ -449,8 +450,8 @@ Sortie réelle (lignes de calcul intermédiaires résumées par « … ») :
      - Simulation de changement de puissance souscrite : contrat actuel contre
        ``hausse_PS_kW`` (« +0 kW » par défaut, écarts nuls) ; absents si
        ``hausse_PS_kW=None`` (:ref:`turpe_hausse_ps_contrat`) ; si
-       ``hausse_PS_kW`` ≠ 0, ``df`` en reprend l'essentiel dans sa section
-       « Simulation PS »
+       ``hausse_PS_kW`` ≠ 0, ``df`` en reprend l'essentiel dans des colonnes
+       ``[nom du scénario]``
    * - ``euro_TURPE``, ``euro_CTA``, ``euro_CSPE_TICFE``, ``euro_fourniture``, ``euro_total``
      - Montants de la période, en EUR HTVA
    * - ``euro_CG``, ``euro_CC``, ``euro_CS_fixe``, ``euro_CS_variable``, ``euro_mois_CMDPS``, ``euro_CACS``
@@ -676,8 +677,7 @@ Ce qu'il faut lire :
 
 - **La facture ne change pas** : ``euro_TURPE``, ``df_totaux`` et les sections
   de facture de ``df`` restent ceux du contrat actuel (63 636,38 €). Le
-  scénario est ajouté à ``df`` dans une section à part, « Simulation PS »
-  (ci-dessous).
+  scénario est ajouté à ``df`` en colonnes, sur les mêmes lignes (ci-dessous).
 - **Part fixe** : +16 005 €/an = 500 kW × b\ :sub:`1` 32,01 €/kW/an (CRE,
   délibération n° 2024-122, annexe 2, HTA LU pointe fixe au 1er novembre
   2024). Les cinq puissances sont égales : tout le fixe porte sur la pointe.
@@ -687,9 +687,9 @@ Ce qu'il faut lire :
 
 **La comparaison dans** ``df``
 
-Quand ``hausse_PS_kW`` n'est pas nul, ``df`` reçoit une section
-**« Simulation PS »** après « Annuel ». Chaque ligne commence par le nom du
-scénario (« +500 kW : »). Le même exemple, complet :
+Quand ``hausse_PS_kW`` n'est pas nul, ``df`` garde ses lignes et reçoit des
+**colonnes par scénario**, suffixées du nom du scénario (« [+500 kW] »). Le
+même exemple, complet :
 
 .. code-block:: python
 
@@ -708,61 +708,54 @@ scénario (« +500 kW : »). Le même exemple, complet :
    calc = TurpeCalculator(contrat, input_Tarif(c_euro_kWh_HPH=0.1, c_euro_kwh_CSPE_TICFE=0.0225), facture)
    calc.calculate_turpe()
 
-   print(calc.df["Section"].unique().tolist())
-   sim = calc.df[calc.df["Section"] == "Simulation PS"]
-   print(sim[["Ligne", "Entrée(s)", "Coefficient", "Résultat", "Annuel"]].to_string(index=False))
+   # colonnes du scénario « +500 kW » à côté de la facture actuelle
+   scenario = [c for c in calc.df.columns if "[" in c]
+   print(scenario)
+   acheminement = calc.df[calc.df["Section"] == "Acheminement (TURPE)"]
+   print(acheminement[["Ligne", "Résultat", "Annuel", "Δ Résultat [+500 kW]",
+                       "Δ Annuel [+500 kW]", "Effet [+500 kW]"]].to_string(index=False))
 
-Sortie réelle (bibliothèque ``energysystemmodels`` 3adacb90) :
+Sortie réelle (bibliothèque ``energysystemmodels`` 1b3bb857) :
 
 .. code-block:: text
 
-   ['Contrat', 'Fourniture', 'Acheminement (TURPE)', 'Taxes et contributions', 'Totaux', 'Annuel', 'Simulation PS']
-                                          Ligne                                                                                         Entrée(s) Coefficient Résultat   Annuel
-           +500 kW : puissances souscrites (kW) 5 852.2 / 5 852.2 / 5 852.2 / 5 852.2 / 5 852.2 → 6 352.2 / 6 352.2 / 6 352.2 / 6 352.2 / 6 352.2                              
-                  +500 kW : effet sur les coûts                                                                                    hausse du coût     +2.43 %  1359.33  19514.9
-                       +500 kW : Δ Gestion (CG)                                                                                   40.14 → 40.14 €     +0.00 %      0.0         
-                      +500 kW : Δ Comptage (CC)                                                                                   29.69 → 29.69 €     +0.00 %      0.0         
-           +500 kW : Δ Soutirage fixe (CS fixe)                                                                           15 910.13 → 17 269.46 €     +8.54 %  1359.33         
-   +500 kW : Δ Soutirage variable (CS variable)                                                                           46 732.12 → 46 732.12 €     +0.00 %      0.0         
-               +500 kW : Δ Dépassements (CMDPS)                                                                                           0 → 0 €                  0.0         
-                     +500 kW : Δ Secours (CACS)                                                                                 924.30 → 924.30 €     +0.00 %      0.0         
-              +500 kW : Δ = TURPE de la période                                                                           63 636.38 → 64 995.71 €     +2.14 %  1359.33         
-                                +500 kW : Δ CTA                                                                             3 707.10 → 4 005.21 €     +8.04 %    298.1         
-                     +500 kW : Δ Accise (TICFE)                                                                           48 887.26 → 48 887.26 €     +0.00 %      0.0         
-                         +500 kW : Δ Fourniture                                                                         102 940.60 → 102 940.60 €     +0.00 %      0.0         
-         +500 kW : Δ = Total HTVA de la période                                                                         219 171.34 → 220 828.78 €     +0.76 %  1657.44         
-       +500 kW : Δ Soutirage fixe annuel (€/an)                                                                      187 328.92 → 203 333.92 €/an     +8.54 %           16005.0
-                +500 kW : Δ TURPE annuel (€/an)                                                                      759 835.17 → 775 840.17 €/an     +2.11 %           16005.0
-        +500 kW : Δ = TURPE + CTA annuel (€/an)                                                                      803 483.33 → 822 998.23 €/an     +2.43 %           19514.9
-                         +500 kW : poste Pointe                                                             prix variable 29.3000 → 29.3000 €/MWh   Δ 0 €/MWh           16005.0
-                            +500 kW : poste HPH                                                             prix variable 22.4000 → 22.4000 €/MWh   Δ 0 €/MWh               0.0
-                            +500 kW : poste HCH                                                                       prix variable 17 → 17 €/MWh   Δ 0 €/MWh               0.0
-                            +500 kW : poste HPB                                                               prix variable 6.5000 → 6.5000 €/MWh   Δ 0 €/MWh               0.0
-                            +500 kW : poste HCB                                                               prix variable 4.9000 → 4.9000 €/MWh   Δ 0 €/MWh               0.0
-                          +500 kW : poste Total                                                             prix variable 21.5081 → 21.5081 €/MWh   Δ 0 €/MWh           16005.0
-
-Lecture des lignes :
+   ['Entrée(s) [+500 kW]', 'Résultat [+500 kW]', 'Annuel [+500 kW]', 'Δ Résultat [+500 kW]', 'Δ Annuel [+500 kW]', 'Effet [+500 kW]']
+                          Ligne  Résultat     Annuel Δ Résultat [+500 kW] Δ Annuel [+500 kW] Effet [+500 kW]
+     Composante de Gestion (CG)     40.14     481.68                  0.0                0.0        inchangé
+    Composante de Comptage (CC)     29.69     356.28                  0.0                0.0        inchangé
+                 CS Fixe Pointe            187328.92                                 16005.0  hausse du coût
+             CS Fixe HPH-Pointe                  0.0                                     0.0        inchangé
+                CS Fixe HCH-HPH                  0.0                                     0.0        inchangé
+                CS Fixe HPB-HCH                  0.0                                     0.0        inchangé
+                CS Fixe HCB-HPB                  0.0                                     0.0        inchangé
+          = CS Fixe (proratisé)  15910.13  187328.92              1359.33            16005.0  hausse du coût
+             CS Variable Pointe  10091.33                             0.0                           inchangé
+                CS Variable HPH  23058.69                             0.0                           inchangé
+                CS Variable HCH   13582.1                             0.0                           inchangé
+            = CS Variable total  46732.12                             0.0                           inchangé
+         Dépassement PS (CMDPS)       0.0                             0.0                           inchangé
+    Alimentation secours (CACS)     924.3   10882.85                  0.0                0.0        inchangé
+   = TOTAL TURPE (acheminement)  63636.38  759835.17              1359.33            16005.0  hausse du coût
 
 .. list-table::
    :header-rows: 1
    :widths: 30 70
 
-   * - Ligne
+   * - Colonne
      - Contenu
-   * - ``puissances souscrites (kW)``
-     - Les cinq puissances, avant → après
-   * - ``effet sur les coûts``
-     - Le sens (hausse / baisse du coût, inchangé), l'écart en % du TURPE + CTA
-       annuel, l'écart de TURPE sur la période (``Résultat``) et l'écart de
-       TURPE + CTA annuel (``Annuel``)
-   * - ``Δ <composante>``
-     - Une ligne par composante de ``df_comparaison_PS`` : avant → après, Δ %
-       et Δ € de la période (``Résultat``) ou Δ €/an (``Annuel``)
-   * - ``poste <Pointe … Total>``
-     - Δ de la part fixe annuelle du poste (``Annuel``) et Δ du prix variable
-       en €/MWh (``Coefficient``)
+   * - ``Entrée(s) [nom]``
+     - Remplie seulement quand l'entrée change : puissances souscrites, kW par
+       tranche, assiette de la CTA
+   * - ``Résultat [nom]``, ``Annuel [nom]``
+     - Montant de la ligne avec la hausse, sur la période et annualisé
+   * - ``Δ Résultat [nom]``, ``Δ Annuel [nom]``
+     - Écart au contrat actuel
+   * - ``Effet [nom]``
+     - « hausse du coût », « baisse du coût » ou « inchangé »
 
-Avec 0 kW (défaut) ou ``None``, ``df`` n'a pas cette section : il est
+Pour voir toute la facture avec le scénario :
+``calc.df[["Ligne", "Résultat", "Annuel"] + [c for c in calc.df.columns if "[" in c]]``.
+Avec 0 kW (défaut) ou ``None``, ``df`` n'a aucune colonne de plus : il est
 identique à celui d'une facture sans simulation.
 
 **Ce qu'on règle**

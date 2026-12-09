@@ -1656,8 +1656,8 @@
   },
   "docs/source/010-achat-energie/contrat_electricite.rst": {
    "blocs": 12,
-   "empreinte": "23ab557fb2563b83",
-   "mesure": "2026-12-09T16:01",
+   "empreinte": "7867a398961b59ef",
+   "mesure": "2026-12-09T16:26",
    "figures": [
     "../images/schema_turpe.svg"
    ],
