@@ -135,6 +135,12 @@ n° 2025-78 du 13 mars 2025) : les grilles TURPE 6 s'arrêtent au 31 juillet
 janvier 2025, qui masquait la TURPE 6, est retirée du calcul (conservée sous
 ``grilles_retirees`` dans le fichier).
 
+**Tous les coefficients, grille par grille.** L'annexe :ref:`grilles_turpe`
+donne, pour chaque profil (domaine × version d'utilisation), un tableau de
+toutes les grilles de l'historique disponible, par date de validité : b et c de
+chaque poste, CG, CC, CMDPS, CTA, raccordement HTA, avec la source de chaque
+grille.
+
 Calculer le TURPE d'une facture
 -------------------------------
 

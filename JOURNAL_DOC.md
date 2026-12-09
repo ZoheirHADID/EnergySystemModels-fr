@@ -2677,3 +2677,10 @@ expliqués dans la page.
 - **Fait.** Fig. 5 p. 40.3-40.4 relue (air neuf 39 / 21,1 °C humide → 23 °C sec / 15,8 °C humide, reprise 24 / 17 °C humide). Section exécutée : WBDE 16/22, twb de sortie 15,85 / 15,8. L'exemple principal n'imprimait rien (valeurs en commentaires) : il imprime maintenant les `df` direct et indirect (22,45 °C / 81,9 % / 0,0062 kg/s d'eau ; 22,4 °C / 51,9 %). Encadré générique remplacé par le tableau publié / modèle.
 - **Banc.** 5 → 5 (contre le HEAD de la lib). **Build.** 0 warning.
 - **Suivant.** 003-ahu_modules terminé hors pages en `F_m3h` à rejouer au commit `Air_rho_hum` ; reprendre la feuille de route au premier item ouvert.
+
+## 2026-12-09 (soir, 92) — annexe « Grilles TURPE » : tous les coefficients par profil et par date (demande de Zoheir)
+
+- **Unité.** Nouvelle annexe `010-achat-energie/grilles_turpe.rst` (dans le toctree après `contrat_electricite`), générée par `tools/grilles_turpe.py` depuis `Facture/coefficients_elec.json` (lib, dernier commit du fichier 32983a0a).
+- **Fait.** 254 grilles en 14 tableaux (13 profils domaine × version ; BT > 36 kVA LU séparé en 5 et 4 postes) : validité, TURPE, cadre, b et c par poste, CG, CC, CMDPS, CTA ; raccordement HTA (cellules, km) ; source de chaque grille ; 17 grilles retirées avec leur motif. Exemple exécuté (HTA LU_pf TURPE 7) et variante exécutée (MUDT sur tout l'historique). Vérifié : entre CARD et contrat unique, seule la CG diffère (122 paires). Lien depuis `contrat_electricite` (section des grilles).
+- **Banc.** grilles_turpe 5 (nouvelle) ; contrat_electricite 5 → 5. **Build.** 0 warning.
+- **Suivant.** Reprendre la feuille de route.

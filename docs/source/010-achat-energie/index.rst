@@ -72,6 +72,7 @@ calcule pas. Les périodes couvertes sont données page par page.
    :titlesonly:
 
    contrat_electricite
+   grilles_turpe
    contrat_gaz
    guide_audit_facture
    appoint_electrique_spot

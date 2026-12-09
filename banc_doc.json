@@ -1657,7 +1657,7 @@
   "docs/source/010-achat-energie/contrat_electricite.rst": {
    "blocs": 14,
    "empreinte": "74c9c9873f1d5afe",
-   "mesure": "2026-12-09T18:04",
+   "mesure": "2026-12-09T21:16",
    "figures": [
     "../images/schema_turpe.svg"
    ],
@@ -1783,6 +1783,19 @@
     "../../images/010_turpe_hta_lu_pm_plot.svg",
     "../../images/010_turpe_hta_lu_pm_plot_detail.svg"
    ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/010-achat-energie/grilles_turpe.rst": {
+   "blocs": 2,
+   "empreinte": "1b14bbff060fd66c",
+   "mesure": "2026-12-09T21:18",
+   "figures": [],
    "blocage": null,
    "motif": "",
    "extraits": null,
