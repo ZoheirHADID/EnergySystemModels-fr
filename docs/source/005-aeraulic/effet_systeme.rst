@@ -257,10 +257,24 @@ Pour aller plus loin
   charge du réseau, elles, s'additionnent.
 - :doc:`perte_pression_lineaire` — la gaine droite.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : ASHRAE Fundamentals 2001 SI, ch. 34, Ex. 8, Table 12 p. 34.25, relu
    :class: validation
 
-   **ASHRAE : effet système (FSE)** sur les ventilateurs (coude d'aspiration, entrée et sortie).
+   **Montage** : l'exemple minimal ci-dessus — coude 90° à 5 segments,
+   r/D = 1,5, à 900 mm de l'ouïe, conduit 450 mm, 10 m/s, table ED7-2.
 
-   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.21 (fan system effect).
+   .. list-table::
+      :header-rows: 1
 
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - Co (« Fan and system interaction », section 6)
+        - 0,60
+        - 0.6
+        - 0
+
+   **Conclusion.** Coefficient d'effet système retrouvé exactement (sortie réelle
+   de l'exemple minimal). La perte qui en résulte, 36 Pa à pv = 60 Pa, se
+   retranche de la courbe du ventilateur.

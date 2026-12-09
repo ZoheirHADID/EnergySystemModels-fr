@@ -2543,3 +2543,10 @@ expliqués dans la page.
 - **Fait.** L'encadré citait ASHRAE 2021 ch. 21 et S&E 2008, sans chiffre ; la classe lit le catalogue 2001 ch. 34. Table CD9-1 p. 34.32 relue ; section exécutée : 5 nœuds (D/Do 0,5 à 1,0, θ 0 à 75°) retrouvés exactement, 45° interpolé linéairement (3,365 entre 2,60 et 4,13) ; piège de l'interpolation près de la fermeture (113 → 619 entre 60° et 70° à D/Do = 1).
 - **Banc.** 5 → 5. **Build.** 0 warning.
 - **Suivant.** `effet_systeme`, `filtre`, `obstruction`, `registre_iris`, `ventilateur` ; VB6 dès le push lib.
+
+## 2026-12-09 (après-midi, 73) — effet système : encadré chiffré sur ASHRAE 2001 Ex. 8
+
+- **Unité.** `005-aeraulic/effet_systeme.rst` (FanSystemEffect).
+- **Fait.** L'exemple minimal rejouait déjà l'exemple 8, mais l'encadré citait ASHRAE 2021 ch. 21 sans chiffre. Table 12 p. 34.25 relue (ligne « Fan and system interaction », ED7-2, 0,60) ; encadré au format Publié / Modèle / Écart (0,60 / 0.6 / 0).
+- **Banc.** 5 → 5. **Build.** 0 warning.
+- **Suivant.** `filtre`, `obstruction`, `registre_iris`, `ventilateur` ; VB6 dès le push lib.

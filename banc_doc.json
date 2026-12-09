@@ -1307,8 +1307,8 @@
   },
   "docs/source/005-aeraulic/effet_systeme.rst": {
    "blocs": 4,
-   "empreinte": "41cdd3f6507b4f6b",
-   "mesure": "2026-12-08T14:07",
+   "empreinte": "590a9f291fb96e4c",
+   "mesure": "2026-12-09T15:01",
    "figures": [
     "../images/schema_fansystemeffect_air.svg"
    ],
