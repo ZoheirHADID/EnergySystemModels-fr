@@ -874,8 +874,8 @@
   },
   "docs/source/004-hydraulic/clapet_anti_retour.rst": {
    "blocs": 4,
-   "empreinte": "d6b7052cd4b48e8f",
-   "mesure": "2026-12-08T14:07",
+   "empreinte": "84a716f8ecaf6da0",
+   "mesure": "2026-12-09T22:20",
    "figures": [
     "../images/schema_checkvalve.svg"
    ],

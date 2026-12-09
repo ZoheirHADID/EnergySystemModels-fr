@@ -2698,3 +2698,10 @@ expliqués dans la page.
 - **Fait.** Nouvel outil `tools/rafraichir_sorties.py` : il réexécute les blocs d'une page comme le banc et remplace une sortie publiée seulement si elle est publiée en entier (même nombre de lignes, sans élision). Sorties rafraîchies, puis la prose qui cite les valeurs a été corrigée à la main (15,9 → 16,0 kW ; 62,5 → 62,6 ; 60,8 → 60,9 ; 21,98 → 22,03 ; 53,5 → 53,6 ; 1,048 → 1,050 kg/s ; pertes de la conduite isolée). Capteur d'air : volume massique 0,8962 pour 0,896, encadré passé à « validé ». BUGS_LIB : entrée marquée CORRIGÉ.
 - **Banc.** 12 pages à 5 (elles étaient tombées à 2). **Build.** 0 warning.
 - **Suivant.** F8 (encadrés au format commun) ; en attente de la lib : grille TURPE BT ≤ 36 kVA d'août 2021 et scènes de cycles frigorifiques validées.
+
+## 2026-12-09 (soir, 95) — clapet anti-retour : encadré au format commun (F8)
+
+- **Unité.** `004-hydraulic/clapet_anti_retour.rst`.
+- **Fait.** L'ancien encadré « l'exemple publié » renvoyait vers la section suivante sans aucun chiffre. Il est remplacé par l'encadré au format commun : source, montage, table publié / modèle / défaut, conclusion. Le bloc exécuté imprime maintenant les deux familles, battant et soupape, alors qu'il n'imprimait que le battant. Les K du clapet à soupape (11,4 / 9,6 / 9,0) sont donc sortis d'exécution, et plus seulement recopiés dans la table. Le disque basculant n'est pas rejoué, et l'encadré le dit.
+- **Banc.** 5 → 5. **Build.** 0 warning.
+- **Suivant.** F8 : `005-aeraulic/filtre`, puis 003-batiment et 007-ipmvp.

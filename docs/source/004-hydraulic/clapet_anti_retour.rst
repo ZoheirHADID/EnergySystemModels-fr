@@ -276,16 +276,38 @@ Pour aller plus loin
 * Sources citées par le code : Crane TP-410 ; Idel'chik, *Handbook of Hydraulic
   Resistance*.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Crane TP-410 (2009), p. A-27 et A-28, relues
    :class: validation
 
-   **Crane TP-410, p. A-28, SWING / LIFT / TILTING DISC CHECK VALVES** : battant K = 100 f_T (1er dessin), clapet à soupape K₁ = 600 f_T, disque basculant selon l'angle ; f_T de la table de la p. A-27.
-   Le modèle en mode ``source='crane'`` contre le défaut ``legacy`` : section
-   suivante.
+   **Source** : Crane Co., *Technical Paper No. 410*, éd. 2009 : K = n·f_T,
+   n = 100 pour le clapet à battant, 600 pour le clapet à soupape (p. A-28),
+   f_T de la table de la p. A-27.
+   **Montage** : ``crane_valves.zeta`` à 2", 4" et 6" (code exécuté dans la
+   section suivante).
 
-   Vérifié par ``test/Hydraulic/test_crane_valve_coefficients.py``.
+   .. list-table::
+      :header-rows: 1
 
-   Source : **Crane Co., Technical Paper No. 410, éd. 2009**, p. A-27 à A-29.
+      * - Clapet, taille
+        - K publié
+        - Modèle ``crane``
+        - Défaut ``legacy``
+      * - battant 2" / 4" / 6"
+        - 1,9 / 1,6 / 1,5
+        - 1,9 / 1,6 / 1,5
+        - 2,0 (+5 à +33 %)
+      * - soupape 2" / 4" / 6"
+        - 11,4 / 9,6 / 9,0
+        - 11,4 / 9,6 / 9,0
+        - 4,5 (−50 à −61 %)
+
+   **Ce que disent les chiffres.** En mode ``source='crane'``, la table est
+   transcrite sans écart. Le défaut ``legacy`` garde un ζ constant et ignore
+   la baisse de f_T avec le diamètre.
+
+   **Conclusion.** Validé en mode ``source='crane'``. Le défaut ``legacy``
+   n'est pas validé : poser ``source='crane'`` pour un calcul de projet. Le
+   disque basculant n'est pas rejoué ici.
 
 Validation chiffrée : les K de Crane TP-410
 -------------------------------------------
@@ -301,16 +323,20 @@ deux modes : ``source='crane'`` et le défaut ``source='legacy'``.
 
    from ThermodynamicCycles.Hydraulic import crane_valves
 
-   for taille in (2.0, 4.0, 6.0):                  # pouces
-       print(taille, round(crane_valves.zeta("swing_check", taille), 3))
+   for famille in ("swing_check", "lift_check"):   # battant, soupape
+       for taille in (2.0, 4.0, 6.0):              # pouces
+           print(famille, taille, round(crane_valves.zeta(famille, taille), 3))
 
 Sortie réelle :
 
 .. code-block:: text
 
-   2.0 1.9
-   4.0 1.6
-   6.0 1.5
+   swing_check 2.0 1.9
+   swing_check 4.0 1.6
+   swing_check 6.0 1.5
+   lift_check 2.0 11.4
+   lift_check 4.0 9.6
+   lift_check 6.0 9.0
 
 .. list-table:: Clapet à battant (Crane p. A-28 : K = 100 f_T)
    :header-rows: 1
