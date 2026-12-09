@@ -747,18 +747,6 @@ Fonctions utilitaires du module : ``wgs_Kp(T_K)`` (constante d'équilibre WGS) e
 ``channiwala_HHV_MJkg(C, H, O, N, S, ash)`` (PCS d'un solide par analyse élémentaire
 massique, base sèche).
 
-.. admonition:: Validation : l'exemple publié
-   :class: validation
-
-   **Gicquel, chapitre 18 : convertisseurs électrochimiques (piles à combustible et électrolyseurs).**
-   Installations chiffrées rejouées : SOFC 100 kWe (p. 496-500, taux d'utilisation 0,48, rendement 0,44),
-   reformage du CH4 (éq. 18.7), SOFC couplée à une turbine à gaz (p. 502, rendement global 89,5 %),
-   électrolyseur haute température SOEC (p. 509-510, 2,6 kWh/Nm³ contre 5 kWh/Nm³ à basse température).
-
-   Vérifié par ``test/ThermodynamicCycles/FuelCellSystem/test_SOFC_SOEC_Gicquel.py``.
-
-   Source : **R. Gicquel, *Energy Systems: A New Approach to Engineering Thermodynamics*, ch. 18**.
-
 Cinq installations chiffrées du chapitre 18
 -------------------------------------------
 
@@ -773,18 +761,18 @@ cas par cas.
      - Publié
      - Calculé
      - Écart
-   * - **SOFC** 100 kWe, puissance électrique
-     - ≈ 100 kW
-     - **101,342 kW**
-     - **+1,34 %**
+   * - **SOFC** 100 kWe, puissance électrique (Table 18.1, p. 501)
+     - 101,16 kW
+     - **101,34 kW**
+     - **+0,18 %**
    * - **SOFC**, rendement sur PCI
      - 0,44
      - **0,4400**
-     - **0**
-   * - **SOFC**, rendement sur H₂ total
+     - imposé (entrée)
+   * - **SOFC**, rendement sur H₂ total (p. 501)
      - 23 %
-     - **23,04 %**
-     - **+0,04 pt**
+     - **21,12 %** (τ·ε)
+     - −1,9 pt, base différente
    * - **Reformage** CH₄, H₂ par CH₄
      - 4
      - **4,000000**
@@ -795,21 +783,22 @@ cas par cas.
      - *(signe vérifié)*
    * - **SOFC + turbine à gaz**, rendement électrique
      - 45,4 %
-     - **45,45 %**
-     - **+0,05 pt**
+     - 230 / 506 = 45,45 %
+     - non calculé par la bibliothèque
    * - **SOFC + turbine à gaz**, rendement global
      - 89,5 %
-     - **89,53 %**
-     - **+0,03 pt**
+     - 453 / 506 = 89,53 %
+     - non calculé par la bibliothèque
    * - **SOEC** haute température
      - 2,6 kWh/Nm³
      - **28,92 kWh/kg**
      - *(base)*
 
-**Le piège de cette page : le rendement compte double.** La même pile SOFC
-affiche **48 %** si l'on ne compte que l'hydrogène **utilisé** (τ = 0,48), et
-**23 %** si l'on compte **tout** l'hydrogène entrant. La relation est exacte et
-triviale : **23 = 0,48 × 48**. Le chiffre de 48 % n'est pas faux — il suppose que
+**Le piège de cette page : le rendement compte double.** Le livre annonce
+**48 %** en ne comptant que l'hydrogène **utilisé** (τ = 0,48), et **23 %** en
+comptant **tout** l'hydrogène entrant (p. 501) : 23 = 0,48 × 48. La classe, elle,
+rend τ·ε = 0,48 × 0,44 = **21,1 %** : les 48 % du livre sont ceux du modèle avec
+thermocoupleur, dont la base n'est pas détaillée à la page. Le chiffre de 48 % n'est pas faux — il suppose que
 l'hydrogène non consommé est valorisé en aval. Sur une installation réelle, c'est
 la **turbine à gaz** qui joue ce rôle, et c'est pourquoi le couplage SOFC + GT
 atteint **89,5 %** en cogénération. Citer « 48 % » sans dire sur quelle base, c'est
@@ -830,11 +819,81 @@ l'électrolyseur **absorbe de la chaleur** au lieu d'en fournir. Il paie en
 électricité ce qu'il reçoit en chaleur — d'où l'intérêt de le coupler à une source
 chaude.
 
-**Conclusion.** Les cinq installations du chapitre 18 sont reproduites : la SOFC à
-**1,3 %** sur la puissance et exactement sur les deux rendements, le reformage à
-**4 H₂/CH₄** près, la cogénération SOFC + GT à **0,05 point**, et les deux
-électrolyseurs sur leur consommation spécifique. Le point à retenir n'est pas la
+**Conclusion.** Seule la SOFC est confrontée à un résultat publié : **101,34 kW
+pour 101,16** (+0,18 %). Le rendement sur PCI est une entrée ; le reformage à
+4 H₂/CH₄ est la stœchiométrie ; la cogénération SOFC + GT et l'électrolyseur SOEC
+sont de l'arithmétique sur les chiffres du livre, que la bibliothèque ne calcule
+pas. Le point à retenir n'est pas la
 précision mais **la base des rendements** : 48 % et 23 % décrivent la même pile, et
 seul le contexte de valorisation de l'hydrogène non consommé dit lequel citer.
 
+.. _validation_sofc_gicquel:
 
+Validation chiffrée : SOFC 100 kWe de Gicquel, Table 18.1
+---------------------------------------------------------
+
+**Résultat.** Avec les données d'entrée du livre (4 g/s d'H₂, τ = 0,48,
+ε = 0,44), ``FuelCell`` rend 101,34 kW pour 101,16 kW publiés : +0,18 %.
+
+**Source** (relue) : R. Gicquel, *Energy Systems*, 2021, ch. 18, **p. 497**
+(4 g/s d'H₂, τ, ε) et **Table 18.1, p. 501** (électricité 101,16 kW).
+
+.. code-block:: python
+
+    from ThermodynamicCycles.FuelCell.FuelCell import Object as FuelCell
+
+    # Gicquel (2021), ch. 18 p. 497 et 501 : SOFC Westinghouse 100 kWe, 4 g/s d'H2 entrant,
+    # taux d'utilisation tau = 0,48, rendement de conversion eps = 0,44 (sur le PCI).
+    # Table 18.1 p. 501 : électricité produite 101,16 kW.
+    HHV, LHV = 141.80e6, 119.96e6           # J/kg, constantes du module (PCS, PCI de l'H2)
+    tau, eps = 0.48, 0.44
+
+    fc = FuelCell()
+    fc.mdot_H2_in = tau * 4.0e-3             # seul l'H2 utilisé réagit [kg/s]
+    fc.eta_HHV = eps * LHV / HHV             # la classe attend un rendement sur PCS
+    fc.calculate()
+
+    print(f"P_el = {fc.P_el_W / 1e3:.2f} kW (publié 101.16)")
+    print(f"eta_PCI = {fc.eta_LHV_out:.4f} (publié 0.44, imposé)")
+    print(f"eta_H2_total = {fc.P_el_W / (4.0e-3 * LHV):.4f} (publié 0.23 si l'H2 non utilisé est perdu)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    P_el = 101.34 kW (publié 101.16)
+    eta_PCI = 0.4400 (publié 0.44, imposé)
+    eta_H2_total = 0.2112 (publié 0.23 si l'H2 non utilisé est perdu)
+
+**Consigne.** ``FuelCell`` attend un rendement sur **PCS** (``eta_HHV``). Pour un
+rendement publié sur PCI, multiplier par PCI/PCS = 119,96/141,80, et ne donner
+en débit que l'hydrogène **utilisé** (τ × débit entrant).
+
+**Pourquoi 0,18 %.** Cause non établie : la classe applique un PCI constant de
+119,96 MJ/kg, le livre ne détaille pas son calcul (Thermoptim).
+
+.. admonition:: Validation : Gicquel 2021, ch. 18 p. 497 et Table 18.1 p. 501, relu
+   :class: validation
+
+   **Source** : Gicquel, *Energy Systems*, 2021. **Montage** : ``FuelCell``,
+   1,92 g/s d'H₂ utilisé, rendement 0,44 sur PCI.
+
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - P_el
+        - 101,16 kW
+        - 101.34
+        - +0,18 %
+      * - eta_H2_total
+        - 0,23
+        - 0.2112
+        - base différente (voir plus haut)
+
+   **Conclusion.** Puissance de la SOFC validée (détail :
+   :ref:`validation_sofc_gicquel`). Couplage turbine à gaz et SOEC non calculés
+   par la bibliothèque.

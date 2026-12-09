@@ -1343,3 +1343,11 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Effet.** Invariant n° 1 non tenu ; le côté calandre ne peut pas être confronté à une source relue. La doc le déclare (page `echangeur_calandre`, encadré final).
 - **À faire (lib).** Acquérir Kern 1950 ou une source secondaire détenue reprenant ces corrélations, puis ajouter la clé et les `cite()`.
 - **Statut.** ouvert.
+
+## 2026-12-09 — `test_SOFC_SOEC_Gicquel.py` : vérifications arithmétiques présentées comme reproductions
+
+- **Fichier.** `test/ThermodynamicCycles/FuelCellSystem/test_SOFC_SOEC_Gicquel.py`.
+- **Constat.** Le 23 % sur H₂ total est vérifié par `0.48 * 0.48` et le couplage SOFC + GT par `230/506` et `453/506` : aucun appel à la bibliothèque. `FuelCell` rend τ·ε = 21,12 % sur H₂ total. La puissance est comparée à « ~100 kW ± 3 », alors que Gicquel donne 101,16 kW (Table 18.1 p. 501) : le modèle rend 101,34 kW (+0,18 %). Script à `print()`, sans `assert` sur la plupart des contrôles.
+- **Effet.** Le test laisse croire que la bibliothèque reproduit la cogénération SOFC + GT et le rendement de 23 %.
+- **À faire (lib).** Comparer P_el à 101,16 kW ; supprimer ou requalifier les contrôles arithmétiques ; convertir en test `pytest`.
+- **Statut.** ouvert.

@@ -2403,3 +2403,10 @@ expliqués dans la page.
 - **Fait.** Sahin 1994 Fig. 3 p. 109 relue (points lus ± 0,1 mm, VA20 côté lib). Air + CroissanceDuGivre exécutés à 248/258/264 K : 3,46/2,39/1,70 mm à 60 min pour 3,41/1,88/1,09 lus (+1,5/+27/+56 %). Consigne : sans recalage, paroi vers −25 °C seulement. La trajectoire d'une heure est requalifiée en non-régression (colonne « Attendu » = sortie figée) ; ancien encadré (Hadid 2012, non rejoué) retiré, mention conservée dans la conclusion.
 - **Banc.** Cran 5. **Build.** 0 warning.
 - **Suivant.** `hydrogene_piles` ; VB13 dans `collecteur_distributeur`.
+
+## 2026-12-09 (nuit, 54) — F8 chapitre 002 : hydrogène et piles
+
+- **Unité.** `002-thermodynamic_cycles/hydrogene_piles.rst`.
+- **Fait.** Gicquel 2021 ch. 18 p. 496-503 relu. SOFC exécutée avec les entrées du livre (4 g/s H₂, τ 0,48, ε 0,44) : 101,34 kW pour 101,16 kW (Table 18.1 p. 501, +0,18 %) ; l'ancienne ligne comparait à « ≈ 100 kW ». Rendement sur H₂ total : la classe donne 21,12 % (τ·ε), la page affichait 23,04 % issu de 0,48 × 48 ; corrigé. Couplage SOFC + GT et SOEC requalifiés « arithmétique du livre, non calculés ». Ancien encadré retiré. BUGS_LIB : test lib arithmétique.
+- **Banc.** Cran 5. **Build.** 0 warning.
+- **Suivant.** `ng_boiler_efficiency` ; VB13 dans `collecteur_distributeur`.
