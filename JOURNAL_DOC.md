@@ -2473,3 +2473,10 @@ expliqués dans la page.
 - **Fait.** L'encadré annonçait des « bilans et COP comparés aux cycles résolus » de Çengel & Boles ch. 11 : rien de tel n'était exécuté, et le modèle ne calcule pas de COP. Remplacé par une validation exécutée : Çengel 2008 Ex. 3-10 p. 80-81 (U₁ 800 kJ, −500 kJ, +100 kJ), U₂ = 400,00 kJ contre 400 kJ publiés, exact (Euler exact à puissances constantes). La régulation tout-ou-rien est déclarée sans cas publié détenu.
 - **Banc.** 5 → 5. **Build.** 0 warning.
 - **Suivant.** `separation`, puis `sink`, `turbine` ; VB6 dès le push lib.
+
+## 2026-12-09 (midi, 64) — separation : Seader 4.17, 5.2, 5.3 confrontés chiffre par chiffre
+
+- **Unité.** `002-thermodynamic_cycles/separation.rst` (EvaporativeCrystallizer, ExtractionCascade, KremserCascade).
+- **Fait.** L'encadré affirmait un rejeu « chiffre par chiffre » sans aucune valeur publiée dans la page. Valeurs relues (p. 167, 184-185, 188) et section exécutée ajoutée : cristaux 549,1 / 550 lb, P 4,372 / 4,38 psia, extraction 2 étages 0,8908 / 0,891, V1 637,2 / 637,275. Écarts nC4 fA +0,8 % (A arrondi à 1,06 dans le livre, recalculé) et huile y1 +6 % (non établi) écrits.
+- **Banc.** 5 → 5. **Build.** 0 warning.
+- **Suivant.** `sink`, `turbine` ; VB6 dès le push lib.

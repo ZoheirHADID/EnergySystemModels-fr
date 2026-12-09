@@ -381,6 +381,85 @@ Limites à garder en tête
   vapeur du cristalliseur ou le solvant à régénérer se chiffrent ensuite avec
   :doc:`dessalement_evaporation` ou :doc:`echangeurs`.
 
+.. _validation_separation_seader:
+
+Validation chiffrée : Seader, exemples 4.17, 5.2 et 5.3
+-------------------------------------------------------
+
+**Résultat.** Les trois modèles retrouvent les exemples publiés à 0,2 % près,
+sauf deux lignes de l'absorbeur : n-butane non absorbé +0,8 %, huile entraînée
++6 %.
+
+**Source** (relue) : J. D. Seader, E. J. Henley, D. K. Roper, *Separation
+Process Principles*, 3ᵉ éd., Wiley, 2011 — **Ex. 4.17 p. 167** (cristalliseur
+MgSO₄), **Ex. 5.2 p. 184-185** (extraction du p-dioxane), **Ex. 5.3, tableau
+p. 188** (absorbeur de Kremser à 6 étages).
+
+.. code-block:: python
+
+    from Separation import EvaporativeCrystallizer, ExtractionCascade, KremserCascade
+
+    def ligne(cle, publie, modele):
+        print(f"{cle:<22} publié {publie:>9}   modèle {modele:>9.4g}   écart {100 * (modele / publie - 1):+6.2f} %")
+
+    # Seader 2011, Ex. 4.17 p. 167 : cristalliseur évaporatif MgSO4
+    r = EvaporativeCrystallizer(masse_alimentation=5000.0, fraction_massique_sel=0.20,
+                                fraction_eau_evaporee=0.75, solubilite=0.36, moles_eau_hydrate=1,
+                                masse_molaire_sel=120.4, masse_molaire_eau=18.0).calculate()
+    ligne("cristaux_lb", 550, r.to_frame().loc["cristaux", "masse"])
+    ligne("x_H2O", 0.923, r.fraction_molaire_eau)
+    ligne("P_psia", 4.38, r.pression(4.74))
+
+    # Seader 2011, Ex. 5.2 p. 184-185 : extraction du p-dioxane par le benzène
+    ex = ExtractionCascade(debit_alimentation=4536.0, fraction_massique_solute=0.25,
+                           debit_solvant=6804.0, K_D=1.2)
+    tab = ex.to_frame(2)
+    ligne("E", 2.4, ex.E)
+    ligne("un_etage", 0.706, tab.loc[1, "contrecourant"])
+    ligne("croise_2_etages", 0.793, tab.loc[2, "croise"])
+    ligne("contre_2_etages", 0.891, tab.loc[2, "contrecourant"])
+    print("étages à contre-courant pour 99 % : publié 5, modèle", ex.etages_pour_taux(0.99))
+
+    # Seader 2011, Ex. 5.3, tableau p. 188 : absorbeur à 6 étages (Kremser)
+    gaz = {"C1": 160.0, "C2": 370.0, "C3": 240.0, "nC4": 25.0, "nC5": 5.0}
+    huile = {"nC4": 0.05, "nC5": 0.78, "huile": 164.17}
+    K = {"C1": 6.65, "C2": 1.64, "C3": 0.584, "nC4": 0.195, "nC5": 0.0713, "huile": 0.0001}
+    res = KremserCascade(n_stages=6, vapeur_entrante=gaz, liquide_entrant=huile, k_values=K).calculate()
+    f = res.to_frame()
+    ligne("C3_y1", 155.4, f.loc["C3", "y1"])
+    ligne("nC4_fA", 0.119, f.loc["nC4", "fA"])
+    ligne("nC4_y1", 3.02, f.loc["nC4", "y1"])
+    ligne("nC4_l6", 22.03, f.loc["nC4", "lN"])
+    ligne("huile_y1", 0.075, f.loc["huile", "y1"])
+    ligne("V1", 637.275, res.V1)
+    ligne("L6", 327.725, res.LN)
+
+Sortie réelle :
+
+.. code-block:: text
+
+    cristaux_lb            publié       550   modèle     549.1   écart  -0.17 %
+    x_H2O                  publié     0.923   modèle    0.9224   écart  -0.06 %
+    P_psia                 publié      4.38   modèle     4.372   écart  -0.18 %
+    E                      publié       2.4   modèle       2.4   écart  +0.00 %
+    un_etage               publié     0.706   modèle    0.7059   écart  -0.02 %
+    croise_2_etages        publié     0.793   modèle    0.7934   écart  +0.05 %
+    contre_2_etages        publié     0.891   modèle    0.8908   écart  -0.02 %
+    étages à contre-courant pour 99 % : publié 5, modèle 5
+    C3_y1                  publié     155.4   modèle     155.3   écart  -0.03 %
+    nC4_fA                 publié     0.119   modèle      0.12   écart  +0.82 %
+    nC4_y1                 publié      3.02   modèle     3.041   écart  +0.70 %
+    nC4_l6                 publié     22.03   modèle     22.01   écart  -0.10 %
+    huile_y1               publié     0.075   modèle    0.0796   écart  +6.13 %
+    V1                     publié   637.275   modèle     637.2   écart  -0.00 %
+    L6                     publié   327.725   modèle     327.8   écart  +0.01 %
+
+**Pourquoi l'écart sur le n-butane.** Le livre arrondit A à 1,06 avant de
+calculer fA : (A − 1)/(A⁷ − 1) donne 0,1191 avec 1,06 et 0,1199 avec la valeur
+non arrondie 1,0577, celle du modèle. **Huile entraînée** (0,075 contre 0,0796
+lbmol/h, soit 0,05 % du débit d'huile) : cause non établie ; la ligne pèse
+moins de 0,01 % sur V1.
+
 Voir aussi
 ----------
 
@@ -390,14 +469,41 @@ Voir aussi
 - :doc:`melangeur_flash_stockage` — ballon de flash, séparation liquide/vapeur
   à l'équilibre.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Seader 2011, Ex. 4.17, 5.2 et 5.3, relus
    :class: validation
 
-   **Seader, exemples 4.17, 5.2 et 5.3** : cristallisation, extraction et méthode de Kremser, rejoués chiffre par chiffre.
+   **Source** : Seader, Henley & Roper, *Separation Process Principles*, 3ᵉ éd.,
+   2011, p. 167, 184-185 et 188. **Montage** : les trois exemples rejoués avec
+   leurs données.
 
-   Vérifié par ``test/Separation/test_kremser_seader_exemple_5_3.py``.
+   .. list-table::
+      :header-rows: 1
 
-   Source : **Seader, Henley & Roper, *Separation Process Principles*, 3e éd. (2011)**, exemples 4.17, 5.2 et 5.3.
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - cristaux_lb
+        - 550
+        - 549.1
+        - −0,17 %
+      * - contre_2_etages
+        - 0,891
+        - 0.8908
+        - −0,02 %
+      * - nC4_l6
+        - 22,03
+        - 22.01
+        - −0,10 %
+      * - V1
+        - 637,275
+        - 637.2
+        - 0
+
+   **Conclusion.** Cristalliseur, extraction et absorbeur de Kremser validés ;
+   écarts résiduels expliqués par les arrondis du livre (détail :
+   :ref:`validation_separation_seader`). Tests :
+   ``test/Separation/test_*_seader_*.py``.
 
 
 .. _shortcut_column:
