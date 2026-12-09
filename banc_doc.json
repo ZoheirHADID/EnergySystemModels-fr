@@ -270,9 +270,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/distillation.rst": {
-   "blocs": 5,
-   "empreinte": "447ad8fc41f5a2b9",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 6,
+   "empreinte": "311efef7155ece53",
+   "mesure": "2026-12-09T05:03",
    "figures": [
     "../images/schema_distillation.svg"
    ],

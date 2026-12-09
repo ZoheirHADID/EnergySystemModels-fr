@@ -697,15 +697,6 @@ Sortie réelle :
 Voir aussi : :doc:`../ports_connexions` pour les fluides multiconstituants des
 autres composants.
 
-.. admonition:: Validation : l'exemple publié
-   :class: validation
-
-   **Seader, exemples du chapitre 9 et méthode raccourcie (Fenske, Underwood, Gilliland).** Les plateaux, le reflux minimum et le nombre d'étages sont comparés aux cas résolus.
-
-   Vérifié par ``test/Distillation/test_colonne_courte_ports.py``.
-
-   Source : **Seader, Henley & Roper, *Separation Process Principles*, 3e éd. (2011)**, ch.9 ; **Fenske (1932)**, **Underwood (1948)**, **Gilliland (1940)**.
-
 Le cas d'Oliver, de bout en bout
 ---------------------------------
 
@@ -714,9 +705,52 @@ Gilliland sont **trois formules enchaînées** : N_min sert à Gilliland, R_min 
 Gilliland, et le N final dépend des deux. Un cas résolu de bout en bout valide donc
 **les trois** à la fois, et pas seulement la première.
 
-**Le cas** (Seader, Henley & Roper 2011, p. 368) : mélange binaire, z_F = **0,05**,
+**Le cas** (Seader, Henley & Roper 2011, p. 369, relu) : mélange binaire, z_F = **0,05**,
 x_D = **0,40**, x_B = **0,001**, alimentation à q = 1 (liquide saturé), volatilité
 relative α = **5**, reflux à **1,2 × R_min**.
+
+.. code-block:: python
+
+    from Distillation import ShortcutColumn as SC
+    from Distillation.shortcut import gilliland_stages
+
+    # Seader, Henley & Roper (2011), p. 369 : cas binaire fictif d'Oliver, zF = 0,05,
+    # xD = 0,40, xB = 0,001, q = 1, alpha = 5, R/Rmin = 1,2.
+    # Publié : Nmin = 4,04 (Fenske), Rmin = 1,21 (Underwood), N = 10,3 (Gilliland) ;
+    # calcul exact plateau par plateau : N = 15,7.
+    c = SC.Object()
+    c.Inlet.set_composition({'A': 0.05, 'B': 0.95}, basis='mole')
+    c.alpha = {'A': 5.0, 'B': 1.0}
+    c.feed_molar_flow = 100.0                     # kmol/h
+    D = (0.05 - 0.001) / (0.40 - 0.001) * 100.0   # débit de distillat par bilan
+    c.light_key, c.heavy_key = 'A', 'B'
+    c.recovery_LK = 0.40 * D / 5.0
+    c.recovery_HK = 0.999 * (100.0 - D) / 95.0
+    c.q, c.reflux_factor = 1.0, 1.2
+    c.calculate()
+    print(f"Nmin = {c.N_min:.4f} (publié 4,04)")
+    print(f"Rmin = {c.R_min:.4f} (publié 1,21)")
+    print(f"N    = {c.N:.4f} (publié 10,3 ; exact 15,7)")
+    print(f"xD   = {c.Distillate_Outlet.composition['A']:.6f} (demandé 0,40)")
+
+    # Example 9.6 p. 369 (débutaniseur) : Nmin = 8,88, Rmin = 0,479, R = 0,808 -> N = 17,85.
+    print(f"Ex. 9.6 : N = {gilliland_stages(8.88, 0.479, 0.808):.2f} (publié 17,85)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    Nmin = 4.0395 (publié 4,04)
+    Rmin = 1.2105 (publié 1,21)
+    N    = 10.3244 (publié 10,3 ; exact 15,7)
+    xD   = 0.400000 (demandé 0,40)
+    Ex. 9.6 : N = 17.86 (publié 17,85)
+
+**Limite publiée par Seader.** Le calcul exact plateau par plateau donne
+**15,7 étages** : la corrélation de Gilliland est **34 % trop basse** sur ce cas,
+parce qu'elle ignore le rebouillage quand l'épuisement domine. La classe
+reproduit la méthode raccourcie, pas le calcul exact ; elle hérite de cette
+limite.
 
 .. list-table:: Cas d'Oliver, méthode FUG contre l'ouvrage
    :header-rows: 1
@@ -776,10 +810,33 @@ de 1,75 % vient de la **volatilité relative effective**, pas de la formule
 d'Underwood. Un modèle qui aurait donné exactement 1,0 aurait recopié le résultat au
 lieu de le recalculer.
 
-**Conclusion.** La méthode raccourcie est validée **de bout en bout** sur le cas
-d'Oliver : N_min à **0,01 %**, R_min à **0,04 %**, N à **0,24 %**, et un distillat à
-la composition demandée à la précision machine. Le second cas — Gilliland V, avec
-volatilité calculée par CoolProp — s'écarte de **1,75 %**, ce qui est l'écart de
-**propriétés** et non de méthode : c'est la preuve que la classe recalcule au lieu de
-recopier.
+.. admonition:: Validation : Seader, Henley & Roper 2011, p. 369, relu
+   :class: validation
 
+   **Source** : Seader *et al.*, *Separation Process Principles*, 3ᵉ éd., 2011,
+   § 9.1 (cas d'Oliver, Example 9.6). **Montage** : ``ShortcutColumn`` (Fenske,
+   Underwood, Gilliland-Molokanov) sur les données publiées.
+
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - Nmin
+        - 4,04
+        - 4.0395
+        - −0,01 %
+      * - Rmin
+        - 1,21
+        - 1.2105
+        - +0,04 %
+      * - Ex. 9.6
+        - 17,85
+        - 17.86
+        - +0,06 %
+
+   **Conclusion.** Méthode raccourcie validée. Elle reste à 34 % sous le calcul
+   exact sur le cas d'Oliver (limite publiée de Gilliland). Benzène-toluène de
+   Gilliland 1940 : R_min +1,75 %, écart de volatilité CoolProp.

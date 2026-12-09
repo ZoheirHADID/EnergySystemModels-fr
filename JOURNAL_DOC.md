@@ -2340,3 +2340,10 @@ expliqués dans la page.
 - **Fait.** Moran 2003 Ex. 5.9 (calorimètre à laminage) relu : titre publié 0,957 imposé à 300 lbf/in², sortie 249,4 °F pour 250 et h 1 168,5 pour 1 168,8 Btu/lb. Ancien encadré (loi d'orifice Idel'chik, sans objet pour un détendeur isenthalpe, sans chiffre) retiré ; distributeurs déclarés sans valeur publiée à confronter.
 - **Banc.** Cran 5. **Build.** 0 warning.
 - **Suivant.** `distillation` ; VB13 dans `collecteur_distributeur`.
+
+## 2026-12-09 (nuit, 45) — F8 chapitre 002 : distillation
+
+- **Unité.** `002-thermodynamic_cycles/distillation.rst`.
+- **Fait.** Seader 2011 relu : le cas d'Oliver est p. 369 (la page disait 368). Code exécuté ajouté (ShortcutColumn) : Nmin 4,0395, Rmin 1,2105, N 10,3244, xD 0,400000 ; Example 9.6 rejoué par `gilliland_stages` : 17,86 pour 17,85. Limite publiée ajoutée : calcul exact 15,7 étages, Gilliland 34 % trop bas sur ce cas. Ancien encadré « l'exemple publié » au milieu de la page retiré ; encadré au format en fin de page.
+- **Banc.** Cran 5. **Build.** 0 warning.
+- **Suivant.** `echangeur_calandre` ; VB13 dans `collecteur_distributeur`.
