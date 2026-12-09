@@ -2628,3 +2628,10 @@ expliqués dans la page.
 - **Fait.** Example 5 p. 1.15 relu (20 °C / 8 °C humide, 2 kg/s d'air sec, rosée 13 °C, vapeur saturée 110 °C). Section exécutée avec `td_out_target = 13` : W1 1,78 / 1,8, W2 9,33 / 9,3 g/kg, h_vap 2 691,06 / 2 691,07 kJ/kg, t2 21,13 / 21 °C, vapeur 15,11 / 15,0 g/s. Page alignée sur lib 9e74f862 (6/12) qu'elle ignorait : h_vap délégué à CoolProp (équation corrigée), `Llv`/`Cpv` déclarés inutilisés, `td_out_target` ajouté au tableau, variante vapeur rejouée (18,34 °C, 21,98 kW au lieu de 18,36 / 22,05).
 - **Banc.** 5 → 5. **Build.** 0 warning.
 - **Suivant.** `composant_air_neuf`, `composant_capteur_air`, `composant_recuperateur_plaques`.
+
+## 2026-12-09 (soir, 85) — air neuf : ASHRAE 2021 ch. 1 exemple 2 (état d'entrée) exécuté
+
+- **Unité.** `003-ahu_modules/composant_air_neuf.rst` (FreshAir).
+- **Fait.** Example 2 p. 1.12 relu (10 m³/s d'air saturé à 2 °C ; W1 4,38 g/kg, h1 13,0 kJ/kg, v1 0,785 m³/kg, 12,74 kg/s d'air sec). Section exécutée : 4,364 g/kg, 12,94 kJ/kg, 12,71 kg/s (−0,4 %, −0,06, −0,2 % : lecture du diagramme). Encadré générique remplacé par le tableau Publié / Modèle / Écart ; piège du débit humide aux conditions de l'objet.
+- **Banc.** 5 → 5. **Build.** 0 warning.
+- **Suivant.** `composant_capteur_air`, `composant_recuperateur_plaques`.

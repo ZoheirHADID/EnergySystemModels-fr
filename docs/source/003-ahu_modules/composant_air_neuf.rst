@@ -151,12 +151,80 @@ Sortie réelle :
 
    22.0 7.392 40.922 1.6502
 
-.. admonition:: Validation : l'exemple publié
+.. _validation_freshair_ashrae_ex2:
+
+Validation chiffrée : ASHRAE 2021, ch. 1, exemple 2 (état d'entrée)
+-------------------------------------------------------------------
+
+**Résultat.** L'air saturé à 2 °C de l'exemple est retrouvé à 0,4 % près sur
+l'humidité absolue et à 0,3 % près sur le débit d'air sec.
+
+**Source** (relue) : *ASHRAE Handbook — Fundamentals*, 2021 SI, ch. 1,
+**Example 2 p. 1.12** : 10 m³/s d'air saturé à 2 °C entrent dans une batterie
+chaude ; état 1 lu sur le diagramme : W1 = 4,38 g/kg, h1 = 13,0 kJ/kg,
+v1 = 0,785 m³/kg ; débit d'air sec 10 / 0,785 = 12,74 kg/s.
+
+.. code-block:: python
+
+   from AHU.FreshAir.FreshAir import Object as FreshAir
+
+   # ASHRAE Fundamentals 2021 SI, ch. 1, Example 2 p. 1.12 : 10 m³/s d'air
+   # saturé à 2 °C entrent dans une batterie chaude.
+   # Publié (diagramme) : W1 = 4,38 g/kg, h1 = 13,0 kJ/kg, v1 = 0,785 m³/kg,
+   # débit d'air sec 10 / 0,785 = 12,74 kg/s.
+   fa = FreshAir()
+   fa.T, fa.RH = 2.0, 100.0
+   fa.F_m3h = 10 * 3600          # 10 m³/s
+   fa.calculate()
+   print(f"W1_g/kg    {fa.Outlet.w:.3f}   (publié 4.38)")
+   print(f"h1_kJ/kg   {fa.Outlet.h:.2f}   (publié 13.0)")
+   print(f"F_dry_kg/s {fa.F_dry:.2f}   (publié 12.74)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   W1_g/kg    4.364   (publié 4.38)
+   h1_kJ/kg   12.94   (publié 13.0)
+   F_dry_kg/s 12.71   (publié 12.74)
+
+**Pourquoi −0,4 %.** Les valeurs publiées sont lues sur le diagramme
+psychrométrique (W au centième de g/kg, v au millième de m³/kg) ; le modèle
+les calcule. Le débit d'air sec suit : ``FreshAir`` convertit le débit
+volumique avec la masse volumique de l'air humide, puis retire la vapeur
+(``F_dry = F / (1 + w/1000)``), ce qui revient à diviser par le volume
+massique rapporté à l'air sec, comme le livre.
+
+**Piège.** ``F_m3h`` est un débit d'air **humide** aux conditions (T, RH, P)
+de l'objet : un débit donné aux conditions normales doit être converti avant.
+
+.. admonition:: Validation : ASHRAE Fundamentals 2021 SI, ch. 1, Ex. 2 p. 1.12, relu
    :class: validation
 
-   **ASHRAE Fundamentals 2021, ch.1 : état de l'air humide** (température humide, humidité absolue, saturation) comparé à ``HAPropsSI``.
+   **Montage** : ``FreshAir`` à 2 °C, 100 %, 36 000 m³/h (10 m³/s).
 
-   Vérifié par ``test/AHU/test_air_humide_ashrae.py``.
+   .. list-table::
+      :header-rows: 1
 
-   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1, éq. 31, 33 et 35, p.1.10.
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - W1_g/kg
+        - 4,38
+        - 4.364
+        - −0,4 %
+      * - h1_kJ/kg
+        - 13,0
+        - 12.94
+        - −0,06
+      * - F_dry_kg/s
+        - 12,74
+        - 12.71
+        - −0,2 %
 
+   **Conclusion.** État d'entrée et débit d'air sec validés à la précision de
+   lecture du diagramme (détail : :ref:`validation_freshair_ashrae_ex2`). Les
+   fonctions d'air humide appelées (``Air_w``, ``Air_h``, température humide)
+   sont aussi vérifiées par ``test/AHU/test_air_humide_ashrae.py`` (éq. 31,
+   33 et 35, p. 1.10).

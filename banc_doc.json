@@ -647,9 +647,9 @@
    "recul": null
   },
   "docs/source/003-ahu_modules/composant_air_neuf.rst": {
-   "blocs": 2,
-   "empreinte": "bc64e16e260d44a4",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 3,
+   "empreinte": "7f6efe46980107e6",
+   "mesure": "2026-12-09T18:45",
    "figures": [
     "../images/schema_freshair.svg"
    ],
