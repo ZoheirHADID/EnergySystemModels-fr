@@ -190,7 +190,7 @@ Sortie réelle :
 Validation chiffrée : Idel'chik, Diagramme 6.7
 ----------------------------------------------
 
-**Résultat.** ``'idelchik_6_7'`` retrouve la table à 1,2 % près de 60° à 180°.
+**Résultat.** ``'idelchik_6_7'`` retrouve la table exactement, de 20° à 180°.
 Le défaut ``'idelchik'`` sous-estime : −17 % à 90°, −42 % à 45°.
 
 **Source** (relue le 08/12/2026) : I. E. Idel'chik, *Handbook of Hydraulic
@@ -223,16 +223,15 @@ Sortie réelle :
 .. code-block:: text
 
      angle   publié A·zeta_loc   'idelchik' (défaut)   'idelchik_6_7'
-       20°   2.50 × 0.05 = 0.125     0.031 (-75.6 %)      0.076 (-39.0 %)
-       45°   1.87 × 0.17 = 0.318     0.183 (-42.4 %)      0.342 ( +7.7 %)
-       60°   1.50 × 0.37 = 0.555     0.366 (-34.1 %)      0.548 ( -1.2 %)
-       90°   1.20 × 0.99 = 1.188     0.988 (-16.9 %)      1.185 ( -0.3 %)
+       20°   2.50 × 0.05 = 0.125     0.031 (-75.6 %)      0.125 ( +0.0 %)
+       45°   1.87 × 0.17 = 0.318     0.183 (-42.4 %)      0.318 ( +0.0 %)
+       60°   1.50 × 0.37 = 0.555     0.366 (-34.1 %)      0.555 ( +0.0 %)
+       90°   1.20 × 0.99 = 1.188     0.988 (-16.9 %)      1.188 ( +0.0 %)
       180°   1.20 × 3.00 = 3.600     3.000 (-16.7 %)      3.600 ( +0.0 %)
 
-**Pourquoi.** Le défaut ne calcule que ζ_loc, sans le facteur A (1,20 dès 90°,
-1,87 à 45°). Sous 60°, ``'idelchik_6_7'`` garde la forme approchée de ζ_loc, qui
-s'écarte de la table imprimée (0,183 contre 0,17 à 45°) : écart signalé à la
-bibliothèque. Sous 60°, lire ζ_loc dans la table de la p. 433.
+**Pourquoi.** Le défaut ne calcule que ζ_loc, par sa forme approchée, sans le
+facteur A (1,20 dès 90°, 1,87 à 45°). ``'idelchik_6_7'`` lit A et ζ_loc dans les
+tables de la p. 433 (bibliothèque 9c8c0383).
 
 **Consigne.** Coude vif de gaine : ``model = 'idelchik_6_7'``. Coude de catalogue
 (embouti, à gorges) : ``model = 'ashrae'``.
@@ -263,14 +262,14 @@ Pour aller plus loin
         - −16,9 %
       * - 90°, ``'idelchik_6_7'``
         - 1,188
-        - 1,185
-        - −0,3 %
+        - 1,188
+        - 0
       * - 45°, ``'idelchik_6_7'``
         - 0,318
-        - 0,342
-        - +7,7 %
+        - 0,318
+        - 0
 
-   **Conclusion.** ``'idelchik_6_7'`` validé de 60° à 180° ; le défaut omet A
+   **Conclusion.** ``'idelchik_6_7'`` validé de 20° à 180° ; le défaut omet A
    (détail : :ref:`validation_coude_aeraulique`). Les coefficients ASHRAE sont
    vérifiés par ``test/ThermodynamicCycles/Aeraulic/test_ashrae_elbows.py``
    (ASHRAE Fundamentals 2001 ch. 34 p. 34.29-34.31).

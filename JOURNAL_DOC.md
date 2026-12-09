@@ -2291,3 +2291,10 @@ expliqués dans la page.
 - **Fait.** Contrôle de conservation réexécuté pour les deux modèles : `conservatif` (défaut) 0,0000 kWh, `legacy` +1,85 kWh. Résultat, pourquoi, encadré réécrits ; `lamda` et `conduction_model` ajoutés à la table. Le nouveau défaut décale les sorties des deux pages (pertes 24 h 22,09 → 21,73 kWh à U = 1 ; puisage à plus de 45 °C 9 → 8 h) : sorties réexécutées et prose ajustée. BUGS_LIB marqué corrigé.
 - **Banc.** Cran 5 sur les deux pages. **Build.** 0 warning.
 - **Suivant.** VB12 (lib 9c8c0383) : coudes hydraulique et aéraulique, option `idelchik_6_7` exacte à tous les angles.
+
+## 2026-12-09 (nuit, 38) — coudes après VB12 (lib 9c8c0383)
+
+- **Unités.** `004-hydraulic/coudes_tes_singularites.rst`, `005-aeraulic/coude_aeraulique.rst`.
+- **Fait.** Validations réexécutées : option `idelchik_6_7` exacte aux dix angles (0,125 à 20°, 0,318 à 45°, 1,188 à 90°). Puces, conclusions, encadrés et exemple (627 Pa) mis à jour. BUGS_LIB : résidu ζ_loc fermé, défaut toujours ouvert.
+- **Banc.** Cran 5 sur les deux pages. **Build.** 0 warning.
+- **Suivant.** Reprise F8 chapitre 002 après `chiller`.
