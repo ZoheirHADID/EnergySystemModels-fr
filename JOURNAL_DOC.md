@@ -2375,3 +2375,10 @@ expliqués dans la page.
 - **Fait.** Kotas 1995 (cité par le code) est un scan sans texte : non relu, déclaré. Validation sur Gicquel 2021 ch. 11 p. 317 relu : chauffage Joule 205 kW, eau 30 → 50 °C, état mort 0 °C ; ControlRegion donne 26,1 kW et ψ = 12,7 % (publié 26 kW, 12,7 %). Piège nommé : état mort à 273,15 K sous 1 bar refusé par CoolProp (fusion 273,153 K), prendre 273,16 K. Ancien encadré remplacé.
 - **Banc.** Cran 5. **Build.** 0 warning.
 - **Suivant.** `fluid_source` ; VB13 dans `collecteur_distributeur`.
+
+## 2026-12-09 (nuit, 50) — F8 chapitre 002 : source de fluide
+
+- **Unité.** `002-thermodynamic_cycles/fluid_source.rst`.
+- **Fait.** Moran 2003 Table T-4 p. 525 relue : vapeur à 10 bar, 200 °C. Source donne h = 2 828,3 kJ/kg (publié 2 827,9) et v = 0,2060 m³/kg (exact). Ancien encadré (ASHRAE ch. 1 / HAPropsSI, sans chiffre) remplacé ; conversions Nm³/Sm³ déclarées non confrontées.
+- **Banc.** Cran 5. **Build.** 0 warning.
+- **Suivant.** `froid_absorption` (VA67 côté lib) ; VB13 dans `collecteur_distributeur`.

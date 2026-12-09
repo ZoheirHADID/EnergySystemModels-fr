@@ -307,10 +307,64 @@ où :
 - :math:`P_{in}` et :math:`T_{in}` sont la pression et la température d'entrée,
 - :math:`H_v` et :math:`H_l` sont les enthalpies de la vapeur et du liquide à la pression d'entrée.
 
-.. admonition:: Validation : l'exemple publié
+.. _validation_source:
+
+Validation chiffrée : vapeur surchauffée, Moran Table T-4
+---------------------------------------------------------
+
+**Résultat.** L'état fixé par la Source et le débit volumique qui en découle
+retrouvent la table de vapeur du livre : h à 0,01 %, v exact à 4 chiffres.
+
+**Source** (relue) : M. J. Moran *et al.*, *Introduction to Thermal Systems
+Engineering*, Wiley, 2003, **Table T-4, p. 525** : vapeur à 10 bar et 200 °C,
+v = 0,2060 m³/kg, h = 2 827,9 kJ/kg.
+
+.. code-block:: python
+
+    import contextlib, io
+    from ThermodynamicCycles.Source import Source
+
+    # Moran et al. (2003), Table T-4 p. 525 : vapeur surchauffée à 10 bar et 200 °C,
+    # v = 0,2060 m³/kg, h = 2 827,9 kJ/kg.
+    SOURCE = Source.Object()
+    SOURCE.fluid, SOURCE.Pi_bar, SOURCE.Ti_degC, SOURCE.F = "water", 10, 200, 1.0
+    with contextlib.redirect_stdout(io.StringIO()):
+        SOURCE.calculate()
+
+    print(f"h = {SOURCE.Outlet.h / 1e3:.1f} kJ/kg (publié 2827.9)")
+    print(f"v = {SOURCE.df.loc['F_m3h'].iloc[0] / 3600:.4f} m3/kg pour 1 kg/s (publié 0.2060)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    h = 2828.3 kJ/kg (publié 2827.9)
+    v = 0.2060 m3/kg pour 1 kg/s (publié 0.2060)
+
+**Pourquoi 0,4 kJ/kg.** La table de 2003 et la formulation IAPWS-95 de CoolProp
+diffèrent dans la dernière décimale publiée.
+
+.. admonition:: Validation : Moran et al. 2003, Table T-4 p. 525, relu
    :class: validation
 
-   **État d'entrée fixé par la source** : l'enthalpie et l'humidité sont calculées par CoolProp / ASHRAE ch.1, et comparées à ``HAPropsSI``.
+   **Source** : Moran et al., *Introduction to Thermal Systems Engineering*, 2003.
+   **Montage** : ``Source`` en eau, 10 bar, 200 °C, 1 kg/s.
 
-   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1 ; **CoolProp** (``PropsSI``, ``HAPropsSI``).
+   .. list-table::
+      :header-rows: 1
 
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - h =
+        - 2 827,9 kJ/kg
+        - 2828.3
+        - +0,01 %
+      * - v =
+        - 0,2060 m³/kg
+        - 0.2060
+        - 0
+
+   **Conclusion.** État d'entrée validé (détail : :ref:`validation_source`). Les
+   conversions Nm³ et Sm³ ne sont pas confrontées à une valeur publiée.

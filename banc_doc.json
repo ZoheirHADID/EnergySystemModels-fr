@@ -345,9 +345,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/fluid_source.rst": {
-   "blocs": 4,
-   "empreinte": "4307188993babb6d",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 5,
+   "empreinte": "6df4055b0e1c9874",
+   "mesure": "2026-12-09T07:09",
    "figures": [
     "../images/schema_source.svg"
    ],
