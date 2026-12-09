@@ -2431,3 +2431,10 @@ expliqués dans la page.
 - **Fait.** Moran 2003 ch. 6 Ex. 6.1 et 6.2 p. 133-135 relus sur l'image. EER_Analysis : EER_Carnot 9,93 pour 9,9 (−5/22 °C, arrondi 268 K du livre) ; Efficiency_Analysis : η_Carnot 0,4000 pour 0,40. Piège nommé : un ratio > 1 (annonce de 41 % jugée impossible par Moran) est accepté sans alerte → BUGS_LIB. Ancien encadré (diagrammes ASHRAE/CoolProp, non rejoué) retiré.
 - **Banc.** Cran 5. **Build.** 0 warning.
 - **Suivant.** `pertes_cycle` ; VB13 dans `collecteur_distributeur`.
+
+## 2026-12-09 (nuit, 58) — F8 chapitre 002 : pertes de cycle
+
+- **Unité.** `002-thermodynamic_cycles/pertes_cycle.rst`.
+- **Fait.** Gibbs 1987 p. 155-156 relu sur l'image. CyclingLosses exécuté avec le jeu publié : purge de 0,5 min = 1 512,37 kJ, identique à l'éq. (3) ; 7 181,81 kJ avec la règle NFPA (300 s). Validation partielle déclarée : les seuls résultats de l'article (5,5 % / 1,7 % d'économie, Fig. 5-6) portent sur un registre de fumées non modélisé. Les « 56 700 kJ publiés » de l'ancien encadré sont un calcul de la page, requalifié. NREL : doublement reproduit, valeurs absolues non.
+- **Banc.** Cran 5. **Build.** 0 warning.
+- **Suivant.** `pompe` ; VB13 dans `collecteur_distributeur` ; pages touchées par la bascule VB5-VB10 quand la lib aura poussé.

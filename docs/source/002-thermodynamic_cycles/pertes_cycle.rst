@@ -314,46 +314,92 @@ Ce que le modèle ne fait pas
 - **Les constantes par défaut sont celles du cas publié de Gibbs**
   (``q1`` = 4,5 %, ``qs`` = 1,5 %, τ = 60 s), pas celles de votre chaudière.
 
-.. admonition:: Validation : l'exemple publié
+.. _validation_pertes_cycle_gibbs:
+
+Validation chiffrée : équation (3) de Gibbs 1987
+------------------------------------------------
+
+**Résultat.** Validation **partielle** : la perte pendant l'arrêt suit
+exactement l'éq. (3) de Gibbs avec son jeu de paramètres. Aucun résultat chiffré
+de l'article n'est reproduit : ses économies (Fig. 5 et 6) portent sur un
+registre de fumées que le module ne modélise pas.
+
+**Source** (relue) : B. M. Gibbs, *Heat Recovery Systems* 7(2) (1987) 151-157,
+**éq. (2) et (3), p. 155** ; jeu de paramètres **p. 156** (80 %, τ = 1 min,
+purge 0,5 min, qs = 1,5 %, q1 = 4,5 % du nominal).
+
+.. code-block:: python
+
+    import math
+    from ThermodynamicCycles.Combustion.CyclingLosses import Object as Cycle
+
+    # Gibbs (1987), Heat Recovery Systems 7(2), p. 155-156 : refroidissement à l'arrêt
+    # q(t) = q1 e^(-t/tau) + qs (éq. 2), Q1(t) = q1 tau (1 - e^(-t/tau)) + qs t (éq. 3).
+    # Jeu publié p. 156 : rendement 80 %, tau = 1 min, purge 0,5 min,
+    # qs = 1,5 % et q1 = 4,5 % de la puissance nominale.
+    c = Cycle()
+    c.puissance_nominale_kW, c.rendement_etabli = 1000.0, 0.80
+    c.tau_refroidissement_s, c.q1_fraction, c.qs_fraction = 60.0, 0.045, 0.015
+    c.t_purge_s = 30.0
+    c.appliquer_regle_nfpa = False          # la règle NFPA 85 (5 min) est postérieure à l'article
+
+    eq3 = 45.0 * 60.0 * (1 - math.exp(-30.0 / 60.0)) + 15.0 * 30.0   # kJ, éq. (3) à t = 0,5 min
+    print(f"purge_0.5min = {c.chaleur_emportee_balayage_kJ():.2f} kJ (éq. 3 : {eq3:.2f})")
+    c.appliquer_regle_nfpa = True
+    print(f"purge_NFPA = {c.chaleur_emportee_balayage_kJ():.2f} kJ ({c.duree_balayage_s():.0f} s)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    purge_0.5min = 1512.37 kJ (éq. 3 : 1512.37)
+    purge_NFPA = 7181.81 kJ (300 s)
+
+**Consigne.** Pour rejouer un cas antérieur à NFPA 85 (2011), poser
+``appliquer_regle_nfpa = False`` : sinon la purge est portée à 5 min et la perte
+par balayage est multipliée par 4,7 sur ce cas.
+
+**Ce que l'article publie et que le module ne calcule pas.** Avec registre de
+fumées (qs ramené à 0,5 %), Gibbs trouve 5,5 % d'économie pour 12 h de marche
+par jour et 1,7 % pour 24 h, à 15 cycles/h (p. 156). Le module n'a pas de
+registre : ces chiffres ne sont pas comparables.
+
+**À propos des 56 700 kJ.** Une heure d'arrêt d'une chaudière de 1 000 kW avec
+ce jeu coûte 2 700 + 54 000 = 56 700 kJ par l'éq. (3). C'est un **calcul** à
+partir des paramètres de Gibbs, pas une valeur publiée par l'article.
+
+**NREL Steam Tip #16.** La fiche donne des pertes fixes de 1 → 2 → 4 % entre
+pleine charge, demi-charge et quart de charge. La classe reproduit le
+**doublement** (0,57 → 1,14 → 2,27 %), pas les valeurs absolues, qui dépendent
+de la chaudière.
+
+.. admonition:: Validation : Gibbs 1987, éq. (3) p. 155 et jeu p. 156, relu
    :class: validation
 
-   **Gibbs 1987, éq. (2) et (3) p. 155, cas p. 156** : avec le jeu publié
-   (rendement 80 %, τ = 1 min, purge 0,5 min, q1 = 4,5 %, qs = 1,5 % du
-   nominal), le modèle reproduit l'expression exacte et retrouve **56 700 kJ
-   pour une heure d'arrêt** (15,75 kWh). Le détail de ce chiffre, pour qu'il
-   soit vérifiable à la main sur une chaudière de 1 000 kW :
+   **Montage** : ``CyclingLosses``, chaudière de 1 000 kW, purge de 0,5 min,
+   règle NFPA désactivée.
 
-   ================================  ============  ============
-   Terme de l'équation (3)           Forme         Valeur
-   ================================  ============  ============
-   Transitoire q1·τ·(1 − e^(−t/τ))   45 × 60 × 1   2 700 kJ
-   Perte de veille qs·t              15 × 3 600    54 000 kJ
-   Total sur une heure                             **56 700 kJ**
-   ================================  ============  ============
+   .. list-table::
+      :header-rows: 1
 
-   Soit **1,97 %** de la chaleur utile d'une heure à 80 % de charge
-   (2 880 000 kJ) : une heure d'arrêt coûte donc près de 2 % du rendement de
-   la journée, et c'est bien l'ordre de grandeur que Gibbs mesure.
+      * - Grandeur
+        - Publié (éq. 3)
+        - Modèle
+        - Écart
+      * - purge_0.5min
+        - 1 512,37 kJ
+        - 1512.37
+        - 0
 
-   **NREL Steam Tip #16** : le mécanisme des pertes fixes majorées à charge
-   partielle est reproduit exactement par la classe existante (rayonnement
-   constant, rapport 0,57 → 1,14 → 2,27 % quand la charge passe de 100 à 50 à
-   25 %).
-
-   Vérifié par ``test/Combustion/test_cycling_losses.py`` (42 tests).
-
-   Sources : **B. M. Gibbs, *Boiler fuel savings by heat recovery and reduced
-   standby losses*, Heat Recovery Systems 7(2) (1987) 151-157** ;
-   **NREL, *Minimize Boiler Short Cycling Losses*, Steam Tip Sheet #16,
-   DOE/GO-102006-2261 (2006)** ; **A. Fabricius, D. Moelling, M. Taylor,
-   *Impact of Startup Purge Credit on Combined Cycle Plant Operation*, ASME
-   Power 2015**.
-
+   **Conclusion.** Équation de refroidissement validée (détail :
+   :ref:`validation_pertes_cycle_gibbs`). Aucun résultat d'économie de l'article
+   n'est reproduit (registre de fumées non modélisé). Sources de la règle de
+   balayage : Fabricius *et al.* 2015 (NFPA 85) ; NREL Steam Tip #16 (2006).
 
 Les trois règles de balayage, chiffrées
 ----------------------------------------
 
-La validation ci-dessus détaille le cas Gibbs. Le module applique **trois règles**
+La section précédente rejoue l'équation de Gibbs. Le module applique **trois règles**
 de plus, chacune sourcée, et le test les asservit séparément.
 
 **Règle 1 — durée minimale de balayage (NFPA 85)** : au moins **300 s**.
