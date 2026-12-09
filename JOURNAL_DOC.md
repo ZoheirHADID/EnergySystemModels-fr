@@ -2536,3 +2536,10 @@ expliqués dans la page.
 - **Fait.** L'encadré citait « ASHRAE 2021 ch. 21 (junctions) », alors que les coefficients viennent du catalogue 2001 ch. 34. Table 12 p. 34.24 relue (PDF de la norme) ; section exécutée ajoutée : ED5-1 Cb −1,8754 / −1,88, Cs 0,1016 / 0,10 ; écart expliqué (Qb/Qc imprimé 0,25 contre 250/950 = 0,263) ; piège du coefficient négatif.
 - **Banc.** 5 → 5. **Build.** 0 warning.
 - **Suivant.** `registre_lames`, `effet_systeme`, `filtre`, `obstruction` ; VB6 dès le push lib.
+
+## 2026-12-09 (après-midi, 72) — registre à lames : table CD9-1 d'ASHRAE 2001 exécutée
+
+- **Unité.** `005-aeraulic/registre_lames.rst` (BladeDamper).
+- **Fait.** L'encadré citait ASHRAE 2021 ch. 21 et S&E 2008, sans chiffre ; la classe lit le catalogue 2001 ch. 34. Table CD9-1 p. 34.32 relue ; section exécutée : 5 nœuds (D/Do 0,5 à 1,0, θ 0 à 75°) retrouvés exactement, 45° interpolé linéairement (3,365 entre 2,60 et 4,13) ; piège de l'interpolation près de la fermeture (113 → 619 entre 60° et 70° à D/Do = 1).
+- **Banc.** 5 → 5. **Build.** 0 warning.
+- **Suivant.** `effet_systeme`, `filtre`, `obstruction`, `registre_iris`, `ventilateur` ; VB6 dès le push lib.

@@ -201,6 +201,55 @@ Sortie réelle :
    refusé : ClosedFittingError - CD9-1 : la table porte la valeur sentinelle 99999 a θ = 90. Elle signifie << FERME, resistance infinie >>, ce n'est PAS un coefficient de perte. La servir donnerait dp = 99999 . pv, un nombre d'apparence normale et vide de sens. Aucun debit ne passe : c'est un ETAT, pas une valeur.
    is_closed = True
 
+.. _validation_registre_ashrae:
+
+Validation chiffrée : table CD9-1 d'ASHRAE 2001
+-----------------------------------------------
+
+**Résultat.** Aux nœuds de la table, le modèle rend le coefficient imprimé,
+exactement ; entre deux nœuds, il interpole linéairement.
+
+**Source** (relue) : *ASHRAE Handbook — Fundamentals*, 2001 SI, ch. 34,
+**table CD9-1 p. 34.32** (registre papillon rond, Co selon D/Do et θ) ; et
+**exemple 8, Table 12 p. 34.24** (CD9-1 ouvert, θ = 0° : 0,19).
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Aeraulic import BladeDamper
+
+    # ASHRAE Fundamentals 2001 SI, ch. 34, table CD9-1 p. 34.32 (papillon rond) :
+    # Co publiés pour D/Do = 0,8 ; et exemple 8, Table 12 p. 34.24 : CD9-1 à 0° -> 0,19.
+    PUBLIE = {(0.8, 0): 0.19, (0.8, 30): 1.55, (0.8, 45): None, (0.8, 60): 6.14,
+              (1.0, 40): 11.20, (0.5, 75): 0.99}
+    for (d_ratio, theta), co_pub in PUBLIE.items():
+        reg = BladeDamper()
+        reg.d_hyd = 0.300
+        reg.ashrae_code = "CD9-1"
+        reg.d_ratio = d_ratio
+        reg.theta_deg = theta
+        co = reg.xi()
+        pub = "interpolé" if co_pub is None else f"{co_pub:.2f}"
+        print(f"D/Do{d_ratio}_theta{theta} {co:.4f}   (publié {pub})")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    D/Do0.8_theta0 0.1900   (publié 0.19)
+    D/Do0.8_theta30 1.5500   (publié 1.55)
+    D/Do0.8_theta45 3.3650   (publié interpolé)
+    D/Do0.8_theta60 6.1400   (publié 6.14)
+    D/Do1.0_theta40 11.2000   (publié 11.20)
+    D/Do0.5_theta75 0.9900   (publié 0.99)
+
+**Lecture.** À 45° (entre les colonnes 40° et 50°, 2,60 et 4,13), le modèle
+rend 3,365, la moyenne des deux : l'interpolation est linéaire.
+
+**Piège.** Près de la fermeture, la table croît par sauts : à D/Do = 1, Co passe
+de 113 (60°) à 619 (70°). Une interpolation linéaire entre ces colonnes donne
+un ordre de grandeur, pas une valeur : n'utilisez pas le modèle pour chiffrer
+un registre presque fermé.
+
 Pour aller plus loin
 --------------------
 
@@ -208,10 +257,32 @@ Pour aller plus loin
 - :doc:`coude_aeraulique`, :doc:`te_aeraulique`, :doc:`perte_pression_lineaire`.
 - Source : ASHRAE Handbook-Fundamentals 2001 (SI), ch. 34, tables CD9 et CR9.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : ASHRAE Fundamentals 2001 SI, ch. 34, table CD9-1 p. 34.32, relu
    :class: validation
 
-   **Registre à lames** : coefficient selon l'angle de lame, comparé aux tables d'ASHRAE ch.21 (dampers).
+   **Montage** : registre papillon rond CD9-1, Ø 300 mm, cinq nœuds de la table
+   et un point interpolé.
 
-   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.21 (dampers) ; **ASHRAE HVAC Systems and Equipment 2008**, ch.20.
+   .. list-table::
+      :header-rows: 1
 
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - D/Do0.8_theta0
+        - 0,19
+        - 0.1900
+        - 0
+      * - D/Do0.8_theta60
+        - 6,14
+        - 6.1400
+        - 0
+      * - D/Do1.0_theta40
+        - 11,20
+        - 11.2000
+        - 0
+
+   **Conclusion.** Lecture de la table validée aux nœuds ; interpolation
+   linéaire entre eux (détail : :ref:`validation_registre_ashrae`). Les tables
+   CR9-* (lames, rectangulaires) suivent le même mécanisme de lecture.
