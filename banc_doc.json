@@ -904,8 +904,8 @@
   },
   "docs/source/004-hydraulic/coudes_tes_singularites.rst": {
    "blocs": 7,
-   "empreinte": "b2cab27913598f1b",
-   "mesure": "2026-12-09T02:18",
+   "empreinte": "ff588f5b4463ccbf",
+   "mesure": "2026-12-09T10:54",
    "figures": [
     "../images/param_angle_coude.svg",
     "../images/param_edgedbend.svg",
@@ -986,7 +986,7 @@
   "docs/source/004-hydraulic/grille_plaque.rst": {
    "blocs": 7,
    "empreinte": "a5a03dcc23bf1cac",
-   "mesure": "2026-12-08T22:55",
+   "mesure": "2026-12-09T10:45",
    "figures": [
     "../images/schema_screengrid.svg",
     "../images/schema_thickgridplate.svg"
@@ -1138,7 +1138,7 @@
   "docs/source/004-hydraulic/resolution_circuit.rst": {
    "blocs": 5,
    "empreinte": "ebfe76fc398c6a4c",
-   "mesure": "2026-12-08T20:40",
+   "mesure": "2026-12-09T10:45",
    "figures": [
     "../images/schema_circuit_serie.svg"
    ],
@@ -1231,7 +1231,7 @@
   "docs/source/004-hydraulic/vanne_generique.rst": {
    "blocs": 5,
    "empreinte": "a95d6221f4d894b4",
-   "mesure": "2026-12-09T01:04",
+   "mesure": "2026-12-09T10:45",
    "figures": [
     "../images/schema_generalvalve.svg",
     "../images/004_generalvalve_courbe.svg"
@@ -1292,8 +1292,8 @@
   },
   "docs/source/005-aeraulic/coude_aeraulique.rst": {
    "blocs": 4,
-   "empreinte": "913c15421841a5d9",
-   "mesure": "2026-12-09T02:18",
+   "empreinte": "98b3a5d99f2547b7",
+   "mesure": "2026-12-09T10:55",
    "figures": [
     "../images/schema_edgedbend_air.svg"
    ],
@@ -1426,7 +1426,7 @@
   "docs/source/005-aeraulic/ventilateur.rst": {
    "blocs": 5,
    "empreinte": "e0c803d2631c198b",
-   "mesure": "2026-12-08T14:07",
+   "mesure": "2026-12-09T10:45",
    "figures": [
     "../images/schema_fanpower.svg"
    ],
@@ -4090,7 +4090,7 @@
   "docs/source/usage/section-4-distribution.rst": {
    "blocs": 0,
    "empreinte": "9be332086d9cb857",
-   "mesure": "2026-12-08T14:07",
+   "mesure": "2026-12-09T10:45",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",

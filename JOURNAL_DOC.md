@@ -2452,3 +2452,10 @@ expliqués dans la page.
 - **Fait.** Liao, Zhao & Jakobsen 2000 relu sur l'image (éq. 13 p. 839, éq. 15 p. 840, Fig. 10). **Défaut lib trouvé** : signes mal recopiés ; éq. (15) codée + 9,34 au lieu de − 9,34, éq. (13) signes de te/K/C et du second quotient inversés. Écarts : +18,4 % (te 0, tc 40 : 120,46 pour 101,78), +21,1 %, +18,8 %, +44 % (éq. 13, te 10) ; −0,4 % par compensation à K/C 0,1. Page : avertissement « ne pas utiliser », lecture corrigée, section « Validation chiffrée — échec » avec les équations de l'article exécutées. BUGS_LIB + demande à la loop lib.
 - **Banc.** Cran 4 (inchangé ; le cran 5 attend la correction, une variante afficherait des valeurs fausses). **Build.** 0 warning.
 - **Suivant.** `refrigeration` ; VB13 ; reprise de `refrigerant_transcritique` après correction lib.
+
+## 2026-12-09 (matin, 61) — VB5 : coude vif, défaut Idel'chik 6.7 (lib c414e3ef)
+
+- **Unité.** `004-hydraulic/coudes_tes_singularites.rst`, `005-aeraulic/coude_aeraulique.rst`.
+- **Fait.** Suite à la bascule du défaut (décision déléguée par Zoheir) : sorties réexécutées (ζ 90° 0,9875 → 1,188 ; exemple 521 → 626,8 Pa ; gaine 19,05 → 22,91 Pa). Piège « degrés au lieu de radians, aucune erreur » remplacé : le défaut refuse 90 rad et les angles hors ]0 ; 180°] ; `'historique'` les accepte encore. Lecture : le coude vif dépasse désormais le coude cintré à tous les angles. Tables de personnalisation, validation et encadrés réécrits (défaut / ancien calcul). Banc : coudes 1 → 5, coude aéraulique 2 → 5 (reculs dus au push lib, réparés).
+- **Build.** 0 warning.
+- **Suivant.** `refrigerant_transcritique` à rétablir (lib 04f563fa) ; `refrigeration` ; VB6 à venir.

@@ -179,12 +179,12 @@ Sortie réelle :
    delta_deg              90.0
    V_ms               1.035909
    Re            109271.515452
-   ksi_loc_base         0.9875
-   ksi_loc              0.9875
-   dP_Pa            520.989428
-   dP_mbar            5.209894
+   ksi_loc_base          1.188
+   ksi_loc               1.188
+   dP_Pa            626.770066
+   dP_mbar            6.267701
    P_in_Pa            300000.0
-   P_out_Pa      299479.010572
+   P_out_Pa      299373.229934
 
 Lecture : 521 Pa, **trois fois** le coude cintré « 1,5 D » de même diamètre
 (170 Pa, plus bas). ``delta_deg`` relit l'angle en degrés : c'est la ligne à
@@ -217,11 +217,12 @@ Ce qu'on personnalise
      - Angle de déviation (voir :ref:`angle_deviation_coude`) ;
        ``math.radians(45)`` pour un coude à 45°
      - 0 à π (180°)
-   * - ``zeta_model`` (``'historique'``)
-     - ``'idelchik_6_7'`` applique le facteur A d'Idel'chik (Diagramme 6.7) :
-       ζ ×1,20 de 90° à 180°, ×1,87 à 45°. L'exemple passe de 521 à 627 Pa.
-       Le défaut omet A (voir :ref:`validation_coudes_idelchik`)
-     - ``'idelchik_6_7'`` pour un chiffrage de projet
+   * - ``zeta_model`` (``'idelchik_6_7'``)
+     - Défaut depuis le 09/12/2026 : ζ = C₁·A·ζ_loc, A et ζ_loc lus dans les
+       tables du Diagramme 6.7 d'Idel'chik (voir :ref:`validation_coudes_idelchik`).
+       ``'historique'`` rend l'ancien calcul sans le facteur A (521 Pa au lieu de
+       627 dans l'exemple, −17 % à 90°)
+     - ``'historique'`` seulement pour rejouer une étude antérieure
    * - ``apply_handbook_corrections`` (``False``)
      - Active un multiplicateur sur ``ksi_loc`` : ×1,1 si Re > 4·10⁴ (rugosité),
        et ×1,05 si ``handbook_aspect_ratio`` sort de 0,6 – 1,7
@@ -271,23 +272,19 @@ Sortie réelle :
 .. code-block:: text
 
    delta   ksi vif   dP vif (Pa)   dP 1.5 D (Pa)
-     30°   0.0728         38.4           73.5
-     45°   0.1831         96.6          104.8
-     60°   0.3656        192.9          129.8
-     90°   0.9875        521.0          170.4
-    120°   1.8656        984.3          203.3
-    180°   3.0000       1582.8          254.8
+     30°   0.1554         82.0           73.5
+     45°   0.3179        167.7          104.8
+     60°   0.5550        292.8          129.8
+     90°   1.1880        626.8          170.4
+    120°   2.2320       1177.6          203.3
+    180°   3.6000       1899.3          254.8
 
-Ce que ça dit : la perte du coude vif croît très vite avec l'angle (×13 de 30° à
-90°, ×3 de 90° à 180°) ; à 90°, remplacer un coude vif par un coude cintré
-1,5 D divise la perte par trois. Sous 45°, le tableau donne au contraire le
-coude vif **moins** coûteux que le coude cintré : ce n'est pas un résultat
-physique établi, c'est la conséquence de deux corrélations différentes (le
-coude cintré ajoute le frottement sur la longueur de l'arc et la correction de
-Reynolds, le coude vif ni l'un ni l'autre). **Confronté à la source le
-08/12/2026** : le modèle du coude vif omet le facteur A du Diagramme 6.7 (1,87 à
-45°, 1,20 dès 90°), voir :ref:`validation_coudes_idelchik`. Ne pas en tirer
-d'argument pour un coude vif à petit angle.
+Ce que ça dit : la perte du coude vif croît très vite avec l'angle (×7,6 de 30°
+à 90°, ×3 de 90° à 180°) ; à 90°, remplacer un coude vif par un coude cintré
+1,5 D divise la perte par 3,7. Le coude vif reste plus coûteux que le coude
+cintré à tous les angles, y compris sous 45° : c'est l'ordre attendu, depuis que
+le défaut applique le facteur A du Diagramme 6.7 (×2,1 à 30°, ×1,20 dès 90° ;
+voir :ref:`validation_coudes_idelchik`).
 
 Éprouver le modèle
 ~~~~~~~~~~~~~~~~~~
@@ -316,21 +313,29 @@ refus :
        C.calculate()
        return C
 
-   # 1) l'angle saisi en degrés au lieu de radians : aucune erreur
-   C = coude_vif(90)
-   print("delta = 90      -> delta_deg =", round(C.df.loc["delta_deg"].iloc[0], 1),
-         " ksi =", round(C.ksi_loc, 4), " dP =", round(C.delta_P, 1), "Pa")
+   # 1) l'angle saisi en degrés au lieu de radians : refusé par le défaut idelchik_6_7
+   try:
+       coude_vif(90)
+   except ValueError as e:
+       print("delta = 90      -> refusé :", e)
 
-   # 2) un angle hors de 0..180° : accepté, et confondu avec 90°
+   # 2) un angle hors de 0..180° : refusé aussi
    for d in (270, -90):
-       C = coude_vif(math.radians(d))
-       print(f"delta = {d:4d}°   -> ksi = {C.ksi_loc:.4f}")
+       try:
+           coude_vif(math.radians(d))
+       except ValueError as e:
+           print(f"delta = {d:4d}°   -> refusé")
 
-   # 3) les corrections « handbook » : multiplicateur sur ksi
+   # 3) l'ancien calcul, conservé : accepte encore ces saisies sans erreur
+   C = coude_vif(90, zeta_model="historique")
+   print("historique, delta = 90 -> delta_deg =", round(C.df.loc["delta_deg"].iloc[0], 1),
+         " ksi =", round(C.ksi_loc, 4))
+
+   # 4) les corrections « handbook » : multiplicateur sur ksi
    C = coude_vif(math.radians(90), apply_handbook_corrections=True)
    print("corrections handbook : ksi", round(C.ksi_loc_base, 4), "->", round(C.ksi_loc, 4))
 
-   # 4) multiplicateur de rugosité nul : refusé
+   # 5) multiplicateur de rugosité nul : refusé
    try:
        coude_vif(math.radians(90), apply_handbook_corrections=True,
                  handbook_roughness_multiplier=0)
@@ -341,20 +346,21 @@ Sortie réelle :
 
 .. code-block:: text
 
-   delta = 90      -> delta_deg = 5156.6  ksi = 1.7625  dP = 929.9 Pa
-   delta =  270°   -> ksi = 0.9875
-   delta =  -90°   -> ksi = 0.9875
-   corrections handbook : ksi 0.9875 -> 1.0863
+   delta = 90      -> refusé : coude vif : angle 5156.620156177409 hors de ]0 ; 180] deg.
+   delta =  270°   -> refusé
+   delta =  -90°   -> refusé
+   historique, delta = 90 -> delta_deg = 5156.6  ksi = 1.7625
+   corrections handbook : ksi 1.188 -> 1.3068
    refusé : roughness_multiplier doit etre > 0
 
 Pièges nommés :
 
-* **Degrés au lieu de radians.** ``delta = 90`` est lu comme 90 rad : la perte
-  calculée (930 Pa) est fausse de +78 % et rien ne lève. Le signal est dans le
-  ``df`` : ``delta_deg`` = 5 156,6. Toujours écrire ``math.radians(...)``. Le
-  nœud de l'IHM, lui, attend des degrés et convertit.
-* **Angle hors de 0 – 180°.** 270° ou −90° sont acceptés et donnent la perte d'un
-  coude à 90° : le modèle ne refuse pas un angle qui n'a pas de sens.
+* **Degrés au lieu de radians.** ``delta`` s'exprime en radians. Depuis le
+  09/12/2026, ``delta = 90`` (lu comme 90 rad = 5 156,6°) est **refusé** par le
+  défaut, de même qu'un angle hors de ]0 ; 180°]. Avec
+  ``zeta_model = "historique"``, ces saisies passent encore sans erreur et
+  donnent une perte fausse : vérifier ``delta_deg`` dans le ``df``. Le nœud de
+  l'IHM, lui, attend des degrés et convertit.
 * **Corrections « handbook ».** Le facteur ×1,1 (et ×1,05 pour une section
   rectangulaire allongée) n'est rattaché à aucune page de la source dans le
   code : à n'activer qu'en étude de sensibilité, et à signaler dans un rapport.
@@ -698,11 +704,11 @@ les abscisses R₀/D₀). Les tables publiées sont recopiées dans le bloc.
        return c
 
    print("Coude vif (EdgedBend), Diagramme 6.7")
-   print(" angle  zeta publié = A·zeta_loc   défaut (écart)     idelchik_6_7 (écart)")
+   print(" angle  zeta publié = A·zeta_loc   historique (écart)  défaut idelchik_6_7 (écart)")
    for a in ZETA_LOC:
        z_pub = A_PUB[a] * ZETA_LOC[a]
-       z = coude(EdgedBend, a).ksi_loc
-       z67 = coude(EdgedBend, a, zeta_model="idelchik_6_7").ksi_loc
+       z = coude(EdgedBend, a, zeta_model="historique").ksi_loc
+       z67 = coude(EdgedBend, a).ksi_loc
        print(f"  {a:3d}°   {A_PUB[a]:.2f} × {ZETA_LOC[a]:.2f} = {z_pub:.3f}   {z:.3f} ({(z / z_pub - 1) * 100:+5.1f} %)"
              f"   {z67:.3f} ({(z67 / z_pub - 1) * 100:+5.1f} %)")
 
@@ -718,7 +724,7 @@ Sortie réelle :
 .. code-block:: text
 
    Coude vif (EdgedBend), Diagramme 6.7
-    angle  zeta publié = A·zeta_loc   défaut (écart)     idelchik_6_7 (écart)
+    angle  zeta publié = A·zeta_loc   historique (écart)  défaut idelchik_6_7 (écart)
       20°   2.50 × 0.05 = 0.125   0.031 (-75.6 %)   0.125 ( +0.0 %)
       30°   2.22 × 0.07 = 0.155   0.073 (-53.1 %)   0.155 ( +0.0 %)
       45°   1.87 × 0.17 = 0.318   0.183 (-42.4 %)   0.318 ( +0.0 %)
@@ -749,7 +755,7 @@ Sortie réelle :
    * - Angle
      - ζ publié (A·ζ_loc, p. 433)
      - ζ_loc publié seul
-     - ζ modèle, défaut / ``idelchik_6_7``
+     - ζ modèle, ``historique`` / défaut
      - Écart au ζ publié
    * - 90°
      - 1,20 × 0,99 = 1,188
@@ -774,19 +780,19 @@ Sortie réelle :
   écart notable, **+6,1 % à 45°** (0,636 contre 0,60), vient de la source
   elle-même : la formule « tentative » 0,9 sin δ, que le modèle applique comme
   Idel'chik l'écrit, ne passe pas par le point imprimé de la table.
-- **Coude vif, défaut** (``zeta_model = "historique"``) : le facteur A manque.
-  −17 % de 90° à 180° (A = 1,20), −42 % à 45°, −76 % à 20°. Le défaut est figé
-  par la baseline de la bibliothèque ; le basculer est un arbitrage en attente.
-- **Coude vif, option** ``zeta_model = "idelchik_6_7"`` (bibliothèque 9c8c0383) :
-  ζ = C₁·A·ζ_loc, A et ζ_loc lus dans les tables imprimées. Exact aux dix angles
-  de la table, de 20° à 180°.
-- Le coude vif DN50 à 45° du tableau plus haut coûte 96,6 Pa par défaut ; avec
-  le facteur A (×1,87) il dépasse le coude cintré (104,8 Pa) : c'est l'ordre
-  attendu.
+- **Coude vif, défaut** ``zeta_model = "idelchik_6_7"`` (bibliothèque
+  c414e3ef, 09/12/2026) : ζ = C₁·A·ζ_loc, A et ζ_loc lus dans les tables
+  imprimées. Exact aux dix angles de la table, de 20° à 180°.
+- **Coude vif, ancien calcul** ``zeta_model = "historique"`` : le facteur A
+  manque. −17 % de 90° à 180° (A = 1,20), −42 % à 45°, −76 % à 20°. Conservé
+  au bit près pour rejouer une étude antérieure.
+- Le coude vif DN50 à 45° du tableau plus haut coûte 167,7 Pa, plus que le
+  coude cintré (104,8 Pa) : c'est l'ordre attendu. L'ancien calcul donnait
+  96,6 Pa, moins que le coude cintré.
 
 **Conclusion.** CurvedBend reproduit le Diagramme 6.1 (écart ≤ 0,7 %, +6 % à 45°
-hérité de la formule publiée). Pour un coude vif, régler
-``zeta_model = "idelchik_6_7"`` : exact à tous les angles de la table.
+hérité de la formule publiée). Le coude vif, par défaut, est exact à tous les
+angles de la table du Diagramme 6.7.
 
 Pour aller plus loin
 ~~~~~~~~~~~~~~~~~~~~
@@ -818,17 +824,17 @@ Pour aller plus loin
         - 1,00 / 0,60
         - 1,000 / 0,636
         - 0 / +6,1 %
-      * - ζ du coude vif à 90°, défaut / ``idelchik_6_7``
+      * - ζ du coude vif à 90°, défaut / ``historique``
         - 1,188
-        - 0,988 / 1,188
-        - −16,9 % / 0
-      * - ζ du coude vif à 45°, défaut / ``idelchik_6_7``
+        - 1,188 / 0,988
+        - 0 / −16,9 %
+      * - ζ du coude vif à 45°, défaut / ``historique``
         - 0,318
-        - 0,183 / 0,318
-        - −42,4 % / 0
+        - 0,318 / 0,183
+        - 0 / −42,4 %
 
    **Conclusion.** Le coude cintré est validé ; le coude vif est validé de 20° à
-   180° avec ``zeta_model = "idelchik_6_7"`` ; son défaut omet le facteur A
-   (détail : :ref:`validation_coudes_idelchik`).
+   180° par son défaut ``idelchik_6_7`` ; l'ancien calcul ``historique`` omet le
+   facteur A (détail : :ref:`validation_coudes_idelchik`).
    Les pièces de gaine ASHRAE sont vérifiées par
    ``test/Hydraulic/test_element_singularite_ashrae.py`` (ASHRAE 2001 ch. 34, CD3-1).
