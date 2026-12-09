@@ -183,16 +183,87 @@ Sortie réelle :
 
    refusé : Pour shape=oblong, il faut a >= b
 
-.. admonition:: Validation : l'exemple publié
+.. _validation_gaine_ashrae_ex6:
+
+Validation chiffrée : ASHRAE 2021, ch. 21, exemple 6
+----------------------------------------------------
+
+**Résultat.** La gaine spiralée de l'exemple rend 7,61 Pa pour 7,7 Pa publiés
+(−1,2 %) et 9,575 m/s pour 9,6 m/s.
+
+**Source** (relue) : *ASHRAE Handbook — Fundamentals*, 2021 SI, ch. 21
+« Duct Design », **Example 6 p. 21.6** (énoncé : 250 mm, 1,8 m, 470 L/s,
+1,204 kg/m³, rugosité 0,12 mm) et **Table 2 p. 21.7** (ligne « Galvanized
+steel, spiral », CD11-1 : 9,6 m/s, 7,7 Pa).
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Aeraulic import StraightPipe
+
+    # ASHRAE Fundamentals 2021 SI, ch. 21, Example 6 p. 21.6 et Table 2 p. 21.7 :
+    # gaine spiralée galvanisée (CD11-1), D = 250 mm, L = 1,8 m, 470 L/s,
+    # rho = 1,204 kg/m3, rugosité 0,12 mm. Publié : 9,6 m/s et 7,7 Pa.
+    def gaine(epsilon):
+        g = StraightPipe()
+        g.shape = "circular"
+        g.d_hyd = 0.250
+        g.L = 1.8
+        g.rho_override = 1.204          # énoncé de l'exemple
+        g.mu_override = 1.81e-5         # non donnée par l'exemple : air à 20 °C
+        g.Inlet.P = 101325.0
+        g.Inlet.F = 1.204 * 0.470       # kg/s
+        g.epsilon = epsilon
+        g.friction_model = "colebrook"
+        g.calculate()
+        return g
+
+    g = gaine(0.12e-3)
+    print(f"V_m/s {g.u:.3f}   (publié 9.6)")
+    print(f"dP_Pa {g.delta_P_linear:.2f}   (publié 7.7)")
+    print(f"dP_Pa_eps0.09 {gaine(0.09e-3).delta_P_linear:.2f}   (rugosité du diagramme de frottement)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    V_m/s 9.575   (publié 9.6)
+    dP_Pa 7.61   (publié 7.7)
+    dP_Pa_eps0.09 7.37   (rugosité du diagramme de frottement)
+
+**Pourquoi −1,2 %.** L'exemple arrondit la vitesse à 9,6 m/s et ne donne pas la
+viscosité de l'air ; la table vient de la base de données de raccords d'ASHRAE
+(DFDB), pas d'un calcul imprimé.
+
+**Piège.** La rugosité compte : à 0,09 mm, celle du diagramme de frottement du
+même chapitre, l'écart passe à −4,3 %. Saisir la rugosité de la gaine réelle
+(0,12 mm pour le spiralé galvanisé, Table 1 p. 21.7).
+
+.. admonition:: Validation : ASHRAE Fundamentals 2021 SI, ch. 21, Ex. 6 p. 21.6 et Table 2 p. 21.7, relu
    :class: validation
 
-   **ASHRAE Fundamentals 2021 ch.21, exemples 6 et 8** : perte de charge de gaine, rejouée par les deux méthodes de l'exemple (rugosité et tables).
+   **Montage** : gaine spiralée galvanisée, 250 mm × 1,8 m, 470 L/s,
+   ρ = 1,204 kg/m³, ε = 0,12 mm, Colebrook.
 
-   Vérifié par ``test/Reference/test_ashrae2021_duct_examples.py``.
+   .. list-table::
+      :header-rows: 1
 
-   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.21, Example 6 p.21.6 (Table 2) et Example 8 p.21.23.
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - dP_Pa
+        - 7,7
+        - 7.61
+        - −1,2 %
+      * - V_m/s
+        - 9,6
+        - 9.575
+        - −0,3 %
 
-.. _gaine_spiralee_scene:
+   **Conclusion.** Perte de charge linéaire validée (détail :
+   :ref:`validation_gaine_ashrae_ex6`). L'exemple 8 (réseau complet, deux
+   méthodes de dimensionnement) est vérifié par
+   ``test/Reference/test_ashrae2021_duct_examples.py``.
 
 La scène livrée : la gaine spiralée de l'exemple 6
 ---------------------------------------------------
@@ -257,8 +328,8 @@ intermédiaires** :
 la table de l'exemple 6. C'est le bon choix pédagogique — c'est le calcul que
 fait la classe `Aeraulic` — mais il ne faut pas s'attendre au chiffre exact du
 livre au centième : la table d'ASHRAE est une lecture graphique arrondie. La
-validation par la table se fait dans le test `test_ashrae2021_duct_examples.py`,
-pas ici.
+confrontation à la table est faite plus haut (:ref:`validation_gaine_ashrae_ex6`)
+et dans le test `test_ashrae2021_duct_examples.py`.
 
 **L'ordre de grandeur à retenir** : **4,23 Pa/m** (7,61 Pa sur 1,8 m). C'est la
 valeur qui décide de la longueur admissible d'un réseau : à 4,23 Pa/m, un

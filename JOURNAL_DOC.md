@@ -2522,3 +2522,10 @@ expliqués dans la page.
   Piège 1 corrigé (il niait le découpage BT > 36 kVA, en place depuis le 26/10/2026) ; pièges 6 (CTA à cheval) et 7 (lignes imprimées) ajoutés. Encadré générique « TURPE 6 » remplacé par la facture réelle n° 1142858E, reproduite au centime. Défaut trouvé : CTA d'une facture à cheval sur le 01/02/2026 au taux du dernier jour avec `facturation_fixe` à `None` ou `"mois"` (15 % contre 18,80 % au jour) → BUGS_LIB.
 - **Banc.** 5 → 5. **Build.** 0 warning.
 - **Suivant.** Reprise de la boucle : encadrés génériques aérauliques ; VB6 dès le push lib.
+
+## 2026-12-09 (après-midi, 70) — gaine d'air droite : ASHRAE 2021 ch. 21 Ex. 6 exécuté dans la page
+
+- **Unité.** `005-aeraulic/perte_pression_lineaire.rst` (Aeraulic StraightPipe).
+- **Fait.** L'encadré renvoyait au seul test. Énoncé (p. 21.6) et Table 2 (p. 21.7, et non 21.6 comme écrit) relus ; section exécutée ajoutée : 7,61 Pa / 7,7 Pa (−1,2 %), 9,575 / 9,6 m/s ; piège rugosité (0,09 mm → −4,3 %). Encadré au format ; renvoi de la section « scène » mis à jour.
+- **Banc.** 5 → 5. **Build.** 0 warning.
+- **Suivant.** `te_aeraulique` (ASHRAE junctions), `registre_lames`, `effet_systeme` ; VB6 dès le push lib.
