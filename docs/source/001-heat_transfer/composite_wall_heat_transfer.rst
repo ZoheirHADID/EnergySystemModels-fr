@@ -279,17 +279,6 @@ Le modèle permet de :
 - Obtenir le profil de température à travers les couches
 - Analyser la contribution de chaque couche
 
-.. admonition:: Validation : l'exemple publié
-   :class: validation
-
-   **Çengel & Ghajar, exemples 3-2 et 3-3** (paroi plane) : deux cas de vitrage,
-   avec la puissance **et** la température de peau publiées.
-
-   Vérifié par ``test/HeatTransfer/test_mur_composite_cengel.py``.
-
-   Source : **Çengel & Ghajar, *Heat and Mass Transfer*, 5e éd. SI (2015)**, ch. 3,
-   exemple 3-2 p. 151 et exemple 3-3 p. 152.
-
 Deux vitrages : la puissance et la température de peau
 ------------------------------------------------------
 
@@ -302,6 +291,36 @@ l'énoncé).
 **Exemple 3-3** — double vitrage **4/10/4 mm**, la lame d'air de 10 mm traitée en
 **conduction pure** (k = 0,026 W/m·K), ce qui lui donne une résistance de
 **0,385 m²·K/W**.
+
+.. code-block:: python
+
+   from HeatTransfer import CompositeWall
+
+   # Çengel & Ghajar, Heat and Mass Transfer, 5e éd. SI (2015), ch. 3 :
+   # fenêtre 0,8 × 1,5 m, 20 °C dedans, −10 °C dehors, h_i = 10, h_e = 40 W/m²·K.
+   def fenetre(couches):
+       mur = CompositeWall.Object(he=40, hi=10, Ti=20, Te=-10, A=0.8 * 1.5)
+       for epaisseur, k in couches:
+           mur.add_layer(thickness=epaisseur, conductivity=k)
+       mur.calculate()
+       t_peau = float(mur.df["Température entrée (°C)"].iloc[-1])   # face intérieure
+       return mur.Q, t_peau
+
+   q, t = fenetre([(0.008, 0.78)])                                   # ex. 3-2 : verre 8 mm
+   print(f"ex3-2_Q_W      {q:.2f}   (publié 266)")
+   print(f"ex3-2_Tpeau_C  {t:.2f}   (publié -2.2)")
+   q, t = fenetre([(0.004, 0.78), (0.010, 0.026), (0.004, 0.78)])    # ex. 3-3 : 4/10/4 mm
+   print(f"ex3-3_Q_W      {q:.2f}   (publié 69.2)")
+   print(f"ex3-3_Tpeau_C  {t:.2f}   (publié 14.2)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   ex3-2_Q_W      266.16   (publié 266)
+   ex3-2_Tpeau_C  -2.18   (publié -2.2)
+   ex3-3_Q_W      69.25   (publié 69.2)
+   ex3-3_Tpeau_C  14.23   (publié 14.2)
 
 .. list-table:: Exemples 3-2 et 3-3, contre le calcul
    :header-rows: 1
@@ -362,5 +381,39 @@ dernière interface.
    vraisemblablement d'EN ISO 6946, **non détenue**. Sur l'exemple 3-3, le calcul
    avec la lame tabulée donne **130,8 W** au lieu de 69,2 W — c'est un autre
    modèle, pas une erreur.
+
+.. admonition:: Validation : Çengel & Ghajar 2015, ch. 3, ex. 3-2 et 3-3 p. 150-152, relus
+   :class: validation
+
+   **Montage** : fenêtre de 1,2 m², 20 / −10 °C, h_i = 10, h_e = 40 W/m²·K ;
+   verre de 8 mm (3-2) ; double vitrage 4/10/4 mm, lame en conduction pure (3-3).
+
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - ex3-2_Q_W
+        - 266
+        - 266.16
+        - +0,06 %
+      * - ex3-2_Tpeau_C
+        - −2,2
+        - −2.18
+        - +0,02 K
+      * - ex3-3_Q_W
+        - 69,2
+        - 69.25
+        - +0,07 %
+      * - ex3-3_Tpeau_C
+        - 14,2
+        - 14.23
+        - +0,03 K
+
+   **Conclusion.** Paroi plane validée sur deux cas et quatre grandeurs (écarts
+   dus à l'arrondi du livre à trois chiffres). La table des lames d'air et les
+   conductivités des matériaux ne sont **pas** validées (source non détenue).
 
 

@@ -2684,3 +2684,10 @@ expliqués dans la page.
 - **Fait.** 254 grilles en 14 tableaux (13 profils domaine × version ; BT > 36 kVA LU séparé en 5 et 4 postes) : validité, TURPE, cadre, b et c par poste, CG, CC, CMDPS, CTA ; raccordement HTA (cellules, km) ; source de chaque grille ; 17 grilles retirées avec leur motif. Exemple exécuté (HTA LU_pf TURPE 7) et variante exécutée (MUDT sur tout l'historique). Vérifié : entre CARD et contrat unique, seule la CG diffère (122 paires). Lien depuis `contrat_electricite` (section des grilles).
 - **Banc.** grilles_turpe 5 (nouvelle) ; contrat_electricite 5 → 5. **Build.** 0 warning.
 - **Suivant.** Reprendre la feuille de route.
+
+## 2026-12-09 (soir, 93) — mur composite : Çengel & Ghajar ex. 3-2 et 3-3 exécutés (F8)
+
+- **Unité.** `001-heat_transfer/composite_wall_heat_transfer.rst` (CompositeWall).
+- **Fait.** Ex. 3-2 et 3-3 relus dans le PDF (p. 150-152 : 266 W, −2,2 °C ; 69,2 W, 14,2 °C). Le tableau publié / calculé était recopié : il est maintenant précédé du code exécuté et de sa sortie (266,16 / −2,18 / 69,25 / 14,23). Ancien encadré générique remplacé par l'encadré au format commun, qui dit aussi ce qui n'est pas validé (lames d'air, conductivités).
+- **Banc.** 5 → 5 (contre le HEAD de la lib). **Build.** 0 warning.
+- **Suivant.** F8 : 34 pages à l'ancien encadré (hors pinch, verrouillé, et vannes, en attente de VB6).
