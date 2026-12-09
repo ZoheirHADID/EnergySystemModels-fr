@@ -745,6 +745,162 @@ Les annuels de la synthèse supposent douze mois identiques à celui facturé
 (part variable et CMDPS × 12) : pour décider, refaites l'étude sur les mois
 d'hiver et d'été, avec la courbe de charge de chacun.
 
+.. _turpe_rapport_ps_chaudiere:
+
+Rapport : surcoût TURPE d'une chaudière électrique (+500 kW, HTA LU pointe fixe, CARD)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Le même calcul, mis en forme de rapport pour un client qui ajoute une
+chaudière électrique de 500 kW sur un site HTA LU pointe fixe en CARD de
+5 852,2 kW (mois facturé : janvier 2025). Aucun chiffre n'est saisi à la main :
+la part fixe vient de ``simuler_puissances_souscrites()``, les prix variables
+de la grille TURPE de la date facturée (``df_postes_PS``). Changez la période
+de la facture et le rapport prend la grille de cette date (27,30 / 21,60 /
+15,10 / 9,50 / 7,00 €/MWh au 1er août 2026).
+
+.. code-block:: python
+
+   """Rapport : impact d'une hausse de puissance souscrite (chaudière électrique) sur le TURPE.
+
+   Toutes les valeurs viennent de la bibliothèque (energysystemmodels >= 202612090005) :
+   grille TURPE de la date facturée, simulation simuler_puissances_souscrites().
+   """
+   from Facture.TURPE import input_Contrat, input_Facture, input_Tarif, TurpeCalculator
+
+   # ---------------------------------------------------------------- données du site
+   PS_actuelle_kW = 5852.2
+   chaudiere_elec_kW = 500                     # puissance ajoutée par la chaudière
+   postes = ["pointe", "HPH", "HCH", "HPB", "HCB"]
+
+   contrat = input_Contrat(domaine_tension="HTA", version_utilisation="LU_pf",
+                           cadre_contractuel="CARD",
+                           nb_cellules_secours=1, km_secours_souterrain=4.5,
+                           **{f"PS_{p}": PS_actuelle_kW for p in postes})
+   facture = input_Facture(start="2025-01-01", end="2025-01-31",
+                           kWh_pointe=344414, kWh_HPH=1029406, kWh_HCH=798947)
+   tarif = input_Tarif(c_euro_kWh_pointe=0.12, c_euro_kWh_HPH=0.12, c_euro_kWh_HCH=0.09)
+
+   # Consommation annuelle de référence (hors chaudière), en MWh : mettez la valeur réelle.
+   # None = mois facturé × 12, la même convention que les annuels de la bibliothèque.
+   consommation_annuelle_MWh = None
+
+   # ---------------------------------------------------------------- calcul
+   calc = TurpeCalculator(contrat, tarif, facture)
+   calc.calculate_turpe()
+   nom = f"+{chaudiere_elec_kW} kW"
+   calc.simuler_puissances_souscrites(
+       variations=(),
+       scenarios={nom: {f"PS_{p}": PS_actuelle_kW + chaudiere_elec_kW for p in postes}})
+
+   sim = calc.df_simulation_PS.set_index("Scénario")
+   par_poste = calc.df_postes_PS.set_index("Poste")
+   gestion_comptage = calc.euro_an_CG + calc.euro_an_CC          # inchangés par la PS
+   fixe_init_annuel = gestion_comptage + sim.loc["Contrat actuel", "CS fixe annuel (€/an)"]
+   fixe_aug_annuel = gestion_comptage + sim.loc[nom, "CS fixe annuel (€/an)"]
+   surcout_fixe_annuel = fixe_aug_annuel - fixe_init_annuel
+
+   prix = par_poste["Prix variable avant (€/MWh)"]               # grille de la date facturée
+   tarif_pointe_MWh, tarif_HPH_MWh, tarif_HCH_MWh, tarif_HPB_MWh, tarif_HCB_MWh = (
+       prix[p] for p in ["Pointe", "HPH", "HCH", "HPB", "HCB"])
+
+   if consommation_annuelle_MWh is None:
+       kWh_mois = sum(getattr(facture, f"kWh_{p}") or 0 for p in postes)
+       consommation_annuelle_MWh = kWh_mois * 12 / 1000
+       origine_conso = "mois facturé × 12"
+   else:
+       origine_conso = "valeur saisie"
+   effet_par_MWh = surcout_fixe_annuel / consommation_annuelle_MWh
+
+   grille = calc.get_TURPE_coef(facture, contrat.version_utilisation, contrat.domaine_tension)
+   libelle_grille = f"{grille['TURPE']} {contrat.domaine_tension} {contrat.version_utilisation}, grille du {grille['start_date']}"
+
+   def fr(x, d=2):
+       """Nombre au format français : 188 166,88."""
+       return f"{x:,.{d}f}".replace(",", " ").replace(".", ",")
+
+
+   report_text = f"""======================================================================
+   RAPPORT DYNAMIQUE : IMPACT DU CHANGEMENT DE PUISSANCE SOUSCRITE SUR UNE ANNÉE
+   ======================================================================
+
+   Dans le cadre de l'intégration d'une nouvelle chaudière électrique,
+   la puissance souscrite (PS) a été augmentée de +{chaudiere_elec_kW} kW
+   (passant de {fr(PS_actuelle_kW, 1)} kW à {fr(PS_actuelle_kW + chaudiere_elec_kW, 1)} kW).
+
+   Cette analyse isole strictement les coûts d'acheminement Enedis (TURPE uniquement)
+   et exclut totalement la fourniture d'énergie et les taxes.
+
+   1. IMPACT SUR LA PART FIXE ANNUELLE D'ACHEMINEMENT (Soutirage fixe, Gestion & Comptage) :
+      - Avant : {fr(fixe_init_annuel, 2)} € / an
+      - Après : {fr(fixe_aug_annuel, 2)} € / an
+      - DELTA : +{fr(surcout_fixe_annuel, 2)} € / an (Surcoût fixe net)
+
+   2. STRUCTURE DE LA PART VARIABLE D'ACHEMINEMENT (Coût unitaire d'acheminement par MWh) :
+      Puisque le coût variable total dépend strictement des volumes réels consommés,
+      voici les barèmes d'acheminement de la composante de soutirage variable d'Enedis ({libelle_grille}) :
+      - Heures de Pointe : {fr(tarif_pointe_MWh, 2)} €/MWh
+      - Heures Pleines Haute Saison (HPH) : {fr(tarif_HPH_MWh, 2)} €/MWh
+      - Heures Creuses Haute Saison (HCH) : {fr(tarif_HCH_MWh, 2)} €/MWh
+      - Heures Pleines Basse Saison (HPB) : {fr(tarif_HPB_MWh, 2)} €/MWh
+      - Heures Creuses Basse Saison (HCB) : {fr(tarif_HCB_MWh, 2)} €/MWh
+      La hausse de PS ne modifie pas ces prix (Δ {fr(par_poste.loc['Total', f'Δ prix variable ({nom}) (€/MWh)'])} €/MWh).
+
+   3. BILAN GLOBAL ANNUEL SUR LA PART FIXE D'ACHEMINEMENT (TURPE uniquement) :
+      L'augmentation de la puissance souscrite se traduit par un coût fixe additionnel de {fr(surcout_fixe_annuel, 2)} € / an.
+      Tout surcoût variable d'acheminement supplémentaire proviendra uniquement de la consommation propre à votre nouvelle chaudière électrique valorisée selon les tarifs unitaires ci-dessus (par exemple {fr(tarif_HPH_MWh, 2)} €/MWh en HPH).
+
+   4. ANALYSE UNITAIRE DE L'EFFET FIXE (Ramené au MWh sur la base de consommation courante) :
+      - Consommation annuelle de référence (hors chaudière) : {fr(consommation_annuelle_MWh, 3)} MWh ({origine_conso})
+      - Incidence unitaire de la hausse de la part fixe sur la base actuelle : {fr(effet_par_MWh, 4)} €/MWh
+   ======================================================================"""
+
+   print(report_text)
+
+Sortie réelle (``energysystemmodels`` 202612090005, grilles du commit 8747ca21) :
+
+.. code-block:: text
+
+   ======================================================================
+   RAPPORT DYNAMIQUE : IMPACT DU CHANGEMENT DE PUISSANCE SOUSCRITE SUR UNE ANNÉE
+   ======================================================================
+
+   Dans le cadre de l'intégration d'une nouvelle chaudière électrique,
+   la puissance souscrite (PS) a été augmentée de +500 kW
+   (passant de 5 852,2 kW à 6 352,2 kW).
+
+   Cette analyse isole strictement les coûts d'acheminement Enedis (TURPE uniquement)
+   et exclut totalement la fourniture d'énergie et les taxes.
+
+   1. IMPACT SUR LA PART FIXE ANNUELLE D'ACHEMINEMENT (Soutirage fixe, Gestion & Comptage) :
+      - Avant : 188 166,88 € / an
+      - Après : 204 171,88 € / an
+      - DELTA : +16 005,00 € / an (Surcoût fixe net)
+
+   2. STRUCTURE DE LA PART VARIABLE D'ACHEMINEMENT (Coût unitaire d'acheminement par MWh) :
+      Puisque le coût variable total dépend strictement des volumes réels consommés,
+      voici les barèmes d'acheminement de la composante de soutirage variable d'Enedis (TURPE 6 HTA LU_pf, grille du 2024-11-01) :
+      - Heures de Pointe : 29,30 €/MWh
+      - Heures Pleines Haute Saison (HPH) : 22,40 €/MWh
+      - Heures Creuses Haute Saison (HCH) : 17,00 €/MWh
+      - Heures Pleines Basse Saison (HPB) : 6,50 €/MWh
+      - Heures Creuses Basse Saison (HCB) : 4,90 €/MWh
+      La hausse de PS ne modifie pas ces prix (Δ 0,00 €/MWh).
+
+   3. BILAN GLOBAL ANNUEL SUR LA PART FIXE D'ACHEMINEMENT (TURPE uniquement) :
+      L'augmentation de la puissance souscrite se traduit par un coût fixe additionnel de 16 005,00 € / an.
+      Tout surcoût variable d'acheminement supplémentaire proviendra uniquement de la consommation propre à votre nouvelle chaudière électrique valorisée selon les tarifs unitaires ci-dessus (par exemple 22,40 €/MWh en HPH).
+
+   4. ANALYSE UNITAIRE DE L'EFFET FIXE (Ramené au MWh sur la base de consommation courante) :
+      - Consommation annuelle de référence (hors chaudière) : 26 073,204 MWh (mois facturé × 12)
+      - Incidence unitaire de la hausse de la part fixe sur la base actuelle : 0,6138 €/MWh
+   ======================================================================
+
+Vérification à la main : 500 kW × b\ :sub:`1` 32,01 €/kW/an = **16 005 €/an**
+(CRE, délibération n° 2024-122, annexe 2, HTA LU pointe fixe au 1er novembre
+2024) ; 16 005 / 26 073,204 MWh = 0,6138 €/MWh. La consommation annuelle
+« mois facturé × 12 » surestime l'année quand le mois est un mois d'hiver :
+renseignez ``consommation_annuelle_MWh`` avec la valeur réelle.
+
 .. _turpe_cta_date:
 
 Variante : la CTA suit la date, pas la grille
