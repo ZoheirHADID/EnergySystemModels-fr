@@ -2284,3 +2284,10 @@ expliqués dans la page.
 - **Fait.** Bloc exécuté STAF-DN100 3,8 tours, 40 m³/h, 7/25/50/80 °C : option à 0,00 % de l'éq. 1 ISA, défaut −0,09 à +2,80 %. Ligne `densite_relative` dans la table, conclusion et encadré mis à jour. Kv lu à la main (55,4) : le Kv au réglage n'est toujours pas un attribut (entrée BUGS_LIB du 24/11, ouverte).
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** `ballon_stratifie.rst` après VB11 (lib 7c2aeee2, `conduction_model='conservatif'` par défaut).
+
+## 2026-12-09 (nuit, 37) — ballon stratifié après VB11 (lib 7c2aeee2)
+
+- **Unités.** `002-thermodynamic_cycles/ballon_stratifie.rst`, `013-simulation-temporelle/ballon_stratifie_temps.rst`.
+- **Fait.** Contrôle de conservation réexécuté pour les deux modèles : `conservatif` (défaut) 0,0000 kWh, `legacy` +1,85 kWh. Résultat, pourquoi, encadré réécrits ; `lamda` et `conduction_model` ajoutés à la table. Le nouveau défaut décale les sorties des deux pages (pertes 24 h 22,09 → 21,73 kWh à U = 1 ; puisage à plus de 45 °C 9 → 8 h) : sorties réexécutées et prose ajustée. BUGS_LIB marqué corrigé.
+- **Banc.** Cran 5 sur les deux pages. **Build.** 0 warning.
+- **Suivant.** VB12 (lib 9c8c0383) : coudes hydraulique et aéraulique, option `idelchik_6_7` exacte à tous les angles.

@@ -76,20 +76,20 @@ Sortie réelle :
 
 .. code-block:: text
 
-    2 h  haut  64.9 °C  bas  28.4 °C  stock  36.78 kWh
+    2 h  haut  64.9 °C  bas  28.5 °C  stock  36.78 kWh
     4 h  haut  64.9 °C  bas  64.1 °C  stock  47.15 kWh
     6 h  haut  64.9 °C  bas  64.7 °C  stock  47.23 kWh
     8 h  haut  64.5 °C  bas  64.2 °C  stock  46.95 kWh
-   10 h  haut  64.3 °C  bas  19.1 °C  stock  35.69 kWh
-   12 h  haut  64.1 °C  bas  13.0 °C  stock  24.56 kWh
-   14 h  haut  62.5 °C  bas  12.1 °C  stock  13.62 kWh
-   16 h  haut  53.2 °C  bas  12.0 °C  stock   3.75 kWh
-   18 h  haut  36.2 °C  bas  12.0 °C  stock  -3.16 kWh
-   20 h  haut  35.8 °C  bas  12.0 °C  stock  -3.14 kWh
-   22 h  haut  35.3 °C  bas  12.1 °C  stock  -3.13 kWh
-   24 h  haut  35.0 °C  bas  12.1 °C  stock  -3.12 kWh
+   10 h  haut  64.3 °C  bas  19.2 °C  stock  35.73 kWh
+   12 h  haut  64.1 °C  bas  13.0 °C  stock  24.61 kWh
+   14 h  haut  62.5 °C  bas  12.2 °C  stock  13.66 kWh
+   16 h  haut  53.2 °C  bas  12.0 °C  stock   3.78 kWh
+   18 h  haut  36.1 °C  bas  12.0 °C  stock  -3.15 kWh
+   20 h  haut  35.6 °C  bas  12.0 °C  stock  -3.17 kWh
+   22 h  haut  35.1 °C  bas  12.1 °C  stock  -3.19 kWh
+   24 h  haut  34.6 °C  bas  12.1 °C  stock  -3.20 kWh
    Volume 905 L, sous-pas d'intégration 100
-   Heures de puisage à plus de 45 °C : 9
+   Heures de puisage à plus de 45 °C : 8
 
 Comment lire la journée :
 
@@ -100,9 +100,9 @@ Comment lire la journée :
 - **pendant le puisage**, le bas se refroidit tout de suite (12 °C à 12 h) mais
   le haut reste au-dessus de 62 °C jusqu'à 14 h : c'est la stratification ;
 - **la thermocline atteint le haut vers 15 h** : la température de sortie tombe
-  de 62,5 à 36,2 °C en 4 h. Sur 10 h de puisage, 9 h se terminent avec une
+  de 62,5 à 36,1 °C en 4 h. Sur 10 h de puisage, 8 h se terminent avec une
   eau de sortie à plus de 45 °C ;
-- le stock passe **sous zéro** (−3,1 kWh) : il est compté par rapport à l'état
+- le stock passe **sous zéro** (−3,2 kWh) : il est compté par rapport à l'état
   initial à 20 °C, et le bas du ballon est maintenant à 12 °C.
 
 Ce que fait le nœud « Ballon stratifie » de l'IHM
@@ -159,8 +159,8 @@ Sortie réelle :
 
 .. code-block:: text
 
-   Après le pas initial : haut 69.99 °C, bas 19.34 °C, énergie cumulée 37.91 kWh, sous-pas 613
-   Une minute plus tard : haut 69.99 °C, bas 19.41 °C
+   Après le pas initial : haut 69.99 °C, bas 19.41 °C, énergie cumulée 37.93 kWh, sous-pas 613
+   Une minute plus tard : haut 69.99 °C, bas 19.48 °C
    Sorties : haut 2.221 kg/s, bas 2.716 kg/s
 
 Dans la scène, les deux entrées débitent **en même temps** : 10 m³/h à 70 °C par
@@ -168,7 +168,7 @@ le haut, 8 m³/h à 12 °C par le bas. Ce qui entre à gauche ressort à gauche
 (haut → bas, 2,72 kg/s), ce qui entre à droite ressort à droite (bas → haut,
 2,22 kg/s) : c'est la convention du nœud, celle d'un ballon traversé en
 contre-courant. Le ballon de 2,5 m³ voit passer 18 m³/h : dès le pas initial,
-il a atteint son régime — 70 °C en haut, 19,3 °C en bas — et une minute de plus
+il a atteint son régime — 70 °C en haut, 19,4 °C en bas — et une minute de plus
 ne change presque rien. Le nombre de sous-pas est monté seul de 20 à 613 : le
 débit est grand devant le volume d'une couche (critère de stabilité).
 
@@ -236,13 +236,13 @@ Sortie réelle :
 
    10 h  haut : N=20  64.3 °C   N=5  63.5 °C
    12 h  haut : N=20  64.1 °C   N=5  58.2 °C
-   14 h  haut : N=20  62.5 °C   N=5  49.7 °C
-   16 h  haut : N=20  53.2 °C   N=5  40.8 °C
+   14 h  haut : N=20  62.5 °C   N=5  49.6 °C
+   16 h  haut : N=20  53.2 °C   N=5  40.6 °C
    Heures de puisage à plus de 45 °C, N=5 : 7
 
 Avec 5 couches, le modèle **mélange artificiellement** le ballon : la
 température de sortie baisse dès 10 h et le puisage n'est plus servi à 45 °C
-que 7 h au lieu de 9. Pour dimensionner une autonomie, gardez 20 couches ou
+que 7 h au lieu de 8. Pour dimensionner une autonomie, gardez 20 couches ou
 plus ; le calcul reste instantané (moins d'une seconde pour la journée).
 
 ----

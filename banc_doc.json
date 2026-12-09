@@ -93,8 +93,8 @@
   },
   "docs/source/002-thermodynamic_cycles/ballon_stratifie.rst": {
    "blocs": 3,
-   "empreinte": "d5e4ab516eb6833c",
-   "mesure": "2026-12-08T22:09",
+   "empreinte": "616cd1b6eaf9f55f",
+   "mesure": "2026-12-09T01:55",
    "figures": [
     "../images/schema_ballon_stratifie.svg"
    ],
@@ -1957,8 +1957,8 @@
   },
   "docs/source/013-simulation-temporelle/ballon_stratifie_temps.rst": {
    "blocs": 3,
-   "empreinte": "b9d14878cec7cc87",
-   "mesure": "2026-12-08T14:07",
+   "empreinte": "c49df8689b885c90",
+   "mesure": "2026-12-09T01:54",
    "figures": [
     "../images/sim_ballon_profils.png",
     "../images/scene_ballon_stratifie.svg"

@@ -167,7 +167,7 @@ Sortie réelle :
 .. code-block:: text
 
    Profil (°C) : [69.9, 69.8, 69.8, 69.8, 69.8, 69.7, 69.7, 69.7, 69.6, 69.3]
-   Énergie stockée cumulée : 289.25 kWh
+   Énergie stockée cumulée : 289.26 kWh
 
 .. note::
    **Cohérence énergétique** : l'énergie stockée absolue ``Delta_u_kWh`` est
@@ -208,6 +208,13 @@ Paramètres à personnaliser
    * - ``port_hot_a`` / ``port_cold_a``
      - ``F`` en kg/s, ``h`` en J/kg
      - Charge par le haut, puisage par le bas ; les sorties se déduisent.
+   * - ``lamda``
+     - 0,62 W/m/K (eau)
+     - Conduction entre couches ; 0 la supprime.
+   * - ``conduction_model``
+     - ``'conservatif'`` (défaut)
+     - ``'legacy'`` : calcul d'avant le 09/12/2026, qui crée de l'énergie (+1,85 kWh en
+       48 h sur ce ballon, :ref:`validation_ballon_stratifie`).
 
 Variante : 24 h de repos, ballon isolé ou non
 ---------------------------------------------
@@ -228,10 +235,10 @@ Sortie réelle :
 
 .. code-block:: text
 
-   U = 1.0 : profil [64.7, 66.8, 67.3, 67.4, 67.4, 67.4, 67.4, 67.3, 66.8, 64.7]
-            pertes 22.09 kWh en 24 h
-   U = 3.0 : profil [55.5, 61.0, 62.3, 62.5, 62.5, 62.5, 62.5, 62.3, 61.0, 55.5]
-            pertes 61.54 kWh en 24 h
+   U = 1.0 : profil [64.7, 67.1, 67.3, 67.4, 67.4, 67.4, 67.4, 67.3, 67.1, 64.7]
+            pertes 21.73 kWh en 24 h
+   U = 3.0 : profil [55.6, 61.6, 62.4, 62.5, 62.5, 62.5, 62.5, 62.4, 61.6, 55.6]
+            pertes 60.60 kWh en 24 h
 
 Sur les 5 m³ du ballon par défaut, une mauvaise isolation (U = 3) triple les
 pertes au repos : 62 kWh par jour au lieu de 22. Le profil montre aussi une
@@ -246,14 +253,14 @@ Contrôles chiffrés : solution exacte et conservation de l'énergie
 -----------------------------------------------------------------
 
 **Résultat.** Aucun cas publié n'est encore confronté à ce modèle. Deux contrôles
-sans source externe montrent un défaut : **la conduction entre la couche
-d'extrémité et sa voisine crée ou détruit de l'énergie** (+1,85 kWh en 48 h sur un
-ballon de 5 m³ isolé parfaitement).
+sans source externe : l'énergie est **conservée** (0,0000 kWh en 48 h à pertes
+nulles) et la moyenne suit la solution exacte du volume mélangé à 0,1 K près en
+72 h.
 
-**Consigne.** Pour un bilan d'énergie au repos sur plusieurs jours, écrire
-``lamda = 0`` (pas de conduction entre couches) : l'écart à la solution exacte
-tombe alors à 0,1 K en 72 h. En charge ou décharge, l'advection domine et
-l'effet est faible.
+**Historique.** Jusqu'au 09/12/2026 (bibliothèque 7c2aeee2), la conduction entre
+une couche d'extrémité et sa voisine créait de l'énergie : +1,85 kWh en 48 h sur
+ce ballon. Ce calcul reste disponible sous ``conduction_model = 'legacy'``
+(« Historique » dans le nœud) ; le défaut est ``'conservatif'``.
 
 .. code-block:: python
 
@@ -274,34 +281,37 @@ l'effet est faible.
        print(f"lamda {lam}: moyenne 72 h {moyenne:.3f} °C, volume mélangé {exacte:.3f} °C")
 
    # 2) Conservation : sans pertes (U = 0) et sans débit, l'énergie doit rester constante.
-   b = StratifiedStorageTank.Object()
-   b.N, b.Tinit_degC, b.Tamb_degC, b.U, b.t = 10, 20.0, 20.0, 0.0, 3600
    P = 3e5
-   b.port_hot_a.fluid, b.port_hot_a.P, b.port_hot_a.F = "water", P, 0.2
-   b.port_hot_a.h = ThermoPropsSI("H", "P", P, "T", 70 + 273.15, "water")
-   b.calculate(); b.calculate()          # 2 h de charge : profil stratifié
-   b.port_hot_a.F = 1e-12                # puis arrêt
-   E0 = b.cumul_Qstr_kWh
-   for _ in range(48):
-       b.calculate()
-   print(f"U = 0, 48 h au repos : énergie gagnée {b.cumul_Qstr_kWh - E0:.2f} kWh (attendu 0)")
+   for modele in ("conservatif", "legacy"):
+       b = StratifiedStorageTank.Object()
+       b.N, b.Tinit_degC, b.Tamb_degC, b.U, b.t = 10, 20.0, 20.0, 0.0, 3600
+       b.conduction_model = modele
+       b.port_hot_a.fluid, b.port_hot_a.P, b.port_hot_a.F = "water", P, 0.2
+       b.port_hot_a.h = ThermoPropsSI("H", "P", P, "T", 70 + 273.15, "water")
+       b.calculate(); b.calculate()          # 2 h de charge : profil stratifié
+       b.port_hot_a.F = 1e-12                # puis arrêt
+       E0 = b.cumul_Qstr_kWh
+       for _ in range(48):
+           b.calculate()
+       print(f"{modele:11s} U = 0, 48 h au repos : énergie gagnée {b.cumul_Qstr_kWh - E0:+.4f} kWh (attendu 0)")
 
 Sortie réelle :
 
 .. code-block:: text
 
-   lamda 0.62: moyenne 72 h 51.065 °C, volume mélangé 51.281 °C
+   lamda 0.62: moyenne 72 h 51.376 °C, volume mélangé 51.281 °C
    lamda 0.0: moyenne 72 h 51.393 °C, volume mélangé 51.281 °C
-   U = 0, 48 h au repos : énergie gagnée 1.85 kWh (attendu 0)
+   conservatif U = 0, 48 h au repos : énergie gagnée +0.0000 kWh (attendu 0)
+   legacy      U = 0, 48 h au repos : énergie gagnée +1.8502 kWh (attendu 0)
 
-**Pourquoi.** La couche du haut (épaisseur 0,4 m) reçoit λ·S·ΔT/0,4 de sa voisine,
-qui en cède λ·S·ΔT/0,15 (épaisseur des couches internes). Les deux flux devraient
-être égaux, calculés sur la distance entre les centres des couches.
+**Pourquoi l'ancien calcul créait de l'énergie.** La couche du haut (0,4 m)
+recevait λ·S·ΔT/0,4 de sa voisine, qui en cédait λ·S·ΔT/0,15. Le défaut
+``'conservatif'`` prend une seule conductance par interface,
+λS/((H_i + H_i+1)/2) : ce que l'une reçoit, l'autre le cède.
 
-**Lecture du cas 1.** Avec ``lamda = 0``, la moyenne reste au-dessus de la solution
-exacte (+0,11 K) : les couches d'extrémité, plus exposées, refroidissent plus vite
-et perdent ensuite moins. Avec ``lamda = 0.62``, la fuite numérique fait passer la
-moyenne en dessous (−0,22 K).
+**Lecture du cas 1.** La moyenne reste 0,1 K au-dessus de la solution exacte,
+avec ou sans conduction : les couches d'extrémité, plus exposées, refroidissent
+plus vite puis perdent moins. C'est l'effet de la discrétisation, pas une fuite.
 
 **Limite.** Au repos, le haut refroidi (55,6 °C) reste au-dessus de couches plus
 chaudes (57,8 °C) : le modèle ne mélange pas une inversion de température, que la
@@ -316,8 +326,8 @@ Voir aussi
 .. admonition:: Validation : aucun cas publié ; contrôles de conservation
    :class: validation
 
-   **Source** : aucune confrontation à un cas publié (la référence citée, le modèle
-   Modelica ``StratifiedStorageTank.mo``, est le modèle traduit, pas une validation).
+   **Source** : aucune confrontation à un cas publié (le modèle Modelica
+   ``StratifiedStorageTank.mo`` est le modèle traduit, pas une validation).
    **Montage** : ballon de 5 m³ au repos, solution exacte du volume mélangé et
    bilan d'énergie à pertes nulles.
 
@@ -328,14 +338,18 @@ Voir aussi
         - Attendu
         - Modèle
         - Écart
-      * - Moyenne à 72 h, ``lamda = 0``
+      * - Moyenne à 72 h, λ = 0,62
         - 51,281 °C
-        - 51,393 °C
-        - +0,11 K
-      * - Énergie, U = 0, 48 h
+        - 51,376 °C
+        - +0,10 K
+      * - Énergie, U = 0, 48 h, ``'conservatif'`` (défaut)
+        - 0 kWh
+        - 0,0000 kWh
+        - 0
+      * - Idem, ``'legacy'``
         - 0 kWh
         - +1,85 kWh
-        - conduction non conservative
+        - non conservatif
 
-   **Conclusion.** Non validé. Défaut de conservation consigné dans ``BUGS_LIB.md``
+   **Conclusion.** Bilan d'énergie vérifié ; pas de cas publié confronté
    (détail : :ref:`validation_ballon_stratifie`).
