@@ -160,7 +160,7 @@ Variante : efficacité abaissée à 60 %
 -------------------------------------
 
 Moins d'efficacité, moins de récupération : l'air neuf sort à 9,57 degres C au
-lieu de 16,6 degres C, l'air extrait à 8,84 degres C, et le transfert tombe à 53,5 W.
+lieu de 16,6 degres C, l'air extrait à 8,84 degres C, et le transfert tombe à 53,5 kW.
 Le plafond ``T_target`` ne joue pas ici : l'efficacité demandée est déjà
 plus faible que celle qu'il imposerait.
 
@@ -190,12 +190,97 @@ Sortie réelle :
    condensation
    9.57 8.84 60 53.519
 
-.. admonition:: Validation : l'exemple publié
+.. _validation_heatplate_ashrae_ex5:
+
+Validation chiffrée : ASHRAE HVAC S&E 2024, ch. 26, exemple 5
+-------------------------------------------------------------
+
+**Résultat.** La récupération sensible d'hiver de l'exemple rend 6,60 °C au
+soufflage pour 6,7 publiés, −1,54 °C au rejet pour −1,7 et 148,6 kW pour 148.
+
+**Source** (relue) : *ASHRAE Handbook — HVAC Systems and Equipment*, 2024 SI,
+ch. 26, **Example 5 p. 26.33-26.34** : 6 kg/s d'air extrait à 23 °C / 10 %
+préchauffent 6 kg/s d'air neuf à −18 °C / 60 %, efficacité mesurée 60 %,
+pas de transfert latent ; le livre prend c_p = 1 kJ/kg·K : q_max = 246 kW,
+q = 148 kW, t2 = 6,7 °C, t4 = −1,7 °C.
+
+.. code-block:: python
+
+   from AHU.air_humide import air_humide as ah
+   from AHU.FreshAir.FreshAir import Object as FreshAir
+   from AHU.HeatRecovery.Heat_plate_exchanger import Object as HeatPlate
+
+   # ASHRAE HVAC Systems and Equipment 2024 SI, ch. 26, Example 5 p. 26.33-26.34 :
+   # récupération sensible en hiver, 6 kg/s de chaque côté, efficacité 60 %.
+   # Air neuf -18 °C / 60 %, air extrait 23 °C / 10 %, cp de l'air pris à 1 kJ/kg·K.
+   # Publié : t2 = 6,7 °C, t4 = -1,7 °C, q = 148 kW.
+   def air(T, RH, F_sec):
+       a = FreshAir()
+       a.T, a.RH = T, RH
+       a.F = F_sec * (1 + ah.Air_w(T_db=T, RH=RH) / 1000)   # 6 kg/s d'air sec
+       a.calculate()
+       return a
+
+   neuf, extrait = air(-18, 60, 6.0), air(23, 10, 6.0)
+   plaque = HeatPlate()
+   plaque.T_efficiency = 60
+   plaque.T_target = 30          # plafond hors d'atteinte : efficacité non bridée
+   plaque.Inlet1 = neuf.Outlet
+   plaque.Inlet2 = extrait.Outlet
+   plaque.calculate()
+   print(f"t2_C   {plaque.Outlet1.T:.2f}   (publié 6.7)")
+   print(f"t4_C   {plaque.Outlet2.T:.2f}   (publié -1.7)")
+   print(f"q_kW   {plaque.heat_transfer:.1f}   (publié 148)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   hiver
+   pas de condensation
+   t2_C   6.60   (publié 6.7)
+   t4_C   -1.54   (publié -1.7)
+   q_kW   148.6   (publié 148)
+
+**Pourquoi −0,10 K au soufflage.** L'efficacité porte sur les températures :
+t2 = −18 + 0,6 × 41 = 6,6 °C. Le livre arrondit d'abord q = 0,6 × 246 =
+147,6 à 148 kW, puis calcule t2 = −18 + 148/6 = 6,67, soit 6,7.
+
+**Pourquoi +0,16 K au rejet et +0,4 % sur q.** Le livre prend c_p = 1 kJ/kg·K ;
+le modèle travaille en enthalpies d'air humide (c_p ≈ 1,006 plus la vapeur) :
+148,6 kW côté air neuf, puis t4 par le bilan en enthalpie côté air extrait,
+−1,54 °C contre −1,7 au c_p constant.
+
+**Piège.** ``heat_transfer`` est en **kW** (Δh en kJ/kg × kg/s d'air sec), même
+si le commentaire du code annonce des W.
+
+.. admonition:: Validation : ASHRAE HVAC S&E 2024 SI, ch. 26, Ex. 5 p. 26.33-26.34, relu
    :class: validation
 
-   **Récupérateur à plaques** : efficacité ε et NUT de Kays & London, appliquée aux deux courants d'air.
+   **Montage** : deux ``FreshAir`` à 6 kg/s d'air sec, efficacité 60 %,
+   ``T_target`` hors d'atteinte (30 °C).
 
-   Vérifié par ``test/ThermodynamicCycles/HEX/test_eps_ntu_arrangements.py``.
+   .. list-table::
+      :header-rows: 1
 
-   Source : **Kays & London, *Compact Heat Exchangers* 3e éd.** ; **Shah & Sekulic (2003)**, Table 3.3.
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - t2_C
+        - 6,7
+        - 6.60
+        - −0,10 K (q arrondi à 148 dans le livre)
+      * - t4_C
+        - −1,7
+        - −1.54
+        - +0,16 K (c_p constant du livre)
+      * - q_kW
+        - 148
+        - 148.6
+        - +0,4 %
 
+   **Conclusion.** Efficacité sensible et bilan des deux flux validés (détail :
+   :ref:`validation_heatplate_ashrae_ex5`). Le modèle **impose** l'efficacité
+   (donnée constructeur, comme dans l'exemple) : il ne la calcule pas par
+   ε-NUT.

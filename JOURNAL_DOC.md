@@ -2642,3 +2642,10 @@ expliqués dans la page.
 - **Fait.** Example 1 p. 1.12 relu (40 °C / 20 °C humide : W 6,5, h 56,7, HR 14 %, v 0,896) et éq. (28) p. 1.10. Section exécutée (FreshAir + cinq AirSensor) : h 56,73, HR 14,0, W 6,40 (éq. 35 exacte, h publié cohérent avec 6,40), v 0,8982 (+0,22 %). Cause du +0,22 % : `Air_rho_hum` prend Ra = 287,66 (non sourcé) au lieu de 287,042 → BUGS_LIB + `sprint/demande-loop-doc-fr-air-rho-hum-2026-12-09.md`. Écart publié « documenté, non corrigé ».
 - **Banc.** 5 → 5 (un premier passage à 2 : le mot « sortie » dans le montage de l'encadré le faisait lire comme un tableau de sortie ; reformulé). **Build.** 0 warning.
 - **Suivant.** `composant_recuperateur_plaques`.
+
+## 2026-12-09 (soir, 87) — récupérateur à plaques : ASHRAE HVAC S&E 2024 ch. 26 exemple 5 exécuté
+
+- **Unité.** `003-ahu_modules/composant_recuperateur_plaques.rst` (Heat_plate_exchanger).
+- **Fait.** Example 5 p. 26.33-26.34 relu (6 kg/s de chaque côté, −18 °C / 60 % et 23 °C / 10 %, ε 60 %, c_p 1) : t2 6,60 / 6,7 (le livre arrondit q à 148 avant de calculer t2), t4 −1,54 / −1,7 (c_p constant du livre), q 148,6 / 148 kW. Encadré Kays & London / ε-NUT remplacé : le modèle impose l'efficacité, il ne fait pas d'ε-NUT. Unité corrigée dans la variante : 53,5 kW (et non W) ; commentaire de la lib en W → BUGS_LIB.
+- **Banc.** 5 → 5, mesuré contre le HEAD de la lib (`git archive`) : le working tree de la lib porte le correctif non committé de `Air_rho_hum` (github-38), qui décale les sorties en `F_m3h` (exemple 1 : 66,897 → 67,041). **Build.** 0 warning.
+- **Suivant.** Pages en `F_m3h` à rejouer au commit `Air_rho_hum` ; puis `cta_air_neuf`.

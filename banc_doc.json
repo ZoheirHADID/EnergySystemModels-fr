@@ -731,9 +731,9 @@
    "recul": null
   },
   "docs/source/003-ahu_modules/composant_recuperateur_plaques.rst": {
-   "blocs": 2,
-   "empreinte": "2c0c1db8a7b65b6a",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 3,
+   "empreinte": "7fb56185d2f1f9e4",
+   "mesure": "2026-12-09T19:46",
    "figures": [
     "../images/schema_heatplateexchanger.svg"
    ],

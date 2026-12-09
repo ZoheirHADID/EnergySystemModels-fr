@@ -1385,3 +1385,11 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Effet.** Masse volumique sous-estimée de 0,2 % partout où elle sert : conversion m³/h → kg/s de `FreshAir`, débit volumique et débit normal de `AirSensor`, donc puissances des batteries aux débits volumiques. Faible, mais constante sans citation (invariant 1).
 - **À faire (lib).** Prendre R_da = 287,042 et R_w = 461,524 (ou déléguer à CoolProp), avec `cite()` ; ancien calcul en option si des scènes en dépendent.
 - **Statut.** ouvert, transmis à la loop lib.
+
+## 2026-12-09 — `Heat_plate_exchanger.heat_transfer` annoncé en W, calculé en kW
+
+- **Fichier.** `src/AHU/HeatRecovery/Heat_plate_exchanger.py` l. 49 (`# Transfert de chaleur (W)`), calcul l. 78 et 117 : `(Outlet1.h - Inlet1.h) * Inlet1.F_dry`, en kJ/kg × kg/s, donc en **kW**.
+- **Preuve (exécutée).** ASHRAE HVAC S&E 2024, ch. 26, Example 5 p. 26.33-26.34 : 148 kW publiés, `heat_transfer` = 148,6.
+- **Effet.** La doc FR écrivait « 53,5 W » pour 53,5 kW (corrigé côté doc). Un utilisateur qui lit le commentaire se trompe d'un facteur 1000.
+- **À faire (lib).** Corriger le commentaire (kW) ; aucun changement de valeur.
+- **Statut.** ouvert.
