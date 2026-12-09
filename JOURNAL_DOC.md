@@ -2557,3 +2557,11 @@ expliqués dans la page.
 - **Fait.** Encadré générique remplacé. Table CD6-1 p. 34.31 relue ; section exécutée : 5 cellules (dont l'écran de l'Ex. 8, 0,58, Table 12 p. 34.24) retrouvées exactement ; piège du taux de vide (0,58 → 1,65 de n = 0,70 à 0,50).
 - **Banc.** 5 → 5. **Build.** 0 warning.
 - **Suivant.** `filtre` (fiche constructeur, pas de source publiée chiffrée à vérifier), `registre_iris`, `ventilateur` ; VB6 dès le push lib.
+
+## 2026-12-09 (après-midi, 75) — TURPE : simulation d'une hausse de puissance souscrite déclarée dans le contrat
+
+- **Unité.** `010-achat-energie/contrat_electricite.rst` (TurpeCalculator, demande de Zoheir).
+- **Fait.** Nouveauté lib 8a2c900b / a8862251 documentée : `input_Contrat(hausse_PS_kW=…)` (0 par défaut, négatif = baisse, None = facture seule), appliquée par `calculate_turpe()` sans argument, l'argument l'emporte. Sous-section exécutée (HTA LU pf CARD 5 852,2 kW, janvier 2025, +500 kW) : facture inchangée 63 636,38 €, Δ part fixe 16 005 €/an = 32,01 × 500 (CRE 2024-122), +1 359,33 € sur le mois, +19 514,90 €/an TURPE + CTA ; variantes (−200 kW, défaut +0 kW, None) et cas limite refusé (baisse de 6 000 kW). Ligne ajoutée au tableau `input_Contrat`, et les trois df de simulation au tableau des sorties.
+- **Recul rattrapé.** Le banc était tombé à 2 à cause de changements de la lib : la liste des grilles (224 grilles depuis 8747ca21) est remplacée par un résumé exécuté par domaine et TURPE ; le paragraphe « combinaisons non calculables après juillet 2025 » était faux (TURPE 7 couvre tout) et a été réécrit ; `get_dataframes()` rend 9 tableaux.
+- **Banc.** 2 → 5. **Build.** 0 warning.
+- **Suivant.** Reprise de la loop : `registre_iris`, `ventilateur`.

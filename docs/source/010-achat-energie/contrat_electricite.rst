@@ -84,184 +84,55 @@ exacte s'obtient ainsi :
    with open(TURPE.coefficients_file_path, encoding="utf-8") as f:
        grilles = pd.DataFrame(json.load(f)["coefficients"])
 
-   colonnes = ["domaine_tension", "version_utilisation", "cadre_contractuel",
-               "TURPE", "start_date", "expiration_date"]
-   grilles = grilles[colonnes].fillna("(tous)")
-   print(grilles.sort_values(["domaine_tension", "version_utilisation", "start_date"])
-                .to_string(index=False))
+   print(len(grilles), "grilles")
+   resume = (grilles.groupby(["domaine_tension", "TURPE"])
+             .agg(versions=("version_utilisation", lambda s: ", ".join(sorted(set(s)))),
+                  debut=("start_date", "min"), fin=("expiration_date", "max"),
+                  grilles=("start_date", "size"))
+             .reset_index())
+   print(resume.to_string(index=False))
+
+   # la liste complète, grille par grille :
+   # colonnes = ["domaine_tension", "version_utilisation", "cadre_contractuel",
+   #             "TURPE", "start_date", "expiration_date"]
+   # print(grilles[colonnes].fillna("(tous)").to_string(index=False))
 
 Sortie réelle :
 
 .. code-block:: text
 
-   domaine_tension version_utilisation cadre_contractuel   TURPE start_date expiration_date
-       BT < 36 kVA                  CU            (tous) TURPE 6 2025-02-01      2025-07-31
-       BT < 36 kVA                 CU4            (tous) TURPE 6 2025-02-01      2025-07-31
-       BT > 36 kVA                  CU            (tous) TURPE 4 2014-01-01      2015-07-31
-       BT > 36 kVA                  CU            (tous) TURPE 4 2015-08-01      2016-07-31
-       BT > 36 kVA                  CU            (tous) TURPE 4 2016-08-01      2017-07-31
-       BT > 36 kVA                  CU    contrat unique TURPE 5 2017-08-01      2017-12-31
-       BT > 36 kVA                  CU              CARD TURPE 5 2017-08-01      2017-12-31
-       BT > 36 kVA                  CU    contrat unique TURPE 5 2018-01-01      2018-07-31
-       BT > 36 kVA                  CU              CARD TURPE 5 2018-01-01      2018-07-31
-       BT > 36 kVA                  CU    contrat unique TURPE 5 2018-08-01      2019-07-31
-       BT > 36 kVA                  CU              CARD TURPE 5 2018-08-01      2019-07-31
-       BT > 36 kVA                  CU    contrat unique TURPE 5 2019-08-01      2020-07-31
-       BT > 36 kVA                  CU              CARD TURPE 5 2019-08-01      2020-07-31
-       BT > 36 kVA                  CU    contrat unique TURPE 5 2020-08-01      2021-07-31
-       BT > 36 kVA                  CU              CARD TURPE 5 2020-08-01      2021-07-31
-       BT > 36 kVA                  CU            (tous) TURPE 6 2021-08-01      2022-07-31
-       BT > 36 kVA                  CU            (tous) TURPE 6 2022-08-01      2023-07-31
-       BT > 36 kVA                  CU            (tous) TURPE 6 2023-08-01      2024-10-31
-       BT > 36 kVA                  CU            (tous) TURPE 6 2024-11-01      2025-01-31
-       BT > 36 kVA                  CU            (tous) TURPE 6 2025-02-01      2025-07-31
-       BT > 36 kVA                  CU            (tous) TURPE 7 2025-08-01      2026-07-31
-       BT > 36 kVA                  CU            (tous) TURPE 7 2026-08-01      2029-07-31
-       BT > 36 kVA                  LU            (tous) TURPE 4 2014-01-01      2015-07-31
-       BT > 36 kVA                  LU    contrat unique TURPE 4 2015-08-01      2016-07-31
-       BT > 36 kVA                  LU              CARD TURPE 4 2015-08-01      2016-07-31
-       BT > 36 kVA                  LU    contrat unique TURPE 4 2016-08-01      2017-07-31
-       BT > 36 kVA                  LU              CARD TURPE 4 2016-08-01      2017-07-31
-       BT > 36 kVA                  LU    contrat unique TURPE 5 2017-08-01      2017-12-31
-       BT > 36 kVA                  LU              CARD TURPE 5 2017-08-01      2017-12-31
-       BT > 36 kVA                  LU    contrat unique TURPE 5 2018-01-01      2018-07-31
-       BT > 36 kVA                  LU              CARD TURPE 5 2018-01-01      2018-07-31
-       BT > 36 kVA                  LU    contrat unique TURPE 5 2018-08-01      2019-07-31
-       BT > 36 kVA                  LU              CARD TURPE 5 2018-08-01      2019-07-31
-       BT > 36 kVA                  LU    contrat unique TURPE 5 2019-08-01      2020-07-31
-       BT > 36 kVA                  LU              CARD TURPE 5 2019-08-01      2020-07-31
-       BT > 36 kVA                  LU    contrat unique TURPE 5 2020-08-01      2021-07-31
-       BT > 36 kVA                  LU              CARD TURPE 5 2020-08-01      2021-07-31
-       BT > 36 kVA                  LU            (tous) TURPE 6 2021-08-01      2022-07-31
-       BT > 36 kVA                  LU            (tous) TURPE 6 2022-08-01      2023-07-31
-       BT > 36 kVA                  LU            (tous) TURPE 6 2023-08-01      2024-10-31
-       BT > 36 kVA                  LU            (tous) TURPE 6 2024-11-01      2025-01-31
-       BT > 36 kVA                  LU            (tous) TURPE 6 2025-02-01      2025-07-31
-       BT > 36 kVA                  LU            (tous) TURPE 7 2025-08-01      2026-07-31
-       BT > 36 kVA                  LU            (tous) TURPE 7 2026-08-01      2029-07-31
-       BT > 36 kVA                  MU    contrat unique TURPE 4 2014-08-01      2015-07-31
-       BT > 36 kVA                  MU              CARD TURPE 4 2014-08-01      2015-07-31
-       BT > 36 kVA                  MU    contrat unique TURPE 4 2015-08-01      2016-07-31
-       BT > 36 kVA                  MU              CARD TURPE 4 2015-08-01      2016-07-31
-       BT > 36 kVA                  MU    contrat unique TURPE 4 2016-08-01      2017-07-31
-       BT > 36 kVA                  MU              CARD TURPE 4 2016-08-01      2017-07-31
-               HTA                  CU    contrat unique TURPE 4 2014-08-01      2017-07-31
-               HTA               CU_pf    contrat unique TURPE 5 2017-08-01      2017-12-31
-               HTA               CU_pf              CARD TURPE 5 2017-08-01      2017-12-31
-               HTA               CU_pf    contrat unique TURPE 5 2018-01-01      2018-07-31
-               HTA               CU_pf              CARD TURPE 5 2018-01-01      2018-07-31
-               HTA               CU_pf    contrat unique TURPE 5 2018-08-01      2019-07-31
-               HTA               CU_pf              CARD TURPE 5 2018-08-01      2019-07-31
-               HTA               CU_pf    contrat unique TURPE 5 2019-08-01      2020-07-31
-               HTA               CU_pf              CARD TURPE 5 2019-08-01      2020-07-31
-               HTA               CU_pf    contrat unique TURPE 5 2020-08-01      2021-07-31
-               HTA               CU_pf              CARD TURPE 5 2020-08-01      2021-07-31
-               HTA               CU_pf    contrat unique TURPE 6 2021-08-01      2022-07-31
-               HTA               CU_pf              CARD TURPE 6 2021-08-01      2022-07-31
-               HTA               CU_pf    contrat unique TURPE 6 2022-08-01      2023-07-31
-               HTA               CU_pf              CARD TURPE 6 2022-08-01      2023-07-31
-               HTA               CU_pf    contrat unique TURPE 6 2023-08-01      2024-10-31
-               HTA               CU_pf              CARD TURPE 6 2023-08-01      2024-10-31
-               HTA               CU_pf    contrat unique TURPE 6 2024-11-01      2025-01-31
-               HTA               CU_pf              CARD TURPE 6 2024-11-01      2025-01-31
-               HTA               CU_pf    contrat unique TURPE 6 2025-02-01      2025-07-31
-               HTA               CU_pf              CARD TURPE 6 2025-02-01      2025-07-31
-               HTA               CU_pf    contrat unique TURPE 7 2025-08-01      2026-07-31
-               HTA               CU_pf              CARD TURPE 7 2025-08-01      2026-07-31
-               HTA               CU_pf    contrat unique TURPE 7 2026-08-01      2029-07-31
-               HTA               CU_pf              CARD TURPE 7 2026-08-01      2029-07-31
-               HTA               CU_pm    contrat unique TURPE 5 2017-08-01      2017-12-31
-               HTA               CU_pm              CARD TURPE 5 2017-08-01      2017-12-31
-               HTA               CU_pm    contrat unique TURPE 5 2018-01-01      2018-07-31
-               HTA               CU_pm              CARD TURPE 5 2018-01-01      2018-07-31
-               HTA               CU_pm    contrat unique TURPE 5 2018-08-01      2019-07-31
-               HTA               CU_pm              CARD TURPE 5 2018-08-01      2019-07-31
-               HTA               CU_pm    contrat unique TURPE 5 2019-08-01      2020-07-31
-               HTA               CU_pm              CARD TURPE 5 2019-08-01      2020-07-31
-               HTA               CU_pm    contrat unique TURPE 5 2020-08-01      2021-07-31
-               HTA               CU_pm              CARD TURPE 5 2020-08-01      2021-07-31
-               HTA               CU_pm    contrat unique TURPE 6 2021-08-01      2022-07-31
-               HTA               CU_pm              CARD TURPE 6 2021-08-01      2022-07-31
-               HTA               CU_pm    contrat unique TURPE 6 2022-08-01      2023-07-31
-               HTA               CU_pm              CARD TURPE 6 2022-08-01      2023-07-31
-               HTA               CU_pm    contrat unique TURPE 6 2023-08-01      2024-10-31
-               HTA               CU_pm              CARD TURPE 6 2023-08-01      2024-10-31
-               HTA               CU_pm    contrat unique TURPE 6 2024-11-01      2025-01-31
-               HTA               CU_pm              CARD TURPE 6 2024-11-01      2025-01-31
-               HTA               CU_pm    contrat unique TURPE 6 2025-02-01      2025-07-31
-               HTA               CU_pm              CARD TURPE 6 2025-02-01      2025-07-31
-               HTA               CU_pm    contrat unique TURPE 7 2025-08-01      2026-07-31
-               HTA               CU_pm              CARD TURPE 7 2025-08-01      2026-07-31
-               HTA               CU_pm    contrat unique TURPE 7 2026-08-01      2029-07-31
-               HTA               CU_pm              CARD TURPE 7 2026-08-01      2029-07-31
-               HTA               LU_pf              CARD TURPE 4 2014-01-01      2015-07-31
-               HTA               LU_pf    contrat unique TURPE 4 2014-08-01      2017-07-31
-               HTA               LU_pf              CARD TURPE 4 2015-08-01      2016-07-31
-               HTA               LU_pf              CARD TURPE 4 2016-08-01      2017-07-31
-               HTA               LU_pf    contrat unique TURPE 5 2017-08-01      2017-12-31
-               HTA               LU_pf              CARD TURPE 5 2017-08-01      2017-12-31
-               HTA               LU_pf    contrat unique TURPE 5 2018-01-01      2018-07-31
-               HTA               LU_pf              CARD TURPE 5 2018-01-01      2018-07-31
-               HTA               LU_pf    contrat unique TURPE 5 2018-08-01      2019-07-31
-               HTA               LU_pf              CARD TURPE 5 2018-08-01      2019-07-31
-               HTA               LU_pf    contrat unique TURPE 5 2019-08-01      2020-07-31
-               HTA               LU_pf              CARD TURPE 5 2019-08-01      2020-07-31
-               HTA               LU_pf    contrat unique TURPE 5 2020-08-01      2021-07-31
-               HTA               LU_pf              CARD TURPE 5 2020-08-01      2021-07-31
-               HTA               LU_pf    contrat unique TURPE 6 2021-08-01      2022-07-31
-               HTA               LU_pf              CARD TURPE 6 2021-08-01      2022-07-31
-               HTA               LU_pf    contrat unique TURPE 6 2022-08-01      2023-07-31
-               HTA               LU_pf              CARD TURPE 6 2022-08-01      2023-07-31
-               HTA               LU_pf    contrat unique TURPE 6 2023-08-01      2024-10-31
-               HTA               LU_pf              CARD TURPE 6 2023-08-01      2024-10-31
-               HTA               LU_pf    contrat unique TURPE 6 2024-11-01      2025-01-31
-               HTA               LU_pf              CARD TURPE 6 2024-11-01      2025-01-31
-               HTA               LU_pf    contrat unique TURPE 6 2025-02-01      2025-07-31
-               HTA               LU_pf              CARD TURPE 6 2025-02-01      2025-07-31
-               HTA               LU_pf         injection TURPE 6 2025-02-01      2025-07-31
-               HTA               LU_pf    contrat unique TURPE 7 2025-08-01      2026-07-31
-               HTA               LU_pf              CARD TURPE 7 2025-08-01      2026-07-31
-               HTA               LU_pf    contrat unique TURPE 7 2026-08-01      2029-07-31
-               HTA               LU_pf              CARD TURPE 7 2026-08-01      2029-07-31
-               HTA               LU_pm    contrat unique TURPE 5 2017-08-01      2017-12-31
-               HTA               LU_pm              CARD TURPE 5 2017-08-01      2017-12-31
-               HTA               LU_pm    contrat unique TURPE 5 2018-01-01      2018-07-31
-               HTA               LU_pm              CARD TURPE 5 2018-01-01      2018-07-31
-               HTA               LU_pm    contrat unique TURPE 5 2018-08-01      2019-07-31
-               HTA               LU_pm              CARD TURPE 5 2018-08-01      2019-07-31
-               HTA               LU_pm    contrat unique TURPE 5 2019-08-01      2020-07-31
-               HTA               LU_pm              CARD TURPE 5 2019-08-01      2020-07-31
-               HTA               LU_pm    contrat unique TURPE 5 2020-08-01      2021-07-31
-               HTA               LU_pm              CARD TURPE 5 2020-08-01      2021-07-31
-               HTA               LU_pm    contrat unique TURPE 6 2021-08-01      2022-07-31
-               HTA               LU_pm              CARD TURPE 6 2021-08-01      2022-07-31
-               HTA               LU_pm    contrat unique TURPE 6 2022-08-01      2023-07-31
-               HTA               LU_pm              CARD TURPE 6 2022-08-01      2023-07-31
-               HTA               LU_pm    contrat unique TURPE 6 2023-08-01      2024-10-31
-               HTA               LU_pm              CARD TURPE 6 2023-08-01      2024-10-31
-               HTA               LU_pm    contrat unique TURPE 6 2024-11-01      2025-01-31
-               HTA               LU_pm              CARD TURPE 6 2024-11-01      2025-01-31
-               HTA               LU_pm    contrat unique TURPE 6 2025-02-01      2025-07-31
-               HTA               LU_pm              CARD TURPE 6 2025-02-01      2025-07-31
-               HTA               LU_pm    contrat unique TURPE 7 2025-08-01      2026-07-31
-               HTA               LU_pm              CARD TURPE 7 2025-08-01      2026-07-31
-               HTA               LU_pm    contrat unique TURPE 7 2026-08-01      2029-07-31
-               HTA               LU_pm              CARD TURPE 7 2026-08-01      2029-07-31
+   224 grilles
+   domaine_tension   TURPE                   versions      debut        fin  grilles
+       BT < 36 kVA TURPE 6     CU, CU4, LU, MU4, MUDT 2022-08-01 2025-07-31       40
+       BT < 36 kVA TURPE 7     CU, CU4, LU, MU4, MUDT 2025-08-01 2029-07-31       20
+       BT > 36 kVA TURPE 4                 CU, LU, MU 2014-01-01 2017-07-31       14
+       BT > 36 kVA TURPE 5                     CU, LU 2017-08-01 2021-07-31       20
+       BT > 36 kVA TURPE 6                     CU, LU 2021-08-01 2025-07-31       20
+       BT > 36 kVA TURPE 7                     CU, LU 2025-08-01 2029-07-31        8
+               HTA TURPE 4                  CU, LU_pf 2014-01-01 2017-07-31        5
+               HTA TURPE 5 CU_pf, CU_pm, LU_pf, LU_pm 2017-08-01 2021-07-31       40
+               HTA TURPE 6 CU_pf, CU_pm, LU_pf, LU_pm 2021-08-01 2025-07-31       41
+               HTA TURPE 7 CU_pf, CU_pm, LU_pf, LU_pm 2025-08-01 2029-07-31       16
 
-Un cadre contractuel « (tous) » signifie que la grille n'en précise pas : elle
-s'applique quel que soit ``cadre_contractuel``. Toute combinaison absente de
-cette liste — par exemple BT < 36 kVA avant février 2025 ou après juillet 2025 —
-lève ``GrilleTURPEIntrouvableError`` (une ``LookupError``), dont le message
-liste les grilles de la combinaison demandée.
+Dans la liste complète, un cadre contractuel « (tous) » signifie que la grille
+n'en précise pas : elle s'applique quel que soit ``cadre_contractuel``. Les
+grilles TURPE 7 couvrent les trois domaines, toutes leurs versions et les deux
+cadres (contrat unique et CARD) jusqu'au 31 juillet 2029. Une période sans
+grille lève ``GrilleTURPEIntrouvableError`` (une ``LookupError``), dont le
+message liste les grilles de la combinaison demandée ; par exemple BT < 36 kVA
+avant le 1er août 2022 :
 
-Les grilles TURPE 6 s'arrêtent au 31 juillet 2025 : le TURPE 7 HTA-BT est entré
-en vigueur le 1er août 2025 (CRE, délibération n° 2025-78 du 13 mars 2025).
-Jusqu'au 28/09/2026 elles couraient jusqu'au 31 décembre 2025, et une grille
-« TURPE 5 » HTA CU_pf datée d'août 2021 à janvier 2025 masquait la TURPE 6 ;
-elle est retirée du calcul (conservée sous ``grilles_retirees`` dans le
-fichier). Les combinaisons sans grille TURPE 7 livrée (BT < 36 kVA, HTA CU_pm,
-LU_pm, LU_pf CARD et injection) ne sont donc plus calculables après
-juillet 2025.
+.. code-block:: text
+
+   GrilleTURPEIntrouvableError : Aucune grille TURPE BT < 36 kVA / CU / contrat unique
+   ne couvre toute la période du 2021-01-01 au 2021-01-31 ; grilles disponibles :
+   TURPE 6 du 2022-08-01 au 2023-07-31, TURPE 6 du 2023-08-01 au 2024-…
+
+Le TURPE 7 HTA-BT est entré en vigueur le 1er août 2025 (CRE, délibération
+n° 2025-78 du 13 mars 2025) : les grilles TURPE 6 s'arrêtent au 31 juillet
+2025. Une ancienne grille « TURPE 5 » HTA CU_pf datée d'août 2021 à
+janvier 2025, qui masquait la TURPE 6, est retirée du calcul (conservée sous
+``grilles_retirees`` dans le fichier).
 
 Calculer le TURPE d'une facture
 -------------------------------
@@ -376,6 +247,10 @@ Les trois objets d'entrée, et ce que chaque attribut change.
    * - ``nb_cellules_secours``, ``km_secours_aerien``, ``km_secours_souterrain``
      - défaut 0
      - Alimentation de secours (CACS) ; prix nuls dans les grilles livrées
+   * - ``hausse_PS_kW``
+     - défaut 0 ; kW, négatif = baisse ; ``None`` = pas de simulation
+     - Changement de puissance souscrite simulé avec la facture, sur toutes les
+       plages (:ref:`turpe_hausse_ps_contrat`)
 
 **Versions d'utilisation livrées**
 
@@ -543,7 +418,7 @@ Sortie réelle (lignes de calcul intermédiaires résumées par « … ») :
      Coût fourniture (EUR/MWh)           Fourniture / MWh                          108.00
    Coût distribution (EUR/MWh)                TURPE / MWh                           13.67
           Coût taxes (EUR/MWh)                Taxes / MWh                           23.56
-   ['df_contrat', 'df_fourniture_detail', 'df_acheminement', 'df_taxes', 'df_totaux', 'df']
+   ['df_contrat', 'df_fourniture_detail', 'df_acheminement', 'df_taxes', 'df_totaux', 'df', 'df_simulation_PS', 'df_comparaison_PS', 'df_postes_PS']
    jours facturés 30, TURPE 1025.28 EUR, CTA 79.78 EUR au taux 21.93%, accise 1687.5 EUR (saisi), total HTVA 10892.56 EUR
    TURPE annualisé 12352.61 EUR/an
 
@@ -570,6 +445,10 @@ Sortie réelle (lignes de calcul intermédiaires résumées par « … ») :
      - Les sections ci-dessus dans un seul tableau (colonne ``Section``), plus
        une section « Annuel » ; ``get_dataframes()`` les rend toutes en
        dictionnaire
+   * - ``df_simulation_PS``, ``df_comparaison_PS``, ``df_postes_PS``
+     - Simulation de changement de puissance souscrite : contrat actuel contre
+       ``hausse_PS_kW`` (« +0 kW » par défaut, écarts nuls) ; absents si
+       ``hausse_PS_kW=None`` (:ref:`turpe_hausse_ps_contrat`)
    * - ``euro_TURPE``, ``euro_CTA``, ``euro_CSPE_TICFE``, ``euro_fourniture``, ``euro_total``
      - Montants de la période, en EUR HTVA
    * - ``euro_CG``, ``euro_CC``, ``euro_CS_fixe``, ``euro_CS_variable``, ``euro_mois_CMDPS``, ``euro_CACS``
@@ -744,6 +623,147 @@ Ce qu'il faut lire :
 Les annuels de la synthèse supposent douze mois identiques à celui facturé
 (part variable et CMDPS × 12) : pour décider, refaites l'étude sur les mois
 d'hiver et d'été, avec la courbe de charge de chacun.
+
+.. _turpe_hausse_ps_contrat:
+
+La hausse déclarée dans le contrat : ``hausse_PS_kW``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Pour étudier une seule hausse (ou baisse) en kW, déclarez-la dans le contrat :
+``input_Contrat(..., hausse_PS_kW=500)``. ``calculate_turpe()`` calcule alors la
+facture du contrat actuel, **puis** la même facture avec les cinq puissances
+augmentées de 500 kW, et range la comparaison dans ``df_simulation_PS``,
+``df_comparaison_PS`` et ``df_postes_PS``, les tableaux décrits plus haut.
+Aucun autre appel n'est nécessaire.
+
+.. code-block:: python
+
+   import pandas as pd
+   from Facture.TURPE import input_Contrat, input_Facture, input_Tarif, TurpeCalculator
+
+   pd.set_option("display.width", 200)
+   postes = ["pointe", "HPH", "HCH", "HPB", "HCB"]
+
+   # HTA LU pointe fixe, CARD, 5 852,2 kW ; la hausse étudiée est déclarée dans le contrat
+   contrat = input_Contrat(domaine_tension="HTA", version_utilisation="LU_pf",
+                           cadre_contractuel="CARD",
+                           nb_cellules_secours=1, km_secours_souterrain=4.5,
+                           **{f"PS_{p}": 5852.2 for p in postes},
+                           hausse_PS_kW=500)          # +500 kW sur toutes les plages
+   facture = input_Facture(start="2025-01-01", end="2025-01-31",
+                           kWh_pointe=344414, kWh_HPH=1029406, kWh_HCH=798947)
+   calc = TurpeCalculator(contrat, input_Tarif(c_euro_kWh_HPH=0.1, c_euro_kwh_CSPE_TICFE=0.0225), facture)
+   calc.calculate_turpe()                             # facture + scénario « +500 kW »
+
+   print(f"TURPE de la facture : {calc.euro_TURPE:.2f} EUR (contrat actuel, inchangé)")
+   sim = calc.df_simulation_PS.set_index("Scénario")
+   print(sim[["PS_HPH", "CS fixe annuel (€/an)", "TURPE période (€)",
+              "Écart TURPE + CTA annuel (€/an)"]].to_string())
+
+Sortie réelle (bibliothèque ``energysystemmodels`` 8a2c900b) :
+
+.. code-block:: text
+
+   TURPE de la facture : 63636.38 EUR (contrat actuel, inchangé)
+                   PS_HPH  CS fixe annuel (€/an)  TURPE période (€)  Écart TURPE + CTA annuel (€/an)
+   Scénario                                                                                         
+   Contrat actuel  5852.2              187328.92           63636.38                              0.0
+   +500 kW         6352.2              203333.92           64995.71                          19514.9
+
+Ce qu'il faut lire :
+
+- **La facture ne change pas** : ``euro_TURPE``, ``df`` et ``df_totaux``
+  restent ceux du contrat actuel (63 636,38 €). Le scénario vit seulement dans
+  les tableaux de simulation.
+- **Part fixe** : +16 005 €/an = 500 kW × b\ :sub:`1` 32,01 €/kW/an (CRE,
+  délibération n° 2024-122, annexe 2, HTA LU pointe fixe au 1er novembre
+  2024). Les cinq puissances sont égales : tout le fixe porte sur la pointe.
+- **Mois facturé** : +1 359,33 € de TURPE (64 995,71 − 63 636,38) ; en
+  annuel, +19 514,90 €/an de TURPE + CTA. Ces annuels supposent douze mois
+  identiques à janvier.
+
+**Ce qu'on règle**
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Valeur
+     - Effet
+   * - ``0`` (défaut)
+     - Un scénario « +0 kW » identique au contrat : écarts nuls. La facture
+       n'est calculée qu'une fois.
+   * - ``500``
+     - Scénario « +500 kW » ajouté à toutes les plages
+   * - ``-200``
+     - Une baisse : scénario « -200 kW »
+   * - ``None``
+     - Facture seule : ``df_simulation_PS`` n'est pas créé
+   * - ``calculate_turpe(hausse_PS_kW=x)``
+     - L'argument l'emporte sur la valeur du contrat
+   * - ``calculate_turpe(courbe_10min=...)``
+     - CMDPS recalculée pour chaque scénario depuis la courbe de charge
+       (voir la variante précédente)
+
+Variante et cas limite (``# variante`` : l'argument l'emporte ; défaut ;
+``None`` ; baisse refusée) :
+
+.. code-block:: python
+
+   from Facture.TURPE import input_Contrat, input_Facture, input_Tarif, TurpeCalculator
+
+   postes = ["pointe", "HPH", "HCH", "HPB", "HCB"]
+   def calculateur(**options):
+       contrat = input_Contrat(domaine_tension="HTA", version_utilisation="LU_pf",
+                               cadre_contractuel="CARD",
+                               nb_cellules_secours=1, km_secours_souterrain=4.5,
+                               **{f"PS_{p}": 5852.2 for p in postes}, **options)
+       facture = input_Facture(start="2025-01-01", end="2025-01-31",
+                               kWh_pointe=344414, kWh_HPH=1029406, kWh_HCH=798947)
+       return TurpeCalculator(contrat, input_Tarif(c_euro_kWh_HPH=0.1, c_euro_kwh_CSPE_TICFE=0.0225), facture)
+
+   # variante : l'argument de calculate_turpe() l'emporte sur le contrat (ici une baisse)
+   calc = calculateur(hausse_PS_kW=500)
+   calc.calculate_turpe(hausse_PS_kW=-200)
+   print(list(calc.df_simulation_PS["Scénario"]))
+
+   # défaut (0 kW) : un scénario « +0 kW » identique, écarts nuls
+   calc = calculateur()
+   calc.calculate_turpe()
+   print(list(calc.df_simulation_PS["Scénario"]),
+         calc.df_simulation_PS["Écart TURPE + CTA annuel (€/an)"].tolist())
+
+   # None : facture seule, pas de simulation
+   calc = calculateur(hausse_PS_kW=None)
+   calc.calculate_turpe()
+   print("df_simulation_PS :", hasattr(calc, "df_simulation_PS"))
+
+   # cas limite : une baisse qui rend une puissance négative est refusée
+   try:
+       calculateur(hausse_PS_kW=-6000).calculate_turpe()
+   except ValueError as e:
+       print("refusé :", e)
+
+Sortie réelle :
+
+.. code-block:: text
+
+   ['Contrat actuel', '-200 kW']
+   ['Contrat actuel', '+0 kW'] [0.0, 0.0]
+   df_simulation_PS : False
+   refusé : Baisse de 6000 kW : puissances souscrites négatives {'PS_pointe': -147.80000000000018, 'PS_HPH': -147.80000000000018, 'PS_HCH': -147.80000000000018, 'PS_HPB': -147.80000000000018, 'PS_HCB': -147.80000000000018}.
+
+**Pièges.**
+
+- **La hausse s'ajoute à toutes les plages.** Pour ne relever que certains
+  postes (HPB et HCB seulement, par exemple), passez par
+  ``simuler_puissances_souscrites(scenarios={...})``.
+- **Sans courbe de charge, la CMDPS du scénario reste celle du contrat
+  actuel.** Une hausse qui supprime des dépassements est alors pénalisée à
+  tort ; passez ``courbe_10min`` pour la recalculer.
+- **Une baisse qui rendrait une puissance négative est refusée**
+  (``ValueError``) ; une baisse qui casserait l'ordre P\ :sub:`pointe` ≤ … ≤
+  P\ :sub:`HCB` aussi.
 
 .. _turpe_rapport_ps_chaudiere:
 
