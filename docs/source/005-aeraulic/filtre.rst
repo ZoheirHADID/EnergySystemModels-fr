@@ -188,10 +188,33 @@ Pour aller plus loin
 - :doc:`registre_lames`, :doc:`obstruction`, :doc:`perte_pression_lineaire` — les
   autres pertes de charge d'un réseau aéraulique.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : aucun cas publié
    :class: validation
 
-   **Filtre de gaine** : perte de charge = Kv × Q² (loi de la fiche constructeur), et encrassement modélisé par une perte additionnelle.
+   **Source** : aucune. Le modèle extrapole le point nominal saisi (fiche du
+   fabricant) par la loi ΔP = ΔP_nom × (Q/Q_nom)^n ; le code ne cite aucune
+   source pour l'exposant n = 2.
+   **Montage** : exemple minimal et variante de cette page, exécutés.
 
-   Source : **Fiche constructeur** (Kv du filtre) ; **ASHRAE Fundamentals 2021**, ch.21 pour la loi de réseau.
+   .. list-table::
+      :header-rows: 1
+
+      * - Cas
+        - Loi appliquée à la main
+        - Modèle
+      * - 150 Pa à 5 000 m³/h, Q = 4 000 m³/h
+        - 150 × 0,8² = 96 Pa
+        - 96,0 Pa
+      * - 300 Pa (filtre encrassé), même débit
+        - 300 × 0,8² = 192 Pa
+        - 192,0 Pa
+
+   **Ce que disent les chiffres.** Le modèle applique sa loi sans écart. C'est
+   un contrôle de cohérence, pas une validation : la loi n'est confrontée à
+   aucune mesure publiée.
+
+   **Conclusion.** Non validé contre une publication. Il n'y a pas de modèle
+   d'encrassement : un filtre sale se chiffre en saisissant sa perte de charge
+   finale. (L'ancien encadré parlait d'un « Kv » et d'une perte
+   d'encrassement additionnelle que le modèle n'a pas.)
 

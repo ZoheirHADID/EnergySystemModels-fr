@@ -2705,3 +2705,10 @@ expliqués dans la page.
 - **Fait.** L'ancien encadré « l'exemple publié » renvoyait vers la section suivante sans aucun chiffre. Il est remplacé par l'encadré au format commun : source, montage, table publié / modèle / défaut, conclusion. Le bloc exécuté imprime maintenant les deux familles, battant et soupape, alors qu'il n'imprimait que le battant. Les K du clapet à soupape (11,4 / 9,6 / 9,0) sont donc sortis d'exécution, et plus seulement recopiés dans la table. Le disque basculant n'est pas rejoué, et l'encadré le dit.
 - **Banc.** 5 → 5. **Build.** 0 warning.
 - **Suivant.** F8 : `005-aeraulic/filtre`, puis 003-batiment et 007-ipmvp.
+
+## 2026-12-09 (soir, 96) — filtre de CTA : encadré honnête (F8)
+
+- **Unité.** `005-aeraulic/filtre.rst` (Filter).
+- **Fait.** L'ancien encadré décrivait un modèle qui n'existe pas : « Kv × Q² » et une perte additionnelle d'encrassement. Le modèle extrapole le point nominal par (Q/Q_nom)^n et n'a pas de modèle d'encrassement. Nouvel encadré : « aucun cas publié », avec un contrôle de la loi sur les deux exemples exécutés (96 et 192 Pa), présenté comme un contrôle de cohérence et non comme une validation.
+- **Banc.** 5 → 5. **Build.** 0 warning.
+- **Suivant.** F8 : `003-batiment/buildingrc` (déjà validé BESTEST : mettre l'encadré au format), puis 007-ipmvp.
