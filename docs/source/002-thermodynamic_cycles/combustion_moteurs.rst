@@ -856,12 +856,81 @@ Index du DataFrame ``oxy.df`` : ``fuel``, ``fuel_kg_h``, ``O2_kg_s``,
 ``Q_comb_MW``, ``T_flame_degC``, ``flue_kg_s``, ``CO2_captured_kg_s``,
 ``flue_CO2_%mass``, ``flue_H2O_%mass``.
 
-.. admonition:: Validation : l'exemple publié
+.. _validation_oxycombustion:
+
+Validation chiffrée : coût de l'oxygène, Gicquel Table 15.3
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Résultat.** ``oxygen_separation_work`` et ``net_efficiency`` retrouvent les
+rendements nets des quatre cycles publiés à 0,01 point près.
+
+**Source** (relue) : R. Gicquel, *Energy Systems*, 2ᵉ éd., CRC Press, 2021,
+**p. 432-433** (travail de séparation, 1 335 kJ/kg d'O₂) et **Table 15.3,
+p. 434** (rendements brut et net de quatre cycles oxy-combustion).
+
+.. code-block:: python
+
+    from ThermodynamicCycles.OxyCombustion.OxyCombustion import oxygen_separation_work, net_efficiency
+
+    # Gicquel (2021), Energy Systems, p. 432-433 : 211 kW pour condenser 1 kg/s d'O2 à 85 K,
+    # COP de Carnot 85/(300-85) = 0,395, rendement exergétique 40 % -> 1 335 kJ/kg d'O2.
+    w = oxygen_separation_work()
+    print(f"Travail de séparation : {w:.0f} kJ/kg O2 (publié 1 335)")
+
+    # Table 15.3 p. 434 : (rendement brut, débit d'O2 kg/s, puissance achetée kW, rendement net publié)
+    TABLE = {"OxyFuel": (0.607, 4.4, 55143, 0.5004), "Water Cycle": (0.5954, 58, 734449, 0.49),
+             "Graz": (0.5640, 56.1, 701815, 0.4573), "Matiant": (0.5666, 7.5, 84363, 0.4479)}
+    for cycle, (brut, m_o2, q_kw, net_pub) in TABLE.items():
+        net, perte = net_efficiency(brut, m_o2, q_kw / 1000)
+        print(f"{cycle:12s} O2 {w * m_o2:7.0f} kW   net {100 * net:5.2f} % (publié {100 * net_pub:5.2f} %)"
+              f"   perte {100 * perte:5.2f} points")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    Travail de séparation : 1334 kJ/kg O2 (publié 1 335)
+    OxyFuel      O2    5871 kW   net 50.05 % (publié 50.04 %)   perte 10.65 points
+    Water Cycle  O2   77387 kW   net 49.00 % (publié 49.00 %)   perte 10.54 points
+    Graz         O2   74852 kW   net 45.73 % (publié 45.73 %)   perte 10.67 points
+    Matiant      O2   10007 kW   net 44.80 % (publié 44.79 %)   perte 11.86 points
+
+**Pourquoi 1 334 et non 1 335.** Le livre arrondit le COP de Carnot à 0,395 ; le
+code prend 85/215 = 0,3953.
+
+**Limite.** Ce cas valide le coût de la séparation, pas la chambre : la
+température de flamme (2 238 °C dans l'exemple ci-dessus) n'est confrontée à
+aucune valeur publiée. Le livre ne donne que des températures de fin de
+combustion « d'environ » 1 350 °C, sur des cycles complets.
+
+.. admonition:: Validation : Gicquel 2021, p. 432-434 (Table 15.3), relu
    :class: validation
 
-   **Oxy-combustion** : le rendement brut et la capture CO2 sont rejoués sur l'exemple de Gicquel, chapitre 15.
+   **Source** : Gicquel, *Energy Systems*, 2021. **Montage** : travail de
+   séparation de l'O₂ et rendement net des quatre cycles de la Table 15.3.
 
-   Source : **R. Gicquel, *Energy Systems*, chap. 15** (cycles d'oxy-combustion).
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - Travail de séparation (kJ/kg O₂)
+        - 1 335
+        - 1 334
+        - −0,07 %
+      * - OxyFuel, rendement net (%)
+        - 50,04
+        - 50,05
+        - +0,01 point
+      * - Matiant, rendement net (%)
+        - 44,79
+        - 44,80
+        - +0,01 point
+
+   **Conclusion.** Coût de l'oxygène validé ; température de flamme non confrontée
+   (détail : :ref:`validation_oxycombustion`).
 
 .. _gibbs_reactor:
 
@@ -1018,14 +1087,30 @@ l'ordre de grandeur publié de la température de flamme.
    l'article. Il ne valide pas les données NASA, et il ne dit rien de la
    cinétique : un réacteur d'équilibre suppose la réaction terminée.
 
-.. admonition:: Validation sur un article publié
+.. admonition:: Validation : White, Johnson & Dantzig 1958, Table III p. 755
    :class: validation
 
-   **Moteur à combustion interne** : rendement effectif et bilan (chaleur
-   récupérable) selon Gicquel, chapitre 8.
+   **Source** : W. B. White, S. M. Johnson, G. B. Dantzig, *J. Chem. Phys.* 28, 1958.
+   **Montage** : 1/2 N₂H₄ + 1/2 O₂, 3 500 K, 750 psi, dix espèces, F⁰/RT de la Table I.
 
-   Source : **R. Gicquel, *Energy Systems*, chap. 8** (moteurs à combustion
-   interne).
+   .. list-table::
+      :header-rows: 1
+
+      * - Espèce (mol)
+        - Publié
+        - Modèle
+        - Écart
+      * - H2O
+        - 0,783153
+        - 0,783200
+        - +0,01 %
+      * - OH
+        - 0,096872
+        - 0,096859
+        - −0,01 %
+
+   **Conclusion.** Validé : dix espèces à mieux que 0,03 %, bouclage élémentaire
+   2·10⁻¹⁵ (données de l'article ; avec gri30, écarts de données jusqu'à 8 %).
 
 .. _gibbs_scene:
 
@@ -1080,26 +1165,10 @@ réacteur (op 821) et une note de référence.
 fraction molaire** et la **chaleur échangée, −5 587,9 kW** : en mode T imposée, le
 réacteur doit **retirer** de la chaleur pour rester à 3 500 K (d'où le signe
 négatif). Le bouclage élémentaire affiché, **2,8 × 10⁻¹⁶**, est celui de la même
-solution que le cas de la section suivante.
+solution que le cas Python de la section précédente.
 
 **Ce que la scène ne montre pas** : les données thermodynamiques employées. Le nœud
 utilise la base de **Cantera par défaut** (gri30), et non les tables NBS de 1947 de
 l'article — d'où un écart de quelques pour cent sur les espèces mineures, documenté
-dans la section suivante. Pour retrouver la Table III exactement, il faut passer par
+dans la section précédente. Pour retrouver la Table III exactement, il faut passer par
 le **Python** et construire la phase avec les F⁰/RT de l'article.
-
-
-.. admonition:: Ce que cette section ne prétend pas
-   :class: note
-
-   Le cas valide la **minimisation de Gibbs** sur **un** jeu de données, celui de
-   l'article. Il ne valide pas les données NASA, et il ne dit rien de la
-   cinétique : un réacteur d'équilibre suppose la réaction terminée.
-
-
-   :class: validation
-
-   **Moteur à combustion interne** : rendement effectif et bilan (chaleur récupérable) selon Gicquel, chapitre 8.
-
-   Source : **R. Gicquel, *Energy Systems*, chap. 8** (moteurs à combustion interne).
-

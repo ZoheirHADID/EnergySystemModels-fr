@@ -196,9 +196,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/combustion_moteurs.rst": {
-   "blocs": 9,
-   "empreinte": "8b081784e2df0882",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 10,
+   "empreinte": "9314579351582967",
+   "mesure": "2026-12-09T03:08",
    "figures": [
     "../images/schema_combustion_moteurs.svg"
    ],

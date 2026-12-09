@@ -2305,3 +2305,10 @@ expliqués dans la page.
 - **Fait.** L'ancien encadré citait Menon éq. 2.38, qui vérifie le solveur maillé et non `Manifold`. Idel'chik 2008, Diagramme 7.40 p. 567 relu ; six collecteurs du test lib comparés à la **table** (K1 = 0, L/D 5-10) : +1 / −3 % pour A1' ≤ 1, −11 à −26 % au-delà. La lib compare à la formule d'interpolation (−11 à −37 %) : demande envoyée (sprint). Consigne : majorer de 20-30 % ou lire la table pour A1' > 1. Clés de l'encadré mises sous une forme que le banc retrouve dans la sortie.
 - **Banc.** Cran 5. **Build.** 0 warning.
 - **Suivant.** `combustion_moteurs`.
+
+## 2026-12-09 (nuit, 40) — F8 chapitre 002 : combustion et moteurs
+
+- **Unité.** `002-thermodynamic_cycles/combustion_moteurs.rst`.
+- **Fait.** OxyCombustion : Gicquel 2021 p. 432-434 relu ; travail de séparation 1 334 kJ/kg pour 1 335, rendements nets des quatre cycles de la Table 15.3 à 0,01 point. Température de flamme déclarée non confrontée. Retirés : deux encadrés « Gicquel ch. 8 » sans chiffre (dont un mal formé, `:class:` orphelin) et une note dupliquée en fin de page. Encadré au format ajouté pour Gibbs (WJD 1958, valeurs déjà mesurées sur la page). Renvois « section suivante » corrigés en « précédente ».
+- **Banc.** Cran 5. **Build.** 0 warning.
+- **Suivant.** `compressor`.
