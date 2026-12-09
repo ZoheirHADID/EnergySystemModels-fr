@@ -473,10 +473,38 @@ moteur. L'écart de **0,160 kW** est exactement les 5 % de pertes de transmissio
    porte sur l'intersection courbe / réseau et sur les lois de similitude
    (encadré ci-dessous).
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Mérigoux, Techniques de l'Ingénieur BM 4 500 (1999), § 3.4 p. 28-29, relu
    :class: validation
 
-   **Courbe constructeur du ventilateur** : le point de fonctionnement est l'intersection de la courbe et de la caractéristique du réseau, vérifié sur une courbe publiée.
+   **Montage** : banc d'essai moteur, air aspiré à 40 °C, q_v = 2,78 m³/s,
+   Δp_t = 320 + 480 = 800 Pa (p. 28), point M de la Fig. 39 à 2 450 tr/min ;
+   transmission « environ 5 % » (p. 29). Valeurs du modèle : sortie réelle de
+   l'exemple exécuté ci-dessus.
 
-   Source : **Courbe constructeur** (cf. ``test_ventilateur_courbe``) ; **ASHRAE Fundamentals 2021**, ch.21 pour la loi de réseau.
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - rendement
+        - 0,73 (lu, point M)
+        - 0.730
+        - 0
+      * - P arbre
+        - 3 000 W (lu sur la Fig. 39)
+        - 3045
+        - +1,5 %
+      * - P moteur
+        - 3 150 W
+        - 3205
+        - +1,7 %
+
+   **Conclusion.** Point de fonctionnement retrouvé à la précision de lecture de
+   la Fig. 39. L'écart sur la puissance moteur vient aussi de la convention :
+   le livre **ajoute** 5 % (3 + 0,15), le modèle **divise** par 0,95
+   (P arbre / (1 − pertes)). Test :
+   ``test/ThermodynamicCycles/Aeraulic/test_fan_power_merigoux_1999.py``.
+
 

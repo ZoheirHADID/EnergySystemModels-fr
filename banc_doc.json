@@ -1425,8 +1425,8 @@
   },
   "docs/source/005-aeraulic/ventilateur.rst": {
    "blocs": 5,
-   "empreinte": "e0c803d2631c198b",
-   "mesure": "2026-12-09T10:45",
+   "empreinte": "c28c8ec6df1b07e2",
+   "mesure": "2026-12-09T16:56",
    "figures": [
     "../images/schema_fanpower.svg"
    ],
