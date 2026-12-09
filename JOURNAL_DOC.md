@@ -2277,3 +2277,10 @@ expliqués dans la page.
 - **Fait.** Validation ISA-75.01.01 réexécutée avec l'option : exemple 1 459,8 kPa pour 460 (−0,04 %) contre 475,8 par défaut. Option ajoutée à la table, limite et conclusion réécrites, encadré refait. BUGS_LIB : entrées densité de GeneralValve et TA_Valve marquées « corrigé en option ».
 - **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
 - **Suivant.** `TA_valve.rst` (même option).
+
+## 2026-12-09 (nuit, 36) — TA_valve après VB6 (`densite_relative`)
+
+- **Unité.** `004-hydraulic/TA_valve.rst`.
+- **Fait.** Bloc exécuté STAF-DN100 3,8 tours, 40 m³/h, 7/25/50/80 °C : option à 0,00 % de l'éq. 1 ISA, défaut −0,09 à +2,80 %. Ligne `densite_relative` dans la table, conclusion et encadré mis à jour. Kv lu à la main (55,4) : le Kv au réglage n'est toujours pas un attribut (entrée BUGS_LIB du 24/11, ouverte).
+- **Banc.** Cran 5, aucun recul. **Build.** 0 warning.
+- **Suivant.** `ballon_stratifie.rst` après VB11 (lib 7c2aeee2, `conduction_model='conservatif'` par défaut).

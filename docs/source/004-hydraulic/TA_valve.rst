@@ -97,6 +97,10 @@ Paramètres à personnaliser
    * - Pression aval (``Sink.Po_bar``)
      - pression imposée par le réseau en sortie
      - La pression d'entrée de la vanne est recalculée (note ci-dessus).
+   * - ``densite_relative``
+     - ``False`` (défaut) ou ``True``
+     - ``True`` multiplie ΔP par ρ₁/ρ₀ (ρ₀ = 999,10 kg/m³, ISA-75.01.01
+       éq. 1) : −2,7 % de ΔP sur l'eau à 80 °C. À régler hors eau froide.
 
 Variante exécutée : diamètre d'une vanne d'équilibrage et finesse de réglage
 -----------------------------------------------------------------------------
@@ -548,7 +552,8 @@ seul chemin, une seule inconnue — le solveur tombe dessus en 14 évaluations.
    (STAD PN25, STAF), qui ne sont ni dans la bibliothèque de référence ni dans le
    dépôt — aucune valeur n'a pu être relue sur page. **La loi qui relie le Kv à la
    perte de charge**, elle, est confrontée à sa définition normalisée (section
-   suivante) : l'écart est chiffré, et il n'est pas nul.
+   suivante) : écart nul avec ``densite_relative = True``, +2,8 % à 80 °C par
+   défaut.
 
    L'ancien encadré renvoyait à ``test/Reference/test_ansi_isa_examples.py`` :
    ce test rejoue l'exemple 3 de la norme, une vanne de régulation en **gaz**
@@ -573,8 +578,9 @@ où ρ₁ est la masse volumique du liquide à l'entrée et ρ₀ celle de l'eau
 une eau à 80 °C, plus légère, perd moins de pression qu'une eau froide au même
 débit-volume.
 
-**Le modèle** calcule ``delta_P = (q / Kv)² × 10⁵`` Pa : le rapport ρ₁/ρ₀ n'y est
-pas. Le cas de la page — **STAF-DN100 à 3,8 tours, 40 m³/h** — rejoué à quatre
+**Le modèle**, par défaut, calcule ``delta_P = (q / Kv)² × 10⁵`` Pa : le rapport
+ρ₁/ρ₀ n'y est pas. Avec ``densite_relative = True`` (bibliothèque 27a29a53), il
+l'applique. Le cas de la page — **STAF-DN100 à 3,8 tours, 40 m³/h** — rejoué à quatre
 températures (ρ₀ = 999,10 kg/m³, CoolProp) :
 
 .. list-table:: STAF-DN100, 3,8 tours (Kv 55,4), 40 m³/h
@@ -623,9 +629,48 @@ températures (ρ₀ = 999,10 kg/m³, CoolProp) :
   est bien l'interpolation linéaire entre les deux nœuds de la table (44 à
   3,5 tours, 63 à 4 tours).
 
-**Conclusion.** La loi ΔP–Kv est conforme à l'éq. 1 de la norme **à l'eau froide**
-(écart < 0,2 %) et s'en écarte de **+2,8 % à 80 °C**, faute du rapport de masse
-volumique ; le défaut est consigné pour la bibliothèque. Les **tables Kv**
-elles-mêmes restent **non validées** tant que les fiches IMI ne sont pas déposées
-dans la bibliothèque : les réglages en tours de cette page valent ce que valent
-ces tables.
+**L'option, exécutée.** Même cas, défaut contre ``densite_relative = True`` :
+
+.. code-block:: python
+
+   from ThermodynamicCycles.Hydraulic import TA_Valve
+   from ThermodynamicCycles.Source import Source
+   from ThermodynamicCycles.Connect import Fluid_connect
+
+   # ANSI/ISA-75.01.01-2002, éq. 1 p. 14 : dP = (Q/Kv)^2 . rho1/rho0, rho0 = eau à 15 °C
+   RHO0 = 999.10
+   KV = 55.4   # Kv à 3,8 tours : interpolation de la table (44 à 3,5 t ; 63 à 4 t)
+
+   print(" eau    rho1     éq. 1 (Pa)   défaut (écart)        densite_relative (écart)")
+   for T in (7, 25, 50, 80):
+       dp = {}
+       for opt in (False, True):
+           src = Source.Object()
+           src.Ti_degC, src.Pi_bar, src.fluid, src.F_m3h = T, 3.0, "Water", 40
+           src.calculate()
+           v = TA_Valve.Object()
+           v.dn, v.nb_tours = "STAF-DN100", 3.8
+           v.densite_relative = opt
+           Fluid_connect(v.Inlet, src.Outlet)
+           v.calculate()
+           dp[opt], rho, q = v.delta_P, v.rho, v.q
+       ref = (q / KV) ** 2 * 1e5 * rho / RHO0
+       print(f" {T:2d} °C  {rho:7.2f}  {ref:9.1f}   {dp[False]:9.1f} ({100 * (dp[False] / ref - 1):+.2f} %)"
+             f"   {dp[True]:9.1f} ({100 * (dp[True] / ref - 1):+.2f} %)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    eau    rho1     éq. 1 (Pa)   défaut (écart)        densite_relative (écart)
+     7 °C  1000.00    52178.5     52131.5 (-0.09 %)     52178.4 (-0.00 %)
+    25 °C   997.14    52029.1     52131.5 (+0.20 %)     52029.0 (-0.00 %)
+    50 °C   988.12    51558.7     52131.5 (+1.11 %)     51558.6 (-0.00 %)
+    80 °C   971.88    50711.2     52131.5 (+2.80 %)     50711.1 (-0.00 %)
+
+**Conclusion.** Avec ``densite_relative = True``, la loi ΔP–Kv suit l'éq. 1 de
+la norme à toute température (écart nul à l'arrondi). Le défaut s'en écarte de
++2,8 % à 80 °C ; il est conservé pour les scènes enregistrées. Les **tables Kv**
+restent **non validées** tant que les fiches IMI ne sont pas dans la
+bibliothèque : les réglages en tours de cette page valent ce que valent ces
+tables.
