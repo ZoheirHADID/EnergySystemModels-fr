@@ -2368,3 +2368,10 @@ expliqués dans la page.
 - **Fait.** Jaber & Webb 1989 relu : sizing p. 841-842, rating p. 842 (la page disait 842 pour les deux). Code exécuté ajouté (CoolingTower) : rating 25,053 °C pour 25, sizing 0,7777 pour 0,76, enthalpies saturées −0,2 à −0,4 %. Retirés : fragment de tableau orphelin dans la note de scène, ancien encadré « l'exemple publié », affirmation non relue sur la précision Tchebychev/Simpson. Note de scène corrigée (elle renvoyait à ASHRAE ch. 39). Éjecteur : pas de cas publié confronté.
 - **Banc.** Cran 5. **Build.** 0 warning.
 - **Suivant.** `exergie` ; VB13 dans `collecteur_distributeur`.
+
+## 2026-12-09 (nuit, 49) — F8 chapitre 002 : exergie
+
+- **Unité.** `002-thermodynamic_cycles/exergie.rst`.
+- **Fait.** Kotas 1995 (cité par le code) est un scan sans texte : non relu, déclaré. Validation sur Gicquel 2021 ch. 11 p. 317 relu : chauffage Joule 205 kW, eau 30 → 50 °C, état mort 0 °C ; ControlRegion donne 26,1 kW et ψ = 12,7 % (publié 26 kW, 12,7 %). Piège nommé : état mort à 273,15 K sous 1 bar refusé par CoolProp (fusion 273,153 K), prendre 273,16 K. Ancien encadré remplacé.
+- **Banc.** Cran 5. **Build.** 0 warning.
+- **Suivant.** `fluid_source` ; VB13 dans `collecteur_distributeur`.

@@ -304,6 +304,63 @@ Pièges
 - **Noms uniques** : deux termes du même nom dans une région lèvent
   ``ExergyBalanceError`` ; les noms servent à désigner le produit.
 
+.. _validation_exergie_gicquel:
+
+Validation chiffrée : chauffage électrique, Gicquel ch. 11
+----------------------------------------------------------
+
+**Résultat.** ``ControlRegion`` retrouve le rendement exergétique publié d'un
+chauffage par effet Joule : 12,7 %.
+
+**Source** (relue) : R. Gicquel, *Energy Systems*, 2ᵉ éd., CRC Press, 2021,
+ch. 11, **p. 317** : 205 kW électriques chauffent l'eau d'un circuit de 30 à
+50 °C ; état mort 0 °C, 1 bar ; exergie gagnée 26 kW, rendement 12,7 %.
+
+.. code-block:: python
+
+    from ThermodynamicCycles.FluidPort.FluidPort import FluidPort, ThermoPropsSI
+    from ThermodynamicCycles.Exergy import Environment
+    from ThermodynamicCycles.Exergy.ExergyBalance import ControlRegion
+
+    # Gicquel (2021), Energy Systems, ch. 11 p. 317 : chauffage par effet Joule de 205 kW,
+    # eau du circuit de chauffage de 30 à 50 °C, état mort 0 °C et 1 bar.
+    # Publié : exergie gagnée par le circuit 26 kW, rendement exergétique 12,7 %.
+    P = 3e5
+    h = lambda T: ThermoPropsSI("H", "P", P, "T", T + 273.15, "water")
+    F = 205e3 / (h(50) - h(30))                  # débit qui absorbe exactement 205 kW
+
+    def port(T):
+        p = FluidPort()
+        p.fluid, p.P, p.h, p.F = "water", P, h(T), F
+        return p
+
+    # 273,15 K sous 1 bar est sous la ligne de fusion de CoolProp (273,153 K) : état mort
+    # pris à 273,16 K, soit 0,01 K de plus que le livre.
+    chaudiere = ControlRegion("chaudière électrique", Environment(T0=273.16, P0=1e5))
+    chaudiere.add_inlet(port(30), "retour")
+    chaudiere.add_outlet(port(50), "départ")
+    chaudiere.add_work_input(205e3, "électricité")
+    chaudiere.set_product(["retour", "départ"])
+    chaudiere.calculate()
+
+    print(f"Exergie gagnée par le circuit : {chaudiere.E_product / 1e3:.1f} kW (publié 26)")
+    print(f"Rendement exergétique         : {100 * chaudiere.psi:.1f} % (publié 12,7)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    Exergie gagnée par le circuit : 26.1 kW (publié 26)
+    Rendement exergétique         : 12.7 % (publié 12,7)
+
+**Pourquoi c'est bas.** L'eau à 30-50 °C ne vaut que 13 % de son énergie en
+exergie quand l'ambiance est à 0 °C : l'électricité est dégradée en chaleur
+basse température. Gicquel donne 34,9 % pour une pompe à chaleur assurant le
+même service (Table 11.3).
+
+**Piège.** Un état mort à 0 °C sous 1 bar est refusé (``DeadStateError``) :
+CoolProp place la fusion de l'eau à 273,153 K. Prendre 273,16 K.
+
 Pour aller plus loin
 --------------------
 
@@ -313,10 +370,28 @@ Pour aller plus loin
   part thermique et part pression —, ``carnot_factor``) sont dans
   ``ThermodynamicCycles.Exergy``.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Gicquel 2021, ch. 11 p. 317, relu
    :class: validation
 
-   **Kotas, chapitre 3** : irréversibilité, rendement exergétique et comptes d'exergie d'une installation.
+   **Source** : Gicquel, *Energy Systems*, 2021. **Montage** : chauffage
+   électrique de 205 kW, eau 30 → 50 °C, état mort 273,16 K.
 
-   Source : **T. J. Kotas, *The Exergy Method of Thermal Plant Analysis* (1995)**, ch.3, éq. 3.9, 3.38 et 3.42.
+   .. list-table::
+      :header-rows: 1
 
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - Exergie gagnée (kW)
+        - 26
+        - 26.1
+        - +0,4 %
+      * - Rendement exergétique (%)
+        - 12,7
+        - 12.7
+        - 0
+
+   **Conclusion.** Bilan exergétique validé sur un cas publié (détail :
+   :ref:`validation_exergie_gicquel`). Kotas 1995, cité par le code pour les
+   équations, est un scan sans texte : non relu ici.

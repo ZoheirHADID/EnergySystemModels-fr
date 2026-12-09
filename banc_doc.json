@@ -330,9 +330,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/exergie.rst": {
-   "blocs": 4,
-   "empreinte": "b82ee173d40c6a8c",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 5,
+   "empreinte": "801b274d11ce1ec6",
+   "mesure": "2026-12-09T06:46",
    "figures": [
     "../images/schema_exergie.svg"
    ],
