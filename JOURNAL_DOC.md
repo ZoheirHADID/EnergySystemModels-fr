@@ -2501,3 +2501,10 @@ expliqués dans la page.
 - **Fait.** Encadré « Modelica.Fluid.Fittings », sans valeur, remplacé. Validation exécutée ajoutée : Çengel 2008 Ex. 6-9 p. 221 (douche 20 psia, 140/50 °F, y = 2) → 110,00 °F contre 110 °F publié. Purgeur (Taplin Table 14.1, déjà présent) repris dans l'encadré ; répartiteur et séparateur statique déclarés sans cas publié.
 - **Banc.** 5 → 5. **Build.** 0 warning.
 - **Suivant.** Pages du chapitre 004/005 non encore confrontées ; VB6 dès le push lib.
+
+## 2026-12-09 (après-midi, 68) — encadrés génériques : pompe (KSB) et conduite (Crane/Çengel)
+
+- **Unité.** `002-thermodynamic_cycles/pompe.rst`, `004-hydraulic/perte_pression_lineaire.rst`.
+- **Fait.** Recensement : 54 encadrés « Validation : l'exemple publié » sans tableau. Deux mis au format Publié / Modèle / Écart, à partir des validations chiffrées déjà présentes dans la page : KSB Etanorm (points de contrôle 325 / 275 m³/h, +0,08 % / −0,04 %, η +0,09 point) et Crane 7-10 (Re +1,0 %, ΔP −0,09 % à même f) + Çengel & Ghajar 3-8 (121 / 120,79 W/m). Ancres `validation_pompe_ksb` et `validation_conduite_crane_cengel` ajoutées.
+- **Banc.** 5 → 5 (×2). **Build.** 0 warning.
+- **Suivant.** 52 encadrés restants : 005-aeraulic (hors vannes VB6), 003-ahu_modules ; VB6 dès le push lib.

@@ -646,17 +646,39 @@ l'aller seul.
 
 * ``plot_pump_curve(figsize=(14, 10))`` — Tracé de la courbe caractéristique (HMT/ΔP et rendement) avec point de fonctionnement
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : KSB Etanorm 150-125-315, livret 1311.45/12-FR p. 93, relu
    :class: validation
 
-   **KSB Etanorm 150-125-315, courbe constructeur** : quatorze points de 35 à
-   350 m³/h relevés sur la courbe (livret p. 93), dont **six donnés au modèle** et
-   **cinq gardés en contrôle**.
+   **Source** : KSB, livret de courbes 1311.45/12-FR (2025), p. 93, feuille
+   K1311.454/52/2 ; notice p. 4. **Montage** : roue de 334 mm, 1 450 tr/min ;
+   six points donnés au modèle (100 à 350 m³/h), cinq gardés en contrôle.
 
-   Vérifié par ``test/Reference/test_ksb_etanorm_150_125_315.py``.
+   .. list-table::
+      :header-rows: 1
 
-   Source : **KSB, livret de courbes 1311.45/12-FR (2025)**, p. 93, feuille
-   K1311.454/52/2 ; notice p. 4.
+      * - Grandeur (point de contrôle)
+        - Publié
+        - Modèle
+        - Écart
+      * - H à 325 m³/h (m)
+        - 31,78
+        - 31,807
+        - +0,08 %
+      * - H à 275 m³/h (m)
+        - 34,47
+        - 34,455
+        - −0,04 %
+      * - η à 325 m³/h
+        - 0,8379
+        - 0,8388
+        - +0,09 point
+
+   **Conclusion.** Courbe de pompe validée hors de ses points d'ajustement :
+   0,03 m et 0,09 point de rendement au pire (détail :
+   :ref:`validation_pompe_ksb`). Test :
+   ``test/Reference/test_ksb_etanorm_150_125_315.py``.
+
+.. _validation_pompe_ksb:
 
 Validation croisée : six points pour la courbe, cinq pour la juger
 ------------------------------------------------------------------

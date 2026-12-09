@@ -517,8 +517,8 @@
   },
   "docs/source/002-thermodynamic_cycles/pompe.rst": {
    "blocs": 8,
-   "empreinte": "1ddee3c9a6fdae51",
-   "mesure": "2026-12-09T10:14",
+   "empreinte": "f9e475d69f1ffb35",
+   "mesure": "2026-12-09T13:43",
    "figures": [
     "../images/schema_pump.svg"
    ],
@@ -1074,8 +1074,8 @@
   },
   "docs/source/004-hydraulic/perte_pression_lineaire.rst": {
    "blocs": 7,
-   "empreinte": "779c81c74a5930e6",
-   "mesure": "2026-12-08T14:07",
+   "empreinte": "c7ea5365ac2f872e",
+   "mesure": "2026-12-09T13:44",
    "figures": [
     "../images/schema_conduite_droite.svg",
     "../images/004_straightpipe_courbe_reseau.svg"

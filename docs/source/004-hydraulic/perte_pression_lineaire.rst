@@ -804,20 +804,40 @@ module ``Hydraulic.steam_line_sizing``. Purgeurs : :ref:`purgeur_vapeur`.
 Isolation d'une paroi plane : :doc:`../001-heat_transfer/composite_wall_heat_transfer`.
 
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Crane TP-410 Ex. 7-10 et Çengel & Ghajar Ex. 3-8, relus
    :class: validation
 
-   **Crane TP-410, exemple 7-10** (vapeur surchauffée, 400 ft de 6" Sch 80) pour
-   la perte de charge, et **Çengel & Ghajar, exemple 3-8** (conduite de vapeur
-   calorifugée) pour les déperditions. Résultats publiés, résultats du modèle et
-   écarts : section suivante.
+   **Sources** : Crane Co., *Technical Paper No. 410*, éd. 2009, exemple 7-10
+   p. 7-6 et table A-18 ; Çengel & Ghajar, *Heat and Mass Transfer*, 5ᵉ éd. SI,
+   2015, exemple 3-8 p. 166-167. **Montage** : vapeur 600 psig / 850 °F dans
+   400 ft de 6" Sch 80 ; ligne vapeur calorifugée à 320 °C.
 
-   Vérifié par ``test/Reference/test_crane_7_10_vapeur.py`` et
-   ``test/Hydraulic/test_ligne_vapeur.py``.
+   .. list-table::
+      :header-rows: 1
 
-   Source : **Crane Co., Technical Paper No. 410, éd. 2009**, exemple 7-10
-   p. 7-6 et table A-18 p. A-18 ; **Çengel & Ghajar, *Heat and Mass Transfer*,
-   5e éd. SI (2015)**, exemple 3-8, p. 166-167.
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - Reynolds (Crane)
+        - 3,65·10⁶
+        - 3 688 326
+        - +1,0 %
+      * - ΔP conduite, même f (Crane)
+        - 32,03 psi
+        - 32,00 psi
+        - −0,09 %
+      * - Déperdition (Çengel)
+        - 121 W/m
+        - 120,79 W/m
+        - −0,18 %
+
+   **Conclusion.** Perte de charge et déperdition validées ; les 47,1 psi de
+   Crane incluent les accessoires et un volume massique contredit par sa propre
+   table (détail : :ref:`validation_conduite_crane_cengel`). Tests :
+   ``test/Reference/test_crane_7_10_vapeur.py``, ``test/Hydraulic/test_ligne_vapeur.py``.
+
+.. _validation_conduite_crane_cengel:
 
 Validation chiffrée : Crane 7-10 et Çengel 3-8
 ----------------------------------------------
