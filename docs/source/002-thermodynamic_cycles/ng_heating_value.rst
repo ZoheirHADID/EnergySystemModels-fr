@@ -216,13 +216,6 @@ Pièges
 Voir aussi : :doc:`ng_boiler_efficiency` (rendement de chaudière sur la même
 composition) et :doc:`fluid_source` (Nm³, Sm³ et m³ réels).
 
-.. admonition:: Validation : l'exemple publié
-   :class: validation
-
-   **PCI / PCS du gaz naturel** : composition de Hassi R'Mel et valeurs de référence publiées (ISO 6976).
-
-   Source : **ISO 6976** (pouvoir calorifique du gaz naturel) ; composition de Hassi R'Mel citée par le modèle.
-
 Référence ATG 1983 : l'exemple résolu de Dewerdt 1984
 ------------------------------------------------------
 
@@ -297,4 +290,66 @@ confirmer une facture, à condition de savoir sur quelle base on parle.
 p. 6, et les **six gaz français du tableau 1** (Lacq, Groningue, Ekofisk, Megal,
 Fos, Arzew) à **0,1 %**.
 
+.. _validation_ng_heating_value:
 
+Validation chiffrée : le code de l'exemple Dewerdt p. 6
+-------------------------------------------------------
+
+**Résultat.** Avec ``reference='atg_1983_0C'``, le PCS sort à 46,9146 MJ/Nm³ pour
+46,9157 publiés (−0,0024 %). Le jeu par défaut donne 46,8217 (−0,20 %).
+
+**Source** (relue) : P. Dewerdt, *Combustibles gazeux — Gaz naturel*, Techniques
+de l'Ingénieur A 1 755, 1984, **exemple p. 6** (constantes du tableau 2 p. 3).
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Combustion.NG_Heating_Value import NG_Heating_Value as NG
+
+    # Dewerdt (1984), Techniques de l'Ingénieur A 1 755, exemple p. 6 : constantes ATG 1983
+    # à 1,01325 bar et 273,15 K. Publié : somme x.Hs = 1 047,44 kJ/mol, Z = 0,99608,
+    # PCS = 46,9157 MJ/m³ = 13,032 kWh/m³.
+    gaz = [("CH4", 0.8130), ("C2H6", 0.0475), ("C3H8", 0.0487),
+           ("n-C4H10", 0.0242), ("i-C4H10", 0.0241), ("N2", 0.0425)]
+
+    for reference in ("atg_1983_0C", None):          # None = jeu par défaut
+        g = NG([NG.GasComponent(f, x) for f, x in gaz], reference=reference)
+        df = g.df
+        pcs = float(df[(df.Property == "HHV real") & (df.Unit == "MJ/Nm3")].Value.iloc[0])
+        print(f"{reference or 'defaut'} : PCS_mol = {g.HHV_mol():.2f} kJ/mol  Z = {g.Z():.5f}  "
+              f"PCS = {pcs:.4f} MJ/Nm3")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    atg_1983_0C : PCS_mol = 1047.43 kJ/mol  Z = 0.99609  PCS = 46.9146 MJ/Nm3
+    defaut : PCS_mol = 1046.08 kJ/mol  Z = 0.99677  PCS = 46.8217 MJ/Nm3
+
+**Consigne.** Pour comparer à un PCS publié à 0 °C, passer
+``reference='atg_1983_0C'`` (voir la section précédente pour le jeu par défaut).
+
+.. admonition:: Validation : Dewerdt 1984, Techniques de l'Ingénieur A 1 755, exemple p. 6, relu
+   :class: validation
+
+   **Montage** : ``NG_Heating_Value``, gaz à six constituants de l'exemple,
+   constantes ATG 1983 à 273,15 K.
+
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - PCS_mol
+        - 1 047,44 kJ/mol
+        - 1047.43
+        - −0,001 %
+      * - atg_1983_0C
+        - 46,9157 MJ/m³
+        - 46.9146
+        - −0,0024 %
+
+   **Conclusion.** PCS et Z validés avec le jeu ATG 1983 (détail :
+   :ref:`validation_ng_heating_value`). Le jeu par défaut est 0,20 % plus bas,
+   écart de références déclaré. ISO 6976 n'est pas rejouée ici.

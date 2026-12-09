@@ -2417,3 +2417,10 @@ expliqués dans la page.
 - **Fait.** NF EN 12953-11:2003 éq. (8.5-4) p. 20 et NF EN 12952-15:2003 éq. (8.3-42) p. 40 relues (exposants 0,6 et 0,7 vérifiés sur l'image de l'équation). NG_Boiler_Efficiency exécuté à 2 et 22 MW, deux types : pertes par rayonnement identiques à la loi (46,00 et 98,35 kW à 22 MW). Validation partielle déclarée : les normes ne donnent pas d'exemple chiffré du bilan complet (VA73 côté lib). Ancien encadré sans chiffre retiré ; renvoi « encadré ci-dessous » orphelin redirigé.
 - **Banc.** Cran 5. **Build.** 0 warning.
 - **Suivant.** `ng_heating_value` ; VB13 dans `collecteur_distributeur`.
+
+## 2026-12-09 (nuit, 56) — F8 chapitre 002 : PCS du gaz naturel
+
+- **Unité.** `002-thermodynamic_cycles/ng_heating_value.rst`.
+- **Fait.** Dewerdt 1984 (TI A 1 755) exemple p. 6 relu sur l'image : Σ x·Hs 1 047,44, Z 0,99608, PCS 46,9157 MJ/m³. Code exécuté ajouté (la section existante citait les valeurs sans code) : ATG 1983 46,9146 (−0,0024 %), jeu par défaut 46,8217 (−0,20 %). Ancien encadré (ISO 6976 / Hassi R'Mel, non rejoué) retiré.
+- **Banc.** Cran 5. **Build.** 0 warning.
+- **Suivant.** `outils_diagrammes` ; VB13 dans `collecteur_distributeur`.
