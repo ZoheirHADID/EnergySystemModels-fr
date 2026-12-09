@@ -624,6 +624,127 @@ Vérification à la main : 0,04 × 12,55 EUR/kW/an (coefficient b du poste HPB,
 TURPE 7) × √500 = 11,23 EUR. Le dépassement entre dans le total TURPE, pas
 dans l'assiette de la CTA (part fixe seulement).
 
+.. _turpe_simulation_ps:
+
+Variante : simuler une hausse de la puissance souscrite (HTA LU pointe fixe, CARD)
+----------------------------------------------------------------------------------
+
+``simuler_puissances_souscrites()`` recalcule la même facture (mêmes kWh, même
+période, même grille) avec d'autres puissances souscrites et compare chaque
+scénario au contrat actuel. ``afficher_etude_PS()`` l'appelle et imprime trois
+tableaux : la synthèse par scénario, le comparatif avant / après par
+composante (Δ € et Δ %), et le détail par poste horaire (part fixe annuelle
+en €/an, prix variable en €/MWh, et leurs deltas).
+
+Avec ``courbe_10min`` (puissances moyennes au pas de 10 minutes, par poste),
+les dépassements sont recalculés pour chaque scénario : ΣΔP² par poste, puis
+CMDPS = Σ 0,04 × b\ :sub:`i` × √ΣΔP² (CRE, délibération n° 2025-78, p. 153).
+Sans courbe, la CMDPS reste celle saisie pour le contrat actuel, et la colonne
+« CMDPS » le dit.
+
+.. code-block:: python
+
+   import pandas as pd
+   from Facture.TURPE import input_Contrat, TurpeCalculator, input_Facture, input_Tarif
+
+   pd.set_option("display.width", 200)
+
+   # HTA longue utilisation pointe fixe, contrat CARD, 1 000 kW sur les cinq postes
+   contrat = input_Contrat(domaine_tension="HTA", version_utilisation="LU_pf",
+                           cadre_contractuel="CARD",
+                           PS_pointe=1000, PS_HPH=1000, PS_HCH=1000, PS_HPB=1000, PS_HCB=1000)
+   # décembre 2026 : grille TURPE 7 au 01/08/2026
+   facture = input_Facture(start="2026-12-01", end="2026-12-31",
+                           kWh_pointe=20000, kWh_HPH=200000, kWh_HCH=100000)
+   tarif = input_Tarif(c_euro_kWh_pointe=0.15, c_euro_kWh_HPH=0.12, c_euro_kWh_HCH=0.09,
+                       c_euro_kwh_CSPE_TICFE=0.0225)
+   calc = TurpeCalculator(contrat, tarif, facture)
+   calc.calculate_turpe()
+
+   # puissances moyennes au pas de 10 minutes au-dessus de 990 kW (courbe de charge, kW)
+   courbe = {"HPH": [990, 1020, 1050, 1080, 1150]}
+
+   sim, comparaison, postes = calc.afficher_etude_PS(variations=(0.10, 0.20),
+                                                     courbe_10min=courbe)
+
+Sortie réelle (bibliothèque ``energysystemmodels`` 202612090005) :
+
+.. code-block:: text
+
+   === Synthèse par scénario ===
+   Scénario                                     Contrat actuel                       +10 %                       +20 %
+   PS_pointe                                              1000                        1100                        1200
+   PS_HPH                                                 1000                        1100                        1200
+   PS_HCH                                                 1000                        1100                        1200
+   PS_HPB                                                 1000                        1100                        1200
+   PS_HCB                                                 1000                        1100                        1200
+   CS fixe annuel (€/an)                               36400.0                     40040.0                     43680.0
+   CMDPS (€)                                            237.39                       66.56                         0.0
+   CMDPS                            recalculée (courbe 10 min)  recalculée (courbe 10 min)  recalculée (courbe 10 min)
+   TURPE période (€)                                    9779.7                     9918.02                    10160.61
+   CTA période (€)                                    474.9465                     521.319                    567.6915
+   Total HTVA (€)                                     53454.65                    53639.34                     53928.3
+   TURPE + CTA annuel (€/an)                         122250.38                   124386.42                    127773.7
+   Écart TURPE période (€)                                 0.0                      138.32                      380.91
+   Écart Total HTVA (€)                                    0.0                      184.69                      473.65
+   Écart TURPE + CTA annuel (€/an)                         0.0                     2136.04                     5523.32
+   Écart TURPE + CTA annuel (%)                            0.0                        1.75                        4.52
+
+   === Comparatif avant / après par composante ===
+                         Composante  Avant (Contrat actuel)  Après (+10 %)  Δ € (+10 %)  Δ % (+10 %)  Après (+20 %)  Δ € (+20 %)  Δ % (+20 %)
+                       Gestion (CG)                   42.48          42.48         0.00         0.00          42.48         0.00         0.00
+                      Comptage (CC)                   32.32          32.32         0.00         0.00          32.32         0.00         0.00
+           Soutirage fixe (CS fixe)                 3091.51        3400.66       309.15        10.00        3709.81       618.30        20.00
+   Soutirage variable (CS variable)                 6376.00        6376.00         0.00         0.00        6376.00         0.00         0.00
+               Dépassements (CMDPS)                  237.39          66.56      -170.83       -71.96           0.00      -237.39      -100.00
+                     Secours (CACS)                    0.00           0.00         0.00          NaN           0.00         0.00          NaN
+              = TURPE de la période                 9779.70        9918.02       138.32         1.41       10160.61       380.91         3.89
+                                CTA                  474.95         521.32        46.37         9.76         567.69        92.75        19.53
+                     Accise (TICFE)                 7200.00        7200.00         0.00         0.00        7200.00         0.00         0.00
+                         Fourniture                36000.00       36000.00         0.00         0.00       36000.00         0.00         0.00
+         = Total HTVA de la période                53454.65       53639.34       184.69         0.35       53928.30       473.65         0.89
+       Soutirage fixe annuel (€/an)                36400.00       40040.00      3640.00        10.00       43680.00      7280.00        20.00
+                TURPE annuel (€/an)               116658.27      118248.31      1590.04         1.36      121089.59      4431.32         3.80
+        = TURPE + CTA annuel (€/an)               122250.38      124386.42      2136.04         1.75      127773.70      5523.32         4.52
+
+   === Par poste horaire : part fixe annuelle et prix variable ===
+   Poste                                 Pointe   HPH   HCH   HPB   HCB    Total
+   PS avant (kW)                           1000  1000  1000  1000  1000         
+   Fixe annuel avant (€/an)             36400.0   0.0   0.0   0.0   0.0  36400.0
+   Prix variable avant (€/MWh)             27.3  21.6  15.1   9.5   7.0   19.925
+   PS après (+10 %) (kW)                   1100  1100  1100  1100  1100         
+   Fixe annuel après (+10 %) (€/an)     40040.0   0.0   0.0   0.0   0.0  40040.0
+   Δ fixe annuel (+10 %) (€/an)          3640.0   0.0   0.0   0.0   0.0   3640.0
+   Prix variable après (+10 %) (€/MWh)     27.3  21.6  15.1   9.5   7.0   19.925
+   Δ prix variable (+10 %) (€/MWh)          0.0   0.0   0.0   0.0   0.0      0.0
+   PS après (+20 %) (kW)                   1200  1200  1200  1200  1200         
+   Fixe annuel après (+20 %) (€/an)     43680.0   0.0   0.0   0.0   0.0  43680.0
+   Δ fixe annuel (+20 %) (€/an)          7280.0   0.0   0.0   0.0   0.0   7280.0
+   Prix variable après (+20 %) (€/MWh)     27.3  21.6  15.1   9.5   7.0   19.925
+   Δ prix variable (+20 %) (€/MWh)          0.0   0.0   0.0   0.0   0.0      0.0
+
+Ce qu'il faut lire :
+
+- **Part fixe** : à +10 %, le soutirage fixe annuel passe de 36 400 à
+  40 040 €/an, soit **+3 640 €/an** (b\ :sub:`1` = 36,40 €/kW/an × 100 kW ;
+  grille Enedis au 01/08/2026, p. 10). Ici les cinq puissances sont égales :
+  tout le fixe porte sur le poste Pointe.
+- **Dépassements** : la CMDPS du mois tombe de 237,39 € à 66,56 € (+10 %), puis
+  à 0 (+20 %). Vérification à la main : ΔP de 20, 50, 80 et 150 kW en HPH,
+  ΣΔP² = 31 800 kW², 0,04 × 33,28 × √31 800 = 237,39 € ; à 1 100 kW il ne reste
+  que 50 kW, 0,04 × 33,28 × 50 = 66,56 €.
+- **Prix variable** : il ne bouge pas (**Δ 0 €/MWh** sur chaque poste). Les c\ :sub:`i`
+  ne dépendent que de la version tarifaire, pas de la puissance. Pour comparer
+  une autre version, ajoutez un scénario ``{"Passage CU_pf": {"version_utilisation":
+  "CU_pf"}}`` : le tableau par poste donne alors le Δ €/MWh de chaque poste.
+- **Bilan** : sur ce mois, +10 % coûte 138,32 € de TURPE (+1,41 %) car la
+  CMDPS évitée compense la moitié de la hausse du fixe ; en annuel,
+  +2 136,04 €/an de TURPE + CTA (+1,75 %).
+
+Les annuels de la synthèse supposent douze mois identiques à celui facturé
+(part variable et CMDPS × 12) : pour décider, refaites l'étude sur les mois
+d'hiver et d'été, avec la courbe de charge de chacun.
+
 .. _turpe_cta_date:
 
 Variante : la CTA suit la date, pas la grille
@@ -747,9 +868,10 @@ Pièges
    14/02/2026, 15 % au lieu de 21,93 % sur la moitié des jours (voir
    :ref:`turpe_cta_date`). Avec ``facturation_fixe="jour"``, le taux est la
    moyenne jour par jour. Défaut signalé dans ``BUGS_LIB.md``.
-7. **Lignes de calcul imprimées.** ``calculate_turpe()`` imprime ses calculs
-   intermédiaires (``euro_an_CS_fixe = …``) sur la sortie standard ; les
-   tableaux ``df_…`` en sont la version lisible.
+7. **Lignes de calcul.** Depuis la version 202612090003, ``calculate_turpe()``
+   n'imprime plus ses calculs intermédiaires : ils passent par le module
+   ``logging`` (niveau DEBUG, logger ``Facture.TURPE``). Les colonnes
+   « Calcul » et « Source » de ``calc.df`` en sont la version lisible.
 
 Exemples par option tarifaire
 -----------------------------
