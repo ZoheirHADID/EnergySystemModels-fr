@@ -2438,3 +2438,10 @@ expliqués dans la page.
 - **Fait.** Gibbs 1987 p. 155-156 relu sur l'image. CyclingLosses exécuté avec le jeu publié : purge de 0,5 min = 1 512,37 kJ, identique à l'éq. (3) ; 7 181,81 kJ avec la règle NFPA (300 s). Validation partielle déclarée : les seuls résultats de l'article (5,5 % / 1,7 % d'économie, Fig. 5-6) portent sur un registre de fumées non modélisé. Les « 56 700 kJ publiés » de l'ancien encadré sont un calcul de la page, requalifié. NREL : doublement reproduit, valeurs absolues non.
 - **Banc.** Cran 5. **Build.** 0 warning.
 - **Suivant.** `pompe` ; VB13 dans `collecteur_distributeur` ; pages touchées par la bascule VB5-VB10 quand la lib aura poussé.
+
+## 2026-12-09 (matin, 59) — F8 chapitre 002 : pompe
+
+- **Unité.** `002-thermodynamic_cycles/pompe.rst`.
+- **Fait.** Moran 2003 Ex. 8.1 p. 191 et Ex. 8.2 p. 197 relus. Pump en mode thermodynamique : 8,05 kJ/kg pour 8,06 (isentropique) et 9,47 pour 9,48 (η 0,85), −0,1 % (approximation v·Δp du livre). Consigne : entrée juste sous la saturation. La validation KSB (mode courbe) est conservée.
+- **Banc.** Cran 5. **Build.** 0 warning.
+- **Suivant.** `raccords_fittings` (dépend de VB5, attendre le push lib si possible) ou `refrigerant_transcritique` ; VB13 dans `collecteur_distributeur`.

@@ -791,4 +791,79 @@ points qu'on ne lui a pas donnés, avec un écart maximal de **0,03 m** (0,08 %)
 **0,09 point** de rendement. Les six points fournis rendent zéro par construction ;
 ce sont les cinq points de contrôle qui valident le modèle.
 
+.. _validation_pompe_moran:
 
+Validation chiffrée : pompe alimentaire, Moran Ex. 8.1 et 8.2
+-------------------------------------------------------------
+
+**Résultat.** En mode thermodynamique, la pompe rend 8,05 kJ/kg pour 8,06
+publiés (−0,1 %), et 9,47 pour 9,48 à η = 0,85.
+
+**Source** (relue) : M. J. Moran *et al.*, *Introduction to Thermal Systems
+Engineering*, 2003, **Ex. 8.1 p. 191** (liquide saturé à 0,008 MPa relevé à
+8,0 MPa, W_p/m = 8,06 kJ/kg) et **Ex. 8.2 p. 197** (rendement 85 %, 9,48 kJ/kg).
+
+.. code-block:: python
+
+    import contextlib, io
+    from CoolProp.CoolProp import PropsSI
+    from ThermodynamicCycles.Source import Source
+    from ThermodynamicCycles.Pump import Pump
+    from ThermodynamicCycles.Connect import Fluid_connect
+
+    # Moran et al. (2003), Ex. 8.1 et 8.2 : pompe alimentaire d'un Rankine, liquide saturé
+    # à 0,008 MPa relevé à 8,0 MPa. Publié : W_p/m = 8,06 kJ/kg (isentropique, éq. 8.7b),
+    # 8,06 / 0,85 = 9,48 kJ/kg avec un rendement isentropique de 85 %.
+    Tsat = PropsSI("T", "P", 0.08e5, "Q", 0, "Water") - 273.15     # 41,51 °C
+    for eta in (1.0, 0.85):
+        src = Source.Object()
+        src.fluid, src.Pi_bar, src.Ti_degC, src.F = "water", 0.08, Tsat - 0.01, 1.0
+        with contextlib.redirect_stdout(io.StringIO()):
+            src.calculate()
+            pump = Pump.Object()
+            Fluid_connect(pump.Inlet, src.Outlet)
+            pump.IsenEff, pump.Pdischarge_bar = eta, 80.0
+            pump.calculate()
+        print(f"eta{eta:.2f} : W_p = {pump.W_pump / 1e3:.2f} kJ/kg")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    eta1.00 : W_p = 8.05 kJ/kg
+    eta0.85 : W_p = 9.47 kJ/kg
+
+**Pourquoi −0,1 %.** Le livre approche le travail par v·Δp à volume constant
+(éq. 8.7b) ; la classe suit l'isentrope exacte de CoolProp, sur laquelle l'eau
+se comprime légèrement.
+
+**Consigne.** Le travail sort en W pour le débit de la source : avec
+``F = 1`` kg/s, ``W_pump`` se lit directement en J/kg. Donner une température
+d'entrée juste sous la saturation (ici −0,01 K) : à la saturation exacte, l'état
+est ambigu entre liquide et vapeur.
+
+.. admonition:: Validation : Moran et al. 2003, Ex. 8.1 p. 191 et Ex. 8.2 p. 197, relu
+   :class: validation
+
+   **Montage** : ``Source`` (eau, 0,08 bar, 41,50 °C, 1 kg/s) → ``Pump``
+   (``IsenEff`` 1,0 puis 0,85, refoulement 80 bar).
+
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - eta1.00
+        - 8,06 kJ/kg
+        - 8.05
+        - −0,1 %
+      * - eta0.85
+        - 9,48 kJ/kg
+        - 9.47
+        - −0,1 %
+
+   **Conclusion.** Mode thermodynamique validé (détail :
+   :ref:`validation_pompe_moran`). Le mode courbe est validé séparément sur la
+   courbe constructeur KSB Etanorm (plus haut).
