@@ -2466,3 +2466,10 @@ expliqués dans la page.
 - **Fait.** Avertissement « ne pas utiliser » retiré ; sortie de l'exemple réexécutée (101,78 bar à te 0 / tc 40) ; table de personnalisation (tc, te, kc) et variante exécutée (tc 32-48 °C, K/C 0 et 0,2) ajoutées ; validation réécrite en succès : 5 points exacts contre les éq. (13) p. 839 et (15) p. 840 de Liao 2000, historique de l'erreur de signe noté. BUGS_LIB : entrée marquée corrigée.
 - **Banc.** 4 → 5. **Build.** 0 warning.
 - **Suivant.** `refrigeration` (F8, chapitre 002) ; VB6 vannes dès le push lib.
+
+## 2026-12-09 (matin, 63) — refrigeration : bilan de la chambre froide contre Çengel Ex. 3-10
+
+- **Unité.** `002-thermodynamic_cycles/refrigeration.rst` (ColdStorageTank + RefrigerationBangBang).
+- **Fait.** L'encadré annonçait des « bilans et COP comparés aux cycles résolus » de Çengel & Boles ch. 11 : rien de tel n'était exécuté, et le modèle ne calcule pas de COP. Remplacé par une validation exécutée : Çengel 2008 Ex. 3-10 p. 80-81 (U₁ 800 kJ, −500 kJ, +100 kJ), U₂ = 400,00 kJ contre 400 kJ publiés, exact (Euler exact à puissances constantes). La régulation tout-ou-rien est déclarée sans cas publié détenu.
+- **Banc.** 5 → 5. **Build.** 0 warning.
+- **Suivant.** `separation`, puis `sink`, `turbine` ; VB6 dès le push lib.

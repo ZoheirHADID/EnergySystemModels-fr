@@ -431,6 +431,63 @@ Sortie réelle :
    pas   300 s :  -40.00 à  -36.92 °C,   4 démarrages/h
    seuils inversés :  -39.02 à  -38.92 °C, 120 démarrages/h
 
+.. _validation_cold_storage_cengel:
+
+Validation chiffrée : bilan d'énergie, Çengel Ex. 3-10
+------------------------------------------------------
+
+**Résultat.** Sur 1 000 s à puissances constantes, la chambre conserve
+l'énergie exactement : U₂ = 400,00 kJ pour 400 kJ publiés.
+
+**Source** (relue) : Y. A. Çengel, *Introduction to Thermodynamics and Heat
+Transfer*, 2ᵉ éd., McGraw-Hill, 2008, **Exemple 3-10, p. 80-81** : cuve rigide,
+U₁ = 800 kJ, 500 kJ de chaleur perdue, 100 kJ de travail d'agitateur reçu,
+d'où U₂ = 400 kJ.
+
+**Montage.** L'apport ``Q_air`` = 100 W tient lieu des 100 kJ reçus, le groupe
+``Q_f_in`` = 500 W des 500 kJ perdus, sur 100 pas de 10 s. U₂ se lit par
+U₁ + m·Cp·ΔT.
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Refrigeration.ColdStorageTank import Object as Tank
+
+    # Çengel 2008, Exemple 3-10 p. 80-81 : cuve rigide, U1 = 800 kJ,
+    # chaleur perdue 500 kJ, travail de l'agitateur reçu 100 kJ -> U2 = 400 kJ publié.
+    # Transposition : apport Q_air = 100 W et extraction Q_f = 500 W pendant 1000 s.
+    U1_kJ = 800.0
+    tank = Tank()
+    tank.T = 273.15 - 20.0
+    T0 = tank.T
+    tank.Q_air = 100.0          # W : 100 kJ reçus en 1000 s
+    for _ in range(100):        # 100 pas de 10 s
+        tank.t = 10.0
+        tank.Q_f_in = 500.0     # W : 500 kJ extraits en 1000 s
+        tank.calculate()
+
+    mCp = tank.m * tank.Cp      # J/K
+    U2_kJ = U1_kJ + mCp * (tank.T - T0) / 1000.0
+    print(f"m_Cp_kJ/K {mCp / 1000:.3f}")
+    print(f"dT_K {tank.T - T0:.4f}")
+    print(f"U2_kJ {U2_kJ:.2f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    m_Cp_kJ/K 194.616
+    dT_K -2.0553
+    U2_kJ 400.00
+
+**Pourquoi exact.** À puissances constantes, dT/dt est constant : le schéma
+d'Euler explicite n'introduit alors aucune erreur, quel que soit le pas.
+
+**Ce que la validation ne couvre pas.** Le régulateur tout-ou-rien
+(``RefrigerationBangBang``) n'a pas de cas publié détenu : seuils, nombre de
+démarrages et débordements des sections précédentes sont des sorties du
+modèle, pas des valeurs de référence. Le modèle ne calcule ni COP ni cycle
+frigorifique : pour cela, voir :doc:`chiller`.
+
 Pièges
 ------
 
@@ -458,10 +515,25 @@ froide décrite par ses parois et sa porte, et
    d'énergie froid/air et le comptage des cycles ON/OFF sont réalisés côté
    appelant (cf. ``test/ThermodynamicCycles/test_ColdStorage_BangBang.py``).
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : Çengel 2008, Exemple 3-10 p. 80-81, relu
    :class: validation
 
-   **Çengel & Boles, chapitre 11 : cycles frigorifiques à vapeur.** Bilans et COP comparés aux cycles résolus.
+   **Source** : Çengel, *Introduction to Thermodynamics and Heat Transfer*,
+   2ᵉ éd., 2008. **Montage** : ``ColdStorageTank``, 100 W reçus et 500 W
+   extraits pendant 1 000 s, U₁ = 800 kJ.
 
-   Source : **Çengel & Boles, *Thermodynamics: An Engineering Approach*,** ch.11.
+   .. list-table::
+      :header-rows: 1
 
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - U2_kJ
+        - 400
+        - 400.00
+        - 0
+
+   **Conclusion.** Bilan d'énergie de la chambre validé ; la régulation
+   tout-ou-rien n'est pas confrontée à un cas publié (détail :
+   :ref:`validation_cold_storage_cengel`).
