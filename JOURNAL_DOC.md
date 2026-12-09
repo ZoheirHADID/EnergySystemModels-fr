@@ -2389,3 +2389,10 @@ expliqués dans la page.
 - **Fait.** ASHRAE Fundamentals 2021 ch. 2 Tables 7-8 p. 2.18 relues (VA67 côté lib). AbsorptionChiller exécuté aux quatre températures publiées : P_evap 0,696 (0,697), P_cond 10,20 (10,2), X concentré 64,60 (64,6), X dilué 60,51 (59,6, +0,91 point), rapport de circulation 15,80 (12,9), COP 0,475 (0,68, η_II imposé : non calculé par le cycle). Section « validation partielle » ajoutée ; la conclusion « validée » des ancres est requalifiée en contrôles de cohérence ; ancien encadré (Gicquel ch. 10, sans chiffre) retiré.
 - **Banc.** Cran 5. **Build.** 0 warning.
 - **Suivant.** `geothermie_solaire` ; VB13 dans `collecteur_distributeur`.
+
+## 2026-12-09 (nuit, 52) — F8 chapitre 002 : géothermie et solaire
+
+- **Unité.** `002-thermodynamic_cycles/geothermie_solaire.rst`.
+- **Fait.** Chiasson 2016 Ex. 5.1 p. 150-151 et Kalogirou 2014 Ex. 4.2 p. 244-245 relus. Les deux tableaux existants n'avaient pas de code : script exécuté ajouté (Tf 50 h = 1,2006 °C pour 1,21 ; Qu 12 h 4 468,8 pour 4 460,8 ; jour 19 281,5 pour 19 273,4 kJ). Consigne `temperature_basis="inlet"`. Ancien encadré (Gicquel ch. 22, sans chiffre) retiré.
+- **Banc.** Cran 5. **Build.** 0 warning.
+- **Suivant.** `givrage` ; VB13 dans `collecteur_distributeur`.

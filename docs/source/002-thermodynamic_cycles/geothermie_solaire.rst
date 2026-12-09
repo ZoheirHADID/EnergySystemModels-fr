@@ -518,15 +518,6 @@ Sortie réelle :
       New volumetric flow: 0.00 m3/h
    155.54576584035928
 
-.. admonition:: Validation : l'exemple publié
-   :class: validation
-
-   **Gicquel, chapitre 22 : géothermie et solaire thermique** ; la production PV est déléguée à ``pvlib``.
-
-   Vérifié par ``test/ThermodynamicCycles/Geothermal/test_Geothermal_Gicquel.py``.
-
-   Source : **R. Gicquel, *Energy Systems*, chap. 22**.
-
 Le puits géothermique : trois exercices de Chiasson 2016
 ---------------------------------------------------------
 
@@ -706,5 +697,96 @@ la conversion W → kJ sur un pas horaire.
    validations viennent du même livre, ce qui rend cohérent un système
    capteur + ballon entièrement tracé à une seule référence.
 
+.. _validation_geothermie_solaire:
 
+Validation chiffrée : le code qui rejoue Chiasson et Kalogirou
+--------------------------------------------------------------
 
+**Résultat.** Les deux tableaux ci-dessus se reproduisent avec le script
+suivant : sonde à 0,0094 K de l'ouvrage, capteur à +0,042 % sur la journée.
+
+**Sources** (relues) : Chiasson 2016, **Ex. 5.1 (d), p. 150-151** ;
+Kalogirou 2014, **Ex. 4.2, p. 244-245** (Tables 4.3 et 4.4).
+
+.. code-block:: python
+
+    import contextlib, io
+    from ThermodynamicCycles.BoreholeHeatExchanger.BoreholeHeatExchanger import Object as Sonde
+    from ThermodynamicCycles.Connect import Fluid_connect
+    from ThermodynamicCycles.SolarThermalCollector.SolarThermalCollector import Object as Capteur
+    from ThermodynamicCycles.Source import Source
+
+    # Chiasson (2016), Ex. 5.1 (d) p. 150-151 : 100 m, D 125 mm, schiste k 2,0 W/m.K,
+    # rho.cp 2 500 x 1 000, Tg 15 °C, Rb 0,100 m.K/W, extraction 5 000 W pendant 50 h.
+    b = Sonde()
+    b.lambda_ground, b.alpha_ground, b.T_ground_degC = 2.0, 2.0 / 2.5e6, 15.0
+    b.borehole_radius_m, b.Rb, b.length_m = 0.0625, 0.100, 100.0
+    b.Q_W, b.operating_time_s = -5000.0, 50 * 3600.0
+    b.calculate()
+    print(f"Tf_50h = {b.T_fluid_mean_degC:.4f} °C (publié 1.21)")
+
+    # Kalogirou (2014), Ex. 4.2 p. 244-245 : capteur plan 2 m², eta = 0,76 Ktheta - 5,6 (Ti-Ta)/Gt,
+    # eau entrante à 50 °C, (heure, Ta °C, Gt W/m², Ktheta) des Tables 4.3 et 4.4.
+    HEURES = [(8, 28, 250, 0.806), (9, 30, 400, 0.910), (10, 32, 600, 0.952),
+              (11, 34, 800, 0.971), (12, 35, 950, 0.976), (13, 34, 800, 0.971),
+              (14, 32, 600, 0.952), (15, 30, 400, 0.910), (16, 28, 250, 0.806)]
+    total = 0.0
+    for h, ta, g, k in HEURES:
+        src = Source.Object()
+        src.fluid, src.Ti_degC, src.Pi_bar = "water", 50.0, 2.0
+        with contextlib.redirect_stdout(io.StringIO()):
+            src.calculate()
+            src.Outlet.F = 0.03                 # 0,03 kg/s : messages de la Source masqués
+        c = Capteur()
+        Fluid_connect(c.Inlet, src.Outlet)
+        c.area_m2, c.eta0, c.a1, c.a2 = 2.0, 0.76, 5.6, 0.0
+        c.G, c.Ta_degC, c.K_theta, c.temperature_basis = g, ta, k, "inlet"
+        c.calculate()
+        q = c.Q_flow * 3.6                      # W pendant une heure -> kJ
+        total += q
+        if h in (8, 12):
+            print(f"Qu_{h}h = {q:.1f} kJ")
+    print(f"Qu_jour = {total:.1f} kJ (publié 19273.4)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    Tf_50h = 1.2006 °C (publié 1.21)
+    Qu_8h = 215.6 kJ
+    Qu_12h = 4468.8 kJ
+    Qu_jour = 19281.5 kJ (publié 19273.4)
+
+**Consigne.** Pour le capteur, poser ``temperature_basis = "inlet"`` : l'ouvrage
+écrit le rendement sur la température d'entrée, alors que le défaut de la classe
+est la température moyenne (``"mean"``).
+
+.. admonition:: Validation : Chiasson 2016 Ex. 5.1 p. 150-151 et Kalogirou 2014 Ex. 4.2 p. 244-245, relus
+   :class: validation
+
+   **Montage** : ``BoreholeHeatExchanger`` (100 m, −5 000 W, 50 h) ;
+   ``SolarThermalCollector`` (2 m², eau à 50 °C, neuf heures du 16 juin).
+
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - Tf_50h
+        - 1,21 °C
+        - 1.2006
+        - −0,0094 K
+      * - Qu_12h
+        - 4 460,8 kJ
+        - 4468.8
+        - +0,18 % (arrondi du livre)
+      * - Qu_jour
+        - 19 273,4 kJ
+        - 19281.5
+        - +0,042 %
+
+   **Conclusion.** Sonde et capteur validés (détail :
+   :ref:`validation_geothermie_solaire`). Le régime permanent de la sonde n'est
+   pas validé : la source linéique n'en a pas (voir plus haut).
