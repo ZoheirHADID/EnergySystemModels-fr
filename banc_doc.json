@@ -716,9 +716,9 @@
    "recul": null
   },
   "docs/source/003-ahu_modules/composant_melange.rst": {
-   "blocs": 2,
-   "empreinte": "ca1e8eaad5a28961",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 3,
+   "empreinte": "0bbce2dc85c93cf8",
+   "mesure": "2026-12-09T17:49",
    "figures": [
     "../images/schema_airmix.svg"
    ],

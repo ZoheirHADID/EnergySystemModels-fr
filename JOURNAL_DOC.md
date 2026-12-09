@@ -2600,3 +2600,10 @@ expliqués dans la page.
 - **Fait.** Example 1 p. 1.12 relu (40 °C / 20 °C humide, valeurs lues sur le diagramme). Section exécutée : w 6,40 / 6,5 g/kg, h 56,73 / 56,7 kJ/kg, t_d 7,44 / 7 °C, RH 14,0 / 14 %, v 0,8982 / 0,896 m³/kg air sec, retour T_wb 20,000 °C ; piège v air sec / air humide. Encadré au format ; titre « Voir aussi » en double supprimé.
 - **Banc.** 5 → 5. **Build.** 0 warning.
 - **Suivant.** `composant_air_neuf`, `composant_melange`, `composant_humidificateur` (003-ahu_modules).
+
+## 2026-12-09 (soir, 81) — mélange d'air : ASHRAE 2021 ch. 1 exemple 4 exécuté
+
+- **Unité.** `003-ahu_modules/composant_melange.rst` (AirMix).
+- **Fait.** Example 4 p. 1.14 relu. Section exécutée : part d'air repris 0,742 (exacte), t3 19,63 / 19,5 °C, t3* 14,56 / 14,6 °C ; piège pondération air sec / volume (0,742 et non 0,758). Encadré au format.
+- **Banc.** 5 → 5. **Build.** 0 warning.
+- **Suivant.** Demande de Zoheir : taux réduits de l'accise électricité dans la page TURPE ; puis `composant_humidificateur` (ASHRAE ch. 1 Ex. 5).

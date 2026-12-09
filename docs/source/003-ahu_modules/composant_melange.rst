@@ -134,10 +134,86 @@ Sortie réelle :
        50 %      6.95 °C    4.144 g/kg
       100 %     -5.00 °C    1.979 g/kg
 
-.. admonition:: Validation : l'exemple publié
+.. _validation_airmix_ashrae_ex4:
+
+Validation chiffrée : ASHRAE 2021, ch. 1, exemple 4
+---------------------------------------------------
+
+**Résultat.** Le mélange de l'exemple rend 19,63 °C pour 19,5 publié et
+14,56 °C humide pour 14,6 ; la part d'air repris (en air sec) vaut 0,742,
+comme le livre.
+
+**Source** (relue) : *ASHRAE Handbook — Fundamentals*, 2021 SI, ch. 1,
+**Example 4 p. 1.14** : 2 m³/s à 4 °C sec / 2 °C humide, 6,25 m³/s à 25 °C /
+50 % ; rapport 0,742 par l'éq. (44), puis t3 et t3* lus à la règle sur le
+diagramme.
+
+.. code-block:: python
+
+   from AHU.air_humide import air_humide as ah
+   from AHU.FreshAir.AirMix import Object as AirMix
+   from AHU.FreshAir.FreshAir import Object as FreshAir
+
+   # ASHRAE Fundamentals 2021 SI, ch. 1, Example 4 p. 1.14 : 2 m3/s d'air extérieur
+   # à 4 °C sec / 2 °C humide, mélangés à 6,25 m3/s d'air repris à 25 °C / 50 %.
+   # Publié (règle sur le diagramme) : t3 = 19,5 °C, t3* = 14,6 °C.
+   neuf = FreshAir()
+   neuf.T = 4
+   neuf.RH = ah.Air_RH(T_db=4, T_wb=2)      # l'exemple donne la température humide
+   neuf.F_m3h = 2 * 3600
+   neuf.calculate()
+   repris = FreshAir()
+   repris.T, repris.RH, repris.F_m3h = 25, 50, 6.25 * 3600
+   repris.calculate()
+
+   mx = AirMix()
+   mx.Inlet1 = neuf.Outlet
+   mx.Inlet2 = repris.Outlet
+   mx.calculate()
+   print(f"part_air_repris {mx.F_dry2 / (mx.F_dry1 + mx.F_dry2):.3f}   (publié 0.742)")
+   print(f"t3_C            {mx.Outlet.T:.2f}   (publié 19.5)")
+   print(f"t3_wb_C         {ah.Air_T_wb(T_db=mx.Outlet.T, w=mx.Outlet.w):.2f}   (publié 14.6)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   part_air_repris 0.742   (publié 0.742)
+   t3_C            19.63   (publié 19.5)
+   t3_wb_C         14.56   (publié 14.6)
+
+**Pourquoi +0,13 K.** Le livre place le point 3 à la règle sur le diagramme
+(au demi-degré) ; le modèle fait le bilan d'enthalpie exact. Le rapport des
+débits d'air sec, seule valeur calculée par le livre, est identique.
+
+**Piège.** Le mélange se pondère par le débit d'**air sec**, pas par le débit
+volumique : 2 et 6,25 m³/s donnent 0,742 et non 6,25 / 8,25 = 0,758.
+
+.. admonition:: Validation : ASHRAE Fundamentals 2021 SI, ch. 1, Ex. 4 p. 1.14, relu
    :class: validation
 
-   **Mélange de deux flux d'air humide** : bilan de masse et d'enthalpie ASHRAE ch.1 (le point de mélange est sur le segment des deux états).
+   **Montage** : 2 m³/s d'air extérieur (4 °C / 2 °C humide) et 6,25 m³/s
+   d'air repris (25 °C / 50 %), mélange adiabatique.
 
-   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1.
+   .. list-table::
+      :header-rows: 1
 
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - part_air_repris
+        - 0,742
+        - 0.742
+        - 0
+      * - t3_C
+        - 19,5
+        - 19.63
+        - +0,13 K
+      * - t3_wb_C
+        - 14,6
+        - 14.56
+        - −0,04 K
+
+   **Conclusion.** Mélange adiabatique validé à la précision de lecture du
+   diagramme (détail : :ref:`validation_airmix_ashrae_ex4`).
