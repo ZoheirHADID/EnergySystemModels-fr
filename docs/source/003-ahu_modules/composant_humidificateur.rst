@@ -40,7 +40,7 @@ lieu que si ``wo_target > wi`` (sinon l'air traverse sans changement,
 .. math::
 
    h_o - h_i = \frac{w_{target} - w_i}{1000}\,h_{vap}
-   \qquad h_{vap} = C_{pv}\,T_{vap} + L_{lv} \approx 2676\ \mathrm{kJ/kg}
+   \qquad h_{vap} = h_g(T_{vap})\ \text{(CoolProp)} = 2675{,}6\ \mathrm{kJ/kg}\ \text{à 100 °C}
 
 Dans les deux cas, débit d'air sec, consommation d'eau et puissance thermique :
 
@@ -75,6 +75,10 @@ Le port de sortie prend :math:`w_{out} = w_{target}`,
      - Humidité absolue de consigne
      - g/kg air sec
      - ``10``
+   * - ``td_out_target``
+     - Point de rosée de consigne, à la place de ``wo_target`` (pas les deux)
+     - °C
+     - ``None``
    * - ``RH_out_target``
      - Humidité relative de consigne
      - %
@@ -83,18 +87,15 @@ Le port de sortie prend :math:`w_{out} = w_{target}`,
      - Perte de charge
      - Pa
      - ``0``
-   * - ``Llv``
-     - Chaleur latente de vaporisation
-     - kJ/kg
-     - ``2500.8``
    * - ``T_vap``
-     - Température vapeur injectée
+     - Température de la vapeur saturée injectée ; fixe ``h_vap`` (CoolProp)
      - °C
      - ``100``
-   * - ``Cpv``
-     - Chaleur massique vapeur
-     - kJ/kg·K
-     - ``1.8262``
+   * - ``Llv``, ``Cpv``
+     - Conservés pour compatibilité, **ne servent plus au calcul** depuis que
+       ``h_vap`` vient de CoolProp
+     - kJ/kg ; kJ/kg·K
+     - ``2500.8`` ; ``1.8262``
 
 **Exemple.**
 
@@ -181,17 +182,17 @@ Paramètres à personnaliser
      - Perte de charge de la section
      - 0 à 100
      - Pa
-   * - ``T_vap``, ``Llv``, ``Cpv``
-     - Vapeur injectée : utiles seulement en ``"vapeur"``
-     - 100 ; 2500,8 ; 1,8262
-     - °C ; kJ/kg ; kJ/kg·K
+   * - ``T_vap``
+     - Vapeur saturée injectée : utile seulement en ``"vapeur"``
+     - 100 à 180
+     - °C
 
 Variante : même consigne, humidification vapeur
 -----------------------------------------------
 
 Même consigne (5 g/kg), autre technologie : l'adiabatique refroidit l'air
 (11,87 degres C, enthalpie conservée, ``Q_th = 0``), la vapeur le réchauffe
-(18,36 degres C) en apportant 22,05 kW. L'eau consommée est identique - c'est la
+(18,34 degres C) en apportant 21,98 kW. L'eau consommée est identique - c'est la
 même masse à évaporer.
 
 .. code-block:: python
@@ -214,12 +215,96 @@ Sortie réelle :
 
 .. code-block:: text
 
-   18.36 38.27 0.008217 22.05
+   18.34 38.32 0.008217 21.98
 
-.. admonition:: Validation : l'exemple publié
+.. _validation_humidifier_ashrae_ex5:
+
+Validation chiffrée : ASHRAE 2021, ch. 1, exemple 5 (vapeur)
+------------------------------------------------------------
+
+**Résultat.** L'humidification à la vapeur de l'exemple rend 21,13 °C pour
+21 °C publiés et 15,11 g/s de vapeur pour 15,0.
+
+**Source** (relue) : *ASHRAE Handbook — Fundamentals*, 2021 SI, ch. 1,
+**Example 5 p. 1.15** : air à 20 °C sec / 8 °C humide, 2 kg/s d'air sec,
+porté à une rosée de 13 °C par vapeur saturée à 110 °C (h_g = 2 691,07 kJ/kg,
+Table 3) ; lu sur le diagramme : W1 = 0,0018, W2 = 0,0093, t2 = 21 °C ;
+vapeur 2 × 1000 × (0,0093 − 0,0018) = 15,0 g/s.
+
+.. code-block:: python
+
+   from AHU.air_humide import air_humide as ah
+   from AHU.FreshAir.FreshAir import Object as FreshAir
+   from AHU.Humidification.Humidifier import Object as Humidifier
+
+   # ASHRAE Fundamentals 2021 SI, ch. 1, Example 5 p. 1.15 : air à 20 °C sec / 8 °C humide,
+   # 2 kg/s d'air sec, porté à une rosée de 13 °C par injection de vapeur saturée à 110 °C.
+   # Publié (diagramme) : W1 = 1,8 g/kg, W2 = 9,3 g/kg, t2 = 21 °C, vapeur 15,0 g/s.
+   RH1 = ah.Air_RH(T_db=20, T_wb=8)
+   w1 = ah.Air_w(T_db=20, RH=RH1)
+   amont = FreshAir()
+   amont.T, amont.RH = 20, RH1
+   amont.F = 2.0 * (1 + w1 / 1000)          # kg/s d'air humide pour 2 kg/s d'air sec
+   amont.calculate()
+
+   hmd = Humidifier()
+   hmd.HumidType = "vapeur"
+   hmd.T_vap = 110                          # vapeur saturée à 110 °C
+   hmd.td_out_target = 13                 # consigne en point de rosée
+   hmd.Inlet = amont.Outlet
+   hmd.calculate()
+   print(f"W1_g/kg     {w1:.2f}   (publié 1.8)")
+   print(f"W2_g/kg     {hmd.wo_target:.2f}   (publié 9.3)")
+   print(f"h_vap_kJ/kg {hmd.h_vap:.2f}   (Table 3 : 2691.07)")
+   print(f"t2_C        {hmd.Outlet.T:.2f}   (publié 21)")
+   print(f"vapeur_g/s  {1000 * hmd.F_water:.2f}   (publié 15.0)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   W1_g/kg     1.78   (publié 1.8)
+   W2_g/kg     9.33   (publié 9.3)
+   h_vap_kJ/kg 2691.06   (Table 3 : 2691.07)
+   t2_C        21.13   (publié 21)
+   vapeur_g/s  15.11   (publié 15.0)
+
+**Pourquoi +0,13 K et +0,7 %.** Le livre lit W1 et W2 sur le diagramme au
+dixième de g/kg ; le modèle les calcule (1,78 et 9,33). L'enthalpie de la
+vapeur, elle, est exacte : 2 691,06 kJ/kg (CoolProp) pour 2 691,07 en Table 3.
+Le bilan refait à la main avec les W calculés donne aussi 21,14 °C : l'écart
+vient de la lecture du diagramme.
+
+**Piège.** Donnez ``wo_target`` (humidité absolue, g/kg) **ou**
+``td_out_target`` (point de rosée, °C), pas les deux : le modèle refuse
+(``ValueError``).
+
+.. admonition:: Validation : ASHRAE Fundamentals 2021 SI, ch. 1, Ex. 5 p. 1.15, relu
    :class: validation
 
-   **Humidification adiabatique** : l'état de sortie suit une ligne d'enthalpie constante (ASHRAE ch.1).
+   **Montage** : 2 kg/s d'air sec à 20 °C / 8 °C humide, vapeur saturée à
+   110 °C jusqu'à une rosée de 13 °C, ``HumidType = "vapeur"``.
 
-   Source : **ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1.
+   .. list-table::
+      :header-rows: 1
 
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - W2_g/kg
+        - 9,3
+        - 9.33
+        - +0,03
+      * - t2_C
+        - 21
+        - 21.13
+        - +0,13 K
+      * - vapeur_g/s
+        - 15,0
+        - 15.11
+        - +0,7 %
+
+   **Conclusion.** Humidification à la vapeur validée à la précision de lecture
+   du diagramme (détail : :ref:`validation_humidifier_ashrae_ex5`). Le mode
+   adiabatique suit la même chaîne à enthalpie constante (h_o = h_i).

@@ -701,9 +701,9 @@
    "recul": null
   },
   "docs/source/003-ahu_modules/composant_humidificateur.rst": {
-   "blocs": 3,
-   "empreinte": "ade2350d30a3a1ed",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 4,
+   "empreinte": "96824bb48ad73cd5",
+   "mesure": "2026-12-09T18:18",
    "figures": [
     "../images/schema_humidifier.svg"
    ],
