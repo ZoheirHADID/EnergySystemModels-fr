@@ -546,9 +546,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/refrigerant_transcritique.rst": {
-   "blocs": 1,
-   "empreinte": "6b992439f3a78aec",
-   "mesure": "2026-12-08T14:09",
+   "blocs": 2,
+   "empreinte": "0753b247e6fb7ab4",
+   "mesure": "2026-12-09T10:37",
    "figures": [],
    "blocage": null,
    "motif": "manque : table de personnalisation et variante exécutée",

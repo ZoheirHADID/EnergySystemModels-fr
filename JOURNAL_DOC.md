@@ -2445,3 +2445,10 @@ expliqués dans la page.
 - **Fait.** Moran 2003 Ex. 8.1 p. 191 et Ex. 8.2 p. 197 relus. Pump en mode thermodynamique : 8,05 kJ/kg pour 8,06 (isentropique) et 9,47 pour 9,48 (η 0,85), −0,1 % (approximation v·Δp du livre). Consigne : entrée juste sous la saturation. La validation KSB (mode courbe) est conservée.
 - **Banc.** Cran 5. **Build.** 0 warning.
 - **Suivant.** `raccords_fittings` (dépend de VB5, attendre le push lib si possible) ou `refrigerant_transcritique` ; VB13 dans `collecteur_distributeur`.
+
+## 2026-12-09 (matin, 60) — F8 chapitre 002 : CO₂ transcritique
+
+- **Unité.** `002-thermodynamic_cycles/refrigerant_transcritique.rst`.
+- **Fait.** Liao, Zhao & Jakobsen 2000 relu sur l'image (éq. 13 p. 839, éq. 15 p. 840, Fig. 10). **Défaut lib trouvé** : signes mal recopiés ; éq. (15) codée + 9,34 au lieu de − 9,34, éq. (13) signes de te/K/C et du second quotient inversés. Écarts : +18,4 % (te 0, tc 40 : 120,46 pour 101,78), +21,1 %, +18,8 %, +44 % (éq. 13, te 10) ; −0,4 % par compensation à K/C 0,1. Page : avertissement « ne pas utiliser », lecture corrigée, section « Validation chiffrée — échec » avec les équations de l'article exécutées. BUGS_LIB + demande à la loop lib.
+- **Banc.** Cran 4 (inchangé ; le cran 5 attend la correction, une variante afficherait des valeurs fausses). **Build.** 0 warning.
+- **Suivant.** `refrigeration` ; VB13 ; reprise de `refrigerant_transcritique` après correction lib.

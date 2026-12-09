@@ -1359,3 +1359,12 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Effet.** Une mesure physiquement impossible (erreur de capteur, d'unité ou de base PCS/PCI) apparaît sur le tracé comme une machine « meilleure que Carnot ».
 - **À faire (lib).** Lever une exception explicite (ou un avertissement nommé) quand le ratio dépasse 1 ; décision à prendre par la loop lib.
 - **Statut.** ouvert.
+
+## 2026-12-09 — `TranscriticalCO2.pression_optimale` : signes des éq. (13) et (15) de Liao 2000 mal recopiés
+
+- **Fichier.** `src/ThermodynamicCycles/Refrigeration/TranscriticalCO2.py` l. 81-92 ; test `test/ThermodynamicCycles/Refrigeration/test_transcritical_co2.py` (verrouille la valeur fausse, 2,778 × 40 + 9,34).
+- **Source relue sur l'image.** Liao, Zhao & Jakobsen, Appl. Therm. Eng. 20 (2000), éq. (15) p. 840 : p_opt = (2,778 − 0,0157 te) tc + (0,381 te **− 9,34**) ; éq. (13) p. 839 : (2,7572 **+** 0,1304 te − 3,072 K/C)/(1 **+** 0,0538 te **+** 0,1606 K/C)·tc **−** (8,7946 **+** 0,02605 te − 105,48 K/C)/(1 **+** 0,05163 te **+** 0,2212 K/C). Fig. 10 : ≈ 102 bar à te 0, tc 40.
+- **Mesure.** te 0 / tc 40 : 120,46 bar pour 101,78 (+18,4 %) ; te −5 / tc 35 : +21,1 % ; te 10 / tc 40 : +18,8 % ; éq. (13) te 10, K/C 0 : 143,46 pour 99,65 (+44 %) ; te 0, K/C 0,1 : −0,4 % (compensation).
+- **Effet.** Pression de refoulement optimale d'un cycle CO₂ surestimée d'environ 19 bar : COP et dimensionnement faux.
+- **À faire (lib).** Rétablir les signes, corriger le test (101,78 bar), ajouter un contrôle éq. (13) à K/C 0 ≈ éq. (15). Erreur de recopie avérée, pas un choix de modèle : pas d'option « legacy » nécessaire.
+- **Statut.** ouvert, transmis à la loop lib.
