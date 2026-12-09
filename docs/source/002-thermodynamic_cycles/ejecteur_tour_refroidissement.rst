@@ -660,23 +660,10 @@ ouverte d'un aéroréfrigérant sec.
 .. admonition:: Ce que cette section ne prétend pas
    :class: note
 
-   La scène **montre** trois charges sur la même tour. La validation porte sur le
-   mode rating (ASHRAE ch. 39), dans l'encadré ci-dessous.
+   La scène **montre** trois charges sur la même tour, sans valeur publiée à
+   confronter. La validation (Jaber & Webb 1989) est dans la section suivante.
 
-     - Humidité absolue de l'air sortant
-     - g/kg air sec
-
-.. admonition:: Validation : l'exemple publié
-   :class: validation
-
-   **Jaber & Webb (1989), « Examples of Sizing and Rating Calculations » p. 842** :
-   un cas de **rating** et un cas de **sizing** de tour de refroidissement, plus
-   quatre enthalpies d'air saturé lues dans l'article.
-
-   Vérifié par ``test/ThermodynamicCycles/CoolingTower/test_jaber_webb_1989.py``.
-
-   Source : **H. Jaber, R. L. Webb**, *Design of Cooling Towers by the
-   Effectiveness-NTU Method*, **J. Heat Transfer 111 (1989) 837-843**.
+.. _validation_tour_jaber_webb:
 
 Rating et sizing : deux sens de lecture pour la même tour
 ----------------------------------------------------------
@@ -691,6 +678,48 @@ K_m·A/m_w = **1,87**.
 
 **Le cas de sizing** — on connaît les températures, on cherche l'appareil. Eau
 **35 → 30 °C**, bulbe humide **25 °C**, rapport de débits **1**.
+
+**Source** (relue) : H. Jaber, R. L. Webb, « Design of Cooling Towers by the
+Effectiveness-NTU Method », *J. Heat Transfer* 111, 1989, **p. 841-842**
+(« Sizing and Rating Calculations »).
+
+.. code-block:: python
+
+    from CoolProp.CoolProp import PropsSI
+    from ThermodynamicCycles.CoolingTower import CoolingTower as CT
+
+    # Jaber & Webb (1989), J. Heat Transfer 111, p. 841-842, tour à contre-courant, mw/ma = 1.
+    def tour(T_eau, **reglages):
+        t = CT.Object()
+        t.Inlet.fluid, t.Inlet.P, t.Inlet.F = "water", 101325.0, 10.0
+        t.Inlet.h = PropsSI("H", "T", T_eau + 273.15, "P", 101325.0, "water")
+        t.Inlet.calculate_properties()
+        for nom, valeur in reglages.items():
+            setattr(t, nom, valeur)
+        t.calculate()
+        return t
+
+    # Rating : KmA/mw = 1,87, eau 35 °C, bulbe humide 20 °C -> eau froide publiée 25 °C.
+    r = tour(35.0, wet_bulb_degC=20.0, LG=1.0, tower_C=1.87)
+    print(f"Rating : eau froide {35.0 - r.range_K:.3f} °C (publié 25)")
+
+    # Sizing : eau 35 -> 30 °C, bulbe humide 25 °C -> KmA/mw publié 0,76 (LMED), 0,74 (e-NTU).
+    s = tour(35.0, wet_bulb_degC=25.0, LG=1.0, To_degC=30.0)
+    print(f"Sizing : KaV/L {s.KaV_L:.4f} (publié 0,76 et 0,74, un seul incrément)")
+
+    for T, publie in [(35, 129.54), (30, 99.96), (25, 76.6), (20, 57.544)]:
+        print(f"i_sat({T} °C) = {CT.saturated_air_enthalpy(T):.3f} kJ/kg (publié {publie})")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    Rating : eau froide 25.053 °C (publié 25)
+    Sizing : KaV/L 0.7777 (publié 0,76 et 0,74, un seul incrément)
+    i_sat(35 °C) = 129.073 kJ/kg (publié 129.54)
+    i_sat(30 °C) = 99.735 kJ/kg (publié 99.96)
+    i_sat(25 °C) = 76.309 kJ/kg (publié 76.6)
+    i_sat(20 °C) = 57.421 kJ/kg (publié 57.544)
 
 .. list-table:: Les deux cas de Jaber & Webb, contre le calcul
    :header-rows: 1
@@ -713,14 +742,10 @@ K_m·A/m_w = **1,87**.
      - 0,7777
      - +5,09 %
 
-**Pourquoi l'écart de sizing est de 2,3 % et pas de zéro — et pourquoi c'est
-normal.** L'article donne **lui-même deux valeurs** pour le même cas : 0,76 avec
-la LMED corrigée, 0,74 avec l'ε-NTU à un incrément. Il précise p. 841 que
-**l'ε-NTU sous-estime le NTU** et que la quadrature de Tchebychev reste à **1 %**
-de la référence de Simpson. La classe emploie Merkel avec quadrature de Tchebychev :
-elle tombe à **2,32 %** de la valeur LMED et **5,09 %** de la valeur ε-NTU, ce qui
-l'encadre du bon côté — un peu au-dessus des deux, comme le prédit la remarque de
-l'article.
+**Pourquoi 2,3 % en sizing.** L'article calcule en **un seul incrément** et
+donne deux valeurs pour le même cas (0,76 par la LMED corrigée, 0,74 par
+l'ε-NTU). La classe intègre l'équation de Merkel par la quadrature de Tchebychev
+à 4 points : elle est au-dessus des deux valeurs à un incrément.
 
 **Le rating, lui, est juste à 0,05 K** — soit **0,21 %** de la température d'eau
 froide, et **1,05 %** de l'approche (5,05 K). C'est le cas le plus direct : une
@@ -766,11 +791,29 @@ formulations (Hyland-Wexler contre Goff-Gratch, par exemple). Il est **document�
 comme tel** dans le test : ce n'est pas une erreur de la classe, c'est un choix de
 tables.
 
-**Conclusion.** La tour de refroidissement est validée sur les deux sens de
-lecture : le **rating** retrouve l'eau froide à **0,05 K** près (**0,21 %**), et le
-**sizing** tombe à **2,3 %** de la valeur LMED de l'article, en restant du côté que
-l'article lui-même prédit. Les enthalpies d'air saturé portent un écart
-**systématique de −0,2 à −0,4 %**, attribué à la source psychrométrique non
-précisée par les auteurs, et déclaré comme tel.
+.. admonition:: Validation : Jaber & Webb 1989, p. 841-842, relu
+   :class: validation
 
+   **Source** : Jaber & Webb, *J. Heat Transfer* 111, 1989. **Montage** :
+   ``CoolingTower`` en rating (KmA/mw = 1,87) et en sizing (35 → 30 °C),
+   mw/ma = 1.
 
+   .. list-table::
+      :header-rows: 1
+
+      * - Cas
+        - Publié
+        - Modèle
+        - Écart
+      * - Rating
+        - 25 °C
+        - 25.053
+        - +0,05 K
+      * - Sizing
+        - 0,76
+        - 0.7777
+        - +2,3 %
+
+   **Conclusion.** Validé dans les deux sens (détail :
+   :ref:`validation_tour_jaber_webb`). Enthalpies d'air saturé 0,2 à 0,4 % sous
+   l'article (psychrométrie ASHRAE ; l'article ne cite pas la sienne).

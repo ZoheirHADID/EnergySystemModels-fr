@@ -317,9 +317,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/ejecteur_tour_refroidissement.rst": {
-   "blocs": 5,
-   "empreinte": "67f2e401ac9423cd",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 6,
+   "empreinte": "d25e92efd74ab22e",
+   "mesure": "2026-12-09T06:21",
    "figures": [],
    "blocage": null,
    "motif": "",

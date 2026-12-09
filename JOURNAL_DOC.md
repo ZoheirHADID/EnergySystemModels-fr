@@ -2361,3 +2361,10 @@ expliqués dans la page.
 - **Fait.** Shah & Sekulic 2003 Ex. 3.2 relu (p. 133-135). TwoStreamEffectivenessNTUHEX en contre-courant, capacités publiées portées par de l'eau à 3 bar : NTU 1,989, ε 0,736, eau 77,6 °C (exacts à l'arrondi), Q 157,2 pour 157,4 kW, huile 57,3 pour 57,5 °C (cp variable de l'eau contre cp constant du livre). Ancien encadré (Kays & London non relu, sans chiffre) remplacé.
 - **Banc.** Cran 5. **Build.** 0 warning.
 - **Suivant.** `ejecteur_tour_refroidissement` ; VB13 dans `collecteur_distributeur`.
+
+## 2026-12-09 (nuit, 48) — F8 chapitre 002 : éjecteur et tour de refroidissement
+
+- **Unité.** `002-thermodynamic_cycles/ejecteur_tour_refroidissement.rst`.
+- **Fait.** Jaber & Webb 1989 relu : sizing p. 841-842, rating p. 842 (la page disait 842 pour les deux). Code exécuté ajouté (CoolingTower) : rating 25,053 °C pour 25, sizing 0,7777 pour 0,76, enthalpies saturées −0,2 à −0,4 %. Retirés : fragment de tableau orphelin dans la note de scène, ancien encadré « l'exemple publié », affirmation non relue sur la précision Tchebychev/Simpson. Note de scène corrigée (elle renvoyait à ASHRAE ch. 39). Éjecteur : pas de cas publié confronté.
+- **Banc.** Cran 5. **Build.** 0 warning.
+- **Suivant.** `exergie` ; VB13 dans `collecteur_distributeur`.
