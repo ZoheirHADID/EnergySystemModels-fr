@@ -1656,8 +1656,8 @@
   },
   "docs/source/010-achat-energie/contrat_electricite.rst": {
    "blocs": 14,
-   "empreinte": "e3f02746016ce54e",
-   "mesure": "2026-12-09T17:55",
+   "empreinte": "74c9c9873f1d5afe",
+   "mesure": "2026-12-09T18:04",
    "figures": [
     "../images/schema_turpe.svg"
    ],
@@ -1793,8 +1793,8 @@
   },
   "docs/source/010-achat-energie/guide_audit_facture.rst": {
    "blocs": 7,
-   "empreinte": "6520376025217a4f",
-   "mesure": "2026-12-09T17:56",
+   "empreinte": "dcbd2d1f08941c5b",
+   "mesure": "2026-12-09T18:04",
    "figures": [
     "../images/schema_audit_facture.svg"
    ],

@@ -1178,7 +1178,7 @@ site.**
    print(f"{'saisi 0 (exonération)':28s} {1000 * c.c_euro_kwh_CSPE_TICFE_applique:8.2f} "
          f"{c.euro_CSPE_TICFE:11.2f}  {c.source_accise}")
 
-Sortie réelle (bibliothèque ``energysystemmodels`` 6a8a9911) :
+Sortie réelle (bibliothèque ``energysystemmodels`` e33f17fd) :
 
 .. code-block:: text
 
@@ -1204,9 +1204,9 @@ Ce qu'il faut lire :
   facture.
 
 **Variante et cas limites** : une facture à cheval sur un changement de tarif
-est calculée au prorata des jours (détail dans ``accise_morceaux``) ; un
-profil qui n'existait pas à la date de la facture, ou une période sans tarif
-publié, est refusé.
+est calculée au prorata des jours (détail dans ``accise_morceaux``) ; au-delà
+du dernier tarif publié (31/01/2027), le dernier tarif est **prolongé** et
+signalé ; un profil qui n'existait pas à la date de la facture est refusé.
 
 .. code-block:: python
 
@@ -1228,13 +1228,19 @@ publié, est refusé.
    for debut, fin, taux, libelle in c.accise_morceaux:
        print(f"  {debut} au {fin} : {taux:.2f} EUR/MWh ({libelle})")
 
-   # cas limites refusés
-   for debut, fin, profil in [("2025-09-01", "2025-09-30", "électro-sensible"),
-                              ("2027-01-01", "2027-12-31", None)]:
-       try:
-           calcul(debut, fin, profil)
-       except ValueError as e:
-           print("refusé :", str(e)[:150], "…")
+   # au-delà du dernier tarif publié (31/01/2027) : dernier tarif prolongé, signalé
+   import warnings
+   with warnings.catch_warnings(record=True) as alertes:
+       warnings.simplefilter("always")
+       c = calcul("2027-01-01", "2027-12-31")
+   print(f"2027 : {1000 * c.c_euro_kwh_CSPE_TICFE_applique:.2f} EUR/MWh, {c.source_accise}")
+   print("alerte :", alertes[-1].category.__name__)
+
+   # cas limite refusé : un profil qui n'existait pas à la date de la facture
+   try:
+       calcul("2025-09-01", "2025-09-30", "électro-sensible")
+   except ValueError as e:
+       print("refusé :", str(e)[:150], "…")
 
 Sortie réelle :
 
@@ -1243,14 +1249,19 @@ Sortie réelle :
    taux moyen 26.1723 EUR/MWh
      2026-01-16 au 2026-01-31 : 25.79 EUR/MWh (PME)
      2026-02-01 au 2026-02-15 : 26.58 EUR/MWh (PME)
+   2027 : 26.35 EUR/MWh, tarif normal PME, dernier tarif prolongé (non officiel)
+   alerte : AcciseNonVerifieeWarning
    refusé : Accise électricité : aucun tarif réduit « électro-sensible » publié pour toute la période 2025-09-01 au 2025-09-30 (tableau DGFiP : 2026-01-01 au 2027 …
-   refusé : Accise électricité : aucun tarif normal « PME » publié pour toute la période 2027-01-01 au 2027-12-31 (tableau DGFiP : 2024-02-01 au 2025-01-31, 2025- …
 
 **Pièges.**
 
-- **Une facture 2027 complète est refusée** : le tarif du 1er février 2027
-  n'est pas encore publié. Saisissez le taux de la facture ou découpez-la au
-  31/01/2027.
+- **Au-delà du 31/01/2027, le taux n'est pas officiel** : le tarif du
+  1er février 2027 n'est pas encore publié, la bibliothèque prolonge le
+  dernier (26,35 €/MWh en PME, ou le tarif réduit du profil), lève
+  ``AcciseNonVerifieeWarning`` et ajoute « dernier tarif prolongé (non
+  officiel) » à ``source_accise`` et à la colonne ``Source`` de ``df``. Pour
+  une étude 2027, c'est une hypothèse ; pour une facture réelle, saisissez son
+  taux.
 - **Le profil est une déclaration fiscale**, pas une option de calcul : il
   suppose que le site a attesté son intensité énergétique auprès de son
   fournisseur. Pour un audit, vérifiez le code tarif imprimé sur la facture.

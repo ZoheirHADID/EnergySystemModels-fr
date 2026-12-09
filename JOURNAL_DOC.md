@@ -2614,3 +2614,10 @@ expliqués dans la page.
 - **Fait.** Tableau DGFiP « Accise sur l'électricité » 2026 relu (PDF image, impots.gouv.fr) : tarifs normaux (PME 25,79 / 26,58 / 26,35 €/MWh, ménages 29,98 / 30,85 / 30,62), réduits E23 5,50, E24 3,00, E25 0,50, E30 0,50 au 01/01/2026, E08-E14 0,50 avant ; table de la lib (6a8a9911) conforme. Section `turpe_accise_tarifs_reduits` exécutée (facture HTA de mars 2026, 900 MWh : 23 922 € au normal contre 450 € en électro-intensif ; prorata au 01/02/2026 26,1723 €/MWh ; refus électro-sensible 2025 et facture 2027 complète) ; ligne `tarif_reduit_accise` au tableau du contrat ; ligne `c_euro_kwh_CSPE_TICFE` et piège 3 réécrits. Guide d'audit : piège accise réécrit ; recul 2 → 5 rattrapé (la lib n'imprime plus les lignes `euro_…` ; `get_dataframes()` a 9 tableaux).
 - **Banc.** contrat_electricite 5 → 5 (14 blocs) ; guide_audit_facture 2 → 5. **Build.** 0 warning.
 - **Suivant.** `composant_humidificateur` (ASHRAE ch. 1 Ex. 5).
+
+## 2026-12-09 (soir, 83) — accise : profil déclaré dans le guide d'audit ; dernier tarif prolongé après janvier 2027
+
+- **Unité.** `guide_audit_facture.rst`, `contrat_electricite.rst`.
+- **Fait.** Demande de Zoheir : le bloc des profils `tarif_reduit_accise` commentés (E25 / E24 / E23 / E30 / None) est inséré dans le contrat de l'exemple d'audit TURPE ; exemple rejoué (mars 2025, électro-intensif E08 : accise 47,50 €, taxes 115,20 €, total HTVA 10 015,93 €) et paragraphe de lecture ajouté. Lib e33f17fd (message de github-38) : plus de ValueError au-delà du 31/01/2027, dernier tarif prolongé + AcciseNonVerifieeWarning ; variante et piège de la section `turpe_accise_tarifs_reduits` réécrits et rejoués (2027 : 26,35 €/MWh, « dernier tarif prolongé (non officiel) »).
+- **Banc.** guide_audit_facture 5 → 5 ; contrat_electricite 5 → 5. **Build.** 0 warning.
+- **Suivant.** `composant_humidificateur`.

@@ -134,6 +134,12 @@ ligne de ``df_acheminement`` à la facture Enedis.
        version_utilisation="CU_pf",
        cadre_contractuel="contrat unique",
        PS_pointe=100, PS_HPH=200, PS_HCH=200, PS_HPB=200, PS_HCB=200,   # kW
+       # Profil fiscal pour l'accise (certificat de taux réduit du site) :
+       tarif_reduit_accise="électro-intensif",             # E25, électro-intensité ≥ 6,75 % → 0,50 €/MWh
+       # tarif_reduit_accise="électro-sensible",           # E24, ≥ 2,25 %                 → 3,00 €/MWh
+       # tarif_reduit_accise="grand consommateur",         # E23, ≥ 0,5 %                  → 5,50 €/MWh
+       # tarif_reduit_accise="concurrence internationale", # E30, ≥ 0,5 % + secteur exposé → 0,50 €/MWh
+       # tarif_reduit_accise=None,                         # défaut : tarif normal (26,35 €/MWh au 01/08/2026)
    )
    tarif = input_Tarif(
        c_euro_kWh_pointe=0.12,
@@ -185,18 +191,26 @@ Sortie réelle :
             = CS Variable total                                   Somme c x kWh                                               2642.0
          Dépassement PS (CMDPS)                                   CMDPS mensuel                                                  0.0
    = TOTAL TURPE (acheminement)       CG + CC + CS_fixe + CS_var + CMDPS + CACS                                              2950.73  35354.52
+
    === TOTAUX ===
                          Ligne                    Formule Entrée(s) Coefficient  Résultat Annuel
                     Fourniture                                                    6950.00
           Acheminement (TURPE)                                                    2950.73
-        Taxes et contributions                                                    2205.20
-                  = Total HTVA Fourniture + TURPE + Taxes                        12105.93
-                       TVA 20%           Total_HTVA x 20%                         2421.19
-                   = Total TTC                 HTVA + TVA                        14527.12
-           Coût HTVA (EUR/MWh)           Total_HTVA / MWh 95.00 MWh                127.43
+        Taxes et contributions                                                     115.20
+                  = Total HTVA Fourniture + TURPE + Taxes                        10015.93
+                       TVA 20%           Total_HTVA x 20%                         2003.19
+                   = Total TTC                 HTVA + TVA                        12019.12
+           Coût HTVA (EUR/MWh)           Total_HTVA / MWh 95.00 MWh                105.43
      Coût fourniture (EUR/MWh)           Fourniture / MWh                           73.16
    Coût distribution (EUR/MWh)                TURPE / MWh                           31.06
-          Coût taxes (EUR/MWh)                Taxes / MWh                           23.21
+          Coût taxes (EUR/MWh)                Taxes / MWh                            1.21
+
+**L'accise du site électro-intensif.** Le contrat déclare
+``tarif_reduit_accise="électro-intensif"`` : la facture de mars 2025 est taxée
+à 0,50 €/MWh (code E08 avant 2026, ``calc.source_accise`` le dit), soit
+95 MWh × 0,50 = 47,50 € ; les taxes valent 115,20 € avec la CTA. Commentez la
+ligne pour revenir au défaut, décommentez-en une autre pour un autre profil.
+Taux et conditions : :ref:`turpe_accise_tarifs_reduits`.
 
 **Lecture du tableau** : chaque ligne montre le coefficient *b* (part
 puissance) ou *c* (part énergie) et la grille dont il vient, la formule
