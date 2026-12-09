@@ -1360,7 +1360,7 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **À faire (lib).** Lever une exception explicite (ou un avertissement nommé) quand le ratio dépasse 1 ; décision à prendre par la loop lib.
 - **Statut.** ouvert.
 
-## 2026-12-09 — `TranscriticalCO2.pression_optimale` : signes des éq. (13) et (15) de Liao 2000 mal recopiés
+## 2026-12-09 — `TranscriticalCO2.pression_optimale` : signes des éq. (13) et (15) de Liao 2000 mal recopiés — ✅ CORRIGÉ (lib 04f563fa, 09/12/2026 : 5 points exacts, page rétablie au cran 5)
 
 - **Fichier.** `src/ThermodynamicCycles/Refrigeration/TranscriticalCO2.py` l. 81-92 ; test `test/ThermodynamicCycles/Refrigeration/test_transcritical_co2.py` (verrouille la valeur fausse, 2,778 × 40 + 9,34).
 - **Source relue sur l'image.** Liao, Zhao & Jakobsen, Appl. Therm. Eng. 20 (2000), éq. (15) p. 840 : p_opt = (2,778 − 0,0157 te) tc + (0,381 te **− 9,34**) ; éq. (13) p. 839 : (2,7572 **+** 0,1304 te − 3,072 K/C)/(1 **+** 0,0538 te **+** 0,1606 K/C)·tc **−** (8,7946 **+** 0,02605 te − 105,48 K/C)/(1 **+** 0,05163 te **+** 0,2212 K/C). Fig. 10 : ≈ 102 bar à te 0, tc 40.

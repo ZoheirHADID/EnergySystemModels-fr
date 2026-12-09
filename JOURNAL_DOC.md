@@ -2459,3 +2459,10 @@ expliqués dans la page.
 - **Fait.** Suite à la bascule du défaut (décision déléguée par Zoheir) : sorties réexécutées (ζ 90° 0,9875 → 1,188 ; exemple 521 → 626,8 Pa ; gaine 19,05 → 22,91 Pa). Piège « degrés au lieu de radians, aucune erreur » remplacé : le défaut refuse 90 rad et les angles hors ]0 ; 180°] ; `'historique'` les accepte encore. Lecture : le coude vif dépasse désormais le coude cintré à tous les angles. Tables de personnalisation, validation et encadrés réécrits (défaut / ancien calcul). Banc : coudes 1 → 5, coude aéraulique 2 → 5 (reculs dus au push lib, réparés).
 - **Build.** 0 warning.
 - **Suivant.** `refrigerant_transcritique` à rétablir (lib 04f563fa) ; `refrigeration` ; VB6 à venir.
+
+## 2026-12-09 (matin, 62) — refrigerant_transcritique rétablie (lib 04f563fa)
+
+- **Unité.** `002-thermodynamic_cycles/refrigerant_transcritique.rst`.
+- **Fait.** Avertissement « ne pas utiliser » retiré ; sortie de l'exemple réexécutée (101,78 bar à te 0 / tc 40) ; table de personnalisation (tc, te, kc) et variante exécutée (tc 32-48 °C, K/C 0 et 0,2) ajoutées ; validation réécrite en succès : 5 points exacts contre les éq. (13) p. 839 et (15) p. 840 de Liao 2000, historique de l'erreur de signe noté. BUGS_LIB : entrée marquée corrigée.
+- **Banc.** 4 → 5. **Build.** 0 warning.
+- **Suivant.** `refrigeration` (F8, chapitre 002) ; VB6 vannes dès le push lib.

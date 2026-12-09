@@ -546,16 +546,16 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/refrigerant_transcritique.rst": {
-   "blocs": 2,
-   "empreinte": "0753b247e6fb7ab4",
-   "mesure": "2026-12-09T10:37",
+   "blocs": 3,
+   "empreinte": "7e01a93554c15d42",
+   "mesure": "2026-12-09T10:56",
    "figures": [],
    "blocage": null,
-   "motif": "manque : table de personnalisation et variante exécutée",
+   "motif": "",
    "extraits": null,
-   "cran": 4,
-   "nom": "figure réelle",
-   "cran_max": 4,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/refrigeration.rst": {

@@ -9,14 +9,6 @@ condensation : la chaleur est rejetée par refroidissement sensible à pression
 refoulement donnée. La fonction ``pression_optimale`` donne cette pression, sans
 simuler le cycle.
 
-.. warning::
-
-   **Ne pas utiliser** ``pression_optimale`` **en l'état** (relevé le 2026-12-09).
-   Les signes des éq. (13) et (15) de Liao *et al.* sont mal recopiés : la
-   fonction surestime la pression optimale de **18 à 21 %** sans ``K/C`` et
-   jusqu'à **44 %** avec. Calculer la pression avec les équations de l'article
-   (voir :ref:`validation_co2_liao`) jusqu'à la correction de la bibliothèque.
-
 Ce qu'elle prend et ce qu'elle rend
 -----------------------------------
 
@@ -56,17 +48,72 @@ Sortie réelle :
 
 .. code-block:: text
 
-    te   0.0  tc 40.0  K/C - -> p_opt  120.46 bar (eq. 15)
-    te   5.0  tc 40.0  K/C - -> p_opt  119.23 bar (eq. 15)
-    te   0.0  tc 35.0  K/C - -> p_opt  106.57 bar (eq. 15)
-    te   0.0  tc 40.0  K/C 0.1 -> p_opt   97.81 bar (eq. 13)
-    te -10.0  tc 40.0  K/C - -> p_opt  122.93 bar (eq. 15)
+    te   0.0  tc 40.0  K/C - -> p_opt  101.78 bar (eq. 15)
+    te   5.0  tc 40.0  K/C - -> p_opt  100.55 bar (eq. 15)
+    te   0.0  tc 35.0  K/C - -> p_opt   87.89 bar (eq. 15)
+    te   0.0  tc 40.0  K/C 0.1 -> p_opt   98.17 bar (eq. 13)
+    te -10.0  tc 40.0  K/C - -> p_opt  104.25 bar (eq. 15)
 
 Lecture : la pression optimale **croît** avec la température de sortie du
-refroidisseur de gaz (106,6 bar à 35 °C, 120,5 bar à 40 °C) et **décroît** quand
-le compresseur perd du rendement avec la pression (97,8 bar à K/C = 0,1, contre
-120,5 bar à K/C nul). **Ces valeurs sont fausses** : l'éq. (15) de l'article
-donne 2,778 × 40 − 9,34 = **101,78 bar** au premier point, pas 120,46.
+refroidisseur de gaz (87,9 bar à 35 °C, 101,8 bar à 40 °C) et **décroît** quand
+le compresseur perd du rendement avec la pression (98,2 bar à K/C = 0,1, contre
+101,8 bar à K/C nul). Le premier point se vérifie à la main : éq. (15) donne
+2,778 × 40 − 9,34 = **101,78 bar**.
+
+Paramètres à personnaliser
+--------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 48 30
+
+   * - Paramètre
+     - Effet
+     - Domaine publié
+   * - ``tc``
+     - premier levier : environ +2,8 bar par kelvin de sortie du refroidisseur
+       de gaz
+     - 30 à 60 °C
+   * - ``te``
+     - effet faible : −0,25 bar par kelvin à tc = 40 °C
+     - −10 à 20 °C
+   * - ``kc``
+     - à renseigner si le rendement isentropique du compresseur baisse avec la
+       pression ; abaisse la pression optimale
+     - 0 à 0,2 (au-delà : ``ValueError``)
+
+Variante exécutée : refroidisseur de gaz plus ou moins chaud
+------------------------------------------------------------
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Refrigeration.TranscriticalCO2 import pression_optimale
+
+    # variante : effet de la température de sortie du refroidisseur de gaz, à te = -5 °C,
+    # pour un compresseur dont le rendement est indépendant de la pression (K/C nul)
+    # ou qui en perd avec elle (K/C = 0,2)
+    print("tc (°C)   K/C nul   K/C 0,2")
+    for tc in (32, 36, 40, 44, 48):
+        p0 = pression_optimale(-5.0, tc)['p_opt_bar']
+        p2 = pression_optimale(-5.0, tc, 0.2)['p_opt_bar']
+        print(f"  {tc:3d}    {p0:7.2f}   {p2:7.2f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    tc (°C)   K/C nul   K/C 0,2
+       32      80.16     78.33
+       36      91.59     86.14
+       40     103.02     93.96
+       44     114.44    101.77
+       48     125.87    109.59
+
+Lecture : de 32 à 48 °C en sortie de refroidisseur de gaz, la pression optimale
+passe de 80 à 126 bar avec un compresseur à rendement constant, et de 78 à
+110 bar quand il perd du rendement avec la pression (K/C = 0,2). Au-delà de
+120 bar, la fonction ajoute un avertissement : le point sort du domaine simulé
+par les auteurs (71 à 120 bar).
 
 Pièges
 ------
@@ -84,15 +131,16 @@ Pièges
 
 .. _validation_co2_liao:
 
-Validation chiffrée : éq. (13) et (15) de Liao 2000 — échec
------------------------------------------------------------
+Validation chiffrée : éq. (13) et (15) de Liao 2000
+---------------------------------------------------
 
-**Résultat.** **Échec.** La fonction s'écarte de l'article de +18 à +44 %. La
-cause est une recopie de signes, pas une imprécision du modèle.
+**Résultat.** La fonction rend exactement les équations publiées aux cinq
+points testés, et retrouve la Fig. 10 (≈ 102 bar à te = 0 °C, tc = 40 °C).
 
 **Source** (relue sur l'image des pages) : S. M. Liao, T. S. Zhao, A. Jakobsen,
 *Applied Thermal Engineering* 20 (2000) 831-841, **éq. (13) p. 839** et **éq.
-(15) p. 840** ; **Fig. 10 p. 840** (≈ 102 bar lus à te = 0 °C, tc = 40 °C).
+(15) p. 840** ; **Fig. 10 p. 840**. Écart annoncé par les auteurs entre les
+corrélations et leurs simulations : moins de 1 %.
 
 .. code-block:: python
 
@@ -118,22 +166,21 @@ Sortie réelle :
 
 .. code-block:: text
 
-    te+0_tc40 : article 101.78 bar, bibliothèque 120.46 bar (+18.4 %)
-    te-5_tc35 : article  88.73 bar, bibliothèque 107.41 bar (+21.1 %)
-    te+10_tc40 : article  99.31 bar, bibliothèque 117.99 bar (+18.8 %)
-    te+0_tc40_KC0.1 : article  98.17 bar, bibliothèque  97.81 bar (-0.4 %)
-    te+10_tc40_KC0.0 : article  99.65 bar, bibliothèque 143.46 bar (+44.0 %)
+    te+0_tc40 : article 101.78 bar, bibliothèque 101.78 bar (+0.0 %)
+    te-5_tc35 : article  88.73 bar, bibliothèque  88.73 bar (+0.0 %)
+    te+10_tc40 : article  99.31 bar, bibliothèque  99.31 bar (+0.0 %)
+    te+0_tc40_KC0.1 : article  98.17 bar, bibliothèque  98.17 bar (+0.0 %)
+    te+10_tc40_KC0.0 : article  99.65 bar, bibliothèque  99.65 bar (+0.0 %)
 
-**Pourquoi.** L'article imprime « + (0,381 te − 9,34) » ; la bibliothèque code
-« + 0,381 te + 9,34 ». Dans l'éq. (13), les termes en te et K/C sont soustraits
-au lieu d'être ajoutés, et le second quotient est ajouté au lieu d'être
-soustrait. Le cas K/C = 0,1 à te = 0 tombe juste (−0,4 %) par compensation.
+**Historique.** Jusqu'au 09/12/2026, les signes des deux équations étaient mal
+recopiés dans la bibliothèque (+18 à +44 % sur la pression). Corrigé par la
+bibliothèque (04f563fa), sans option pour retrouver l'ancien calcul : c'était
+une erreur, pas un choix de modèle.
 
-**Consigne.** En attendant la correction, utiliser les fonctions ``eq15`` et
-``eq13`` ci-dessus. Contrôle de cohérence : à K/C = 0, l'éq. (13) doit retrouver
-l'éq. (15) à 1 % près (99,65 contre 99,31 bar à te = 10 °C).
+**Consigne.** Contrôle de cohérence : à K/C = 0, l'éq. (13) retrouve l'éq. (15)
+à mieux que 0,4 % (99,65 contre 99,31 bar à te = 10 °C).
 
-.. admonition:: Validation : Liao et al. 2000, éq. (13) p. 839 et (15) p. 840, relu — échec
+.. admonition:: Validation : Liao et al. 2000, éq. (13) p. 839 et (15) p. 840, relu
    :class: validation
 
    **Montage** : ``pression_optimale`` contre les équations recopiées de
@@ -148,13 +195,12 @@ l'éq. (15) à 1 % près (99,65 contre 99,31 bar à te = 10 °C).
         - Écart
       * - te+0_tc40
         - 101,78 bar
-        - 120.46
-        - +18,4 %
+        - 101.78
+        - 0
       * - te+10_tc40_KC0.0
         - 99,65 bar
-        - 143.46
-        - +44,0 %
+        - 99.65
+        - 0
 
-   **Conclusion.** Fonction non validée : erreur de recopie des signes,
-   signalée à la bibliothèque (BUGS_LIB, 2026-12-09). Détail :
-   :ref:`validation_co2_liao`.
+   **Conclusion.** Pression optimale validée sur les deux corrélations (détail :
+   :ref:`validation_co2_liao`). Le COP du cycle n'est pas calculé par ce module.
