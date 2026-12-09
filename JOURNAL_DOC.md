@@ -2396,3 +2396,10 @@ expliqués dans la page.
 - **Fait.** Chiasson 2016 Ex. 5.1 p. 150-151 et Kalogirou 2014 Ex. 4.2 p. 244-245 relus. Les deux tableaux existants n'avaient pas de code : script exécuté ajouté (Tf 50 h = 1,2006 °C pour 1,21 ; Qu 12 h 4 468,8 pour 4 460,8 ; jour 19 281,5 pour 19 273,4 kJ). Consigne `temperature_basis="inlet"`. Ancien encadré (Gicquel ch. 22, sans chiffre) retiré.
 - **Banc.** Cran 5. **Build.** 0 warning.
 - **Suivant.** `givrage` ; VB13 dans `collecteur_distributeur`.
+
+## 2026-12-09 (nuit, 53) — F8 chapitre 002 : givrage
+
+- **Unité.** `002-thermodynamic_cycles/givrage.rst`.
+- **Fait.** Sahin 1994 Fig. 3 p. 109 relue (points lus ± 0,1 mm, VA20 côté lib). Air + CroissanceDuGivre exécutés à 248/258/264 K : 3,46/2,39/1,70 mm à 60 min pour 3,41/1,88/1,09 lus (+1,5/+27/+56 %). Consigne : sans recalage, paroi vers −25 °C seulement. La trajectoire d'une heure est requalifiée en non-régression (colonne « Attendu » = sortie figée) ; ancien encadré (Hadid 2012, non rejoué) retiré, mention conservée dans la conclusion.
+- **Banc.** Cran 5. **Build.** 0 warning.
+- **Suivant.** `hydrogene_piles` ; VB13 dans `collecteur_distributeur`.

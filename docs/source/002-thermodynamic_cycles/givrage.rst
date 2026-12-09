@@ -278,18 +278,85 @@ Pour aller plus loin
   frigoporteur, corrélations de la thèse et pertes de charge.
 - :doc:`condenseur_evaporateur` — évaporateurs et batteries froides.
 
-.. admonition:: Validation : l'exemple publié
+.. _validation_givrage_sahin:
+
+Validation chiffrée : épaisseur de givre mesurée par Sahin (1994)
+-----------------------------------------------------------------
+
+**Résultat.** Validation **partielle** : à −25 °C de paroi, le modèle retrouve la
+mesure à 60 min (+1,5 %) ; il surestime de plus en plus quand la paroi se
+réchauffe, jusqu'à +58 % à −9 °C.
+
+**Source** (relue) : A. Z. Sahin, *Experimental Heat Transfer* 7 (1994) 101-119,
+**Fig. 3, p. 109** : hauteur de givre sur une plaque horizontale, air à 286 K,
+w = 0,0069 kg/kg, Re = 3 700, plaque à 248, 258 et 264 K. Les points sont **lus
+sur la figure** (± 0,1 mm), l'article ne les tabule pas.
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Frost.Air import Object as Air
+    from ThermodynamicCycles.Frost.CroissanceDuGivre import Object as Givre, integrer_avec_air
+
+    # Sahin (1994), Experimental Heat Transfer 7, Fig. 3 p. 109 : plaque 152 x 253 mm,
+    # air 286 K, w = 0,0069 kg/kg, Re = 3 700 (2,11 m/s). Hauteurs lues sur la figure (± 0,1 mm).
+    LU = {248.0: (3.41, 4.31), 258.0: (1.88, 2.61), 264.0: (1.09, 1.54)}
+    A = 0.152 * 0.253
+    for Tp, (lu60, lu100) in LU.items():
+        res = []
+        for minutes in (60, 100):
+            air = Air()
+            air.T_in, air.w_in, air.V, air.L, air.A_T, air.Ts = 286.0, 0.0069, 2.11, 0.152, A, 273.15
+            g = Givre()
+            g.Tp, g.A_T, g.t = Tp, A, 60.0          # paroi [K], surface [m²], pas [s]
+            integrer_avec_air(air, g, minutes * 60.0)
+            res.append(g.delta_f * 1e3)
+        print(f"Tp{Tp:.0f}K : 60 min {res[0]:.2f} mm (lu {lu60}), 100 min {res[1]:.2f} mm (lu {lu100})")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    Tp248K : 60 min 3.46 mm (lu 3.41), 100 min 4.69 mm (lu 4.31)
+    Tp258K : 60 min 2.39 mm (lu 1.88), 100 min 3.35 mm (lu 2.61)
+    Tp264K : 60 min 1.70 mm (lu 1.09), 100 min 2.43 mm (lu 1.54)
+
+**Consigne.** N'utiliser ``CroissanceDuGivre`` sans recalage que pour une paroi
+froide, vers −25 °C. Entre −15 et −9 °C, il surestime l'épaisseur de 27 à 58 % :
+le dégivrage calculé sera donc déclenché trop tôt.
+
+**Pourquoi.** Cause non établie : la bibliothèque mesure et déclare l'écart
+(VA20) sans l'attribuer à un terme du modèle.
+
+.. admonition:: Validation : Sahin 1994, Fig. 3 p. 109, relu
    :class: validation
 
-   **Hadid (2012), section 6 du chapitre 2 : modèle validé sur 60 essais de maquettes
-   M01-M04** (Briggs-Young recalée, ±8 % ; fonction de Lewis, ±15 % ; Vampola pour
-   la perte de charge), plus une **trajectoire de givrage figée** sur une heure.
+   **Source** : Sahin, *Experimental Heat Transfer* 7 (1994). **Montage** :
+   ``Air`` + ``CroissanceDuGivre`` sur la plaque de l'essai, 60 et 100 min.
 
-   Vérifié par ``test/ThermodynamicCycles/test_CroissanceDuGivre.py``.
+   .. list-table::
+      :header-rows: 1
 
-   Source : **M. Hadid, *Gazéification du GNL par cycle de Brayton associé à une
-   boucle caloportrice et une pompe à chaleur*, thèse de doctorat, MINES
-   ParisTech, 2012** (HAL `tel-01674498`), ch. 2 §6, éq. 2.90 à 2.92.
+      * - Grandeur
+        - Publié (lu, 60 min)
+        - Modèle
+        - Écart
+      * - Tp248K
+        - 3,41 mm
+        - 3.46
+        - +1,5 %
+      * - Tp258K
+        - 1,88 mm
+        - 2.39
+        - +27 %
+      * - Tp264K
+        - 1,09 mm
+        - 1.70
+        - +56 %
+
+   **Conclusion.** Validation partielle (détail : :ref:`validation_givrage_sahin`).
+   Juste à −25 °C, surestimation croissante au-dessus ; écart déclaré dans la
+   bibliothèque (VA20), non corrigé. La validation de la thèse Hadid (2012, 60
+   essais M01-M04) porte sur l'échangeur complet ; elle n'est pas rejouée ici.
 
 Une heure de givrage, quatre grandeurs
 ---------------------------------------
@@ -346,7 +413,8 @@ résistance qui fait **décroître** le flux et donc la vitesse de croissance av
 temps. Le procédé est auto-limitant, mais pas assez pour se stabiliser : il faut
 dégivrer.
 
-**Conclusion.** Le modèle de croissance du givre reproduit **quatre grandeurs** de
+**Conclusion.** Ce tableau est un **contrôle de non-régression** : la colonne
+« Attendu » est la sortie figée du modèle, pas une mesure. Le modèle reproduit **quatre grandeurs** de
 la trajectoire — épaisseur, masse volumique, masse déposée et température de
 surface — à mieux que **10⁻⁵ en relatif**. Le point important est que ce n'est pas
 un point isolé mais une **intégration sur 60 pas** : une erreur de 0,1 % par pas

@@ -388,9 +388,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/givrage.rst": {
-   "blocs": 3,
-   "empreinte": "2ff31a71873a5041",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 4,
+   "empreinte": "7061fba94684b972",
+   "mesure": "2026-12-09T08:23",
    "figures": [
     "../images/schema_givrage_couplage.svg",
     "../images/givrage_croissance.svg"
