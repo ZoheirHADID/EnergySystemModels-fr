@@ -2565,3 +2565,10 @@ expliqués dans la page.
 - **Recul rattrapé.** Le banc était tombé à 2 à cause de changements de la lib : la liste des grilles (224 grilles depuis 8747ca21) est remplacée par un résumé exécuté par domaine et TURPE ; le paragraphe « combinaisons non calculables après juillet 2025 » était faux (TURPE 7 couvre tout) et a été réécrit ; `get_dataframes()` rend 9 tableaux.
 - **Banc.** 2 → 5. **Build.** 0 warning.
 - **Suivant.** Reprise de la loop : `registre_iris`, `ventilateur`.
+
+## 2026-12-09 (après-midi, 76) — TURPE : la comparaison de puissance souscrite dans `df`
+
+- **Unité.** `010-achat-energie/contrat_electricite.rst`, sous-section `turpe_hausse_ps_contrat`.
+- **Fait.** Demande de Zoheir transmise à la loop lib (sprint/demande-loop-doc-fr-turpe-df-simulation-ps-2026-12-09.md), livrée en 3adacb90 (PyPI 202612090009). Bloc exécuté : section « Simulation PS » de `df` (+500 kW : Δ TURPE période 1 359,33 €, Δ soutirage fixe annuel 16 005 €/an, Δ TURPE + CTA annuel 19 514,90 €/an, Δ 0 €/MWh par poste) ; table de lecture des lignes ; phrase « df reste celui du contrat actuel » corrigée ; tableau des sorties complété.
+- **Banc.** 5 → 5 (12 blocs). **Build.** 0 warning.
+- **Suivant.** `registre_iris` (validation Pithoud p. 18 à exécuter dans la page), `ventilateur`.
