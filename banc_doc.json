@@ -830,8 +830,8 @@
   },
   "docs/source/003-batiment/buildingrc.rst": {
    "blocs": 8,
-   "empreinte": "d2f8f6e2dde0539e",
-   "mesure": "2026-12-08T14:07",
+   "empreinte": "1ae9c31053da52ef",
+   "mesure": "2026-12-09T23:15",
    "figures": [
     "../images/schema_buildingrc_rc.svg"
    ],

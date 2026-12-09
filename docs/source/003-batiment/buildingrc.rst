@@ -939,9 +939,56 @@ besoin est affine en chacune de ces entrées, sans couplage caché.**
    :doc:`../008-meteo/index` — ``Building.meteo.TemperatureExterieure``, l'année
    horaire synthétique qui fournit ``T_ext`` au pas horaire.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : BESTEST (Judkoff & Neymark 1995), cas 600 à 920
    :class: validation
 
-   **Modèle RC (résistance-capacité) de bâtiment** : la constante de temps et la réponse à un échelon sont comparées à la solution analytique du modèle à une capacité.
+   **Source** : R. Judkoff et J. Neymark, *IEA BESTEST*, NREL/TP-472-6231
+   (1995), partie III p. 3-2 à 3-4 : fourchette des résultats de huit
+   logiciels de référence. ⚠️ Le rapport n'est pas dans la bibliothèque : les
+   fourchettes ci-dessous sont celles transcrites par la bibliothèque dans
+   ``test/Building/test_buildingrc_litterature.py``, non relues par la doc.
+   **Montage** : ``test/Building/validation_bestest.py`` de la bibliothèque
+   (bâtiment léger 600/620, lourd 900/920, météo DRYCOLD de Denver), rejoué
+   le 09/12/2026 sur la version 52a74ab0.
 
-   Source : **Modèle RC à 1 ou 2 nœuds** (cf. docstring de ``Building.BuildingRC``) ; solution analytique de la réponse à un échelon.
+   .. list-table::
+      :header-rows: 1
+
+      * - Cas
+        - Chauffage (MWh)
+        - Froid (MWh)
+        - Pointe chaud (kW)
+        - Pointe froid (kW)
+      * - 600 léger
+        - 4,624 (4,296-5,709)
+        - 6,903 (6,137-7,964)
+        - 3,828 (3,437-4,354)
+        - 6,384 (5,965-6,812)
+      * - 620 léger, vitrage E/O
+        - 4,850 (4,613-5,944)
+        - 4,315 (3,417-5,004)
+        - 3,835 (3,591-4,379)
+        - 3,939 (3,634-5,096)
+      * - 900 lourd
+        - 1,388 (1,170-2,041)
+        - 2,800 (2,132-3,415)
+        - 3,373 (2,850-3,797)
+        - 3,477 (2,888-3,567)
+      * - 920 lourd, vitrage E/O
+        - 3,442 (3,313-4,300)
+        - 2,720 (1,840-3,092)
+        - 3,601 (3,308-4,061)
+        - 2,968 (2,385-3,505)
+
+   **Ce que disent les chiffres.** Les 16 besoins et pointes sont dans la
+   fourchette des huit logiciels. Écarts documentés par la bibliothèque : la
+   différence de chauffage 920 − 900 est 0,016 MWh sous la fourchette, et la
+   température moyenne en évolution libre (600FF, 900FF) la dépasse
+   d'environ 0,2 K.
+
+   **Conclusion.** Validé contre BESTEST pour l'enveloppe orientée (parois,
+   fenêtres, soleil). Non couverts : brise-soleil (610, 630…), réduit et
+   ventilation de nuit (640, 650…). Autres confrontations de la
+   bibliothèque, non rejouées ici : Wang & Xu 2006 (flux d'un mur à 1,85 %
+   des CTF) et Vivian et al. 2017 (froid sous-estimé de 50 à 60 % à Vienne
+   et Helsinki, écart non résolu).

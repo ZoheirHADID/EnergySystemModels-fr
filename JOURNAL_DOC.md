@@ -2712,3 +2712,10 @@ expliqués dans la page.
 - **Fait.** L'ancien encadré décrivait un modèle qui n'existe pas : « Kv × Q² » et une perte additionnelle d'encrassement. Le modèle extrapole le point nominal par (Q/Q_nom)^n et n'a pas de modèle d'encrassement. Nouvel encadré : « aucun cas publié », avec un contrôle de la loi sur les deux exemples exécutés (96 et 192 Pa), présenté comme un contrôle de cohérence et non comme une validation.
 - **Banc.** 5 → 5. **Build.** 0 warning.
 - **Suivant.** F8 : `003-batiment/buildingrc` (déjà validé BESTEST : mettre l'encadré au format), puis 007-ipmvp.
+
+## 2026-12-09 (nuit, 97) — BuildingRC : encadré BESTEST (F8)
+
+- **Unité.** `003-batiment/buildingrc.rst`.
+- **Fait.** L'ancien encadré annonçait une comparaison à une « solution analytique » sans aucun chiffre. J'ai rejoué le BESTEST de la bibliothèque (`validation_bestest.py`, météo DRYCOLD, lib 52a74ab0), cas 600, 620, 900 et 920 : les 16 besoins et pointes sont dans la fourchette des huit logiciels. Le nouvel encadré donne ces 16 valeurs avec leurs fourchettes. Il dit aussi que le rapport NREL/TP-472-6231 n'est pas dans la bibliothèque : les fourchettes sont celles transcrites par le test de la lib, et la doc ne les a pas relues. Il cite enfin les écarts documentés (920 − 900, évolution libre) et les confrontations non rejouées (Wang & Xu, Vivian).
+- **Banc.** 5 → 5. **Build.** 0 warning.
+- **Suivant.** F8 : 007-ipmvp (3 pages). À proposer à Zoheir : verser le rapport BESTEST dans la bibliothèque, pour relire les fourchettes.
