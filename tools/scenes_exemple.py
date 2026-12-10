@@ -647,6 +647,25 @@ def obs_appoint(m):
             "multi-signaux. Modèle : :doc:`../010-achat-energie/appoint_electrique_spot`.")
 
 
+def obs_prix_spot(m):
+    p, d = "Prix spot France 2026 prevu", "Appoint electrique : dispatch"
+    eco, ps = m.v(d, "Économie d'énergie (€)"), m.v(d, "Surcoût de PS (€)")
+    return (f"Le nœud de prévision construit les prix de 2026, heure par heure, en rejouant la "
+            f"météo de 2025 avec un prix moyen donné pour chaque mois : moyenne "
+            f"**{fr(m.v(p, 'Prix moyen (€/MWh)'))} €/MWh**, de {fr(m.v(p, 'Prix minimal (€/MWh)'))} "
+            f"à {fr(m.v(p, 'Prix maximal (€/MWh)'))} €/MWh, {fr(m.v(p, 'Heures à prix négatif'), 0)} heures "
+            f"à prix négatif. Le dispatch prend ces prix à la place de la colonne du fichier "
+            f"(« {m.s(d, 'Prix spot retenu')} ») : la chaudière électrique prend "
+            f"**{fr(m.v(d, 'Part électrique (%)'))} %** de la chaleur, soit "
+            f"{fr(m.v(d, 'MWh basculés'), 0)} MWh. Économie d'énergie {fr(eco, 0)} €, surcoût de "
+            f"puissance souscrite {fr(ps, 0)} € : **gain net {fr(m.v(d, 'Gain net (€/an)'), 0)} € par an**, "
+            "sans réserve aFRR. L'afficheur montre le prix de l'heure courante de la scène, "
+            f"{fr(m.v('Prix a 12 h', 'Valeur'), 2)} €/MWh le {m.s(p, 'Heure publiée')}. Ce gain est "
+            "probablement sous-estimé : la prévision annuelle compte trop peu d'heures très bon "
+            "marché, voir :ref:`prix_spot_fiabilite`. Modèles : "
+            ":doc:`../010-achat-energie/prix_spot_prevision` et "
+            ":doc:`../010-achat-energie/appoint_electrique_spot`.")
+
 def obs_pi_adaptatif(m):
     pi, v3 = "PI adaptatif départ", "Vanne 3 voies mélangeuse"
     return (f"Le calcul stationnaire montre l'état de départ de la régulation : le PI adaptatif "
@@ -979,6 +998,9 @@ SCENES: dict[str, tuple[str, callable]] = {
     "4 - Composants et utilites/Appoint electrique d'une chaufferie gaz - spot et aFRR.json": (
         "Une chaudière électrique de 1 MW en appoint d'une chaufferie gaz, pilotée sur une année de prix spot et de charge thermique synthétiques, avec participation à la réserve aFRR de RTE ; un afficheur multi-signaux résume le bilan.",
         obs_appoint),
+    "4 - Composants et utilites/Prix spot France prevu - appoint electrique d'une chaufferie gaz.json": (
+        "La même chaufferie gaz avec appoint électrique de 1 MW, mais le prix spot vient du nœud « Prix spot France (prévision) » (op 717) au lieu du fichier : prix de 2026 prévus heure par heure, transmis au dispatch par une liaison de signal. Un afficheur montre le prix de l'heure courante.",
+        obs_prix_spot),
     '4 - Composants et utilites/Depart chauffage - PI adaptatif.json': (
         'Un départ de chauffage régulé par vanne 3 voies mélangeuse : primaire à 40 °C, retour à 25 °C, un tuyau de transport de 20 m et un régulateur PI adaptatif qui estime le gain du procédé.',
         obs_pi_adaptatif),

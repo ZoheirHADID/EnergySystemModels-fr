@@ -5,13 +5,13 @@ Scènes d'exemple
 
 .. Page GÉNÉRÉE par tools/scenes_exemple.py — ne pas éditer à la main.
 
-La bibliothèque livre **117 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
+La bibliothèque livre **118 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
 des cycles, des machines frigorifiques, des réseaux hydrauliques et des chaînes
 de composants. Elles sont installées avec ``pip install energysystemmodels`` et
 se trouvent dans le menu **File > Exemples**, rangées en quatre dossiers. Chaque
 scène a **sa page** ci-dessous.
 
-**59 scènes sur 117 rejouent un exemple publié** (article, ouvrage ou norme) : leur
+**59 scènes sur 118 rejouent un exemple publié** (article, ouvrage ou norme) : leur
 page compare les valeurs publiées à celles que la scène affiche, avec l'écart.
 Les autres sont des scènes de démonstration, **sans validation par un cas
 publié** ; leur page le dit.
@@ -300,7 +300,7 @@ Hydraulique
 Composants et utilités
 ----------------------
 
-54 scènes, dont **38** validées par un exemple publié.
+55 scènes, dont **38** validées par un exemple publié.
 
 .. list-table::
    :header-rows: 1
@@ -378,6 +378,8 @@ Composants et utilités
      - aucune (scène de démonstration)
    * - :doc:`scenes/pouvoir_calorifique_du_gaz_naturel_dewerdt_1984_ti_a_1755`
      - tableau 2 p. 3, exemple p. 6, tableau 1 p. 3 — 3/3 grandeurs retrouvées
+   * - :doc:`scenes/prix_spot_france_prevu_appoint_electrique_d_une_chaufferie_gaz`
+     - aucune (scène de démonstration)
    * - :doc:`scenes/purgeur_vapeur_defaillant_ouvert_taplin_2014_tab_14_1`
      - ch. 14, Tableau 14.1 p. 265 — 5/5 grandeurs retrouvées
    * - :doc:`scenes/reacteur_de_gibbs_white_johnson_dantzig_1958`
@@ -455,6 +457,7 @@ Composants et utilités
    scenes/papillon_rectangulaire_idelchik_diagramme_9_18
    scenes/paroi_composite_en_reseau_thermique
    scenes/pouvoir_calorifique_du_gaz_naturel_dewerdt_1984_ti_a_1755
+   scenes/prix_spot_france_prevu_appoint_electrique_d_une_chaufferie_gaz
    scenes/purgeur_vapeur_defaillant_ouvert_taplin_2014_tab_14_1
    scenes/reacteur_de_gibbs_white_johnson_dantzig_1958
    scenes/rechauffeur_a_paroi_chaude_vdi_g2_table_2

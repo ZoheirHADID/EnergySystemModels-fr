@@ -45,7 +45,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Température (°C) = 80.0 °C ; Pression (bar) = 3.000 bar ; Débit (kg/h) = 39600.000 kg/h
    * - Appoint electrique : dispatch
      - Appoint électrique : dispatch (France)
-     - Gaz marginal retenu (€/MWh PCS) = 63.37 (champ saisi) ; PS souscrite pour l'appoint = à partir de HPH ; Spot d'équilibre moyen (€/MWh) = 41.46
+     - Gaz marginal retenu (€/MWh PCS) = 63.37 (champ saisi) ; Prix spot retenu = colonne du fichier ; PS souscrite pour l'appoint = à partir de HPH
    * - Resultats
      - Afficheur multi-signaux
      - Gain net : 157076 EUR/an ; PS souscrite : à partir de HPH ; Part electrique : 28.9 % ; Economie energie : 103272 EUR ; Revenus aFRR : 86104 EUR ; Surcout PS : 32300 EUR ; Valeurs = 157076 ; à partir de HPH ; 28.9 ; 103272 ; 86104 ; 32300 ; Source = Appoint électrique : dispatch (France)

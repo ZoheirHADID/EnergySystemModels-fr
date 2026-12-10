@@ -333,6 +333,24 @@ Au-delà de quelques pour cent, ne gardez pas le résultat.
    **Conclusion.** La prévision du lendemain est au niveau de la littérature. La prévision
    annuelle donne la forme des prix ; elle sous-estime le gain d'un équipement flexible.
 
+Dans l'IHM : le nœud « Prix spot France (prévision) »
+-----------------------------------------------------
+
+Le nœud 717 fait le même calcul sans code. Choisissez l'horizon :
+
+* **Année heure par heure (hors ligne)** : champs ``Année : …``, mêmes réglages que
+  ``AnnualHourlyPrice``. Les prix moyens se saisissent par mois, séparés par « ; ».
+* **Demain par LEAR** : champ ``Demain : jour à prévoir`` (vide = demain). Le calcul tourne
+  en tâche de fond.
+
+Le nœud publie deux signaux : la série horaire complète et le prix de l'heure courante de
+la scène. Relié au nœud « Appoint électrique : dispatch (France) », il remplace la colonne
+de prix du fichier.
+
+Scène livrée : :doc:`../interface/scenes/prix_spot_france_prevu_appoint_electrique_d_une_chaufferie_gaz`. Avec les prix mensuels de 2025 et la
+météo de 2025, l'appoint rapporte nettement moins que dans la scène aux prix synthétiques.
+Ce gain est sans doute sous-estimé, pour la raison donnée plus haut.
+
 Voir aussi
 ----------
 

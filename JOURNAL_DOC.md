@@ -3506,3 +3506,11 @@ expliqués dans la page.
 - **Contrôle.** Koechlin 2025 table 7 p. 25 relue : +2,0 % (rejeu complet de la bibliothèque, non refait). Mesuré ici sur 30 jours de 2026 : six heures payées 37,3 EUR/MWh, 39,2 en recopiant un jour passé, 34,8 au mieux. Prévision annuelle : gain d'un équipement flexible sous-estimé, dit dans la page.
 - **Banc.** 149 personnalisables, 152 sans exemple, 301 pages, aucun recul. **Build.** 0 warning.
 - **Suivant.** Champs de `Building` (`Fenetre`, `vitrage`, `RadiateurEauChaude.puissance_a`) ; nœud du prix spot après VB74 ; reprise après VB60 (pompe).
+
+## 2026-12-10 (soir, 193) — Scène du nœud 717, prix spot prévu
+
+- **Unité.** Nœud 717 « Prix spot France (prévision) » (VB74, livré le jour même) et sa scène livrée.
+- **Fait.** Fiche de la scène générée par `tools/scenes_exemple.py` (description et observation lues dans la mesure) ; section « Dans l'IHM » de `prix_spot_prevision`, renvoi vers la scène.
+- **Mesuré.** Scène ouverte comme l'IHM : point fixe constaté. Prix 2026 moyen 61,1 EUR/MWh, 309 h négatives ; appoint 21,7 % de la chaleur, gain net 41 316 EUR/an, contre 157 076 dans la scène aux prix synthétiques (avec aFRR). Gain dit probablement sous-estimé (VB78).
+- **Banc.** 149 personnalisables, 153 sans exemple, 302 pages, aucun recul. **Build.** 0 warning.
+- **Suivant.** Champs de `Building` (`Fenetre`, `vitrage`, `RadiateurEauChaude.puissance_a`) ; reprise après VB78 (monotone du prix spot) et VB79 (FanPower).

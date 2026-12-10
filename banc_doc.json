@@ -2062,7 +2062,7 @@
   "docs/source/010-achat-energie/prix_spot_prevision.rst": {
    "blocs": 6,
    "empreinte": "b0a407c7455d2936",
-   "mesure": "2026-12-10T20:37",
+   "mesure": "2026-12-10T21:07",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -3673,6 +3673,21 @@
    "mesure": "2026-12-08T14:07",
    "figures": [
     "../../images/scene_pouvoir_calorifique_du_gaz_naturel_dewerdt_1984_ti_a_1755.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/prix_spot_france_prevu_appoint_electrique_d_une_chaufferie_gaz.rst": {
+   "blocs": 0,
+   "empreinte": "b13085708cdfa9ba",
+   "mesure": "2026-12-10T21:08",
+   "figures": [
+    "../../images/scene_prix_spot_france_prevu_appoint_electrique_d_une_chaufferie_gaz.svg"
    ],
    "blocage": null,
    "motif": "page de prose ou d'index",
