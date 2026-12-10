@@ -3458,3 +3458,11 @@ expliqués dans la page.
 - **Fait.** Contournement retiré ; section `pac_haute_temperature_fluide` : huit fluides comparés à 60 / 130 °C (COP, chaleur par m³, surchauffe), source à 80 °C, refus au-dessus du point critique.
 - **Contrôle.** Arpagaus 2018, table 9 p. 26 : quatre fluides à 0,2 % près, trois à 2,2 % près au plus, R1234ze(Z) à −3,9 % en COP et −7,1 % en volume (non expliqué avec certitude). Surchauffe calculée, pas recopiée.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Lame d'air en cavité (`CompositeWall`) ; reprise après VB60 (pompe).
+
+## 2026-12-10 (soir, 187) — Lames d'air : face réfléchissante et sens de la chaleur
+
+- **Unité.** `HeatTransfer.CompositeWall`, `lame_air='cavite'` (absent du guide) ; page `composite_wall_heat_transfer`.
+- **Fait.** Section `paroi_lame_air` : table contre calcul, face réfléchissante, mur / plafond / plancher, refus du vitrage de 16 mm, saisie d'une résistance de table.
+- **Contrôle.** ASHRAE Fundamentals 2021 ch. 26 table 3 : −1 à +6 % avec des faces courantes, +1 à +20 % avec une face réfléchissante (modèle trop optimiste, dit dans la page). Çengel ex. 9-4 : +2,2 %.
+- **Défaut.** Domaine trop étroit et écart sur lame réfléchissante : BUGS_LIB et demande `lames-air-ashrae`.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Reprise après VB60 (pompe) ; sinon `Filter`, `FanPower.cout_annuel`, `Balancing`.

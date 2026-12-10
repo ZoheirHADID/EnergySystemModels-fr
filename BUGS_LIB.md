@@ -1841,3 +1841,12 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Traitement dans le guide.** `contrat_gaz`, section 4.6.
 - **Demande.** `sprint/demande-loop-doc-fr-taxes-gaz-2026-12-10.md`.
 - **Statut.** ouvert.
+
+## `HeatTransfer.CompositeWall`, `lame_air='cavite'` — vitrages courants refusés, lame réfléchissante trop isolante (2026-12-10)
+
+- **Constat 1.** À la verticale, les lames de 12 à 30 mm (double vitrage courant) et les murs de plus de 40 épaisseurs de haut sont refusés : aucune corrélation entre Ra·Pr/(0,2+Pr) = 1e3 et Ra = 1e4, ni au-delà de H/L = 40.
+- **Constat 2.** Contre ASHRAE Fundamentals 2021 ch. 26 table 3 (essais Robinson 1954) : −2 à +9 % avec des faces courantes jusqu'à 1,5 m de haut, mais jusqu'à +20 % à 40 mm et +34 % à 90 mm (flux descendant) avec une face réfléchissante.
+- **Constat 3.** La table par défaut, dite non sourcée, a une source détenue équivalente : cette même table 3.
+- **Traitement dans le guide.** `composite_wall_heat_transfer`, section `paroi_lame_air` : écarts dits, saisie de la valeur de table.
+- **Demande.** `sprint/demande-loop-doc-fr-lames-air-ashrae-2026-12-10.md`.
+- **Statut.** ouvert.

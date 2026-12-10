@@ -88,6 +88,8 @@ Paramètres possibles
 - 9-11 mm : R = 0.14 m²·K/W
 - >11 mm : R = 0.16 m²·K/W
 
+Ces valeurs ne dépendent ni du sens de la chaleur ni d'une face réfléchissante : voir :ref:`paroi_lame_air`.
+
 Paramètres à personnaliser
 --------------------------
 
@@ -259,6 +261,183 @@ Pièges d'usage
   (:ref:`exemple <paroi_inertie>`). Elle ne modifie pas la paroi.
 - **Ordre des couches.** La première couche ajoutée touche le milieu à ``Te``,
   la dernière celui à ``Ti``.
+
+.. _paroi_lame_air:
+
+Lame d'air : face réfléchissante et sens de la chaleur
+------------------------------------------------------
+
+**À quoi ça sert.** Chiffrer un isolant mince réfléchissant, ou une lame d'air en plafond ou en plancher.
+``lame_air="cavite"`` calcule la convection et le rayonnement dans la lame, au lieu de lire la table.
+
+.. code-block:: python
+
+   from HeatTransfer import CompositeWall
+
+   def paroi(lame_mm, emissivites, orientation="verticale", hauteur=1.5, lame_air="cavite"):
+       """Parpaing, lame d'air, plaque de plâtre. 20 °C dedans, 0 °C dehors, 1 m²."""
+       p = CompositeWall.Object(he=25, hi=7.7, Ti=20, Te=0, A=1)
+       p.add_layer(0.20, conductivity=1.0)
+       p.add_layer(lame_mm / 1000, material="Air", lame_air=lame_air, hauteur=hauteur,
+                   emissivites=emissivites, orientation=orientation)
+       p.add_layer(0.013, conductivity=0.25)
+       p.calculate()
+       return p
+
+   table = paroi(40, None, lame_air="table")
+   print(f"table par défaut           : R lame {table.layers[1]['resistance']:.2f} m2K/W, perte {table.Q:.1f} W/m2")
+   for nom, emissivites in (("faces courantes (0,9 / 0,9)", (0.9, 0.9)), ("une face réfléchissante (0,05)", (0.9, 0.05))):
+       p = paroi(40, emissivites)
+       c = p.layers[1]
+       print(f"{nom:31s}: R lame {c['resistance']:.2f} m2K/W, perte {p.Q:.1f} W/m2, "
+             f"convection {c['h_conv']:.2f} + rayonnement {c['h_ray']:.2f} W/m2K")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   table par défaut           : R lame 0.16 m2K/W, perte 34.4 W/m2
+   faces courantes (0,9 / 0,9)    : R lame 0.18 m2K/W, perte 33.2 W/m2, convection 1.30 + rayonnement 4.26 W/m2K
+   une face réfléchissante (0,05) : R lame 0.56 m2K/W, perte 20.4 W/m2, convection 1.53 + rayonnement 0.26 W/m2K
+
+Avec des faces courantes, les trois quarts de la chaleur passent par rayonnement. Une face
+réfléchissante le supprime presque : la lame résiste trois fois plus. Elle vaut alors environ 2 cm d'isolant,
+pas davantage.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 24 76
+
+   * - Réglage
+     - Valeur à saisir
+   * - ``emissivites``
+     - Émissivité des deux faces : 0,9 pour un matériau courant, 0,05 pour de l'aluminium propre.
+       ``None`` : rayonnement **non compté**
+   * - ``orientation``
+     - ``verticale``, ``horizontale_flux_montant`` (plafond en hiver), ``horizontale_flux_descendant`` (plancher en hiver)
+   * - ``hauteur``
+     - Hauteur de la lame, en m. Obligatoire à la verticale
+
+.. code-block:: python
+
+   # variante : la même lame de 40 mm avec une face réfléchissante, selon le sens de la chaleur
+   for nom, sens in (("mur", "verticale"), ("plafond, chaleur vers le haut", "horizontale_flux_montant"),
+                     ("plancher, chaleur vers le bas", "horizontale_flux_descendant")):
+       p = paroi(40, (0.9, 0.05), orientation=sens)
+       print(f"{nom:30s}: R lame {p.layers[1]['resistance']:.2f} m2K/W, calcul {p.statut_cavites}")
+
+   # cas refusés : vitrage courant de 16 mm, puis hauteur oubliée
+   def vitrage(lame_mm, emissivites, hauteur=1.2):
+       v = CompositeWall.Object(he=25, hi=7.7, Ti=20, Te=0, A=1)
+       v.add_layer(0.004, conductivity=1.0)
+       v.add_layer(lame_mm / 1000, material="Air", lame_air="cavite", hauteur=hauteur, emissivites=emissivites)
+       v.add_layer(0.004, conductivity=1.0)
+       v.calculate()
+       return v
+
+   for essai in (lambda: vitrage(16, (0.84, 0.84)), lambda: vitrage(6, (0.84, 0.84), hauteur=None)):
+       try:
+           essai()
+       except ValueError as refus:
+           print("refusé :", refus)
+
+   # pour ces cas : résistance lue dans une table, saisie comme une couche d'épaisseur e et de conductivité e / R
+   R_table = 0.17                                                     # ASHRAE 2021, vertical, 20 mm, émissivité 0,82
+   v = CompositeWall.Object(he=25, hi=7.7, Ti=20, Te=0, A=1)
+   for e, lam in ((0.004, 1.0), (0.020, 0.020 / R_table), (0.004, 1.0)):
+       v.add_layer(e, conductivity=lam)
+   v.calculate()
+   print(f"double vitrage 4/20/4, lame d'après la table : U {1 / v.R_total:.2f} W/m2K")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   mur                           : R lame 0.56 m2K/W, calcul converged
+   plafond, chaleur vers le haut : R lame 0.38 m2K/W, calcul converged
+   plancher, chaleur vers le bas : R lame 1.13 m2K/W, calcul converged
+   refusé : lame d'air verticale : H/L = 75.0 > 40 et Ra·Pr/(0,2+Pr) = 4.17e+03 > 1e3, hors des éq. 9-52 à 9-55 (ElSherbiny et al. 1982, non détenu, couvrirait ce cas).
+   refusé : lame d'air verticale en cavité : 'hauteur' requise (rapport d'aspect H/L des corrélations).
+   double vitrage 4/20/4, lame d'après la table : U 2.87 W/m2K
+
+* **Le sens compte** : la même lame résiste trois fois plus en plancher qu'en plafond.
+* **Vitrages courants refusés.** À la verticale, une lame de 12 à 30 mm est presque toujours hors du domaine des formules.
+  Au-delà, la hauteur ne doit pas dépasser 40 fois l'épaisseur. Prenez alors la résistance dans une
+  table, comme ci-dessus.
+* **La poussière et l'oxydation** font remonter l'émissivité. Ne retenez 0,05 que si la face reste propre.
+* **Lame ventilée** : non traitée. L'air extérieur qui y circule annule l'essentiel du gain.
+
+Contrôle sur des résistances mesurées
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+   from HeatTransfer.CompositeWall import h_lame_air_cavite
+
+   # ASHRAE Fundamentals 2021, ch. 26, table 3 : lame de 40 mm, 10 °C de moyenne ; R pour 0,82 puis 0,05 d'émissivité équivalente
+   TABLE = {("verticale", 5.6): (0.18, 0.62), ("verticale", 16.7): (0.16, 0.43),
+            ("horizontale_flux_montant", 5.6): (0.16, 0.42), ("horizontale_flux_montant", 16.7): (0.14, 0.32),
+            ("horizontale_flux_descendant", 5.6): (0.20, 1.04), ("horizontale_flux_descendant", 16.7): (0.20, 0.99)}
+   for (sens, ecart), publies in TABLE.items():
+       texte = f"{sens:28s} {ecart:4.1f} K :"
+       for faces, publie in zip(((0.9, 0.9), (0.9, 0.05)), publies):
+           h = h_lame_air_cavite(0.040, 10 + ecart / 2, 10 - ecart / 2, hauteur=1.5, emissivites=faces, orientation=sens)[0]
+           texte += f"  {publie:.2f} / {1 / h:.2f} ({100 * (1 / h / publie - 1):+3.0f} %)"
+       print(texte)
+
+   # Çengel et Ghajar 2015, exemple 9-4 : vitrage 0,8 x 2 m, lame de 20 mm, faces à 12 et 2 °C, sans rayonnement
+   h = h_lame_air_cavite(0.020, 12, 2, hauteur=0.8)[0]
+   print(f"exemple 9-4 : 27.1 / {h * 1.6 * 10:.1f} W")
+
+Sortie réelle (publié / modèle, faces courantes puis une face réfléchissante) :
+
+.. code-block:: text
+
+   verticale                     5.6 K :  0.18 / 0.18 ( +1 %)  0.62 / 0.65 ( +5 %)
+   verticale                    16.7 K :  0.16 / 0.17 ( +6 %)  0.43 / 0.52 (+20 %)
+   horizontale_flux_montant      5.6 K :  0.16 / 0.16 ( -1 %)  0.42 / 0.42 ( +1 %)
+   horizontale_flux_montant     16.7 K :  0.14 / 0.15 ( +4 %)  0.32 / 0.34 ( +7 %)
+   horizontale_flux_descendant   5.6 K :  0.20 / 0.21 ( +3 %)  1.04 / 1.13 ( +9 %)
+   horizontale_flux_descendant  16.7 K :  0.20 / 0.21 ( +3 %)  0.99 / 1.13 (+14 %)
+   exemple 9-4 : 27.1 / 27.7 W
+
+.. admonition:: Validation : lames d'air, ASHRAE Fundamentals 2021 et Çengel et Ghajar 2015
+   :class: validation
+
+   **Sources.** *ASHRAE Handbook, Fundamentals* (SI) 2021, ch. 26, table 3, p. 26.14-26.15, établie sur les essais de
+   Robinson et al. (1954). Çengel et Ghajar, *Heat and Mass Transfer*, 2015, exemple 9-4, p. 557-558.
+
+   **Montage.** Lame de 40 mm à 10 °C de moyenne, 1,5 m de haut (hauteur supposée : la table n'en donne pas).
+
+   .. list-table::
+      :header-rows: 1
+
+      * - Cas
+        - Attendu (m²K/W)
+        - Modèle
+        - Écart
+      * - Faces courantes, six cas
+        - 0,14 à 0,20
+        - 0,15 à 0,21
+        - −1 à +6 %
+      * - Face réfléchissante, écart de 5,6 K
+        - 0,42 à 1,04
+        - 0,42 à 1,13
+        - +1 à +9 %
+      * - Face réfléchissante, écart de 16,7 K
+        - 0,32 à 0,99
+        - 0,34 à 1,13
+        - +7 à +20 %
+      * - Exemple 9-4
+        - 27,1 W
+        - 27,7 W
+        - +2,2 %
+
+   **Ce que disent les chiffres.** Avec une face réfléchissante, la convection décide seule et le modèle la
+   sous-estime : il **surestime l'isolation**, jusqu'à 20 % ici et davantage pour une lame de 90 mm.
+
+   **Conclusion.** Bon pour des faces courantes. Pour un isolant réfléchissant, retenez la valeur de la
+   table ASHRAE quand elle existe. Lames ventilées et inclinées non contrôlées.
 
 .. _paroi_inertie:
 
