@@ -3419,3 +3419,11 @@ expliqués dans la page.
 - **Fait.** Contournements retirés de trois exemples (coupure des callbacks, `Outlet.P` remis à vide), pièges périmés retirés, hauteur avec pertes thermiques rejouée, refus du retard de transport montré, règle de l'objet neuf réduite à `Pump`.
 - **Contrôle.** 20 tests de la bibliothèque rejoués, tous passés ; nos cas de reproduction sont justes. Table 5 d'ASHRAE Refrigeration 2018 inchangée (17 cases sur 20).
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** `EnergyBill` (options absentes) ; reprises après VB66 et VB60.
+
+## 2026-12-10 (après-midi, 182) — EnergyBill : facture HTA complète, réactif
+
+- **Unité.** `Facture.EnergyBill`, famille TURPE (prix de fourniture, abonnement, cadre, accise réduite, changement de puissance, TVA absents du guide) ; pages `guide_audit_facture` et `contrat_electricite`.
+- **Fait.** Facture de janvier 2026 complète, valeur du MWh économisé par plage, réactif ajouté à la main, variantes et refus.
+- **Source.** Réactif et ordre des puissances : CRE 2025-78, p. 127, 150 et 165. Prix de fourniture inventés : pas de validation du total.
+- **Défauts.** Saisies ignorées sans message, CER non calculée, puissances décroissantes acceptées : BUGS_LIB et demande à la bibliothèque.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Options gaz et Sonalgaz d'`EnergyBill` ; `HybridHeatDispatch` ; reprises après VB66 et VB60.

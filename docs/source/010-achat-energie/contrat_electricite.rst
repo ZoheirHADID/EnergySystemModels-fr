@@ -65,6 +65,7 @@ La formule générale du TURPE est donc :
    Le calculateur ``TurpeCalculator`` chiffre CG, CC, CS (part fixe et part
    variable), CMDPS et CACS. **CR, CER et CI sont fixés à zéro** dans le code :
    une facture qui en porte ne sera pas reproduite sur ces lignes.
+   Pour ajouter le réactif (CER) : :ref:`facture_hta_complete`.
 
 Grilles livrées avec la bibliothèque
 ------------------------------------

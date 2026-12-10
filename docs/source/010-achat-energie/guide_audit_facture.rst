@@ -840,6 +840,127 @@ Sortie réelle :
 * **TVA de l'électricité française** : elle n'est calculée que si vous donnez
   ``vat_rate``. Sinon ``vat`` et ``total_bill`` valent ``None``.
 
+.. _facture_hta_complete:
+
+Facture d'électricité HTA complète : fourniture, réactif, TVA
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Même fonction ``facture``, cette fois avec les prix du fournisseur. Le réactif s'ajoute à la main :
+la bibliothèque ne le calcule pas pour la France.
+
+.. code-block:: python
+
+   # facture HTA complète de janvier 2026 (prix de fourniture inventés : reprenez ceux du contrat)
+   site = dict(family="TURPE", start="2026-01-01", end="2026-01-31", voltage_domain="HTA", usage_version="LU_pf",
+               PS_pointe_kW=400, PS_HPH_kW=450, PS_HCH_kW=450, PS_HPB_kW=450, PS_HCB_kW=450,
+               kWh_pointe=20_000, kWh_HPH=90_000, kWh_HCH=60_000,
+               supply_price_pointe_EUR_kWh=0.14, supply_price_HPH_EUR_kWh=0.11, supply_price_HCH_EUR_kWh=0.08,
+               supplier_subscription_EUR_year=600, vat_rate=0.20)
+
+   def reactif_hta(kvarh, kWh, prix_EUR_kvarh=0.0244, tan_phi_max=0.4):
+       """Réactif facturé en HTA, de novembre à mars : pointe et heures pleines seulement (EUR hors TVA)."""
+       return max(0.0, kvarh - tan_phi_max * kWh) * prix_EUR_kvarh
+
+   f = facture(**site)
+   reactif = reactif_hta(kvarh=70_000, kWh=site["kWh_pointe"] + site["kWh_HPH"])
+   for nom, montant in (("part fixe", f.fixed_charge), ("puissance souscrite", f.capacity_charge),
+                        ("énergie et réseau variable", f.energy_charge), ("CTA et accise", f.taxes_excl_vat),
+                        ("réactif, ajouté à la main", reactif), ("total hors TVA", f.total_excl_vat + reactif),
+                        ("total TTC", (f.total_excl_vat + reactif) * (1 + f.vat_rate))):
+       print(f"{nom:27s} {montant:10.2f} EUR")
+   print(f"prix moyen hors réactif : {f.average_price_excl_vat:.1f} EUR/MWh")
+
+   # prix d'un MWh économisé, plage par plage
+   for plage in ("kWh_pointe", "kWh_HPH", "kWh_HCH"):
+       moins = facture(**{**site, plage: site[plage] - 10_000})
+       print(f"1 MWh économisé, {plage[4:]:6s} : {(f.total_excl_vat - moins.total_excl_vat) / 10:.1f} EUR")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   part fixe                       118.64 EUR
+   puissance souscrite            1337.42 EUR
+   énergie et réseau variable    20802.00 EUR
+   CTA et accise                  4692.44 EUR
+   réactif, ajouté à la main       634.40 EUR
+   total hors TVA                27584.90 EUR
+   total TTC                     33101.88 EUR
+   prix moyen hors réactif : 158.5 EUR/MWh
+   1 MWh économisé, pointe : 192.3 EUR
+   1 MWh économisé, HPH    : 156.8 EUR
+   1 MWh économisé, HCH    : 120.5 EUR
+
+* **Chiffrez une économie plage par plage.** Ici, un MWh économisé vaut 192 EUR en pointe et 120 EUR en
+  heures creuses. Le prix moyen, 158 EUR, se trompe dans les deux cas.
+* **Réactif.** En HTA, de novembre à mars, en pointe et en heures pleines, 0,4 kvarh par kWh est
+  gratuit ; le reste coûte 2,44 c€/kvarh. Source : CRE, délibération 2025-78, § 5.2.1.15 p. 165, grille
+  d'août 2025 à juillet 2026. Prenez le prix de votre grille pour une autre période. Ce texte supprime ce
+  poste au soutirage en BT > 36 kVA (p. 127). Il en ajoute un en HTA pour le réactif **injecté** en
+  heures creuses de saison basse, non calculé ici.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 46 54
+
+   * - Réglage
+     - Valeur à saisir
+   * - ``supply_price_pointe_EUR_kWh``, ``…_HPH_…``, ``…_HCH_…``, ``…_HPB_…``, ``…_HCB_…``
+     - Prix du fournisseur par plage, hors réseau et hors taxes. Défaut : 0
+   * - ``supplier_subscription_EUR_year``
+     - Abonnement du fournisseur, par an
+   * - ``contract_framework``
+     - ``"contrat unique"`` (défaut) ou ``"CARD"``, si le contrat de réseau est signé avec Enedis
+   * - ``electricity_excise_reduced_profile``
+     - Tarif réduit d'accise du site (:doc:`contrat_electricite`)
+   * - ``PS_increase_kW``
+     - Changement de puissance souscrite à simuler, négatif pour une baisse
+   * - ``vat_rate``
+     - 0,20 et non 20
+
+.. code-block:: python
+
+   # variante : puissance souscrite, contrat séparé, accise réduite
+   baisse = facture(**{**site, "PS_increase_kW": -50})
+   print(f"50 kW souscrits en moins : {baisse.PS_change_network_cta_annual_delta_EUR_year:+.0f} EUR/an ; "
+         f"total affiché {baisse.total_excl_vat:.2f} EUR, inchangé")
+   for nom, reglage in (("contrat réseau séparé (CARD)", {"contract_framework": "CARD"}),
+                        ("accise « électro-sensible »", {"electricity_excise_reduced_profile": "électro-sensible"})):
+       v = facture(**{**site, **reglage})
+       print(f"{nom} : {v.total_excl_vat - f.total_excl_vat:+.2f} EUR sur le mois")
+
+   # saisies ignorées, puis refusées
+   for nom, reglage in (("kvarh_reactif", {"kvarh_reactif": 70_000}), ("kWh_pleine", {"kWh_pleine": 50_000})):
+       v = facture(**{**site, **reglage})
+       print(f"{nom} : écart {v.total_excl_vat - f.total_excl_vat:.2f} EUR, message : {v.diagnostics!r}")
+   for reglage in ({"vat_rate": 20}, {"electricity_excise_reduced_profile": "industriel"}, {"PS_increase_kW": -500}):
+       try:
+           facture(**{**site, **reglage})
+       except ValueError as e:
+           print("refusé :", e)
+
+Sortie réelle :
+
+.. code-block:: text
+
+   50 kW souscrits en moins : -2154 EUR/an ; total affiché 26950.50 EUR, inchangé
+   contrat réseau séparé (CARD) : +6.51 EUR sur le mois
+   accise « électro-sensible » : -3874.30 EUR sur le mois
+   kvarh_reactif : écart 0.00 EUR, message : ''
+   kWh_pleine : écart 0.00 EUR, message : ''
+   refusé : Facture TURPE : taux de TVA attendu entre 0 et 1 (reçu 20)
+   refusé : tarif_reduit_accise 'industriel' inconnu : concurrence internationale, grand consommateur, électro-intensif, électro-sensible.
+   refusé : Baisse de 500 kW : puissances souscrites négatives {'PS_pointe': -100, 'PS_HPH': -50, 'PS_HCH': -50, 'PS_HPB': -50, 'PS_HCB': -50}.
+
+* **Un changement de puissance ne modifie pas la facture affichée.** Lisez les résultats
+  ``PS_change_…``. Ils ne comptent pas les dépassements qu'une baisse peut provoquer.
+* **Les champs d'un autre pays sont ignorés sans message** : ``kvarh_reactif``, ``kWh_pleine`` et
+  ``PMA_kW`` ne servent qu'à Sonalgaz. Comparez ``energy_kWh`` au total de votre facture.
+* **Puissances souscrites** : chacune doit être au moins égale à la précédente, de la pointe aux heures
+  creuses de saison basse (même délibération, p. 150). La bibliothèque ne le vérifie pas.
+
+Les prix de fourniture sont inventés : cet exemple montre la méthode. Il ne valide pas le total.
+
 10.3.8. Grilles Sonalgaz contrôlées sur les fiches de la CREG
 ---------------------------------------------------------------
 

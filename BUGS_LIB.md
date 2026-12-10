@@ -1815,3 +1815,12 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Traitement dans le guide.** `009-pv-solaire`, section `pv_composants_chaine`.
 - **Demande.** `sprint/demande-loop-doc-fr-pv-composants-electriques-2026-12-10.md`.
 - **Statut.** ouvert.
+
+## `Facture.EnergyBill`, famille TURPE — saisies ignorées sans message, réactif non calculé (2026-12-10)
+
+- **Constat 1.** `kvarh_reactif`, `PMA_kW` et les kWh des postes Sonalgaz (`kWh_pleine`…) sont ignorés sans message en famille TURPE. 70 000 kvarh saisis : écart nul, 634,40 EUR manquants en janvier 2026.
+- **Constat 2.** La composante CER n'est pas calculée par `Facture.TURPE` (`euro_an_CER = 0`), alors que `reactive_charge` publie 0.
+- **Constat 3.** Puissances souscrites décroissantes acceptées (500 kW en pointe, 450 ensuite), contre la règle Pi+1 ≥ Pi (CRE 2025-78, p. 150).
+- **Traitement dans le guide.** `guide_audit_facture`, section `facture_hta_complete`.
+- **Demande.** `sprint/demande-loop-doc-fr-facture-turpe-saisies-ignorees-2026-12-10.md`.
+- **Statut.** ouvert.
