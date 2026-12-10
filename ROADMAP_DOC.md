@@ -383,8 +383,11 @@ sans page**, traités un par tour dans cet ordre :
   chapitre 004, puis le reste du guide (audit du 2026-12-08 : 107 validations sur
   115 sans un nombre ; une douzaine converties le matin du 08/12).
   **Relevé du 2026-12-10, pages à exemples encore sans encadré** : `009-pv-solaire/index`,
-  `012-electrical/index`, six exemples TURPE (`010-achat-energie/exemples/`), `grilles_turpe`
-  (sources CRE citées, pas d'encadré). 006-pinch est verrouillé.
+  six exemples TURPE (`010-achat-energie/exemples/`), `grilles_turpe`
+  (sources CRE citées, pas d'encadré). 006-pinch est verrouillé. `012-electrical` fait le
+  2026-12-10 (Hofmann 2012 p. 119-120 ; Sumper & Baggini 2012 table 3.6 p. 36).
+  **À rejouer d'abord** : `004-hydraulic/grille_plaque` (lib `b1505e25`, VB7 : nouveau défaut de
+  `ScreenGrid`, page p. 598, paramètre `d_wire`).
 - `fait` **F9 — une page par scène** (demande de l'utilisateur, 2026-12-08) :
   `tools/scenes_exemple.py` écrit `interface/scenes.rst` (index par famille, état de
   validation de chaque scène) et `interface/scenes/<scène>.rst` (117 pages). Chaque

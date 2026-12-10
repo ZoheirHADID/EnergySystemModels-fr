@@ -326,11 +326,6 @@ itération plutôt que par ce passage unique, voir ``FlowsheetSolver`` dans
 Variante — raccorder le groupe à son eau glacée et à son condenseur
 -------------------------------------------------------------------
 
-.. warning::
-   Cette section et les suivantes qui importent ``ThermodynamicCycles.ChillerPerf`` échouent avec le
-   paquet publié sur PyPI (constaté sur ``202612090014``) : ce dossier y manque. Les exemples ont été
-   exécutés sur le code source de la bibliothèque.
-
 ``Chiller`` prend des **températures de saturation** du frigorigène. Une
 installation, elle, se décrit par ses fluides secondaires : retour d'eau
 glacée, eau de tour ou air extérieur.

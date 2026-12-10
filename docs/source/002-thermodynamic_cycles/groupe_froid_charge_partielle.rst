@@ -17,11 +17,6 @@ Utilisez-le pour :
 :doc:`chiller` calcule le cycle au point nominal, mais son EER ne change pas quand on réduit le débit. Son
 résultat peut servir ici d'EER nominal.
 
-.. warning::
-   Le dossier ``ThermodynamicCycles.ChillerPerf`` **manque dans le paquet publié sur PyPI** (constaté
-   sur ``202612090014``). Cet exemple y échoue avec ``ModuleNotFoundError``. Il a été exécuté sur le
-   code source de la bibliothèque.
-
 Exemple : un groupe à vis de 1 000 kW
 -------------------------------------
 

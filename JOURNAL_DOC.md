@@ -3040,3 +3040,12 @@ expliqués dans la page.
 - **Contrôlé.** Les 5 blocs donnent le même résultat sur le paquet PyPI `202612090014` et sur les sources.
 - **Défaut de la bibliothèque, prioritaire.** L'interface ne démarre dans aucune version publiée du 03/12 au 09/12 : dossier `ChillerPerf` absent du paquet (BUGS_LIB, demande déposée).
 - **Banc.** `quickstart` et `compressor` maintenus au cran 5. **Build.** 0 warning. **Suivant.** F8 sur `012-electrical`, puis D1 (`gui_tools`).
+
+## 2026-12-10 (matin, 136) — Modèles électriques validés (F8), panne du paquet PyPI levée
+
+- **Unité.** `012-electrical/index.rst` : deux encadrés de validation exécutés, piège de la charge moyenne.
+- **Contrôlé, moteur.** Hofmann, Schlabbach & Just 2012 p. 119 : 263,7 kvar pour 264, 617,3 A pour 618.
+- **Contrôlé, transformateur.** Sumper & Baggini 2012, table 3.6 p. 36 relue sur l'image : six appareils, rendements et pertes annuelles exacts à l'arrondi (charge annuelle déduite du premier). Réactif, Hofmann p. 119-120 : +2,9 et +3,8 %, car le modèle prend toute la tension de court-circuit.
+- **Piège exécuté.** 600 kVA la moitié de l'année : 26 192 kWh perdus, contre 17 914 avec la charge moyenne.
+- **PyPI.** `202612100002` téléchargé et essayé : l'interface se charge. Avertissements retirés de `chiller`, `groupe_froid_charge_partielle` et `gui_tools` ; conseil de mise à jour dans `quickstart`.
+- **Banc.** Pages touchées maintenues au cran 5. **Build.** 0 warning. **État par classe.** `MotorPFCompensation` et `TransformerEnergyBalance` complètes. **Suivant.** Rejouer `grille_plaque` (VB7), puis F8 sur le photovoltaïque.

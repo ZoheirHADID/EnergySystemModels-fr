@@ -254,6 +254,73 @@ Pour atteindre 0,95, il faut 30 kVAr ; la gamme individuelle s'arrêtant à
 (cos φ 0,91) est déjà sous la limite : besoin théorique négatif, aucun
 condensateur.
 
+Contrôle sur un cas publié
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+   from Electrical.MotorPFCompensation import MotorPFCompensation
+
+   # Usine de 385 kW sous 400 V : 855 A, cos φ 0,65, à ramener à 0,90
+   usine = MotorPFCompensation(I=855, cos_phi=0.65, U=400, cos_phi_cible=0.90)
+   usine.calculate()
+   print(f"P (kW)                 : {usine.P:.1f}")
+   print(f"Condensateurs (kvar)   : {usine.Qc_th:.1f}")
+
+   # Les 264 kvar du livre, imposés
+   pose = MotorPFCompensation(I=855, cos_phi=0.65, U=400, Qc_impose=264)
+   pose.calculate()
+   print(f"cos φ après            : {pose.cos_phi_new:.4f}")
+   print(f"Courant après (A)      : {pose.I_new:.1f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   P (kW)                 : 385.0
+   Condensateurs (kvar)   : 263.7
+   cos φ après            : 0.9003
+   Courant après (A)      : 617.3
+
+.. admonition:: Validation — compensation d'une usine de 385 kW
+   :class: validation
+
+   **Source** : Hofmann, Schlabbach et Just, *Reactive Power Compensation — A Practical
+   Guide*, Wiley, 2012, § 10.3, exemple 2, p. 119.
+
+   **Montage** : le courant, la tension et le cos φ du livre sont les entrées ; code ci-dessus.
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 40 20 20 20
+
+      * - Grandeur
+        - Modèle
+        - Publié
+        - Écart
+      * - P (kW)
+        - 385.0
+        - 385
+        - nul
+      * - Condensateurs (kvar)
+        - 263.7
+        - 264
+        - −0,1 %
+      * - cos φ après
+        - 0.9003
+        - 0,9
+        - +0,0003
+      * - Courant après (A)
+        - 617.3
+        - 618
+        - −0,1 %
+
+   **Ce que disent les chiffres** : les écarts viennent des arrondis du livre (tan φ à trois
+   chiffres).
+
+   **Conclusion** : le besoin en condensateurs et le courant sont validés. La gamme
+   normalisée et la limite algérienne de 0,5 P ne sont pas contrôlées ici.
+
 Pièges
 ~~~~~~
 
@@ -471,6 +538,122 @@ bascule entre :math:`n` et :math:`n+1` transformateurs,
 :math:`S^* = S_n\sqrt{n(n+1)\,P_0/P_{cc}}`, soit 458 kVA ici (calcul du guide, non
 fourni par la bibliothèque).
 
+Contrôle sur des cas publiés
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+   from Electrical.TransformerEnergyBalance import TransformerEnergyBalance
+
+   # Six transformateurs de 400 kVA : pertes à vide et en charge (W)
+   appareils = {"D0Ck": (750, 4600), "C0Ck": (610, 4600), "B0Bk": (520, 3850),
+                "A0Ck": (430, 4600), "A0Ak": (430, 3250), "A0+Ck*": (196, 4554)}
+   charge = 0.1788          # charge équivalente sur l'année, déduite du seul D0Ck
+
+   for nom, (P0, Pk) in appareils.items():
+       plaque = dict(S_n=400, P0=P0 / 1000, Pcc=Pk / 1000, Ucc=4, I0=1)
+       demi = TransformerEnergyBalance(S_ch=200, **plaque)
+       demi.calculate()
+       rendement = 100 * (1 - (demi.dP0_tot + demi.dPch_tot) / 200)      # cos φ = 1
+       annee = TransformerEnergyBalance(S_ch=400 * charge, **plaque)
+       annee.calculate()
+       print(f"{nom:7s}: rendement à mi-charge {rendement:.2f} %, pertes {annee.dP_energy_active:.0f} kWh/an")
+
+   # Puissance réactive à pleine charge de deux transformateurs (uk = 6 %)
+   for S_n, I0 in ((400, 4.6), (250, 5.0)):
+       t = TransformerEnergyBalance(S_n=S_n, P0=0, Pcc=0, Ucc=6, I0=I0, S_ch=S_n)
+       t.calculate()
+       print(f"Réactif {S_n} kVA : {t.dQ0_tot + t.dQch_tot:.1f} kvar")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   D0Ck   : rendement à mi-charge 99.05 %, pertes 7858 kWh/an
+   C0Ck   : rendement à mi-charge 99.12 %, pertes 6632 kWh/an
+   B0Bk   : rendement à mi-charge 99.26 %, pertes 5633 kWh/an
+   A0Ck   : rendement à mi-charge 99.21 %, pertes 5055 kWh/an
+   A0Ak   : rendement à mi-charge 99.38 %, pertes 4677 kWh/an
+   A0+Ck* : rendement à mi-charge 99.33 %, pertes 2992 kWh/an
+   Réactif 400 kVA : 42.4 kvar
+   Réactif 250 kVA : 27.5 kvar
+
+.. admonition:: Validation — huit transformateurs publiés
+   :class: validation
+
+   **Sources** : Sumper et Baggini, *Electrical Energy Efficiency*, Wiley, 2012, table 3.6,
+   p. 36 (six appareils de 400 kVA) ; Hofmann, Schlabbach et Just, *Reactive Power
+   Compensation*, Wiley, 2012, p. 119-120 (réactif de deux appareils).
+
+   **Montage** : code ci-dessus. Le livre ne donne pas la charge annuelle de sa table. Elle est
+   déduite des 7 858 kWh du premier appareil (17,88 % de la puissance nominale), puis
+   appliquée aux cinq autres. ``Ucc`` et ``I0`` n'agissent pas sur les pertes actives.
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 16 21 21 21 21
+
+      * - Appareil
+        - Rendement à mi-charge, modèle
+        - Publié
+        - Pertes, modèle (kWh/an)
+        - Publié
+      * - D0Ck
+        - 99.05 %
+        - 99,05 %
+        - 7858
+        - 7858
+      * - C0Ck
+        - 99.12 %
+        - 99,12 %
+        - 6632
+        - 6632
+      * - B0Bk
+        - 99.26 %
+        - 99,26 %
+        - 5633
+        - 5633
+      * - A0Ck
+        - 99.21 %
+        - 99,21 %
+        - 5055
+        - 5055
+      * - A0Ak
+        - 99.38 %
+        - 99,38 %
+        - 4677
+        - 4677
+      * - A0+Ck*
+        - 99.33 %
+        - 99,33 %
+        - 2992
+        - 2992
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 40 20 20 20
+
+      * - Puissance réactive à pleine charge
+        - Modèle
+        - Publié
+        - Écart
+      * - Réactif 400 kVA
+        - 42.4
+        - 41,2
+        - +2,9 %
+      * - Réactif 250 kVA
+        - 27.5
+        - 26,5
+        - +3,8 %
+
+   **Ce que disent les chiffres** : les pertes actives sont celles du livre, à l'arrondi près. Le
+   réactif est un peu surestimé, car le modèle emploie toute la tension de court-circuit (6 %).
+   Le livre n'en garde que la part réactive (5,7 et 5,6 %). Avec ``Ucc`` égal à cette part, le
+   modèle redonne 41,2 et 26,5 kvar.
+
+   **Conclusion** : pertes actives validées. Pertes réactives par excès de 3 à 4 % sur ces deux
+   appareils. Les coûts et la marche en parallèle ne sont pas contrôlés par un cas publié.
+
 Pièges
 ~~~~~~
 
@@ -489,6 +672,30 @@ Pièges
 * ``average_energy_cost`` divise par ``period_hours`` (24 h) : si la somme des
   durées des postes ne vaut pas ``period_hours``, la fonction lève ``ValueError``
   (avant le 28/09/2026, la moyenne était faussée sans message).
+
+**Ne prenez pas la charge moyenne de l'année.** Les pertes cuivre suivent le carré de la
+charge : une charge irrégulière coûte plus cher que sa moyenne.
+
+.. code-block:: python
+
+   from Electrical.TransformerEnergyBalance import TransformerEnergyBalance
+
+   # 600 kVA la moitié de l'année, rien le reste du temps : 300 kVA en moyenne
+   plaque = dict(S_n=1000, P0=1.1, Pcc=10.5, Ucc=6.0, I0=1.1)
+   for texte, S_ch, heures in (("charge moyenne", 300, 8760), ("charge réelle", 600, 4380)):
+       t = TransformerEnergyBalance(S_ch=S_ch, hours_load=heures, **plaque)
+       t.calculate()
+       print(f"{texte:15s}: {t.dP_energy_active:.0f} kWh/an")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   charge moyenne : 17914 kWh/an
+   charge réelle  : 26192 kWh/an
+
+Découpez l'année en paliers de charge et additionnez leurs pertes cuivre ; comptez les pertes fer
+une seule fois.
 
 Pour aller plus loin
 --------------------

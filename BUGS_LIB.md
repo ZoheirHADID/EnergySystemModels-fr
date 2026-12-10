@@ -1639,4 +1639,4 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Constat 2.** Numéros à 11 et 12 chiffres mélangés : `20261209003` est plus petit que `202611160001` pour pip, qui l'ignore.
 - **Constat 3.** `Compressor.calculate()` sans liaison ou sans `HP_bar`/`Tcond_degC` : erreur CoolProp illisible au lieu de `MissingInputError`.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-paquet-pypi-2026-12-10.md`.
-- **Statut.** ouvert. Après publication : retirer les quatre avertissements et mettre à jour la version dans `quickstart`.
+- **Statut.** constat 1 corrigé (lib `5e3b4f6d`, paquet `202612100002`), vérifié le 2026-12-10 sur le paquet téléchargé : interface chargée, 185 éléments ; avertissements retirés. Constat 3 ouvert (VB43).

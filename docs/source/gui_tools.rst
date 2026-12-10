@@ -61,9 +61,6 @@ source n'est nécessaire pour s'en servir.
    pip install energysystemmodels
    python -m PyqtSimulator
 
-Les versions publiées du 3 au 9 décembre 2026 ne démarrent pas : voir
-:ref:`quickstart_interface`.
-
 La forme ``python -m PyqtSimulator.main`` fonctionne également. ``PyQt5`` est
 nécessaire ; s'il manque, l'installer explicitement (``pip install PyQt5``).
 

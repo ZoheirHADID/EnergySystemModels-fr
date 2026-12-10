@@ -39,8 +39,8 @@ Depuis PyPI
 
    pip install energysystemmodels
 
-Le versionnement est **calendaire** : la version publiée au 2026-12-09 est
-``202612090014``. La distribution contient les modules Python **et** l'interface
+Le versionnement est **calendaire** : la version publiée au 2026-12-10 est
+``202612100002``. La distribution contient les modules Python **et** l'interface
 graphique ``PyqtSimulator`` avec ses 117 schémas d'exemple.
 
 Environnement virtuel (recommandé)
@@ -75,8 +75,6 @@ Les modules s'importent **sans préfixe** : le nom d'import est celui du
 sous-paquet (``ThermodynamicCycles``, ``AHU``, ``HeatTransfer``, ``Facture``…),
 pas ``energysystemmodels.``. La liste complète est dans :doc:`api`.
 
-.. _quickstart_interface:
-
 Lancer l'interface graphique
 ----------------------------
 
@@ -88,17 +86,13 @@ La forme ``python -m PyqtSimulator.main`` fonctionne aussi. La fenêtre
 « Calcul des systèmes énergétiques » s'ouvre avec une palette de **185 éléments**
 et une zone de travail où glisser les composants.
 
-.. warning::
-   **L'interface ne démarre pas avec les versions publiées du 3 au 9 décembre 2026.**
-   Elle s'arrête sur ``No module named 'ThermodynamicCycles.ChillerPerf'`` : ce dossier
-   manque dans le paquet. Les exemples de cette page ne sont pas touchés.
-
-   En attendant la correction, installez la dernière version dont l'interface
-   démarre. Elle a moins d'éléments (142) et 45 schémas d'exemple :
+.. note::
+   Si l'interface s'arrête sur ``No module named 'ThermodynamicCycles.ChillerPerf'``, votre
+   version date du 3 au 10 décembre 2026. Mettez-la à jour :
 
    .. code-block:: console
 
-      pip install energysystemmodels==202611160001
+      pip install --upgrade energysystemmodels
 
 .. seealso::
    Guide détaillé de l'interface : :doc:`gui_tools`
