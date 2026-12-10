@@ -3623,3 +3623,10 @@ expliqués dans la page.
 - **Fait.** `series_chronologiques` : `t.series`, liste de `SeriesInfo` (mêmes champs que `describe()`), exemple exécuté.
 - **Mesuré.** charge_kW : 1 manquant, mean ; prix_EUR_MWh : 0 manquant, sum (le défaut fautif déjà signalé sur la page). **Banc.** Page au cran 5 (9 blocs), 302 pages, aucun recul. Cliquet 0 nom faux. **Build.** 0 warning.
 - **Suivant.** `NG_Boiler_Efficiency_EN1295X.HumidGasMixturePort`, `Manifold.ManifoldPorts`.
+
+## 2026-12-10 (soir, 208) — Distributeur et collecteur dans un réseau
+
+- **Unité.** `ThermodynamicCycles.Hydraulic.Manifold.ManifoldPorts` et `add_manifold` (absents de l'état par classe).
+- **Fait.** Variante « dans un réseau » de `collecteur_distributeur` : distributeur et collecteur DN300, trois circuits ζ 20/80/320, ports `feed`/`taps`/`tap_branches`/`header_branches`.
+- **Mesuré.** Convergé ; débits 15,01 / 7,78 / 3,93 kg/s (Q ∝ 1/√ζ) ; alimentation 26,72 = somme. Repris du test `test_dans_un_reseau_la_repartition_suit_les_circuits_branches`. **Banc.** Page au cran 5 (4 blocs), 302 pages, aucun recul. Cliquet 0 nom faux. **Build.** 0 warning.
+- **Suivant.** `NG_Boiler_Efficiency_EN1295X.HumidGasMixturePort` ; garde `API_FICTIVE` (décision de Zoheir).

@@ -222,9 +222,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/collecteur_distributeur.rst": {
-   "blocs": 3,
-   "empreinte": "fa83cb0ffdd7a021",
-   "mesure": "2026-12-09T02:44",
+   "blocs": 4,
+   "empreinte": "eac7dc9976a68c46",
+   "mesure": "2026-12-10T23:04",
    "figures": [
     "../images/002_collecteur_repartition.svg"
    ],

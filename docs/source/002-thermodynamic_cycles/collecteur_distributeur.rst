@@ -130,6 +130,51 @@ tous les autres. C'est ce que mesure un équilibrage : l'écart de répartition 
    égales et avec un dernier circuit de résistance triple. Le trait rouge est le
    débit moyen.
 
+Variante : dans un réseau, ``add_manifold``
+-------------------------------------------
+
+Un distributeur DN300 alimente trois circuits de résistance croissante (ζ = 20,
+80 et 320), qui reviennent dans un collecteur DN300. ``add_manifold`` crée les
+nœuds internes et rend un ``ManifoldPorts`` : ``feed`` (raccord principal),
+``taps`` (piquages, dans l'ordre des positions), ``tap_branches`` et
+``header_branches`` (noms des branches créées). Le reste du réseau se branche
+sur ces nœuds.
+
+.. code-block:: python
+
+   from ThermodynamicCycles.Hydraulic import Manifold as M
+   from ThermodynamicCycles.Hydraulic.network import HydraulicNetwork, LocalLossElement
+
+   net = HydraulicNetwork(fluid="water", T_K=333.15)            # eau à 60 °C
+   net.add_node("depart", fixed_pressure=3.0e5)
+   net.add_node("retour", fixed_pressure=2.0e5)
+   d = M.add_manifold(net, "D", M.ManifoldSpec("distributor", 0.3, [0.5, 1.0, 1.5], 0.08))
+   c = M.add_manifold(net, "C", M.ManifoldSpec("collector", 0.3, [0.5, 1.0, 1.5], 0.08))
+   print(type(d).__name__, d.feed, d.taps)
+
+   net.add_branch("alim", "depart", d.feed, [LocalLossElement(0.5, 0.3)])
+   net.add_branch("sortie", c.feed, "retour", [LocalLossElement(0.5, 0.3)])
+   for i, zeta in enumerate((20.0, 80.0, 320.0)):           # trois circuits de plus en plus résistants
+       net.add_branch(f"circuit{i + 1}", d.taps[i], c.taps[i], [LocalLossElement(zeta, 0.08)])
+
+   res = net.solve()
+   q = [res.flows[f"circuit{i}"] for i in (1, 2, 3)]
+   print("convergé :", res.converged)
+   print("débits des circuits (kg/s) :", ", ".join(f"{x:.2f}" for x in q))
+   print(f"alimentation {res.flows['alim']:.2f} kg/s = somme {sum(q):.2f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   ManifoldPorts D:raccord ['D:piquage1', 'D:piquage2', 'D:piquage3']
+   convergé : True
+   débits des circuits (kg/s) : 15.01, 7.78, 3.93
+   alimentation 26.72 kg/s = somme 26.72
+
+Le collecteur est gros devant les piquages : la perte varie comme ζ·V², donc le
+débit comme 1/√ζ. Quadrupler ζ divise le débit par deux (15,01 → 7,78 → 3,93).
+
 IHM PyqtSimulator
 -----------------
 
