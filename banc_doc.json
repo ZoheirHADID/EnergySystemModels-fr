@@ -2312,9 +2312,9 @@
    "recul": null
   },
   "docs/source/013-simulation-temporelle/series_chronologiques.rst": {
-   "blocs": 6,
-   "empreinte": "c0aab693c0e2c2f4",
-   "mesure": "2026-12-10T04:09",
+   "blocs": 8,
+   "empreinte": "02d597679e9faa28",
+   "mesure": "2026-12-10T21:50",
    "figures": [
     "../images/schema_timeseries_table.svg"
    ],

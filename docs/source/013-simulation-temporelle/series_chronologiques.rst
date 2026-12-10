@@ -179,6 +179,77 @@ milieu. Une méthode inconnue est refusée, avec la liste des choix possibles :
    c'est voulu : combler un trou par la moyenne de l'année déforme une pointe de
    charge, alors qu'un ``interpolate`` la respecte.
 
+.. _series_player:
+
+Rejouer pas à pas : ``player``
+------------------------------
+
+Une simulation temporelle lit les séries pas à pas. ``player(freq, methods)`` agrège d'abord
+comme ``resample``, puis rend un ``TimeSeriesPlayer`` :
+
+* ``values(i)`` : valeurs du pas ``i``, sous leur **clé sûre** (nom sans accent, espace ni
+  parenthèse) ; c'est le nom du signal publié par le nœud 980 ;
+* ``at_time(t_s, interpolation)`` : valeurs à l'instant ``t_s``, en secondes depuis le premier
+  point, en palier (``"step"``, défaut) ou linéaire (``"linear"``) ;
+* ``dt_s``, ``time_s`` : durée et instant de chaque pas ; ``to_dict()`` : toutes les séries.
+
+Une charge relevée au quart d'heure, avec un trou :
+
+.. code-block:: python
+
+   import pandas as pd
+   from ThermodynamicCycles.Signals.TimeSeries import TimeSeriesTable
+
+   df = pd.DataFrame({
+       "horodatage": pd.date_range("2026-01-01", periods=8, freq="15min"),
+       "Charge (kW)": [100.0, 110.0, 120.0, 130.0, None, 150.0, 160.0, 170.0]})
+   t = TimeSeriesTable.from_dataframe(df)
+
+   j = t.player()                       # pas d'origine, 15 min
+   print(j.n_steps, "pas ; clés :", list(j.keys.values()))
+   print("pas 4 :", j.values(4), "; durée du pas :", j.dt_s[4], "s")
+   for t_s in (1000.0, 2000.0):
+       print(f"t = {t_s:.0f} s : palier {j.at_time(t_s)}, linéaire {j.at_time(t_s, 'linear')}")
+
+   h = t.player(freq="1h")              # agrégé à l'heure
+   print("à l'heure :", h.to_dict())
+
+Sortie réelle :
+
+.. code-block:: text
+
+   8 pas ; clés : ['Charge_kW']
+   pas 4 : {'Charge_kW': nan} ; durée du pas : 900.0 s
+   t = 1000 s : palier {'Charge_kW': 110.0}, linéaire {'Charge_kW': 111.1111111111111}
+   t = 2000 s : palier {'Charge_kW': 120.0}, linéaire {'Charge_kW': 122.22222222222221}
+   à l'heure : {'Charge_kW': [115.0, 160.0]}
+
+**Lecture.** Le trou reste ``nan`` : le lecteur ne le remplace jamais par zéro. À l'heure, la
+deuxième valeur, 160 kW, est la moyenne des **trois** quarts d'heure présents : le trou
+disparaît sans signe. Comblez-le avant d'agréger (``fill``, section *Les trous*) si l'heure
+doit compter quatre valeurs.
+
+**Cas limites.** Une interpolation inconnue est refusée. Avant le premier point et après le
+dernier, le lecteur rend la valeur du bord :
+
+.. code-block:: python
+
+   try:
+       j.at_time(600.0, "spline")
+   except ValueError as err:
+       print(type(err).__name__, ":", err)
+   print("avant le début :", j.at_time(-60.0), "; après la fin :", j.at_time(1e6))
+
+Sortie réelle :
+
+.. code-block:: text
+
+   TimeSeriesError : Interpolation « spline » inconnue : « step » ou « linear ».
+   avant le début : {'Charge_kW': 100.0} ; après la fin : {'Charge_kW': 170.0}
+
+Pour une simulation plus longue que le fichier, vérifiez donc ``time_s[-1]`` : au-delà, la
+dernière valeur est répétée.
+
 Le reste de l'API
 -----------------
 
@@ -204,6 +275,8 @@ Le reste de l'API
      - durée réelle de chaque pas, pour les pas irréguliers
    * - ``export(frame, path)``
      - écriture CSV (séparateur ``;``, décimale ``,``)
+   * - ``player(freq, methods)``
+     - lecteur pas à pas (``values``, ``at_time``), voir :ref:`series_player`
    * - ``plot`` / ``plot_frame``
      - tracés (facultatifs, hors du chemin de calcul)
 

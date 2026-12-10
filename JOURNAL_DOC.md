@@ -3530,3 +3530,11 @@ expliqués dans la page.
 - **Mesuré.** 749 W à 55 °C (moitié de la fiche) ; 445 W à 45/35, recalculé à la main. Défaut : retour plus chaud que le départ accepté (939 W) → BUGS_LIB, demande `sprint/demande-loop-doc-fr-radiateur-retour-2026-12-10.md` (61c95d62).
 - **Banc.** Aucun recul, 302 pages. Cliquet 0 nom faux. **Build.** 0 warning.
 - **Suivant.** Programme de tests de validation demandé par Zoheir (document des sources) ; reprises VB78, VB79.
+
+## 2026-12-10 (soir, 196) — Lecteur de séries (`TimeSeriesPlayer`)
+
+- **Unité.** `TimeSeriesTable.player`, `TimeSeriesPlayer` (`values`, `at_time`, `dt_s`, `to_dict`) : sans documentation (état par classe).
+- **Fait.** Section `series_player` de `013-simulation-temporelle/series_chronologiques` : exemple au quart d'heure avec un trou, agrégation à l'heure, palier et linéaire, cas limites (interpolation inconnue refusée, bords répétés), ligne dans la table de l'API.
+- **Mesuré.** Trou gardé `nan` au pas ; à l'heure, 160 kW = moyenne de 3 quarts d'heure sur 4 (trou effacé sans signe, nommé en piège) ; t = 1 000 s : 110 en palier, 111,1 en linéaire.
+- **Banc.** Page au cran 5, 302 pages, aucun recul. Cliquet 0 nom faux. **Build.** 0 warning.
+- **Suivant.** Classes encore absentes de l'état par classe (`ThermalNetwork.HeatPort`, `TransientNetwork.CapaciteThermique`) ; reprises VB78, VB79.
