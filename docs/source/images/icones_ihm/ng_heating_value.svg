@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Pouvoir calorifique du gaz naturel">
+  <title>Pouvoir calorifique du gaz naturel</title>
+  <desc>Flamme de gaz au-dessus d'une bouteille d'analyse : composition du gaz -> PCS, PCI, densité, indice de Wobbe.</desc>
+  <metadata>{"standard": "pictogramme ESM", "name": "Pouvoir calorifique du gaz naturel", "ports": []}</metadata>
+  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 12 C40 26, 34 34, 38 46 C41 54, 59 54, 62 46 C66 34, 58 28, 50 12 Z"/>
+    <path d="M50 30 C46 37, 45 42, 47 46 C49 49, 53 48, 54 45 C55 41, 53 36, 50 30 Z"/>
+    <rect x="34" y="58" width="32" height="30" rx="4"/>
+    <line x1="40" y1="68" x2="60" y2="68"/>
+    <line x1="40" y1="76" x2="54" y2="76"/>
+  </g>
+</svg>

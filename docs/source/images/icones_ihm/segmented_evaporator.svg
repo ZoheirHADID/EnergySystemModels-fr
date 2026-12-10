@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Évaporateur segmenté">
+  <title>Évaporateur segmenté</title>
+  <desc>Évaporateur à tubes découpé en segments : bulles de vapeur croissantes dans le tube, fluide secondaire à contre-courant.</desc>
+  <metadata>{"standard": "pictogramme ESM", "ref": "", "name": "Évaporateur segmenté", "ports": [{"id": "port-nw", "x": 30, "y": 8, "dir": "n", "role": "process"}, {"id": "port-ne", "x": 70, "y": 8, "dir": "n", "role": "process"}, {"id": "port-sw", "x": 30, "y": 92, "dir": "s", "role": "process"}, {"id": "port-se", "x": 70, "y": 92, "dir": "s", "role": "process"}]}</metadata>
+  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="10" y="30" width="80" height="40"/>
+    <line x1="26" y1="30" x2="26" y2="70" stroke-dasharray="3,3"/>
+    <line x1="42" y1="30" x2="42" y2="70" stroke-dasharray="3,3"/>
+    <line x1="58" y1="30" x2="58" y2="70" stroke-dasharray="3,3"/>
+    <line x1="74" y1="30" x2="74" y2="70" stroke-dasharray="3,3"/>
+    <line x1="16" y1="41" x2="80" y2="41"/>
+    <line x1="84" y1="59" x2="20" y2="59"/>
+    <line x1="30" y1="30" x2="30" y2="8"/>
+    <line x1="70" y1="30" x2="70" y2="8"/>
+    <line x1="30" y1="70" x2="30" y2="92"/>
+    <line x1="70" y1="70" x2="70" y2="92"/>
+    <polygon points="84,41 77.6,37 77.6,45" fill="#000000"/>
+    <polygon points="16,59 22.4,55 22.4,63" fill="#000000"/>
+    <circle cx="34" cy="49" r="1.5"/>
+    <circle cx="50" cy="49" r="2.5"/>
+    <circle cx="66" cy="49" r="3.5"/>
+  </g>
+  <g class="ports">
+    <circle class="port" cx="30" cy="8" r="2.0" fill="#000000" stroke="none" data-port="port-nw" data-dir="n" data-role="process"/>
+    <circle class="port" cx="70" cy="8" r="2.0" fill="#000000" stroke="none" data-port="port-ne" data-dir="n" data-role="process"/>
+    <circle class="port" cx="30" cy="92" r="2.0" fill="#000000" stroke="none" data-port="port-sw" data-dir="s" data-role="process"/>
+    <circle class="port" cx="70" cy="92" r="2.0" fill="#000000" stroke="none" data-port="port-se" data-dir="s" data-role="process"/>
+  </g>
+</svg>

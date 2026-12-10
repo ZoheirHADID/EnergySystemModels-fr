@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Limite thermique">
+  <title>Limite thermique</title>
+  <desc>Température imposée (ambiance, sol) ou flux de chaleur imposé.</desc>
+  <metadata>{"standard": "pictogramme ESM", "name": "Limite thermique", "ports": ["chaleur (droite)"]}</metadata>
+  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 32 H62" stroke="#E0592A" stroke-width="3"/>
+    <path d="M30 10 V40"/>
+    <circle cx="30" cy="48" r="7"/>
+    <path d="M30 18 V41" stroke="#E0592A" stroke-width="3"/>
+    <path d="M38 14 H44 M38 22 H44 M38 30 H44" stroke="#555555"/>
+    <path d="M10 56 H50" stroke="#555555" stroke-dasharray="3 3"/>
+  </g>
+</svg>

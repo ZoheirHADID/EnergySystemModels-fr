@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Temperature exterieure (noeud 996) : thermometre devant une courbe
+     annuelle de temperature (signal, annee horaire). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- courbe annuelle : creux d'hiver, pic d'ete -->
+  <path d="M4 44 C14 56, 22 56, 32 40 S50 14, 60 26" fill="none"
+        stroke="#2f6fa8" stroke-width="2.6" stroke-linecap="round"/>
+  <g stroke="#9fb3c8" stroke-width="1" stroke-dasharray="2 3">
+    <path d="M4 58 h56"/>
+  </g>
+  <!-- thermometre -->
+  <rect x="22" y="6" width="10" height="36" rx="5" fill="#ffffff"
+        stroke="#4a6b8a" stroke-width="2"/>
+  <circle cx="27" cy="48" r="8" fill="#d9534f" stroke="#4a6b8a" stroke-width="2"/>
+  <rect x="25" y="20" width="4" height="26" rx="2" fill="#d9534f"/>
+  <g stroke="#4a6b8a" stroke-width="1.5" stroke-linecap="round">
+    <path d="M34 12 h4"/><path d="M34 20 h4"/><path d="M34 28 h4"/>
+  </g>
+</svg>

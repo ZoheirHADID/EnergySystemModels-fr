@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Charges du site">
+  <title>Charges du site</title>
+  <desc>Consommation du site : tableau et récepteurs, courbe de charge en entrée.</desc>
+  <metadata>{"standard": "pictogramme ESM", "name": "Charges du site", "ports": []}</metadata>
+  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="2" width="60" height="60" rx="8"/>
+    <rect x="8" y="18" width="44" height="20" rx="2"/>
+    <path d="M14 26 H18 V34 M22 34 V26 H26" stroke="#8c8c8c" stroke-width="1.5"/>
+    <path d="M30 26 H34 V34 H38 V26" stroke="#8c8c8c" stroke-width="1.5"/>
+    <path d="M42 26 H50 M42 30 H48 M42 34 H50" stroke="#8c8c8c" stroke-width="1.5"/>
+    <path d="M8 46 H56" stroke="#1d5f86"/>
+    <path d="M12 54 L20 48 L28 52 L36 44 L44 50 L52 42 L56 46" stroke="#1d5f86"/>
+  </g>
+</svg>

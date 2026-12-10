@@ -3049,3 +3049,12 @@ expliqués dans la page.
 - **Piège exécuté.** 600 kVA la moitié de l'année : 26 192 kWh perdus, contre 17 914 avec la charge moyenne.
 - **PyPI.** `202612100002` téléchargé et essayé : l'interface se charge. Avertissements retirés de `chiller`, `groupe_froid_charge_partielle` et `gui_tools` ; conseil de mise à jour dans `quickstart`.
 - **Banc.** Pages touchées maintenues au cran 5. **Build.** 0 warning. **État par classe.** `MotorPFCompensation` et `TransformerEnergyBalance` complètes. **Suivant.** Rejouer `grille_plaque` (VB7), puis F8 sur le photovoltaïque.
+
+## 2026-12-10 (matin, 137) — Grilles rejouées après VB7, catalogue des nœuds à jour
+
+- **Unité.** `004-hydraulic/grille_plaque.rst` ; `interface/noeuds.rst` régénérée ; `012-electrical/index.rst` corrigée.
+- **Grilles.** Le défaut suit maintenant Idel'chik. Nouveau : diamètre du fil `d_wire`. Tamis DN 100, 30 m³/h, 60 % ouvert : 542 Pa sans le fil, 598 à 0,1 mm, 893 à 0,02 mm.
+- **Contrôlé.** Idel'chik 2008, diagramme 8.6 p. 598 relu : sept porosités à 1 % près, quatre Reynolds de fil exacts. Équation 8.3 p. 577 relue : deux règles différentes pour la soie, dit dans les pièges.
+- **Nœuds.** Le catalogue datait du 09/11 : 134 nœuds, 185 aujourd'hui. Outil corrigé : paquet `Building`, page principale de dix nœuds.
+- **Corrigé.** La page électrique niait l'existence des nœuds « Compensation d'un moteur » et « Pertes de transformateur ».
+- **Banc.** Pages maintenues au cran 5. **Build.** 0 warning. **Suivant.** F8 sur le photovoltaïque (`009-pv-solaire/index`).

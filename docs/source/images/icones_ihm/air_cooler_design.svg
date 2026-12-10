@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Aéroréfrigérant">
+  <title>Aéroréfrigérant</title>
+  <desc>Aéroréfrigérant sec : faisceau de tubes ailetés horizontal, deux ventilateurs au-dessus, air soufflé vers le haut.</desc>
+  <metadata>{"standard": "pictogramme ESM", "ref": "Feidt BE 8 940", "name": "Aéroréfrigérant", "ports": [{"id": "port-w", "x": 8, "y": 62, "dir": "w", "role": "process"}, {"id": "port-e", "x": 92, "y": 62, "dir": "e", "role": "process"}, {"id": "port-s", "x": 50, "y": 92, "dir": "s", "role": "process"}, {"id": "port-n", "x": 50, "y": 8, "dir": "n", "role": "process"}]}</metadata>
+  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="14" y="52" width="72" height="20"/>
+    <line x1="14" y1="57" x2="86" y2="57"/>
+    <line x1="14" y1="62" x2="86" y2="62"/>
+    <line x1="14" y1="67" x2="86" y2="67"/>
+    <line x1="8" y1="62" x2="14" y2="62"/>
+    <line x1="86" y1="62" x2="92" y2="62"/>
+    <circle cx="33" cy="36" r="10"/>
+    <circle cx="67" cy="36" r="10"/>
+    <line x1="23" y1="36" x2="43" y2="36"/>
+    <line x1="57" y1="36" x2="77" y2="36"/>
+    <line x1="50" y1="92" x2="50" y2="74"/>
+    <line x1="50" y1="24" x2="50" y2="8"/>
+    <polygon points="50,8 46,15 54,15" fill="#000000"/>
+  </g>
+</svg>

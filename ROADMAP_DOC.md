@@ -386,8 +386,8 @@ sans page**, traités un par tour dans cet ordre :
   six exemples TURPE (`010-achat-energie/exemples/`), `grilles_turpe`
   (sources CRE citées, pas d'encadré). 006-pinch est verrouillé. `012-electrical` fait le
   2026-12-10 (Hofmann 2012 p. 119-120 ; Sumper & Baggini 2012 table 3.6 p. 36).
-  **À rejouer d'abord** : `004-hydraulic/grille_plaque` (lib `b1505e25`, VB7 : nouveau défaut de
-  `ScreenGrid`, page p. 598, paramètre `d_wire`).
+  `004-hydraulic/grille_plaque` rejouée le 2026-12-10 (lib `b1505e25`, VB7). Nœud de l'interface
+  encore sans page : `TAValveOptim` (réglage des vannes TA), à traiter avec D1.
 - `fait` **F9 — une page par scène** (demande de l'utilisateur, 2026-12-08) :
   `tools/scenes_exemple.py` écrit `interface/scenes.rst` (index par famille, état de
   validation de chaque scène) et `interface/scenes/<scène>.rst` (117 pages). Chaque

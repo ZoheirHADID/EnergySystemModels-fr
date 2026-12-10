@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Échangeur à calandre, tubes en U">
+  <title>Échangeur à calandre — tubes en U</title>
+  <desc>Calandre cylindrique à chicanes segmentaires, faisceau de tubes en U en deux passes : deux entrées et deux sorties de fluide.</desc>
+  <metadata>{"standard": "pictogramme ESM", "name": "Échangeur à calandre (tubes en U)", "ports": [{"id": "tubes-in", "x": 4, "y": 20, "dir": "w", "role": "tubes"}, {"id": "shell-in", "x": 4, "y": 44, "dir": "w", "role": "shell"}, {"id": "tubes-out", "x": 60, "y": 20, "dir": "e", "role": "tubes"}, {"id": "shell-out", "x": 60, "y": 44, "dir": "e", "role": "shell"}]}</metadata>
+  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- calandre -->
+    <rect x="12" y="12" width="40" height="40" rx="6"/>
+    <!-- chicanes segmentaires alternées (haut / bas) -->
+    <path d="M20 12 V30"/>
+    <path d="M28 52 V34"/>
+    <path d="M44 12 V30"/>
+    <path d="M36 52 V34"/>
+    <!-- faisceau : deux passes, coudes en U à droite -->
+    <path d="M17 20 H38 A5 5 0 0 1 38 30 H17"/>
+    <path d="M17 34 H43 A5 5 0 0 1 43 44 H17"/>
+    <!-- piquages : tubes (haut gauche) et calandre (bas gauche) -->
+    <path d="M4 20 H12"/>
+    <path d="M4 44 H12"/>
+    <!-- sorties : tubes (droite) et calandre (droite) -->
+    <path d="M52 20 H60" stroke="#8c8c8c"/>
+    <path d="M52 44 H60" stroke="#8c8c8c"/>
+  </g>
+  <g class="ports" fill="#000000" stroke="none">
+    <circle cx="4" cy="22" r="2.2" data-port="tubes-in"/>
+    <circle cx="4" cy="44" r="2.2" data-port="shell-in"/>
+    <circle cx="60" cy="22" r="2.2" data-port="tubes-out"/>
+    <circle cx="60" cy="44" r="2.2" data-port="shell-out"/>
+  </g>
+</svg>

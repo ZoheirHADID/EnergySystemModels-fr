@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Volume de batiment : enveloppe + air renouvele -->
+  <rect x="6" y="16" width="42" height="34" rx="2" fill="#eef3fa" stroke="#2f5f8f" stroke-width="2"/>
+  <path d="M6 16 L27 6 L48 16" fill="none" stroke="#2f5f8f" stroke-width="2" stroke-linejoin="round"/>
+  <!-- renouvellement d'air : fleche entrante -->
+  <path d="M50 26 h10 M56 22 l4 4 -4 4" fill="none" stroke="#3a8f5f" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- air vicie : fleche sortante -->
+  <path d="M50 40 h10 M56 36 l4 4 -4 4" fill="none" stroke="#a8542f" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- ressort thermique : la zone accumule -->
+  <path d="M12 44 q4 -6 8 0 q4 6 8 0 q4 -6 8 0" fill="none" stroke="#c0392b"
+        stroke-width="2" stroke-linecap="round"/>
+</svg>

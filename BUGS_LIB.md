@@ -1181,6 +1181,8 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - Déjà écrit dans le docstring du module, remesuré par le guide : le mode par défaut `zeta_model='legacy'` n'a que `((1-phi)/phi)^2` et sous-estime la forme complète d'Idel'chik (k0 = 1,3) de 14 / 39 / 54 / 81 / 91 % à phi = 0,3 / 0,5 / 0,6 / 0,8 / 0,9. Basculer le défaut sur `'idelchik'` reste un arbitrage (changement de résultats publiés).
 - En faible Reynolds (Re 71), le mode `'legacy'` multiplie zeta par `1 + 0,2 (1e3/Re - 1)` (zeta 0,444 -> 1,616), renforcement sans source identifiée (dit par le docstring) — à retirer ou à sourcer.
 - Traitement dans le guide : variante et « Pièges » de `004-hydraulic/grille_plaque.rst` (le guide écrit `zeta_model = "idelchik"` dans tous ses exemples).
+- **Corrigé** (VB7, lib `b1505e25`, 10/12/2026) : défaut `idelchik`, correction du fil fin par `d_wire`. Page rejouée le même jour.
+- **Reste ouvert, faible priorité** : `k0` négatif accepté (ζ = −1,56 à f 0,6, k0 −5). Fil de soie : `k0 = 2,1` (éq. 8.3 p. 577) donne 8 à 33 % de moins que 1,62 ζwir (diagramme 8.6 p. 598), les deux règles étant dans l'ouvrage.
 
 ## Connect.Fluid_connect : rebrancher un port déjà raccordé empile les débits (relevé le 2026-11-24)
 - Même port d'entrée (`ErgunPackedBed.Inlet`) rebranché successivement sur des sources de 20, 200 puis 50 m³/h : débit vu 5,55 / 55,51 / **61,06 kg/s** (somme des sources précédentes), puis 74,94 kg/s au branchement suivant. Le nœud hydraulique garde toutes les branches (`connected_outlets` passe à 2, 3, 4) et la loi des nœuds les somme.

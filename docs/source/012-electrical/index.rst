@@ -13,8 +13,8 @@ seules données de **plaque signalétique** :
   s'il vaut mieux un ou deux transformateurs en service
   (``TransformerEnergyBalance``).
 
-Aucun des deux n'a de nœud dans l'interface ``PyqtSimulator`` : ils s'utilisent en
-Python.
+Les deux existent aussi dans l'interface ``PyqtSimulator`` : nœuds **Compensation d'un moteur** et
+**Pertes de transformateur** (:doc:`../interface/noeuds`).
 
 Les deux modèles, figure et fiche
 ---------------------------------
@@ -59,11 +59,8 @@ Les deux modèles, figure et fiche
      - Données de plaque, durée sous tension, prix du kWh ; la tenue thermique en
        surcharge et le vieillissement ne sont pas évalués (surcharge = alerte)
 
-Ni ``MotorPFCompensation`` ni ``TransformerEnergyBalance`` n'a aujourd'hui de
-nœud ``PyqtSimulator`` : la figure n'emploie donc aucune icône de la palette, et
-ces deux bilans se font en Python. Le chapitre
-:doc:`../009-pv-solaire/index` montre, à côté, ce que deviennent des composants
-électriques quand ils ont un nœud et des ports (``PV.Electrique``, six nœuds).
+Les installations photovoltaïques ont leurs propres modèles électriques (onduleur, batterie, réseau) :
+voir :doc:`../009-pv-solaire/index`.
 
 .. _electrical-motorpfcompensation:
 

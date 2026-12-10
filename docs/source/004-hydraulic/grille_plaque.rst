@@ -28,14 +28,16 @@ grandeur qui compte est la **porosité** (fraction de surface ouverte).
 ``ThickGridPlate`` traite une plaque perforée **épaisse**, où la longueur des
 trous ajoute du frottement.
 
-Deux modèles coexistent dans ``ScreenGrid`` :
+``ScreenGrid`` applique par défaut la formule d'Idel'chik (*Handbook of Hydraulic
+Resistance*, 4ᵉ éd., 2008, diagramme 8.6, p. 598) :
+``ζ = k0 (1 − φ) + (1/φ − 1)²``, avec ``φ`` la porosité et ``k0`` l'état de surface du fil.
+Si vous donnez le **diamètre du fil**, il ajoute la correction de la même page pour les fils
+fins ou les faibles vitesses.
 
-* ``zeta_model = "idelchik"`` — la forme complète d'Idel'chik (*Handbook of
-  Hydraulic Resistance*, 4ᵉ éd., diagramme 8.6, p. 634) :
-  ``ζ = k0 (1 − φ) + (1/φ − 1)²``, avec ``k0`` l'état de surface du fil ;
-* ``zeta_model = "legacy"`` — **le défaut**, conservé pour ne pas changer les
-  résultats anciens, qui n'a que le second terme et sous-estime la perte
-  (voir la variante).
+.. note::
+   Avant le 10/12/2026, le défaut était ``zeta_model = "legacy"``, qui sous-estime la perte :
+   −54 % à 60 % de surface ouverte, −81 % à 80 %. Refaites vos anciens calculs de grille. Ce mode
+   reste disponible pour les retrouver.
 
 Exemple : tamis DN100 sur 30 m³/h d'eau
 ---------------------------------------
@@ -56,18 +58,17 @@ Exemple : tamis DN100 sur 30 m³/h d'eau
     GR = ScreenGrid.Object()
     GR.d_hyd = 0.10                    # DN100
     GR.porosity = 0.6                  # 60 % de surface ouverte
-    GR.zeta_model = "idelchik"         # forme complète d'Idel'chik (diagramme 8.6)
-    GR.k0 = 1.3                        # fil métallique de surface courante
+    GR.d_wire = 0.0001                 # fil de 0,1 mm
     Fluid_connect(GR.Inlet, source().Outlet)
     GR.calculate()
-    print(f"V = {GR.V:.2f} m/s, Re = {GR.Re:.0f} ({GR.re_regime}), "
+    print(f"V = {GR.V:.2f} m/s, Reynolds du fil = {GR.Re_wire:.0f}, "
           f"zeta = {GR.ksi_loc:.3f}, dP = {GR.delta_P:.0f} Pa")
 
 Sortie réelle :
 
 .. code-block:: text
 
-   V = 1.06 m/s, Re = 105760 (turbulent), zeta = 0.964, dP = 542 Pa
+   V = 1.06 m/s, Reynolds du fil = 176, zeta = 1.064, dP = 598 Pa
 
 Paramètres à personnaliser (ScreenGrid)
 ---------------------------------------
@@ -79,9 +80,9 @@ Paramètres à personnaliser (ScreenGrid)
    * - Grandeur
      - Valeur à saisir
      - Effet sur le résultat
-   * - ``zeta_model``
-     - ``"idelchik"`` (recommandé) ou ``"legacy"`` (défaut historique)
-     - Voir la variante : écart de −14 à −91 % selon la porosité.
+   * - ``d_wire``
+     - diamètre du fil (m) ; ``None`` par défaut, sans correction
+     - À donner pour un tamis fin : la perte peut tripler (variante).
    * - ``porosity``
      - fraction de surface ouverte, strictement entre 0 et 1 (fiche du
        tamis ou de la tôle)
@@ -89,48 +90,48 @@ Paramètres à personnaliser (ScreenGrid)
    * - ``k0``
      - état de surface du fil (Idel'chik éq. 8.3) : 1,0 grillage neuf,
        1,3 fil métallique courant, 2,1 fil de soie
-     - Ne compte qu'en mode ``"idelchik"`` ; ce n'est **pas** un facteur
-       d'ajustement.
+     - Ce n'est **pas** un facteur d'ajustement. Pour la soie, voir les pièges.
    * - ``shape_factor``
-     - facteur global du mode ``"legacy"``
-     - Sans effet en mode ``"idelchik"``.
+     - facteur global de l'ancien mode ``"legacy"``
+     - Ignoré par défaut, avec un avertissement.
+   * - ``zeta_model``
+     - ``"idelchik"`` (défaut) ou ``"legacy"``
+     - ``"legacy"`` ne sert qu'à retrouver un ancien calcul.
    * - ``d_hyd``
      - diamètre de la conduite où est posé le tamis (m)
      - ``ΔP`` varie comme ``1/d⁴`` à débit donné.
 
-Variante exécutée : porosité, et ce que coûte le modèle par défaut
-------------------------------------------------------------------
+Variante exécutée : porosité et finesse du fil
+----------------------------------------------
 
 .. code-block:: python
 
-    # variante : porosité, et écart du modèle par défaut 'legacy' (à la suite)
-    print("porosité   zeta idelchik   zeta legacy   écart legacy")
-    for phi in [0.3, 0.5, 0.6, 0.8, 0.9]:
-        z = {}
-        for modele in ["idelchik", "legacy"]:
-            GR.porosity, GR.zeta_model = phi, modele
-            GR.calculate()
-            z[modele] = GR.ksi_loc
-        print(f"  {phi:4.2f}      {z['idelchik']:9.3f}     {z['legacy']:9.3f}     "
-              f"{z['legacy'] / z['idelchik'] - 1:+6.0%}")
+    # variante : diamètre du fil et porosité (à la suite)
+    def perte(porosite, fil_mm):
+        g = ScreenGrid.Object()
+        g.d_hyd, g.porosity = 0.10, porosite
+        g.d_wire = fil_mm / 1000 if fil_mm else None
+        Fluid_connect(g.Inlet, source().Outlet)
+        g.calculate()
+        return g.delta_P
+
+    print("porosité   fil non donné   1 mm   0,1 mm   0,02 mm   (Pa)")
+    for phi in (0.3, 0.4, 0.6, 0.8):
+        print(f"  {phi:.1f}      {perte(phi, None):8.0f}    {perte(phi, 1):7.0f} {perte(phi, 0.1):7.0f}   {perte(phi, 0.02):7.0f}")
 
 Sortie réelle :
 
 .. code-block:: text
 
-   porosité   zeta idelchik   zeta legacy   écart legacy
-     0.30          6.354         5.444       -14%
-     0.50          1.650         1.000       -39%
-     0.60          0.964         0.444       -54%
-     0.80          0.322         0.062       -81%
-     0.90          0.142         0.012       -91%
+   porosité   fil non donné   1 mm   0,1 mm   0,02 mm   (Pa)
+     0.3          3571       3571    3640      4849
+     0.4          1703       1703    1784      2432
+     0.6           542        542     598       893
+     0.8           181        181     212       649
 
-Lecture : le mode ``"legacy"`` oublie le terme ``k0 (1 − φ)``, qui domine
-justement aux fortes porosités des grilles réelles : à 80 % de surface
-ouverte, il donne une perte cinq fois trop faible. Les écarts mesurés
-retombent exactement sur ceux que la bibliothèque déclare dans son code.
-**Écrivez toujours** ``zeta_model = "idelchik"`` ; le défaut n'est conservé que
-pour ne pas changer d'anciens résultats.
+La porosité commande : passer de 60 % à 40 % de surface ouverte triple la perte. Le fil compte
+quand il est **fin** : à 60 % de surface ouverte, un fil de 0,1 mm ajoute 10 %, un fil de 0,02 mm
+65 %. À 80 % de surface ouverte, ce dernier multiplie la perte par 3,6. À partir de 1 mm, il n'ajoute rien à cette vitesse.
 
 Cas limites refusés
 -------------------
@@ -138,12 +139,15 @@ Cas limites refusés
 .. code-block:: python
 
     # à la suite : saisies refusées
-    for nom, reglage in [("porosité 1,0", dict(porosity=1.0, zeta_model="idelchik")),
-                         ("modèle 'borda'", dict(porosity=0.6, zeta_model="borda"))]:
+    essais = {"porosité 1,0": dict(porosity=1.0), "modèle 'borda'": dict(zeta_model="borda"),
+              "fil négatif": dict(d_wire=-0.001), "soie avec fil": dict(k0=2.1, d_wire=0.0001)}
+    for nom, reglage in essais.items():
+        g = ScreenGrid.Object()
         for attribut, valeur in reglage.items():
-            setattr(GR, attribut, valeur)
+            setattr(g, attribut, valeur)
+        Fluid_connect(g.Inlet, source().Outlet)
         try:
-            GR.calculate()
+            g.calculate()
         except ValueError as erreur:
             print(f"{nom:15s} refusé : {erreur}")
 
@@ -153,36 +157,51 @@ Sortie réelle :
 
    porosité 1,0    refusé : porosity doit etre dans ]0.0, 1.0[
    modèle 'borda'  refusé : zeta_model inconnu : 'borda' (attendu 'legacy' ou 'idelchik')
+   fil négatif     refusé : d_wire doit etre > 0
+   soie avec fil   refusé : ScreenGrid : lois a bas Reynolds du fil de soie non codees (Idel'chik 2008, Diagr. 8.6 p. 598) ; laisser d_wire a None.
 
 Pièges
 ------
 
 .. code-block:: python
 
-    # à la suite : faible Reynolds signalé, pas corrigé
-    lent = ScreenGrid.Object()
-    lent.d_hyd, lent.porosity = 0.10, 0.6
-    for modele in ["idelchik", "legacy"]:
-        lent.zeta_model = modele
-        Fluid_connect(lent.Inlet, source(debit_m3h=0.02).Outlet)
-        lent.calculate()
-        print(f"{modele:8s}: Re = {lent.Re:.0f}, régime {lent.re_regime}, "
-              f"hors domaine {lent.out_of_domain}, zeta = {lent.ksi_loc:.3f}")
+    # à la suite : sans le diamètre du fil, le modèle ne voit pas la correction
+    for fil in (None, 0.00002):
+        g = ScreenGrid.Object()
+        g.d_hyd, g.porosity, g.d_wire = 0.10, 0.6, fil
+        Fluid_connect(g.Inlet, source().Outlet)
+        g.calculate()
+        print(f"d_wire = {fil} : régime {g.re_regime}, zeta = {g.ksi_loc:.2f}")
+
+    # fil de soie : deux règles du même ouvrage
+    soie = ScreenGrid.Object()
+    soie.d_hyd, soie.porosity, soie.k0 = 0.10, 0.3, 2.1
+    Fluid_connect(soie.Inlet, source().Outlet)
+    soie.calculate()
+    metal = ScreenGrid.Object()
+    metal.d_hyd, metal.porosity = 0.10, 0.3
+    Fluid_connect(metal.Inlet, source().Outlet)
+    metal.calculate()
+    print(f"Soie, porosité 0,3 : k0 = 2,1 donne {soie.ksi_loc:.1f} ; 1,62 x métal donne {1.62 * metal.ksi_loc:.1f}")
 
 Sortie réelle :
 
 .. code-block:: text
 
-   idelchik: Re = 71, régime transition, hors domaine True, zeta = 0.964
-   legacy  : Re = 71, régime transition, hors domaine True, zeta = 1.616
+   d_wire = None : régime turbulent, zeta = 0.96
+   d_wire = 2e-05 : régime laminaire, zeta = 1.59
+   Soie, porosité 0,3 : k0 = 2,1 donne 6.9 ; 1,62 x métal donne 10.3
 
-* **Le modèle par défaut sous-estime la perte** (variante ci-dessus).
-* **À faible Reynolds (< 1 000), la correction n'est pas appliquée, elle est
-  signalée** : ``re_regime`` et ``out_of_domain`` le disent, mais ζ reste
-  celui de l'écoulement turbulent en mode ``"idelchik"``, car la correction
-  d'Idel'chik n'est publiée que sous forme d'abaque. Le mode ``"legacy"``
-  applique, lui, un renforcement **sans source** identifiée. Testez
-  ``out_of_domain`` avant d'exploiter le résultat.
+* **Sans** ``d_wire``, **le régime affiché est celui de la conduite, pas du fil.** Le modèle annonce
+  « turbulent » alors que le fil est en régime laminaire. Donnez le diamètre du fil dès qu'il est
+  inférieur au millimètre.
+* **Un saut à Reynolds 50.** Les deux lois d'Idel'chik ne se raccordent pas toujours : à 30 % de
+  surface ouverte, ζ passe de 6,8 à 9,1 autour de ce point. Gardez une marge.
+* **Fil de soie : l'ouvrage donne deux règles.** L'équation 8.3 (p. 577) prend ``k0 = 2,1`` ; le
+  diagramme 8.6 (p. 598) multiplie le ζ du fil métallique par 1,62, ce qui donne plus. Le modèle suit
+  la première. Retenez la seconde si vous cherchez une valeur prudente.
+* ``k0`` **négatif est accepté** et peut donner une perte négative.
+* **L'encrassement n'est pas calculé** : la formule vaut pour une toile propre.
 * **ThickGridPlate** (plaque épaisse) n'a pas de variante sur cette page :
   ses entrées sont dans la fiche ci-dessous.
 
@@ -217,8 +236,11 @@ Fiches des modèles
      - ``1.0``
      - facteur geometrique global
    * - ``zeta_model``
-     - ``'legacy'``
-     - —
+     - ``'idelchik'``
+     - ``'legacy'`` : ancien calcul
+   * - ``d_wire``
+     - ``None``
+     - diamètre du fil, m
    * - ``k0``
      - ``1.3``
      - —
@@ -288,17 +310,17 @@ Validation chiffrée : Diagrammes 8.6 et 8.3 d'Idel'chik
 -------------------------------------------------------
 
 **Source.** I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4ᵉ éd. revue et
-augmentée, Begell House, 2008, relu le 08/12/2026 (la bibliothèque cite p. 634 et
-p. 617, qui sont les numéros du fichier PDF) :
+augmentée, Begell House, 2008, relu le 08/12/2026 et le 10/12/2026 :
 
 - **Diagramme 8.6 « Screens », p. 598** — toile de fil métallique circulaire,
-  Re ≥ 10³ : ζwir = 1,3 (1 − f) + (1/f − 1)², avec sa table de f = 0,05 à 1 ;
+  Re ≥ 10³ : ζwir = 1,3 (1 − f) + (1/f − 1)², avec sa table de f = 0,05 à 1 ; entre 50 et 10³,
+  ζ = k′Re ζwir ; en dessous de 50, ζ = 22/Re + ζwir. Re est celui du fil, à la vitesse dans les mailles ;
 - **Diagramme 8.3, p. 594** — grille à lattes épaisses ou plaque perforée épaisse,
   Re ≥ 10⁵ : table « Values of ζ1 at λ = 0,02 » en fonction de l/dh et f, avec la
   colonne du coefficient τ.
 
-**Montage.** ``ScreenGrid`` dans ses deux modes (``idelchik``, et ``legacy``, le
-défaut) aux taux de vide imprimés ; ``ThickGridPlate`` à six points de la table,
+**Montage.** ``ScreenGrid`` dans ses deux modes (``idelchik``, le défaut, et
+``legacy``) aux taux de vide imprimés, puis à quatre Reynolds de fil ; ``ThickGridPlate`` à six points de la table,
 λ = 0,02, en affichant aussi son τ.
 
 .. code-block:: python
@@ -316,7 +338,7 @@ défaut) aux taux de vide imprimés ; ``ThickGridPlate`` à six points de la tab
    # 1) Idel'chik 2008, Diagramme 8.6 p. 598 : toile de fil métallique circulaire,
    #    Re >= 1e3, zeta_wir = 1,3 (1 - f) + (1/f - 1)^2 ; table imprimée
    D8_6 = {0.10: 82.0, 0.20: 17.0, 0.40: 3.00, 0.50: 1.65, 0.60: 0.97, 0.80: 0.32, 0.90: 0.14}
-   print("Toile (ScreenGrid), f : publié / idelchik / legacy (défaut)")
+   print("Toile (ScreenGrid), f : publié / idelchik (défaut) / legacy")
    for f, publie in D8_6.items():
        z = {}
        for mode in ("idelchik", "legacy"):
@@ -326,6 +348,18 @@ défaut) aux taux de vide imprimés ; ``ThickGridPlate`` à six points de la tab
            g.calculate()
            z[mode] = g.ksi_loc
        print(f"  {f:.2f} : {publie:6.2f} / {z['idelchik']:6.2f} / {z['legacy']:6.2f}")
+
+   # Correction à faible Reynolds du fil, même page ; f = 0,5. Le diamètre du fil est choisi
+   # pour obtenir le Reynolds voulu. Re 25 : 22/25 + 1,65.
+   print("Reynolds du fil, f = 0,50 : attendu / modèle")
+   for re_fil, attendu in {25: 22 / 25 + 1.65, 100: 1.24 * 1.65, 200: 1.08 * 1.65, 300: 1.03 * 1.65}.items():
+       g = ScreenGrid.Object()
+       g.d_hyd, g.porosity, g.d_wire = 0.10, 0.5, 0.001
+       Fluid_connect(g.Inlet, source().Outlet)
+       g.calculate()
+       g.d_wire *= re_fil / g.Re_wire
+       g.calculate()
+       print(f"  Re {re_fil} : {attendu:.3f} / {g.ksi_loc:.3f}")
 
    # 2) Diagramme 8.3 p. 594 : grille épaisse / plaque perforée, Re >= 1e5,
    #    table « Values of zeta1 at lambda = 0,02 » et sa colonne tau
@@ -346,7 +380,7 @@ Sortie réelle :
 
 .. code-block:: text
 
-   Toile (ScreenGrid), f : publié / idelchik / legacy (défaut)
+   Toile (ScreenGrid), f : publié / idelchik (défaut) / legacy
      0.10 :  82.00 /  82.17 /  81.00
      0.20 :  17.00 /  17.04 /  16.00
      0.40 :   3.00 /   3.03 /   2.25
@@ -354,6 +388,11 @@ Sortie réelle :
      0.60 :   0.97 /   0.96 /   0.44
      0.80 :   0.32 /   0.32 /   0.06
      0.90 :   0.14 /   0.14 /   0.01
+   Reynolds du fil, f = 0,50 : attendu / modèle
+     Re 25 : 2.530 / 2.530
+     Re 100 : 2.046 / 2.046
+     Re 200 : 1.782 / 1.782
+     Re 300 : 1.700 / 1.700
    Plaque épaisse (ThickGridPlate), l/dh, f : tau publié / modèle ; zeta1 publié / modèle
      0.2, 0.50 : 1.22 / +1.22 ;   4.08 /   4.09 (+0 %)
      0.4, 0.50 : 1.10 / +1.10 ;   3.92 /   3.92 (-0 %)
@@ -369,10 +408,10 @@ Sortie réelle :
    * - Modèle
      - Écart à la table imprimée
      - Verdict
-   * - ``ScreenGrid``, ``zeta_model = "idelchik"``
+   * - ``ScreenGrid``, ``"idelchik"`` (défaut), avec ou sans ``d_wire``
      - ≤ 1 % (arrondi d'impression : 3,03 contre 3,00 à f = 0,4)
      - **validé**
-   * - ``ScreenGrid``, ``"legacy"`` (défaut)
+   * - ``ScreenGrid``, ``"legacy"``
      - −39 % à f = 0,5 ; −81 % à f = 0,8 ; −93 % à f = 0,9
      - **à ne pas utiliser**
    * - ``ThickGridPlate`` (``tau_model = "table"``, défaut)
@@ -381,10 +420,11 @@ Sortie réelle :
 
 **Ce que les chiffres disent.**
 
-- La forme complète d'Idel'chik (``zeta_model = "idelchik"``) retrouve la table à
-  l'arrondi près : c'est le réglage de l'exemple de cette page. Le défaut
-  ``legacy`` n'a que le terme (1/f − 1)² : il sous-estime d'autant plus que la
-  grille est ouverte (défaut déjà consigné dans ``BUGS_LIB.md``).
+- Le défaut de ``ScreenGrid`` retrouve la table à l'arrondi près sur les sept porosités essayées,
+  et les corrections à faible Reynolds exactement. À 0,30 et 0,35, non repris ici, la table imprimée (6,20
+  et 4,10) est 2,4 et 4,5 % sous la formule de la même page ; le modèle suit la formule.
+- L'ancien mode ``legacy`` n'a que le terme (1/f − 1)² : il sous-estime d'autant plus que la grille
+  est ouverte.
 - ``ThickGridPlate`` lit τ dans la colonne imprimée et retrouve ζ1 à 0,3 % près.
   Hors de la colonne, ``tau_model = "formule"`` applique (2,4 − l̄)·10^(−φ), bornée
   à 0 : c'est la forme qui redonne la colonne (0,243 pour 0,24 à l̄ = 1). L'ouvrage
@@ -394,10 +434,11 @@ Sortie réelle :
   1 383. Ne pas lire ces deux cases.
 
 *Historique* : jusqu'au 08/12/2026, ``ThickGridPlate`` calculait τ = (2,4 − l̄)·φ
-(−29 % à +49 % sur ζ1) ; corrigé dans la bibliothèque (commit 21a49399).
+(−29 % à +49 % sur ζ1) ; corrigé dans la bibliothèque (commit 21a49399). Le défaut de
+``ScreenGrid`` est passé de ``legacy`` à ``idelchik`` le 10/12/2026 (commit b1505e25).
 
-**Conclusion.** ``ScreenGrid`` validé en mode ``idelchik`` seulement — régler
-``zeta_model = "idelchik"``. ``ThickGridPlate`` validé avec son défaut.
+**Conclusion.** ``ScreenGrid`` et ``ThickGridPlate`` sont validés avec leurs réglages par défaut. Le fil
+de soie et l'encrassement ne sont pas contrôlés.
 
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
 
@@ -418,6 +459,10 @@ Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
         - 0,97
         - 0,96
         - −1 %
+      * - Fil à Re 100, f = 0,5
+        - 2,046
+        - 2,046
+        - 0
       * - Toile, f = 0,6, ``legacy``
         - 0,97
         - 0,44
@@ -427,5 +472,5 @@ Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
         - 2,64
         - 0
 
-   **Conclusion.** ``ScreenGrid`` validé en mode ``idelchik`` ; ``ThickGridPlate``
-   validé (détail : :ref:`validation_grilles_idelchik`).
+   **Conclusion.** ``ScreenGrid`` et ``ThickGridPlate`` validés avec leurs défauts
+   (détail : :ref:`validation_grilles_idelchik`).

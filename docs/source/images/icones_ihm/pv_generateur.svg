@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Générateur PV">
+  <title>Générateur PV</title>
+  <desc>Générateur photovoltaïque câblé : modules en série dans une chaîne, chaînes en parallèle.</desc>
+  <metadata>{"standard": "pictogramme ESM", "name": "Générateur PV", "ports": []}</metadata>
+  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="2" width="60" height="60" rx="8"/>
+    <circle cx="50" cy="12" r="4" stroke="#d7a12f"/>
+    <path d="M50 5 V7 M50 17 V19 M43 12 H45 M55 12 H57"/>
+    <rect x="10" y="26" width="12" height="9"/>
+    <path d="M10 30.5 H22 M16 26 V35"/>
+    <rect x="26" y="26" width="12" height="9"/>
+    <path d="M26 30.5 H38 M32 26 V35"/>
+    <rect x="10" y="42" width="12" height="9"/>
+    <path d="M10 46.5 H22 M16 42 V51"/>
+    <rect x="26" y="42" width="12" height="9"/>
+    <path d="M26 46.5 H38 M32 42 V51"/>
+    <path d="M22 30.5 H26 M22 46.5 H26 M38 30.5 H44 V46.5 H38"/>
+    <path d="M44 38.5 H54" stroke="#1d5f86"/>
+    <path d="M51 35.5 L54 38.5 L51 41.5" stroke="#1d5f86"/>
+  </g>
+</svg>

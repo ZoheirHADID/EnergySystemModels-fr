@@ -51,10 +51,24 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 #: paquets de la bibliothèque dont un import désigne un modèle enveloppé
 PAQUETS_MODELES = ("AHU", "ThermodynamicCycles", "HeatTransfer", "Separation", "Distillation",
                    "PinchAnalysis", "energysystemmodels", "Electrical", "Facture", "IPMVP",
-                   "MeteoCiel", "OpenWeatherMap", "PV", "CEE")
+                   "MeteoCiel", "OpenWeatherMap", "PV", "CEE", "Building")
 #: imports qui relient des ports, pas des modèles
 IMPORTS_OUTILS = re.compile(r"\.Connect$|\.Connect\.|Port$|\.FluidPort\b|\.AirPort\b|"
                             r"\.References|\.utils|helpers")
+#: page à citer en premier quand les imports du nœud ne mènent pas à la bonne
+_VANNES = "004-hydraulic/vannes_regulation_reseau.rst"
+PAGE_PRINCIPALE = {
+    "Bâche (niveau variable)": "013-simulation-temporelle/bache_niveau.rst",
+    "Afficheur multi-signaux": "013-simulation-temporelle/signaux_operations.rst",
+    "Échangeur au pincement": "002-thermodynamic_cycles/echangeur_pincement.rst",
+    "Réducteur de pression aval (PRV)": _VANNES,
+    "Maintien de pression amont (PSV)": _VANNES,
+    "Limiteur de débit (FCV)": _VANNES,
+    "Brise-charge (PBV)": _VANNES,
+    "Vanne à courbe de perte (GPV)": _VANNES,
+    "Émetteur (buse, sprinkler, fuite)": _VANNES,
+    "Volume de bâtiment": "003-batiment/buildingrc.rst",
+}
 #: pages qui citent les modèles sans les documenter
 PAGES_EXCLUES = ("interface/", "gui_tools.rst", "api.rst", "usage/", "nomenclature.rst",
                  "usage.rst", "quickstart.rst", "ports_connexions.rst")
@@ -292,6 +306,11 @@ def relever() -> list[dict]:
             for p in _pages_du_modele(carte, m):
                 if p not in pages:
                     pages.append(p)
+        principale = PAGE_PRINCIPALE.get(classe.op_title)
+        if principale:
+            if not (SOURCE / principale).exists():
+                raise FileNotFoundError(f"{classe.op_title} : {principale}")
+            pages = [principale] + [p for p in pages if p != principale]
 
         fiches.append({
             "op_code": op_code,

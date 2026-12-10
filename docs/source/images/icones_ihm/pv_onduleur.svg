@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Onduleur">
+  <title>Onduleur</title>
+  <desc>Conversion continu vers alternatif : trait et symbole continu à gauche, sinusoïde à droite.</desc>
+  <metadata>{"standard": "pictogramme ESM", "name": "Onduleur", "ports": []}</metadata>
+  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="2" width="60" height="60" rx="8"/>
+    <path d="M8 32 H20"/>
+    <path d="M14 26 V38 M20 24 V40" stroke="#8c8c8c"/>
+    <rect x="20" y="16" width="24" height="32" rx="3"/>
+    <path d="M26 24 H38 M26 32 H38 M26 40 H38" stroke="#8c8c8c" stroke-width="1.5"/>
+    <path d="M44 32 H56" stroke="#1d5f86"/>
+    <path d="M44 26 q3 -6 6 0 q3 6 6 0" stroke="#1d5f86"/>
+    <path d="M44 38 q3 6 6 0 q3 -6 6 0" stroke="#1d5f86"/>
+  </g>
+</svg>

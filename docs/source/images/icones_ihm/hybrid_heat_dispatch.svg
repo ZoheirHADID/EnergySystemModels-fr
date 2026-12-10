@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Appoint électrique : dispatch">
+  <title>Appoint électrique : dispatch</title>
+  <desc>Arbitrage horaire gaz / électricité selon le prix spot, réserves de RTE et puissance souscrite.</desc>
+  <metadata>{"standard": "pictogramme ESM", "name": "Appoint électrique : dispatch", "ports": []}</metadata>
+  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="2" width="60" height="60" rx="8"/>
+    <path d="M8 54 H56 M8 54 V10" stroke="#555555"/>
+    <path d="M8 26 L16 22 L22 36 L28 46 L34 44 L40 30 L46 18 L52 24 L56 20" stroke="#2f7fd7"/>
+    <path d="M8 34 H56" stroke="#d73f2f" stroke-dasharray="4 3"/>
+    <path d="M20 38 V50 M26 38 V50 M32 38 V50" stroke="#d7a12f" stroke-width="3"/>
+  </g>
+</svg>
