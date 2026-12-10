@@ -16,6 +16,7 @@ Usage :
 from __future__ import annotations
 
 import argparse
+import re
 import json
 import math
 import subprocess
@@ -158,8 +159,15 @@ def _date(iso):
     return f"{j}/{m}/{a}"
 
 
+# Le guide est public : une note de la bibliothèque peut citer la facture d'un site
+# réel. Seuls les fournisseurs et gestionnaires nationaux restent nommés.
+_FACTURE_NOMMEE = re.compile(
+    r"\b(factures?) (?!EDF|ENGIE|Enedis|TURPE|HTA|BT|CU|LU|MU)[A-Z][a-zé]+(?: \([A-Z][\w' -]+\))?")
+
+
 def _cellule(texte):
-    return str(texte).replace("\n", " ").strip()
+    texte = str(texte).replace("\n", " ").strip()
+    return _FACTURE_NOMMEE.sub(lambda m: m[1] + (" réelles" if m[1].endswith("s") else " réelle"), texte)
 
 
 def tableau(grilles, n_postes, cle):

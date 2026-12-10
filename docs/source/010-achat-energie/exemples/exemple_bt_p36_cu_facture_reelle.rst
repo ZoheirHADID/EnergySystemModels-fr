@@ -1,8 +1,8 @@
 Exemple BT > 36 kVA — CU : contrôle d'une facture réelle
 --------------------------------------------------------
 
-**Contexte** : contrôle poste par poste d'une facture réelle d'électricité
-(n° 1142858E), contrat unique BT > 36 kVA, courte utilisation (CU), 140 kVA
+**Contexte** : contrôle poste par poste d'une facture réelle d'électricité,
+rendue anonyme : contrat unique BT > 36 kVA, courte utilisation (CU), 140 kVA
 souscrits sur les quatre postes. Relevé du 09/12/2025 au 09/01/2026
 (32 jours, bornes incluses), 10 742 kWh. Le calcul reproduit **chaque montant
 imprimé au centime**, jusqu'au total TTC de 2 860,14 EUR.
@@ -160,8 +160,6 @@ Lecture des montants :
 - **Grille** : TURPE 7 au 01/08/2025 (délibération CRE n° 2025-78), qui couvre
   toute la période ; une facture à cheval sur l'indexation du 1er août est
   découpée automatiquement en BT > 36 kVA.
-
-Ce cas est verrouillé par ``test/Facture/France/test_turpe_factures_energem_bt36.py``.
 
 .. admonition:: Validation : facture réelle d'un fournisseur
    :class: validation

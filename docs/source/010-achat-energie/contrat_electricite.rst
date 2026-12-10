@@ -1330,7 +1330,7 @@ Exemples par option tarifaire
    exemples/exemple_bt_p36_cu_facture_reelle
    
 
-.. admonition:: Validation : facture réelle BT > 36 kVA n° 1142858E, relue
+.. admonition:: Validation : facture réelle BT > 36 kVA, relue
    :class: validation
 
    **Source** : facture d'électricité d'un fournisseur, contrat unique

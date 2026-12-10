@@ -1871,7 +1871,7 @@
   "docs/source/010-achat-energie/contrat_electricite.rst": {
    "blocs": 14,
    "empreinte": "74c9c9873f1d5afe",
-   "mesure": "2026-12-10T01:53",
+   "mesure": "2026-12-10T13:34",
    "figures": [
     "../images/schema_turpe.svg"
    ],
@@ -1931,7 +1931,7 @@
   "docs/source/010-achat-energie/exemples/exemple_bt_p36_cu_facture_reelle.rst": {
    "blocs": 2,
    "empreinte": "2d658096dfb3010d",
-   "mesure": "2026-12-10T09:13",
+   "mesure": "2026-12-10T13:34",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -2007,8 +2007,8 @@
   },
   "docs/source/010-achat-energie/grilles_turpe.rst": {
    "blocs": 3,
-   "empreinte": "1020291b7bf7cc71",
-   "mesure": "2026-12-10T09:13",
+   "empreinte": "3c16a1491dc53d12",
+   "mesure": "2026-12-10T13:35",
    "figures": [],
    "blocage": null,
    "motif": "",

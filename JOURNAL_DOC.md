@@ -2519,7 +2519,7 @@ expliqués dans la page.
   - variante facture à cheval sur deux grilles (BT > 36 kVA découpée TURPE 6 / TURPE 7, HTA refusée avec la date de coupe) ;
   - ligne `facturation_fixe` dans la table de `input_Facture`.
 
-  Piège 1 corrigé (il niait le découpage BT > 36 kVA, en place depuis le 26/10/2026) ; pièges 6 (CTA à cheval) et 7 (lignes imprimées) ajoutés. Encadré générique « TURPE 6 » remplacé par la facture réelle n° 1142858E, reproduite au centime. Défaut trouvé : CTA d'une facture à cheval sur le 01/02/2026 au taux du dernier jour avec `facturation_fixe` à `None` ou `"mois"` (15 % contre 18,80 % au jour) → BUGS_LIB.
+  Piège 1 corrigé (il niait le découpage BT > 36 kVA, en place depuis le 26/10/2026) ; pièges 6 (CTA à cheval) et 7 (lignes imprimées) ajoutés. Encadré générique « TURPE 6 » remplacé par une facture réelle, reproduite au centime. Défaut trouvé : CTA d'une facture à cheval sur le 01/02/2026 au taux du dernier jour avec `facturation_fixe` à `None` ou `"mois"` (15 % contre 18,80 % au jour) → BUGS_LIB.
 - **Banc.** 5 → 5. **Build.** 0 warning.
 - **Suivant.** Reprise de la boucle : encadrés génériques aérauliques ; VB6 dès le push lib.
 
@@ -3214,3 +3214,11 @@ expliqués dans la page.
 - **Mesuré.** Scène livrée et sept variantes simulées. 1,125 + 0,225 − 0,500 = 0,850 kW.
 - **Défaut.** Si la batterie échoue, le volume se calcule sans air neuf et affiche « ok ». `BUGS_LIB.md`, demande à la bibliothèque.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** G4 ou I2, premier item encore ouvert.
+
+## 2026-12-10 (midi, 156) — Factures réelles rendues anonymes ; H4, I2 et F8 clos
+
+- **Unité.** Relevé des items ouverts, puis chapitre 010-achat-energie.
+- **Fait.** Le guide est public et citait le numéro d'une facture réelle, son fournisseur et la commune du site. Tout est retiré. `tools/grilles_turpe.py` remplace désormais toute facture nommée par « facture réelle », sauf les fournisseurs nationaux cités sans site.
+- **Clos après vérification.** H4 (l'éthane passe dans `set_mixture`), I2 (aucune entrée *à documenter*), F8 (encadrés de validation).
+- **Reste ouvert.** L'historique git garde les anciennes versions. Les notes d'origine sont dans `coefficients_elec.json` de la bibliothèque : demande envoyée.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** G4, puis pages à rejouer après les corrections de la bibliothèque.
