@@ -253,7 +253,7 @@ dans :doc:`date_validite`.
    * - ``BAR-TH-122``
      - Récupérateur de chaleur à condensation
      - ``CEE.BAR_TH_122(…)``
-     - ``nombre_appartements`` : ex. 40 · ``puissance_chaudieres_equipees`` : ex. 200 · ``puissance_chaufferie`` : ex. 300 · ``avec_bar_th_150`` : ``'non'`` · ``puissance_pac`` : ex. 100 · ``zone`` : ``"H1"``, ``"H2"``, ``"H3"`` · ``departement`` : ex. 69
+     - ``nombre_appartements`` : ex. 40 · ``puissance_chaudieres_equipees`` : ex. 200 · ``puissance_chaufferie`` : ex. 300 · ``avec_bar_th_150`` : ``True`` ou ``False`` · ``puissance_pac`` : kW, si ``avec_bar_th_150=True`` · ``zone`` : ``"H1"``, ``"H2"``, ``"H3"`` · ``departement`` : ex. 69
      - en vigueur depuis le 20/03/2015, sans fin connue
    * - ``BAR-TH-123``
      - Optimiseur de relance en chauffage collectif
@@ -283,7 +283,7 @@ dans :doc:`date_validite`.
    * - ``BAR-TH-130``
      - Surperformance énergétique pour un bâtiment neuf (France métropolitaine)
      - ``CEE.BAR_TH_130(…)``
-     - ``cef`` : ex. 2.5 · ``sref`` : ex. 100 · ``cep_max`` : ex. 50 · ``mode_chauffage`` : ``'electrique'`` · ``mode_ecs`` : ``'electrique'`` · ``cef_max`` : ex. 3
+     - ``cef`` : ex. 15 · ``sref`` : ex. 100 · ``cep_max`` : ex. 50 · ``mode_chauffage`` : ``'electrique'`` · ``mode_ecs`` : ``'electrique'`` · ``cef_max`` : remplace le calcul depuis ``cep_max``
      - en vigueur, du 26/07/2017 au 31/12/2027
    * - ``BAR-TH-131``
      - Isolation d’un réseau hydraulique d’eau chaude sanitaire
@@ -308,7 +308,7 @@ dans :doc:`date_validite`.
    * - ``BAR-TH-141``
      - Climatiseur performant (France d'outre-mer)
      - ``CEE.BAR_TH_141(…)``
-     - ``puissance_frigorifique`` : ex. 3.5 · ``puissance_btu`` : ex. 9000 · ``seer`` : ex. 7 · ``classe`` : ``'A++'`` · ``nombre_climatiseurs`` : ex. 2
+     - ``puissance_frigorifique`` : 2.05 ou 2.64 · ``puissance_btu`` : 7000 ou 9000, à la place des kW · ``seer`` : ex. 7 · ``classe`` : ``'A'``, ``'A+'``, ``'A++'``, ``'A+++'`` · ``nombre_climatiseurs`` : ex. 2
      - en vigueur, du 20/03/2015 au 31/07/2030
    * - ``BAR-TH-143``
      - Système solaire combiné (France métropolitaine)
@@ -323,7 +323,7 @@ dans :doc:`date_validite`.
    * - ``BAR-TH-148``
      - Chauffe-eau thermodynamique à accumulation
      - ``CEE.BAR_TH_148(…)``
-     - ``type_logement`` : ``'maison'`` · ``engagement_avant_26_09_2017`` : ex. False
+     - ``type_logement`` : ``'maison'`` · ``engagement_avant_26_09_2017`` : anciennes versions seulement
      - en vigueur, du 01/01/2015 au 31/12/2030
    * - ``BAR-TH-150``
      - Pompe à chaleur collective à absorption de type air/eau ou eau/eau
@@ -413,17 +413,17 @@ dans :doc:`date_validite`.
    * - ``BAR-TH-173``
      - Système de régulation par programmation horaire pièce par pièce
      - ``CEE.BAR_TH_173(…)``
-     - ``nombre_emetteurs`` : ex. 8 · ``type_logement`` : ``'maison'`` · ``zone`` : ``"H1"``, ``"H2"``, ``"H3"`` · ``departement`` : ex. 69 · ``classe_regulation`` : ``'classe_III'`` · ``surface_chauffee`` : ex. 110
+     - ``nombre_emetteurs`` : ex. 8 · ``type_logement`` : ``'maison'`` · ``zone`` : ``"H1"``, ``"H2"``, ``"H3"`` · ``departement`` : ex. 69 · ``classe_regulation`` (``'A'``, ``'B'``) et ``surface_chauffee`` : anciennes versions seulement
      - en vigueur, du 30/11/2023 au 31/12/2026
    * - ``BAR-TH-174``
      - Rénovation d’ampleur d’une maison individuelle (France métropolitaine)
      - ``CEE.BAR_TH_174(…)``
-     - ``sauts_classe`` : ex. 3 · ``surface_habitable`` : ex. 100 · ``sauts_classe_etape1`` : ex. 2
+     - ``sauts_classe`` : ex. 3 · ``surface_habitable`` : ex. 100 · ``sauts_classe_etape1`` : seconde étape seulement
      - en vigueur, du 01/01/2024 au 31/12/2030
    * - ``BAR-TH-175``
      - Rénovation d’ampleur d’un appartement (France métropolitaine)
      - ``CEE.BAR_TH_175(…)``
-     - ``sauts_classe`` : ex. 3 · ``surface_habitable`` : ex. 100 · ``sauts_classe_etape1`` : ex. 2
+     - ``sauts_classe`` : ex. 3 · ``surface_habitable`` : ex. 100 · ``sauts_classe_etape1`` : seconde étape seulement
      - en vigueur, du 01/01/2024 au 31/12/2030
    * - ``BAR-TH-176``
      - Système de régulation de la consommation d’un chauffe-eau électrique à effet Joule

@@ -1483,3 +1483,14 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Par ailleurs.** 1 460 montants des 53 autres fiches tertiaires : aucun écart.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-cee-gtb-ecs-2026-12-10.md`.
 - **Statut.** ouvert ; la page fournit la fonction `gtb`.
+
+## 2026-12-10 — `CEE` résidentiel : « non » lu comme « oui », taux en fraction, version de BAR-TH-174/175
+
+- **Page.** `011-cee/residentiel`.
+- **Constat 1.** `BAR_TH_122(avec_bar_th_150="non")` vaut `True` : 434,7 MWh cumac au lieu de 652,0. L'exemple du guide s'y était trompé. Même défaut sur `BAT_TH_158(rooftop="non")`.
+- **Constat 2.** `BAR_TH_102(taux_couverture=0.5)` accepté pour 50 % : volume divisé par 100.
+- **Constat 3.** BAR-TH-174 et 175 : avertissement « le montant peut être faux » depuis le 01/09/2026, alors que la version A86.4 porte les mêmes montants.
+- **Constat 4.** `BAR_TH_141` ignore `puissance_frigorifique` si `puissance_btu` est donné, même incohérent.
+- **Par ailleurs.** 1 287 montants des 56 fiches résidentielles : aucun écart.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-cee-residentiel-2026-12-10.md`.
+- **Statut.** ouvert.

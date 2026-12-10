@@ -2786,3 +2786,12 @@ expliqués dans la page.
 - **Corrigé.** Variante en double retirée ; section Pièges ajoutée ; valeurs inexistantes dans deux exemples (BAT-EQ-117 `option='standard'`, BAT-TH-142 `type_batiment='bureaux'`) ; cellules « ex. None » des quatre pages concernées.
 - **Non contrôlé.** Éligibilité et anciennes versions.
 - **Banc.** 5 → 5. **Build.** 0 warning. État par classe : 0 changement. **Suivant.** Même contrôle pour `residentiel`, puis `reseaux_transport` et `agriculture`. Comparer aussi les rédactions successives d'un même numéro de version.
+
+## 2026-12-10 (nuit, 106) — CEE résidentiel : 1 287 montants contrôlés, aucun écart (F8)
+
+- **Unité.** `011-cee/residentiel.rst` (56 fiches codées, `CEE.fiches_bar`).
+- **Contrôlé.** 1 287 montants contre la section 5 des 56 fiches, toutes dans la version en vigueur au 28/09/2026 : 43 copies ADEME, 12 annexes d'arrêtés (INERIS), BAR-TH-135 (ATEE). Paliers pris aux bornes. Sources fusionnées en 300.51.
+- **Corrigé.** Exemples faux : BAR-TH-122 (`'non'` lu comme oui, 434,7 → 652,0 MWh cumac), BAR-TH-130 (`cef` irréaliste), BAR-TH-141 (kW et BTU/h incohérents), BAR-TH-173 (classe inexistante), BAR-TH-174/175 (montraient la seconde étape). Variante en double au titre faux (« zone H1 » pour Marseille) retirée. Section Pièges ajoutée.
+- **Défauts trouvés.** Texte accepté pour un booléen, taux en fraction, version A86.4 absente. BUGS_LIB, demande `sprint/demande-loop-doc-fr-cee-residentiel-2026-12-10.md`.
+- **Non contrôlé.** Éligibilité, bonifications, anciennes versions.
+- **Banc.** 5 → 5. **Build.** 0 warning. État par classe : 0 changement. **Suivant.** `reseaux_transport`, puis `agriculture`. Versions récentes : pages des arrêtés sur aida.ineris.fr.
