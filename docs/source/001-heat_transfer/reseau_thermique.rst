@@ -183,6 +183,53 @@ Le livre publie 3 625 W/m² avec σ arrondi à 5,67·10⁻⁸ ; avec ``sigma=5.6
 on retrouve sa valeur. Quand la surface 2 devient très grande, ``RadiationExchange``
 rejoint ``Radiation`` (petit objet dans une grande enceinte).
 
+Variante : un élément à sa propre loi, ``ThermalElement``
+---------------------------------------------------------
+
+Une loi d'échange absente de la bibliothèque (essai, catalogue) s'ajoute en
+héritant de ``ThermalElement`` : la méthode ``heat_flow(Ta, Tb)`` reçoit les
+températures en K et rend le flux de ``port_a`` vers ``port_b`` (W) et ses deux
+dérivées, dont le solveur de Newton a besoin.
+
+.. code-block:: python
+
+   from HeatTransfer.ThermalNetwork import (FixedTemperature, Convection, Heat_connect,
+                                            ThermalElement, ThermalNetwork)
+
+   class ContactNonLineaire(ThermalElement):
+       """Q = C (Ta - Tb)^1,25 : loi d'échange donnée par un essai, hors bibliothèque."""
+       def __init__(self, C):
+           super().__init__()
+           self.C = C
+
+       def heat_flow(self, Ta, Tb):                 # Ta, Tb en K
+           dT = Ta - Tb
+           s = 1.0 if dT >= 0 else -1.0
+           Q = s * self.C * abs(dT) ** 1.25
+           dQ = 1.25 * self.C * abs(dT) ** 0.25      # dQ/dTa ; dQ/dTb = -dQ
+           return Q, dQ, -dQ
+
+   chaud, froid = FixedTemperature(80), FixedTemperature(20)
+   contact, film = ContactNonLineaire(C=2.0), Convection(10, 1.0)
+   Heat_connect(chaud.port, contact.port_a)
+   Heat_connect(contact.port_b, film.port_a)
+   Heat_connect(film.port_b, froid.port)
+
+   r = ThermalNetwork(chaud).solve()
+   print(f"Statut : {r.status} ({r.iterations} itérations)")
+   print(f"Flux {contact.Q_W:.1f} W, interface {contact.Tb_degC:.2f} °C, R sécante {contact.R_K_W:.4f} K/W")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Statut : converged (3 itérations)
+   Flux 200.7 W, interface 40.07 °C, R sécante 0.1989 K/W
+
+Contrôle à la main : film 10 W/K × (40,07 − 20) = 200,7 W ; contact
+2 × 39,93^1,25 = 200,7 W. ``R_K_W`` rend, pour un élément non linéaire, la
+résistance sécante au point résolu.
+
 Pièges
 ------
 

@@ -3637,3 +3637,10 @@ expliqués dans la page.
 - **Fait.** `ng_boiler_efficiency`, exemple 3 : le port employé seul (composition, T, `calculate_properties`), piège « sans T, rien n'est calculé et rien n'est dit ».
 - **Mesuré.** Fumées CO₂ 8,5 / H₂O 17 / N₂ 72 / O₂ 2,5 % à 120 °C : h 105,6 kJ/kg, cp 1 121 J/kg/K, 1,239 kg/Nm³, rosée 56,9 °C. Recalcul à la main : Psat⁻¹(17,2 kPa) = 56,86 °C (CoolProp) ; 27,77 / 22,414 = 1,239. **Banc.** Page au cran 5 (11 blocs), 302 pages, aucun recul. Cliquet 0 nom faux. **Build.** 0 warning.
 - **Suivant.** Classes absentes restantes hors cœur ; garde `API_FICTIVE` (décision de Zoheir).
+
+## 2026-12-10 (soir, 210) — Élément thermique personnalisé
+
+- **Unité.** `HeatTransfer.ThermalNetwork.ThermalElement` (absente de l'état par classe).
+- **Fait.** Variante de `reseau_thermique` : élément à loi propre Q = C·ΔT^1,25 par héritage (`heat_flow` rend Q et ses deux dérivées), relié en série à un film de convection.
+- **Mesuré.** Convergé en 3 itérations ; 200,7 W, interface 40,07 °C, R sécante 0,1989 K/W. Recalcul : 10 × 20,07 = 200,7 ; 2 × 39,93^1,25 = 200,7. **Banc.** Page au cran 5 (4 blocs), 302 pages, aucun recul. Cliquet 0 nom faux. **Build.** 0 warning (soulignement de titre corrigé).
+- **Suivant.** `branch_equivalent.BranchEquivalent`, `nodal_network.PidLoop` (garde `API_FICTIVE`) ; classes privées laissées sans objet.
