@@ -3387,3 +3387,12 @@ expliqués dans la page.
 - **Contrôle.** Seader 2011, exemple 14.11 p. 533 : flux d'eau −2,2 %, flux de sel +0,2 %, pression osmotique +8 % (+17 % à 35 g/L). VB62 : 26 tests rejoués sur la version livrée.
 - **Défauts.** Saumure non contrôlée, unité de `Js_flux`, van't Hoff idéal : BUGS_LIB et demande à la bibliothèque.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** `StraightPipe.transport_hold`, `AirCoolerDesignHEX.airflow_reference_degC` ; reprises après VB60 et VB65.
+
+## 2026-12-10 (après-midi, 178) — Aéroréfrigérant : choisir les ventilateurs
+
+- **Unité.** `AirCoolerDesignHEX.airflow_reference_degC`, absent du guide ; page `aerorefrigerant`.
+- **Fait.** Section « Choisir les ventilateurs » (référence du débit, moteur contre consommation, altitude). `transport_hold` nommé dans `retards_mesure`.
+- **Corrigé.** La page disait que l'aéroréfrigérant n'a pas de nœud : faux, renvoi vers le nœud et sa scène. Paragraphe en double retiré. Section des 40 % raccourcie, deux affirmations sans source retirées.
+- **Contrôle.** Feidt 2010, BE 8 940 p. 16-17, relu : débit par ventilateur 94,6 m³/s, exact avec la référence à 20 °C.
+- **Défaut.** Hiver compté deux fois par défaut : BUGS_LIB et demande à la bibliothèque.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** `Compressor.allow_wet_discharge`, options de `PV` et `EnergyBill` ; reprises après VB60 et VB65.

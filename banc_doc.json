@@ -114,9 +114,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/aerorefrigerant.rst": {
-   "blocs": 6,
-   "empreinte": "598304f0df721fdc",
-   "mesure": "2026-12-10T16:16",
+   "blocs": 8,
+   "empreinte": "6cc8d9fe398efb1d",
+   "mesure": "2026-12-10T16:58",
    "figures": [
     "../images/schema_aerorefrigerant_geometrie.svg",
     "../images/schema_aerorefrigerant_connexions.svg",
@@ -124,7 +124,7 @@
    ],
    "blocage": null,
    "motif": "",
-   "extraits": 1,
+   "extraits": null,
    "cran": 5,
    "nom": "personnalisable",
    "cran_max": 5,
@@ -2262,7 +2262,7 @@
   "docs/source/013-simulation-temporelle/retards_mesure.rst": {
    "blocs": 4,
    "empreinte": "f0f35734da99ad76",
-   "mesure": "2026-12-10T07:43",
+   "mesure": "2026-12-10T16:58",
    "figures": [],
    "blocage": null,
    "motif": "",

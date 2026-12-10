@@ -294,6 +294,11 @@ Paramètres à personnaliser
      - température d'air minimale (°C) : dimensionne le débit volumique et la
        puissance des ventilateurs (air plus dense l'hiver)
      - −10 à 10 °C
+   * - ``airflow_reference_degC``
+     - ``None`` → ``TminAmb``
+     - température de référence du débit par ventilateur ; **saisir 20**, voir
+       :ref:`aerorefrigerant_ventilateurs`
+     - 20 °C
 
 Variante : un été à 33 °C
 -------------------------
@@ -330,6 +335,72 @@ UA requis : la baie unique passe de 20 % à **8 % de marge**. C'est la
 température d'air de dimensionnement qui fait le prix d'un aéroréfrigérant :
 elle se choisit sur les données météo du site (voir :doc:`../008-meteo/index`),
 pas sur une moyenne.
+
+.. _aerorefrigerant_ventilateurs:
+
+Variante : choisir les ventilateurs
+-----------------------------------
+
+**Saisissez** ``airflow_reference_degC = 20``. La vitesse d'air du barème est donnée à 20 °C
+(Feidt, éq. 23). Par défaut, le modèle la ramène à ``TminAmb`` : le froid de l'hiver est
+alors compté deux fois, dans le débit puis dans la puissance. À la suite de l'exemple :
+
+.. code-block:: python
+
+   def ventilation(T_hiver, reference, P_air_bar=1.01325, **options):
+       """Aéroréfrigérant de l'exemple ; reference = None (défaut) ou 20 (Feidt)."""
+       ext = Source.Object()
+       ext.fluid, ext.Ti_degC, ext.Pi_bar, ext.F = "air", 30, P_air_bar, 100.0
+       ext.calculate()
+       a = AirCoolerDesignHEX()
+       Fluid_connect(a.Fluid_Inlet, eau.Outlet)
+       Fluid_connect(a.Air_Inlet, ext.Outlet)
+       a.To_fluid, a.L_tube, a.TminAmb, a.airflow_reference_degC = 45, 6, T_hiver, reference
+       for nom, valeur in options.items():
+           setattr(a, nom, valeur)
+       a.calculate()
+       # puissance avant l'arrondi aux 5 kW supérieurs (Feidt, éq. 25 et 26), pour tous les ventilateurs
+       a.P_ete_kW = a.nb_vent * a.F_vent_m3s * a.Pression_statique_ventilateur / (0.6 * 0.95) / 1000
+       return a
+
+   for T_hiver in (5, -15):
+       for reference in (None, 20):
+           a = ventilation(T_hiver, reference)
+           print(f"hiver {T_hiver:3d} °C, référence {str(reference):4s} : {a.F_vent_m3s:.1f} m³/s par ventilateur, "
+                 f"moteurs {a.nb_vent} x {a.P_vent / 1000:.0f} kW, absorbé à 30 °C {a.P_ete_kW:.1f} kW")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   hiver   5 °C, référence None : 53.9 m³/s par ventilateur, moteurs 2 x 20 kW, absorbé à 30 °C 28.4 kW
+   hiver   5 °C, référence 20   : 51.2 m³/s par ventilateur, moteurs 2 x 15 kW, absorbé à 30 °C 26.9 kW
+   hiver -15 °C, référence None : 58.1 m³/s par ventilateur, moteurs 2 x 20 kW, absorbé à 30 °C 30.6 kW
+   hiver -15 °C, référence 20   : 51.2 m³/s par ventilateur, moteurs 2 x 20 kW, absorbé à 30 °C 26.9 kW
+
+* Avec la référence à 20 °C, le débit ne dépend plus de l'hiver. Seul le moteur en dépend.
+* Pour un hiver à 5 °C, le réglage par défaut fait passer les moteurs de 15 à 20 kW.
+* ``P_elec`` est la puissance des **moteurs à installer** : calculée par temps froid, puis
+  arrondie aux 5 kW supérieurs. Ce n'est pas une consommation. Pour un bilan annuel, partez
+  de la puissance absorbée (26,9 kW ici), à diviser encore par le rendement du moteur.
+
+**En altitude**, l'air est moins dense. Saisissez la pression réelle dans la source d'air :
+
+.. code-block:: python
+
+   for nom, P_bar in (("niveau de la mer", 1.013), ("1 500 m d'altitude", 0.845)):
+       a = ventilation(5, 20, P_bar)
+       print(f"{nom} : air à {a.rho_air:.3f} kg/m³, sortie d'air {a.To_air:.1f} °C, baies {a.nb_baie:.3f} -> {a.nb_baie_design}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   niveau de la mer : air à 1.164 kg/m³, sortie d'air 64.7 °C, baies 0.835 -> 1
+   1 500 m d'altitude : air à 0.971 kg/m³, sortie d'air 68.0 °C, baies 0.914 -> 1
+
+La marge de la baie passe de 20 à 9 %. N'imposez pas ``rho_air_override`` dans ce cas : la
+pression saisie n'aurait plus d'effet sur la masse volumique.
 
 Pièges
 ------
@@ -404,8 +475,11 @@ au moins à 165 °C).
 ``Air_Outlet`` ; ``df`` contient un horodatage et des libellés techniques
 (``self.To_air``…), à lire plutôt par attribut ; le modèle suppose un
 contre-courant pur, alors qu'un aéroréfrigérant réel est à courants croisés
-multi-passes (DTLM à corriger d'un facteur :math:`F \le 1`) ; l'aéroréfrigérant
-n'a pas de nœud dans ``PyqtSimulator``.
+multi-passes (DTLM à corriger d'un facteur :math:`F \le 1`).
+
+**Dans l'interface** : nœud « Aéroréfrigérant (dimensionnement) », avec la même référence du
+débit d'air en liste de choix. Scène prête :
+:ref:`Aerorefrigerant (Feidt 2010 BE 8940) <scene_aerorefrigerant_feidt_2010_be_8940>`.
 
 Renvois
 -------
@@ -515,6 +589,21 @@ Sortie réelle :
    t2 = 90.5 C, R2 = 0.4678, q = 14631783 W
    2 baies, 120 m2, 4 ventilateurs de 3.91 m, 120 kW
 
+Le débit d'air publié demande en plus la référence à 20 °C :
+
+.. code-block:: python
+
+   # données de Feidt : 180 kg/s d'hydrocarbure, 165 -> 95 °C, air à 25 °C, hiver à 5 °C
+   ac.airflow_reference_degC = 20.0
+   ac.calculate()
+   print(f"débit par ventilateur : {ac.F_vent_m3s:.1f} m³/s, moteurs de {ac.P_vent / 1000:.0f} kW")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   débit par ventilateur : 94.6 m³/s, moteurs de 30 kW
+
 .. list-table:: Tableau 8 de l'article, contre le calcul
    :header-rows: 1
    :widths: 30 22 22 26
@@ -551,6 +640,10 @@ Sortie réelle :
      - **120 kW** (4 × 30)
      - **120 kW**
      - **0**
+   * - Débit par ventilateur, référence 20 °C
+     - **94,6 m³/s**
+     - **94,6 m³/s** (99,7 par défaut)
+     - **0** (+5,4 % par défaut)
    * - Diamètre de ventilateur
      - 3,962 m (13 ft normalisé)
      - 3,91 m (minimum calculé)
@@ -560,7 +653,7 @@ Sortie réelle :
      - 235/faisceau × 2 × 2 = **940**
      - **0**
 
-**Sept grandeurs sur neuf sont exactes**, dont les trois qui comptent le plus : la
+**Huit grandeurs sur dix sont retrouvées**, dont les trois qui comptent le plus : la
 température de sortie d'air (**90,5 °C**), la chaleur par baie (**14 631 783 W**,
 au watt près) et le nombre de baies (**2**).
 
@@ -585,71 +678,30 @@ mesuré : avec de l'eau au lieu d'un hydrocarbure, ``Cp_fluid`` vaut celui de l'
 ``fluid = "water"`` sans figer Cp donne un dimensionnement surévalué de **10 %**
 sur la surface et d'**une baie** sur deux.
 
-La règle des 40 % : l'équation 22, que le tableau 8 cache
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Le diamètre des ventilateurs : la règle des 40 %
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-L'article consacre son **§ 3.3.9** au dimensionnement de la ventilation, et
-personne ne cite jamais sa règle — parce que la page la mentionne en passant
-(« 40 % de la surface frontale balayée ») sans dire d'où elle vient ni ce qu'elle
-donne sur l'exemple.
-
-**La règle** (équation 22) : la **surface balayée par les ventilateurs d'une baie**
-doit être **au moins égale à 40 % de la surface faciale** de cette baie.
+Les ventilateurs d'une baie doivent couvrir au moins 40 % de sa surface faciale (Feidt,
+§ 3.3.9, éq. 22) :
 
 .. math::
 
    N_{vb} \cdot \frac{\pi \, \varnothing_v^2}{4} \ge 0{,}40 \; S_f
 
-**Elle s'inverse pour donner le diamètre minimal** — c'est exactement la ligne 299
-de la classe (extrait de ``HEX/AirCoolerDesignHEX.py``) :
-
-.. code-block:: python
-
-   self.dmin_vent = (4 * 0.4 * self.Sf / math.pi / self.nb_vent_baie) ** 0.5
-
-**Vérification sur l'exemple, à la main :**
+Le modèle rend dans ``dmin_vent`` le diamètre qui atteint juste cette limite. Sur l'exemple :
 
 .. code-block:: text
 
-   Sf = Lf x Lt = 6 m x 10 m = 60 m2
-   40 % de Sf          = 24,0 m2
-   pour 2 ventilateurs : d = racine(4 x 0,4 x 60 / pi / 2) = 3,9088 m
-   surface balayee     = 2 x pi x 3,9088^2 / 4 = 24,00 m2, soit 40,0 % de Sf
+   Sf = 6 m x 10 m = 60 m2, dont 40 % = 24 m2
+   2 ventilateurs : d = racine(4 x 24 / pi / 2) = 3,91 m
 
-Le **3,91 m** publié par la classe **est** cette racine : la règle des 40 % est
-saturée à l'égalité. Ce n'est pas un hasard — c'est le minimum que l'article
-autorise.
+* Avec 4 ventilateurs par baie au lieu de 2, le minimum descend à 2,76 m.
+* Prenez ensuite la taille du commerce au-dessus, et saisissez-la dans ``d_vent`` : Feidt
+  retient 3,962 m (13 pieds).
 
-**Ce que ça décide, en pratique.** Sur cette baie de 60 m², il faut **24 m² de
-ventilateurs**, soit 40 % de la surface. Trois conséquences qu'on ne lit nulle
-part ailleurs :
-
-* **le diamètre ne se choisit pas**, il découle de la surface faciale et du nombre
-  de ventilateurs par baie. Doubler la longueur des tubes (10 → 20 m) double `Sf`
-  et fait passer le minimum de 3,91 à **5,53 m** — au-delà de ce qui existe ;
-* **le nombre de ventilateurs est un levier** : à `Sf` constant, passer de 2 à 4
-  ventilateurs divise le diamètre minimal par racine de 2 (3,91 → **2,76 m**) ;
-* **la constante de 40 % n'est pas un confort, c'est une limite de perte de
-  charge** : en dessous, l'air n'est plus réparti uniformément sur le faisceau, et
-  le coefficient `U` du tableau 4 n'est plus valable.
-
-**Le reste de la chaîne de ventilation, pour mémoire** (§ 3.3.9, équations 23 à
-27) : débit d'air par ventilateur selon le tirage, puissance à l'arbre avec un
-**rendement statique de 60 %** et une pression statique de **150 Pa**, puis
-puissance mécanique du moteur avec un **rendement de transmission de 95 %**, et
-enfin correction du débit volumique de ``TminAmb`` vers ``Tdesign`` (équation 27).
-Les trois constantes (40 %, 60 %, 95 %, 150 Pa) sont les valeurs par défaut de la
-classe, et elles viennent toutes de ce paragraphe.
-
-
-être **figées aux valeurs du tableau 7** : ρ_air = 1,201, Cp_air = 1 000 et
-Cp_fluide = 2 302. Sans elles, la classe lit CoolProp et le résultat dérive. Cas
-mesuré : avec de l'eau au lieu d'un hydrocarbure, ``Cp_fluid`` vaut celui de l'eau
-à 165 °C et la chaleur à évacuer passe de **29,005** à **31,981 MW**, ce qui donne
-**3 baies au lieu de 2**. Ce n'est pas un défaut de la classe — elle accepte
-``Cp_fluid_override`` — mais **l'oubli** en est un : modéliser un hydrocarbure avec
-``fluid = "water"`` sans figer Cp donne un dimensionnement surévalué de **10 %**
-sur la surface et d'**une baie** sur deux.
+La pression statique (150 Pa), le rendement du ventilateur (60 %) et celui de la transmission
+(95 %) viennent du même paragraphe, équations 25 et 26. La correction d'hiver du moteur est
+l'équation 27.
 
 .. admonition:: Ce que cette section valide, et ce qu'elle ne valide pas
    :class: validation

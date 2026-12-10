@@ -1790,3 +1790,11 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Traitement dans le guide.** `dessalement_evaporation`, sections `osmose_conversion` et `validation_osmose_inverse`.
 - **Demande.** `sprint/demande-loop-doc-fr-osmose-inverse-2026-12-10.md`.
 - **Statut.** ouvert.
+
+## `HEX.AirCoolerDesignHEX` — l'hiver compté deux fois dans les ventilateurs, par défaut (2026-12-10)
+
+- **Constat.** `airflow_reference_degC = None` ramène le débit à `TminAmb`, puis la puissance est encore multipliée par (273,15 + Ti_air) / (273,15 + TminAmb). Feidt, BE 8 940, éq. 23 et 27 : débit à 20 °C, hiver une seule fois.
+- **Effet.** Eau 20 kg/s, 85 → 45 °C, air à 30 °C, hiver à 5 °C : moteurs de 20 kW au lieu de 15. Exemple de Feidt : 99,7 m³/s au lieu de 94,6.
+- **Traitement dans le guide.** `aerorefrigerant`, section `aerorefrigerant_ventilateurs` : saisir 20.
+- **Demande.** `sprint/demande-loop-doc-fr-aerorefrigerant-ventilateur-2026-12-10.md`.
+- **Statut.** ouvert.

@@ -56,6 +56,7 @@ avant 7 minutes est faux.
 
 **Dans l'interface** : le nœud tuyau droit et le nœud capteur emploient ces deux classes. En Python, ce sont les options
 ``transport_delay = True`` de ``StraightPipe`` et ``time_constant_s`` du capteur (:doc:`../002-thermodynamic_cycles/capteur_signaux`).
+La convention ``hold`` décrite plus bas s'y saisit dans ``transport_hold``.
 
 Paramètres à personnaliser
 --------------------------
