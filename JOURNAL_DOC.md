@@ -2943,3 +2943,11 @@ expliqués dans la page.
 - **Piège mesuré.** `PumpElement` sur 9 points de catalogue : 51,3 m à 45 m³/h, contre 3,2 m par morceaux.
 - **Défaut de la bibliothèque.** Aucun nouveau.
 - **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : `network.ControlledValveElement`, `EmitterElement`, `PressureBreakerElement`.
+
+## 2026-12-10 (nuit, 124) — Vannes automatiques, buses et fuites d'un réseau : nouvelle page (F7)
+
+- **Unité.** `004-hydraulic/vannes_regulation_reseau.rst` (nouvelle, quatre classes) ; liens dans `index` et `resolution_circuit`.
+- **Contenu.** Rampe de lavage avec réducteur, autres organes, réducteur hors de sa plage, fuite, refus, pièges (pressions absolues).
+- **Contrôlé.** EPANET 2.2 exécuté par `wntr` 1.5.0 : six montages, 0,02 % au plus sur les débits, 1 cm sur les charges.
+- **Défaut de la bibliothèque.** Courbe de perte décroissante ou négative acceptée (mineur, BUGS_LIB, demande déposée).
+- **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : `PlateVDI.PlateGeometry`.

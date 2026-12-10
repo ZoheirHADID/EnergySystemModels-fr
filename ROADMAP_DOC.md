@@ -352,8 +352,9 @@ sans page**, traités un par tour dans cet ordre :
   `avant_projet.Batiment` (2026-12-10, `003-batiment/avant_projet`). `SegmentedTubeCondenser.Object` et
   `SegmentedTubeEvaporator.Object` (2026-12-10, `002-thermodynamic_cycles/echangeur_tubes_segmentes`).
   `EnergyBill.Object` : déjà documenté (`guide_audit_facture` 10.3.7). `network.ConstantPowerPumpElement`,
-  `PiecewisePumpElement`, `PowerCurvePumpElement` (2026-12-10, `004-hydraulic/pompe_reseau`). Suivantes :
-  `network.ControlledValveElement` / `EmitterElement` / `PressureBreakerElement`,
+  `PiecewisePumpElement`, `PowerCurvePumpElement` (2026-12-10, `004-hydraulic/pompe_reseau`). `network.ControlledValveElement`,
+  `EmitterElement`, `PressureBreakerElement`, `HeadLossCurveElement` (2026-12-10,
+  `004-hydraulic/vannes_regulation_reseau`). Suivantes :
   `PlateVDI.PlateGeometry`, `TransientNetwork.ReseauTransitoire`, `CondensationCalandre.CondensationCalandreDesign`.
 - `en cours` **F8 — encadrés Validation au format commun** (demande de l'utilisateur,
   2026-12-08) : source → montage → table publié / modèle / écart → ce que disent les

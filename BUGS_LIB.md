@@ -1570,3 +1570,10 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Constat.** `SegmentedTubeEvaporator._h_interieur` calcule le flux avec `self.N`, même quand `N_used` est plus grand. Évaporateur de 6 m, 10 cellules au final : échange maximal 2 936 W/(m².K) depuis N = 5, 3 469 depuis N = 10.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-echangeurs-segmentes-2026-12-10.md`.
 - **Statut.** ouvert. Après correction : retirer le dernier piège, rejouer le contrôle.
+
+## 2026-12-10 — `HeadLossCurveElement` : courbe décroissante ou négative acceptée
+
+- **Page.** `004-hydraulic/vannes_regulation_reseau`.
+- **Constat.** Pertes `[20, 5, 0]` ou `[0, -5, -20]` acceptées sans message ; les valeurs négatives donnent le même débit que les positives (23,6 m³/h sur le réseau de la page).
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-courbe-de-perte-2026-12-10.md`. Mineur.
+- **Statut.** ouvert. Après correction : retirer le piège et ajouter le refus aux cas limites.

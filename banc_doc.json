@@ -1202,8 +1202,8 @@
   },
   "docs/source/004-hydraulic/resolution_circuit.rst": {
    "blocs": 5,
-   "empreinte": "6f3be69e044765f7",
-   "mesure": "2026-12-10T05:49",
+   "empreinte": "847ae473e429ac9b",
+   "mesure": "2026-12-10T05:58",
    "figures": [
     "../images/schema_circuit_serie.svg"
    ],
@@ -1347,6 +1347,19 @@
    "figures": [
     "../images/schema_globevalve.svg"
    ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/004-hydraulic/vannes_regulation_reseau.rst": {
+   "blocs": 4,
+   "empreinte": "c017bd9b7996e40d",
+   "mesure": "2026-12-10T06:02",
+   "figures": [],
    "blocage": null,
    "motif": "",
    "extraits": null,

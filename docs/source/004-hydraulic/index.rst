@@ -297,4 +297,5 @@ emploie, relevés dans le fichier de la scène.
    loi_des_noeuds
    resolution_circuit
    pompe_reseau
+   vannes_regulation_reseau
    coups_de_belier
