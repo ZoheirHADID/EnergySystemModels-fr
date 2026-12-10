@@ -374,15 +374,12 @@ Trois règles évitent la plupart des erreurs :
 .. warning::
 
    **Étude de sensibilité : créez un objet neuf à chaque calcul.** C'est la règle la plus sûre. Mettez la création dans une
-   fonction, et appelez-la dans la boucle. Elle reste nécessaire pour :
-
-   * ``Pump``, avec une courbe : le second calcul échoue (:ref:`pompe_npsh`) ;
-   * ``StraightPipe`` : au second calcul, la perte de charge est juste, mais la pression d'entrée est modifiée et celle de
-     sortie est fausse.
+   fonction, et appelez-la dans la boucle. Elle reste nécessaire pour ``Pump`` avec une courbe : le second calcul échoue
+   (:ref:`pompe_npsh`).
 
    ``Compressor`` et les échangeurs se recalculent sans risque **depuis la version 202612100013**
-   (:ref:`exemple <compresseur_reutilise>`), les vannes, l'orifice et les raccords 2K et 3K **depuis la 202612100014**.
-   Avant, ils gardaient une partie du premier résultat, sans message.
+   (:ref:`exemple <compresseur_reutilise>`), les vannes, l'orifice et les raccords 2K et 3K depuis la 202612100014, le tuyau
+   droit depuis la 202612100015. Avant, ils gardaient une partie du premier résultat, sans message.
 
    Les modèles à pas de temps (ballons, régulateurs) font exception : eux doivent garder leur état.
 

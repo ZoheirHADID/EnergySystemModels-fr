@@ -3412,3 +3412,10 @@ expliqués dans la page.
 - **Contrôle.** Pas de cas chiffré publié. Principe : Hofmann et al. 2012, ch. 16 p. 189-193 ; chiffres par S² = P² + Q².
 - **Défauts.** kVA additionnés sans phase, module au-dessus de sa crête : BUGS_LIB et demande à la bibliothèque.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** `EnergyBill` (options absentes) ; reprises après VB60 et VB65.
+
+## 2026-12-10 (après-midi, 181) — Tuyau droit : reprise après VB65
+
+- **Unité.** `Hydraulic.StraightPipe` ; pages `perte_pression_lineaire` et `quickstart`.
+- **Fait.** Contournements retirés de trois exemples (coupure des callbacks, `Outlet.P` remis à vide), pièges périmés retirés, hauteur avec pertes thermiques rejouée, refus du retard de transport montré, règle de l'objet neuf réduite à `Pump`.
+- **Contrôle.** 20 tests de la bibliothèque rejoués, tous passés ; nos cas de reproduction sont justes. Table 5 d'ASHRAE Refrigeration 2018 inchangée (17 cases sur 20).
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** `EnergyBill` (options absentes) ; reprises après VB66 et VB60.

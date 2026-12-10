@@ -1248,8 +1248,8 @@
   },
   "docs/source/004-hydraulic/perte_pression_lineaire.rst": {
    "blocs": 14,
-   "empreinte": "fb646d4bf9d3307d",
-   "mesure": "2026-12-10T16:38",
+   "empreinte": "1d37cc04e2f80661",
+   "mesure": "2026-12-10T17:30",
    "figures": [
     "../images/schema_conduite_droite.svg",
     "../images/004_straightpipe_courbe_reseau.svg",
@@ -4258,7 +4258,7 @@
   "docs/source/quickstart.rst": {
    "blocs": 5,
    "empreinte": "0b7f8ee877216590",
-   "mesure": "2026-12-10T16:49",
+   "mesure": "2026-12-10T17:30",
    "figures": [],
    "blocage": null,
    "motif": "",

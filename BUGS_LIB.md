@@ -1780,7 +1780,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Constat 2.** `heat_loss=True` ignore sans message `include_static_head` (colonne de 20 m : 1,9 bar de trop), `transport_delay` et `transport_delay_s` (reste `None`) ; `df` reste vide.
 - **Traitement dans le guide.** `perte_pression_lineaire` (pièges, section `conduite_eau_isolee`), règle de `quickstart`.
 - **Demande.** `sprint/demande-loop-doc-fr-tuyau-recalcul-deperditions-2026-12-10.md`.
-- **Statut.** ouvert.
+- **Statut.** ✅ CORRIGÉ (VB65, `c947b3f6`, version 202612100015). Vérifié : sortie à 4,54 bar dans les deux ordres et après changement de `L` ; colonne de 20 m à 3,08 bar avec ou sans `heat_loss` ; `transport_delay` refusé avec `heat_loss`. Guide repris.
 
 ## `ReverseOsmosis` — saumure non contrôlée, unité du flux de sel (2026-12-10)
 

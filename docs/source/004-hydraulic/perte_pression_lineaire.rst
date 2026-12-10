@@ -174,10 +174,7 @@ que rapporte un variateur de vitesse sur la pompe ?
         src.calculate()
 
         pipe = StraightPipe()
-        pipe.Inlet.callback = pipe.Outlet.callback = None
         Fluid_connect(pipe.Inlet, src.Outlet)
-        pipe.Inlet.callback = pipe.Outlet.callback = None
-        pipe.Outlet.P = None                 # mode direct : P amont connue
         pipe.d_hyd = dn_mm / 1000.0
         pipe.L = longueur
         pipe.material = "commercial_steel"   # K = 0,046 mm, table normalisée
@@ -243,10 +240,7 @@ Cas limites refusés
         src.F_m3h = 90.0
         src.calculate()
         pipe = StraightPipe()
-        pipe.Inlet.callback = pipe.Outlet.callback = None
         Fluid_connect(pipe.Inlet, src.Outlet)
-        pipe.Inlet.callback = pipe.Outlet.callback = None
-        pipe.Outlet.P = None
         pipe.d_hyd, pipe.L, pipe.material, pipe.alpha = 0.125, 250.0, "commercial_steel", 0.0
         for attribut, valeur in reglage.items():
             setattr(pipe, attribut, valeur)
@@ -273,10 +267,7 @@ Pièges
     src.F_m3h = 90.0
     src.calculate()
     pipe = StraightPipe()
-    pipe.Inlet.callback = pipe.Outlet.callback = None
     Fluid_connect(pipe.Inlet, src.Outlet)
-    pipe.Inlet.callback = pipe.Outlet.callback = None
-    pipe.Outlet.P = None
     pipe.d_hyd, pipe.L, pipe.material = 0.125, 250.0, "commercial_steel"
     pipe.include_static_head = True       # alpha laissé à sa valeur par défaut
     try:
@@ -300,14 +291,11 @@ Sortie réelle :
   à saisir directement, pas des noms de ``material``.
 * **Le DN n'est pas le diamètre intérieur** : saisir 0,100 m pour un DN100
   sous-estime légèrement la section réelle.
-* **Les callbacks des ports** : dans une boucle, la variante coupe
-  ``Inlet.callback`` et ``Outlet.callback`` et remet ``Outlet.P`` à ``None``
-  pour forcer le calcul direct (pression amont connue) à chaque appel.
-* **Saisir la géométrie avant de raccorder.** ``Fluid_connect`` lance un premier calcul et
-  le tuyau garde cette pression de sortie. Mesuré sur 500 m de DN100, 8 kg/s sous 5 bar :
-  sortie à 4,54 bar si ``L`` est saisie avant, 4,92 bar si elle l'est après, avec une
-  entrée portée à 5,39 bar. ``delta_P`` reste juste. Même effet si l'on change ``L``, puis
-  recalcule le même objet : en créer un neuf (:ref:`la règle <objet_neuf_par_calcul>`).
+* **Recalculer le même tuyau est permis** depuis la version 202612100015 : changez ``L``, ``d_hyd``
+  ou le débit, puis relancez ``calculate()``. Avant, la pression de sortie restait celle du premier
+  calcul et celle d'entrée montait, sans message.
+* **Une pression saisie dans** ``Outlet.P`` **reste imposée** : le tuyau calcule alors la pression
+  d'entrée. Pour revenir au calcul normal, créez un objet neuf.
 
 .. _conduite_en_pente:
 
@@ -1215,23 +1203,28 @@ Cas refusé et pièges
 
    colonne = dict(include_static_head=True, alpha=math.pi / 2)      # conduite montante de 20 m
    for avec in (False, True):
-       t = conduite(80, 8.0, 20, 0.04, 10, heat_loss=avec, **colonne)
-       print(f"heat_loss = {avec} : pression de sortie {t.Outlet.P / 1e5:.2f} bar")
+       t = conduite(80, 8.0, 20, 0.04, 10, heat_loss=avec, h_out=10.0, **colonne)
+       print(f"heat_loss = {avec} : pression de sortie {t.Outlet.P / 1e5:.2f} bar, "
+             f"frottement {t.delta_P / 1e5:.2f}, hauteur {t.delta_P_static / 1e5:.2f}")
+   try:
+       conduite(80, 8.0, 20, 0.04, 10, transport_delay=True)
+   except HeatLossLineError as e:
+       print("refusé :", e)
 
 Sortie réelle :
 
 .. code-block:: text
 
    refusé : Ligne a deperditions : a specifier : k_insulation
-   heat_loss = False : pression de sortie 3.08 bar
-   heat_loss = True : pression de sortie 4.99 bar
+   heat_loss = False : pression de sortie 3.08 bar, frottement 0.01, hauteur 1.91
+   heat_loss = True : pression de sortie 3.08 bar, frottement 0.01, hauteur 1.91
+   refusé : transport_delay=True n'est pas calcule avec heat_loss=True (retard et refroidissement non couples) ; transport_delay_s reste publie
 
-* **Hauteur ignorée.** Avec ``heat_loss = True``, ``include_static_head`` n'agit pas,
-  sans message : ci-dessus, la pression de sortie d'une colonne de 20 m est
-  trop haute de 1,9 bar.
-  Retrancher ρ·g·Δz à la main.
-* **Retard de transport ignoré** de même : ``transport_delay`` n'agit pas et
-  ``transport_delay_s`` reste vide. Pour un départ qui varie, voir
+* **Hauteur** : elle compte avec ou sans pertes thermiques, depuis la version 202612100015. Avant,
+  ``heat_loss = True`` l'ignorait sans message.
+* **Conduite verticale : saisissez** ``h_out``. Sans lui, l'échange extérieur est celui d'un tube
+  horizontal, et un avertissement le rappelle. Les 10 W/(m²·K) de l'exemple sont une hypothèse.
+* **Pertes et retard de transport ne se combinent pas.** Pour un départ qui varie, voir
   :doc:`../013-simulation-temporelle/retards_mesure`.
 * **Aucune alerte de condensation.** ``RH_amb`` ne déclenche rien : de 10 à 90 %, la
   surface bouge de moins de 0,01 K. Comparer soi-même ``T_surface_C`` au point de rosée.
