@@ -1773,3 +1773,11 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Guide corrigé.** `pertes_cycle` concluait à tort à +0,45 point pour le PID.
 - **Demande.** `sprint/demande-loop-doc-fr-cyclage-chaudiere-2026-12-10.md`.
 - **Statut.** ouvert. Après correction : rejouer « Mode simulation », retirer l'avertissement.
+
+## `Hydraulic.StraightPipe` — pression de sortie gardée au second calcul ; options muettes avec `heat_loss` (2026-12-10)
+
+- **Constat 1.** Même défaut que les neuf vannes de VB62. 500 m de DN100, eau à 20 °C, 8 kg/s, 5 bar : `L` saisie avant `Fluid_connect`, sortie à 4,54 bar ; saisie après, sortie à 4,92 et `Inlet.P` portée à 5,39. Idem quand `L` passe de 100 à 500 m sur le même objet. `delta_P` juste.
+- **Constat 2.** `heat_loss=True` ignore sans message `include_static_head` (colonne de 20 m : 1,9 bar de trop), `transport_delay` et `transport_delay_s` (reste `None`) ; `df` reste vide.
+- **Traitement dans le guide.** `perte_pression_lineaire` (pièges, section `conduite_eau_isolee`), règle de `quickstart`.
+- **Demande.** `sprint/demande-loop-doc-fr-tuyau-recalcul-deperditions-2026-12-10.md`.
+- **Statut.** ouvert.

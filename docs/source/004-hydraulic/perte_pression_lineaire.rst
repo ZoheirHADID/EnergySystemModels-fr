@@ -303,6 +303,11 @@ Sortie réelle :
 * **Les callbacks des ports** : dans une boucle, la variante coupe
   ``Inlet.callback`` et ``Outlet.callback`` et remet ``Outlet.P`` à ``None``
   pour forcer le calcul direct (pression amont connue) à chaque appel.
+* **Saisir la géométrie avant de raccorder.** ``Fluid_connect`` lance un premier calcul et
+  le tuyau garde cette pression de sortie. Mesuré sur 500 m de DN100, 8 kg/s sous 5 bar :
+  sortie à 4,54 bar si ``L`` est saisie avant, 4,92 bar si elle l'est après, avec une
+  entrée portée à 5,39 bar. ``delta_P`` reste juste. Même effet si l'on change ``L``, puis
+  recalcule le même objet : en créer un neuf (:ref:`la règle <objet_neuf_par_calcul>`).
 
 .. _conduite_en_pente:
 
@@ -521,7 +526,7 @@ on les renseigne explicitement :
   requis : ``d_o`` (diamètre extérieur), ``k_pipe``, ``insulation_thickness``,
   ``k_insulation``, plus ``h_in``/``h_out``/``emissivity``. Validation :
   Çengel & Ghajar 2015, exemple 3-8 p. 166-167 (121 W/m publiés, 120,80 W/m
-  calculés).
+  calculés). Eau chaude et eau glacée : :ref:`conduite_eau_isolee`.
 
 **Sink.Object()** :
 
@@ -994,6 +999,242 @@ Isolation d'une paroi plane : :doc:`../001-heat_transfer/composite_wall_heat_tra
    Crane incluent les accessoires et un volume massique contredit par sa propre
    table (détail : :ref:`validation_conduite_crane_cengel`). Tests :
    ``test/Reference/test_crane_7_10_vapeur.py``, ``test/Hydraulic/test_ligne_vapeur.py``.
+
+.. _conduite_eau_isolee:
+
+Eau chaude, eau glacée : pertes et condensation sur l'isolant
+-------------------------------------------------------------
+
+**À quoi ça sert.** Trouver la température d'arrivée d'un réseau d'eau, les
+kilowatts perdus, et l'épaisseur d'isolant qui évite les gouttes sur une conduite
+d'eau glacée. C'est le même ``StraightPipe``, avec ``heat_loss = True``.
+
+.. code-block:: python
+
+   from CoolProp.CoolProp import PropsSI
+   from ThermodynamicCycles.Hydraulic import StraightPipe
+
+   def conduite(T_eau, debit, L, isolant, T_air, d_ext=0.1143, epaisseur=0.0036, k=0.040, fluide="water", **options):
+       """Conduite acier (DN100 par défaut) isolée. Longueurs en m, débit en kg/s, k en W/(m.K)."""
+       t = StraightPipe.Object()
+       t.Inlet.callback = t.Outlet.callback = None                  # aucun calcul pendant la saisie
+       t.Inlet.fluid, t.Inlet.P, t.Inlet.F = fluide, 5e5, debit     # Pa, kg/s
+       t.Inlet.h = PropsSI("H", "P", 5e5, "T", T_eau + 273.15, fluide)
+       t.heat_loss = True
+       t.d_hyd, t.d_o, t.L, t.k_pipe = d_ext - 2 * epaisseur, d_ext, L, 50.0
+       t.insulation_thickness, t.k_insulation, t.T_amb_C = isolant, k, T_air
+       for nom, valeur in options.items():
+           setattr(t, nom, valeur)
+       t.calculate()
+       t.T_sortie = PropsSI("T", "P", t.Outlet.P, "H", t.Outlet.h, fluide) - 273.15
+       return t
+
+   # réseau d'eau chaude : 500 m, départ à 80 °C, air à 10 °C
+   for isolant in (0.04, 0.0):
+       for debit in (8.0, 1.0):
+           t = conduite(80, debit, 500, isolant, 10)
+           print(f"isolant {1000 * isolant:2.0f} mm, {debit:.0f} kg/s : {t.Q_loss_W / 1000:5.1f} kW perdus, arrivée à {t.T_sortie:.1f} °C")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   isolant 40 mm, 8 kg/s :  15.0 kW perdus, arrivée à 79.6 °C
+   isolant 40 mm, 1 kg/s :  14.7 kW perdus, arrivée à 76.5 °C
+   isolant  0 mm, 8 kg/s : 152.1 kW perdus, arrivée à 75.5 °C
+   isolant  0 mm, 1 kg/s : 117.8 kW perdus, arrivée à 51.9 °C
+
+**Lecture.** La perte dépend peu du débit tant que l'eau reste chaude. La chute
+de température, elle, en dépend directement : à 1 kg/s, l'eau isolée perd 3,5 K ;
+à 8 kg/s, 0,4 K. Un réseau isolé peut donc arriver tiède à débit réduit.
+
+**Personnaliser.**
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Réglage
+     - Effet
+   * - ``insulation_thickness``, ``k_insulation``
+     - épaisseur (m ; 0 = conduite nue) et conductivité (W/(m·K)) de l'isolant
+   * - ``emissivity``
+     - 0,9 par défaut (surface mate) ; environ 0,1 pour une tôle d'aluminium.
+       Compte beaucoup en froid, voir la variante
+   * - ``h_out``
+     - coefficient extérieur imposé, W/(m²·K). À saisir en extérieur : le calcul
+       par défaut suppose un air **calme**
+   * - ``n_segments``
+     - 20 par défaut ; à augmenter si l'eau se refroidit beaucoup
+   * - ``RH_amb``
+     - humidité de l'air, en %. Ne sert qu'aux propriétés de l'air
+
+**Résultats.** ``Q_loss_W`` (W, **négatif** quand l'eau se réchauffe),
+``q_loss_W_m`` (W/m), ``T_surface_C`` (surface extérieure du **dernier** segment),
+``profile`` (position, pression, enthalpie, température, titre, perte cumulée).
+
+Variante : éviter la condensation sur l'eau glacée
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+L'isolant suffit si sa surface reste au-dessus du point de rosée de l'air. À la
+suite du bloc précédent :
+
+.. code-block:: python
+
+   # variante
+   from CoolProp.HumidAirProp import HAPropsSI
+   from scipy.optimize import brentq
+
+   def epaisseur_anti_condensation(T_eau, T_air, humidite, **options):
+       """Isolant (m) pour que la surface reste au point de rosée de l'air."""
+       rosee = HAPropsSI("Tdp", "T", T_air + 273.15, "P", 101325, "R", humidite) - 273.15
+       ecart = lambda e: conduite(T_eau, 10.0, 1.0, e, T_air, n_segments=1, **options).T_surface_C - rosee
+       return brentq(ecart, 0.0005, 0.5)
+
+   print("eau glacée à 6 °C en DN100, local à 26 °C")
+   for humidite in (0.6, 0.7, 0.8, 0.9):
+       mat, alu = (epaisseur_anti_condensation(6, 26, humidite, emissivity=e) for e in (0.9, 0.1))
+       print(f"humidité {100 * humidite:.0f} % : {1000 * mat:3.0f} mm d'isolant mat, {1000 * alu:3.0f} mm sous tôle d'aluminium")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   eau glacée à 6 °C en DN100, local à 26 °C
+   humidité 60 % :   6 mm d'isolant mat,  13 mm sous tôle d'aluminium
+   humidité 70 % :  10 mm d'isolant mat,  22 mm sous tôle d'aluminium
+   humidité 80 % :  19 mm d'isolant mat,  42 mm sous tôle d'aluminium
+   humidité 90 % :  42 mm d'isolant mat, 101 mm sous tôle d'aluminium
+
+**Lecture.** Passer de 80 à 90 % d'humidité double l'épaisseur. Une tôle
+d'aluminium la double aussi, et plus : elle capte peu le rayonnement du local, sa
+surface reste donc plus froide. Retenir l'humidité la plus forte attendue, puis
+l'épaisseur du commerce au-dessus.
+
+Contrôle : la table d'épaisseurs d'ASHRAE
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La table donne l'épaisseur qui évite la condensation **et** limite l'apport à
+25 W/m². Le bloc calcule les deux, garde la plus grande et prend la taille du
+commerce au-dessus. La valeur publiée est entre parenthèses.
+
+.. code-block:: python
+
+   import math
+
+   # ASHRAE Refrigeration 2018, table 5 p. 10.6 : mousse élastomère, air à 32 °C et 80 %, émissivité 0,9
+   TEMPERATURES = (4, -7, -18, -29)                                 # °C, fluide
+   CONDUCTIVITE = (0.0396, 0.0394, 0.0391, 0.0389)                  # table 2 p. 10.4, à la température moyenne de l'isolant
+   TABLE = {0.0213: (25, 40, 40, 50), 0.0603: (40, 40, 50, 65), 0.1143: (40, 50, 65, 65),
+            0.2191: (40, 50, 65, 75), 0.4064: (40, 50, 65, 75)}     # diamètre extérieur (m) : épaisseurs (mm)
+   COMMERCE = {25: 25.4, 40: 38.1, 50: 50.8, 65: 63.5, 75: 76.2, 90: 88.9}
+
+   accord = 0
+   for d_ext, publie in TABLE.items():
+       ligne = []
+       for T, k, e_publie in zip(TEMPERATURES, CONDUCTIVITE, publie):
+           tube = dict(d_ext=d_ext, k=k, fluide="INCOMP::AS55")
+           def flux(e):                                             # W/m² de surface extérieure, limité à 25
+               t = conduite(T, 10.0, 1.0, e, 32, n_segments=1, with_pressure_drop=False, **tube)
+               return -t.Q_loss_W / (math.pi * (d_ext + 2 * e))
+           e = 1000 * max(epaisseur_anti_condensation(T, 32, 0.8, with_pressure_drop=False, **tube),
+                          brentq(lambda e: flux(e) - 25, 0.003, 0.3))
+           choix = next(nom for nom, reel in COMMERCE.items() if reel >= e)
+           accord += choix == e_publie
+           ligne.append(f"{e:4.1f} -> {choix} ({e_publie})")
+       print(f"{1000 * d_ext:5.1f} mm : " + "   ".join(ligne))
+   print(f"{accord} cases identiques sur 20")
+
+Sortie réelle (mm, aux quatre températures de fluide) :
+
+.. code-block:: text
+
+    21.3 mm : 23.5 -> 25 (25)   31.0 -> 40 (40)   37.9 -> 40 (40)   44.3 -> 50 (50)
+    60.3 mm : 28.8 -> 40 (40)   38.6 -> 50 (40)   47.5 -> 50 (50)   55.9 -> 65 (65)
+   114.3 mm : 31.9 -> 40 (40)   43.3 -> 50 (50)   53.7 -> 65 (65)   63.5 -> 65 (65)
+   219.1 mm : 34.5 -> 40 (40)   47.5 -> 50 (50)   59.5 -> 65 (65)   70.9 -> 75 (75)
+   406.4 mm : 36.3 -> 40 (40)   50.6 -> 50 (50)   64.1 -> 75 (65)   77.0 -> 90 (75)
+   17 cases identiques sur 20
+
+.. admonition:: Validation : isolation d'une conduite froide, ASHRAE 2018
+   :class: validation
+
+   **Source.** *ASHRAE Handbook — Refrigeration* (SI), 2018, chapitre 10, table 5
+   p. 10.6 (épaisseurs) et table 2 p. 10.4 (conductivités).
+
+   **Montage.** Mousse élastomère, air calme à 32 °C et 80 % d'humidité,
+   émissivité 0,9. Cinq diamètres de 15 à 400 mm, fluide de +4 à −29 °C.
+
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Attendu
+        - Modèle
+        - Écart
+      * - DN100, +4 °C
+        - 40 mm
+        - 31,9 mm, soit 40
+        - même taille
+      * - DN200, −29 °C
+        - 75 mm
+        - 70,9 mm, soit 75
+        - même taille
+      * - DN400, −29 °C
+        - 75 mm
+        - 77,0 mm, soit 90
+        - une taille de plus
+      * - Les 20 cases
+        - —
+        - 17 identiques
+        - 3 à une taille de plus
+
+   **Ce que disent les chiffres.** Les trois écarts tombent près d'un changement de
+   taille : le calcul dépasse de 0,5 à 0,8 mm l'épaisseur réelle de la taille publiée.
+   Sur 76 cases (19 diamètres de 15 à 700 mm), 65 sont identiques, 10 à une taille de
+   plus et une à une taille de moins (DN20 à +4 °C).
+
+   **Conclusion.** L'apport de chaleur d'une conduite froide en air calme convient pour
+   choisir un isolant. C'est toujours la limite de 25 W/m² qui fixe l'épaisseur ici : le
+   seuil de condensation de la variante n'est donc pas contrôlé directement. La table
+   est elle-même un calcul (ASTM C680), pas une mesure. Les tailles réelles sont
+   supposées en pouces (25,4 mm pour 25). Le vent et l'humidité qui pénètre l'isolant
+   ne sont pas contrôlés.
+
+Cas refusé et pièges
+~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+   from ThermodynamicCycles.Hydraulic.StraightPipe import HeatLossLineError
+
+   try:
+       conduite(6, 10.0, 50, 0.019, 26, k=None)
+   except HeatLossLineError as e:
+       print("refusé :", e)
+
+   colonne = dict(include_static_head=True, alpha=math.pi / 2)      # conduite montante de 20 m
+   for avec in (False, True):
+       t = conduite(80, 8.0, 20, 0.04, 10, heat_loss=avec, **colonne)
+       print(f"heat_loss = {avec} : pression de sortie {t.Outlet.P / 1e5:.2f} bar")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   refusé : Ligne a deperditions : a specifier : k_insulation
+   heat_loss = False : pression de sortie 3.08 bar
+   heat_loss = True : pression de sortie 4.99 bar
+
+* **Hauteur ignorée.** Avec ``heat_loss = True``, ``include_static_head`` n'agit pas,
+  sans message : ci-dessus, la pression de sortie d'une colonne de 20 m est
+  trop haute de 1,9 bar.
+  Retrancher ρ·g·Δz à la main.
+* **Retard de transport ignoré** de même : ``transport_delay`` n'agit pas et
+  ``transport_delay_s`` reste vide. Pour un départ qui varie, voir
+  :doc:`../013-simulation-temporelle/retards_mesure`.
+* **Aucune alerte de condensation.** ``RH_amb`` ne déclenche rien : de 10 à 90 %, la
+  surface bouge de moins de 0,01 K. Comparer soi-même ``T_surface_C`` au point de rosée.
 
 .. _validation_conduite_crane_cengel:
 

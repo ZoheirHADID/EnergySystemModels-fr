@@ -377,7 +377,7 @@ Trois règles évitent la plupart des erreurs :
    fonction, et appelez-la dans la boucle. Elle reste nécessaire pour :
 
    * ``Pump``, avec une courbe : le second calcul échoue (:ref:`pompe_npsh`) ;
-   * ``BallValve``, ``ButterflyValve``, ``CheckValve``, ``GateValve``, ``GeneralValve``, ``GlobeValve``, ``Orifice``,
+   * ``StraightPipe``, ``BallValve``, ``ButterflyValve``, ``CheckValve``, ``GateValve``, ``GeneralValve``, ``GlobeValve``, ``Orifice``,
      ``HooperMethod2K`` et ``DarbyMethod3K`` : au second calcul, la perte de charge est juste, mais la pression d'entrée est
      modifiée et celle de sortie est fausse.
 

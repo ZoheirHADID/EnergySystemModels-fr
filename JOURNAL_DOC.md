@@ -3371,3 +3371,11 @@ expliqués dans la page.
 - **Contrôle.** 52 tests de la bibliothèque rejoués sur la version livrée ; compresseur 20 → 10 bar : 3,51 kW (5,53 avant).
 - **Gardé.** La règle pour la pompe et neuf vannes et raccords, mesurés : perte de charge juste, pressions d'entrée et de sortie fausses.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Vannes après VB62 ; sinon `StraightPipe.transport_hold`, `ReverseOsmosis.P_permeate_Pa`.
+
+## 2026-12-10 (après-midi, 176) — Conduite d'eau isolée : pertes et condensation
+
+- **Unité.** `Hydraulic.StraightPipe` avec `heat_loss`, sur l'eau chaude et l'eau glacée ; page `perte_pression_lineaire` (seule la vapeur avait un exemple).
+- **Fait.** Section `conduite_eau_isolee` : température d'arrivée selon le débit, épaisseur contre la condensation selon l'humidité et l'émissivité, cas refusé, trois pièges.
+- **Contrôle.** ASHRAE Refrigeration 2018, table 5 p. 10.6 : 17 cases identiques sur 20 (65 sur 76 hors page), les autres à une taille près. Le seuil de condensation seul n'est pas contrôlé : la limite de 25 W/m² fixe toujours l'épaisseur.
+- **Défauts.** Tuyau recalculé ou raccordé avant la géométrie : pressions fausses. Hauteur et retard ignorés avec `heat_loss`. BUGS_LIB et demande à la bibliothèque ; `StraightPipe` ajouté à la règle de `quickstart`.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Vannes après VB62 ; sinon `transport_hold`, `ReverseOsmosis.P_permeate_Pa`.
