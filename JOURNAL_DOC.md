@@ -3562,3 +3562,11 @@ expliqués dans la page.
 - **Mesuré.** R134a à 5 °C, G 300, x 0,3, q 10 kW/m² : h = 3 135 W/m²K à Dh 2 mm ; 12 mm → `KimMudawarRangeError`. Vérifié : aucun modèle « à déployer » d'A12 (réglage PID, Bell-Delaware, Stodola, gorge fictive) n'existe encore dans `src/`.
 - **Banc.** Page au cran 5, 302 pages, aucun recul. Cliquet 0 nom faux. **Build.** 0 warning.
 - **Suivant.** Classes restantes de l'état par classe ; reprises VB78, VB79 ; garde `API_FICTIVE` à trancher.
+
+## 2026-12-10 (soir, 200) — BranchState de l'équilibrage aéraulique
+
+- **Unité.** `ThermodynamicCycles.Aeraulic.Balancing.BranchState` (absente de l'état par classe).
+- **Fait.** Piège exécuté dans `dimensionnement_gaines` : `required_register_losses` attend un dictionnaire ; `BranchState` n'est lue par aucune fonction, conversion `{b.name: b.delta_p_pa}` montrée.
+- **Mesuré.** Liste de `BranchState` → `AttributeError` ; dictionnaire 120/95/70 Pa → registres 0/25/50 Pa. Pas un défaut de calcul : classe descriptive non branchée (laissée hors BUGS_LIB).
+- **Banc.** Page au cran 5, 302 pages, aucun recul. Cliquet 0 nom faux (3 736 citations). **Build.** 0 warning.
+- **Suivant.** Classes publiques restantes : `fluid_regime.FluidRegime`, `registry.Source`/`Citation`, `ResultatCristallisoir`, `ResultatCascade`.

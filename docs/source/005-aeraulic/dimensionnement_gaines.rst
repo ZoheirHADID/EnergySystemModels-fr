@@ -191,6 +191,29 @@ Sortie réelle :
   ou négatif passe aussi.
 * **Le message « plus de 4,5 m »** de la colonne ``flags`` apparaît sur presque toutes les gaines. Il ne change pas le calcul.
 * **Dépoussiérage** : employez ``size_constant_velocity``. Une gaine trop grosse laisse retomber les poussières.
+* **``required_register_losses`` attend un dictionnaire nom → perte (Pa).** La classe ``BranchState`` (nom, ``delta_p_pa``)
+  décrit une branche, mais aucune fonction ne la lit : convertissez une liste de branches en dictionnaire.
+
+  .. code-block:: python
+
+     from ThermodynamicCycles.Aeraulic import Balancing, BranchState
+
+     branches = [BranchState("B1", 120.0), BranchState("B2", 95.0), BranchState("B3", 70.0)]
+     try:
+         Balancing.required_register_losses(branches)
+     except AttributeError as err:
+         print("liste refusée :", err)
+     pertes = {b.name: b.delta_p_pa for b in branches}
+     print(Balancing.required_register_losses(pertes))
+
+  Sortie réelle :
+
+  .. code-block:: text
+
+     liste refusée : 'list' object has no attribute 'items'
+     {'B1': 0.0, 'B2': 25.0, 'B3': 50.0}
+
+  La branche la plus chargée (B1) garde son registre ouvert ; les autres reçoivent l'écart.
 
 Contrôle sur l'exemple 8 d'ASHRAE
 ---------------------------------
