@@ -2822,3 +2822,11 @@ expliqués dans la page.
 - **Corrigé.** Puissance de la pompe étiquetée en kg/s (0,507 kW) ; rendement lu sur la courbe et non dans `etais` ; seuils inversés : la bâche déborde et la simulation s'arrête, le guide disait qu'elle se vidait sans signal. Sorties rejouées (écarts de 1 mm), relevé de scène actualisé. Encadré de validation déplacé en fin de page.
 - **Non contrôlé.** Valeurs de la scène et énergie de la pompe : aucune référence publiée.
 - **Banc.** 5 → 5. **Build.** 0 warning. État par classe : 0 changement. **Suivant.** F8 : `ballon_stratifie_temps`.
+
+## 2026-12-10 (nuit, 110) — `ballon_stratifie_temps` : puisage comparé à deux solutions exactes (F8)
+
+- **Unité.** `013-simulation-temporelle/ballon_stratifie_temps.rst` ; encadré de `002-thermodynamic_cycles/ballon_stratifie.rst` mis en accord.
+- **Contrôlé.** N couches égales en série, sans conduction : 0,023 K d'écart au plus à 20 couches. Piston avec conduction (Ogata et Banks, USGS PP 411-A, 1961, p. A-4, relu sur image, rangé en 200.12) : eau à plus de 45 °C sous-estimée de 7,6 % à 20 couches, 2,1 % à 100, 1,2 % à 200.
+- **Corrigé.** Le guide conseillait « 20 couches ou plus » pour une autonomie : il conseille 100. Sur la journée type, 9 h servies au lieu de 8. Variante étendue à 100 couches.
+- **Non contrôlé.** Mélange au piquage (non modélisé) ; aucune mesure sur un ballon réel (Kleinbach 1993 ne publie pas ses séries d'entrée).
+- **Banc.** 5 → 5. **Build.** 0 warning. **Suivant.** F8 : `chambre_froide`.

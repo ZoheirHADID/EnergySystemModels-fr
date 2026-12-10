@@ -323,10 +323,10 @@ Voir aussi
 - :doc:`../013-simulation-temporelle/ballon_stratifie_temps` — une journée de
   charge et de puisage, le nœud de l'IHM et le choix du nombre de couches.
 
-.. admonition:: Validation : aucun cas publié ; contrôles de conservation
+.. admonition:: Validation : contrôles de conservation au repos
    :class: validation
 
-   **Source** : aucune confrontation à un cas publié (le modèle Modelica
+   **Source** : aucune mesure publiée (le modèle Modelica
    ``StratifiedStorageTank.mo`` est le modèle traduit, pas une validation).
    **Montage** : ballon de 5 m³ au repos, solution exacte du volume mélangé et
    bilan d'énergie à pertes nulles.
@@ -351,5 +351,7 @@ Voir aussi
         - +1,85 kWh
         - non conservatif
 
-   **Conclusion.** Bilan d'énergie vérifié ; pas de cas publié confronté
-   (détail : :ref:`validation_ballon_stratifie`).
+   **Conclusion.** Bilan d'énergie vérifié au repos (détail :
+   :ref:`validation_ballon_stratifie`). Le puisage est comparé à deux solutions
+   exactes dans :doc:`../013-simulation-temporelle/ballon_stratifie_temps`. Aucune
+   mesure sur un ballon réel n'est comparée.
