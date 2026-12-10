@@ -165,7 +165,7 @@
   "docs/source/002-thermodynamic_cycles/chiller.rst": {
    "blocs": 12,
    "empreinte": "c2e35c89056fdc65",
-   "mesure": "2026-12-08T23:45",
+   "mesure": "2026-12-10T05:07",
    "figures": [
     "../images/schema_cycle_chiller.svg",
     "../images/scene_machine_frigorifique.svg",
@@ -408,6 +408,19 @@
     "../images/schema_givrage_couplage.svg",
     "../images/givrage_croissance.svg"
    ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/002-thermodynamic_cycles/groupe_froid_charge_partielle.rst": {
+   "blocs": 4,
+   "empreinte": "d3f2ce3467e66acb",
+   "mesure": "2026-12-10T05:07",
+   "figures": [],
    "blocage": null,
    "motif": "",
    "extraits": null,

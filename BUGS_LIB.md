@@ -1556,3 +1556,10 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Constat 2.** Roue : air rejeté à 112 % HR à −15 °C, 140 % à −20 °C, sans message.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-recuperateurs-2026-12-10.md`.
 - **Statut.** ouvert. Après correction : reprendre les pièges des deux pages et le contrôle de la roue.
+
+## 2026-12-10 — `GroupeFroidChargePartielle` : froid rendu supérieur à la capacité
+
+- **Page.** `002-thermodynamic_cycles/groupe_froid_charge_partielle`.
+- **Constat.** Capacité 1 000 kW, demande 1 300 kW : `q_froid_kW` = 1 300 et compresseur à 260 kW (200 au nominal), malgré l'avertissement et `plr` = 1.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-charge-partielle-2026-12-10.md`.
+- **Statut.** ouvert. Après correction : retirer l'avertissement de la page, rejouer les cas limites.

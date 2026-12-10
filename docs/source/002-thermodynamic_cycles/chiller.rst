@@ -383,7 +383,7 @@ Le COP en trois paramètres — Gordon & Ng
 **Module documenté :** ``ThermodynamicCycles.ChillerPerf.gordon_ng``.
 
 **Rôle.** ``Chiller`` construit un cycle complet ; ``part_load.CourbePLR`` décrit
-les points **mesurés** d'une courbe de charge. Entre les deux manque un modèle qui
+les points **mesurés** d'une courbe de charge (:doc:`groupe_froid_charge_partielle`). Entre les deux manque un modèle qui
 donne le COP d'un groupe **réel** à partir de trois nombres et de deux
 températures d'eau. C'est ce que fait Gordon & Ng : trois paramètres ajustés une
 fois, puis le COP se calcule à n'importe quel point **dans le domaine de
@@ -468,10 +468,10 @@ Paramètres à personnaliser
      - ``True``
      - ``True`` refuse hors domaine ; ``False`` extrapole, à vos risques
 
-Variante : la température pèse plus que la charge
+Variante : effet des températures et de la charge
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Deux leviers opposés — exécuté :
+Les températures d'abord, la charge ensuite :
 
 .. code-block:: python
 
@@ -500,12 +500,10 @@ Sortie réelle :
    Q=  47.6 kW -> COP 3.9775
    Q=  60.0 kW -> COP 4.5934
 
-**Ce que la variante apprend.** Les deux effets vont dans le sens de la physique,
-mais **pas avec le même poids** : +20 K sur le condenseur font perdre **34,0 %** de
-COP (4,993 → 3,306), alors que passer de 30 à 60 kW (le double) n'en fait gagner
-que **59,4 %**. Ramené au kelvin, **l'écart de température domine** — d'où
-l'intérêt de soigner la tour de refroidissement avant de chercher à faire tourner
-le groupe à pleine puissance.
+**Ce que la variante apprend.** À 10 °C d'eau glacée, 5 K de plus au condenseur
+(30 → 35 °C) font perdre **10,5 %** de COP, soit environ 2 % par kelvin. La charge
+compte aussi beaucoup : de 30 à 47,6 kW, le COP gagne **38 %**. Il faut donc
+refroidir le condenseur **et** éviter de faire tourner le groupe à faible charge.
 
 .. warning::
 

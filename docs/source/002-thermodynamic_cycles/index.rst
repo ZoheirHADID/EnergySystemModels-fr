@@ -19,6 +19,7 @@ Cycles thermodynamiques
    echangeur_double_tube
    aerorefrigerant
    chiller
+   groupe_froid_charge_partielle
    condenseur_evaporateur
    givrage
    refrigeration

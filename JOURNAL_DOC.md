@@ -2908,3 +2908,12 @@ expliqués dans la page.
 - **Corrigé.** `echangeurs` et `api` disaient que la calandre est le seul modèle à `UA` calculé.
 - **Non contrôlé.** Pertes de charge, échangeur complet ; écart de 5 % interne au VDI en turbulent annulaire. **Défaut de la bibliothèque.** Aucun nouveau.
 - **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : `part_load.GroupeFroidChargePartielle`.
+
+## 2026-12-10 (nuit, 120) — `GroupeFroidChargePartielle` : nouvelle page (F7)
+
+- **Unité.** `002-thermodynamic_cycles/groupe_froid_charge_partielle.rst` (nouvelle) ; liens dans `index` et `chiller`.
+- **Contenu.** Groupe à vis de 1 000 kW, saison avec un gros groupe ou deux petits (−12 %), refus et avertissements, pièges.
+- **Contrôlé.** ASHRAE 2024 ch. 43 fig. 13 p. 43.15 (figure relue, valeurs du test de la bibliothèque) : 0,5 point au plus sur 14 points ; −3,3 points sous la plage.
+- **Corrigé.** `chiller`, Gordon & Ng : « la température pèse plus que la charge » ne découlait pas des chiffres ; remplacé par 2 % par kelvin et +38 % de 30 à 47,6 kW.
+- **Défaut de la bibliothèque.** Froid rendu supérieur à la capacité (BUGS_LIB, demande déposée).
+- **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : `avant_projet.Batiment`.
