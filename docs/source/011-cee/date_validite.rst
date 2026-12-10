@@ -141,9 +141,67 @@ Pièges :
 * sans date, la date du jour fait foi : un calcul refait plus tard peut changer ou tomber à 0 ; toujours passer ``date_engagement`` ;
 * le volume rendu est celui de la fiche **hors bonification**, sauf si ``bonification=`` est passé (voir :doc:`principe`).
 
-.. admonition:: Validation : l'exemple publié
+Une date de fin n'est pas une abrogation
+----------------------------------------
+
+Depuis quelques années, les fiches portent une date limite. Une fiche qui se termine en
+2030 est **en vigueur** aujourd'hui : regardez ``statut``, pas la seule présence d'une
+date.
+
+.. code-block:: python
+
+   from CEE.validite import validite_fiche
+
+   # Dernier jour d'engagement, d'après la phrase de chaque fiche
+   TEXTE = {"IND-BA-110": "2030-07-31", "IND-EN-102": "2027-04-30", "IND-UT-137": "2030-12-31",
+            "IND-UT-138": "2029-12-31", "IND-UT-140": "2029-12-31", "IND-UT-141": "2031-08-31"}
+   for fiche, fin in TEXTE.items():
+       v = validite_fiche(fiche, "2026-09-28")
+       print(fiche, v["statut"], v["date_fin"], "identique" if str(v["date_fin"]) == fin else "ÉCART")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   IND-BA-110 applicable 2030-07-31 identique
+   IND-EN-102 applicable 2027-04-30 identique
+   IND-UT-137 applicable 2030-12-31 identique
+   IND-UT-138 applicable 2029-12-31 identique
+   IND-UT-140 applicable 2029-12-31 identique
+   IND-UT-141 applicable 2031-08-31 identique
+
+.. admonition:: Validation : dates écrites dans les fiches
    :class: validation
 
-   **Dates de validité des fiches CEE** : elles sont lues dans les textes d'application (arrêté et avenants), pas recalculées.
+   **Source** : phrase « La présente fiche s'applique aux opérations engagées avant le… »
+   (ou « est abrogée à compter du… ») de six fiches industrielles, copies publiées par
+   l'ADEME et, pour IND-UT-137 (version A84.3), par l'INERIS ; relues.
+   **Montage** : ``validite_fiche``, bloc ci-dessus.
 
-   Source : **Arrêté du 22 décembre 2014** et avenants (dates de validité des fiches).
+   .. list-table::
+      :header-rows: 1
+
+      * - Fiche
+        - Texte de la fiche
+        - Dernier jour rendu
+      * - IND-BA-110
+        - avant le 1er août 2030
+        - 31/07/2030
+      * - IND-EN-102
+        - abrogée à compter du 1er mai 2027
+        - 30/04/2027
+      * - IND-UT-137
+        - avant le 1er janvier 2031
+        - 31/12/2030
+      * - IND-UT-138, IND-UT-140
+        - avant le 1er janvier 2030
+        - 31/12/2029
+      * - IND-UT-141
+        - avant le 1er septembre 2031
+        - 31/08/2031
+
+   **Ce que disent les chiffres.** Le dernier jour d'engagement est bien la veille de la
+   date écrite.
+
+   **Conclusion.** Validé sur six fiches. Les dates de début, les fiches supprimées et les
+   autres secteurs n'ont pas été relus.

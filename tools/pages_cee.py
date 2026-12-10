@@ -9,6 +9,10 @@ exhaustifs par construction.
 Toutes les dates d'engagement des exemples sont EXPLICITES : sans elles, la
 bibliothèque prend la date du jour et la page changerait d'elle-même.
 
+⚠️ Réécrire les pages EFFACE ce qui y a été ajouté à la main : encadrés de
+validation, pièges et bloc de contrôle (industrie, principe, date_validite).
+Comparer avec git avant de committer.
+
 Usage :
 
     py -3.12 tools/pages_cee.py            # réécrit les pages
@@ -59,9 +63,9 @@ def bloc_texte(sortie):
 
 
 def bloc_texte_court(sortie):
-    """Sortie publiée rattachée à son code : légende puis bloc ``text`` sans
-    ligne vide, ce que lit le banc pour comparer une sortie à sa mesure."""
-    return ("Sortie réelle :\n.. code-block:: text\n\n"
+    """Sortie publiée rattachée à son code : légende, ligne vide (sans
+    elle, Sphinx n'affiche pas un bloc), puis bloc ``text``."""
+    return ("Sortie réelle :\n\n.. code-block:: text\n\n"
             + textwrap.indent(sortie, "   ") + "\n")
 
 
@@ -326,9 +330,12 @@ def table_dates(secteurs, exemples=(), toutes=False):
         valeur_cellule = " · ".join(detail).replace("\n", " ").replace("|", "/")
         debut, fin = _periode(info)
         if toutes:
-            etat = "abrogée" if info["date_fin"] else "en vigueur"
-            statut = "%s, du %s au %s" % (etat, debut,
-                                          fin or "sans fin connue")
+            # une date de fin future n'abroge rien : la fiche reste en vigueur
+            if not info["date_fin"]:
+                statut = "en vigueur depuis le %s, sans fin connue" % debut
+            else:
+                etat = "abrogée" if info["date_fin"] < DATE else "en vigueur"
+                statut = "%s, du %s au %s" % (etat, debut, fin)
         else:
             statut = "du %s au %s" % (debut, fin or "sans fin connue")
         lignes.append((code, info["titre"],
@@ -515,7 +522,7 @@ SECTEURS = {
         ref("IND-UT-130", "puissance_nominale", fonctionnement="3*8h_ArrWE", puissance_nominale=5000),
         ref("IND-UT-131", "Geometry", fonctionnement="3*8h_ArrWE", Temperature=75, Geometry="plan", S=100),
         ref("IND-UT-132", "puissance_utile", puissance_utile=75),
-        ref("IND-UT-133", "puissance_utile", heures_fonctionnement=2000, taux_freinage=30, puissance_utile=75),
+        ref("IND-UT-133", "puissance_utile", heures_fonctionnement=2000, taux_freinage=0.30, puissance_utile=75),
         ref("IND-UT-134", "puissance_nominale", fonctionnement="3*8h_ArrWE", duree_contrat=3, puissance_nominale=500, prix_mwh_cumac=5),
         ref("IND-UT-135", "puissance_nominale", fonctionnement="3*8h_ArrWE", Department=75, Supply_Temperature=12, puissance_nominale=500),
         ref("IND-UT-137", "Q", Q=1000, Eelec=300),

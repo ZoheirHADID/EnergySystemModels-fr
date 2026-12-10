@@ -126,9 +126,25 @@ Sortie réelle :
 
    1930 MWh cumac -> 16 405 €
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : fiche officielle IND-UT-120
    :class: validation
 
-   **Fiches d'opérations standardisées CEE** : le calcul suit la méthode de la fiche (bonification, situation initiale et finale, kWh cumac).
+   **Source** : fiche IND-UT-120, version A14.1, section 5, copie publiée par l'ADEME, relue.
+   **Montage** : premier exemple de la page, compresseur de 100 kW.
 
-   Source : **Dispositif des certificats d'économies d'énergie**, fiches d'opérations standardisées (annexe à l'arrêté du 22 décembre 2014).
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Publié
+        - Modèle
+      * - Volume
+        - 19 300 × P = 1 930 000 kWh cumac
+        - 1 930 000
+
+   **Ce que disent les chiffres.** Le calcul applique le forfait de la fiche, sans autre
+   hypothèse.
+
+   **Conclusion.** Validé. Les 32 fiches industrielles sont contrôlées de la même façon
+   dans :doc:`industrie`. Le doublement de l'article 4 n'a pas été relu dans l'arrêté du
+   29 décembre 2014, et le prix en euros est une donnée à saisir, pas un résultat.

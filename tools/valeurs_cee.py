@@ -38,7 +38,7 @@ _CONTRAINTE = re.compile(r"(<=|>=|≤|≥|<|>)\s*(\d[\d\s.,]*)")
 #: quand l'appel de référence ne passe que l'un des trois.
 ZONES_GEOGRAPHIQUES = {
     "zone": '``"H1"``, ``"H2"``, ``"H3"``',
-    "zone_geographique": '``"H1"``, ``"H2"``, ``"H3"``',
+    "zone_geographique": '``"metropole"``, ``"outremer"``',
     "departement": "numéro (69) ou code (``\"2A\"``) — cf. ``CEE.H1/H2/H3``",
     "Department": "numéro (69) ou code (``\"2A\"``) — cf. ``CEE.H1/H2/H3``",
 }

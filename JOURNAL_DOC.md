@@ -2767,3 +2767,13 @@ expliqués dans la page.
 - **Non contrôlé.** Revenus aFRR (prix synthétiques), installation réelle.
 - **À savoir.** Le troisième bloc a besoin d'Internet : sans réseau, le banc fera reculer la page à tort.
 - **Banc.** 5 → 5. **Build.** 0 warning. **Suivant.** F8 : `011-cee`, en commençant par `principe`.
+
+## 2026-12-10 (nuit, 104) — CEE : montants industriels contrôlés, 91 fiches remises « en vigueur » (F8)
+
+- **Unité.** `011-cee` : `principe`, `date_validite`, `industrie` ; corrections de tableaux dans les cinq secteurs et l'index.
+- **Corrigé.** 91 des 214 fiches en vigueur étaient dites « abrogées » parce qu'elles ont une date de fin future (défaut de `tools/pages_cee.py`, corrigé). IND-UT-133 : l'exemple saisissait 30 au lieu de 0,30, volume 100 fois trop grand. IND-BA-114 : valeurs de zone inventées. Sorties de référence des cinq secteurs affichées en texte brut (ligne vide manquante). Six exemples sans sortie complétés.
+- **Contrôlé.** 417 montants de 32 fiches industrielles contre la section 5 des fiches (copies ADEME) : aucun écart. Six dates de fin contre le texte : identiques.
+- **Défauts trouvés.** Pas de borne sur les fractions (IND-UT-133, 138, 139) ; `UnboundLocalError` sur IND-UT-135. BUGS_LIB, demande `sprint/demande-loop-doc-fr-cee-bornes-2026-12-10.md`.
+- **Non contrôlé.** Site du ministère en maintenance (503) : IND-UT-139 lue en A62.1, pas en A73-2. Article 4 (outre-mer) non relu.
+- **Attention.** Relancer `tools/pages_cee.py` efface les ajouts manuels des pages.
+- **Banc.** 7 pages à 5, sans recul. **Build.** 0 warning. **Suivant.** Même contrôle pour `tertiaire`, puis `residentiel`, `reseaux_transport`, `agriculture` (fiches sur calculateur-cee.ademe.fr/user/fiches/<secteur>).

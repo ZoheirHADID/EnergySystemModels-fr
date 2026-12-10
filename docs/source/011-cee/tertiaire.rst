@@ -83,6 +83,7 @@ Sorties de référence du secteur
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Sortie réelle :
+
 .. code-block:: text
 
    BAT-EN-101 : 1 248.0 MWh cumac
@@ -153,62 +154,62 @@ Sortie réelle :
      - Isolation de combles ou de toitures
      - ``CEE.BAT_EN_101(…)``
      - ``surface`` : ex. 400 · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'sante'``
-     - abrogée, du 01/01/2015 au 30/04/2027
+     - en vigueur, du 01/01/2015 au 30/04/2027
    * - ``BAT-EN-102``
      - Isolation des murs
      - ``CEE.BAT_EN_102(…)``
      - ``surface`` : ex. 400 · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``energie_chauffage`` : ``'combustible'`` · ``secteur_activite`` : ``'bureaux'``
-     - abrogée, du 01/01/2015 au 30/04/2027
+     - en vigueur, du 01/01/2015 au 30/04/2027
    * - ``BAT-EN-103``
      - Isolation d’un plancher
      - ``CEE.BAT_EN_103(…)``
      - ``surface`` : ex. 400 · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'``
-     - abrogée, du 01/01/2015 au 30/04/2027
+     - en vigueur, du 01/01/2015 au 30/04/2027
    * - ``BAT-EN-104``
      - Fenêtre ou porte-fenêtre complète avec vitrage isolant
      - ``CEE.BAT_EN_104(…)``
      - ``surface`` : ex. 400 · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'`` · ``energie_chauffage`` : ``'combustible'``
-     - abrogée, du 01/01/2015 au 30/06/2028
+     - en vigueur, du 01/01/2015 au 30/06/2028
    * - ``BAT-EN-106``
      - Isolation de combles ou de toitures (France d’outre-mer)
      - ``CEE.BAT_EN_106(…)``
      - ``surface`` : ex. 400 · ``secteur_activite`` : ``'bureaux'`` · ``batiment`` : ``'existant'``
-     - abrogée, du 22/12/2015 au 30/04/2027
+     - en vigueur, du 22/12/2015 au 30/04/2027
    * - ``BAT-EN-107``
      - Isolation des toitures terrasses
      - ``CEE.BAT_EN_107(…)``
      - ``surface`` : ex. 400 · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``energie_chauffage`` : ``'combustible'`` · ``secteur_activite`` : ``'bureaux'``
-     - abrogée, du 01/01/2015 au 30/04/2027
+     - en vigueur, du 01/01/2015 au 30/04/2027
    * - ``BAT-EN-108``
      - Isolation des murs (France d’outre-mer)
      - ``CEE.BAT_EN_108(…)``
      - ``surface`` : ex. 400 (<= 10 000) · ``secteur_activite`` : ``'bureaux'`` · ``batiment`` : ``'existant'``
-     - en vigueur, du 22/12/2015 au sans fin connue
+     - en vigueur depuis le 22/12/2015, sans fin connue
    * - ``BAT-EN-109``
      - Réduction des apports solaires par la toiture (France d'outre mer)
      - ``CEE.BAT_EN_109(…)``
      - ``surface`` : ex. 400 (<= 10 000) · ``secteur_activite`` : ``'bureaux'`` · ``batiment`` : ``'existant'`` · ``territoire`` : ``'reunion'``
-     - en vigueur, du 14/12/2016 au sans fin connue
+     - en vigueur depuis le 14/12/2016, sans fin connue
    * - ``BAT-EN-110``
      - Protections des baies contre le rayonnement solaire (France d’outre-mer)
      - ``CEE.BAT_EN_110(…)``
      - ``surface`` : ex. 400 (<= 10 000) · ``facteur_solaire`` : ex. 0.3 · ``batiment`` : ``'existant'`` · ``secteur_activite`` : ``'bureaux'`` · ``territoire`` : ``'reunion'``
-     - en vigueur, du 02/03/2017 au sans fin connue
+     - en vigueur depuis le 02/03/2017, sans fin connue
    * - ``BAT-EN-111``
      - Fenêtre ou porte-fenêtre complète avec vitrage pariétodynamique (France métropolitaine)
      - ``CEE.BAT_EN_111(…)``
      - ``surface`` : ex. 400 · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'``
-     - en vigueur, du 31/07/2021 au sans fin connue
+     - en vigueur depuis le 31/07/2021, sans fin connue
    * - ``BAT-EN-112``
      - Revêtements réflectifs en toiture
      - ``CEE.BAT_EN_112(…)``
      - ``surface`` : ex. 400 · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3``
-     - en vigueur, du 31/07/2021 au sans fin connue
+     - en vigueur depuis le 31/07/2021, sans fin connue
    * - ``BAT-EN-113``
      - Façade rideau ou semi-rideau avec vitrage isolant
      - ``CEE.BAT_EN_113(…)``
      - ``surface`` : ex. 400 · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'``
-     - abrogée, du 01/10/2023 au 30/09/2028
+     - en vigueur, du 01/10/2023 au 30/09/2028
    * - ``BAT-EQ-111``
      - Luminaires à modules LED pour surfaces commerciales
      - —
@@ -228,22 +229,22 @@ Sortie réelle :
      - Installation frigorifique utilisant du CO2 subcritique ou transcritique
      - ``CEE.BAT_EQ_117(…)``
      - ``cas`` : ex. 1 · ``puissance_positive`` : ex. 100 · ``puissance_negative`` : ex. 0 · ``option`` : ``'standard'`` · ``regime_sature`` : ``'non'``
-     - abrogée, du 14/12/2016 au 31/03/2027
+     - en vigueur, du 14/12/2016 au 31/03/2027
    * - ``BAT-EQ-123``
      - Moto-variateur synchrone à aimants permanents ou à reluctance
      - ``CEE.BAT_EQ_123(…)``
      - ``puissance_nominale`` : ex. 100 · ``application`` : ``'chauffage_pompage'``
-     - en vigueur, du 02/06/2016 au sans fin connue
+     - en vigueur depuis le 02/06/2016, sans fin connue
    * - ``BAT-EQ-124``
      - Fermeture des meubles frigorifiques de vente à température positive
      - ``CEE.BAT_EQ_124(…)``
      - ``longueur`` : ex. 20
-     - en vigueur, du 20/03/2015 au sans fin connue
+     - en vigueur depuis le 20/03/2015, sans fin connue
    * - ``BAT-EQ-125``
      - Fermeture des meubles frigorifiques de vente à température négative
      - ``CEE.BAT_EQ_125(…)``
      - ``longueur`` : ex. 20 · ``type_meuble`` : ``'simple'``
-     - en vigueur, du 02/06/2016 au sans fin connue
+     - en vigueur depuis le 02/06/2016, sans fin connue
    * - ``BAT-EQ-126``
      - Lampe ou luminaire à modules LED pour l’éclairage d’accentuation
      - —
@@ -258,17 +259,17 @@ Sortie réelle :
      - Lanterneaux d’éclairage zénithal (France Métropolitaine)
      - ``CEE.BAT_EQ_129(…)``
      - ``surface`` : ex. 400 · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'commerces'``
-     - en vigueur, du 26/07/2017 au sans fin connue
+     - en vigueur depuis le 26/07/2017, sans fin connue
    * - ``BAT-EQ-130``
      - Système de condensation frigorifique à haute efficacité
      - ``CEE.BAT_EQ_130(…)``
      - ``puissance_nominale`` : ex. 100 · ``systeme`` : ``'eau'`` · ``delta_t`` : ex. 8 · ``application`` : ``'climatisation_confort'``
-     - en vigueur, du 02/06/2016 au sans fin connue
+     - en vigueur depuis le 02/06/2016, sans fin connue
    * - ``BAT-EQ-131``
      - Conduits de lumière naturelle
      - ``CEE.BAT_EQ_131(…)``
      - ``surface`` : ex. 400 · ``secteur_activite`` : ``'bureaux'`` · ``localisation`` : ``'metropole'``
-     - en vigueur, du 20/03/2015 au sans fin connue
+     - en vigueur depuis le 20/03/2015, sans fin connue
    * - ``BAT-EQ-132``
      - Tubes à LED à éclairage hémisphérique
      - —
@@ -283,27 +284,27 @@ Sortie réelle :
      - Meuble frigorifique de vente performant avec groupe de production de froid intégré
      - ``CEE.BAT_EQ_134(…)``
      - ``longueur`` : ex. 20 · ``classe_energetique`` : ``'A'`` · ``type_meuble`` : ``'armoire_verticale'``
-     - abrogée, du 29/12/2021 au 31/12/2028
+     - en vigueur, du 29/12/2021 au 31/12/2028
    * - ``BAT-EQ-135``
      - Dispositif performant d’alimentation sans interruption
      - ``CEE.BAT_EQ_135(…)``
      - ``puissance_nominale`` : ex. 150
-     - abrogée, du 31/08/2024 au 31/07/2029
+     - en vigueur, du 31/08/2024 au 31/07/2029
    * - ``BAT-SE-103``
      - Réglage des organes d’équilibrage d’une installation de chauffage à eau chaude
      - ``CEE.BAT_SE_103(…)``
      - ``surface`` : ex. 400 · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3``
-     - en vigueur, du 22/12/2015 au sans fin connue
+     - en vigueur depuis le 22/12/2015, sans fin connue
    * - ``BAT-SE-104``
      - Contrat de performance énergétique Services (CPE Services) Chauffage
      - ``CEE.BAT_SE_104(…)``
      - ``surface`` : ex. 400 · ``duree_garantie`` : ex. 3 (>= 2) · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``postes`` : ``'climatisation'`` · ``secteur_activite`` : ``'bureaux'``
-     - en vigueur, du 31/07/2019 au sans fin connue
+     - en vigueur depuis le 31/07/2019, sans fin connue
    * - ``BAT-SE-105``
      - Abaissement de la température de retour vers un réseau de chaleur
      - ``CEE.BAT_SE_105(…)``
      - ``surface`` : ex. 400 · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'``
-     - en vigueur, du 10/01/2020 au sans fin connue
+     - en vigueur depuis le 10/01/2020, sans fin connue
    * - ``BAT-TH-102``
      - Chaudière collective haute performance énergétique
      - —
@@ -313,7 +314,7 @@ Sortie réelle :
      - Plancher chauffant hydraulique à basse température
      - ``CEE.BAT_TH_103(…)``
      - ``surface`` : ex. 400 · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'``
-     - en vigueur, du 31/07/2015 au sans fin connue
+     - en vigueur depuis le 31/07/2015, sans fin connue
    * - ``BAT-TH-104``
      - Robinet thermostatique
      - —
@@ -323,7 +324,7 @@ Sortie réelle :
      - Radiateur basse température pour un chauffage central
      - ``CEE.BAT_TH_105(…)``
      - ``surface`` : ex. 400 · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'``
-     - en vigueur, du 29/06/2015 au sans fin connue
+     - en vigueur depuis le 29/06/2015, sans fin connue
    * - ``BAT-TH-106``
      - Isolation d’un réseau hydraulique de chauffage
      - —
@@ -333,27 +334,27 @@ Sortie réelle :
      - Système de régulation par programmation d’intermittence
      - ``CEE.BAT_TH_108(…)``
      - ``surface`` : ex. 400 (<= 10 000) · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'`` · ``energie_chauffage`` : ``'combustible'``
-     - en vigueur, du 02/06/2016 au sans fin connue
+     - en vigueur depuis le 02/06/2016, sans fin connue
    * - ``BAT-TH-109``
      - Optimiseur de relance en chauffage collectif comprenant une fonction auto-adaptative
      - ``CEE.BAT_TH_109(…)``
      - ``surface`` : ex. 400 · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'``
-     - abrogée, du 02/06/2016 au 30/06/2028
+     - en vigueur, du 02/06/2016 au 30/06/2028
    * - ``BAT-TH-110``
      - Récupérateur de chaleur à condensation
      - ``CEE.BAT_TH_110(…)``
      - ``surface`` : ex. 400 (<= 10 000) · ``usage`` : ``'chauffage'`` · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'`` · ``coefficient_r`` : ex. 0.8 (<= 1 ; < 1) · ``puissance_equipee`` : ex. None (< 1) · ``puissance_chaufferie`` : ex. None (< 1)
-     - en vigueur, du 20/03/2015 au sans fin connue
+     - en vigueur depuis le 20/03/2015, sans fin connue
    * - ``BAT-TH-111``
      - Chauffe-eau solaire collectif (France métropolitaine)
      - ``CEE.BAT_TH_111(…)``
      - ``besoin_annuel`` : ex. 100000 · ``taux_couverture`` : ex. 50 · ``production_solaire_utile`` : ex. None
-     - en vigueur, du 31/07/2015 au sans fin connue
+     - en vigueur depuis le 31/07/2015, sans fin connue
    * - ``BAT-TH-112``
      - Système de variation électronique de vitesse sur un moteur asynchrone
      - ``CEE.BAT_TH_112(…)``
      - ``puissance_nominale`` : ex. 100 · ``application`` : ``'climatisation'``
-     - en vigueur, du 01/01/2015 au sans fin connue
+     - en vigueur depuis le 01/01/2015, sans fin connue
    * - ``BAT-TH-113``
      - Pompe à chaleur de type air/eau ou eau/eau
      - —
@@ -363,12 +364,12 @@ Sortie réelle :
      - Climatiseur performant (France d'outre mer)
      - ``CEE.BAT_TH_115(…)``
      - ``secteur_activite`` : ``'bureaux'`` · ``classe_energetique`` : ``'A'`` · ``puissance_frigorifique`` : ex. 8.21 · ``puissance_btu`` : ex. None
-     - en vigueur, du 01/01/2015 au sans fin connue
+     - en vigueur depuis le 01/01/2015, sans fin connue
    * - ``BAT-TH-116``
      - Système de gestion technique du bâtiment pour le chauffage, l’eau chaude sanitaire, le refroidissement / climatisation, l’éclairage et les auxiliaires
      - ``CEE.BAT_TH_116(…)``
      - ``surfaces`` : ex. {'chauffage': 400} · ``classe`` : ``'A'`` · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'``
-     - abrogée, du 20/03/2015 au 31/12/2029
+     - en vigueur, du 20/03/2015 au 31/12/2029
    * - ``BAT-TH-119``
      - Isolation d’un réseau hydraulique d’eau chaude sanitaire
      - —
@@ -378,42 +379,42 @@ Sortie réelle :
      - Chauffe-eau solaire (France d'outre mer)
      - ``CEE.BAT_TH_121(…)``
      - ``besoin_annuel`` : ex. 100000 · ``taux_couverture`` : ex. 60 · ``type_chauffe_eau`` : ``'collectif_centralise'``
-     - en vigueur, du 01/01/2015 au sans fin connue
+     - en vigueur depuis le 01/01/2015, sans fin connue
    * - ``BAT-TH-122``
      - Programmateur d’intermittence pour la climatisation (France d’outre-mer)
      - ``CEE.BAT_TH_122(…)``
      - ``surface`` : ex. 400 (< 10 000) · ``secteur_activite`` : ``'bureaux'``
-     - en vigueur, du 02/06/2016 au sans fin connue
+     - en vigueur depuis le 02/06/2016, sans fin connue
    * - ``BAT-TH-125``
      - Ventilation mécanique simple flux à débit d’air constant ou modulé
      - ``CEE.BAT_TH_125(…)``
      - ``surface`` : ex. 400 · ``type_ventilation`` : ``'debit_constant'`` · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'``
-     - en vigueur, du 31/07/2015 au sans fin connue
+     - en vigueur depuis le 31/07/2015, sans fin connue
    * - ``BAT-TH-126``
      - Ventilation mécanique double flux avec échangeur à débit d’air constant ou modulé
      - ``CEE.BAT_TH_126(…)``
      - ``surface`` : ex. 400 · ``type_ventilation`` : ``'debit_constant'`` · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'``
-     - en vigueur, du 31/07/2015 au sans fin connue
+     - en vigueur depuis le 31/07/2015, sans fin connue
    * - ``BAT-TH-127``
      - Raccordement d'un bâtiment tertiaire à un réseau de chaleur
      - ``CEE.BAT_TH_127(…)``
      - ``surface`` : ex. 400 · ``puissance_souscrite`` : ex. 100 · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'`` · ``usage`` : ``'chauffage'``
-     - abrogée, du 31/07/2015 au 31/12/2030
+     - en vigueur, du 31/07/2015 au 31/12/2030
    * - ``BAT-TH-134``
      - Système de régulation sur un groupe de production de froid permettant d’avoir une haute pression flottante (France métropolitaine)
      - ``CEE.BAT_TH_134(…)``
      - ``puissance_nominale`` : ex. 100 · ``application`` : ``'climatisation_confort'`` · ``condensation`` : ``'atmosphere'`` · ``zone`` : ``"H1"``, ``"H2"``, ``"H3"`` · ``departement`` : ex. 69
-     - en vigueur, du 02/06/2016 au sans fin connue
+     - en vigueur depuis le 02/06/2016, sans fin connue
    * - ``BAT-TH-135``
      - Système de régulation sur un groupe de production de froid permettant d’avoir une haute pression flottante (France d’outre-mer)
      - ``CEE.BAT_TH_135(…)``
      - ``puissance_nominale`` : ex. 100 · ``application`` : ``'climatisation_confort'``
-     - en vigueur, du 26/07/2017 au sans fin connue
+     - en vigueur depuis le 26/07/2017, sans fin connue
    * - ``BAT-TH-139``
      - Système de récupération de chaleur sur un groupe de production de froid
      - ``CEE.BAT_TH_139(…)``
      - ``duree_annuelle`` : ex. 2000 · ``puissance_recuperee`` : ex. 100 · ``puissance_compresseurs`` : ex. 300 · ``puissance_deja_recuperee`` : ex. 0
-     - en vigueur, du 29/06/2015 au sans fin connue
+     - en vigueur depuis le 29/06/2015, sans fin connue
    * - ``BAT-TH-140``
      - Pompe à chaleur à absorption de type air/eau ou eau/eau
      - —
@@ -428,17 +429,17 @@ Sortie réelle :
      - Système de déstratification d’air
      - ``CEE.BAT_TH_142(…)``
      - ``zone`` : ``'H2'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``puissance_convectif`` : ex. 120 · ``puissance_radiatif`` : ex. 40 · ``hauteur`` : ex. 8 (>= 20) · ``type_batiment`` : ``'bureaux'``
-     - abrogée, du 22/12/2015 au 31/07/2030
+     - en vigueur, du 22/12/2015 au 31/07/2030
    * - ``BAT-TH-143``
      - Ventilo-convecteurs haute performance
      - ``CEE.BAT_TH_143(…)``
      - ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux_restauration_commerces'`` · ``surface_chauffee`` : ex. 400 (> 0) · ``surface_rafraichie`` : ex. 400 (> 0)
-     - en vigueur, du 29/06/2015 au sans fin connue
+     - en vigueur depuis le 29/06/2015, sans fin connue
    * - ``BAT-TH-145``
      - Système de régulation sur un groupe de production de froid permettant d’avoir une basse pression flottante (France métropolitaine)
      - ``CEE.BAT_TH_145(…)``
      - ``puissance_nominale`` : ex. 100 · ``application`` : ``'climatisation_confort'``
-     - en vigueur, du 20/10/2016 au sans fin connue
+     - en vigueur depuis le 20/10/2016, sans fin connue
    * - ``BAT-TH-146``
      - Isolation d’un réseau hydraulique de chauffage ou d’eau chaude sanitaire
      - —
@@ -448,12 +449,12 @@ Sortie réelle :
      - Système de confinement des allées froides et allées chaudes dans un Data Center
      - ``CEE.BAT_TH_153(…)``
      - ``delta_t`` : ex. 10 · ``puissance_nominale`` : ex. 100
-     - en vigueur, du 06/12/2018 au sans fin connue
+     - en vigueur depuis le 06/12/2018, sans fin connue
    * - ``BAT-TH-154``
      - Récupération instantanée de chaleur sur eaux grises
      - ``CEE.BAT_TH_154(…)``
      - ``nombre_unites`` : ex. 10 · ``efficacite`` : ex. 0.8 · ``debits`` : ``'egaux'`` · ``usage`` : ``'hotellerie'`` · ``zone`` : ``"H1"``, ``"H2"``, ``"H3"`` · ``departement`` : ex. 69
-     - en vigueur, du 06/12/2018 au sans fin connue
+     - en vigueur depuis le 06/12/2018, sans fin connue
    * - ``BAT-TH-155``
      - Isolation de points singuliers d’un réseau
      - —
@@ -463,22 +464,22 @@ Sortie réelle :
      - Freecooling par eau de refroidissement en substitution d'un groupe froid pour la climatisation
      - ``CEE.BAT_TH_156(…)``
      - ``puissance_compresseurs`` : ex. 300 · ``temperature_consigne`` : ex. 16 · ``zone`` : ``"H1"``, ``"H2"``, ``"H3"`` · ``departement`` : ex. 69 · ``secteur`` : ``'hors_datacenter'``
-     - en vigueur, du 31/07/2019 au sans fin connue
+     - en vigueur depuis le 31/07/2019, sans fin connue
    * - ``BAT-TH-157``
      - Chaudière biomasse collective
      - ``CEE.BAT_TH_157(…)``
      - ``chaleur_utile`` : ex. 100000 · ``puissance_chaudiere`` : ex. 500
-     - abrogée, du 04/05/2020 au 31/03/2028
+     - en vigueur, du 04/05/2020 au 31/03/2028
    * - ``BAT-TH-158``
      - Pompe à chaleur réversible de type air/air
      - ``CEE.BAT_TH_158(…)``
      - ``surface`` : ex. 400 · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'`` · ``puissance_calorifique`` : ex. 100 · ``rooftop`` : ex. False
-     - abrogée, du 29/12/2021 au 31/12/2029
+     - en vigueur, du 29/12/2021 au 31/12/2029
    * - ``BAT-TH-159``
      - Raccordement d’un bâtiment tertiaire à un réseau de froid
      - ``CEE.BAT_TH_159(…)``
      - ``puissance_thermique`` : ex. 100 · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'``
-     - en vigueur, du 29/12/2021 au sans fin connue
+     - en vigueur depuis le 29/12/2021, sans fin connue
    * - ``BAT-TH-160``
      - Vannes de régulation étanches à servomoteurs économes (France métropolitaine)
      - —
@@ -488,22 +489,22 @@ Sortie réelle :
      - Maintien en température des groupes électrogènes de secours par pompe à chaleur de type air/eau
      - ``CEE.BAT_TH_161(…)``
      - ``puissance_nominale`` : ex. 900 · ``nombre_groupes`` : ex. 2
-     - abrogée, du 31/08/2024 au 31/07/2029
+     - en vigueur, du 31/08/2024 au 31/07/2029
    * - ``BAT-TH-162``
      - Système géothermique
      - ``CEE.BAT_TH_162(…)``
      - ``surface`` : ex. 400 · ``puissance_thermique`` : ex. 100 · ``usage`` : ``'chauffage'`` · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'`` · ``etas`` : ex. 130 · ``cop`` : ex. None · ``puissance_chaufferie`` : ex. 300 · ``coefficient_r`` : ex. None
-     - abrogée, du 01/01/2026 au 31/12/2030
+     - en vigueur, du 01/01/2026 au 31/12/2030
    * - ``BAT-TH-163``
      - Pompe à chaleur collective de type air/eau
      - ``CEE.BAT_TH_163(…)``
      - ``surface`` : ex. 400 · ``puissance_thermique`` : ex. 100 · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'`` · ``etas`` : ex. 130 · ``cop`` : ex. None · ``puissance_chaufferie`` : ex. 300 · ``coefficient_r`` : ex. None
-     - abrogée, du 01/01/2026 au 31/12/2030
+     - en vigueur, du 01/01/2026 au 31/12/2030
    * - ``BAT-TH-164``
      - Pompe à chaleur collective de type eau/eau ou eau glycolée/eau
      - ``CEE.BAT_TH_164(…)``
      - ``surface`` : ex. 400 · ``puissance_thermique`` : ex. 100 · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'`` · ``etas`` : ex. 130 · ``cop`` : ex. None · ``puissance_chaufferie`` : ex. 300 · ``coefficient_r`` : ex. None
-     - abrogée, du 01/01/2026 au 31/12/2030
+     - en vigueur, du 01/01/2026 au 31/12/2030
 
 Les fiches ``BAT-EN-101`` sont détaillées en fin de page, avec un cas concret et sa sortie.
 
@@ -517,6 +518,12 @@ Mêmes 400 m² de toiture isolée, sur des bureaux : le coefficient de secteur d
    # variante : mêmes 400 m² sur des bureaux
    print(mwh(calcul_CEE("BAT-EN-101", date_engagement="2026-09-28",
                         surface=400, zone="H1", secteur_activite="bureaux")))
+
+Sortie réelle :
+
+.. code-block:: text
+
+   624.0 MWh cumac
 
 Isolation de 400 m² de toiture d'un établissement de santé en zone H1 (BAT-EN-101) :
 

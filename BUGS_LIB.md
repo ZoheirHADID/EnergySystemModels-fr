@@ -1463,3 +1463,13 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Second point.** Le nœud 986 propose par défaut une accise de 22,50 €/MWh (tarif 02-07/2025) ; le tarif normal est de 26,58 de février à juillet 2026 et de 26,35 depuis août 2026 (`TURPE.ACCISE_TARIFS_NORMAUX`).
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-plages-hta-samedi-2026-12-10.md`.
 - **Statut.** ouvert ; la page fournit sa propre fonction `plages_hta`.
+
+## 2026-12-10 — `CEE` : pourcentages acceptés comme des fractions, erreur interne sur IND-UT-135
+
+- **Page.** `011-cee/industrie`.
+- **Constat 1.** `IND_UT_133(taux_freinage=30)` rend 41 625 MWh cumac au lieu de 416,25 : la fiche A28.1 prend 0,05 pour 5 %. Aucune borne. Le guide lui-même s'y était trompé. Même absence de borne sur `rendement` dans IND-UT-138 et IND-UT-139.
+- **Constat 2.** `IND_UT_135` avec une consigne hors de 12-21 °C lève `UnboundLocalError` au lieu d'un message.
+- **Attendu.** `ValueError` nommée si la fraction est hors de 0-1 et si la consigne sort de la plage de la fiche.
+- **Par ailleurs.** 417 montants des 32 fiches industrielles comparés à leur section 5 : aucun écart.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-cee-bornes-2026-12-10.md`.
+- **Statut.** ouvert.
