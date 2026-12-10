@@ -7,6 +7,7 @@ Modèles aérauliques
    :maxdepth: 2
    :titlesonly:
 
+   dimensionnement_gaines
    perte_pression_lineaire
    coude_aeraulique
    te_aeraulique

@@ -3466,3 +3466,12 @@ expliqués dans la page.
 - **Contrôle.** ASHRAE Fundamentals 2021 ch. 26 table 3 : −1 à +6 % avec des faces courantes, +1 à +20 % avec une face réfléchissante (modèle trop optimiste, dit dans la page). Çengel ex. 9-4 : +2,2 %.
 - **Défaut.** Domaine trop étroit et écart sur lame réfléchissante : BUGS_LIB et demande `lames-air-ashrae`.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Reprise après VB60 (pompe) ; sinon `Filter`, `FanPower.cout_annuel`, `Balancing`.
+
+## 2026-12-10 (soir, 188) — Nouvelle page : dimensionner et équilibrer un réseau de gaines
+
+- **Unité.** `Aeraulic.DuctSizing` et `Aeraulic.Balancing` (nommés dans le guide, sans page ni exemple).
+- **Fait.** Page `005-aeraulic/dimensionnement_gaines` : diamètres, vitesse contre énergie, regain statique, réglage des registres, dépoussiérage, limites.
+- **Contrôle.** ASHRAE Fundamentals 2021 ch. 21 ex. 8, tables 17 et 18 p. 21.29 : diamètres exacts, pertes à 1,8 % près.
+- **Défaut.** `terminal=True` rend le plus petit diamètre (80 m/s dans l'exemple), entrées non vérifiées : BUGS_LIB et demande `dimensionnement-gaines`.
+- **Banc.** 147 personnalisables, 152 sans exemple, 299 pages, aucun recul. **Build.** 0 warning.
+- **Suivant.** Réservoir d'air comprimé (`receiver_sizing`, absent du guide) ; reprise après VB60 (pompe).

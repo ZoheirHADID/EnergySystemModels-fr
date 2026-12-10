@@ -1519,6 +1519,19 @@
    "cran_max": 5,
    "recul": null
   },
+  "docs/source/005-aeraulic/dimensionnement_gaines.rst": {
+   "blocs": 5,
+   "empreinte": "7962d284cf846a75",
+   "mesure": "2026-12-10T18:48",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/005-aeraulic/effet_systeme.rst": {
    "blocs": 4,
    "empreinte": "590a9f291fb96e4c",
@@ -4343,8 +4356,8 @@
   },
   "docs/source/usage/section-4-distribution.rst": {
    "blocs": 0,
-   "empreinte": "d77c7248a531276f",
-   "mesure": "2026-12-10T07:53",
+   "empreinte": "39aeb27134f2de30",
+   "mesure": "2026-12-10T18:48",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",

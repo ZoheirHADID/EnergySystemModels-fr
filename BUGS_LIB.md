@@ -1850,3 +1850,12 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Traitement dans le guide.** `composite_wall_heat_transfer`, section `paroi_lame_air` : écarts dits, saisie de la valeur de table.
 - **Demande.** `sprint/demande-loop-doc-fr-lames-air-ashrae-2026-12-10.md`.
 - **Statut.** ouvert.
+
+## `Aeraulic.DuctSizing` — branche terminale au plus petit diamètre, débits non vérifiés (2026-12-10)
+
+- **Constat 1.** `terminal=True` rend `serie[0]` quel que soit le débit : 900 m³/h en Ø 63 mm, 80 m/s, 13 134 Pa, sans alerte de vitesse. Le test sur l'exemple 8 passe parce que la série de l'exemple commence à 200 mm.
+- **Constat 2.** Débit nul ou négatif accepté ; liste vide : `IndexError`. En regain statique, un `parent` inconnu ou placé après son aval retombe en silence sur le diamètre de départ.
+- **Constat 3.** `Balancing.verify_balance` recalcule les débits comme si chaque chemin était indépendant, même avec un tronçon commun dans les pertes.
+- **Traitement dans le guide.** `005-aeraulic/dimensionnement_gaines`.
+- **Demande.** `sprint/demande-loop-doc-fr-dimensionnement-gaines-2026-12-10.md`.
+- **Statut.** ouvert.

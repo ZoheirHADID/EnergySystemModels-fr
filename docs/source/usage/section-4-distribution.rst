@@ -103,7 +103,7 @@ Chaque module ci-dessous est vérifié importable dans la version installée.
        filtre, obstruction, effet système du ventilateur
        (``FanSystemEffect``) ; plus deux modules de fonctions, sans
        ``Object()`` : dimensionnement de réseau (``DuctSizing``) et
-       équilibrage (``Balancing``)
+       équilibrage (``Balancing``) : :ref:`dimensionnement_gaines`
 
 .. warning::
    Le paquet ``Aeraulic`` a **ses propres** ``StraightPipe`` et ``EdgedBend``,
