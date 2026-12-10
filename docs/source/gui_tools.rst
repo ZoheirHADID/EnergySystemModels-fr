@@ -202,8 +202,10 @@ Lire le statut
      - jaune
      - les valeurs affichées sont **les anciennes** : cliquer sur **Simuler**
 
-Sur les 117 exemples livrés, simulés le 10/12/2026 : 19 « Terminé ✓ », 85 stables
-sans contrôle physique, 10 non mesurés, 3 en échec. Le gris est donc le cas courant.
+Sur les 117 exemples livrés, simulés le 10/12/2026 : 19 « Terminé ✓ », 87 stables
+sans contrôle physique, 10 non mesurés, 1 non convergé. Le gris est donc le cas courant.
+Le non convergé est le compresseur d'air à vitesse variable : son régulateur n'a de sens
+que dans le temps (:ref:`scene_air_comprime_compresseur_a_vitesse_variable_ballon_et_purge`).
 
 Boucles fermées : le nœud « Bouclage »
 --------------------------------------
@@ -217,7 +219,7 @@ et on lit le statut.
 
 .. code-block:: python
 
-   # variante : une scène livrée, puis six modifications
+   # variante : une scène livrée, puis sept modifications
    import copy, json, tempfile
    from pathlib import Path
    import PyqtSimulator
@@ -260,6 +262,7 @@ et on lit le statut.
    essai("texte dans un champ", regler("Condenseur", subcooling="deux"))
    essai("détendeur à 25 bar, condenseur à 18,7", regler("Detendeur", lp="25"))
    essai("rendement de compresseur de 1,6", regler("Compresseur", eta="1.6"))
+   essai("sous-refroidissement de -5 K", regler("Condenseur", subcooling="-5"))
 
 Sortie :
 
@@ -282,17 +285,26 @@ Sortie :
        [Condenseur] Champ « subcooling » : « deux » n'est pas un nombre.
        [Detendeur BP] Entrée amont indisponible : le nœud amont n'est pas calculé (e
        [Evaporateur] Entrée amont indisponible : le nœud amont n'est pas calculé (e
-   détendeur à 25 bar, condenseur à 18,7 -> converged
-       Boucles fermées : point fixe atteint en 2 itération(s), résidu 0.00e+00.
-   rendement de compresseur de 1,6 -> converged
+   détendeur à 25 bar, condenseur à 18,7 -> failed
+       2 nœud(s) restent invalide(s) apres la passe.
+       [Detendeur BP] Détendeur : pression de sortie 25 bar supérieure à l'entrée 18
+       [Evaporateur] Entrée amont indisponible : le nœud amont n'est pas calculé (e
+   rendement de compresseur de 1,6 -> failed
+       4 nœud(s) restent invalide(s) apres la passe.
+       [Compresseur] Compresseur : rendement isentropique eta_is = 1.6, attendu ent
+       [Condenseur] Entrée amont indisponible : le nœud amont n'est pas calculé (e
+       [Detendeur BP] Entrée amont indisponible : le nœud amont n'est pas calculé (e
+       [Evaporateur] Entrée amont indisponible : le nœud amont n'est pas calculé (e
+   sous-refroidissement de -5 K -> converged
        Boucles fermées : point fixe atteint en 1 itération(s), résidu 0.00e+00.
 
 * **Une estimation fausse n'empêche pas le calcul** : deux itérations suffisent ici.
 * **Corrigez le nœud en erreur le plus en amont.** Les suivants ne font que répéter
   qu'ils n'ont rien reçu.
 * **« Convergé » ne veut pas dire « juste ».** Un détendeur qui *remonte* la pression
-  et un compresseur de rendement 1,6 passent sans message. Le statut dit que le
-  calcul s'est stabilisé, rien de plus.
+  et un rendement de 1,6 sont refusés depuis le 10/12/2026, mais un
+  sous-refroidissement négatif passe encore sans message. Le statut dit que le calcul
+  s'est stabilisé, rien de plus.
 * **Le débit de la boucle est celui du nœud Bouclage** : rien d'autre ne le fixe dans
   ce cycle. Réglez-le pour obtenir la puissance voulue.
 

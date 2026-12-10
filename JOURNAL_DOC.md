@@ -3143,3 +3143,11 @@ expliqués dans la page.
 - **Encore là.** La plupart des saisies hors domaine restent acceptées sans message. Jamais transmises : demande groupée à la bibliothèque, classée par gravité.
 - **VB48 (lib `16ffdad0`), arrivé pendant l'itération.** `detente_distributeurs` : basse pression oubliée et pression de sortie trop haute sont refusées, deux exemples refaits. `chiller` : l'entrée manquante du compresseur est nommée.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Reste de VB48 : rejouer `gui_tools`, `compressor` et les trois pages de scène.
+
+## 2026-12-10 (midi, 147) — Statuts de l'interface après VB48, trois scènes décrites
+
+- **Unité.** Reste de VB48 (lib `16ffdad0`) : `gui_tools` et les trois scènes qui étaient en échec.
+- **Fait.** `gui_tools` : détendeur et compresseur absurdes refusés, sous-refroidissement négatif encore accepté ; décompte refait sur les 117 scènes (19 / 87 / 10 / 1). Trois scènes décrites et déroulées dans le temps : air comprimé à vitesse variable (19 min sur 30, déroulé arrêté faute de mémoire), air comprimé tout-ou-rien, PV avec batterie.
+- **Outil.** `tools/scenes_exemple.py` accepte des morceaux de noms et ne refait que ces pages.
+- **Défauts trouvés.** Menu « Simulation temporelle » conseillé à tort (corrigé aussitôt par la lib, `eea339dd`) ; port de purge du ballon à 1 kg/s au lieu de 0,0007.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Rejouer les pages 011-cee après VB26 (`3ab46a30`) ; puis les sept scènes encore sans description.

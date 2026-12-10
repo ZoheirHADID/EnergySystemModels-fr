@@ -1674,4 +1674,13 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Constat 3.** Détendeur à 25 bar après un condenseur à 18,7 bar, compresseur de rendement 1,6 : acceptés, statut `converged`.
 - **Constat 4.** L'infobulle cite un bouton « Simuler (réseau nodal) » qui n'existe plus.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-interface-statuts-2026-12-10.md`.
-- **Statut.** ouvert. Après correction : rejouer `gui_tools` (second bloc, comptes des 117 scènes, pièges) et `tools/scenes_exemple.py`.
+- **Statut.** corrigé (lib `16ffdad0`), vérifié le 2026-12-10 : 117 scènes rejouées, 1 seule non convergée (compresseur à vitesse variable, attendu en calcul figé). `gui_tools` mis à jour.
+- **Reste ouvert.** Le nouveau message conseille « Simulation temporelle ». Sur cette scène, ce menu échoue (« type de composant non traduit : legacy.opcode.90 »), car il ne traite que les réseaux hydrauliques. La bonne commande est « Simuler la scène sur toute la série », dans le nœud *Séries chronologiques*. Sous-refroidissement de −5 K au condenseur toujours accepté (`converged`). → Message corrigé par lib `eea339dd`, annoncé par la loop bibliothèque, non rejoué ici.
+
+## 2026-12-10 — `FlashTankDynamique` : le port de purge publie la capacité, pas le débit purgé
+
+- **Page.** Les deux scènes d'air comprimé (`interface/scenes`), piège écrit dans `tools/scenes_exemple.py`.
+- **Constat.** Scène tout-ou-rien, pas 5 : compresseur 0,05 kg/s, `purge_flow` 0,00066 kg/s, mais `Drain.F` = 1,0 kg/s. Le nœud Sortie affiche 3 600 kg/h. Un composant branché sur la purge recevrait 1 500 fois trop de condensat.
+- **Attendu.** `Drain.F = purge_flow`.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-purge-ballon-2026-12-10.md`.
+- **Statut.** ouvert. Après correction : retirer `PURGE` du générateur et refaire les deux pages (`python tools/scenes_exemple.py "Air comprime - compresseur"`).

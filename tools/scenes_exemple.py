@@ -685,6 +685,45 @@ def obs_series(m):
             "le fichier pas à pas.")
 
 
+# Scènes à dérouler dans le temps : le calcul figé ne montre que le premier pas.
+# Les chiffres du déroulé sont relevés à la main (date dans le texte).
+DEROULER = ("Double-cliquez sur le nœud *Séries chronologiques*, puis **Simuler la scène sur "
+            "toute la série**. Le menu « Simulation temporelle… » ne convient pas : il ne traite "
+            "que les réseaux hydrauliques et répond « type de composant non traduit ».")
+
+
+PURGE = (" **Piège.** Le nœud *Purge condensat* affiche 3 600 kg/h : c'est la capacité saisie "
+         "(1 kg/s), pas le condensat évacué. Lisez la purge sur le nœud du ballon.")
+
+
+def obs_air_tout_ou_rien(m):
+    return ("**Simuler** ne calcule que le premier pas. " + DEROULER + " Déroulé du 10/12/2026 "
+            "(61 pas de 10 s) : la pression oscille entre 7,9 et 8,6 bar et le compresseur "
+            "démarre 5 fois, toutes les 140 à 150 s. La formule donne 120 s pour une bande de "
+            "0,5 bar. Les deux derniers cycles parcourent 0,57 bar, car le régulateur ne lit la "
+            "pression que toutes les 10 s : la formule donne alors 136 s, pour 140 s relevées." + PURGE)
+
+
+def obs_air_vitesse_variable(m):
+    return ("**Simuler** s'arrête sur « non convergé », et c'est normal : d'une passe à l'autre, le "
+            "régulateur et le ballon se répondent, sans que le temps avance. N'utilisez pas les "
+            "valeurs du tableau. " + DEROULER + " Déroulé du 10/12/2026, 19 premières minutes sur "
+            "30, au pas de 15 s : la pression se cale à 8,00 bar. À 10 min, l'appel passe de 0,20 "
+            "à 0,45 kg/s ; la pression tombe à 5,9 bar en un pas, puis repasse 8 bar en 75 s avec "
+            "un léger dépassement (8,11 bar). Le débit se stabilise à 0,455 kg/s : l'appel, plus "
+            "0,005 kg/s de condensat purgé. Pour limiter cette chute, augmentez le volume du "
+            "ballon ou les gains du régulateur." + PURGE)
+
+
+def obs_pv_batterie(m):
+    return ("**Simuler** ne calcule que la première heure, de nuit. " + DEROULER + " Déroulé du "
+            "10/12/2026, second jour : l'onduleur fournit 43,8 kWh et le site en consomme 46,0. "
+            "16,5 kWh sont consommés directement ; la batterie reçoit 9,0 kWh et en rend 8,1 "
+            "(rendement aller-retour de 0,90, celui saisi). Le réseau fournit 21,5 kWh et reçoit "
+            "18,3 kWh. La batterie est pleine dès midi et vide à 21 h : c'est sa capacité qui "
+            "limite l'autoconsommation.")
+
+
 def obs_tuyau_calorifuge(m):
     t = "Tuyau calorifugé"
     return (f"Le tuyau perd **{fr(m.v(t, 'Déperdition (kW)'), 3)} kW** : sa surface est à "
@@ -869,6 +908,15 @@ SCENES: dict[str, tuple[str, callable]] = {
     '4 - Composants et utilites/Series chronologiques - ballon pilote par fichier.json': (
         'Une source pilotée par un fichier de séries chronologiques alimente un ballon de stockage ; capteurs en entrée et en sortie, afficheur multi-signaux sur le ballon.',
         obs_series),
+    '4 - Composants et utilites/Air comprime - compresseur a vitesse variable, ballon et purge.json': (
+        "Un compresseur d'air à vitesse variable (0,10 à 0,60 kg/s), son refroidisseur final à 40 °C et un ballon de 2 m³ dont le condensat est purgé. Un régulateur PID tient 8 bar absolus dans le ballon en réglant le débit. L'appel d'air de l'atelier, synthétique, vaut 0,20, puis 0,45, puis 0,30 kg/s, par paliers de 10 minutes.",
+        obs_air_vitesse_variable),
+    '4 - Composants et utilites/Air comprime - compresseur tout-ou-rien, ballon dimensionne et purge.json': (
+        "Un compresseur d'air de 0,05 kg/s en marche/arrêt entre 8,0 et 8,5 bar absolus, son refroidisseur final à 40 °C et un ballon de 2,72 m³ dont le condensat est purgé. Le ballon est dimensionné pour un démarrage toutes les 120 s au plus (Atlas Copco, *Compressed Air Manual*, 2015, § 5.3.3 p. 116), avec un appel d'air égal à la moitié du débit du compresseur, le cas le plus défavorable. L'appel est synthétique.",
+        obs_air_tout_ou_rien),
+    '4 - Composants et utilites/Series chronologiques - autoconsommation PV avec batterie.json': (
+        "Un site équipé de panneaux photovoltaïques (6 kW de pointe), d'un onduleur de rendement 0,96 et d'une batterie de 10 kWh, sur deux jours au pas horaire. Le site consomme 1,5 kW, et 3,5 kW de 18 h à 22 h. Les deux courbes sont synthétiques.",
+        obs_pv_batterie),
     '4 - Composants et utilites/Tuyau calorifuge et reseau thermique.json': (
         "Un tuyau d'eau chaude calorifugé dont la déperdition passe par un réseau thermique extérieur : convection naturelle et rayonnement en parallèle vers une ambiance à 20 °C.",
         obs_tuyau_calorifuge),
@@ -963,6 +1011,7 @@ def _fiche(relatif: str, m: Mesure, image: str, montre: str, observation: str) -
     moteur = MOTEUR.get(etat.get("engine"), etat.get("engine") or "—")
     statut = {"converged": "**convergé** (point fixe constaté)",
               "unknown": "« convergence non mesurée » (une passe unique ne prouve rien)",
+              "not_converged": "**non convergé**",
               "failed": "**échec**"}.get(etat.get("status"), str(etat.get("status")))
     menu = " > ".join(["File", "Exemples"] + dossier.split("/") + [nom])
     L = [nom, "~" * len(nom), ""]
@@ -1248,8 +1297,12 @@ def main() -> None:
     os.chdir(tempfile.gettempdir())
     cas_par_scene = _cas_publies()
     livrees = sorted(p.relative_to(racine).as_posix() for p in racine.rglob("*.json"))
+    # Arguments : morceaux de noms de scènes à refaire seules (index et autres pages intacts).
+    filtres = sys.argv[1:]
+    if filtres:
+        livrees = [r for r in livrees if any(f in r for f in filtres)]
     disparues = set(SCENES) - set(livrees)
-    if disparues:   # retirées de la bibliothèque : leur description reste ici, sans page
+    if disparues and not filtres:   # retirées de la bibliothèque : leur description reste ici, sans page
         print(f"scènes décrites mais plus livrées (ignorées) : {sorted(disparues)}")
 
     partagees = {Path(k).as_posix(): v for k, v in generate_scene_exports.SCENES.items()}
@@ -1275,10 +1328,13 @@ def main() -> None:
     index, pages = ecrire(mesures, images, cas_par_scene, controles)
     PAGES.mkdir(parents=True, exist_ok=True)
     for ancienne in PAGES.glob("*.rst"):
-        if ancienne not in pages:
+        if ancienne not in pages and not filtres:
             ancienne.unlink()
     for chemin, texte in pages.items():
         chemin.write_text(texte, encoding="utf-8")
+    if filtres:
+        print(f"{len(pages)} page(s) refaite(s), index inchangé")
+        return
     SORTIE.write_text(index, encoding="utf-8")
     print(f"{SORTIE.relative_to(RACINE)} + {len(pages)} pages de scène écrites")
 

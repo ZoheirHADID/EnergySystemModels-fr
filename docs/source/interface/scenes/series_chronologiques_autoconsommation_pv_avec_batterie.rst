@@ -14,13 +14,13 @@ Series chronologiques - autoconsommation PV avec batterie
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** Un site équipé de panneaux photovoltaïques (6 kW de pointe), d'un onduleur de rendement 0,96 et d'une batterie de 10 kWh, sur deux jours au pas horaire. Le site consomme 1,5 kW, et 3,5 kW de 18 h à 22 h. Les deux courbes sont synthétiques.
 
 **Nœuds employés** (6 nœuds, 6 liaisons) : Séries chronologiques, Générateur PV, Onduleur, Charges du site, Nœud électrique, Stockage électrique.
 
-**Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Series chronologiques - autoconsommation PV avec batterie**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : not_converged.
+**Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Series chronologiques - autoconsommation PV avec batterie**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** **Simuler** ne calcule que la première heure, de nuit. Double-cliquez sur le nœud *Séries chronologiques*, puis **Simuler la scène sur toute la série**. Le menu « Simulation temporelle… » ne convient pas : il ne traite que les réseaux hydrauliques et répond « type de composant non traduit ». Déroulé du 10/12/2026, second jour : l'onduleur fournit 43,8 kWh et le site en consomme 46,0. 16,5 kWh sont consommés directement ; la batterie reçoit 9,0 kWh et en rend 8,1 (rendement aller-retour de 0,90, celui saisi). Le réseau fournit 21,5 kWh et reçoit 18,3 kWh. La batterie est pleine dès midi et vide à 21 h : c'est sa capacité qui limite l'autoconsommation.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

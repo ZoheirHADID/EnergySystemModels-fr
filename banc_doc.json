@@ -2355,8 +2355,8 @@
   },
   "docs/source/gui_tools.rst": {
    "blocs": 2,
-   "empreinte": "91d09b7a82c7df88",
-   "mesure": "2026-12-10T09:48",
+   "empreinte": "6c2491f27143bac4",
+   "mesure": "2026-12-10T12:04",
    "figures": [
     "images/schema_ihm_architecture.svg",
     "images/schema_ihm_rechauffeur.svg",

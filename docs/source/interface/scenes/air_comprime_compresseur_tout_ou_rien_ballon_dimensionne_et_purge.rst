@@ -14,13 +14,13 @@ Air comprime - compresseur tout-ou-rien, ballon dimensionne et purge
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** Un compresseur d'air de 0,05 kg/s en marche/arrêt entre 8,0 et 8,5 bar absolus, son refroidisseur final à 40 °C et un ballon de 2,72 m³ dont le condensat est purgé. Le ballon est dimensionné pour un démarrage toutes les 120 s au plus (Atlas Copco, *Compressed Air Manual*, 2015, § 5.3.3 p. 116), avec un appel d'air égal à la moitié du débit du compresseur, le cas le plus défavorable. L'appel est synthétique.
 
 **Nœuds employés** (7 nœuds, 10 liaisons) : Sortie ×2, Séries chronologiques, Régulateur tout-ou-rien, Source, Compresseur, Ballon tampon (dynamique).
 
-**Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Air comprime - compresseur tout-ou-rien, ballon dimensionne et purge**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **échec**.
+**Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Air comprime - compresseur tout-ou-rien, ballon dimensionne et purge**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** **Simuler** ne calcule que le premier pas. Double-cliquez sur le nœud *Séries chronologiques*, puis **Simuler la scène sur toute la série**. Le menu « Simulation temporelle… » ne convient pas : il ne traite que les réseaux hydrauliques et répond « type de composant non traduit ». Déroulé du 10/12/2026 (61 pas de 10 s) : la pression oscille entre 7,9 et 8,6 bar et le compresseur démarre 5 fois, toutes les 140 à 150 s. La formule donne 120 s pour une bande de 0,5 bar. Les deux derniers cycles parcourent 0,57 bar, car le régulateur ne lit la pression que toutes les 10 s : la formule donne alors 136 s, pour 140 s relevées. **Piège.** Le nœud *Purge condensat* affiche 3 600 kg/h : c'est la capacité saisie (1 kg/s), pas le condensat évacué. Lisez la purge sur le nœud du ballon.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
@@ -42,13 +42,16 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Temp. effective (°C) = 30.000 ; Pression effective (bar) = 1.000
    * - Compresseur + refroidisseur final
      - Compresseur
-     - Q_comp(kW) = 0.000 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 349.75
+     - Q_comp(kW) = 16.746 ; Energie dissipée (kW) = 17.550 ; Temp. sortie sans refroid. (°C) = 351.73
    * - Ballon tampon dimensionne
      - Ballon tampon (dynamique)
-     - Pression (bar abs) = 7.9468 ; Température (°C) = 39.98 ; dP/dt (bar/min) = -0.4993
+     - Pression (bar abs) = 8.1109 ; Température (°C) = 40.02 ; dP/dt (bar/min) = 0.4856
+   * - Reseau d'air
+     - Sortie
+     - Température (°C) = 40.1 °C ; Pression (bar) = 8.111 bar ; Débit (kg/h) = 90.000 kg/h
    * - Purge condensat
      - Sortie
-     - Température (°C) = 39.8 °C ; Pression (bar) = 7.947 bar ; Débit (kg/h) = 3600.000 kg/h
+     - Température (°C) = 39.9 °C ; Pression (bar) = 8.111 bar ; Débit (kg/h) = 3600.000 kg/h
 
 Validation
 ----------
