@@ -234,7 +234,7 @@ réelle si le modèle en a une.
 
 ## C. Le parcours de lecture
 
-- `fait` (2026-12-10 : 20 questions dans `usage.rst` mènent droit à la page ; 112 pages de chapitre sur 150 citées par le parcours, 47 avant, les autres sont listées par l'index de leur chapitre) **C1 — `index.rst` + `usage.rst` + les pages `usage/`** : un lecteur
+- `fait` (2026-12-10 : 20 questions dans `usage.rst` mènent droit à la page ; 112 pages de chapitre sur 150 citées par le parcours, 45 avant, les autres sont listées par l'index de leur chapitre) **C1 — `index.rst` + `usage.rst` + les pages `usage/`** : un lecteur
   qui arrive sans rien connaître doit trouver sa page en deux clics. Les pages
   `usage/` deviennent des renvois commentés vers les pages module (cf. A1).
 - `à faire` **C2 — `quickstart.rst`** : après A2, en faire une vraie prise en main

@@ -3029,6 +3029,6 @@ expliqués dans la page.
 - **Unité.** `index.rst`, `usage.rst` et les sept pages `usage/`.
 - **Fait.** Vingt questions courantes dans `usage.rst`, chacune avec un lien direct. Sections complétées : échangeurs, chaudières, solveur de réseau, électricité, bâtiment, simulation temporelle.
 - **Corrigé.** La page Financement annonçait 33 fiches CEE et « aucune fiche résidentielle ou tertiaire » : `list_fiches()` en renvoie 214, dont 29 supprimées à l'automne 2026.
-- **Mesuré.** Pages de chapitre citées par le parcours : 112 sur 150, pour 47. Une seule page de chapitre à plus de deux clics de l'accueil (`003-ahu_modules/nomenclature`).
+- **Mesuré.** Pages de chapitre citées par le parcours : 112 sur 150, pour 45 avant. Une seule page de chapitre à plus de deux clics de l'accueil (`003-ahu_modules/nomenclature`).
 - **F7** clos. **F8** reste ouvert : PV, électricité et exemples TURPE n'ont pas d'encadré de validation.
 - **Banc.** `section-6-autres` maintenue au cran 5, aucun recul. **Build.** 0 warning. **Suivant.** C2 (`quickstart.rst`), puis F8 sur `012-electrical`.
