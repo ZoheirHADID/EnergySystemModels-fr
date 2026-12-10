@@ -378,7 +378,10 @@ Trois règles évitent la plupart des erreurs :
 
    * ``Compressor`` : puissance, pression et température de refoulement (exemple chiffré : :ref:`compresseur_reutilise`) ;
    * ``Pump``, avec une courbe : le second calcul échoue (:ref:`pompe_npsh`) ;
-   * ``ReverseOsmosis``, ``AmmoniaWater``, ``BoreholeHeatExchanger`` et ``TwoStreamSteadyHEX`` en mode ``lmtd_inverse``.
+   * ``ReverseOsmosis``, ``AmmoniaWater``, ``BoreholeHeatExchanger`` et ``TwoStreamSteadyHEX`` en mode ``lmtd_inverse`` ;
+   * ``EchangeurCalandreDesignHEX``, ``AirCoolerDesignHEX``, ``FanSystemEffect``, ``Combustor_cantera`` et
+     ``MultiEffectEvaporator`` alimenté par un port solution ;
+   * ``CurvedBend`` sans rayon donné, **dès le premier calcul** (:ref:`exemple chiffré <coude_rayon_vide>`).
 
    Mettez la création dans une fonction, et appelez-la dans la boucle. Les modèles à pas de temps (ballons, régulateurs)
    font exception : eux doivent garder leur état.

@@ -224,6 +224,8 @@ La table (2001 SI, ch. 34, p. 34.68) donne bien 0,43 à 20° et
 Pièges
 ------
 
+- **Créez un objet neuf par longueur**, comme dans la variante. Sur un même objet, passer ``L`` de 0 à 1 m laisse l'effet à
+  84 Pa au lieu de 11,9 (:ref:`règle générale <objet_neuf_par_calcul>`).
 - **Ne pas l'ajouter au réseau.** ``delta_P_system_effect`` n'est pas une perte de
   charge de gaine ; l'additionner au ``delta_P`` des tronçons compte deux fois la
   même chose.

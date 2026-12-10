@@ -3300,3 +3300,11 @@ expliqués dans la page.
 - **Fait.** Règle « un objet neuf par calcul » dans `quickstart`, démonstration dans `compressor`, renvois sur quatre pages. Demande à la bibliothèque.
 - **Guide.** Recherche des compresseurs, osmoses, solutions et sondes recalculés dans les exemples : aucun résultat publié touché.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Six classes repérées à la lecture, non mesurées (aéroréfrigérant, coude, calandre, multi-effets, chambre de combustion, effet système).
+
+## 2026-12-10 (après-midi, 167) — Recalculer un même objet, suite : les six classes restantes
+
+- **Unité.** Aéroréfrigérant, calandre, effet système, chambre de combustion, multi-effets, coude courbe : même essai qu'à l'itération 166.
+- **Mesuré.** Les six sont touchées. Calandre : 65,1 kW au lieu de 84,1. Effet système : 84 Pa au lieu de 11,9. Coude courbe sans rayon donné : faux dès le premier calcul, dix fois trop à 100 mm.
+- **Fait.** Démonstration `coude_rayon_vide`, consigne sur quatre pages, liste du démarrage rapide complétée, demande à la bibliothèque complétée.
+- **Guide.** Tous les exemples de coude donnent `R_0` : aucun résultat publié touché.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Options de la bibliothèque absentes du guide.

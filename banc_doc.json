@@ -116,7 +116,7 @@
   "docs/source/002-thermodynamic_cycles/aerorefrigerant.rst": {
    "blocs": 6,
    "empreinte": "598304f0df721fdc",
-   "mesure": "2026-12-08T14:07",
+   "mesure": "2026-12-10T15:01",
    "figures": [
     "../images/schema_aerorefrigerant_geometrie.svg",
     "../images/schema_aerorefrigerant_connexions.svg",
@@ -239,7 +239,7 @@
   "docs/source/002-thermodynamic_cycles/combustion_moteurs.rst": {
    "blocs": 10,
    "empreinte": "9fc40088d0ce7691",
-   "mesure": "2026-12-10T10:47",
+   "mesure": "2026-12-10T15:01",
    "figures": [
     "../images/schema_combustion_moteurs.svg"
    ],
@@ -341,7 +341,7 @@
   "docs/source/002-thermodynamic_cycles/echangeur_calandre.rst": {
    "blocs": 3,
    "empreinte": "53abc741ad3278f3",
-   "mesure": "2026-12-10T06:30",
+   "mesure": "2026-12-10T15:01",
    "figures": [
     "../images/schema_echangeur_calandre.svg"
    ],
@@ -1062,9 +1062,9 @@
    "recul": null
   },
   "docs/source/004-hydraulic/coudes_tes_singularites.rst": {
-   "blocs": 7,
-   "empreinte": "ff588f5b4463ccbf",
-   "mesure": "2026-12-09T10:54",
+   "blocs": 8,
+   "empreinte": "8648eeb3db8b52fc",
+   "mesure": "2026-12-10T15:01",
    "figures": [
     "../images/param_angle_coude.svg",
     "../images/param_edgedbend.svg",
@@ -1522,7 +1522,7 @@
   "docs/source/005-aeraulic/effet_systeme.rst": {
    "blocs": 4,
    "empreinte": "590a9f291fb96e4c",
-   "mesure": "2026-12-09T15:01",
+   "mesure": "2026-12-10T15:01",
    "figures": [
     "../images/schema_fansystemeffect_air.svg"
    ],
@@ -4258,7 +4258,7 @@
   "docs/source/quickstart.rst": {
    "blocs": 5,
    "empreinte": "0b7f8ee877216590",
-   "mesure": "2026-12-10T14:52",
+   "mesure": "2026-12-10T15:02",
    "figures": [],
    "blocage": null,
    "motif": "",
