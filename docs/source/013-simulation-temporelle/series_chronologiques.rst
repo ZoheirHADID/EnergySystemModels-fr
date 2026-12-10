@@ -87,6 +87,31 @@ Sortie réelle :
 La méthode par défaut est déduite du **nom** de la colonne. Ici, elle est **fausse pour le
 prix** : le nom contient « mwh », la table le prend pour une énergie et l'additionnera.
 
+Pour un script, lisez les mêmes informations sans passer par le tableau : ``t.series``
+est une liste de ``SeriesInfo`` (``name``, ``key``, ``n_valid``, ``n_missing``,
+``minimum``, ``maximum``, ``mean``, ``default_method``, ``reason``).
+
+.. code-block:: python
+
+   import pandas as pd
+   from ThermodynamicCycles.Signals.TimeSeries import TimeSeriesTable
+
+   df = pd.DataFrame({
+       "horodatage": pd.date_range("2026-01-01", periods=6, freq="h"),
+       "charge_kW": [100.0, 120.0, None, 150.0, 140.0, 130.0],
+       "prix_EUR_MWh": [50.0, 55.0, 60.0, 58.0, 52.0, 49.0]})
+
+   t = TimeSeriesTable.from_dataframe(df)
+   for s in t.series:                       # des SeriesInfo
+       print(type(s).__name__, s.key, s.n_missing, s.default_method)
+
+Sortie réelle :
+
+.. code-block:: text
+
+   SeriesInfo charge_kW 1 mean
+   SeriesInfo prix_EUR_MWh 0 sum
+
 Changer de pas : ``resample``
 -----------------------------
 

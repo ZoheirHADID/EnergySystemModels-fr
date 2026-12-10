@@ -3616,3 +3616,10 @@ expliqués dans la page.
 - **Fait.** Mention exécutée dans `001-heat_transfer/reseau_transitoire` : ancien nom, sous-classe de `ReseauTransitoire` sans ajout.
 - **Mesuré.** `issubclass` → True ; `ReseauRC(0).noeud(500.0)` → 0. **Banc.** Page au cran 5 (6 blocs), 302 pages, aucun recul. Cliquet 0 nom faux. **Build.** 0 warning.
 - **Suivant.** `NG_Boiler_Efficiency_EN1295X.HumidGasMixturePort`, `TimeSeries.SeriesInfo`, `Manifold.ManifoldPorts`.
+
+## 2026-12-10 (soir, 207) — SeriesInfo des séries chronologiques
+
+- **Unité.** `ThermodynamicCycles.Signals.TimeSeries.SeriesInfo` (absente de l'état par classe).
+- **Fait.** `series_chronologiques` : `t.series`, liste de `SeriesInfo` (mêmes champs que `describe()`), exemple exécuté.
+- **Mesuré.** charge_kW : 1 manquant, mean ; prix_EUR_MWh : 0 manquant, sum (le défaut fautif déjà signalé sur la page). **Banc.** Page au cran 5 (9 blocs), 302 pages, aucun recul. Cliquet 0 nom faux. **Build.** 0 warning.
+- **Suivant.** `NG_Boiler_Efficiency_EN1295X.HumidGasMixturePort`, `Manifold.ManifoldPorts`.
