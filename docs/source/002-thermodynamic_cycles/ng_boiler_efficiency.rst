@@ -167,6 +167,38 @@ Le débit GN est calculé automatiquement à partir du Qth demandé et de l'effi
 Exemple 3 : Port fumées et dimensionnement économiseur
 -------------------------------------------------------
 
+``FG_Outlet`` est un ``HumidGasMixturePort`` : un port de fumées humides
+(CO₂, H₂O, N₂, O₂, Ar, SO₂, HCl, CO) qui calcule enthalpie, cp, masse volumique
+normale et point de rosée par espèce (EN 12952-15). Il s'emploie aussi seul, pour
+des fumées dont on connaît la composition :
+
+.. code-block:: python
+
+   from ThermodynamicCycles.Combustion.NG_Boiler_Efficiency_EN1295X import HumidGasMixturePort
+
+   fg = HumidGasMixturePort()
+   fg.set_composition({"CO2": 0.085, "H2O": 0.17, "N2": 0.72, "O2": 0.025})   # fumées de gaz naturel
+   fg.calculate_properties()                     # T non renseignée : rien n'est calculé
+   print("sans T :", fg.h, fg.T_condensation)
+
+   fg.T = 273.15 + 120.0
+   fg.calculate_properties()
+   print(f"h = {fg.h / 1000:.1f} kJ/kg (réf. 25 °C), cp = {fg.cp:.0f} J/kg/K")
+   print(f"rho_Nm3 = {fg.rho_Nm3:.3f} kg/Nm3, point de rosée = {fg.T_condensation:.1f} °C")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   sans T : None None
+   h = 105.6 kJ/kg (réf. 25 °C), cp = 1121 J/kg/K
+   rho_Nm3 = 1.239 kg/Nm3, point de rosée = 56.9 °C
+
+**Sans température, ``calculate_properties()`` ne calcule rien et ne prévient pas** :
+les grandeurs restent à ``None``. Renseignez ``T`` (en K) d'abord. Contrôle à la
+main : 17 % de vapeur d'eau à 1 atm, pression partielle 17,2 kPa, rosée à 56,9 °C ;
+masse molaire 27,77 g/mol, soit 27,77 / 22,414 = 1,239 kg/Nm³.
+
 Le port ``FG_Outlet`` permet de dimensionner un économiseur en aval :
 
 .. code-block:: python

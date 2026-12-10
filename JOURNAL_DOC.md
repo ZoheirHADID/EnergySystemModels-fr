@@ -3630,3 +3630,10 @@ expliqués dans la page.
 - **Fait.** Variante « dans un réseau » de `collecteur_distributeur` : distributeur et collecteur DN300, trois circuits ζ 20/80/320, ports `feed`/`taps`/`tap_branches`/`header_branches`.
 - **Mesuré.** Convergé ; débits 15,01 / 7,78 / 3,93 kg/s (Q ∝ 1/√ζ) ; alimentation 26,72 = somme. Repris du test `test_dans_un_reseau_la_repartition_suit_les_circuits_branches`. **Banc.** Page au cran 5 (4 blocs), 302 pages, aucun recul. Cliquet 0 nom faux. **Build.** 0 warning.
 - **Suivant.** `NG_Boiler_Efficiency_EN1295X.HumidGasMixturePort` ; garde `API_FICTIVE` (décision de Zoheir).
+
+## 2026-12-10 (soir, 209) — Port de fumées humides
+
+- **Unité.** `ThermodynamicCycles.Combustion.NG_Boiler_Efficiency_EN1295X.HumidGasMixturePort` (absente de l'état par classe).
+- **Fait.** `ng_boiler_efficiency`, exemple 3 : le port employé seul (composition, T, `calculate_properties`), piège « sans T, rien n'est calculé et rien n'est dit ».
+- **Mesuré.** Fumées CO₂ 8,5 / H₂O 17 / N₂ 72 / O₂ 2,5 % à 120 °C : h 105,6 kJ/kg, cp 1 121 J/kg/K, 1,239 kg/Nm³, rosée 56,9 °C. Recalcul à la main : Psat⁻¹(17,2 kPa) = 56,86 °C (CoolProp) ; 27,77 / 22,414 = 1,239. **Banc.** Page au cran 5 (11 blocs), 302 pages, aucun recul. Cliquet 0 nom faux. **Build.** 0 warning.
+- **Suivant.** Classes absentes restantes hors cœur ; garde `API_FICTIVE` (décision de Zoheir).
