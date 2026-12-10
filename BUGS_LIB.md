@@ -1525,7 +1525,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Constat 3.** Bonifications modifiées au 16/11/2026 (arrêté du 05/11/2026) : non comparées.
 - **Par ailleurs.** 93 montants des 25 fiches agricoles au 28/09/2026 : aucun écart.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-cee-automne-2026-2026-12-10.md`.
-- **Statut.** ouvert. Après correction : remplacer `pac_serre` par l'appel de la bibliothèque, retirer les avertissements 011-cee. Constat 2 corrigé (VB25) ; AGRI-TH-108 avertit, barème encore à coder (VB26).
+- **Statut.** corrigé (VB25, VB26, lib `3ab46a30`), vérifié le 2026-12-10 : AGRI-TH-108, 66 cas sans écart avec `pac_serre`, retirée du guide ; bonifications résidentielles, 36 coefficients sur 36 identiques au texte consolidé (AIDA). Reste : bonifications du transport non codées (VB50).
 
 ## 2026-12-10 — Chambre froide tout-ou-rien : démarrages sous-estimés de 19 % au pas par défaut
 

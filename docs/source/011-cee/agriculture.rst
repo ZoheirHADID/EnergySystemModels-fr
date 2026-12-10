@@ -302,54 +302,38 @@ AGRI-TH-108 : pompe à chaleur de serre depuis le 29 octobre 2026
 ----------------------------------------------------------------
 
 Un arrêté du 26 octobre 2026 (JO du 28) remplace la fiche : les montants par m² sont
-environ triplés, et les conditions sont plus strictes. La bibliothèque rend encore
-l'ancien montant ; elle avertit qu'il « peut être faux » (``VersionFicheWarning``). Pour un engagement à partir du 29 octobre 2026, utilisez
-cette fonction :
+environ triplés, et les conditions sont plus strictes. La date d'engagement choisit le
+barème (version 202612100007 ou plus récente ; avant, le calcul rend l'ancien montant).
 
 .. code-block:: python
 
-   def pac_serre(type_serre, surface, pacs):
-       """AGRI-TH-108, engagement depuis le 29/10/2026, en kWh cumac.
-
-       pacs : PAC air/eau montées en parallèle, [{"kW": 500, "cop": 4.1}] au-delà
-       de 400 kW, [{"kW": 350, "etas": 145}] jusqu'à 400 kW (etas en %)."""
-       i = ("maraichere", "horticole").index(type_serre)
-       par_m2 = []
-       for pac in pacs:
-           if pac["kW"] < 300:
-               raise ValueError("chaque PAC doit fournir au moins 300 kW")
-           if pac["kW"] <= 400:
-               valeur, mini, seuil, bas, haut = pac["etas"], 111, 140, (2600, 1200), (2900, 1400)
-           else:
-               valeur, mini, seuil, bas, haut = pac["cop"], 3.4, 4, (2700, 1300), (2800, 1300)
-           if valeur < mini:
-               raise ValueError(f"performance {valeur} sous le minimum de {mini}")
-           par_m2.append((haut if valeur >= seuil else bas)[i])
-       surface_retenue = min(surface, (20, 18)[i] * sum(pac["kW"] for pac in pacs))
-       return min(par_m2) * surface_retenue          # PAC différentes : le montant le plus faible
-
    serre = dict(type_serre="maraichere", surface=20000)
-   print("bibliothèque, 28/10/2026 :", mwh(calcul_CEE("AGRI-TH-108", date_engagement="2026-10-28",
-                                                      puissance_thermique_nominale=500, cop=4.1, **serre)))
-   print("bibliothèque, 29/10/2026 :", mwh(calcul_CEE("AGRI-TH-108", date_engagement="2026-10-29",
-                                                      puissance_thermique_nominale=500, cop=4.1, **serre)))
-   print("nouveau barème           :", mwh(pac_serre(pacs=[{"kW": 500, "cop": 4.1}], **serre)))
-   print("500 kW + 350 kW          :", mwh(pac_serre(pacs=[{"kW": 500, "cop": 4.1}, {"kW": 350, "etas": 130}], **serre)))
-   try:
-       pac_serre(pacs=[{"kW": 200, "etas": 145}], **serre)
-   except ValueError as e:
-       print("refusé :", e)
+   une_pac = dict(puissance_thermique_nominale=500, cop=4.1)
+   for jour in ("2026-10-28", "2026-10-29"):
+       print(jour, ":", mwh(calcul_CEE("AGRI-TH-108", date_engagement=jour, **une_pac, **serre)))
+
+   # deux PAC en parallèle : une liste, dans le même ordre pour chaque grandeur
+   print("500 + 350 kW :", mwh(calcul_CEE("AGRI-TH-108", date_engagement="2026-10-29",
+         puissance_thermique_nominale=[500, 350], cop=[4.1, None],
+         efficacite_saisonniere=[None, 130], type_pac=[None, "moyenne"], **serre)))
+   for pac in (dict(puissance_thermique_nominale=200, efficacite_saisonniere=145, type_pac="moyenne"),
+               dict(puissance_thermique_nominale=350, efficacite_saisonniere=120, type_pac="basse")):
+       try:
+           calcul_CEE("AGRI-TH-108", date_engagement="2026-10-29", **pac, **serre)
+       except ValueError as e:
+           print("refusé :", e)
 
 Sortie réelle :
 
 .. code-block:: text
 
-   bibliothèque, 28/10/2026 : 7 800.0 MWh cumac
-   bibliothèque, 29/10/2026 : 7 800.0 MWh cumac
-   nouveau barème           : 28 000.0 MWh cumac
-   500 kW + 350 kW          : 44 200.0 MWh cumac
-   refusé : chaque PAC doit fournir au moins 300 kW
+   2026-10-28 : 7 800.0 MWh cumac
+   2026-10-29 : 28 000.0 MWh cumac
+   500 + 350 kW : 44 200.0 MWh cumac
+   refusé : AGRI-TH-108 : PAC de 200 kW ; chaque PAC doit faire au moins 300 kW (section 3).
+   refusé : AGRI-TH-108 : ηs = 120.0 % inférieure au minimum de 126 % exigé par la fiche pour une PAC basse température.
 
+* **PAC différentes** : le montant par m² le plus faible s'applique à toute la surface.
 * **Surface retenue** : au plus 20 m² par kW en serre maraîchère, 18 en horticole. Ici, 500 kW
   ne valorisent que 10 000 des 20 000 m².
 * **Conditions à vérifier vous-même** : PAC air/eau seulement (l'eau/eau n'est plus admise),
@@ -357,8 +341,8 @@ Sortie réelle :
   150 m³ par hectare retenu, puissance électrique souscrite supérieure à la puissance
   thermique des PAC.
 * **Performance** : le COP est mesuré à 35 °C en sortie. L'Etas est pris à 35 °C si le réseau
-  de la serre part à 35 °C au plus (minimum 126 %), à 55 °C sinon (minimum 111 %). La fonction
-  ne contrôle que le minimum de 111 %.
+  de la serre part à 35 °C au plus (``type_pac="basse"``, minimum 126 %), à 55 °C sinon
+  (minimum 111 %).
 * **PAC en série** : ne comptez que la dernière, celle qui alimente le circuit de chauffage.
 
 Pièges
@@ -462,25 +446,41 @@ jour.
        for S in (1000, 50000):
            ajoute("AGRI-TH-110", m * min(S, par_kw * 500), type_serre=s, surface=S, puissance_thermique_nominale=500)
 
-   ecarts = [(f, p, o) for f, p, o in cas
-             if abs(calcul_CEE(f, date_engagement="2026-09-28", **p) - o) > 1e-6 * o]
-   print(len(cas), "montants,", len({c[0] for c in cas}), "fiches,", len(ecarts), "écart")
+   def controle(jour):
+       ecarts = [c for c in cas if abs(calcul_CEE(c[0], date_engagement=jour, **c[1]) - c[2]) > 1e-6 * c[2]]
+       print(jour, ":", len(cas), "montants,", len({c[0] for c in cas}), "fiches,", len(ecarts), "écart")
+
+   controle("2026-09-28")
+
+   # AGRI-TH-108 depuis le 29/10/2026 (arrêté du 26/10/2026)
+   cas.clear()
+   for s, par_kw, eta111, eta140, cop34, cop4 in (("maraichere", 20, 2600, 2900, 2700, 2800),
+                                                  ("horticole", 18, 1200, 1400, 1300, 1300)):
+       for S in (1000, 50000):
+           for eta, m in ((111, eta111), (139.9, eta111), (140, eta140)):
+               ajoute("AGRI-TH-108", m * min(S, par_kw * 400), type_serre=s, surface=S, puissance_thermique_nominale=400,
+                      efficacite_saisonniere=eta, type_pac="moyenne")
+           for cop, m in ((3.4, cop34), (3.99, cop34), (4, cop4)):
+               ajoute("AGRI-TH-108", m * min(S, par_kw * 500), type_serre=s, surface=S, puissance_thermique_nominale=500, cop=cop)
+   controle("2026-10-29")
 
 Sortie réelle :
 
 .. code-block:: text
 
-   93 montants, 25 fiches, 0 écart
+   2026-09-28 : 93 montants, 25 fiches, 0 écart
+   2026-10-29 : 24 montants, 1 fiches, 0 écart
 
-.. admonition:: Validation : 93 montants des fiches officielles
+.. admonition:: Validation : 117 montants des fiches officielles
    :class: validation
 
    **Source** : section 5 (« Montant de certificats en kWh cumac ») des 25 fiches
    d'opérations standardisées agricoles calculées ici, relues dans la version en vigueur au
    28/09/2026 : 23 copies publiées par l'ADEME (calculateur-cee.ademe.fr) et 2 annexes
-   d'arrêtés publiées par l'INERIS (aida.ineris.fr) pour AGRI-EQ-108 et 112.
+   d'arrêtés publiées par l'INERIS (aida.ineris.fr) pour AGRI-EQ-108 et 112. Nouveau barème
+   d'AGRI-TH-108 : fiche annexée à l'arrêté du 26/10/2026, copie ADEME.
    **Montage** : section « Contrôle sur les fiches officielles » (code exécuté),
-   engagement au 28/09/2026.
+   engagement au 28/09/2026, puis au 29/10/2026 pour AGRI-TH-108.
 
    .. list-table::
       :header-rows: 1
@@ -504,14 +504,16 @@ Sortie réelle :
         - 0
       * - AGRI-TH-108 depuis le 29/10/2026, COP ≥ 4, serre maraîchère, par m²
         - 2 800
-        - 1 040
-        - −63 %
+        - 2 800
+        - 0
+      * - AGRI-TH-108 depuis le 29/10/2026, ensemble
+        - 24 montants
+        - 24 identiques
+        - 0
 
-   **Ce que disent les chiffres.** Tous les montants sont justes au 28/09/2026. Depuis le
-   29/10/2026, AGRI-TH-108 est sous-estimée et deux fiches sont supprimées (AGRI-EQ-105 et
-   106).
+   **Ce que disent les chiffres.** Tous les montants sont justes au 28/09/2026, et le nouveau
+   barème d'AGRI-TH-108 l'est au 29/10/2026. Deux fiches sont supprimées à cette date
+   (AGRI-EQ-105 et 106).
 
-   **Conclusion.** Secteur validé pour un engagement jusqu'au 28/10/2026 ; ensuite, prenez
-   ``pac_serre`` pour AGRI-TH-108. Cette fonction recopie le barème du Journal officiel, elle
-   n'est comparée à aucun exemple publié. L'éligibilité, les bonifications et les anciennes
-   versions ne sont pas contrôlées ici.
+   **Conclusion.** Montants validés à ces deux dates. L'éligibilité, les bonifications et les
+   anciennes versions ne sont pas contrôlées ici.

@@ -206,9 +206,9 @@ Le texte de l'alerte cite l'arrêté et la condition pour rester admis. Si votre
 déclarée à temps, calculez-la avec sa date d'engagement réelle, antérieure à la suppression.
 
 À la même période, AGRI-TH-108 change de barème (:ref:`cee_agri_th_108_2026`), et les
-bonifications résidentielles et transport changent pour les opérations engagées depuis le
-16 novembre 2026 (arrêté du 5 novembre 2026). Ces bonifications n'ont pas été contrôlées
-ici : vérifiez-les avant de chiffrer une prime.
+bonifications résidentielles changent pour les opérations engagées depuis le 16 novembre 2026
+(:ref:`cee_bonifications_2026_11`). Celles du transport changent aussi, mais ne sont pas
+codées : le calcul les refuse.
 
 .. _cee_fiches_modifiees_2026:
 

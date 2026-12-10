@@ -2045,8 +2045,8 @@
   },
   "docs/source/011-cee/agriculture.rst": {
    "blocs": 6,
-   "empreinte": "fdf92a7a45b986f2",
-   "mesure": "2026-12-10T10:29",
+   "empreinte": "4f65c1f6b1a30826",
+   "mesure": "2026-12-10T12:14",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -2059,7 +2059,7 @@
   "docs/source/011-cee/date_validite.rst": {
    "blocs": 8,
    "empreinte": "10c305658ab49b29",
-   "mesure": "2026-12-10T10:29",
+   "mesure": "2026-12-10T12:14",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -2096,9 +2096,9 @@
    "recul": null
   },
   "docs/source/011-cee/principe.rst": {
-   "blocs": 4,
-   "empreinte": "e1d68731f34520ff",
-   "mesure": "2026-12-10T02:15",
+   "blocs": 6,
+   "empreinte": "0cc8f2a1b0fad8a0",
+   "mesure": "2026-12-10T12:14",
    "figures": [],
    "blocage": null,
    "motif": "",

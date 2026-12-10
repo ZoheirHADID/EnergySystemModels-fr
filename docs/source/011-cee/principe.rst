@@ -79,7 +79,134 @@ Sortie réelle :
    ['4', '6.annexes_2_3']
    1 930.0 MWh cumac -> 3 860.0 MWh cumac | article arrêté du 29/12/2014, art. 4
 
-Les conditions d'une bonification (charte signée, catégorie de ménage, zone…) ne sont pas vérifiées : c'est à l'appelant de les affirmer, et ses paramètres passent par ``parametres_bonification={...}``. La source est l'arrêté consolidé au 01/04/2026 : pour les fiches dont un arrêté postérieur a changé la bonification (IND-UT-141, TRA-EQ-114, BAR-TH-171…), une bonification demandée après cette date lève ``SourcePerimeeError`` plutôt que d'appliquer un coefficient périmé.
+Les conditions d'une bonification (charte signée, catégorie de ménage, zone…) ne sont pas vérifiées : c'est à l'appelant de les affirmer, et ses paramètres passent par ``parametres_bonification={...}``. La source est l'arrêté consolidé au 01/04/2026, complété par les arrêtés de novembre 2026 pour le résidentiel (section suivante). Pour les autres fiches dont la bonification a changé depuis (IND-UT-141, TRA-EQ-114, 117, 128, 133…), une bonification lève ``SourcePerimeeError`` plutôt que d'appliquer un coefficient périmé. Le calcul sans bonification reste possible.
+
+.. _cee_bonifications_2026_11:
+
+Bonifications résidentielles depuis le 16 novembre 2026
+-------------------------------------------------------
+
+L'arrêté du 5 novembre 2026 crée trois catégories de ménages, selon le revenu fiscal de référence. Plafonds hors Île-de-France (Île-de-France entre parenthèses) :
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 30 30
+
+   * - Catégorie (``menage``)
+     - 1 personne
+     - 4 personnes
+   * - ``"tres_modeste"``
+     - moins de 17 363 € (24 031)
+     - moins de 35 676 € (49 455)
+   * - ``"precaire"``
+     - moins de 22 259 € (29 253)
+     - moins de 45 735 € (60 208)
+   * - ``"autre"``
+     - au-delà
+     - au-delà
+
+Exemple : une maison de 110 m² en zone H2 remplace sa chaudière gaz par une pompe à chaleur air/eau (BAR-TH-171).
+
+.. code-block:: python
+
+   def pac(bonification, jour="2026-11-20", **parametres):
+       return calcul_CEE("BAR-TH-171", date_engagement=jour, type_logement="maison", etas=145,
+                         surface_chauffee=110, zone="H2", bonification=bonification,
+                         parametres_bonification=dict(energie_remplacee="gaz", **parametres))
+
+   for menage in ("tres_modeste", "precaire", "autre"):
+       print(f"{menage:12} :", mwh(pac("3-6.III.1.v2026-11", menage=menage, agrement_pac=True)))
+   print("offre intégrée ADEME :", mwh(pac("3-6.IVbis.1.v2026-11", menage="precaire",
+                                           agrement_pac=True, usage_pac="chauffage_ecs")))
+   for essai in (dict(menage="autre"), dict(menage="modeste", agrement_pac=True)):
+       try:
+           pac("3-6.III.1.v2026-11", **essai)
+       except ValueError as e:
+           print("refusé :", str(e).split(" : ", 1)[1])
+
+Sortie réelle :
+
+.. code-block:: text
+
+   tres_modeste : 546.0 MWh cumac
+   precaire     : 327.6 MWh cumac
+   autre        : 546.0 MWh cumac
+   offre intégrée ADEME : 875.0 MWh cumac
+   refusé : agrement_pac doit valoir True (modèle de PAC agréé à la date d'engagement, décret n° 2026-413 du 29 mai 2026) ; reçu None.
+   refusé : menage = 'modeste' hors du texte (valeurs admises : 'tres_modeste', 'precaire', 'autre').
+
+* **Le coefficient des ménages précaires est plus faible que celui des autres** (3 contre 5) : c'est écrit ainsi dans l'arrêté.
+* **L'offre intégrée** remplace le coefficient, elle ne s'y ajoute pas. Elle est réservée aux ménages précaires ou très modestes, depuis le 17 novembre.
+* **Les identifiants ont changé.** Jusqu'au 15 novembre 2026, ceux de l'ancien texte s'appliquent ; pour BAR-TH-171, modifiée par un arrêté du 29 mai 2026 non codé, toute bonification est refusée d'avril au 15 novembre.
+* **Fin au 31 décembre 2026** pour BAR-TH-101, 143, 148 et 162.
+* **Industrie, article 5-1** : le volume des opérations spécifiques éligibles est triplé, et non plus doublé, pour un engagement du 15 novembre au 31 décembre 2026.
+
+Contrôle sur le texte de l'arrêté
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Les coefficients sont recopiés du texte, puis comparés à ceux du calcul, sur une base de 1 000 kWh cumac.
+
+.. code-block:: python
+
+   from CEE.bonifications import appliquer_bonification
+
+   # (bonification, fiche) : très modeste, précaire, autre ; None = rien d'écrit dans le texte
+   TEXTE = {("3-5-2.IV.v2026-11", "BAR-TH-174"): (2, None, None),
+            ("3-5-2.IVbis.v2026-11", "BAR-TH-174"): (4, 3, 2), ("3-5-2.IVbis.v2026-11", "BAR-TH-175"): (4, 3, 2),
+            ("3-6.III.1.v2026-11", "BAR-TH-171"): (5, 3, 5), ("3-6.III.1.v2026-11", "BAR-TH-172"): (5, 3, 5),
+            ("3-6.III.2.v2026-11", "BAR-TH-143"): (5, 3, 4), ("3-6.III.3.v2026-11", "BAR-TH-137"): (2, None, 1.5),
+            ("3-6.IV.1.v2026-11", "BAR-TH-112"): (5, 3, 4), ("3-6.IV.2.v2026-11", "BAR-TH-113"): (5, 3, 5),
+            ("3-9.I.v2026-11", "BAR-TH-101"): (5, 3, 4), ("3-9.II.v2026-11", "BAR-TH-148"): (7, 4, 4),
+            ("3-9.III.v2026-11", "BAR-TH-162"): (5, 3, 4)}
+   GAZ, SOLAIRE = dict(energie_remplacee="gaz"), dict(sans_equipement_fossile=True)
+   PAC = dict(agrement_pac=True, **GAZ)
+   CONDITIONS = {"BAR-TH-171": PAC, "BAR-TH-172": PAC, "BAR-TH-137": GAZ, "BAR-TH-113": GAZ,
+                 "BAR-TH-112": dict(energie_remplacee="charbon"), "BAR-TH-143": SOLAIRE, "BAR-TH-101": SOLAIRE,
+                 "BAR-TH-162": SOLAIRE, "BAR-TH-148": dict(france_metropolitaine=True, **SOLAIRE)}
+   identiques = 0
+   for (ident, fiche), attendus in TEXTE.items():
+       p = dict(CONDITIONS.get(fiche, {}))
+       if ident == "3-5-2.IV.v2026-11":
+           p["logement_social_ou_intermediaire"] = True
+       for menage, attendu in zip(("tres_modeste", "precaire", "autre"), attendus):
+           try:
+               rendu = appliquer_bonification(ident, fiche, 1000, "2026-11-20",
+                                              menage=menage, **p)["coefficient"]
+           except ValueError as e:
+               rendu = None if "aucun coefficient" in str(e) else e
+           identiques += rendu == attendu
+   print(identiques, "coefficients identiques sur", 3 * len(TEXTE))
+
+Sortie réelle :
+
+.. code-block:: text
+
+   36 coefficients identiques sur 36
+
+.. admonition:: Validation : articles 3-5-2, 3-6 et 3-9 de l'arrêté du 29 décembre 2014
+   :class: validation
+
+   **Source** : version consolidée publiée par l'INERIS (aida.ineris.fr), lue le 10/12/2026 ; elle intègre les arrêtés des 5, 6, 12 et 18 novembre 2026.
+   **Montage** : code ci-dessus, engagement au 20/11/2026.
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 52 18 18 12
+
+      * - Contrôle
+        - Publié
+        - Modèle
+        - Écart
+      * - Coefficients par fiche et par ménage (dont 3 cas sans coefficient écrit)
+        - 36
+        - 36 identiques
+        - 0
+      * - Offre intégrée, chauffage et eau chaude (MWh cumac)
+        - 875
+        - 875
+        - 0
+
+   **Conclusion.** Coefficients validés pour un engagement depuis le 16/11/2026. Ne sont pas contrôlés : le respect des conditions (charte, dépose de l'équipement, revenus), les bonifications du transport et celles d'avant le 16/11/2026.
 
 Paramètres à personnaliser
 --------------------------

@@ -3151,3 +3151,11 @@ expliqués dans la page.
 - **Outil.** `tools/scenes_exemple.py` accepte des morceaux de noms et ne refait que ces pages.
 - **Défauts trouvés.** Menu « Simulation temporelle » conseillé à tort (corrigé aussitôt par la lib, `eea339dd`) ; port de purge du ballon à 1 kg/s au lieu de 0,0007.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Rejouer les pages 011-cee après VB26 (`3ab46a30`) ; puis les sept scènes encore sans description.
+
+## 2026-12-10 (midi, 148) — CEE : nouveau barème des PAC de serre et bonifications de novembre
+
+- **Unité.** Pages 011-cee après VB26 (lib `3ab46a30`).
+- **Fait.** `agriculture` : la fonction `pac_serre` est remplacée par l'appel de la bibliothèque, plusieurs PAC et cas refusés compris. `principe` : nouvelle section sur les bonifications résidentielles depuis le 16/11/2026 (plafonds de revenus, exemple PAC, cas refusés). `date_validite` renvoie vers elles.
+- **Validation.** Arrêté du 29/12/2014 consolidé (aida.ineris.fr), articles 3-5-2, 3-6 et 3-9 lus mot à mot : 36 coefficients identiques sur 36. AGRI-TH-108 : 24 montants de plus, aucun écart.
+- **En attente.** `industrie`, `residentiel` et `tertiaire` montrent des fractions acceptées à tort ; la bibliothèque est en train de les refuser (non committé).
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Ces trois pages dès le commit de la bibliothèque ; sinon les sept scènes sans description.
