@@ -1702,8 +1702,9 @@ Sortie réelle :
    CTA 07/2024 : taux (0.208, 0.0471), coefficient livré 0.8357, publié 0.8357
    CTA 07/2025 : taux (0.208, 0.0471), coefficient livré 0.8321, publié 0.8321
 
-* **À partir du 1er août 2026, saisissez l'accise** : ``input_Tarif(ticgn_rate=0.01666)``, ou
-  ``gas_excise_EUR_kWh`` dans ``EnergyBill``.
+* **L'accise vaut 16,66 EUR/MWh depuis le 1er août 2026.** La bibliothèque refuse encore les factures de
+  cette période, faute de grilles de réseau (piège 1). Quand elles seront livrées, vérifiez l'accise appliquée ;
+  au besoin, saisissez ``input_Tarif(ticgn_rate=0.01666)``, ou ``gas_excise_EUR_kWh`` dans ``EnergyBill``.
 * **L'erreur de coefficient en 2021 et 2022 est négligeable** : 0,04 % de l'abonnement de distribution au plus.
 
 **Accise réduite.** Elle concerne les entreprises grandes consommatrices d'énergie : achats d'énergie d'au
