@@ -1738,7 +1738,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Constat 2.** Givrage de 30 min : 941 g au pas de 60 s, 802 à 10 s, 432 à 1 s (surface à +3,9 °C).
 - **Constat 3.** `P_air` et `n_substeps_frost` jamais lus. `fluid_ref` inconnu, ou eau à −40 °C : saumure de repli sans message.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-echangeur-givrant-2026-12-10.md`.
-- **Statut.** ouvert. Après correction : rejouer la section, lever l'avertissement de tête et les deux mentions « déconseillé » de `givrage`.
+- **Statut.** ✅ corrigé le 10/12/2026 (VB57, `7d31b842`, PyPI 202612100012). Section refaite, mentions « déconseillé » levées (it. 170). Reste : surface du givre −1,1 K après 1 h sur la figure 2.41, non expliqué.
 
 ## ThermodynamicCycles.Pump : second `calculate()` refusé en mode courbe, NPSH à l'ancienne température (relevé le 2026-12-10)
 

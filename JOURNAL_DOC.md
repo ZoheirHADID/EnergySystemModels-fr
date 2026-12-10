@@ -3323,3 +3323,10 @@ expliqués dans la page.
 - **Fait.** Section « dans quel sens tourne-t-elle ? » dans `coude_aeraulique` ; variante avec singularités dans `perte_pression_lineaire`. Piège : `a` et `b` ne fixent pas le rapport de forme du coude.
 - **Contrôle.** Idel'chik 2008 Diagramme 6.7 p. 433 contre ASHRAE Fundamentals 2001 table CR3-6 p. 34.54, 66 valeurs : 9 % au plus de 30 à 90°, 61 à 88 % à 20°.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Options restantes : régulateur adaptatif, `Reformer`, `AirCoolerDesignHEX.airflow_reference_degC`.
+
+## 2026-12-10 (après-midi, 170) — Échangeur givrant refait (VB57)
+
+- **Unité.** `Frost.FrostedFinnedTubeHEX`, `condenseur_evaporateur` et `givrage`.
+- **Fait.** Équations, table, exemple et variantes refaits sur le nouveau couplage. Exemple ramené dans le domaine de la thèse (air à 5 °C, frigoporteur à −25 °C). Mentions « déconseillé » levées.
+- **Contrôle.** Hadid 2012, figure 2.41 p. 114, relue : échange côté air à 2 % ; surface du givre à −0,1 K au départ, −1,1 K après 1 h. La figure est une simulation de la thèse, pas une mesure.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Régulateur adaptatif (`memory_s`, `change_threshold`) ; reprises après VB60 et VB61.

@@ -777,11 +777,10 @@ Modules du package
 FrostedFinnedTubeHEX
 ~~~~~~~~~~~~~~~~~~~~~
 
-.. warning::
+.. note::
 
-   **Ne dimensionnez rien avec cette classe pour l'instant.** Le frigoporteur n'agit qu'au premier pas de calcul, et la
-   puissance dépend du pas de temps : :ref:`piege_echangeur_givrant`. Pour une paroi de température connue, prenez
-   ``CroissanceDuGivre`` (:doc:`givrage`).
+   **Modèle refait le 10/12/2026** (bibliothèque 202612100012). L'ancien calcul ignorait le frigoporteur et dépendait du
+   pas de temps : refaites les études antérieures. Il reste accessible par ``couplage = 'historique'``, pour comparaison seulement.
 
 **Connecteurs.** Contrairement au condenseur / évaporateur, ce module
 **n'utilise pas de** ``FluidPort`` (le ``FluidPort`` ne porte pas l'humidité).
@@ -804,61 +803,32 @@ La géométrie est fournie par l'instance ``self.geom = TubeFinGeometry()``.
   Le nombre de Reynolds utilise la vitesse à section minimale
   ``V_max = V_face · (S_face / S_min)`` (effet venturi inter-ailettes).
 * Coefficient de transfert de masse ``h_m`` via la fonction de Lewis recalée
-  Hadid : ``S_super`` (sursaturation) → ``Le_f`` → ``h_m``.
-* Pression et humidité absolue amont :
+  Hadid : ``S_super`` (sursaturation, rapportée à la vapeur saturante à la surface du givre) → ``Le_f`` → ``h_m``.
+* Flux sensible et givre déposé, avec l'air pris à sa **moyenne entrée-sortie** :
 
   .. math::
 
-     P_{v,in} = HR_{in} \cdot P_{vsat}(T_{in,air}), \qquad
-     w_{in} = \frac{0.62198 \, P_v}{101300 - HR \, P_v}
-
-* Flux sensible et latent sur la surface d'échange totale ``A_T_total`` :
+     Q_{sens} = \dot m_a C_{p,a} (T_{in} - T_{out}) = h_a A \left(\frac{T_{in} + T_{out}}{2} - T_s\right)
 
   .. math::
 
-     Q_{sens} = h_a \, A_T \, (T_{in,air} - T_s)
+     \dot m_f = \dot m_a (w_{in} - w_{out}) = h_m A \left(\frac{w_{in} + w_{out}}{2} - w_s\right), \qquad
+     Q_{total} = Q_{sens} + L_{sv} \dot m_f
+
+* Le même flux total traverse le givre, le tube, puis rejoint le frigoporteur pris à sa température moyenne :
 
   .. math::
 
-     Q_{lat} = h_m \, A_T \, L_{sv} \, (w_{in} - w_s), \qquad w_s = w(P_{vsat}(T_s))
+     Q_{total} = h_i A_i \left(T_i - \frac{T_{ref,in} + T_{ref,out}}{2}\right)
+     = \dot m_{ref} C_{p,ref} (T_{ref,out} - T_{ref,in})
 
-  .. math::
+Une seule inconnue ferme l'ensemble : la température de surface du givre ``T_s_givre``. L'écart de fermeture est publié dans
+``residual`` (K). Équations 2.53 à 2.68 de la thèse, p. 93-97.
 
-     Q_{total} = Q_{sens} + Q_{lat}, \qquad \dot{m}_f = \frac{Q_{lat}}{L_{sv}}
+**Croissance du givre.** Une partie du givre épaissit la couche, l'autre la densifie. Le pas ``t`` est découpé en
+``n_substeps_frost`` sous-pas. L'épaisseur, la densité et la masse restent en mémoire d'un appel à l'autre.
 
-* Air en sortie (refroidissement + déshumidification) :
-
-  .. math::
-
-     T_{out,air} = T_{in,air} - \frac{Q_{sens}}{\dot{m}_a \, C_{p,a}}, \qquad
-     w_{out} = w_{in} - \frac{\dot{m}_f}{\dot{m}_a}
-
-  puis conversion ``w_out → HR_out`` à ``T_out_air``. Seule la chaleur
-  sensible refroidit l'air ; la chaleur latente part avec la vapeur déposée en
-  givre et rejoint le frigoporteur (``T_out_ref`` reçoit ``Q_total``).
-
-**Chaîne de résistances thermiques** (paroi) :
-``R_air + R_givre + R_tube + R_ref`` avec
-``R_givre = delta_f / (Kff(rho_f) · A_T)`` et
-``R_tube = ln(d_r/d_i) / (2π · k_tube · L_T · N_T)`` ; d'où ``Ts``, ``Tp``
-(paroi ailette) et ``T_out_ref = T_in_ref + Q_total/(m_ref·Cp_ref)``.
-
-**Croissance du givre (état dynamique).** Un solveur ``fsolve`` résout le profil
-de température dans la couche de givre (``Nx_frost`` nœuds 1D). Les états
-persistants entre appels sont intégrés par Euler explicite sur le pas ``t`` :
-
-.. math::
-
-   \frac{d(\delta_f)}{dt} = \frac{\dot{m}_\delta}{A_T \, \rho_f}, \quad
-   \frac{d(\rho_f)}{dt} = \frac{\dot{m}_\rho}{A_T \, \delta_f}, \quad
-   \frac{d(Frost)}{dt} = \dot{m}_f
-
-où ``m_f`` est réparti entre densification (``m_rho``) et croissance
-d'épaisseur (``m_delta``). La densité du givre est bornée
-(``10 ≤ rho_f ≤ 0.95·917`` kg/m³).
-
-**Pertes de charge côté air** : corrélation Vampola modifiée Hadid
-(``Vampola_dP_frosted``), avec repli sur Robinson-Briggs (sec) si échec.
+**Perte de charge côté air** : corrélation de Vampola modifiée par Hadid (éq. 2.92).
 
 Paramètres principaux (``__init__``)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -873,7 +843,7 @@ Paramètres principaux (``__init__``)
      - Température d'air amont
      - K (286.0)
    * - ``P_air``
-     - Pression air : **sans effet**, le calcul reste au niveau de la mer
+     - Pression de l'air : à baisser en altitude
      - Pa (101325)
    * - ``HR_in``
      - Humidité relative amont
@@ -885,9 +855,8 @@ Paramètres principaux (``__init__``)
      - Corrélation air givrée (eq 2.91) vs sèche (eq 2.83)
      - bool (True)
    * - ``fluid_ref``
-     - Fluide côté réfrigérant / frigoporteur. Nom inconnu, ou eau sous 0 °C : remplacé **sans message** par une saumure
-       aux propriétés fixes
-     - str ('water')
+     - Frigoporteur, nom CoolProp. Par défaut le Temper -55 des essais. Fluide inconnu ou gelé : refusé
+     - str ('INCOMP::AS55')
    * - ``T_in_ref``
      - Température réfrigérant amont
      - K (233.15 = −40 °C)
@@ -904,8 +873,11 @@ Paramètres principaux (``__init__``)
      - Pas de temps d'intégration
      - s (60.0)
    * - ``n_substeps_frost``
-     - **Sans effet** : le code ne le lit pas
+     - Nombre de sous-pas dans ``t``
      - – (30)
+   * - ``couplage``
+     - ``'hadid_2012'``, ou ``'historique'`` (ancien calcul, faux)
+     - str ('hadid_2012')
    * - ``delta_f``
      - Épaisseur initiale de givre (état dynamique)
      - m (1e-5)
@@ -935,25 +907,25 @@ Exemple
     hx = FrostedHEX()
 
     # Conditions air humide amont
-    hx.T_in_air = 286.0        # K (13 °C)
+    hx.T_in_air = 278.15       # K (5 °C)
     hx.HR_in = 0.80            # 80 % HR
-    hx.m_a = 0.22             # kg/s
+    hx.m_a = 0.60              # kg/s
 
-    # Côté frigoporteur (saumure) à -40 °C
-    hx.fluid_ref = 'water'
-    hx.T_in_ref = 233.15       # K
-    hx.m_ref = 0.5            # kg/s
+    # Côté frigoporteur : Temper -55, entrée à -25 °C
+    hx.fluid_ref = 'INCOMP::AS55'
+    hx.T_in_ref = 248.15       # K
+    hx.m_ref = 0.5             # kg/s
 
-    hx.t = 60.0               # pas de temps : 60 s
+    hx.t = 60.0                # pas de temps : 60 s
 
     # 30 pas de 60 s = 30 min de givrage (état dynamique persistant)
     for _ in range(30):
         hx.calculate()
 
     print(hx.df)
-    print("Épaisseur de givre :", hx.delta_f * 1000, "mm")
-    print("Masse de givre cumulée :", hx.Frost * 1000, "g")
-    print("Perte de charge air :", hx.dP_air, "Pa")
+    print(f"Épaisseur de givre     : {hx.delta_f * 1000:.2f} mm")
+    print(f"Masse de givre cumulée : {hx.Frost * 1000:.0f} g")
+    print(f"Perte de charge air    : {hx.dP_air:.2f} Pa")
 
 Sortie réelle :
 
@@ -961,66 +933,51 @@ Sortie réelle :
 
                   FrostedFinnedTubeHEX
    Timestamp                       NaN
-   delta_f_mm                 0.930070
-   rho_f                     39.446217
-   Frost_g                  941.302929
-   Tair_in_degC              12.850000
-   Tair_out_degC              1.813715
-   Tref_in_degC             -40.000000
-   Tref_out_degC            -37.781029
-   Ts_givre_degC            -20.833687
-   Tp_paroi_degC            -22.425069
+   delta_f_mm                 0.102020
+   rho_f                    245.443736
+   Frost_g                  640.408703
+   Tair_in_degC               5.000000
+   Tair_out_degC              0.590918
+   Tref_in_degC             -25.000000
+   Tref_out_degC            -22.347426
+   Ts_givre_degC             -6.066777
+   Tp_paroi_degC             -6.117772
    HR_in                      0.800000
-   HR_out                     1.349998
-   S_super                    0.919686
-   Le_f                       1.451934
-   V_face                     0.177901
-   V_max                      0.882836
-   Re_d_air                1476.044134
-   Re_ref                   187.824470
-   h_a_W_m2K                  2.807023
-   h_m_kg_m2s                 0.001922
-   h_i_W_m2K                200.856852
-   Q_sens_W                2442.550695
-   Q_lat_W                  952.475143
-   Q_total_W               3395.025838
-   dP_air_Pa                  1.074960
-   m_f_mg_s                 336.029333
+   HR_out                     0.944602
+   S_super                    0.903871
+   Le_f                       1.465080
+   V_face                     0.485185
+   V_max                      0.959281
+   Re_d_air                1603.853972
+   Re_ref                    86.731893
+   h_a_W_m2K                 11.624548
+   h_m_kg_m2s                 0.007830
+   h_i_W_m2K                194.562205
+   Q_sens_W                2661.321638
+   Q_lat_W                 1008.595526
+   Q_total_W               3669.917164
+   dP_air_Pa                  1.090925
+   m_f_mg_s                 355.828374
    A_T_m2                     1.614574
-   s_mm                       0.408248
-   Y_eff_mm                   2.131752
-   Épaisseur de givre : 0.930069941947541 mm
-   Masse de givre cumulée : 941.3029286820102 g
-   Perte de charge air : 1.0749603974611779 Pa
+   s_mm                       2.035960
+   Y_eff_mm                   0.504040
+   Épaisseur de givre     : 0.10 mm
+   Masse de givre cumulée : 640 g
+   Perte de charge air    : 1.09 Pa
 
-.. warning::
+La batterie reçoit 3,7 kW : 2,7 kW refroidissent l'air, 1,0 kW vient du givre qui se dépose. En 30 min, 640 g se déposent.
 
-   ``HR_out`` vaut encore **1,35** (135 % d'humidité relative) : l'air de
-   sortie est **sursaturé**. Le modèle est à paramètres localisés (un seul
-   ``Q_sens`` calculé sur ``T_in_air − Ts``, sans profil le long de la
-   batterie) ; il ne décrit pas le brouillard qui se formerait. L'écart est
-   signalé : ``hx.sursature_out`` vaut ``True`` et ``calculate()`` émet un
-   ``RuntimeWarning``. Ne reprenez pas ``Tair_out_degC`` ni ``HR_out`` dans un
-   dimensionnement. Les autres grandeurs ne sont pas sûres non plus : voir ci-dessous.
+.. _echangeur_givrant_reglages:
 
-   Jusqu'au 28/09/2026, la température de sortie retranchait ``Q_total_W``,
-   chaleur latente comprise : l'air sortait à −2,49 °C et ``HR_out`` valait
-   1,89. Avec la seule part sensible, il sort à +1,81 °C.
-
-.. _piege_echangeur_givrant:
-
-Piège : ni le frigoporteur ni le pas de temps ne sont bien traités
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Variante : frigoporteur, altitude, pas de temps
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: python
 
     # à la suite : le même givrage de 30 min, un seul réglage changé à chaque fois
-    import warnings
-    warnings.simplefilter("ignore", RuntimeWarning)      # sursaturation de sortie, déjà signalée ci-dessus
-
     def givrage(pas=60.0, T_ref_mi_parcours=None, **reglages):
         hx = FrostedHEX()
-        hx.T_in_air, hx.HR_in, hx.m_a, hx.t = 286.0, 0.80, 0.22, pas
+        hx.T_in_air, hx.HR_in, hx.m_a, hx.T_in_ref, hx.t = 278.15, 0.80, 0.60, 248.15, pas
         for nom, valeur in reglages.items():
             setattr(hx, nom, valeur)
         n = round(1800 / pas)
@@ -1028,35 +985,118 @@ Piège : ni le frigoporteur ni le pas de temps ne sont bien traités
             if T_ref_mi_parcours and i == n // 2:
                 hx.T_in_ref = T_ref_mi_parcours
             hx.calculate()
-        return f"{hx.Q_total:5.0f} W   {1000 * hx.Frost:4.0f} g   surface {hx.T_s_givre - 273.15:6.1f} °C"
+        return f"{hx.Q_total:5.0f} W   {1000 * hx.Frost:4.0f} g   surface {hx.T_s_givre - 273.15:5.1f} °C"
 
-    print("exemple ci-dessus                 :", givrage())
-    print("frigoporteur : 0,05 kg/s          :", givrage(m_ref=0.05))
-    print("frigoporteur : 5 kg/s             :", givrage(m_ref=5.0))
-    print("frigoporteur à +20 °C dès 15 min  :", givrage(T_ref_mi_parcours=293.15))
-    print("pas de 10 s                       :", givrage(pas=10.0))
-    print("pas de 1 s                        :", givrage(pas=1.0))
+    print("exemple ci-dessus                :", givrage())
+    print("frigoporteur : 0,2 kg/s          :", givrage(m_ref=0.2))
+    print("frigoporteur : 2 kg/s            :", givrage(m_ref=2.0))
+    print("frigoporteur à -15 °C dès 15 min :", givrage(T_ref_mi_parcours=258.15))
+    print("site à 1 500 m (84 556 Pa)       :", givrage(P_air=84556.0))
+    print("pas de 10 s                      :", givrage(pas=10.0))
+    for nom, reglages in (("frigoporteur à -5 °C", dict(T_in_ref=268.15)), ("eau à -25 °C", dict(fluid_ref="water"))):
+        try:
+            givrage(**reglages)
+        except ValueError as erreur:
+            print(nom, "refusé :", str(erreur)[23:95])
 
 Sortie réelle :
 
 .. code-block:: text
 
-    exemple ci-dessus                 :  3395 W    941 g   surface  -20.8 °C
-    frigoporteur : 0,05 kg/s          :  3395 W    941 g   surface  -20.8 °C
-    frigoporteur : 5 kg/s             :  3395 W    941 g   surface  -20.8 °C
-    frigoporteur à +20 °C dès 15 min  :  3395 W    941 g   surface  -20.8 °C
-    pas de 10 s                       :  2052 W    802 g   surface   -0.9 °C
-    pas de 1 s                        :  1523 W    432 g   surface    3.9 °C
+    exemple ci-dessus                :  3670 W    640 g   surface  -6.1 °C
+    frigoporteur : 0,2 kg/s          :  2814 W    389 g   surface  -3.7 °C
+    frigoporteur : 2 kg/s            :  4924 W   1016 g   surface -10.2 °C
+    frigoporteur à -15 °C dès 15 min :  2392 W    463 g   surface  -2.9 °C
+    site à 1 500 m (84 556 Pa)       :  3710 W    725 g   surface  -5.8 °C
+    pas de 10 s                      :  3670 W    640 g   surface  -6.1 °C
+    frigoporteur à -5 °C refusé : surface a 0.72 degC, au-dessus de 0 degC. Le modele ne decrit ni la cond
+    eau à -25 °C refusé : proprietes de 'water' introuvables a -25.00 degC et 2e+05 Pa (For now, w
 
-* **Le frigoporteur ne commande pas l'échange.** Son débit peut varier de 1 à 100 sans rien changer. Passé à +20 °C, plus
-  chaud que l'air, il laisse le givre pousser à l'identique. ``T_in_ref`` ne sert qu'à fixer l'état de départ.
-* **Le pas de temps change le résultat.** De 60 s à 1 s, la masse de givre est divisée par deux, et la surface finit à
-  +3,9 °C, où le givre fondrait.
-* **Pourquoi.** La température de paroi est déduite de la surface du givre, et non du frigoporteur : rien ne retient la
-  surface froide.
+* **Le débit de frigoporteur compte** : de 0,2 à 2 kg/s, la puissance passe de 2,8 à 4,9 kW et le givre fait plus que doubler.
+* **L'altitude augmente le givre** : 13 % de plus à 1 500 m, à même humidité relative et même débit d'air.
+* **Le pas de temps ne change plus le résultat.**
+* **Surface au-dessus de 0 °C : refus.** Le modèle ne décrit ni la condensation ni le dégivrage.
 
-**Que faire.** Imposez la température de paroi dans ``CroissanceDuGivre``. Entre un pas de 60 s et un pas de 1 s, sa masse
-de givre ne varie que de 2 % (paroi à −25 °C, 1 h). Ses limites sont mesurées dans :ref:`validation_givrage_sahin`.
+**Pièges.**
+
+* **Lisez les avertissements.** Le modèle en émet un si la sursaturation ``S_super`` dépasse 3, limite des essais de la thèse,
+  et un autre si l'air sort sursaturé. C'est le cas avec de l'air à 13 °C et un frigoporteur à −40 °C : ``S_super`` y
+  atteint 6,9.
+* **Batterie à plusieurs rangs.** Le modèle met tous les tubes côte à côte face à l'air. Avec trois rangs, la vitesse d'air
+  calculée est trois fois trop faible. Décrivez un rang à la fois, l'air sortant de l'un entrant dans le suivant.
+* **Débit d'air constant.** Le givre augmente la perte de charge ``dP_air``, mais ``m_a`` ne baisse pas tout seul. Sur une
+  installation réelle, réduisez-le d'après la courbe du ventilateur.
+
+.. _validation_echangeur_givrant:
+
+Contrôle : une heure de givrage de la thèse
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Frost.correlations import Pvsat
+    from ThermodynamicCycles.Frost.FrostedFinnedTubeHEX import Object as FrostedHEX
+
+    # Hadid (2012), figure 2.41 p. 114, débit d'air constant : un tube de la maquette M03P3
+    hx = FrostedHEX()
+    hx.geom.FPI, hx.geom.L_T, hx.geom.N_T = 6, 0.254, 1         # 6 ailettes par pouce, 0,254 m, un tube
+    hx.T_in_air, hx.HR_in = 278.15, 722.0 / Pvsat(278.15)       # vapeur d'eau déduite de la figure : 722 Pa
+    hx.rho_a, hx.mu_a, hx.k_a = 1.265, 1.74e-5, 0.0246          # air à 5 °C
+    hx.m_a, hx.m_ref, hx.T_in_ref = 0.0383 * 1.265, 0.5 / 4, 248.15
+
+    LU = {0: (59.5, -4.85, 0.775), 3600: (38.5, -5.87, 0.945)}  # h_a, surface du givre, sursaturation
+    for instant, lu in LU.items():
+        hx.t = 0.001 if instant == 0 else 60.0
+        for _ in range(1 if instant == 0 else 60):
+            hx.calculate()
+        print(f"{instant:4d} s   h_a {hx.h_a:5.1f} (lu {lu[0]})   surface {hx.T_s_givre - 273.15:6.2f} °C (lu {lu[1]})"
+              f"   S {hx.S_super:.3f} (lu {lu[2]})")
+
+Sortie réelle :
+
+.. code-block:: text
+
+       0 s   h_a  58.3 (lu 59.5)   surface  -4.95 °C (lu -4.85)   S 0.789 (lu 0.775)
+    3600 s   h_a  37.9 (lu 38.5)   surface  -6.98 °C (lu -5.87)   S 1.130 (lu 0.945)
+
+.. admonition:: Validation partielle : Hadid 2012, figure 2.41 p. 114
+   :class: validation
+
+   **Source.** Z. Hadid, thèse MINES ParisTech, 2012 (HAL tel-01674498), figure 2.41 p. 114, courbes à débit d'air constant,
+   lues sur l'image. **Ces courbes sont la simulation de la thèse, pas des mesures.**
+
+   **Montage.** Un tube à ailettes, 0,0383 m³/s d'air à 5 °C, frigoporteur à −25 °C. La thèse ne nomme pas l'essai : la
+   maquette, l'humidité et le frigoporteur sont déduits de la figure.
+
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Thèse
+        - Modèle
+        - Écart
+      * - Échange côté air au départ (W/m².K)
+        - 59,5
+        - 58,3
+        - −2,0 %
+      * - Échange côté air après 1 h
+        - 38,5
+        - 37,9
+        - −1,6 %
+      * - Surface du givre au départ (°C)
+        - −4,85
+        - −4,95
+        - −0,1 K
+      * - Surface du givre après 1 h
+        - −5,87
+        - −6,98
+        - **−1,1 K**
+
+   **Ce que disent les chiffres.** L'échange côté air est suivi à 2 % près. La surface du givre refroidit deux fois trop vite :
+   2,0 K en une heure, contre 1,0 K. Cet écart n'est pas expliqué.
+
+   **Conclusion.** Le départ est retrouvé, l'évolution seulement en partie. La masse de givre n'est comparée à aucune mesure :
+   gardez une marge.
 
 CroissanceDuGivre (modèle 1D autonome)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1097,5 +1137,5 @@ Le DataFrame ``df`` fournit ``Tp_degC``, ``Ts_degC``, ``A_T_m2``, ``delta_f_mm``
    ParisTech, 2012** (HAL tel-01674498), ch.2 §5.2.4 p.86-87 et Tableau 2.2.
 
    **Conclusion.** Écarts publiés par la thèse (±8 à ±15 %) pour son propre modèle ; aucun essai n'est
-   rejoué ici. Ils ne valent pas pour ``FrostedFinnedTubeHEX`` : voir :ref:`piege_echangeur_givrant`.
+   rejoué ici. Pour ``FrostedFinnedTubeHEX``, voir :ref:`validation_echangeur_givrant`.
 

@@ -46,8 +46,7 @@ Les trois premières sont le portage du modèle Modelica ``Croissance_Du_Givre``
 elles n'ont **ni** ``FluidPort`` **ni** nœud ``PyqtSimulator``, et c'est au script
 de recopier les attributs d'un objet à l'autre (figure ci-dessus). L'échangeur
 givrant complet, qui assemble ces physiques avec un fluide frigoporteur, est
-``FrostedFinnedTubeHEX`` (voir :ref:`frost`) ; il est **déconseillé** pour l'instant :
-:ref:`piege_echangeur_givrant`.
+``FrostedFinnedTubeHEX`` (voir :ref:`frost`).
 
 À chaque pas, côté air :
 
@@ -276,7 +275,7 @@ Pour aller plus loin
 --------------------
 
 - :ref:`frost` — l'échangeur givrant complet ``FrostedFinnedTubeHEX``, avec
-  frigoporteur, corrélations de la thèse et pertes de charge (déconseillé pour l'instant).
+  frigoporteur, corrélations de la thèse et pertes de charge.
 - :doc:`condenseur_evaporateur` — évaporateurs et batteries froides.
 
 .. _validation_givrage_sahin:

@@ -280,9 +280,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/condenseur_evaporateur.rst": {
-   "blocs": 10,
-   "empreinte": "aac0ab7b88263a29",
-   "mesure": "2026-12-10T14:01",
+   "blocs": 11,
+   "empreinte": "ec94fad315457a45",
+   "mesure": "2026-12-10T15:28",
    "figures": [
     "../images/schema_condenser.svg",
     "../images/schema_evaporator.svg"
@@ -503,7 +503,7 @@
   "docs/source/002-thermodynamic_cycles/givrage.rst": {
    "blocs": 4,
    "empreinte": "7061fba94684b972",
-   "mesure": "2026-12-10T14:01",
+   "mesure": "2026-12-10T15:28",
    "figures": [
     "../images/schema_givrage_couplage.svg",
     "../images/givrage_croissance.svg"
