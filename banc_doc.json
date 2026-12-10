@@ -1670,9 +1670,9 @@
    "recul": null
   },
   "docs/source/010-achat-energie/contrat_gaz.rst": {
-   "blocs": 3,
-   "empreinte": "b75d9113fe45a00f",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 5,
+   "empreinte": "2e4132de1930bf0b",
+   "mesure": "2026-12-10T01:28",
    "figures": [],
    "blocage": null,
    "motif": "",

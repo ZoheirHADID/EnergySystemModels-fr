@@ -1433,3 +1433,14 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Effet.** Avec 57 mois de référence : ± 1 684 au lieu de 1 853 kWh sur 12 mois, ± 3 765 au lieu de 5 399 kWh sur 60 mois (43 % de plus). L'incertitude d'un contrat long est sous-estimée.
 - **À faire (lib).** Option qui prend `X` de référence et de suivi ; ancien calcul conservé par défaut.
 - **Statut.** ouvert.
+
+## 2026-12-10 — `Facture.ATR_Transport_Distribution` : T4 au-delà de 500 MWh/j, option TP et grilles gaz fausses
+
+- **Page.** `010-achat-energie/contrat_gaz`, section 4.5 (comparaison exécutée aux délibérations de la CRE).
+- **Calcul T4.** Au-delà de 500 MWh/j, le tarif réduit est appliqué à toute la capacité. La CRE facture par tranches (2025-122 p. 10). À 501 MWh/j : 72 114 au lieu de 144 144 EUR/an de souscription.
+- **Calcul TP.** Le coefficient de densité (1 ; 1,75 ; 3) du terme de distance n'existe pas (2025-122 p. 11).
+- **Facture à cheval sur deux grilles.** Grille du premier jour appliquée à tout ; la CRE demande une répartition au nombre de jours (2025-122 p. 11).
+- **Grilles ATRD.** 07/2025 : TP = grille de 2024, T4 > 500 à 143,94 au lieu de 144,00. 07/2023 : T1, T2 et TP saisis hors Rf. 07/2022 : aucune option exacte ; une seule grille couvre 07/2019 à 06/2023 alors que la CRE l'a fait évoluer chaque année. 07/2026 absente (2026-96 p. 19).
+- **Stockage.** 04/2020 et 04/2021 à 0 (publié 78,63 et 185,11), 04/2022 à 139,07 (publié 261,08), 04/2026 absent (398,08) : 2026-63 p. 6.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-grilles-gaz-2026-12-10.md`.
+- **Statut.** ouvert.
