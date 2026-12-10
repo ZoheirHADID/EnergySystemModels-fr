@@ -1454,3 +1454,12 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Non tranché.** TVA à 19 % sur tous les codes : vérifiée en HTA et haute pression, aucune source relue pour les ménages (codes 5x et 23).
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-sonalgaz-taxe-nulle-2026-12-10.md`.
 - **Statut.** ouvert.
+
+## 2026-12-10 — `Facture.HybridHeatDispatch.classify_periods` : la règle HTA du samedi n'est pas exprimable
+
+- **Page.** `010-achat-energie/appoint_electrique_spot`.
+- **Constat.** `weekend_off_peak` traite samedi et dimanche ensemble et la pointe est exclue le samedi : c'est la règle HTB. En HTA, seul le dimanche est entièrement en heures creuses et la pointe va du lundi au samedi (CRE 2025-78, p. 117 et 152). Les heures creuses ne peuvent pas non plus différer entre été et hiver (p. 119).
+- **Mesuré.** Prix spot 2025, 1 MW : gain net de la souscription HCE seule 14 196 € avec la règle HTB, 7 488 € avec la règle HTA ; meilleure option 44 194 € contre 43 713 €.
+- **Second point.** Le nœud 986 propose par défaut une accise de 22,50 €/MWh (tarif 02-07/2025) ; le tarif normal est de 26,58 de février à juillet 2026 et de 26,35 depuis août 2026 (`TURPE.ACCISE_TARIFS_NORMAUX`).
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-plages-hta-samedi-2026-12-10.md`.
+- **Statut.** ouvert ; la page fournit sa propre fonction `plages_hta`.

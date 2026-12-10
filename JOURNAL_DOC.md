@@ -2757,3 +2757,13 @@ expliqués dans la page.
 - **Non contrôlé.** Codes 31, 32 et 21T : certificat du site de la CREG expiré, fiche haute tension non servie par l'archive. TVA des ménages algériens : aucune source relue.
 - **Banc.** 5 → 5. **Build.** 0 warning. État par classe : `EnergyBill` ❌ → ✅.
 - **Suivant.** F8 : `appoint_electrique_spot`, puis `011-cee`.
+
+## 2026-12-10 (nuit, 103) — appoint électrique : prix spot réels de 2025 et optimum indépendant (F8)
+
+- **Unité.** `010-achat-energie/appoint_electrique_spot.rst` (`Facture.HybridHeatDispatch`).
+- **Corrigé.** L'exemple appliquait la règle HTB (week-end entier en heures creuses) à un contrat HTA, et l'accise de 2025 (22,50) à une grille de juillet 2026 (26,58). Gain de l'exemple synthétique : 85 554 → 74 912 €/an. La page fournit `plages_hta`.
+- **Ajouté.** Année réelle 2025 (Energy-Charts, téléchargée par le bloc) : 43 713 € de gain net. Série contrôlée sur le Bilan électrique 2025 de RTE : 61,1 €/MWh et 513 h négatives identiques, 1 797 h au-dessus de 100 €/MWh pour 1 807. Optimum retrouvé à l'euro par un programme linéaire, dans deux régimes d'heures creuses.
+- **Défauts trouvés.** `classify_periods` ne sait pas exprimer la règle HTA ; accise par défaut du nœud 986 périmée. BUGS_LIB, demande `sprint/demande-loop-doc-fr-plages-hta-samedi-2026-12-10.md`.
+- **Non contrôlé.** Revenus aFRR (prix synthétiques), installation réelle.
+- **À savoir.** Le troisième bloc a besoin d'Internet : sans réseau, le banc fera reculer la page à tort.
+- **Banc.** 5 → 5. **Build.** 0 warning. **Suivant.** F8 : `011-cee`, en commençant par `principe`.
