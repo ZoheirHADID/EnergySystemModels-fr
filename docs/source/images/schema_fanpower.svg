@@ -35,6 +35,6 @@
 <text x="788" y="150" fill="#7b8794" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="9">W/(m3/s)</text>
 <text x="788" y="174" fill="#7b8794" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10">68 944 kWh/an</text>
 <rect x="150" y="292" width="600" height="52" rx="6" fill="#fbeaea" stroke="#c0392b" stroke-width="1.4"/>
-<text x="450" y="314" fill="#c0392b" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="600">dP du reseau COMPLET, pas celui du seul composant etudie</text>
-<text x="450" y="334" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">l'erreur vaut dP_total / dP_filtre  (8x dans l'exemple)</text>
+<text x="450" y="314" fill="#c0392b" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="600">Consommation : saisir la pression du réseau COMPLET</text>
+<text x="450" y="334" fill="#7b8794" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9">Économie : différence de deux calculs, avant et après (seuls les pascals gagnés comptent)</text>
 </svg>

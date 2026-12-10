@@ -3490,3 +3490,11 @@ expliqués dans la page.
 - **Contrôle.** Towler et Sinnott 2022 ch. 9, ex. 9.3, 9.4, 9.6 et table 9.3 : écarts nuls, 0,1 % sur un montant que le livre arrondit.
 - **Banc.** 148 personnalisables, 152 sans exemple, 300 pages, aucun recul. **Build.** 0 warning.
 - **Suivant.** `Filter`, `FanPower.cout_annuel`, champs de `Building` ; reprise après VB60 (pompe).
+
+## 2026-12-10 (soir, 191) — Coût annuel d'un ventilateur
+
+- **Unité.** `FanPower.cout_annuel` (absent du guide) ; page `005-aeraulic/ventilateur`, section `ventilateur_cout`. `Filter` était déjà couvert.
+- **Fait.** Coût de référence, trois améliorations comparées, pièges et refus exécutés. Corrigé : les aubes vers l'avant étaient données meilleures que les aubes vers l'arrière ; la note sur la pression à saisir (« facteur 8 ») et le schéma étaient trompeurs.
+- **Contrôle.** Mérigoux BM 4 500 § 3.4 p. 28-29 : 3,05 kW pour 3 lus, 3,20 pour 3,15.
+- **Banc.** 148 personnalisables, 152 sans exemple, 300 pages, aucun recul. **Build.** 0 warning.
+- **Suivant.** Champs de `Building` (`Fenetre`, `vitrage`, `RadiateurEauChaude.puissance_a`) ; prix spot France (`SpotPriceFR`, livré par la loop lib) ; reprise après VB60 (pompe).

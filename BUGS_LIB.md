@@ -1859,3 +1859,13 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Traitement dans le guide.** `005-aeraulic/dimensionnement_gaines`.
 - **Demande.** `sprint/demande-loop-doc-fr-dimensionnement-gaines-2026-12-10.md`.
 - **Statut.** ouvert.
+
+## `Aeraulic.FanPower` — coût d'un ancien réglage, variateur perdu, heures négatives (2026-12-10)
+
+- **Constat 1.** Une entrée modifiée sans `calculate()` : `cout_annuel` garde l'ancienne puissance sans message. 850 → 750 Pa : 5 078 €/an au lieu de 4 480.
+- **Constat 2.** `cout_annuel(prix, heures)` après `energy_kWh_variateur(0.80)` refait le calcul à plein débit : 4 480 €/an au lieu de 2 294.
+- **Constat 3.** `energy_kWh_variateur(0.8, -100)` rend une énergie négative.
+- **Contrôlé juste.** Mérigoux BM 4 500 § 3.4 p. 28-29 : 3,05 kW pour 3 lus, 3,20 kW pour 3,15.
+- **Traitement dans le guide.** `005-aeraulic/ventilateur`, section `ventilateur_cout`.
+- **Demande.** `sprint/demande-loop-doc-fr-fanpower-cout-2026-12-10.md`.
+- **Statut.** ouvert.

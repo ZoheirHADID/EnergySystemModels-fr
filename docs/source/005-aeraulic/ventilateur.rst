@@ -18,8 +18,8 @@ réduire ? ».
 
    Le réseau entre par la gauche (débit **et** perte de charge totale) ; les
    trois rendements le traduisent en puissance au compteur. La bande du bas
-   rappelle l'erreur qui fausse l'audit : prendre la perte d'un seul composant
-   au lieu de celle du réseau complet — un facteur 8 dans l'exemple.
+   rappelle quelle pression saisir : celle du réseau complet pour la
+   consommation, les seuls pascals gagnés pour une économie.
 
 
 À quoi ça sert
@@ -36,12 +36,14 @@ donnent), mais pas en euros. ``FanPower`` fait la conversion :
 
 .. note::
 
-   ``ΔP_total`` est la pression **totale** du réseau — filtres, batteries,
-   gaines, registres, boucles — et non la perte du seul composant étudié.
-   C'est l'erreur qui fait conclure qu'un filtre plus fin coûte plus qu'il ne
-   rapporte : la sensibilité vaut ``Qv/η`` par pascal de filtre, et le rapport
-   au calcul naïf est ``ΔP_total/ΔP_filtre`` (800/100 = 8 dans l'exemple du
-   guide).
+   Deux questions, deux pressions à saisir :
+
+   * **combien consomme le ventilateur ?** La pression **totale** du réseau :
+     filtres, batteries, gaines, registres, bouches ;
+   * **combien rapporte un filtre moins résistant ?** La différence entre deux
+     calculs complets, avant et après. À débit et rendement constants, elle ne
+     dépend que des pascals gagnés : 100 Pa de moins valent autant sur un
+     réseau à 400 Pa que sur un réseau à 850 Pa.
 
 Le SFP, grandeur du cahier des charges
 --------------------------------------
@@ -64,7 +66,7 @@ Exemple
    vent = FanPower()
    vent.qv_m3_s = 20000 / 3600        # 20 000 m3/h
    vent.delta_P_total = 850.0         # Pa, réseau complet
-   vent.eta_fan = 0.60                # aubes inclinées vers l'arrière
+   vent.eta_fan = 0.60                # rendement du ventilateur, sur sa fiche
    vent.calculate()
 
    print("P =", round(vent.P_electric_W / 1e3, 2), "kW")      # 7,87 kW
@@ -94,6 +96,119 @@ filtration.
 loi cubique ``P ∝ N³`` (à 80 % du débit, 51,2 % de la puissance) — hypothèse
 déclarée : elle ne vaut pas si le débit est réduit par un registre
 d'équilibrage, qui dissiperait la différence.
+
+.. _ventilateur_cout:
+
+Le coût annuel, et ce que rapporte une amélioration
+---------------------------------------------------
+
+``cout_annuel(prix)`` multiplie l'énergie annuelle par le prix du kWh. Pour
+chiffrer une économie, calculez deux coûts et faites la différence. Exemple :
+20 000 m³/h, 850 Pa, 4 000 h par an, moteur à 0,93.
+
+.. code-block:: python
+
+   from ThermodynamicCycles.Aeraulic.FanPower import FanPower
+
+   def ventilateur(pression, eta=0.60):
+       v = FanPower()
+       v.qv_m3_s = 20000 / 3600           # 20 000 m³/h
+       v.delta_P_total = pression         # Pa, réseau complet
+       v.eta_fan = eta
+       v.eta_motor = 0.93
+       v.hours_per_year = 4000            # h/an
+       v.calculate()
+       return v
+
+   prix = 0.15                            # €/kWh, à remplacer par le vôtre
+   reference = ventilateur(850).cout_annuel(prix)
+   print(f"aujourd'hui                  {reference:5.0f} €/an")
+
+   for nom, v in (("filtres : 100 Pa de moins", ventilateur(750)),
+                  ("ventilateur à 0,70", ventilateur(850, eta=0.70))):
+       cout = v.cout_annuel(prix)
+       print(f"{nom:28s} {cout:5.0f} €/an   gain {reference - cout:4.0f} €/an")
+
+   v = ventilateur(850)
+   v.energy_kWh_variateur(0.80)           # d'abord l'énergie à 80 % du débit...
+   cout = v.cout_annuel(prix)             # ... puis son coût, sans redonner les heures
+   print(f"{'variateur, 80 % du débit':28s} {cout:5.0f} €/an   gain {reference - cout:4.0f} €/an")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   aujourd'hui                   5078 €/an
+   filtres : 100 Pa de moins     4480 €/an   gain  597 €/an
+   ventilateur à 0,70            4352 €/an   gain  725 €/an
+   variateur, 80 % du débit      2600 €/an   gain 2478 €/an
+
+* Le **variateur** gagne le plus, à condition que le bâtiment accepte 80 % du
+  débit. Le calcul suppose une pression proportionnelle au carré du débit : une
+  consigne de pression fixe en gaine réduit le gain.
+* Le gain du filtre ne compte que l'électricité. Retirez le surcoût d'achat des
+  filtres.
+* Pour le temps de retour et la VAN, reportez le gain annuel dans
+  :doc:`../011-cee/rentabilite_projet`.
+
+**Pièges et refus**, à la suite du bloc précédent :
+
+.. code-block:: python
+
+   v = ventilateur(850)
+   v.delta_P_total = 750
+   print(f"pression changée, sans calculate() : {v.cout_annuel(prix):.0f} €/an")
+   v.calculate()
+   print(f"après calculate()                  : {v.cout_annuel(prix):.0f} €/an")
+
+   v.energy_kWh_variateur(0.80)
+   print(f"variateur                          : {v.cout_annuel(prix):.0f} €/an")
+   print(f"variateur, heures redonnées        : {v.cout_annuel(prix, 4000):.0f} €/an")
+
+   for nom, essai in (("prix nul", lambda: v.cout_annuel(0)),
+                      ("charge de 80 au lieu de 0,80", lambda: v.energy_kWh_variateur(80))):
+       try:
+           essai()
+       except ValueError as e:
+           print(f"refusé, {nom} : {e}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   pression changée, sans calculate() : 5078 €/an
+   après calculate()                  : 4480 €/an
+   variateur                          : 2294 €/an
+   variateur, heures redonnées        : 4480 €/an
+   refusé, prix nul : prix_EUR_par_kWh doit etre > 0
+   refusé, charge de 80 au lieu de 0,80 : charge_moyenne doit etre dans ]0 ; 1]
+
+* **Relancez** ``calculate()`` après chaque changement de pression, de débit ou
+  de rendement. Sinon le coût reste celui de l'ancien réglage, sans message.
+* **Après** ``energy_kWh_variateur``, appelez ``cout_annuel(prix)`` sans les
+  heures. Les redonner refait le calcul à plein débit et efface le gain du
+  variateur.
+* La charge du variateur est une fraction : 0,80, pas 80.
+
+**Contrôle sur une valeur publiée** : le banc d'essai de Mérigoux (BM 4 500,
+§ 3.4, p. 28-29).
+
+.. code-block:: python
+
+   v = FanPower()                         # Mérigoux, BM 4 500, § 3.4 : banc d'essai moteur
+   v.qv_m3_s, v.delta_P_total, v.eta_fan = 2.78, 800, 0.73
+   v.eta_transmission = 1 / 1.05          # le livre ajoute 5 % pour la transmission
+   v.calculate()
+   print(f"à l'arbre : {v.P_shaft_W / 1000:.2f} kW (publié 3, lu sur une figure)")
+   print(f"au moteur : {v.P_electric_W / 1000:.2f} kW (publié 3,15)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   à l'arbre : 3.05 kW (publié 3, lu sur une figure)
+   au moteur : 3.20 kW (publié 3,15)
+
 
 Ce que le modèle refuse de deviner
 ----------------------------------
@@ -139,10 +254,10 @@ Les trois réglages qui comptent, et leur effet mesuré sur la même CTA de
         return v.P_electric_W / 1e3, energie
 
     for etiquette, reglages in (
-            ("aubes arriere, direct  ", {}),
-            ("aubes avant (0,65)     ", {"eta": 0.65}),
-            ("courroie (0,90)        ", {"transmission": 0.90}),
-            ("arriere + variateur 80%", {"charge": 0.80})):
+            ("rendement 0,60, direct ", {}),
+            ("rendement 0,65, direct ", {"eta": 0.65}),
+            ("0,60, courroie (0,90)  ", {"transmission": 0.90}),
+            ("0,60, variateur à 80 % ", {"charge": 0.80})):
         puissance, energie = essai(**reglages)
         print("%s P = %5.2f kW   E = %6.0f kWh/an" % (etiquette, puissance, energie))
 
@@ -150,16 +265,20 @@ Sortie réelle :
 
 .. code-block:: text
 
-   aubes arriere, direct   P =  7.87 kW   E =  68944 kWh/an
-   aubes avant (0,65)      P =  7.26 kW   E =  63641 kWh/an
-   courroie (0,90)         P =  8.74 kW   E =  76605 kWh/an
-   arriere + variateur 80% P =  7.87 kW   E =  35300 kWh/an
+   rendement 0,60, direct  P =  7.87 kW   E =  68944 kWh/an
+   rendement 0,65, direct  P =  7.26 kW   E =  63641 kWh/an
+   0,60, courroie (0,90)   P =  8.74 kW   E =  76605 kWh/an
+   0,60, variateur à 80 %  P =  7.87 kW   E =  35300 kWh/an
 
-Deux enseignements. La **courroie** coûte 0,87 kW de plus qu'un accouplement
-direct (11 %), et une machine à aubes avant 0,60 kW de moins qu'une à aubes
-arrière. Le **variateur** à 80 % du débit divise l'énergie par deux (51,2 %),
-mais il ne change pas la puissance au point nominal : c'est un gain d'heures,
-pas un gain de rendement.
+* **Rendement** : cinq points de mieux économisent 0,61 kW (8 %).
+* **Courroie** : elle coûte 0,87 kW de plus qu'un accouplement direct (11 %).
+* **Variateur** : à 80 % du débit, l'énergie tombe à 51,2 %. La puissance
+  affichée reste celle du débit nominal.
+
+Le rendement se lit sur la fiche du ventilateur, au point de fonctionnement. À
+défaut, les aubes couchées vers l'arrière « donnent le meilleur rendement »
+(Mérigoux, Techniques de l'Ingénieur, BM 4 501) ; les aubes vers l'avant ont un
+« mauvais rendement » (BM 4 500).
 
 Table de personnalisation
 -------------------------
@@ -189,7 +308,12 @@ Table de personnalisation
    * - ``energy_kWh_variateur``
      - charge 0,5 à 1,0
      - cubique : 0,80 → 51,2 % de l'énergie
+   * - ``cout_annuel(prix)``
+     - prix du kWh en €, hors abonnement
+     - proportionnel à l'énergie : voir :ref:`ventilateur_cout`
 
+Sources de ``FanPower``
+-----------------------
 
 * ASHRAE Handbook — HVAC Systems and Equipment, ch. 21 (Fans) : ``P = Q ΔP / η``
   et loi cubique en variation de vitesse ;
