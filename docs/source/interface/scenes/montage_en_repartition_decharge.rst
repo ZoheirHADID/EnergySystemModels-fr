@@ -19,7 +19,7 @@ Montage en repartition-decharge
 
 **Ouvrir.** Menu **File > Exemples > 3 - Hydraulique > Vanne 3 voies > Montage en repartition-decharge**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** La pompe primaire (9,64 m³/h sous 13,7 m de HMT) voit un débit presque constant ; la vanne le répartit entre l'utilisateur (6,4 m³/h) et la décharge (3,2 m³/h). Voir :doc:`../../004-hydraulic/valve_3_voies`.
+**Ce qu'on observe.** La pompe primaire (9,66 m³/h sous 13,6 m de HMT) voit un débit presque constant ; la vanne le répartit entre l'utilisateur (6,4 m³/h) et la décharge (3,2 m³/h). Voir :doc:`../../004-hydraulic/valve_3_voies`.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
@@ -32,25 +32,25 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Valeurs affichées
    * - Pompe primaire
      - Pompe
-     - P refoulement (bar) = 3.3095 ; Puissance à l'arbre (kW) = 0.533 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
+     - P refoulement (bar) = 3.3082 ; Puissance à l'arbre (kW) = 0.534 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
    * - Aller
      - Tuyau droit
-     - Vitesse (m/s) = 2.1313 ; Reynolds (-) = 206552 ; Perte de charge (Pa) = 12061.84
+     - Vitesse (m/s) = 2.1347 ; Reynolds (-) = 206883 ; Perte de charge (Pa) = 12099.50
    * - Circuit utilisateur
      - Tuyau droit
-     - Vitesse (m/s) = 1.4220 ; Reynolds (-) = 137811 ; Perte de charge (Pa) = 22023.78
+     - Vitesse (m/s) = 1.4242 ; Reynolds (-) = 138027 ; Perte de charge (Pa) = 22090.50
    * - Équilibrage circuit
      - Vanne TA
-     - Perte de charge (Pa) = 25257.43 ; Pression sortie (bar) = 2.1296 ; Kv (-) = 12.800
+     - Perte de charge (Pa) = 24796.75 ; Pression sortie (bar) = 2.1300 ; Kv (-) = 12.800
    * - Décharge (bypass)
      - Tuyau droit
-     - Vitesse (m/s) = 0.7093 ; Reynolds (-) = 68742 ; Perte de charge (Pa) = 728.69
+     - Vitesse (m/s) = 0.7105 ; Reynolds (-) = 68856 ; Perte de charge (Pa) = 730.99
    * - Équilibrage décharge
      - Vanne TA
-     - Perte de charge (Pa) = 26358.65 ; Pression sortie (bar) = 2.1236 ; Kv (-) = 6.250
+     - Perte de charge (Pa) = 25883.05 ; Pression sortie (bar) = 2.1239 ; Kv (-) = 6.250
    * - Retour
      - Tuyau droit
-     - Vitesse (m/s) = 2.1313 ; Reynolds (-) = 206552 ; Perte de charge (Pa) = 12061.84
+     - Vitesse (m/s) = 2.1347 ; Reynolds (-) = 206883 ; Perte de charge (Pa) = 12099.50
    * - Q circuit
      - Capteur
      - 6.4 m³/h

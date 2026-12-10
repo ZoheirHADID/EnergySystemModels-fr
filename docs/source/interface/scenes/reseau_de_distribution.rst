@@ -19,7 +19,7 @@ Reseau de distribution
 
 **Ouvrir.** Menu **File > Exemples > 3 - Hydraulique > Reseau de distribution**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** La pompe refoule à 7,50 bar pour 23,76 m³/h sous 26,8 m de HMT ; les seize capteurs relèvent pression et débit le long des singularités (coudes, rétrécissement, élargissement, tés, vanne d'équilibrage). C'est la scène qui rassemble le plus de modèles de :doc:`../../004-hydraulic/index`.
+**Ce qu'on observe.** La pompe refoule à 7,50 bar pour 23,75 m³/h sous 26,9 m de HMT ; les seize capteurs relèvent pression et débit le long des singularités (coudes, rétrécissement, élargissement, tés, vanne d'équilibrage). C'est la scène qui rassemble le plus de modèles de :doc:`../../004-hydraulic/index`.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

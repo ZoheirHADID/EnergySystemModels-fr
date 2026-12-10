@@ -19,7 +19,7 @@ Vannes 2 voies - debit variable
 
 **Ouvrir.** Menu **File > Exemples > 3 - Hydraulique > Regulation > Vannes 2 voies - debit variable**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** Trois terminaux à vanne 2 voies ouvertes différemment : 13,4, 4,2 et 1,5 m³/h. La pompe réseau fournit la somme : 19,21 m³/h sous 28,3 m de HMT. En fermant une vanne (double-clic, onglet *Configuration*), on voit le débit total baisser et la pression monter.
+**Ce qu'on observe.** Trois terminaux à vanne 2 voies ouvertes différemment : 13,5, 4,2 et 1,5 m³/h. La pompe réseau fournit la somme : 19,22 m³/h sous 28,3 m de HMT. En fermant une vanne (double-clic, onglet *Configuration*), on voit le débit total baisser et la pression monter.
 
 **Pourquoi le débit total chute.** Chaque vanne 2 voies est une résistance variable : en se fermant, elle diminue son Kv effectif, le débit de son terminal baisse, et comme rien ne le dérive ailleurs, le débit total de la pompe baisse aussi. La pompe remonte alors sur sa courbe : sa HMT augmente et les terminaux restés ouverts reçoivent un peu plus de pression, donc un peu plus de débit. C'est le principe du réseau à **débit variable**, celui qui permet de réduire la vitesse de la pompe quand la demande baisse.
 
@@ -38,10 +38,10 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Valeurs affichées
    * - Pompe réseau
      - Pompe
-     - P refoulement (bar) = 4.7714 ; Puissance à l'arbre (kW) = 2.068 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
+     - P refoulement (bar) = 4.7712 ; Puissance à l'arbre (kW) = 2.069 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
    * - Q terminal 1
      - Capteur
-     - 13.4 m³/h
+     - 13.5 m³/h
    * - Q terminal 2
      - Capteur
      - 4.2 m³/h

@@ -38,37 +38,37 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Valeurs affichées
    * - Aspiration DN80
      - Tuyau droit
-     - Vitesse (m/s) = 1.3553 ; Reynolds (-) = 108065 ; Perte de charge (Pa) = 1177.10
+     - Vitesse (m/s) = 1.3558 ; Reynolds (-) = 108105 ; Perte de charge (Pa) = 1177.90
    * - Collecteur aspiration
      - Té divergent
-     - Débit sortie straight (kg/s) = 3.4448
+     - Débit sortie straight (kg/s) = 3.4461
    * - Pompe P1
      - Pompe
-     - P refoulement (bar) = 4.9761 ; Puissance à l'arbre (kW) = 1.637 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
+     - P refoulement (bar) = 4.9760 ; Puissance à l'arbre (kW) = 1.637 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
    * - Pompe P2
      - Pompe
-     - P refoulement (bar) = 4.9744 ; Puissance à l'arbre (kW) = 1.614 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
+     - P refoulement (bar) = 4.9743 ; Puissance à l'arbre (kW) = 1.614 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
    * - Clapet P1
      - Clapet anti-retour
-     - Perte de charge (Pa) = 1079.58 ; Pression sortie (bar) = 4.9653
+     - Perte de charge (Pa) = 1080.36 ; Pression sortie (bar) = 4.9652
    * - Clapet P2
      - Clapet anti-retour
-     - Perte de charge (Pa) = 1024.50 ; Pression sortie (bar) = 4.9642
+     - Perte de charge (Pa) = 1025.24 ; Pression sortie (bar) = 4.9641
    * - Réseau DN80 - 60 m
      - Tuyau droit
-     - Vitesse (m/s) = 1.3553 ; Reynolds (-) = 108065 ; Perte de charge (Pa) = 14125.17
+     - Vitesse (m/s) = 1.3558 ; Reynolds (-) = 108105 ; Perte de charge (Pa) = 14134.84
    * - Coude
      - Coude courbe
-     - Perte de charge (Pa) = 240.42 ; Pression sortie (bar) = 4.8169
+     - Perte de charge (Pa) = 240.58 ; Pression sortie (bar) = 4.8166
    * - Coude
      - Coude courbe
-     - Perte de charge (Pa) = 240.42 ; Pression sortie (bar) = 4.8145
+     - Perte de charge (Pa) = 240.58 ; Pression sortie (bar) = 4.8142
    * - Vanne d'équilibrage réseau
      - Vanne TA
-     - Perte de charge (Pa) = 267320.64 ; Pression sortie (bar) = 2.1413 ; Kv (-) = 15.000
+     - Perte de charge (Pa) = 267287.30 ; Pression sortie (bar) = 2.1413 ; Kv (-) = 15.000
    * - Retour DN80 - 60 m
      - Tuyau droit
-     - Vitesse (m/s) = 1.3553 ; Reynolds (-) = 108065 ; Perte de charge (Pa) = 14125.17
+     - Vitesse (m/s) = 1.3558 ; Reynolds (-) = 108105 ; Perte de charge (Pa) = 14134.84
    * - Q pompe P1
      - Capteur
      - 12.4 m³/h

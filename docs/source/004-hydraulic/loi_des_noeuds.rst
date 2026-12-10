@@ -38,7 +38,8 @@ joue le rôle du courant, la pression celui du potentiel (voir
 Deux scènes livrées pour éprouver la loi
 ----------------------------------------
 
-### Deux branches, deux coudes différents
+Deux branches, deux coudes différents
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 **Où la trouver.** **Fichier > Exemples > 3 - Hydraulique > Loi des noeuds >
 Coudes 90 - influence du rayon R-D sur le debit**.
@@ -78,7 +79,8 @@ différents n'est **pas** équilibré, même si les longueurs et les diamètres 
 identiques. L'écart est faible ici (8 %), mais il se cumule sur une installation
 réelle avec des dizaines de coudes et des diamètres différents.
 
-### Une pompe, deux branches, un point de fonctionnement
+Une pompe, deux branches, un point de fonctionnement
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 **Où la trouver.** **Loi des noeuds > Pompe - deux branches en pression**.
 Montage plus réaliste : une pompe à courbe alimente un nœud de distribution qui
@@ -92,7 +94,7 @@ sépare vers **deux branches DN40 de 150 m**, et les deux se rejoignent.
 
    Source (10)                    estimation 7,234 kg/s, 15 °C, 1,0 bar
    Pompe (260)                    courbe 3 points, pdis 3,4 bar
-                                  pref = 3.6019 bar  q = 2.273 m³/h
+                                  pref = 3.6019 bar  P arbre = 2.273 kW
                                   hmt = 26.56 m     eta = 0.764
                                   flowop = 24,036 m³/h (point réseau)
    Distribution (590)             DN40, Q = Q₁ + Q₂

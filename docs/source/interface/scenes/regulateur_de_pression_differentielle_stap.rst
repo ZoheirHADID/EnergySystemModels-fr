@@ -19,7 +19,7 @@ Regulateur de pression differentielle (STAP)
 
 **Ouvrir.** Menu **File > Exemples > 3 - Hydraulique > Regulation > Regulateur de pression differentielle (STAP)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** La pompe réseau débite 28,49 m³/h sous 24,0 m de HMT ; le régulateur de pression différentielle tient la pression de sa branche quelle que soit la demande des autres : étage 1 2,8 m³/h, étage 2 2,0 m³/h. Modèle : :doc:`../../004-hydraulic/regulateur_dp`.
+**Ce qu'on observe.** La pompe réseau débite 28,50 m³/h sous 24,0 m de HMT ; le régulateur de pression différentielle tient la pression de sa branche quelle que soit la demande des autres : étage 1 2,8 m³/h, étage 2 2,0 m³/h. Modèle : :doc:`../../004-hydraulic/regulateur_dp`.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
@@ -32,43 +32,43 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Valeurs affichées
    * - Pompe réseau
      - Pompe
-     - P refoulement (bar) = 4.3458 ; Puissance à l'arbre (kW) = 2.619 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
+     - P refoulement (bar) = 4.3455 ; Puissance à l'arbre (kW) = 2.620 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
    * - Départ colonnes
      - Té divergent
-     - Débit sortie straight (kg/s) = 6.5701
+     - Débit sortie straight (kg/s) = 6.5712
    * - Aller colonne
      - Tuyau droit
-     - Vitesse (m/s) = 0.6788 ; Reynolds (-) = 33827 ; Perte de charge (Pa) = 2337.46
+     - Vitesse (m/s) = 0.6790 ; Reynolds (-) = 33837 ; Perte de charge (Pa) = 2338.74
    * - STAP colonne
      - Régulateur de Δp
-     - Perte de charge absorbée (Pa) = 189729.17 ; Pression sortie (bar) = 2.3949 ; Régime = régule (consigne tenue)
+     - Perte de charge absorbée (Pa) = 189690.95 ; Pression sortie (bar) = 2.3950 ; Régime = régule (consigne tenue)
    * - Étage 1 / étage 2
      - Té divergent
-     - Débit sortie straight (kg/s) = 0.5528
+     - Débit sortie straight (kg/s) = 0.5530
    * - Étage 1
      - Tuyau droit
-     - Vitesse (m/s) = 0.9686 ; Reynolds (-) = 30892 ; Perte de charge (Pa) = 5935.62
+     - Vitesse (m/s) = 0.9688 ; Reynolds (-) = 30900 ; Perte de charge (Pa) = 5938.74
    * - Équilibrage étage 1
      - Vanne TA
-     - Perte de charge (Pa) = 13025.83 ; Pression sortie (bar) = 2.1983 ; Kv (-) = 7.770
+     - Perte de charge (Pa) = 13022.12 ; Pression sortie (bar) = 2.1984 ; Kv (-) = 7.770
    * - Étage 2
      - Tuyau droit
-     - Vitesse (m/s) = 0.6886 ; Reynolds (-) = 21962 ; Perte de charge (Pa) = 5278.99
+     - Vitesse (m/s) = 0.6888 ; Reynolds (-) = 21969 ; Perte de charge (Pa) = 5282.06
    * - Équilibrage étage 2
      - Vanne TA
-     - Perte de charge (Pa) = 14587.25 ; Pression sortie (bar) = 2.1962 ; Kv (-) = 5.220
+     - Perte de charge (Pa) = 14584.11 ; Pression sortie (bar) = 2.1963 ; Kv (-) = 5.220
    * - Retour colonne
      - Tuyau droit
-     - Vitesse (m/s) = 0.6788 ; Reynolds (-) = 33827 ; Perte de charge (Pa) = 2337.46
+     - Vitesse (m/s) = 0.6790 ; Reynolds (-) = 33837 ; Perte de charge (Pa) = 2338.74
    * - Autre circuit
      - Tuyau droit
-     - Vitesse (m/s) = 3.3520 ; Reynolds (-) = 167045 ; Perte de charge (Pa) = 94779.42
+     - Vitesse (m/s) = 3.3525 ; Reynolds (-) = 167072 ; Perte de charge (Pa) = 94808.87
    * - Équilibrage autre circuit
      - Vanne TA
-     - Perte de charge (Pa) = 121448.58 ; Pression sortie (bar) = 2.1846 ; Kv (-) = 21.500
+     - Perte de charge (Pa) = 121384.32 ; Pression sortie (bar) = 2.1846 ; Kv (-) = 21.500
    * - Retour
      - Tuyau droit
-     - Vitesse (m/s) = 2.3851 ; Reynolds (-) = 154516 ; Perte de charge (Pa) = 17797.48
+     - Vitesse (m/s) = 2.3855 ; Reynolds (-) = 154545 ; Perte de charge (Pa) = 17803.74
    * - Q étage 1
      - Capteur
      - 2.8 m³/h

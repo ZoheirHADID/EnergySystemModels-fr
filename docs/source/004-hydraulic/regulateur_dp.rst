@@ -304,25 +304,25 @@ capteurs de débit.
    mauvais nœud ne provoque aucune erreur — le régulateur tient alors un ΔP juste,
    mais pas celui qu'on voulait.
 
-**Paramètres et valeurs de la scène livrée** (relevé d'interface du 06/12/2026,
+**Paramètres et valeurs de la scène livrée** (relevé d'interface du 10/12/2026,
 exécution hors IHM : ``fileLoad`` puis ``simulate()``, nœud par nœud) :
 
 .. code-block:: text
 
-   État du réseau : converged, résidu max 9.1e-16 < tolérance 1e-08 (33 évaluations)
+   État du réseau : converged, résidu max 1.3e-15 < tolérance 1e-08 (33 évaluations)
 
    Bâche (10)                 p_eff = 2.000 bar
-   Pompe (260)                pref = 4.3458 bar   q = 2.619 m³/h
-                              hmt  = 23.96 m      eta = 0.709
-   Aller colonne (530)        v = 0.6788 m/s  re = 33827  dp = 2337.46 Pa
-   STAP colonne (945)         dp = 189729.17 Pa   pout = 2.3949 bar
+   Pompe (260)                pref = 4.3455 bar   P arbre = 2.620 kW
+                              hmt  = 23.96 m      eta = 0.709  flowop = 28.497 m³/h
+   Aller colonne (530)        v = 0.6790 m/s  re = 33837  dp = 2338.74 Pa
+   STAP colonne (945)         dp = 189690.95 Pa   pout = 2.3950 bar
                               mode = régule (consigne tenue)
-   Étage 1 (530)              v = 0.9686 m/s  re = 30892  dp = 5935.62 Pa
-   Équilibrage étage 1 (520)  dp = 13025.83 Pa  kv = 7.770  q = 2.804 m³/h
-   Étage 2 (530)              v = 0.6886 m/s  re = 21962  dp = 5278.99 Pa
-   Équilibrage étage 2 (520)  dp = 14587.25 Pa  kv = 5.220  q = 1.994 m³/h
-   Autre circuit (530)        v = 3.3520 m/s  re = 167045 dp = 94779.42 Pa
-   Équilibrage autre (520)    dp = 121448.58 Pa kv = 21.500 q = 23.694 m³/h
+   Étage 1 (530)              v = 0.9688 m/s  re = 30900  dp = 5938.74 Pa
+   Équilibrage étage 1 (520)  dp = 13022.12 Pa  kv = 7.770  q = 2.805 m³/h
+   Étage 2 (530)              v = 0.6888 m/s  re = 21969  dp = 5282.06 Pa
+   Équilibrage étage 2 (520)  dp = 14584.11 Pa  kv = 5.220  q = 1.994 m³/h
+   Autre circuit (530)        v = 3.3525 m/s  re = 167072 dp = 94808.87 Pa
+   Équilibrage autre (520)    dp = 121384.32 Pa kv = 21.500 q = 23.698 m³/h
    Capteur Q étage 1          display = 2.8 m³/h
    Capteur Q étage 2          display = 2.0 m³/h
 
@@ -333,8 +333,8 @@ tout l'écart de pression du réseau. Les deux étages reçoivent **2,8** et
 **2,0 m³/h**, et leurs vannes TA (7,77 et 5,22 de Kv) ne sont là que pour égaliser
 les deux — elles ne participent pas à la régulation.
 
-Le **circuit non régulé**, lui, prend **23,7 m³/h**, soit **89 %** du débit total
-de la pompe (26,6 m³/h). C'est ce qui rend le cas intéressant : sans STAP, une
+Le **circuit non régulé**, lui, prend **23,7 m³/h**, soit **83 %** du débit total
+de la pompe (28,5 m³/h). C'est ce qui rend le cas intéressant : sans STAP, une
 variation de ce circuit déplacerait toute la pression disponible sur les colonnes.
 Le STAP la découple — c'est exactement ce qu'on lui demande, et la scène le
 montre en une seule exécution.

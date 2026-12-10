@@ -41,13 +41,13 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Vitesse (m/s) = 2.8293 ; Reynolds (-) = 90230 ; Perte de charge (Pa) = 119601.77
    * - Bâche de stockage
      - Bâche (niveau variable)
-     - Débit net entrant (m³/h) = 6.2222 ; Pression au fond (bar) = 1.25798
+     - Débit net entrant (m³/h) = 6.2213 ; Pression au fond (bar) = 1.25798
    * - Départ usage
      - Tuyau droit
-     - Vitesse (m/s) = 0.2786 ; Reynolds (-) = 13883 ; Perte de charge (Pa) = 233.72
+     - Vitesse (m/s) = 0.2787 ; Reynolds (-) = 13889 ; Perte de charge (Pa) = 233.91
    * - Usage (Kv 4)
      - Vanne générique (Kv)
-     - Perte de charge (Pa) = 24238.95 ; Pression sortie (bar) = 1.0132
+     - Perte de charge (Pa) = 24238.76 ; Pression sortie (bar) = 1.0132
    * - Q remplissage
      - Capteur
      - 8.2 m³/h

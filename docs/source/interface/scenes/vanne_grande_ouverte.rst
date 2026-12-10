@@ -32,28 +32,28 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Valeurs affichées
    * - Aller primaire
      - Tuyau droit
-     - Vitesse (m/s) = 1.6037 ; Reynolds (-) = 155419 ; Perte de charge (Pa) = 3473.11
+     - Vitesse (m/s) = 1.6068 ; Reynolds (-) = 155715 ; Perte de charge (Pa) = 3485.92
    * - Pompe secondaire
      - Pompe
-     - P refoulement (bar) = 4.0895 ; Puissance à l'arbre (kW) = 0.471 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
+     - P refoulement (bar) = 4.0871 ; Puissance à l'arbre (kW) = 0.471 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
    * - Émetteurs (aller)
      - Tuyau droit
-     - Vitesse (m/s) = 1.6037 ; Reynolds (-) = 155419 ; Perte de charge (Pa) = 41677.38
+     - Vitesse (m/s) = 1.6068 ; Reynolds (-) = 155715 ; Perte de charge (Pa) = 41831.03
    * - Équilibrage émetteurs
      - Vanne TA
-     - Perte de charge (Pa) = 32125.60 ; Pression sortie (bar) = 3.3515 ; Kv (-) = 12.800
+     - Perte de charge (Pa) = 31562.16 ; Pression sortie (bar) = 3.3532 ; Kv (-) = 12.800
    * - Émetteurs (retour)
      - Tuyau droit
-     - Vitesse (m/s) = 1.6037 ; Reynolds (-) = 155419 ; Perte de charge (Pa) = 41677.38
+     - Vitesse (m/s) = 1.6068 ; Reynolds (-) = 155715 ; Perte de charge (Pa) = 41831.03
    * - Té de retour
      - Té divergent
-     - Débit sortie straight (kg/s) = 1.9706
+     - Débit sortie straight (kg/s) = 1.9744
    * - Bypass de mélange
      - Tuyau droit
      - Vitesse (m/s) = 0.0000 ; Reynolds (-) = 0 ; Perte de charge (Pa) = 0.00
    * - Retour primaire
      - Tuyau droit
-     - Vitesse (m/s) = 1.6037 ; Reynolds (-) = 155419 ; Perte de charge (Pa) = 3473.11
+     - Vitesse (m/s) = 1.6068 ; Reynolds (-) = 155715 ; Perte de charge (Pa) = 3485.92
    * - Q primaire (voie directe)
      - Capteur
      - 7.3 m³/h

@@ -64,20 +64,20 @@ Sortie réelle :
    Q (m³/h)             1.802
    Kv_eff (m³/h)          4.0
    Ouverture (%)        100.0
-   ΔP (Pa)            20306.1
+   ΔP (Pa)            20296.2
    P_in (Pa)        1000000.0
-   P_out (Pa)        979694.0
+   P_out (Pa)        979704.0
    F_kgs                  0.5
 
-Lecture : 1,802 m³/h dans un Kv de 4 donnent (1,802 / 4)² = 0,203 bar, soit
-20 306 Pa. C'est la définition même du Kv, appliquée telle quelle.
+Lecture : 1,802 m³/h dans un Kv de 4 donnent (1,802 / 4)² = 0,203 bar. Le modèle
+multiplie par la densité relative de l'eau à 20 °C (0,9991) : 20 296 Pa.
 
 .. figure:: ../images/004_generalvalve_courbe.svg
    :alt: Perte de charge de la vanne générique en fonction du débit
    :align: center
    :width: 80%
 
-   Tracée par la méthode ``Plot()`` du modèle : la parabole ΔP = (Q/Kv)²·10⁵ et
+   Tracée par la méthode ``Plot()`` du modèle : la parabole ΔP = (Q/Kv)²·(ρ₁/ρ₀)·10⁵ et
    le point de fonctionnement de l'exemple.
 
 Ce qu'on personnalise
@@ -122,8 +122,9 @@ Ce qu'on personnalise
      - —
      - Fisher CVH p. 113
    * - ``densite_relative``
-     - ``False`` (défaut) ; ``True`` multiplie ΔP par ρ₁/ρ₀ (ρ₀ = 999,10 kg/m³)
-     - ``True`` hors eau froide
+     - ``True`` (défaut) multiplie ΔP par ρ₁/ρ₀ (ρ₀ = 999,10 kg/m³, eau à 15 °C) ;
+       ``False`` redonne l'ancien calcul. Au nœud : « Densité relative ρ/ρ0 dans ΔP »
+     - garder ``True``
      - ISA-75.01.01 éq. 1
 
 Variante exécutée : le Kvs, puis l'ouverture.
@@ -152,12 +153,12 @@ Sortie réelle :
 .. code-block:: text
 
     Kvs  ouverture   Kv_eff    dP (Pa)
-    4.0     100 %    4.000       20306
-    6.3     100 %    6.300        8186
-   10.0     100 %   10.000        3249
-   10.0      75 %    4.169       18697
-   10.0      50 %    1.738      107591
-   10.0      25 %    0.724      619144
+    4.0     100 %    4.000       20296
+    6.3     100 %    6.300        8182
+   10.0     100 %   10.000        3247
+   10.0      75 %    4.169       18687
+   10.0      50 %    1.738      107539
+   10.0      25 %    0.724      618844
 
 Ce que ça dit : passer de Kvs 4 à Kvs 10 divise la perte par 6,25, le carré du
 rapport. Et la loi d'ouverture est très raide : à mi-course, la vanne ne passe
@@ -212,8 +213,8 @@ Sortie réelle :
 
 .. code-block:: text
 
-   refusé : GeneralValve : pression de sortie non physique (-769298 Pa)
-            dP = 1769298 Pa pour 1000000 Pa en amont
+   refusé : GeneralValve : pression de sortie non physique (-768441 Pa)
+            dP = 1768441 Pa pour 1000000 Pa en amont
    avec F_L : choked = True | état : cavitation | dp_max = 808187 Pa | dP retenu = 808187 Pa
    refusé : zeta_model inconnu : 'autre' (attendu 'legacy' ou 'iec')
 
@@ -252,9 +253,9 @@ Sortie réelle :
 .. code-block:: text
 
    24 attributs publiables
-     Q_m3_h        = 1.803
+     Q_m3_h        = 1.802
      Kv_effective  = 0.7244
-     delta_P       = 6.193e+05
+     delta_P       = 6.188e+05
      ouverture     = 0.25
      Kvs           = 10
 
@@ -267,10 +268,10 @@ trois.
 Limites connues
 ---------------
 
-* **Par défaut, la densité du fluide n'entre pas dans ΔP.** Le code applique
-  ΔP = (Q/Kv)²·10⁵ avec Q en m³/h. Régler ``densite_relative = True`` pour
-  appliquer ρ₁/ρ₀ de la définition du Kv : sans elle, +2,8 % sur l'eau à 80 °C,
-  **−4,4 %** sur un MEG à 30 %.
+* **Résultats d'avant le 09/12/2026.** La bibliothèque omettait ρ₁/ρ₀ : ΔP trop
+  haut de 2,8 % sur l'eau à 80 °C, trop bas de 4,4 % sur un MEG à 30 %. Pour
+  retrouver une ancienne étude, réglez ``densite_relative = False`` (au nœud :
+  « Non (historique) »).
 * **La loi d'ouverture n'a pas de source.** Le code le déclare lui-même : les
   constantes de la courbe exponentielle (3,5 et le plancher 0,001) ne viennent
   d'aucune référence identifiée. Pour un calcul d'autorité de vanne, fournissez
@@ -307,7 +308,7 @@ maximal admissible (exemple 2) qu'elle calcule.
 
    # ANSI/ISA-75.01.01-2002, exemples 1 (p. 55-56) et 2 (p. 57-58) :
    # eau à 363 K, rho1 = 965,4 kg/m3, 360 m3/h, P1 = 680 kPa abs
-   def vanne(kv, fl, densite_relative=False):
+   def vanne(kv, fl, densite_relative=True):
        src = Source.Object()
        src.fluid = "water"
        src.Pi_bar = 6.80
@@ -320,15 +321,15 @@ maximal admissible (exemple 2) qu'elle calcule.
        v.ouverture = 1.0
        v.D_mm = 100
        v.F_L, v.p_v, v.p_c = fl, 70.1e3, 22120e3
-       v.densite_relative = densite_relative   # True : dP x rho1/rho0 (ISA éq. 1)
+       v.densite_relative = densite_relative   # True (défaut) : dP x rho1/rho0 (ISA éq. 1)
        v.calculate()
        return v
 
    v1 = vanne(165.0, 0.90)
    print(f"Exemple 1 : Q = {v1.Q_m3_h:.1f} m3/h, rho = {v1.rho:.1f} kg/m3, "
          f"dP = {v1.delta_P / 1e3:.1f} kPa (publié 460), bloqué : {v1.choked}")
-   v1d = vanne(165.0, 0.90, densite_relative=True)
-   print(f"Exemple 1, densite_relative=True : dP = {v1d.delta_P / 1e3:.1f} kPa (publié 460)")
+   v1d = vanne(165.0, 0.90, densite_relative=False)
+   print(f"Exemple 1, densite_relative=False : dP = {v1d.delta_P / 1e3:.1f} kPa (publié 460)")
    v2 = vanne(238.0, 0.60)
    print(f"Exemple 2 : dp_max = {v2.dp_max / 1e3:.1f} kPa (publié 221), bloqué : {v2.choked}, "
          f"{v2.cavitation_state}, q_max = {v2.q_max:.1f} m3/h (publié 360)")
@@ -337,8 +338,8 @@ Sortie réelle :
 
 .. code-block:: text
 
-   Exemple 1 : Q = 359.9 m3/h, rho = 965.7 kg/m3, dP = 475.8 kPa (publié 460), bloqué : False
-   Exemple 1, densite_relative=True : dP = 459.8 kPa (publié 460)
+   Exemple 1 : Q = 359.9 m3/h, rho = 965.7 kg/m3, dP = 459.8 kPa (publié 460), bloqué : False
+   Exemple 1, densite_relative=False : dP = 475.8 kPa (publié 460)
    Exemple 2 : dp_max = 221.0 kPa (publié 221), bloqué : True, cavitation, q_max = 360.0 m3/h (publié 360)
 
 .. list-table:: Publié contre modèle
@@ -349,14 +350,14 @@ Sortie réelle :
      - Publié
      - Modèle
      - Écart
-   * - ΔP à 360 m³/h, Kv 165 (ex. 1, kPa), défaut
-     - 460
-     - 475,8
-     - +3,4 %
-   * - Idem, ``densite_relative = True``
+   * - ΔP à 360 m³/h, Kv 165 (ex. 1, kPa)
      - 460
      - **459,8**
      - **−0,04 %**
+   * - Idem, ``densite_relative = False`` (ancien calcul)
+     - 460
+     - 475,8
+     - +3,4 %
    * - ΔP max. avant blocage, F_L 0,60 (ex. 2, kPa)
      - 221
      - **221,0**
@@ -366,15 +367,13 @@ Sortie réelle :
      - **360,0**
      - **0,0 %**
 
-**Ce que les chiffres disent.** Le dimensionnement en écoulement bloqué
-(``F_L``, ``p_v``, ``p_c``) est **exact**. La perte de charge ordinaire l'est
-avec ``densite_relative = True`` (bibliothèque 27a29a53) : ΔP = (Q/Kv)²·ρ₁/ρ₀,
-ρ₀ = 999,10 kg/m³ (eau à 15 °C, ISA éq. 1). Le défaut omet ρ₁/ρ₀ : +3,4 % ici,
-+0,08 % sur l'eau à 20 °C, +2,8 % à 80 °C, −4,4 % sur un MEG à 30 %. Il est
-conservé au bit près pour les scènes enregistrées.
+**Ce que les chiffres disent.** La perte de charge, le seuil de blocage et le débit
+bloqué retrouvent la norme avec les réglages par défaut : ΔP = (Q/Kv)²·ρ₁/ρ₀,
+ρ₀ = 999,10 kg/m³ (eau à 15 °C). Sans ρ₁/ρ₀, l'ancien calcul s'en écarte de +3,4 %
+à 90 °C.
 
-**Conclusion.** Validé avec ``densite_relative = True``. Le régler pour tout
-calcul sur eau chaude ou glycolée.
+**Conclusion.** Validé sans réglage particulier, pour un liquide en écoulement
+turbulent.
 
 Pour aller plus loin
 --------------------
@@ -385,6 +384,7 @@ Pour aller plus loin
   réseau.
 * Sources citées par le code : IEC 60534-2-1 (dimensionnement des vannes de
   réglage) ; Fisher/Emerson, *Control Valve Handbook*, 2001, ch. 5 (Kv = 0,865 Cv,
+  cavitation) ; Crane TP-410, éd. 2009, exemples 7-27 et 7-28.
 
 .. _vanne_generique_scene:
 
@@ -441,52 +441,48 @@ La scène compte **vingt-quatre nœuds**, dont trois vannes 933 et trois TA 520.
    ``GeneralValve.Object`` du Python, elle, attend bien une **fraction**
    (``V.ouverture = 0.5``). C'est la source d'erreur la plus fréquente sur ce nœud.
 
-**Paramètres et valeurs de la scène livrée** (relevé d'interface du 06/12/2026,
+**Paramètres et valeurs de la scène livrée** (relevé d'interface du 10/12/2026,
 exécution hors IHM : ``fileLoad`` puis ``simulate()``, nœud par nœud) :
 
 .. code-block:: text
 
-   État : converged, résidu max 6.7e-15 < tolérance 1e-08 (30 évaluations)
+   État : converged, résidu max 2.6e-15 < tolérance 1e-08 (30 évaluations)
 
    Bâche (10)               p_eff = 2.000 bar
-   Pompe (260)              pref = 4.7714 bar  q = 2.068 m³/h
-                            hmt  = 28.31 m     eta = 0.715   flowop = 19.212 m³/h
-   Départ DN65 (530)        v = 1.6083 m/s  re = 104191  dp = 12615.14 Pa
+   Pompe (260)              pref = 4.7712 bar  P arbre = 2.069 kW
+                            hmt  = 28.31 m     eta = 0.715   flowop = 19.217 m³/h
+   Départ DN65 (530)        v = 1.6087 m/s  re = 104220  dp = 12621.69 Pa
 
-   V2V terminal 1 (100 %)   dp =  70632.99 Pa  pout = 3.2609 bar
-   TA terminal 1            dp = 110364.05 Pa  kv = 12.800  q = 13.447 m³/h
-   Capteur Q terminal 1     display = 13.4 m³/h
+   V2V terminal 1 (100 %)   dp =  70607.11 Pa  pout = 3.2606 bar
+   TA terminal 1            dp = 110323.61 Pa  kv = 12.800  q = 13.450 m³/h
+   Capteur Q terminal 1     display = 13.5 m³/h
 
-   V2V terminal 2 (50 %)    dp = 231482.16 Pa  pout = 2.2435 bar
-   TA terminal 2            dp =  10922.12 Pa  kv = 12.800  q =  4.230 m³/h
+   V2V terminal 2 (50 %)    dp = 231444.92 Pa  pout = 2.2435 bar
+   TA terminal 2            dp =  10920.36 Pa  kv = 12.800  q =  4.232 m³/h
    Capteur Q terminal 2     display = 4.2 m³/h
 
-   V2V terminal 3 (20 %)    dp = 248878.86 Pa  pout = 2.1336 bar
-   TA terminal 3            dp =   1438.00 Pa  kv = 12.800  q =  1.535 m³/h
+   V2V terminal 3 (20 %)    dp = 248844.97 Pa  pout = 2.1337 bar
+   TA terminal 3            dp =   1437.80 Pa  kv = 12.800  q =  1.535 m³/h
    Capteur Q terminal 3     display = 1.5 m³/h
 
-**Ce que ces chiffres disent — et pourquoi ce montage est un piège.** Les trois
-vannes ont **le même Kvs** (16) et les trois TA sont **au même réglage**
-(3 tours, Kv 12,8). Pourtant les débits sont **13,4 / 4,2 / 1,5 m³/h** : un rapport
-de **9 pour 1** entre le terminal ouvert et le presque fermé. La cause est dans la
-colonne ``dp`` des vannes : **70,6 kPa** au terminal 1, **248,9 kPa** au terminal 3.
-Comme le débit varie en :math:`\\sqrt{\\Delta P}`, c'est la perte de charge qui
-crée l'inégalité.
+**Ce que ces chiffres disent.** Les trois vannes ont le même Kvs (16) et les trois TA
+le même réglage (Kv 12,8). Les débits valent pourtant 13,5, 4,2 et 1,5 m³/h : c'est
+l'**ouverture** qui les fixe. Le Kv effectif tombe de 16 à 2,8 à mi-course, puis à
+0,97 à 20 %.
 
-Et c'est là que le réglage des TA compte : avec **le même nombre de tours**, la TA
-du terminal 3 ne perd que **1,4 kPa** (elle est en série avec une vanne très
-fermée, donc peu de débit), alors que celle du terminal 1 perd **110,4 kPa**. Un
-équilibrage correctif devrait **fermer** la TA du terminal 1 et **ouvrir** les
-autres — la scène livrée montre justement l'état **avant** équilibrage, ce qui est
-son intérêt pédagogique.
+Une vanne qui se ferme prend presque toute la pression disponible : 70,6 kPa au
+terminal 1, **248,8 kPa** au terminal 3. La TA, elle, ne perd plus que 1,4 kPa au
+terminal 3, contre 110,3 au terminal 1. À charge partielle, une vanne d'équilibrage
+fixe ne protège donc plus la vanne de régulation ; un régulateur de pression
+différentielle le fait (:doc:`regulateur_dp`).
+
+Ces débits ne disent rien de l'équilibrage : il se règle toutes vannes ouvertes.
 
 .. admonition:: Ce que cette section ne prétend pas
    :class: note
 
    La scène **n'est pas** la validation : elle montre trois vannes dans un réseau.
    La validation porte sur le Kv d'une vanne seule (encadré ci-dessous).
-
-  cavitation) ; Crane TP-410, éd. 2009, exemples 7-27 et 7-28.
 
 .. admonition:: Validation : exemples 1 et 2 de l'ANSI/ISA-75.01.01-2002, relus
    :class: validation
@@ -501,14 +497,14 @@ son intérêt pédagogique.
         - Publié
         - Modèle
         - Écart
-      * - ΔP non bloqué, Kv 165 (kPa), défaut
-        - 460
-        - 475,8
-        - +3,4 %
-      * - Idem, ``densite_relative = True``
+      * - ΔP non bloqué, Kv 165 (kPa)
         - 460
         - 459,8
         - −0,04 %
+      * - Idem, ``densite_relative = False`` (ancien calcul)
+        - 460
+        - 475,8
+        - +3,4 %
       * - ΔP max. avant blocage (kPa)
         - 221
         - 221,0
@@ -518,5 +514,6 @@ son intérêt pédagogique.
         - 360,0
         - 0,0 %
 
-   **Conclusion.** Validé avec ``densite_relative = True`` ; le défaut omet ρ₁/ρ₀
-   (+3,4 % ici) (détail : :ref:`validation_vanne_generique_isa`).
+   **Conclusion.** Validé avec les réglages par défaut, en liquide turbulent
+   (détail : :ref:`validation_vanne_generique_isa`). La loi d'ouverture, elle, n'a pas
+   de source.

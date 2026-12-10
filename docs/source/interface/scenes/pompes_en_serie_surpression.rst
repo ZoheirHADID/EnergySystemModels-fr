@@ -32,31 +32,31 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Valeurs affichées
    * - Aspiration
      - Tuyau droit
-     - Vitesse (m/s) = 1.3871 ; Reynolds (-) = 89862 ; Perte de charge (Pa) = 1590.35
+     - Vitesse (m/s) = 1.3873 ; Reynolds (-) = 89876 ; Perte de charge (Pa) = 1590.79
    * - Pompe 1 (gavage)
      - Pompe
-     - P refoulement (bar) = 4.8492 ; Puissance à l'arbre (kW) = 1.909 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
+     - P refoulement (bar) = 4.8491 ; Puissance à l'arbre (kW) = 1.909 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
    * - Liaison
      - Tuyau droit
-     - Vitesse (m/s) = 1.3871 ; Reynolds (-) = 89862 ; Perte de charge (Pa) = 954.21
+     - Vitesse (m/s) = 1.3873 ; Reynolds (-) = 89876 ; Perte de charge (Pa) = 954.47
    * - Pompe 2 (surpression)
      - Pompe
-     - P refoulement (bar) = 7.7048 ; Puissance à l'arbre (kW) = 1.909 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
+     - P refoulement (bar) = 7.7047 ; Puissance à l'arbre (kW) = 1.909 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
    * - Réseau DN50 - 150 m
      - Tuyau droit
-     - Vitesse (m/s) = 2.3442 ; Reynolds (-) = 116821 ; Perte de charge (Pa) = 178896.71
+     - Vitesse (m/s) = 2.3445 ; Reynolds (-) = 116838 ; Perte de charge (Pa) = 178946.96
    * - Coude
      - Coude courbe
-     - Perte de charge (Pa) = 710.05 ; Pression sortie (bar) = 5.9088
+     - Perte de charge (Pa) = 710.24 ; Pression sortie (bar) = 5.9081
    * - Coude
      - Coude courbe
-     - Perte de charge (Pa) = 710.05 ; Pression sortie (bar) = 5.9017
+     - Perte de charge (Pa) = 710.24 ; Pression sortie (bar) = 5.9010
    * - Vanne d'équilibrage
      - Vanne TA
-     - Perte de charge (Pa) = 211269.31 ; Pression sortie (bar) = 3.7890 ; Kv (-) = 11.400
+     - Perte de charge (Pa) = 211151.58 ; Pression sortie (bar) = 3.7895 ; Kv (-) = 11.400
    * - Retour DN50 - 150 m
      - Tuyau droit
-     - Vitesse (m/s) = 2.3442 ; Reynolds (-) = 116821 ; Perte de charge (Pa) = 178896.71
+     - Vitesse (m/s) = 2.3445 ; Reynolds (-) = 116838 ; Perte de charge (Pa) = 178946.96
    * - Q réseau
      - Capteur
      - 16.6 m³/h

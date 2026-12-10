@@ -51,7 +51,7 @@ Utilisation
    Le **Puits (Sink)** impose sa pression de sortie (2.0 bar = 200000 Pa) à la vanne. 
    La pression d'entrée de la vanne est donc **recalculée automatiquement** en fonction de la perte de charge :
    
-   P_entrée = P_sortie + ΔP = 200000 Pa + 52131.53 Pa = 252131.53 Pa
+   P_entrée = P_sortie + ΔP = 200000 Pa + 52028.98 Pa = 252028.98 Pa
 
 Résultats ::
 
@@ -60,8 +60,8 @@ Résultats ::
   Nombre de tours                    3.8
   Diamètre nominal (DN)       STAF-DN100
   Kv                                55.4
-  Pression d'entrée (Pa)   252131.527845
-  Perte de charge (Pa)      52131.527845
+  Pression d'entrée (Pa)   252028.977758
+  Perte de charge (Pa)      52028.977758
   Pression de sortie (Pa)       200000.0
 
 **Courbe de réseau de la vanne :**
@@ -92,15 +92,16 @@ Paramètres à personnaliser
      - Kv lu dans la table, interpolé linéairement entre deux positions.
    * - Débit et fluide (``Source``)
      - débit nominal du circuit
-     - ``delta_P = (Q / Kv)² × 10⁵`` : la perte croît comme le carré du
-       débit.
+     - ``delta_P = (Q / Kv)² × ρ₁/ρ₀ × 10⁵`` : la perte croît comme le carré
+       du débit.
    * - Pression aval (``Sink.Po_bar``)
      - pression imposée par le réseau en sortie
      - La pression d'entrée de la vanne est recalculée (note ci-dessus).
    * - ``densite_relative``
-     - ``False`` (défaut) ou ``True``
-     - ``True`` multiplie ΔP par ρ₁/ρ₀ (ρ₀ = 999,10 kg/m³, ISA-75.01.01
-       éq. 1) : −2,7 % de ΔP sur l'eau à 80 °C. À régler hors eau froide.
+     - ``True`` (défaut) ou ``False``
+     - ``True`` multiplie ΔP par ρ₁/ρ₀ (ρ₀ = 999,10 kg/m³, ISA-75.01.01 éq. 1).
+       ``False`` redonne le calcul d'avant le 09/12/2026, trop haut de 2,8 % sur
+       l'eau à 80 °C. Au nœud : « Densité relative ρ/ρ0 dans ΔP ».
 
 Variante exécutée : diamètre d'une vanne d'équilibrage et finesse de réglage
 -----------------------------------------------------------------------------
@@ -242,7 +243,7 @@ Sortie réelle :
 .. code-block:: text
 
    4 attributs publiables
-     delta_P   = 52132
+     delta_P   = 52029
      nb_tours  = 3.8
      q         = 40
      rho       = 997.14
@@ -408,18 +409,19 @@ Où :
 
 .. math::
 
-  \Delta P = \left(\frac{Q}{K_v}\right)^2 \cdot 10^5
+  \Delta P = \left(\frac{Q}{K_v}\right)^2 \cdot \frac{\rho_1}{\rho_0} \cdot 10^5
 
 Où :
 
 - **ΔP** : Perte de charge (Pa)
 - **Q** : Débit volumique (m³/h)
 - **Kv** : Coefficient de débit pour l'ouverture donnée (m³/h)
+- **ρ₁/ρ₀** : masse volumique du fluide rapportée à celle de l'eau à 15 °C (999,10 kg/m³)
 - **10⁵** : Facteur de conversion (1 bar = 10⁵ Pa)
 
 **Exemple de calcul :**
 
-Pour Q = 70 m³/h et Kv = 81.4 m³/h :
+Pour Q = 70 m³/h d'eau à 15 °C (ρ₁/ρ₀ = 1) et Kv = 81.4 m³/h :
 
 .. math::
 
@@ -470,6 +472,8 @@ Les données Kv utilisées proviennent de la **documentation technique officiell
 **Documentation complémentaire :**
 
 - Site officiel : `https://www.imi-hydronic.com <https://www.imi-hydronic.com>`_
+- Logiciel : TA-Designer (dimensionnement de réseaux hydrauliques)
+- Formation : Équilibrage hydraulique et utilisation du TA-Scope
 
 .. _ta_valve_scene:
 
@@ -508,7 +512,7 @@ mais tout y est : le point de fonctionnement se déplace quand on tourne la vann
      - —
      - capteurs de lecture
 
-**Paramètres et valeurs de la scène livrée** (relevé du 06/12/2026, exécution
+**Paramètres et valeurs de la scène livrée** (relevé du 10/12/2026, exécution
 hors IHM) :
 
 .. code-block:: text
@@ -516,7 +520,7 @@ hors IHM) :
    État : converged, résidu max 0.0e+00 < tolérance 1e-08 (14 évaluations)
 
    Source (10)              t_eff = 15.000 °C   p_eff = 1.013 bar
-   Pompe (260)              pref = 3.9902 bar   q = 2.057 m³/h
+   Pompe (260)              pref = 3.9902 bar   P arbre = 2.057 kW
                             hmt  = 30.38 m      eta = 0.811
                             flowop = 20,175 m³/h (point de fonctionnement)
    Vanne TA (520)           dp = 39015.92 Pa    kv = 32.300
@@ -542,9 +546,6 @@ seul chemin, une seule inconnue — le solveur tombe dessus en 14 évaluations.
    le Kv (ISA-75.01.01) et l'interpolation en tours (catalogue TA), dans l'encadré
    ci-dessous.
 
-- Logiciel : TA-Designer (dimensionnement de réseaux hydrauliques)
-- Formation : Équilibrage hydraulique et utilisation du TA-Scope
-
 .. admonition:: Validation : ce qui est vérifié, et ce qui ne l'est pas
    :class: validation
 
@@ -552,8 +553,7 @@ seul chemin, une seule inconnue — le solveur tombe dessus en 14 évaluations.
    (STAD PN25, STAF), qui ne sont ni dans la bibliothèque de référence ni dans le
    dépôt — aucune valeur n'a pu être relue sur page. **La loi qui relie le Kv à la
    perte de charge**, elle, est confrontée à sa définition normalisée (section
-   suivante) : écart nul avec ``densite_relative = True``, +2,8 % à 80 °C par
-   défaut.
+   suivante) : écart nul avec le réglage par défaut.
 
    L'ancien encadré renvoyait à ``test/Reference/test_ansi_isa_examples.py`` :
    ce test rejoue l'exemple 3 de la norme, une vanne de régulation en **gaz**
@@ -578,58 +578,52 @@ où ρ₁ est la masse volumique du liquide à l'entrée et ρ₀ celle de l'eau
 une eau à 80 °C, plus légère, perd moins de pression qu'une eau froide au même
 débit-volume.
 
-**Le modèle**, par défaut, calcule ``delta_P = (q / Kv)² × 10⁵`` Pa : le rapport
-ρ₁/ρ₀ n'y est pas. Avec ``densite_relative = True`` (bibliothèque 27a29a53), il
-l'applique. Le cas de la page — **STAF-DN100 à 3,8 tours, 40 m³/h** — rejoué à quatre
-températures (ρ₀ = 999,10 kg/m³, CoolProp) :
+**Le modèle** applique cette équation depuis le 09/12/2026 (bibliothèque ba38ee06).
+Avant, il omettait ρ₁/ρ₀ ; ``densite_relative = False`` redonne cet ancien calcul.
+Le cas de la page, **STAF-DN100 à 3,8 tours, 40 m³/h**, rejoué à quatre
+températures :
 
 .. list-table:: STAF-DN100, 3,8 tours (Kv 55,4), 40 m³/h
    :header-rows: 1
-   :widths: 14 18 22 24 22
+   :widths: 12 18 20 20 30
 
    * - Eau
      - ρ₁ (kg/m³)
-     - ΔP modèle (Pa)
-     - ΔP éq. 1 (Pa)
-     - Écart du modèle
+     - Éq. 1 (Pa)
+     - Modèle (Pa)
+     - Ancien calcul (Pa)
    * - 7 °C
      - 1 000,00
-     - 52 131,5
+     - 52 178,5
      - 52 178,4
-     - **−0,09 %**
+     - 52 131,5 (−0,09 %)
    * - 25 °C
      - 997,14
-     - 52 131,5
+     - 52 029,1
      - 52 029,0
-     - **+0,20 %**
+     - 52 131,5 (+0,20 %)
    * - 50 °C
      - 988,12
-     - 52 131,5
+     - 51 558,7
      - 51 558,6
-     - **+1,11 %**
+     - 52 131,5 (+1,11 %)
    * - 80 °C
      - 971,88
-     - 52 131,5
+     - 50 711,2
      - 50 711,1
-     - **+2,80 %**
+     - 52 131,5 (+2,80 %)
 
 **Ce que les chiffres disent.**
 
-* Le modèle rend **la même perte de charge à toute température** : c'est la
-  signature de l'absence de ρ₁/ρ₀.
-* En **eau glacée** et jusqu'à 25 °C, l'écart reste sous **0,2 %** : sans effet
-  pratique sur un réglage.
-* Sur un **réseau de chauffage à 80 °C**, le modèle surestime la perte de charge
-  de **2,8 %**. Pour un débit visé, il demande donc un Kv un peu trop grand,
-  c'est-à-dire un réglage légèrement trop ouvert : 2,8 % de ΔP font √1,028,
-  soit **1,4 % de Kv** (0,8 sur 55,4), environ **0,02 tour** sur une STAF-DN100
-  vers 3,8 tours (38 de Kv par tour entre 3,5 et 4 tours) — sous la résolution
-  d'un réglage manuel.
+* La perte de charge baisse quand l'eau chauffe, comme le veut la norme.
+* **Anciennes études** : à 80 °C, l'ancien calcul demandait un Kv trop grand de
+  1,4 %, soit environ 0,02 tour sur cette vanne. C'est sous la précision d'un
+  réglage manuel : inutile de reprendre un équilibrage déjà fait.
 * **Contrôle de calcul** (pas une validation) : à 3,8 tours, le Kv lu, **55,4**,
   est bien l'interpolation linéaire entre les deux nœuds de la table (44 à
   3,5 tours, 63 à 4 tours).
 
-**L'option, exécutée.** Même cas, défaut contre ``densite_relative = True`` :
+**Le calcul exécuté**, ancien calcul puis modèle :
 
 .. code-block:: python
 
@@ -641,7 +635,7 @@ températures (ρ₀ = 999,10 kg/m³, CoolProp) :
    RHO0 = 999.10
    KV = 55.4   # Kv à 3,8 tours : interpolation de la table (44 à 3,5 t ; 63 à 4 t)
 
-   print(" eau    rho1     éq. 1 (Pa)   défaut (écart)        densite_relative (écart)")
+   print(" eau    rho1     éq. 1 (Pa)   ancien calcul (écart)  modèle (écart)")
    for T in (7, 25, 50, 80):
        dp = {}
        for opt in (False, True):
@@ -662,15 +656,14 @@ Sortie réelle :
 
 .. code-block:: text
 
-    eau    rho1     éq. 1 (Pa)   défaut (écart)        densite_relative (écart)
+    eau    rho1     éq. 1 (Pa)   ancien calcul (écart)  modèle (écart)
      7 °C  1000.00    52178.5     52131.5 (-0.09 %)     52178.4 (-0.00 %)
     25 °C   997.14    52029.1     52131.5 (+0.20 %)     52029.0 (-0.00 %)
     50 °C   988.12    51558.7     52131.5 (+1.11 %)     51558.6 (-0.00 %)
     80 °C   971.88    50711.2     52131.5 (+2.80 %)     50711.1 (-0.00 %)
 
-**Conclusion.** Avec ``densite_relative = True``, la loi ΔP–Kv suit l'éq. 1 de
-la norme à toute température (écart nul à l'arrondi). Le défaut s'en écarte de
-+2,8 % à 80 °C ; il est conservé pour les scènes enregistrées. Les **tables Kv**
+**Conclusion.** La loi ΔP–Kv suit l'éq. 1 de la norme à toute température, sans
+réglage particulier. Les **tables Kv**
 restent **non validées** tant que les fiches IMI ne sont pas dans la
 bibliothèque : les réglages en tours de cette page valent ce que valent ces
 tables.

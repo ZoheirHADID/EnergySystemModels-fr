@@ -424,9 +424,6 @@ Sortie réelle :
    reste une commande. Voir aussi :ref:`propagation_pression` pour la
    propagation de la pression aval → amont.
 
-Scènes d'exemple prêtes à charger (simulateur PyqtSimulator) :
-``src/PyqtSimulator/json/vanne3v_montage_melange.json``,
-
 .. _valve3way_scenes:
 
 Les quatre montages livrés
@@ -443,11 +440,11 @@ Vanne 3 voies**. Chacune est exécutée ici et ses débits sont relevés.
    * - Scène
      - Rôle de la vanne
      - Ce qu'on mesure
-     - Résultat (relevé 06/12/2026)
+     - Résultat (relevé 10/12/2026)
    * - **Melange**
      - mitige deux entrées
      - primaire + bypass → secondaire
-     - 2,0 + 1,9 = **3,9 m³/h**
+     - 2,01 + 1,94 = **3,95 m³/h**
    * - **Injection**
      - injecte dans un réseau à débit constant
      - le débit injecté seulement
@@ -461,42 +458,44 @@ Vanne 3 voies**. Chacune est exécutée ici et ses débits sont relevés.
      - le cas limite, bypass fermé
      - **7,3** direct, **0,0** en bypass
 
-### Melange : deux entrées, une sortie
+Melange : deux entrées, une sortie
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Répartition **vérifiée** : 2,0 m³/h par la voie directe et 1,9 m³/h par le bypass
-donnent bien **3,9 m³/h** au secondaire. C'est la conservation de la masse, au
-centième près sur l'affichage.
+2,01 m³/h par la voie directe et 1,94 m³/h par le bypass donnent **3,95 m³/h** au
+secondaire : la masse est conservée. Les capteurs arrondissent au dixième et
+affichent 2,0, 1,9 et 4,0.
 
 **Paramètres et valeurs de la scène livrée** (exécution hors IHM) :
 
 .. code-block:: text
 
-   État : converged, résidu max 4.4e-16 < tolérance 1e-08 (20 évaluations)
+   État : converged, résidu max 2.9e-16 < tolérance 1e-08 (20 évaluations)
 
    Départ primaire (10)            t = 70 °C   p = 3,0 bar
-   Aller primaire (530)            v = 0.4445 m/s  re = 43073
+   Aller primaire (530)            v = 0.4447 m/s  re = 43097
    Q primaire (voie directe) (670) display = 2.0 m³/h
    Q bypass (670)                  display = 1.9 m³/h
-   Q secondaire (670)              display = 3.9 m³/h
+   Q secondaire (670)              display = 4.0 m³/h
 
-### Injection : le débit primaire est bridé
+Injection : le débit primaire est bridé
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 C'est le montage des chaufferies à **bouteille de découplage** : le réseau
 secondaire tourne à son propre débit, la vanne n'injecte que le complément.
 
 .. code-block:: text
 
-   État : converged, résidu max 4.3e-16 < tolérance 1e-08 (30 évaluations)
+   État : converged, résidu max 5.5e-16 < tolérance 1e-08 (31 évaluations)
 
    Retour chaudière (10)           t = 70 °C   p = 1,5 bar
-   Pompe primaire (260)            pref = 3.1898 bar  q = 0.317 m³/h
-                                   hmt = 17.62 m     eta = 0.481  flowop = 3.249 m³/h
-   Aller primaire (530)            v = 0.7183 m/s  dp = 1492.47 Pa
-   Injection (530)                 v = 0.7482 m/s  dp = 806.16 Pa
-   Pompe secondaire (260)          pref = 2.8934 bar  q = 0.501 m³/h
-                                   hmt = 14.73 m     eta = 0.654  flowop = 8.350 m³/h
-   Émetteurs (530)                 v = 1.8457 m/s  re = 178882  dp = 54720.79 Pa
-   Équilibrage émetteurs (520)     dp = 83095.27 Pa
+   Pompe primaire (260)            pref = 3.1898 bar  P arbre = 0.317 kW
+                                   hmt = 17.62 m     eta = 0.481  flowop = 3.250 m³/h
+   Aller primaire (530)            v = 0.7184 m/s  dp = 1492.74 Pa
+   Injection (530)                 v = 0.7486 m/s  dp = 807.01 Pa
+   Pompe secondaire (260)          pref = 2.8897 bar  P arbre = 0.502 kW
+                                   hmt = 14.70 m     eta = 0.654  flowop = 8.393 m³/h
+   Émetteurs (530)                 v = 1.8553 m/s  re = 179812  dp = 55274.49 Pa
+   Équilibrage émetteurs (520)     dp = 82170.55 Pa
    Q injecté (670)                 display = 3.4 m³/h
    Q secondaire (670)              display = 8.4 m³/h
 
@@ -504,9 +503,10 @@ secondaire tourne à son propre débit, la vanne n'injecte que le complément.
 secondaire en fait **8,4** : la vanne n'injecte que **40 %** du débit, le reste
 tourne en boucle dans le découplage. C'est exactement le principe du découplage
 hydraulique — et c'est pourquoi la **pompe primaire est bien plus petite**
-(flowop 3,25 m³/h) que la secondaire (8,35 m³/h).
+(flowop 3,25 m³/h) que la secondaire (8,39 m³/h).
 
-### Repartition-decharge : le circuit et son bypass
+Repartition-decharge : le circuit et son bypass
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Montage à **décharge** : la vanne envoie une partie vers le circuit utilisateur,
 l'autre revient directement par le bypass. Deux vannes TA équilibrent les deux
@@ -514,17 +514,17 @@ branches.
 
 .. code-block:: text
 
-   État : converged, résidu max 8.7e-16 < tolérance 1e-08 (20 évaluations)
+   État : converged, résidu max 2.9e-16 < tolérance 1e-08 (20 évaluations)
 
    Départ primaire (10)            t = 70 °C   p = 2,0 bar
-   Pompe primaire (260)            pref = 3.3095 bar  q = 0.533 m³/h
-                                   hmt = 13.66 m     eta = 0.657  flowop = 9.642 m³/h
-   Aller (530)                     v = 2.1313 m/s  re = 206552  dp = 12061.84 Pa
-   Circuit utilisateur (530)       v = 1.4220 m/s  re = 137811  dp = 22023.78 Pa
-   Équilibrage circuit (520)       dp = 25257.43 Pa  kv = 12.800  q = 6.433 m³/h
-   Décharge bypass (530)           v = 0.7093 m/s  re = 68742   dp = 728.69 Pa
-   Équilibrage décharge (520)      dp = 26358.65 Pa  kv = 6.250   q = 3.209 m³/h
-   Retour (530)                    v = 2.1313 m/s  re = 206552  dp = 12061.84 Pa
+   Pompe primaire (260)            pref = 3.3082 bar  P arbre = 0.534 kW
+                                   hmt = 13.64 m     eta = 0.657  flowop = 9.657 m³/h
+   Aller (530)                     v = 2.1347 m/s  re = 206883  dp = 12099.50 Pa
+   Circuit utilisateur (530)       v = 1.4242 m/s  re = 138027  dp = 22090.50 Pa
+   Équilibrage circuit (520)       dp = 24796.75 Pa  kv = 12.800  q = 6.443 m³/h
+   Décharge bypass (530)           v = 0.7105 m/s  re = 68856   dp = 730.99 Pa
+   Équilibrage décharge (520)      dp = 25883.05 Pa  kv = 6.250   q = 3.214 m³/h
+   Retour (530)                    v = 2.1347 m/s  re = 206883  dp = 12099.50 Pa
    Q circuit (670)                 display = 6.4 m³/h
 
 **Ce que ça apprend.** Le circuit prend **6,4 m³/h**, la décharge **3,2** — soit
@@ -532,16 +532,17 @@ branches.
 (Kv 12,8 contre 6,25) : c'est le **réglage** (3 tours contre 2) qui fixe le partage,
 et le modèle le retrouve sans qu'on le lui impose.
 
-### Grande ouverte : le cas limite
+Grande ouverte : le cas limite
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Bypass entièrement fermé, tout passe par la voie directe.
 
 .. code-block:: text
 
-   État : converged, résidu max 4.4e-16 < tolérance 1e-08 (17 évaluations)
+   État : converged, résidu max 3.6e-16 < tolérance 1e-08 (17 évaluations)
 
    Départ primaire (10)            t = 70 °C   p = 3,0 bar
-   Aller primaire (530)            v = 1.6037 m/s  re = 155419
+   Aller primaire (530)            v = 1.6068 m/s  re = 155715
    Q primaire (voie directe) (670) display = 7.3 m³/h
    Q bypass (670)                  display = 0.0 m³/h
    Q secondaire (670)              display = 7.3 m³/h
@@ -549,7 +550,7 @@ Bypass entièrement fermé, tout passe par la voie directe.
 **Ce que ça apprend.** Le débit secondaire égale exactement le débit direct, et le
 bypass affiche **0,0** : la vanne se comporte comme un simple tuyau. C'est le cas
 de référence pour vérifier qu'une vanne grande ouverte **n'ajoute pas** de perte
-parasite — et le débit y est **7,3 m³/h**, contre 3,9 en mélange : la vanne
+parasite — et le débit y est **7,3 m³/h**, contre 4,0 en mélange : la vanne
 étrangle bien, même à mi-course.
 
 .. admonition:: Ce que ces sections ne prétendent pas
@@ -557,9 +558,6 @@ parasite — et le débit y est **7,3 m³/h**, contre 3,9 en mélange : la vanne
 
    Les quatre scènes **montrent** des montages. Elles ne **valident** pas la loi
    de la vanne : la validation porte sur le Kv et l'autorité (encadré ci-dessous).
-
-``vanne3v_montage_injection.json``,
-``vanne3v_montage_repartition_decharge.json``.
 
 .. admonition:: Validation : ASHRAE HVAC Systems and Equipment 2024, ch. 46, éq. (2), relue
    :class: validation

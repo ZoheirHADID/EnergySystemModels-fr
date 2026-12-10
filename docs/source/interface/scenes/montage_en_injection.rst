@@ -41,34 +41,34 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - P refoulement (bar) = 3.1898 ; Puissance à l'arbre (kW) = 0.317 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
    * - Aller primaire
      - Tuyau droit
-     - Vitesse (m/s) = 0.7183 ; Reynolds (-) = 69613 ; Perte de charge (Pa) = 1492.47
+     - Vitesse (m/s) = 0.7184 ; Reynolds (-) = 69620 ; Perte de charge (Pa) = 1492.74
    * - Injection
      - Tuyau droit
-     - Vitesse (m/s) = 0.7482 ; Reynolds (-) = 72511 ; Perte de charge (Pa) = 806.16
+     - Vitesse (m/s) = 0.7486 ; Reynolds (-) = 72551 ; Perte de charge (Pa) = 807.01
    * - Pompe secondaire
      - Pompe
-     - P refoulement (bar) = 2.8934 ; Puissance à l'arbre (kW) = 0.501 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
+     - P refoulement (bar) = 2.8897 ; Puissance à l'arbre (kW) = 0.502 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
    * - Émetteurs
      - Tuyau droit
-     - Vitesse (m/s) = 1.8457 ; Reynolds (-) = 178882 ; Perte de charge (Pa) = 54720.79
+     - Vitesse (m/s) = 1.8553 ; Reynolds (-) = 179812 ; Perte de charge (Pa) = 55274.49
    * - Équilibrage émetteurs
      - Vanne TA
-     - Perte de charge (Pa) = 83095.27 ; Pression sortie (bar) = 1.5153 ; Kv (-) = 9.160
+     - Perte de charge (Pa) = 82170.55 ; Pression sortie (bar) = 1.5153 ; Kv (-) = 9.160
    * - Retour secondaire
      - Té divergent
-     - Débit sortie straight (kg/s) = 0.9193
+     - Débit sortie straight (kg/s) = 0.9198
    * - Découplage
      - Tuyau droit
-     - Vitesse (m/s) = 1.0976 ; Reynolds (-) = 106370 ; Perte de charge (Pa) = 669.30
+     - Vitesse (m/s) = 1.1067 ; Reynolds (-) = 107261 ; Perte de charge (Pa) = 680.07
    * - Retour vers primaire
      - Té divergent
-     - Débit sortie straight (kg/s) = 0.8826
+     - Débit sortie straight (kg/s) = 0.8827
    * - Bypass vanne
      - Tuyau droit
-     - Vitesse (m/s) = 0.0299 ; Reynolds (-) = 2898 ; Perte de charge (Pa) = 1.20
+     - Vitesse (m/s) = 0.0303 ; Reynolds (-) = 2932 ; Perte de charge (Pa) = 1.23
    * - Retour primaire
      - Tuyau droit
-     - Vitesse (m/s) = 0.7183 ; Reynolds (-) = 69613 ; Perte de charge (Pa) = 1492.47
+     - Vitesse (m/s) = 0.7184 ; Reynolds (-) = 69620 ; Perte de charge (Pa) = 1492.74
    * - Q injecté
      - Capteur
      - 3.4 m³/h

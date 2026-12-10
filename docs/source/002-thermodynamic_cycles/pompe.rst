@@ -536,7 +536,8 @@ Deux montages qui se rencontrent partout en chaufferie et en réseau, et dont le
 comportement diffère du tout au tout. Les deux sont livrés dans le menu
 **Fichier > Exemples > 3 - Hydraulique > Pompes**.
 
-### Deux pompes en parallèle, avec clapets
+Deux pompes en parallèle, avec clapets
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 **Le montage** (17 nœuds) : une bâche, une aspiration DN80, un té qui sépare vers
 **P1** et **P2** — deux pompes **identiques** —, un clapet anti-retour sur chacune,
@@ -546,7 +547,7 @@ un té de refoulement, puis le réseau (DN80, 60 m, deux coudes, une vanne TA à
 Les deux pompes partagent **la même courbe** : (5 ; 20 ; 35) m³/h → (32 ; 28 ; 20) m,
 rendements (0,45 ; 0,72 ; 0,62), η_is 0,7, refoulement visé 5 bar.
 
-**Paramètres et valeurs de la scène livrée** (relevé du 06/12/2026, exécution
+**Paramètres et valeurs de la scène livrée** (relevé du 10/12/2026, exécution
 hors IHM) :
 
 .. code-block:: text
@@ -554,37 +555,36 @@ hors IHM) :
    État : converged, résidu max 1.2e-15 < tolérance 1e-08 (23 évaluations)
 
    Bâche (10)                p_eff = 2.000 bar
-   Aspiration DN80 (530)     v = 1.3553 m/s  re = 108065  dp = 1177.10 Pa
-   Pompe P1 (260)            pref = 4.9761 bar  q = 1.637 m³/h
-                             hmt  = 30.52 m     eta = 0.630  flowop = 12.423 m³/h
-   Pompe P2 (260)            pref = 4.9744 bar  q = 1.614 m³/h
-                             hmt  = 30.60 m     eta = 0.624  flowop = 12.102 m³/h
-   Clapet P1 (934)           dp = 1079.58 Pa   pout = 4.9653 bar
-   Clapet P2 (934)           dp = 1024.50 Pa   pout = 4.9642 bar
-   Réseau DN80 - 60 m (530)  v = 1.3553 m/s  re = 108065  dp = 14125.17 Pa
-   Coude (540) ×2            dp = 240.42 Pa chacun
-   Vanne TA (520)            dp = 267320.64 Pa  kv = 15.000  q = 24.525 m³/h
-   Retour DN80 - 60 m (530)  v = 1.3553 m/s  re = 108065  dp = 14125.17 Pa
+   Aspiration DN80 (530)     v = 1.3558 m/s  re = 108105  dp = 1177.90 Pa
+   Pompe P1 (260)            pref = 4.9760 bar  P arbre = 1.637 kW
+                             hmt  = 30.52 m     eta = 0.630  flowop = 12.428 m³/h
+   Pompe P2 (260)            pref = 4.9743 bar  P arbre = 1.614 kW
+                             hmt  = 30.60 m     eta = 0.624  flowop = 12.106 m³/h
+   Clapet P1 (934)           dp = 1080.36 Pa   pout = 4.9652 bar
+   Clapet P2 (934)           dp = 1025.24 Pa   pout = 4.9641 bar
+   Réseau DN80 - 60 m (530)  v = 1.3558 m/s  re = 108105  dp = 14134.84 Pa
+   Coude (540) ×2            dp = 240.58 Pa chacun
+   Vanne TA (520)            dp = 267287.30 Pa  kv = 15.000  q = 24.534 m³/h
+   Retour DN80 - 60 m (530)  v = 1.3558 m/s  re = 108105  dp = 14134.84 Pa
    Capteur Q P1              display = 12.4 m³/h
    Capteur Q P2              display = 12.1 m³/h
    Capteur Q total           display = 24.5 m³/h
 
 **Ce que ça apprend.** Les deux pompes ne donnent pas le même débit — **12,4** et
-**12,1 m³/h** — alors qu'elles sont identiques. L'écart de **2,7 %** vient de la
-géométrie du collecteur : P1 est plus près du té d'aspiration, donc moins étranglée.
-Ce n'est pas un défaut du modèle, c'est le comportement réel d'un montage en
-parallèle sans symétrie stricte.
+**12,1 m³/h** — alors qu'elles sont identiques. L'écart de **2,7 %** vient des tés :
+P1 est sur le passage droit du collecteur d'aspiration, P2 sur la dérivation, qui
+perd davantage.
 
-Autre point : **le débit total (24,5 m³/h) n'est pas le double** du débit d'une
-seule pompe en fonctionnement isolé (≈ 16,5 m³/h d'après la courbe au point de
-refoulement). Deux pompes en parallèle **ne doublent jamais le débit** — elles
-doublent la *capacité* à basse pression, et le réseau décide du reste. C'est la
-première chose à comprendre avant de monter une seconde pompe.
+**La seconde pompe apporte peu ici.** Une pompe seule sur ce réseau donnerait environ
+23,0 m³/h : c'est l'intersection de sa courbe avec la résistance du réseau, qui varie
+comme le carré du débit. Les deux ensemble en donnent 24,5, soit **+7 %**. La vanne
+d'équilibrage prend 267 des 299 kPa de la pompe : c'est elle qui limite le débit.
 
 **Les clapets** ne coûtent que **1,08** et **1,02 kPa** : ils sont là pour empêcher
 le reflux quand une pompe s'arrête, pas pour réguler.
 
-### Deux pompes en série
+Deux pompes en série
+~~~~~~~~~~~~~~~~~~~~
 
 **Le montage** (13 nœuds) : bâche, aspiration DN65, **P1 (gavage)**, liaison courte,
 **P2 (surpression)**, réseau DN50 de 150 m, deux coudes, vanne TA à 2 tours, retour.
@@ -595,30 +595,29 @@ Mêmes courbes que ci-dessus, refoulement visé 5 bar pour chacune.
 
 .. code-block:: text
 
-   État : converged, résidu max 1.2e-15 < tolérance 1e-08 (26 évaluations)
+   État : converged, résidu max 1.4e-15 < tolérance 1e-08 (14 évaluations)
 
    Bâche (10)                p_eff = 2.000 bar
-   Aspiration (530)          v = 1.3871 m/s  re = 89862  dp = 1590.35 Pa
-   Pompe 1 gavage (260)      pref = 4.8492 bar  q = 1.909 m³/h
-                             hmt  = 29.27 m     eta = 0.691  flowop = 16.570 m³/h
-   Liaison (530)             v = 1.3871 m/s  re = 89862  dp = 954.21 Pa
-   Pompe 2 surpression (260) pref = 7.7048 bar  q = 1.909 m³/h
-                             hmt  = 29.27 m     eta = 0.691  flowop = 16.570 m³/h
-   Réseau DN50 - 150 m (530) v = 2.3442 m/s  re = 116821  dp = 178896.71 Pa
-   Coude (540) ×2            dp = 710.05 Pa chacun
-   Vanne TA (520)            dp = 211269.31 Pa  kv = 11.400  q = 16.570 m³/h
-   Retour DN50 - 150 m (530) v = 2.3442 m/s  re = 116821  dp = 178896.71 Pa
+   Aspiration (530)          v = 1.3873 m/s  re = 89876  dp = 1590.79 Pa
+   Pompe 1 gavage (260)      pref = 4.8491 bar  P arbre = 1.909 kW
+                             hmt  = 29.27 m     eta = 0.691  flowop = 16.572 m³/h
+   Liaison (530)             v = 1.3873 m/s  re = 89876  dp = 954.47 Pa
+   Pompe 2 surpression (260) pref = 7.7047 bar  P arbre = 1.909 kW
+                             hmt  = 29.27 m     eta = 0.691  flowop = 16.572 m³/h
+   Réseau DN50 - 150 m (530) v = 2.3445 m/s  re = 116838  dp = 178946.96 Pa
+   Coude (540) ×2            dp = 710.24 Pa chacun
+   Vanne TA (520)            dp = 211151.58 Pa  kv = 11.400  q = 16.572 m³/h
+   Retour DN50 - 150 m (530) v = 2.3445 m/s  re = 116838  dp = 178946.96 Pa
    Capteur Q réseau          display = 16.6 m³/h
 
 **Ce que ça apprend, et c'est l'inverse du parallèle.** En série, les deux pompes
-ont **exactement le même débit** (16,570 m³/h) et **la même HMT** (29,27 m) : elles
+ont **exactement le même débit** (16,572 m³/h) et **la même HMT** (29,27 m) : elles
 ajoutent leurs **pressions**, pas leurs débits. Le refoulement passe de **4,85** à
 **7,70 bar** — soit **+2,86 bar**, la hauteur d'une pompe convertie en pression.
 
-Et le débit, lui, **dépasse** celui d'une pompe seule (16,57 contre ≈ 16,5 m³/h) :
-il ne double pas non plus. La série sert à **vaincre une perte de charge élevée**,
-pas à augmenter le débit — ici le réseau DN50 de 150 m en demande 178,9 kPa sur
-l'aller seul.
+**Le débit augmente aussi.** Une pompe seule sur ce réseau donnerait environ 12,0 m³/h
+(même calcul que ci-dessus) ; les deux en série en donnent 16,6, soit **+38 %**. Sur
+un réseau résistant, la série apporte plus de débit que le parallèle.
 
 .. list-table:: Parallèle ou série : ce que chaque montage change
    :header-rows: 1

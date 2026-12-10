@@ -32,19 +32,19 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Valeurs affichées
    * - Pompe
      - Pompe
-     - P refoulement (bar) = 4.5333 ; Puissance à l'arbre (kW) = 2.396 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
+     - P refoulement (bar) = 4.5331 ; Puissance à l'arbre (kW) = 2.396 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
    * - Départ
      - Té divergent
-     - Débit sortie straight (kg/s) = 6.8754
+     - Débit sortie straight (kg/s) = 6.8767
    * - Circuit A
      - Tuyau droit
-     - Vitesse (m/s) = 3.5077 ; Reynolds (-) = 174807 ; Perte de charge (Pa) = 103459.83
+     - Vitesse (m/s) = 3.5084 ; Reynolds (-) = 174839 ; Perte de charge (Pa) = 103496.54
    * - Vanne A (ouverte)
      - Vanne d'isolement (Gate)
-     - Vitesse (m/s) = 3.5077 ; Reynolds (-) = 174807 ; Perte de charge (Pa) = 3224.24
+     - Vitesse (m/s) = 3.5084 ; Reynolds (-) = 174839 ; Perte de charge (Pa) = 3225.42
    * - Équilibrage A
      - Vanne TA
-     - Perte de charge (Pa) = 132996.93 ; Pression sortie (bar) = 2.1365 ; Kv (-) = 21.500
+     - Perte de charge (Pa) = 132932.60 ; Pression sortie (bar) = 2.1365 ; Kv (-) = 21.500
    * - Circuit B
      - Tuyau droit
      - Vitesse (m/s) = 0.0000 ; Reynolds (-) = 0 ; Perte de charge (Pa) = 0.00
@@ -53,10 +53,10 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Vitesse (m/s) = 0.0000 ; Reynolds (-) = 0 ; Perte de charge (Pa) = 0.00
    * - Équilibrage B
      - Vanne TA
-     - Perte de charge (Pa) = 0.00 ; Pression sortie (bar) = 4.5118 ; Kv (-) = 21.500
+     - Perte de charge (Pa) = 0.00 ; Pression sortie (bar) = 4.5116 ; Kv (-) = 21.500
    * - Retour
      - Tuyau droit
-     - Vitesse (m/s) = 2.0756 ; Reynolds (-) = 134467 ; Perte de charge (Pa) = 13649.64
+     - Vitesse (m/s) = 2.0760 ; Reynolds (-) = 134491 ; Perte de charge (Pa) = 13654.42
    * - Q circuit A
      - Capteur
      - 24.8 m³/h

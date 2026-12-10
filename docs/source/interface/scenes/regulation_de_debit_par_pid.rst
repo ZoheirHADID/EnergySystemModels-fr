@@ -32,16 +32,16 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Valeurs affichées
    * - Pompe
      - Pompe
-     - P refoulement (bar) = 3.6447 ; Puissance à l'arbre (kW) = 0.409 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
+     - P refoulement (bar) = 3.6446 ; Puissance à l'arbre (kW) = 0.409 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
    * - Aller DN40
      - Tuyau droit
-     - Vitesse (m/s) = 1.1376 ; Reynolds (-) = 45353 ; Perte de charge (Pa) = 12073.95
+     - Vitesse (m/s) = 1.1380 ; Reynolds (-) = 45368 ; Perte de charge (Pa) = 12081.61
    * - Vanne de régulation (Kvs 25)
      - Vanne générique (Kv)
-     - Perte de charge (Pa) = 140325.41 ; Pression sortie (bar) = 2.1207
+     - Perte de charge (Pa) = 140301.32 ; Pression sortie (bar) = 2.1208
    * - Retour DN40
      - Tuyau droit
-     - Vitesse (m/s) = 1.1376 ; Reynolds (-) = 45353 ; Perte de charge (Pa) = 12073.95
+     - Vitesse (m/s) = 1.1380 ; Reynolds (-) = 45368 ; Perte de charge (Pa) = 12081.61
    * - Débit branche
      - Capteur
      - 5.1 m³/h

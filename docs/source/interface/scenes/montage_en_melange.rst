@@ -19,7 +19,7 @@ Montage en melange
 
 **Ouvrir.** Menu **File > Exemples > 3 - Hydraulique > Vanne 3 voies > Montage en melange**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** La vanne 3 voies mélange 2,0 m³/h venus du primaire et 1,9 m³/h repris sur le retour : le secondaire circule à 3,9 m³/h. Voir :doc:`../../004-hydraulic/valve_3_voies`.
+**Ce qu'on observe.** La vanne 3 voies mélange 2,0 m³/h venus du primaire et 1,9 m³/h repris sur le retour : le secondaire circule à 4,0 m³/h. Voir :doc:`../../004-hydraulic/valve_3_voies`.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
@@ -32,28 +32,28 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Valeurs affichées
    * - Aller primaire
      - Tuyau droit
-     - Vitesse (m/s) = 0.4445 ; Reynolds (-) = 43073 ; Perte de charge (Pa) = 303.02
+     - Vitesse (m/s) = 0.4447 ; Reynolds (-) = 43097 ; Perte de charge (Pa) = 303.33
    * - Pompe secondaire
      - Pompe
-     - P refoulement (bar) = 3.2574 ; Puissance à l'arbre (kW) = 0.351 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
+     - P refoulement (bar) = 3.2558 ; Puissance à l'arbre (kW) = 0.351 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
    * - Émetteurs (aller)
      - Tuyau droit
-     - Vitesse (m/s) = 0.8728 ; Reynolds (-) = 84590 ; Perte de charge (Pa) = 12964.12
+     - Vitesse (m/s) = 0.8733 ; Reynolds (-) = 84638 ; Perte de charge (Pa) = 12978.18
    * - Équilibrage émetteurs
      - Vanne TA
-     - Perte de charge (Pa) = 9516.44 ; Pression sortie (bar) = 3.0326 ; Kv (-) = 12.800
+     - Perte de charge (Pa) = 9324.64 ; Pression sortie (bar) = 3.0328 ; Kv (-) = 12.800
    * - Émetteurs (retour)
      - Tuyau droit
-     - Vitesse (m/s) = 0.8728 ; Reynolds (-) = 84590 ; Perte de charge (Pa) = 12964.12
+     - Vitesse (m/s) = 0.8733 ; Reynolds (-) = 84638 ; Perte de charge (Pa) = 12978.18
    * - Té de retour
      - Té divergent
-     - Débit sortie straight (kg/s) = 0.5461
+     - Débit sortie straight (kg/s) = 0.5464
    * - Bypass de mélange
      - Tuyau droit
-     - Vitesse (m/s) = 0.4284 ; Reynolds (-) = 41516 ; Perte de charge (Pa) = 169.77
+     - Vitesse (m/s) = 0.4286 ; Reynolds (-) = 41541 ; Perte de charge (Pa) = 169.95
    * - Retour primaire
      - Tuyau droit
-     - Vitesse (m/s) = 0.4445 ; Reynolds (-) = 43073 ; Perte de charge (Pa) = 303.02
+     - Vitesse (m/s) = 0.4447 ; Reynolds (-) = 43097 ; Perte de charge (Pa) = 303.33
    * - Q primaire (voie directe)
      - Capteur
      - 2.0 m³/h
@@ -62,7 +62,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - 1.9 m³/h
    * - Q secondaire
      - Capteur
-     - 3.9 m³/h
+     - 4.0 m³/h
 
 Validation
 ----------
