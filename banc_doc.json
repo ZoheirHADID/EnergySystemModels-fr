@@ -2213,12 +2213,25 @@
   "docs/source/013-simulation-temporelle/regulation_pid.rst": {
    "blocs": 6,
    "empreinte": "e86aaf714f2edeec",
-   "mesure": "2026-12-10T04:00",
+   "mesure": "2026-12-10T07:43",
    "figures": [
     "../images/schema_boucle_pid.svg",
     "../images/scene_regulation_debit_pid.svg",
     "../images/sim_pid_debit.png"
    ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/013-simulation-temporelle/retards_mesure.rst": {
+   "blocs": 4,
+   "empreinte": "f0f35734da99ad76",
+   "mesure": "2026-12-10T07:43",
+   "figures": [],
    "blocage": null,
    "motif": "",
    "extraits": null,

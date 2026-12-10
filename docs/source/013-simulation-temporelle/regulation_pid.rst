@@ -385,6 +385,7 @@ Voir aussi
 
 - :doc:`simulation_temporelle` — le bouton, le pas de temps, l'historique ;
 - :doc:`signaux_operations` — les générateurs de consigne ;
+- :doc:`retards_mesure` — d'où viennent le retard et la constante de temps ;
 - :doc:`../002-thermodynamic_cycles/capteur_signaux` — capteur et bus de
   signaux ;
 - :doc:`../004-hydraulic/vanne_generique` — la vanne que le PID pilote.

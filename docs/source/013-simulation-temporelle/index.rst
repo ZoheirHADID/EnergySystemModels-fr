@@ -16,6 +16,7 @@ quoi régler, et comment lire les résultats.
    simulation_temporelle
    series_chronologiques
    regulation_pid
+   retards_mesure
    signaux_operations
    ballon_stratifie_temps
    bache_niveau

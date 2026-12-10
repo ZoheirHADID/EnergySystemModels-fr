@@ -3015,3 +3015,11 @@ expliqués dans la page.
 - **Contrôlé.** Çengel 2015 ex. 11-3 p. 667-668 : surface −0,3 %. Pincement interne recalculé à la main : +0,3 % à 100 points, +0,02 % à 400 ; vapeur sur fumées +0,1 %.
 - **Défauts de la bibliothèque.** Point de rosée non échantillonné, `U` négatif accepté, modèle voisin muet en condensation (BUGS_LIB, demande déposée).
 - **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : `dynamics.FirstOrderLag` / `PlugFlowDelay`.
+
+## 2026-12-10 (nuit, 133) — Retards d'un réseau et d'une sonde : nouvelle page (F7)
+
+- **Unité.** `013-simulation-temporelle/retards_mesure.rst` (nouvelle) : `FirstOrderLag`, `PlugFlowDelay` ; liens dans `index` et `regulation_pid`.
+- **Contenu.** Échelon de température au bout de 200 m de tuyau, débit variable, compteur d'énergie sur puisages courts, refus, pièges.
+- **Contrôlé.** ASHRAE Fundamentals 2021 p. 7.2 relu : 63,2 % retrouvé. À la main : arrivée à débit variable 441,9 s pour 442, énergie comptée à 1,3 point près (pas de 1 s).
+- **Défaut de la bibliothèque.** Entrées négatives ou manquantes non contrôlées (BUGS_LIB, demande déposée).
+- **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : liste F6 épuisée, vérifier puis clore F7 et F8 ; ensuite premier item ouvert (C1).

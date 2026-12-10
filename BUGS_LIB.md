@@ -1623,3 +1623,10 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Constat 3.** `TwoStreamPinchConstrainedDesignHEX` accepte un fluide qui condense : 23,4 kW au lieu de 92, sans avertir.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-pincement-2026-12-10.md`.
 - **Statut.** ouvert. Après correction : rejouer « Cas limites » et le piège `n_segments`.
+
+## 2026-12-10 — `Signals.dynamics` : entrées non contrôlées
+
+- **Page.** `013-simulation-temporelle/retards_mesure`.
+- **Constat.** `FirstOrderLag(tau_s < 0)` et `PlugFlowDelay(volume_m3 < 0)` suppriment le retard sans avertir. Un débit négatif est traité comme nul. Un seul `nan` contamine toutes les sorties suivantes de `FirstOrderLag`.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-retards-2026-12-10.md`.
+- **Statut.** ouvert, faible priorité. Après correction : rejouer « Cas limites ».
