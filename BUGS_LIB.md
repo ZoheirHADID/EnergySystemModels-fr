@@ -1630,3 +1630,13 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Constat.** `FirstOrderLag(tau_s < 0)` et `PlugFlowDelay(volume_m3 < 0)` suppriment le retard sans avertir. Un débit négatif est traité comme nul. Un seul `nan` contamine toutes les sorties suivantes de `FirstOrderLag`.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-retards-2026-12-10.md`.
 - **Statut.** ouvert, faible priorité. Après correction : rejouer « Cas limites ».
+
+## 2026-12-10 — Paquet PyPI : l'interface ne démarre pas (PRIORITAIRE)
+
+- **Pages.** `quickstart`, `gui_tools`, `002-thermodynamic_cycles/groupe_froid_charge_partielle`, `chiller`.
+- **Constat.** `ThermodynamicCycles/ChillerPerf` n'a pas de `__init__.py` : `find_packages` l'oublie. `PyqtSimulator` l'importe et s'arrête sur `ModuleNotFoundError`. Touchées : les 18 versions publiées du 03/12 au 09/12/2026, jusqu'à `202612090014`. Dernière bonne : `202611160001`.
+- **Vérifié.** Dossier et `__init__.py` vide ajoutés à une copie du paquet : l'interface se charge, 185 éléments.
+- **Constat 2.** Numéros à 11 et 12 chiffres mélangés : `20261209003` est plus petit que `202611160001` pour pip, qui l'ignore.
+- **Constat 3.** `Compressor.calculate()` sans liaison ou sans `HP_bar`/`Tcond_degC` : erreur CoolProp illisible au lieu de `MissingInputError`.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-paquet-pypi-2026-12-10.md`.
+- **Statut.** ouvert. Après publication : retirer les quatre avertissements et mettre à jour la version dans `quickstart`.

@@ -39,9 +39,9 @@ Depuis PyPI
 
    pip install energysystemmodels
 
-Le versionnement est **calendaire** : la version publiée au 2026-09-27 est
-``20260924003``. La distribution contient l'ensemble des modules Python **et**
-l'interface graphique ``PyqtSimulator`` avec ses 35 schémas d'exemple.
+Le versionnement est **calendaire** : la version publiée au 2026-12-09 est
+``202612090014``. La distribution contient les modules Python **et** l'interface
+graphique ``PyqtSimulator`` avec ses 117 schémas d'exemple.
 
 Environnement virtuel (recommandé)
 -----------------------------------
@@ -75,6 +75,8 @@ Les modules s'importent **sans préfixe** : le nom d'import est celui du
 sous-paquet (``ThermodynamicCycles``, ``AHU``, ``HeatTransfer``, ``Facture``…),
 pas ``energysystemmodels.``. La liste complète est dans :doc:`api`.
 
+.. _quickstart_interface:
+
 Lancer l'interface graphique
 ----------------------------
 
@@ -83,8 +85,20 @@ Lancer l'interface graphique
    python -m PyqtSimulator
 
 La forme ``python -m PyqtSimulator.main`` fonctionne aussi. La fenêtre
-« Calcul des systèmes énergétiques » s'ouvre avec une palette de **140 éléments**
+« Calcul des systèmes énergétiques » s'ouvre avec une palette de **185 éléments**
 et une zone de travail où glisser les composants.
+
+.. warning::
+   **L'interface ne démarre pas avec les versions publiées du 3 au 9 décembre 2026.**
+   Elle s'arrête sur ``No module named 'ThermodynamicCycles.ChillerPerf'`` : ce dossier
+   manque dans le paquet. Les exemples de cette page ne sont pas touchés.
+
+   En attendant la correction, installez la dernière version dont l'interface
+   démarre. Elle a moins d'éléments (142) et 45 schémas d'exemple :
+
+   .. code-block:: console
+
+      pip install energysystemmodels==202611160001
 
 .. seealso::
    Guide détaillé de l'interface : :doc:`gui_tools`
@@ -153,7 +167,7 @@ seul 1,667 des 2,018 m².K/W, soit 83 % de la résistance.
 Ce qu'on personnalise
 =====================
 
-Les six entrées de l'exemple ci-dessus, et l'effet de chacune :
+Les entrées de l'exemple ci-dessus, et l'effet de chacune :
 
 .. list-table::
    :widths: 18 42 22 18
@@ -321,6 +335,52 @@ rapport.
 
 ----
 
+Relier deux composants
+======================
+
+Un système se construit en reliant la sortie d'un composant à l'entrée du suivant,
+avec ``Fluid_connect``. On ajoute ici un compresseur derrière la source ci-dessus, et
+on compare deux températures de condensation.
+
+.. code-block:: python
+
+   # variante : la même chaîne, pour deux températures de condensation
+   from ThermodynamicCycles.Compressor import Compressor
+   from ThermodynamicCycles.Connect import Fluid_connect
+
+   for T_cond in (40, 50):                              # °C
+       comp = Compressor.Object()
+       Fluid_connect(comp.Inlet, source.Outlet)         # le compresseur aspire ce que la source fournit
+       comp.Tcond_degC = T_cond
+       comp.eta_is = 0.75                               # rendement isentropique
+       comp.calculate()
+       print(f"Condensation {T_cond} °C : refoulement à {comp.Outlet.P / 1e5:.1f} bar, "
+             f"{comp.df.loc['To(°C)', 'Compressor']:.0f} °C, {comp.df.loc['Q_comp(KW)', 'Compressor']:.1f} kW")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Condensation 40 °C : refoulement à 10.2 bar, 51 °C, 10.0 kW
+   Condensation 50 °C : refoulement à 13.2 bar, 63 °C, 13.7 kW
+
+**Condenser à 50 °C au lieu de 40 °C coûte 36 % d'électricité en plus**, à débit
+égal. Le compresseur n'a reçu ni fluide, ni débit, ni température : tout vient de
+la source, par la liaison.
+
+Trois règles évitent la plupart des erreurs :
+
+* **L'ordre compte** : calculez l'amont, reliez, puis calculez l'aval.
+* **Le port qui reçoit s'écrit en premier** : ``Fluid_connect(aval.Inlet, amont.Outlet)``.
+* **Une erreur** ``PropsSI(): incompatible function arguments`` **qui cite** ``NoneType``
+  signale une entrée oubliée : liaison absente, ou ni ``HP_bar`` ni ``Tcond_degC``.
+
+La suite (condenseur, détendeur, évaporateur) est dans
+:doc:`002-thermodynamic_cycles/chiller`, et le détail des liaisons dans
+:doc:`ports_connexions`.
+
+----
+
 Unités et conventions
 =====================
 
@@ -434,6 +494,8 @@ Modules disponibles
      - Compresseurs, turbines, échangeurs, groupes froid, détente, distillation
    * - :doc:`003-ahu_modules/index`
      - Centrales de traitement d'air : batteries, humidification, récupération
+   * - :doc:`003-batiment/index`
+     - Besoins de chauffage et de froid, inertie, enveloppe
    * - :doc:`004-hydraulic/index`
      - Pertes de charge, vannes d'équilibrage, singularités, réseaux maillés
    * - :doc:`005-aeraulic/index`
@@ -451,7 +513,9 @@ Modules disponibles
    * - :doc:`011-cee/index`
      - Certificats d'économies d'énergie, fiches standardisées
    * - :doc:`012-electrical/index`
-     - Calculs électriques et chaleur fatale associée
+     - Compensation d'énergie réactive, pertes d'un transformateur
+   * - :doc:`013-simulation-temporelle/index`
+     - Évolution dans le temps : bâche, ballon, chambre froide, régulation
 
 ----
 

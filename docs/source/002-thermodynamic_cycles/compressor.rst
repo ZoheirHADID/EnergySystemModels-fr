@@ -40,7 +40,7 @@ Paramètres
      - Alternative à ``HP_bar`` : température de condensation cible
      - °C
    * - ``eta_is``
-     - Rendement isentropique (défaut 0,8)
+     - Rendement isentropique (défaut 0,75)
      - —
    * - ``Tdischarge_target``
      - Température de refoulement cible (compresseur refroidi ; ignorée sinon)

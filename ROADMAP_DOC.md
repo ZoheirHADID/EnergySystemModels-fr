@@ -237,7 +237,7 @@ réelle si le modèle en a une.
 - `fait` (2026-12-10 : 20 questions dans `usage.rst` mènent droit à la page ; 112 pages de chapitre sur 150 citées par le parcours, 45 avant, les autres sont listées par l'index de leur chapitre) **C1 — `index.rst` + `usage.rst` + les pages `usage/`** : un lecteur
   qui arrive sans rien connaître doit trouver sa page en deux clics. Les pages
   `usage/` deviennent des renvois commentés vers les pages module (cf. A1).
-- `à faire` **C2 — `quickstart.rst`** : après A2, en faire une vraie prise en main
+- `fait` (2026-12-10 : section « Relier deux composants », chiffres remesurés, page exécutée sur le paquet PyPI `202612090014` ; interface publiée en panne signalée) **C2 — `quickstart.rst`** : après A2, en faire une vraie prise en main
   de 10 minutes, avec un exemple qui tourne et sa sortie réelle.
 
 - `fait` (2026-11-23, cran 5 ; variante « cycle assemblé à la main » exécutée, mêmes EER/COP que `Chiller`) **B-chiller — `002-thermodynamic_cycles/chiller.rst`** (cran 4) : y

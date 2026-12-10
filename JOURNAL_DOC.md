@@ -3032,3 +3032,11 @@ expliqués dans la page.
 - **Mesuré.** Pages de chapitre citées par le parcours : 112 sur 150, pour 45 avant. Une seule page de chapitre à plus de deux clics de l'accueil (`003-ahu_modules/nomenclature`).
 - **F7** clos. **F8** reste ouvert : PV, électricité et exemples TURPE n'ont pas d'encadré de validation.
 - **Banc.** `section-6-autres` maintenue au cran 5, aucun recul. **Build.** 0 warning. **Suivant.** C2 (`quickstart.rst`), puis F8 sur `012-electrical`.
+
+## 2026-12-10 (nuit, 135) — Prise en main complétée et jouée sur le paquet publié (C2)
+
+- **Unité.** `quickstart.rst` ; renvois dans `gui_tools`, `groupe_froid_charge_partielle` et `chiller` ; défaut de `eta_is` corrigé dans `compressor` (0,75, la page disait 0,8).
+- **Fait.** Section « Relier deux composants » : source puis compresseur, condensation à 40 et 50 °C, +36 % d'électricité. Version, nombre d'éléments (185) et de schémas (117) remesurés.
+- **Contrôlé.** Les 5 blocs donnent le même résultat sur le paquet PyPI `202612090014` et sur les sources.
+- **Défaut de la bibliothèque, prioritaire.** L'interface ne démarre dans aucune version publiée du 03/12 au 09/12 : dossier `ChillerPerf` absent du paquet (BUGS_LIB, demande déposée).
+- **Banc.** `quickstart` et `compressor` maintenus au cran 5. **Build.** 0 warning. **Suivant.** F8 sur `012-electrical`, puis D1 (`gui_tools`).
