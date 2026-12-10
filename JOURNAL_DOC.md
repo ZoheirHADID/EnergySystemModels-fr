@@ -2814,3 +2814,11 @@ expliqués dans la page.
 - **Corrigé.** Valeurs admises de 14 fiches écrites en entier, arguments sans effet retirés (AGRI-TH-104, 108), variante en double retirée. Section Pièges ajoutée.
 - **Non contrôlé.** Éligibilité, anciennes versions, bonifications (modifiées au 16/11/2026, signalé). `pac_serre` n'est comparée à aucun exemple publié.
 - **Banc.** 5 → 5 sur les six pages touchées. **Build.** 0 warning. État par classe : 0 changement. **Suivant.** F8 : 013-simulation-temporelle, en commençant par `bache_niveau`.
+
+## 2026-12-10 (nuit, 109) — `bache_niveau` : vidange exacte et Net1 d'EPANET sur 24 h (F8)
+
+- **Unité.** `013-simulation-temporelle/bache_niveau.rst`.
+- **Contrôlé.** Vidange par une vanne : 0,002 mm d'écart à la solution exacte (Heun, 60 s). Net1 d'EPANET (moteur de `wntr` 1.5.0), 24 h, pompe à seuils, pas de 60 s : 3 mm d'écart avant la première bascule, 44 mm au plus aux heures pleines ; bascules en retard de 1 et 2 min. Au pas de 300 s : 0,21 m. Le test de la bibliothèque s'arrêtait à 6 h sans régulation.
+- **Corrigé.** Puissance de la pompe étiquetée en kg/s (0,507 kW) ; rendement lu sur la courbe et non dans `etais` ; seuils inversés : la bâche déborde et la simulation s'arrête, le guide disait qu'elle se vidait sans signal. Sorties rejouées (écarts de 1 mm), relevé de scène actualisé. Encadré de validation déplacé en fin de page.
+- **Non contrôlé.** Valeurs de la scène et énergie de la pompe : aucune référence publiée.
+- **Banc.** 5 → 5. **Build.** 0 warning. État par classe : 0 changement. **Suivant.** F8 : `ballon_stratifie_temps`.
