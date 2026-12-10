@@ -1222,6 +1222,64 @@ def plaques_chevrons(nom="param_plategeometry.svg") -> Path:
     return _ecrire(nom, m), _verifier_debordements(nom, m, Lg)
 
 
+def conduite_en_pente(nom="param_straightpipe.svg") -> Path:
+    """Paramétrage de `Hydraulic.StraightPipe` : L, d_hyd, alpha, dénivelé et son signe."""
+    Lg, Hg = 900.0, 470.0
+    m = _entete(Lg, Hg, "Paramétrage d'une conduite en pente : L, d_hyd, alpha, dénivelé")
+
+    def tube(A, longueur, alpha, demi, cotes):
+        """Tube partant de A (entrée), incliné de alpha degrés ; y de l'écran vers le bas."""
+        u = (math.cos(math.radians(alpha)), -math.sin(math.radians(alpha)))
+        n = (u[1], -u[0])                                    # normale, côté haut
+        B = (A[0] + longueur * u[0], A[1] + longueur * u[1])
+        pt = lambda P, s, e: (P[0] + s * u[0] + e * n[0], P[1] + s * u[1] + e * n[1])
+        coins = [pt(A, 0, demi), pt(B, 0, demi), pt(B, 0, -demi), pt(A, 0, -demi)]
+        m.append(f'<polygon points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in coins)}" fill="{EAU}" '
+                 f'stroke="{TRAIT}" stroke-width="2"/>')
+        a, b = pt(A, longueur * 0.42, 0), pt(A, longueur * 0.60, 0)
+        m.append(_ligne(*a, *b, FLUX, 2.2, marqueurs=' marker-end="url(#fleche_flux)"'))
+        m.append(_ligne(A[0], A[1], A[0] + abs(B[0] - A[0]) + 55, A[1], AXE, 1.0, pointille="5 4"))
+        xz = B[0] + 35
+        m.append(_ligne(B[0], B[1], xz + 8, B[1], AXE, 1.0, pointille="5 4"))
+        m.extend(_cote_droite(xz, A[1], xz, B[1], "", 0))
+        r = 95.0
+        fin = (A[0] + r * u[0], A[1] + r * u[1])
+        m.append(f'<path d="M {A[0] + r:.1f} {A[1]:.1f} A {r} {r} 0 0 {0 if alpha > 0 else 1} {fin[0]:.1f} {fin[1]:.1f}" '
+                 f'fill="none" stroke="{COTE}" stroke-width="1.8"/>')
+        if cotes:
+            c, d = pt(A, 0, demi + 20), pt(B, 0, demi + 20)
+            m.extend(_cote_droite(*c, *d, "", 0))
+            milieu = pt(A, longueur / 2, demi + 32)
+            m.append(_texte(milieu[0], milieu[1], "L", 14, COTE, "end", MONO))
+            c, d = pt(A, longueur * 0.8, demi), pt(A, longueur * 0.8, -demi)
+            m.extend(_cote_droite(*c, *d, "", 0))
+            e = pt(A, longueur * 0.8, -demi - 12)
+            m.append(_texte(e[0] + 4, e[1] + 10, "d_hyd", 13, COTE, "start", MONO))
+        return B, xz
+
+    A = (80.0, 290.0)
+    B, xz = tube(A, 340.0, 30.0, 17.0, True)
+    m.append(_texte(30, 34, "Le fluide monte : alpha positif", 15, gras=True))
+    m.append(_texte(A[0] + 106, A[1] - 12, "alpha", 13, COTE, "start", MONO))
+    m.append(_texte(xz + 8, (A[1] + B[1]) / 2 + 4, "L × sin(alpha)", 12, COTE, "start", MONO))
+    m.append(_texte(A[0] - 8, A[1] + 36, "entrée", 12, FLUX, "middle"))
+    m.append(_texte(A[0] + 110, A[1] + 18, "horizontale", 11, AXE))
+
+    A = (570.0, 150.0)
+    B, xz = tube(A, 200.0, -30.0, 12.0, False)
+    m.append(_texte(530, 34, "Le fluide descend : alpha négatif", 15, gras=True))
+    m.append(_texte(A[0] + 104, A[1] + 22, "alpha < 0", 13, COTE, "start", MONO))
+    m.append(_texte(A[0] - 4, A[1] - 24, "entrée", 12, FLUX, "middle"))
+
+    m += _note(30, 350, 840, [
+        "alpha se mesure entre l'horizontale et le tube, dans le sens de l'écoulement. Python : radians. Interface : degrés.",
+        "La hauteur compte seulement avec include_static_head = True : P_sortie = P_entrée − frottement − ρ g L sin(alpha).",
+        "Python : alpha vaut π/2 par défaut (tube vertical qui monte). Interface : 0 par défaut (horizontal).",
+        "L est la longueur du tube, pas sa projection au sol. Angles exagérés pour la lecture.",
+    ])
+    return _ecrire(nom, m), _verifier_debordements(nom, m, Lg)
+
+
 FIGURES = {
     "assemblage_curvedbend.svg": assemblage_coude_courbe,
     "assemblage_edgedbend.svg": assemblage_coude_vif,
@@ -1239,6 +1297,7 @@ FIGURES = {
     "param_parallelepipedicbody.svg": corps_parallelepipedique,
     "param_plateheattransfer.svg": plaque,
     "param_plategeometry.svg": plaques_chevrons,
+    "param_straightpipe.svg": conduite_en_pente,
 }
 
 

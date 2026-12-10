@@ -3198,3 +3198,11 @@ expliqués dans la page.
 - **Mesuré.** Échange entre −19 et 0 % ; pertes de charge entre −41 et +5 %, surtout basses pour les plaques souples. La page demande une marge pour la pompe.
 - **Défaut.** `HEX.PlateHeatExchanger` : le frottement baisse quand l'angle augmente, à l'inverse de l'article qu'il cite. `BUGS_LIB.md`, demande à la bibliothèque, piège exécuté.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** G3 : conduite droite, angle et hauteur statique.
+
+## 2026-12-10 (midi, 154) — G3 clos : conduite qui monte ou qui descend
+
+- **Unité.** G3, page `004-hydraulic/perte_pression_lineaire`.
+- **Fait.** Schéma coté `param_straightpipe.svg` et section « Conduite qui monte ou qui descend » : angle depuis le dénivelé, circuit ouvert ou fermé, deux saisies fautives acceptées sans message (degrés lus en radians, `delta_Z` recalculé).
+- **Mesuré.** Crane TP-410, exemple 7-14 p. 7-8 : 39,0 psi contre 38,9 publiés ; hauteur 32,49 contre 32,48.
+- **Reçu.** VB52 livré (`d2c8e388`) : scène « Volume de batiment - CTA et echangeur EC » réécrite.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Reprendre la page de cette scène et les pages du nœud 995.

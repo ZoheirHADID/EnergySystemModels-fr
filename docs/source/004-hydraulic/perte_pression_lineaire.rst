@@ -148,7 +148,7 @@ Paramètres à personnaliser
      - inclinaison en rad (défaut π/2 : **vertical**) ; hauteur statique
        désactivée par défaut
      - Sans effet tant que ``include_static_head`` vaut ``False`` ; sinon
-       ajoute ``ρ g L sin(alpha)``.
+       ajoute ``ρ g L sin(alpha)``. Voir :ref:`conduite_en_pente`.
    * - Débit et fluide (``Source``)
      - débit nominal, température du fluide
      - La perte croît comme ``Q^1,9`` environ (voir la variante).
@@ -303,6 +303,164 @@ Sortie réelle :
 * **Les callbacks des ports** : dans une boucle, la variante coupe
   ``Inlet.callback`` et ``Outlet.callback`` et remet ``Outlet.P`` à ``None``
   pour forcer le calcul direct (pression amont connue) à chaque appel.
+
+.. _conduite_en_pente:
+
+Conduite qui monte ou qui descend
+---------------------------------
+
+.. figure:: ../images/param_straightpipe.svg
+   :alt: Conduite en pente cotée : longueur L, diamètre d_hyd, angle alpha depuis l'horizontale, dénivelé L sin(alpha)
+   :width: 100%
+
+   ``alpha`` est positif quand le fluide monte, négatif quand il descend.
+
+Vous connaissez en général le dénivelé, pas l'angle. Calculez ``alpha`` avec ``math.asin(dénivelé / longueur)``.
+
+.. code-block:: python
+
+    # variante : conduite qui monte ou qui descend
+    import math
+    from ThermodynamicCycles.Source import Source
+    from ThermodynamicCycles.Connect import Fluid_connect
+    from ThermodynamicCycles.Hydraulic import StraightPipe
+
+    def conduite(longueur, denivele, debit_m3h=90.0, diametre=0.125, T_degC=7.0, P_bar=4.0):
+        """denivele en m : positif si le fluide monte, négatif s'il descend."""
+        src = Source.Object()
+        src.fluid, src.Ti_degC, src.Pi_bar, src.F_m3h = "water", T_degC, P_bar, debit_m3h
+        src.calculate()
+        tube = StraightPipe.Object()
+        tube.d_hyd, tube.L, tube.material = diametre, longueur, "commercial_steel"
+        tube.alpha = math.asin(denivele / longueur)      # radians, depuis l'horizontale
+        tube.include_static_head = True
+        Fluid_connect(tube.Inlet, src.Outlet)
+        tube.calculate()
+        return tube
+
+    for nom, denivele in (("horizontale", 0.0), ("monte de 12 m", 12.0), ("descend de 12 m", -12.0)):
+        t = conduite(100.0, denivele)
+        print(f"{nom:16s} alpha {math.degrees(t.alpha):5.1f}°   frottement {t.delta_P / 1000:5.1f} kPa   "
+              f"hauteur {t.delta_P_static / 1000:6.1f} kPa   sortie {t.Outlet.P / 1e5:.2f} bar")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   horizontale      alpha   0.0°   frottement  30.6 kPa   hauteur    0.0 kPa   sortie 3.69 bar
+   monte de 12 m    alpha   6.9°   frottement  30.6 kPa   hauteur  117.7 kPa   sortie 2.52 bar
+   descend de 12 m  alpha  -6.9°   frottement  30.6 kPa   hauteur -117.7 kPa   sortie 4.87 bar
+
+* **Le frottement ne dépend pas de la pente** : ``delta_P`` reste à 30,6 kPa. La hauteur est dans ``delta_P_static``, la
+  somme des deux dans ``diff_P``.
+* **Circuit ouvert** (forage, remplissage, refoulement vers un réservoir) : la pompe doit fournir la hauteur. Activez-la.
+* **Circuit fermé** (chauffage, eau glacée) : ce qui monte redescend, la hauteur s'annule sur la boucle. Pour choisir la
+  pompe, laissez-la désactivée. Pour connaître la pression en un point haut, activez-la sur **tous** les tronçons, aller
+  et retour.
+
+**Dans l'interface** : nœud de la conduite droite, champ « Inclinaison (deg) » et liste « Terme hydrostatique (rho g dz) »
+à « Yes ».
+
+Deux erreurs de saisie passent sans message :
+
+.. code-block:: python
+
+    # À la suite : trois saisies du même tronçon de 100 m qui monte de 12 m, sous 10 bar
+    for nom, reglage in (("alpha = math.asin(12 / 100)", dict(alpha=math.asin(12 / 100))),
+                         ("alpha = 6.9 (degrés)", dict(alpha=6.9)),
+                         ("delta_Z = 12", dict(alpha=0.0, delta_Z=12.0))):
+        src = Source.Object()
+        src.fluid, src.Ti_degC, src.Pi_bar, src.F_m3h = "water", 7.0, 10.0, 90.0
+        src.calculate()
+        tube = StraightPipe.Object()
+        tube.d_hyd, tube.L, tube.material, tube.include_static_head = 0.125, 100.0, "commercial_steel", True
+        for attribut, valeur in reglage.items():
+            setattr(tube, attribut, valeur)
+        Fluid_connect(tube.Inlet, src.Outlet)
+        tube.calculate()
+        print(f"{nom:28s} dénivelé calculé {tube.delta_Z:5.1f} m   hauteur {tube.delta_P_static / 1000:6.1f} kPa")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   alpha = math.asin(12 / 100)  dénivelé calculé  12.0 m   hauteur  117.7 kPa
+   alpha = 6.9 (degrés)         dénivelé calculé  57.8 m   hauteur  567.4 kPa
+   delta_Z = 12                 dénivelé calculé   0.0 m   hauteur    0.0 kPa
+
+* **Un angle en degrés est lu comme des radians** : 12 m deviennent 57,8 m. Relisez toujours ``delta_Z`` après le calcul.
+* **Saisir** ``delta_Z`` **ne sert à rien** : c'est un résultat, recalculé depuis ``L`` et ``alpha``.
+
+Contrôle : une colonne montante publiée
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Crane calcule une conduite d'eau en trois tronçons, dont une colonne de 75 pieds (22,9 m).
+
+.. code-block:: python
+
+    # À la suite : Crane TP-410, exemple 7-14
+    PIED, POUCE, PSI = 0.3048, 0.0254, 6894.757
+    debit = 400 * 0.2271247                              # 400 gallons US par minute, en m³/h
+    troncons = {"4 pouces, horizontal": conduite(110 * PIED, 0.0, debit, 4.026 * POUCE, 15.56, 6.0),
+                "5 pouces, vertical": conduite(75 * PIED, 75 * PIED, debit, 5.047 * POUCE, 15.56, 6.0),
+                "5 pouces, horizontal": conduite(150 * PIED, 0.0, debit, 5.047 * POUCE, 15.56, 6.0)}
+    for nom, t in troncons.items():
+        print(f"{nom:21s} V {t.V:.2f} m/s   Re {t.Re:.3g}   frottement {t.delta_P / 1000:5.1f} kPa   "
+              f"hauteur {t.delta_P_static / 1000:5.1f} kPa")
+
+    frottement = sum(t.delta_P for t in troncons.values())
+    hauteur = sum(t.delta_P_static for t in troncons.values())
+    v4, v5, rho = troncons["4 pouces, horizontal"].V, troncons["5 pouces, vertical"].V, t.rho
+    coudes = (0.21 + 0.53) * rho * v5 ** 2 / 2           # coefficients de Crane, repris tels quels
+    vitesse = rho * (v5 ** 2 - v4 ** 2) / 2
+    print(f"frottement {frottement / PSI:.2f} psi, hauteur {hauteur / PSI:.2f} psi, "
+          f"P1 - P2 = {(frottement + hauteur + coudes + vitesse) / PSI:.1f} psi")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   4 pouces, horizontal  V 3.07 m/s   Re 2.8e+05   frottement  28.0 kPa   hauteur   0.0 kPa
+   5 pouces, vertical    V 1.96 m/s   Re 2.23e+05   frottement   6.1 kPa   hauteur 224.0 kPa
+   5 pouces, horizontal  V 1.96 m/s   Re 2.23e+05   frottement  12.2 kPa   hauteur   0.0 kPa
+   frottement 6.73 psi, hauteur 32.49 psi, P1 - P2 = 39.0 psi
+
+.. admonition:: Validation : Crane TP-410, exemple 7-14
+   :class: validation
+
+   **Source** : Crane, *Flow of Fluids Through Valves, Fittings and Pipe*, Technical Paper 410, éd. 2009, exemple 7-14,
+   p. 7-8.
+   **Montage** : eau à 60 °F, 400 gallons US par minute ; 110 pieds en 4 pouces, puis 75 pieds verticaux et 150 pieds
+   horizontaux en 5 pouces. Chaque tronçon est calculé seul, code ci-dessus.
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 40 20 20 20
+
+      * - Grandeur (psi)
+        - Crane
+        - Modèle
+        - Écart
+      * - Hauteur de 75 pieds
+        - 32,48
+        - 32,49
+        - 0,0 %
+      * - Frottement des trois tronçons
+        - 6,65
+        - 6,73
+        - +1,3 %
+      * - P1 − P2
+        - 38,9
+        - 39,0
+        - +0,3 %
+
+   **Ce que disent les chiffres.** Crane n'imprime que le total. Les deux premières lignes sont recalculées avec ses
+   nombres : 75 × 62,364 / 144 pour la hauteur, K = 9,6 + 14,4 pour le frottement. L'écart de frottement vient du
+   coefficient, que Crane lit sur un abaque et arrondit à 0,018.
+
+   **Conclusion.** Le terme de hauteur et son signe sont contrôlés en montée. La perte des coudes et la variation de
+   vitesse sont ajoutées à la main avec les valeurs de Crane : elles ne contrôlent pas le modèle. La descente n'est pas
+   dans cet exemple.
 
 Paramètres possibles
 --------------------
