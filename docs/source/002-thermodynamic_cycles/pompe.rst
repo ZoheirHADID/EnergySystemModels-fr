@@ -480,6 +480,204 @@ Sortie réelle :
 Voir aussi : :doc:`chiller` pour un cycle complet, et les pages du chapitre
 hydraulique pour la courbe réseau (pertes de charge des tronçons).
 
+.. _pompe_npsh:
+
+NPSH : la pompe va-t-elle caviter ?
+-----------------------------------
+
+Contrôlez le NPSH dès que l'eau est chaude, que la bâche est basse ou que la ligne d'aspiration est longue.
+``compute_npsh()`` calcule le NPSH **disponible** de l'installation et le compare au NPSH **requis** du catalogue.
+
+Exemple : pompe KSB Etanorm 150-125-315, roue de 334 mm, 300 m³/h, sous une bâche à l'air libre dont l'eau est 1 m plus
+haut.
+
+.. code-block:: python
+
+    from CoolProp.CoolProp import PropsSI
+    from ThermodynamicCycles.Pump import Pump
+
+    def pompe(T_degC, debit_m3h, hauteur_bache, pertes, P_bache=101325.0):
+        p = Pump.Object()
+        p.Inlet.fluid, p.Inlet.P = "water", P_bache                          # Pa absolus, à la surface de l'eau
+        p.Inlet.h = PropsSI("H", "P", P_bache, "T", T_degC + 273.15, "water")
+        p.Inlet.F = debit_m3h / 3600 * PropsSI("D", "P", P_bache, "T", T_degC + 273.15, "water")
+        p.X_F, p.Y_hmt, p.Y_eta = [100, 200, 300, 350], [39.66, 37.65, 33.20, 30.16], [0.604, 0.810, 0.845, 0.824]
+        p.X_npsh, p.Y_npsh = [100, 200, 300, 350], [1.08, 1.64, 2.56, 3.15]  # NPSH requis du catalogue (m³/h, m)
+        p.z_suction, p.dh_suction = hauteur_bache, pertes                    # m
+        p.calculate()
+        p.compute_npsh()                                                     # à appeler après calculate()
+        return p
+
+    for T in (20, 60, 80, 90, 95):
+        p = pompe(T, 300, hauteur_bache=1.0, pertes=0.5)
+        print(f"eau à {T} °C : disponible {p.npsh_available:5.2f} m   requis {p.npsh_required_used:.2f} m   "
+              f"rapport {p.npsh_available / p.npsh_required_used:.2f}   {p.cavitation_state}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    eau à 20 °C : disponible 10.61 m   requis 2.56 m   rapport 4.15   ok
+    eau à 60 °C : disponible  8.94 m   requis 2.56 m   rapport 3.49   ok
+    eau à 80 °C : disponible  6.16 m   requis 2.56 m   rapport 2.41   ok
+    eau à 90 °C : disponible  3.79 m   requis 2.56 m   rapport 1.48   ok
+    eau à 95 °C : disponible  2.27 m   requis 2.56 m   rapport 0.89   cavitation
+
+Même pompe, même débit : saine à 80 °C, elle cavite à 95 °C. L'eau est alors trop près de son ébullition.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 28 16 56
+
+   * - Réglage
+     - Défaut
+     - Rôle
+   * - ``npsh_required``
+     - ``None``
+     - NPSH requis à votre débit (m), lu au catalogue
+   * - ``X_npsh`` / ``Y_npsh``
+     - ``None``
+     - ou la courbe du catalogue (m³/h, m), lue au débit calculé. Donnez l'un ou l'autre, pas les deux
+   * - ``z_suction``
+     - ``0.0``
+     - hauteur de l'eau au-dessus de la pompe (m) ; négative si la pompe est plus haute que l'eau
+   * - ``dh_suction``
+     - ``0.0``
+     - pertes de charge de la ligne d'aspiration (m)
+   * - ``p_inlet_npsh``
+     - ``None``
+     - pression absolue à la surface de l'eau (Pa) ; ``None`` reprend ``Inlet.P``
+
+Sorties : ``npsh_available``, ``npsh_required_used`` et ``npsh_margin`` (m), ``cavitation_state`` (``'ok'``,
+``'marge_faible'`` sous 0,5 m, ``'cavitation'``) et ``npsh_warning``.
+
+Quel remède choisir
+~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    # variante : eau à 95 °C, trois remèdes
+    for remede, reglages in (("situation de départ", (300, 1.0, 0.5)),
+                             ("bâche 3 m plus haut", (300, 4.0, 0.5)),
+                             ("débit réduit à 200 m³/h", (200, 1.0, 0.5 * (200 / 300) ** 2)),
+                             ("bâche à 1,2 bar absolu", (300, 1.0, 0.5, 1.2e5))):
+        p = pompe(95, *reglages)
+        print(f"{remede:24} : marge {p.npsh_margin:5.2f} m   rapport {p.npsh_available / p.npsh_required_used:.2f}   {p.cavitation_state}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    situation de départ      : marge -0.29 m   rapport 0.89   cavitation
+    bâche 3 m plus haut      : marge  2.71 m   rapport 2.06   ok
+    débit réduit à 200 m³/h  : marge  0.91 m   rapport 1.55   ok
+    bâche à 1,2 bar absolu   : marge  1.69 m   rapport 1.66   ok
+
+Les trois remèdes suppriment la cavitation. Remonter la bâche donne la plus grande marge. Réduire le débit agit deux fois :
+le NPSH requis baisse, les pertes aussi.
+
+Pièges du NPSH
+~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    p = pompe(20, 300, hauteur_bache=1.0, pertes=0.5)
+    try:
+        p.calculate()                        # second calcul de la même pompe
+    except ValueError as erreur:
+        print("second calcul :", erreur)
+
+    p = pompe(20, 360, hauteur_bache=1.0, pertes=0.5)                        # au-delà des 350 m³/h du catalogue
+    print("hors catalogue :", p.npsh_margin, p.cavitation_state)
+
+Sortie réelle :
+
+.. code-block:: text
+
+    second calcul : Found array with dim 3, while dim <= 2 is required by PolynomialFeatures.
+    hors catalogue : None None
+
+* **Créez une nouvelle pompe pour chaque cas.** En mode courbe, un second ``calculate()`` échoue. ``compute_npsh()`` seul
+  garde la température du premier calcul. Les deux défauts sont signalés à la bibliothèque.
+* **``'ok'`` ne suffit pas.** Le seuil de 0,5 m ne vient d'aucune norme. Crane vise un rapport disponible / requis de 1,3 dans
+  l'exemple ci-dessous.
+* **Une marge nulle, c'est déjà la cavitation.** Le NPSH du catalogue est mesuré quand la hauteur a déjà chuté de 3 %.
+* **Ne comptez pas l'aspiration deux fois.** Si ``Inlet.P`` est la pression à la bride de la pompe, laissez ``z_suction`` et
+  ``dh_suction`` à 0.
+* **Hors de la courbe du catalogue**, la marge vaut ``None``. Testez-la avant de conclure.
+* **Eau glycolée** (``INCOMP::MEG-30%``) : calcul refusé à 20 °C, car CoolProp n'a pas sa pression de vapeur.
+
+Contrôle : Crane, exemples 7-32 et 7-33
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Pump import pump_hydraulics
+
+    # Crane TP-410, exemple 7-32 : eau à 60 °F, réservoir à 5 psi relatifs, 25 ft sous la pompe, 6 ft de pertes
+    PIED, PSI = 0.3048, 6894.757                                               # ft -> m, psi -> Pa
+    T, P = (60 - 32) / 1.8 + 273.15, 19.7 * PSI
+    c = Pump.Object()
+    c.Inlet.fluid, c.Inlet.P, c.Inlet.h = "water", P, PropsSI("H", "P", P, "T", T, "water")
+    c.Ti_degC = T - 273.15
+    c.z_suction, c.dh_suction, c.npsh_required = -25 * PIED, 6 * PIED, 1.3 * 20 * PIED
+    c.compute_npsh()
+    print(f"NPSH disponible : {c.npsh_available / PIED:.1f} ft (publié 13,9)")
+    print(f"manque          : {-c.npsh_margin / PIED:.1f} ft (publié 12,1)   {c.cavitation_state}")
+
+    # Crane TP-410, exemple 7-33 : même pompe de 3 500 à 1 700 tr/min
+    v = pump_hydraulics.transpose_speed(3500, 1700, flows=[400], heads=[126], powers=[17.5])
+    print(f"à 1 700 tr/min  : {v['flows'][0]:.1f} gpm (publié 194,3)   {v['heads'][0]:.1f} ft (publié 29,7)   "
+          f"{v['powers'][0]:.2f} hp (publié 2,01)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    NPSH disponible : 13.9 ft (publié 13,9)
+    manque          : 12.1 ft (publié 12,1)   cavitation
+    à 1 700 tr/min  : 194.3 gpm (publié 194,3)   29.7 ft (publié 29,7)   2.01 hp (publié 2,01)
+
+.. admonition:: Validation : Crane TP-410, exemples 7-32 et 7-33
+   :class: validation
+
+   **Source** : Crane, *Flow of Fluids Through Valves, Fittings and Pipe*, Technical Paper 410, éd. 2009, p. 7-22.
+   **Montage** : code ci-dessus ; pression de vapeur et masse volumique viennent de CoolProp.
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 46 18 18 18
+
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - NPSH disponible (ft)
+        - 13,9
+        - 13,9
+        - 0
+      * - Hauteur manquante, rapport 1,3 compris (ft)
+        - 12,1
+        - 12,1
+        - 0
+      * - Débit à 1 700 tr/min (gpm)
+        - 194,3
+        - 194,3
+        - 0
+      * - Hauteur à 1 700 tr/min (ft)
+        - 29,7
+        - 29,7
+        - 0
+      * - Puissance à 1 700 tr/min (hp)
+        - 2,01
+        - 2,01
+        - 0
+
+   **Ce que disent les chiffres.** Le modèle conclut comme Crane : la pompe cavite.
+
+   **Conclusion.** Le NPSH disponible et les lois de vitesse sont validés. Le NPSH requis n'est jamais calculé : il vient du
+   constructeur.
+
 Signaux publiés par la pompe
 ----------------------------
 
@@ -526,6 +724,8 @@ Méthodes
 * ``calculate_flow_rate()`` — Débit sur la courbe pour un ``Pdischarge`` imposé
 * ``calculate_eta()`` — Rendement prédit par la corrélation au débit ``F_m3h``
 * ``calculate_from_network_pressure()`` — Recalcul du point sur pression réseau imposée (callback)
+* ``compute_npsh()`` — NPSH disponible, marge et risque de cavitation (:ref:`pompe_npsh`)
+* ``transpose_speed(omega_new, omega_ref)`` — Courbe transposée à une autre vitesse (tr/min), refusée si la pompe cavite
 
 .. _pompe_scenes:
 

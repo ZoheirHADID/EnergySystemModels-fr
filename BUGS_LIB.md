@@ -1739,3 +1739,10 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Constat 3.** `P_air` et `n_substeps_frost` jamais lus. `fluid_ref` inconnu, ou eau à −40 °C : saumure de repli sans message.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-echangeur-givrant-2026-12-10.md`.
 - **Statut.** ouvert. Après correction : rejouer la section, lever l'avertissement de tête et les deux mentions « déconseillé » de `givrage`.
+
+## ThermodynamicCycles.Pump : second `calculate()` refusé en mode courbe, NPSH à l'ancienne température (relevé le 2026-12-10)
+
+- **Statut.** ouvert, demande `sprint/demande-loop-doc-fr-pompe-second-calcul-2026-12-10.md`.
+- `X_F`, `Y_hmt`, `Y_eta` prennent une dimension de plus à chaque calcul : le second lève « Found array with dim 3 », avec ou sans courbe saisie, avec ou sans pression de refoulement.
+- `compute_npsh()` lit `Ti_degC` du dernier calcul : changer `Inlet.h` ne change pas le NPSH disponible, sans message.
+- Traitement dans le guide : « Pièges du NPSH » de `002-thermodynamic_cycles/pompe.rst`.

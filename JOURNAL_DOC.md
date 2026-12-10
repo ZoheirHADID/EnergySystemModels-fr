@@ -3269,3 +3269,11 @@ expliqués dans la page.
 - **Fait.** `echangeurs` : `property_model = "segmented"`, `n_segments_ntu`, `P_drop_2`, `Eff_enthalpy` ; avertissement en tête du mode NUT ; la page disait à tort que le flux 2 garde toujours sa pression.
 - **Mesuré.** cp d'entrée contre segments : CO2 à 90 bar 140,6 contre 298,4 kW ; ammoniac qui condense 24,1 contre 94,8 kW. Çengel 11-3 : 1 090 kW contre 1 087.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Même liste : vanne 3 voies (autorité), pompe (NPSH), filtre (encrassement), PID adaptatif, flash (test de stabilité).
+
+## 2026-12-10 (midi, 163) — Pompe : NPSH et cavitation
+
+- **Unité.** `Pump.compute_npsh()` : le NPSH n'était cité nulle part dans le guide.
+- **Fait.** `pompe` : section NPSH (exemple KSB, réglages, trois remèdes, pièges), contrôle Crane TP-410 ex. 7-32 et 7-33 p. 7-22, page relue.
+- **Mesuré.** Crane retrouvé à l'arrondi (13,9 ft, 12,1 ft manquants, 194,3 gpm, 29,7 ft, 2,01 hp).
+- **Défaut.** Un second `calculate()` de la pompe échoue en mode courbe : BUGS_LIB et demande à la bibliothèque.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Vanne 3 voies (bipasse, seuils d'autorité), filtre (encrassement), PID adaptatif, flash (test de stabilité).
