@@ -36,9 +36,8 @@ Ouvrir et lancer une scène
    nœud a calculé) et onglet *Configuration* (ses réglages).
 
 La barre d'outils affiche un statut après chaque calcul. « Convergé » veut dire que
-le point fixe a été **constaté** ; le moteur historique, qui fait une passe unique,
-affiche honnêtement « convergence non mesurée » : ses résultats ne sont pas faux
-pour autant, mais rien ne les a recoupés.
+le calcul s'est stabilisé, pas que le résultat est juste. Le sens de chaque statut
+est dans :doc:`../gui_tools`.
 
 La simulation dans le temps (niveau d'une bâche, régulation PID) et le coup de
 bélier ont leurs propres boutons ; ils sont décrits dans
@@ -50,9 +49,8 @@ Ce qu'il faut savoir avant d'exploiter une scène
 Relevé en ouvrant les scènes, et consigné dans le suivi des défauts de la
 bibliothèque :
 
-- **Le moteur historique ne résout pas une boucle fermée** : sans nœud *Sortie* ni
-  *Capteur*, il n'a pas de point de départ, et une boucle sans coupure ne se calcule
-  pas.
+- **Une boucle fermée a besoin d'un nœud « Bouclage »**, qui dit où commencer. Sans
+  lui, le moteur historique ne la calcule pas (exemple dans :doc:`../gui_tools`).
 - Le nœud *Source* lit l'unité de débit « m³/h » écrite avec exposant comme « m3/h »
   et **refuse** une unité inconnue (le nœud passe en erreur) au lieu de la prendre,
   sans le dire, pour des kg/s (corrigé le 28/09/2026).

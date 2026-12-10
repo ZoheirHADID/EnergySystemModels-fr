@@ -391,7 +391,7 @@ Pièges
   202612100003, et un texte illisible met le nœud en erreur en nommant le champ. Avant,
   « 7,5 » valait 0 ou 1 sans message : mettez la bibliothèque à jour.
 - **Exception : les listes, comme la courbe d'une pompe.** La virgule y sépare les valeurs.
-  Écrivez ``7.5, 8.2``. Un élément illisible fait reprendre toute la liste par défaut, sans message.
+  Écrivez ``7.5, 8.2``. Un élément illisible est refusé : le message nomme le champ.
 - **Ne laissez pas un champ vide** : il prend une valeur par défaut, sans message (1 pour la
   Constante en simulation temporelle).
 - **Le pas de temps doit être bien plus court que le signal.** Avec une période d'une

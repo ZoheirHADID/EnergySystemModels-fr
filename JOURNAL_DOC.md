@@ -3093,3 +3093,11 @@ expliqués dans la page.
 - **Défaut relevé.** Arrondi de la vanne principale : demande écrite pour la loop de la bibliothèque.
 - **Source rangée.** Manuel de Petitjean, bibliothèque, dossier 300.11.
 - **Banc.** Cran 5, 6 blocs. **Build.** 0 warning. **Suivant.** D1 : pièges de l'interface dans `gui_tools`.
+
+## 2026-12-10 (matin, 141) — Interface : page réécrite pour l'utilisateur
+
+- **Unité.** `gui_tools.rst` (D1, clos) ; nouvelle page `interface/creer_un_noeud.rst` pour la partie développeur, déplacée.
+- **Fait.** Premier calcul pas à pas avec résultat, sens de chaque statut, nœud Bouclage, sept essais exécutés sur le cycle livré. Noms périmés corrigés (« Réchauffeur » = `Heater_Cooler`, « Output » = `Sortie`). `interface/scenes` et `signaux_operations` (VB44) remis à jour.
+- **Mesuré.** 117 scènes simulées : 19 vérifiées par le solveur nodal, 85 stables sans contrôle physique, 10 non mesurées, 3 en échec.
+- **Défauts relevés.** Quatre, dont deux expliquent les trois échecs : demande écrite.
+- **Banc.** `gui_tools` du cran 0 au cran 5. **Build.** 0 warning. **Suivant.** D2 : figures de scènes réelles.

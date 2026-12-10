@@ -1541,7 +1541,7 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Constat 2.** La simulation temporelle prend une autre valeur (1) pour la même saisie.
 - **Constat 3.** Substract et Mélangeur acceptent deux fluides différents.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-saisie-virgule-2026-12-10.md`.
-- **Statut.** corrigé (VB29, lib `386961fc`, version 202612100003) ; page reprise le 10/12/2026. Reste VB44 : un élément illisible dans une liste (courbe de pompe) remplace toute la liste par défaut, sans message.
+- **Statut.** corrigé (VB29, lib `386961fc`, version 202612100003) ; page reprise le 10/12/2026. VB44 (liste illisible) corrigé aussi : lib `05a67e64`, version 202612100004, page reprise.
 
 ## 2026-12-10 — Batteries de CTA : `CoolingCoil` humidifie l'air, `HeatingCoilNUT` faux par défaut
 
@@ -1656,3 +1656,13 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Constat.** Les tours de la vanne principale sont arrondis au plus proche. Si l'arrondi la ferme, le circuit défavorisé passe sous sa perte minimale : message « pression insuffisante » et méthode `proportional` sur un réseau équilibré à 0,7 %.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-vanne-principale-2026-12-10.md`.
 - **Statut.** ouvert, faible priorité. Après correction : rejouer la variante et le piège « Pression insuffisante ».
+
+## 2026-12-10 — Interface : trois exemples livrés en échec, valeurs absurdes « convergées »
+
+- **Page.** `gui_tools` (pièges) et les trois pages de scène concernées.
+- **Constat 1.** Le nœud Sortie demande la pression critique d'un mélange de gaz, que CoolProp refuse : les deux scènes d'air comprimé s'affichent en échec.
+- **Constat 2.** Deux `PortElectrique` de mêmes valeurs sont comparés par identité : « Non convergé » sur l'autoconsommation avec batterie.
+- **Constat 3.** Détendeur à 25 bar après un condenseur à 18,7 bar, compresseur de rendement 1,6 : acceptés, statut `converged`.
+- **Constat 4.** L'infobulle cite un bouton « Simuler (réseau nodal) » qui n'existe plus.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-interface-statuts-2026-12-10.md`.
+- **Statut.** ouvert. Après correction : rejouer `gui_tools` (second bloc, comptes des 117 scènes, pièges) et `tools/scenes_exemple.py`.

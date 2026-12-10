@@ -248,7 +248,7 @@ réelle si le modèle en a une.
 
 ## D. L'IHM PyqtSimulator
 
-- `en cours` **D1 — `gui_tools.rst`** (banc : page de développement, 3 extraits,
+- `fait` **D1 — `gui_tools.rst`** (banc : page de développement, 3 extraits,
   imports vérifiés — plus aucun bloc qui plante). Fait : lancement corrigé,
   dépannage sans `PYTHONPATH`, palette annoncée à 140 éléments (mesuré) ; le
   **nœud inventé** « Réchauffeur » (`ThermodynamicCycles.Components`,
@@ -257,9 +257,8 @@ réelle si le modèle en a une.
   l'alias `ESMNode`, l'extrait à deux sorties attribué à `nodes/splitter.py`,
   l'opcode réel `OP_NODE_HEATING_COIL = 200`.
   Palette décrite depuis `CALC_NODES` par `interface/noeuds` (185 nœuds, tous rattachés à une page sauf `AirOutput`).
-  Reste : renvoyer `gui_tools` vers cette page, et
-  dire les pièges de l'IHM listés dans `$LIB/CLAUDE.md` (statut de convergence,
-  recyclages à froid).
+  Clos le 2026-12-10 : page réécrite pour l'utilisateur (premier calcul, statuts, Bouclage, pièges), partie
+  développeur déplacée dans `interface/creer_un_noeud`.
 - `à faire` **D2 — figures de scènes réelles, par export headless** — recette
   **vérifiée le 2026-09-27** : `QT_QPA_PLATFORM=offscreen`,
   `CalculatorSubWindow().fileLoad(<scène>.json)`, puis

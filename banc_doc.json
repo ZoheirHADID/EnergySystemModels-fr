@@ -2273,7 +2273,7 @@
   "docs/source/013-simulation-temporelle/signaux_operations.rst": {
    "blocs": 5,
    "empreinte": "4caa420d338cbc34",
-   "mesure": "2026-12-10T09:05",
+   "mesure": "2026-12-10T09:47",
    "figures": [
     "../images/sim_signaux.png"
    ],
@@ -2340,22 +2340,21 @@
    "recul": null
   },
   "docs/source/gui_tools.rst": {
-   "blocs": 3,
-   "empreinte": "c5577492bf4ee214",
-   "mesure": "2026-12-10T08:32",
+   "blocs": 2,
+   "empreinte": "91d09b7a82c7df88",
+   "mesure": "2026-12-10T09:48",
    "figures": [
     "images/schema_ihm_architecture.svg",
     "images/schema_ihm_rechauffeur.svg",
     "images/schema_ihm_diviseur.svg",
-    "images/schema_ihm_ballon.svg",
-    "images/schema_ihm_evaluation.svg"
+    "images/schema_ihm_ballon.svg"
    ],
    "blocage": null,
-   "motif": "page de développement : 3 extraits, imports vérifiés",
-   "extraits": 3,
-   "cran": 0,
-   "nom": "sans exemple",
-   "cran_max": 0,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
    "recul": null
   },
   "docs/source/index.rst": {
@@ -2366,6 +2365,21 @@
    "blocage": null,
    "motif": "page de prose ou d'index",
    "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/creer_un_noeud.rst": {
+   "blocs": 3,
+   "empreinte": "f75570de3d05e489",
+   "mesure": "2026-12-10T09:47",
+   "figures": [
+    "../images/schema_ihm_evaluation.svg"
+   ],
+   "blocage": null,
+   "motif": "page de développement : 3 extraits, imports vérifiés",
+   "extraits": 3,
    "cran": 0,
    "nom": "sans exemple",
    "cran_max": 0,
@@ -2417,7 +2431,7 @@
   "docs/source/interface/scenes.rst": {
    "blocs": 0,
    "empreinte": "4f13ec82673581af",
-   "mesure": "2026-12-08T14:07",
+   "mesure": "2026-12-10T09:47",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
