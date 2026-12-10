@@ -1591,3 +1591,10 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Constat.** `fraction_tau` négatif : l'état est rendu inchangé, sans message. À 3 : 2,6·10¹¹ °C, sans message. À 0 : `OverflowError`.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-reseau-transitoire-2026-12-10.md`.
 - **Statut.** ouvert. Après correction : rejouer « Cas limites refusés ».
+
+## 2026-12-10 — `CondensationCalandreDesign` : encrassement ignoré, formules de tube en calandre
+
+- **Page.** `002-thermodynamic_cycles/condenseur_calandre`.
+- **Constat.** 1) `geo.fouling_resistance` sans effet : `U` = 966 W/m².K avec 0 comme avec 1,8·10⁻⁴ m².K/W. 2) Shah 2009 et Cavallini 2006 valent pour une condensation dans un tube ; la classe les applique autour d'un faisceau. 3) `puissance` ne dépend pas de la surface d'échange.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-condenseur-calandre-2026-12-10.md`.
+- **Statut.** ouvert. Après correction : rejouer la page, retirer l'avertissement si une formule de faisceau est ajoutée.

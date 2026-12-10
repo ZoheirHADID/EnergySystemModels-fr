@@ -12,6 +12,8 @@ Cette page documente les modules d'échangeurs de la bibliothèque
   (``EchangeurCalandreDesignHEX``, alias ``ShellAndTubeDesignHEX``) : on part de
   la géométrie pour trouver le ``UA`` et les deux pertes de charge, au lieu de
   les imposer ;
+- :doc:`condenseur_calandre` — **condenseur à calandre** (``CondensationCalandreDesign``),
+  en avant-projet ;
 - :doc:`echangeur_double_tube` — **échangeur double tube** (``DoublePipe``) : même
   principe, pour un tube placé dans un autre ;
 - :doc:`echangeur_plaques` — **échangeur à plaques à chevrons** (``PlateGeometry``) : même

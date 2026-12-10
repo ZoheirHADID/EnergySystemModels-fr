@@ -10,9 +10,11 @@
    single: Kern (méthode de)
 
 Cette page documente ``ThermodynamicCycles.HEX.EchangeurCalandreDesignHEX``
-(alias ``ShellAndTubeDesignHEX``), le seul modèle du catalogue ``HEX`` où le
+(alias ``ShellAndTubeDesignHEX``), un modèle du catalogue ``HEX`` où le
 **``UA`` n'est pas une entrée** : il découle de la géométrie réelle de
 l'appareil, comme les **deux pertes de charge**.
+
+Si le fluide condense dans la calandre, voir :doc:`condenseur_calandre`.
 
 Pourquoi ce modèle existe
 -------------------------

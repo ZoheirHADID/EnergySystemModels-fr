@@ -2967,3 +2967,11 @@ expliqués dans la page.
 - **Contrôlé.** Çengel & Ghajar 2015, ex. 4-1 p. 242-243 et 4-4 p. 257-259, relus : +0,2 %, +0,5 K, −2,2 K contre une lecture d'abaque. Chambre froide contre la solution exacte du réseau : +0,03 K à 24 h.
 - **Défaut de la bibliothèque.** `fraction_tau` négatif ou trop grand accepté (BUGS_LIB, demande déposée).
 - **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : `CondensationCalandre.CondensationCalandreDesign`.
+
+## 2026-12-10 (nuit, 127) — Condenseur à calandre : nouvelle page (F7)
+
+- **Unité.** `002-thermodynamic_cycles/condenseur_calandre.rst` (nouvelle) ; liens dans `index`, `echangeurs`, `echangeur_calandre`. Corrigé dans `echangeur_calandre` : « le seul modèle où UA n'est pas une entrée » était faux.
+- **Contenu.** R-134a à 45 °C contre eau à 30 °C, `UA` disponible contre `UA` nécessaire, variantes, refus, pièges.
+- **Contrôlé.** Kakaç 2020, ex. 8.1 et 8.3 p. 266-273 : 1 232 à 1 490 W/m².K publiés, 1 409 au débit que le faisceau condense. Accord sur un seul cas, hors du domaine d'origine des formules : dit dans la page.
+- **Défauts de la bibliothèque.** Encrassement ignoré, formules de tube en calandre, puissance sans lien avec la surface (BUGS_LIB, demande déposée).
+- **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : `network.HeatExchangeElement`.

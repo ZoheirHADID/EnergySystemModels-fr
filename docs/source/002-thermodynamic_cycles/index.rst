@@ -16,6 +16,7 @@ Cycles thermodynamiques
    detente_distributeurs
    echangeurs
    echangeur_calandre
+   condenseur_calandre
    echangeur_double_tube
    echangeur_plaques
    aerorefrigerant

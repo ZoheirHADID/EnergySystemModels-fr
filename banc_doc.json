@@ -238,6 +238,19 @@
    "cran_max": 5,
    "recul": null
   },
+  "docs/source/002-thermodynamic_cycles/condenseur_calandre.rst": {
+   "blocs": 4,
+   "empreinte": "a8a6e8707871c504",
+   "mesure": "2026-12-10T06:30",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/002-thermodynamic_cycles/condenseur_evaporateur.rst": {
    "blocs": 9,
    "empreinte": "deb6be94f383d25a",
@@ -300,7 +313,7 @@
   "docs/source/002-thermodynamic_cycles/echangeur_calandre.rst": {
    "blocs": 3,
    "empreinte": "53abc741ad3278f3",
-   "mesure": "2026-12-09T05:34",
+   "mesure": "2026-12-10T06:30",
    "figures": [
     "../images/schema_echangeur_calandre.svg"
    ],
@@ -354,7 +367,7 @@
   "docs/source/002-thermodynamic_cycles/echangeurs.rst": {
    "blocs": 12,
    "empreinte": "9a8b02d40ef18a3e",
-   "mesure": "2026-12-10T06:11",
+   "mesure": "2026-12-10T06:30",
    "figures": [
     "../images/schema_echangeurs_familles.svg",
     "../images/schema_echangeurs_connexions.svg",

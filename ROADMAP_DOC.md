@@ -356,8 +356,11 @@ sans page**, traités un par tour dans cet ordre :
   `EmitterElement`, `PressureBreakerElement`, `HeadLossCurveElement` (2026-12-10,
   `004-hydraulic/vannes_regulation_reseau`). `PlateVDI.PlateGeometry` (2026-12-10,
   `002-thermodynamic_cycles/echangeur_plaques`). `TransientNetwork.ReseauTransitoire` (2026-12-10,
-  `001-heat_transfer/reseau_transitoire`). Suivante :
-  `CondensationCalandre.CondensationCalandreDesign`.
+  `001-heat_transfer/reseau_transitoire`). `CondensationCalandre.CondensationCalandreDesign` (2026-12-10,
+  `002-thermodynamic_cycles/condenseur_calandre`). Suivantes (liste F6 relue
+  le 2026-12-10, classes internes écartées) : `network.HeatExchangeElement`,
+  `ThermalNetwork.ExteriorSurfaceConvection` avec `convection_exterieure.ConvectionDOE2`,
+  `enveloppe.ParoiOrientee` / `MasseInterne`.
 - `en cours` **F8 — encadrés Validation au format commun** (demande de l'utilisateur,
   2026-12-08) : source → montage → table publié / modèle / écart → ce que disent les
   chiffres → conclusion (modèle : `002-thermodynamic_cycles/pompe.rst`). Une
