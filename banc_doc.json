@@ -2124,6 +2124,19 @@
    "cran_max": 5,
    "recul": null
   },
+  "docs/source/011-cee/rentabilite_projet.rst": {
+   "blocs": 6,
+   "empreinte": "6f9c6fb06942e459",
+   "mesure": "2026-12-10T19:43",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/011-cee/reseaux_transport.rst": {
    "blocs": 6,
    "empreinte": "6643d0b2a7dab903",

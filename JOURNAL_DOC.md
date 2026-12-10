@@ -3482,3 +3482,11 @@ expliqués dans la page.
 - **Fait.** Volume pour limiter les cycles, volume pour un appel ponctuel, effet de l'écart de pression, refus.
 - **Contrôle.** Atlas Copco 2015 § 5.6 p. 120 : 8 696 l pour 8 700 ; § 5.3.3 p. 116 : 6 973 l pour 6 895 imprimés (erreur du manuel). Bilan de cycle indépendant : 30 s à mi-débit.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** `Exergy` (`stream_exergy`, `ControlRegion`), `ProjectEconomics` ; reprise après VB60 (pompe).
+
+## 2026-12-10 (soir, 190) — Rentabilité d'un projet : temps de retour, VAN, TRI
+
+- **Unité.** `Facture.ProjectEconomics` (absent du guide) ; nouvelle page `011-cee/rentabilite_projet`. `Exergy` était déjà couvert par `exergie.rst`.
+- **Fait.** Projet de récupération de chaleur, sept hypothèses comparées, coût du MWh économisé, équipements de durées différentes, refus, pièges (taux en fraction, VAN d'Excel). Renvois depuis le chapitre CEE et la page Financement.
+- **Contrôle.** Towler et Sinnott 2022 ch. 9, ex. 9.3, 9.4, 9.6 et table 9.3 : écarts nuls, 0,1 % sur un montant que le livre arrondit.
+- **Banc.** 148 personnalisables, 152 sans exemple, 300 pages, aucun recul. **Build.** 0 warning.
+- **Suivant.** `Filter`, `FanPower.cout_annuel`, champs de `Building` ; reprise après VB60 (pompe).

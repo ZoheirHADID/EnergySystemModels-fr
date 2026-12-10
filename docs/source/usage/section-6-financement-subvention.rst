@@ -51,7 +51,8 @@ Le module ``CEE`` chiffre le volume de **Certificats d'Économies d'Énergie**
    calcule encore. Vérifiez la vôtre dans :ref:`cee_fiches_supprimees_2026` avant
    de chiffrer une prime.
 
-Le module ne calcule que les CEE : ni les autres aides, ni un plan de financement.
+Le module ``CEE`` ne calcule que les CEE, pas les autres aides. Le temps de retour, la VAN et
+le TRI du projet se calculent à part : :doc:`../011-cee/rentabilite_projet`.
 
 Par quoi commencer, selon votre question
 ========================================
@@ -73,6 +74,9 @@ Par quoi commencer, selon votre question
      - :doc:`../011-cee/principe` — ``CEE.CEE.euro_MWhcumac`` vaut
        **5 €/MWh cumac** par défaut. Ce n'est pas un prix de marché : remplacez-le
        par le vôtre
+   * - « Mon projet est-il rentable, avec ou sans prime ? »
+     - :doc:`../011-cee/rentabilite_projet` — temps de retour, VAN, TRI, coût du MWh
+       économisé
    * - « Quelles économies avant de chiffrer l'aide ? »
      - :doc:`section-3-transformation` (utilités),
        :doc:`section-4-distribution` (réseaux), puis :doc:`../007-ipmvp/index`

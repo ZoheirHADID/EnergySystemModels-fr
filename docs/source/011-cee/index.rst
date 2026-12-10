@@ -33,6 +33,7 @@ des 214 fiches en vigueur au 28/09/2026 ont leur calcul, et les
    tertiaire
    agriculture
    reseaux_transport
+   rentabilite_projet
 
 Fiches CEE, par secteur, avec leurs dates de validité
 =====================================================
