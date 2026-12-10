@@ -3593,3 +3593,11 @@ expliqués dans la page.
 - **Fait.** Section « Remonter à la source d'une valeur » dans `api` : citation d'un résultat (Kremser → `seader_2011`, p. 186-188, détenu), `cite()` et refus d'une clé inconnue (`UnknownSourceError`).
 - **Mesuré.** Sortie exécutée, sans le nombre de sources (variable). **Banc.** `api` au cran 5 (13 blocs), 302 pages, aucun recul. Cliquet 0 nom faux (3 745 citations). **Build.** 0 warning.
 - **Suivant.** Classes publiques restantes de l'état par classe (`domain.BoundaryCondition`, `execution.*`, `compiler.CompiledSystem`) ; reprises VB78, VB79.
+
+## 2026-12-10 (soir, 204) — Conditions aux limites du noyau de calcul
+
+- **Unité.** `energysystemmodels.domain.BoundaryCondition` (absente de l'état par classe).
+- **Fait.** Piège exécuté dans `noyau_calcul` : les `boundary_conditions` d'un `SystemModel` sont relues et contrôlées, mais le solveur nodal prend pressions et débits dans les paramètres des bornes.
+- **Mesuré.** Scène « Pompe et vanne d'équilibrage » : deux conditions (1,01325 et 3,6 bar) passées à 99 → résultats identiques ; cible inconnue → `invalid_model`. Défaut → BUGS_LIB, demande `sprint/demande-loop-doc-fr-boundary-conditions-2026-12-10.md`.
+- **Banc.** Page au cran 5 (6 blocs), 302 pages, aucun recul. Cliquet 0 nom faux. **Build.** 0 warning.
+- **Suivant.** `execution.*`, `compiler.CompiledSystem` ; reprises VB78, VB79.

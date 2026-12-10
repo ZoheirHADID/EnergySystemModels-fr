@@ -1903,3 +1903,11 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Traitement dans le guide.** Piège exécuté dans `002-thermodynamic_cycles/separation`.
 - **Demande.** `sprint/demande-loop-doc-fr-kremser-residu-bilan-2026-12-10.md`.
 - **Statut.** ouvert.
+
+## `energysystemmodels.domain.BoundaryCondition` — relue et contrôlée, jamais appliquée (2026-12-10)
+
+- **Constat.** Scène « Pompe et vanne d'équilibrage » : `parse_model` rend deux `BoundaryCondition` (pression 1,01325 et 3,6 bar). Toutes passées à `value = 99.0` : `service.solve` rend des `component_results` identiques. Seul `SystemModel.validate` les lit (cible inconnue → `invalid_model`) ; `adapters/nodal_network.py` ne les consulte pas.
+- **Risque.** Un modèle écrit à la main avec des conditions aux limites est calculé sans elles, sans avertissement.
+- **Traitement dans le guide.** Piège exécuté dans `noyau_calcul`.
+- **Demande.** `sprint/demande-loop-doc-fr-boundary-conditions-2026-12-10.md`.
+- **Statut.** ouvert.

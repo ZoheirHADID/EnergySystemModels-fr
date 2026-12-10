@@ -389,6 +389,52 @@ Python.** ``dmm`` en mm et ``length`` en m pour le tube, là où
 ``StraightPipe`` attend ``d_hyd`` et ``L`` en m. Pour retrouver le nom d'un
 champ, enregistrer une scène dans l'interface et lire ``parse_model``.
 
+**Les conditions aux limites du modèle ne pilotent pas le calcul.**
+``SystemModel.boundary_conditions`` (des ``BoundaryCondition`` : port visé, ``variable``,
+``value``, ``unit``) est relu depuis la scène et contrôlé (un composant inconnu est
+refusé), mais le solveur prend les pressions et débits **dans les paramètres des
+bornes** (``p``, ``pimp``, ``f``). Changer ``value`` ne change rien :
+
+.. code-block:: python
+
+   import json
+   from pathlib import Path
+
+   import PyqtSimulator
+   from energysystemmodels import service
+
+   EXEMPLES = Path(PyqtSimulator.__file__).parent / "json"
+   fichier = EXEMPLES / "3 - Hydraulique" / "Pompe et vanne d equilibrage.json"
+   modele = service.parse_model(json.loads(fichier.read_text(encoding="utf-8")))
+
+   for bc in modele.boundary_conditions:
+       print(bc.target.component_id, bc.variable, bc.value, bc.unit)
+
+   d = modele.to_dict()
+   avant = service.solve(d)["component_results"]
+   for bc in d["boundary_conditions"]:
+       bc["value"] = 99.0                       # valeur absurde
+   apres = service.solve(d)["component_results"]
+   print("résultats identiques :", avant == apres)
+
+   d["boundary_conditions"][0]["target"]["component_id"] = "inconnu"
+   try:
+       service.solve(d)
+   except service.ServiceError as err:
+       print("refusé :", err.code)
+
+Sortie réelle :
+
+.. code-block:: text
+
+   1788333274992 pressure 1.01325 bar
+   1788333276000 pressure 3.6 bar
+   résultats identiques : True
+   refusé : invalid_model
+
+Modifiez ``boundary.source`` et ``boundary.sink``, pas ``boundary_conditions``.
+Signalé à la bibliothèque.
+
 **Un composant non relié n'est pas ignoré** : il revient avec
 ``valid = False`` et un message « Non relié », pendant que le reste du réseau se
 calcule. Filtrer sur ``valid`` avant d'agréger.
