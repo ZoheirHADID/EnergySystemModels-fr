@@ -146,8 +146,8 @@ rayonnement **en parallèle** vers l'air ambiant.
 
 .. code-block:: text
 
-   Déperdition 587.8 W : convection 220.0 W, rayonnement 367.8 W
-   Surface de l'isolant 26.11 °C, h naturel 3.173 W/m².K
+   Déperdition 587.8 W : convection 220.2 W, rayonnement 367.7 W
+   Surface de l'isolant 26.11 °C, h naturel 3.177 W/m².K
 
 Avec les hypothèses de :doc:`pipe_insulation_analysis` (``beta=0.0034``,
 ``g=9.81``, σ = 5,670373·10⁻⁸ et son propre coefficient de film), le réseau

@@ -254,12 +254,12 @@ Sortie réelle :
 
 .. code-block:: text
 
-   DN100  converged  V=3.18 m/s  dP= 234726 Pa  Re= 223111
-   DN125  converged  V=2.04 m/s  dP=  76461 Pa  Re= 178489
-   DN150  converged  V=1.41 m/s  dP=  30820 Pa  Re= 148741
+   DN100  converged  V=3.18 m/s  dP= 234748 Pa  Re= 223122
+   DN125  converged  V=2.04 m/s  dP=  76468 Pa  Re= 178498
+   DN150  converged  V=1.41 m/s  dP=  30823 Pa  Re= 148748
 
 Le modèle ``StraightPipe`` appelé directement donne 234 748 / 76 468 /
-30 823 Pa : les deux chemins s'accordent à 0,01 % près. Le dictionnaire se
+30 823 Pa : les deux chemins donnent le même résultat. Le dictionnaire se
 sérialise tel quel en JSON (``json.dumps``) : c'est la forme à envoyer à une API.
 
 ----
@@ -319,8 +319,8 @@ résidu, et ne doit **pas** être affiché comme un point de fonctionnement.
 Pièges
 ======
 
-**Un débit en m³/h est converti à 1 000 kg/m³, quelle que soit la
-température.** Le même tronçon, à 7 puis à 80 °C :
+**Un débit en m³/h est converti à la température de la source.** Le débit
+massique baisse donc quand l'eau est chaude. Le même tronçon, à 7 puis à 80 °C :
 
 .. code-block:: python
 
@@ -334,14 +334,13 @@ Sortie réelle :
 
 .. code-block:: text
 
-      7 °C : 25.000 kg/s, V=2.037 m/s, dP=76461 Pa
-     80 °C : 25.000 kg/s, V=2.096 m/s, dP=70714 Pa
+        7 °C : 25.001 kg/s, V=2.037 m/s, dP=76468 Pa
+       80 °C : 24.298 kg/s, V=2.037 m/s, dP=66890 Pa
 
-À 80 °C, l'eau pèse 971,8 kg/m³ : 90 m³/h valent 24,30 kg/s, et le modèle
-``Source`` les convertit ainsi (66 890 Pa sur ce tronçon). Le solveur nodal
-injecte 25,00 kg/s, soit **92,6 m³/h réels** et une perte de charge **5,7 %
-trop forte**. Pour un réseau d'eau chaude ou d'eau glycolée, saisir le débit en
-**kg/s** (défaut inscrit dans ``BUGS_LIB.md`` du dépôt de la documentation).
+À 80 °C, l'eau pèse 971,8 kg/m³ : 90 m³/h valent 24,30 kg/s. Si votre débit
+est connu en masse, saisissez-le en kg/s. Les anciennes versions comptaient
+1 000 kg/m³ à toute température : sur ce tronçon à 80 °C, la perte de charge
+était 5,7 % trop forte.
 
 **Le puits doit avoir une pression.** ``pimp = 0`` (« libre ») n'est accepté que
 par le moteur historique de l'interface ; ce service le refuse.

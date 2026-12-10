@@ -3126,3 +3126,12 @@ expliqués dans la page.
 - **Mesuré.** 29 dates de fin sur 29 identiques aux arrêtés. 1 542 montants réseaux et transport sans écart. 15 fiches sur 15 signalées à partir du 28/11.
 - **Non vérifié.** Montants des 15 fiches : articles de l'arrêté lus dans une copie (cabinet Kohen), sans les fiches annexées ; liste reprise de la presse (VeilleBâti, Quotidiag). Reste aussi : barème AGRI-TH-108 (VB26), bonifications au 16/11/2026.
 - **Suivant.** Petites dérives des sorties Python relevées par le balayage (F4).
+
+## 2026-12-10 (matin, 145) — Sorties Python du guide comparées sans tolérance
+
+- **Unité.** F4, clos. Toutes les pages à exemples réexécutées ; chaque ligne de sortie écrite est cherchée telle quelle dans la sortie réelle.
+- **Fait.** Six pages corrigées, prose et tableaux compris : `noyau_calcul`, `chaudiere_biomasse`, `combustion_moteurs`, `froid_absorption`, `perte_pression_lineaire` (hydraulique), `reseau_thermique`.
+- **Faux piège retiré.** `noyau_calcul` disait qu'un débit en m³/h est converti à 1 000 kg/m³ à toute température. La bibliothèque est corrigée : 24,298 kg/s et 66 890 Pa à 80 °C.
+- **Équilibre chimique.** Le tableau White, Johnson & Dantzig donne maintenant les valeurs du code publié : 0,04 % d'écart au plus, et non 0,03 %.
+- **Non couvert.** Les nombres cités dans la prose et les tableaux des autres pages ; `openweathermap` (clé nécessaire) ; les blocs annoncés comme extraits.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Rejouer les défauts encore ouverts de `BUGS_LIB.md` : d'autres peuvent être corrigés sans que la page le dise.

@@ -735,10 +735,10 @@ Sortie réelle :
 
 .. code-block:: text
 
-      0 mm :  812.4 W/m  condensat 144.20 kg/h   711.7 MWh/an
-     25 mm :   84.0 W/m  condensat  14.13 kg/h    73.6 MWh/an
-     50 mm :   52.9 W/m  condensat   8.59 kg/h    46.4 MWh/an
-    100 mm :   35.0 W/m  condensat   5.39 kg/h    30.7 MWh/an
+       0 mm :  812.6 W/m  condensat 144.24 kg/h   711.9 MWh/an
+      25 mm :   84.0 W/m  condensat  14.13 kg/h    73.6 MWh/an
+      50 mm :   52.9 W/m  condensat   8.59 kg/h    46.4 MWh/an
+     100 mm :   35.0 W/m  condensat   5.39 kg/h    30.7 MWh/an
 
 **Lecture.** Les 25 premiers millimètres font l'essentiel : de **712 à
 74 MWh/an**, près de dix fois moins. Passer de 50 à 100 mm ne gagne plus que

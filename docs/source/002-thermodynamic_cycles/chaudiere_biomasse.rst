@@ -309,26 +309,26 @@ Sortie réelle :
 
     PCI sec : 18189.6 kJ/kg
     humid.  T fum.  PCI brut   η PCI   η PCS   bois       utile     rosée   condensat
-      20 %   160 °C   14063    90.1 %   80.2 %    710 kg/h   2500 kW   53.7 °C      0 kg/h
-      30 %   160 °C   12000    89.6 %   77.8 %    837 kg/h   2500 kW   56.9 °C      0 kg/h
-      40 %   160 °C    9937    88.9 %   74.6 %   1019 kg/h   2500 kW   60.5 °C      0 kg/h
-      50 %   160 °C    7874    87.9 %   70.1 %   1301 kg/h   2500 kW   64.4 °C      0 kg/h
-      40 %    50 °C    9937   104.7 %   87.9 %    941 kg/h   2720 kW   60.5 °C    329 kg/h
+      20 %   160 °C   14063    90.2 %   80.3 %    710 kg/h   2500 kW   53.7 °C      0 kg/h
+      30 %   160 °C   12000    89.7 %   77.9 %    836 kg/h   2500 kW   56.9 °C      0 kg/h
+      40 %   160 °C    9937    89.0 %   74.7 %   1017 kg/h   2500 kW   60.5 °C      0 kg/h
+      50 %   160 °C    7874    88.0 %   70.2 %   1299 kg/h   2500 kW   64.4 °C      0 kg/h
+      40 %    50 °C    9937   104.8 %   88.0 %    940 kg/h   2719 kW   60.5 °C    329 kg/h
 
 Lecture :
 
-* de 20 à 50 % d'humidité, il faut **1,8 fois plus de bois brut** (710 → 1 301
+* de 20 à 50 % d'humidité, il faut **1,8 fois plus de bois brut** (710 → 1 299
   kg/h) pour la même chaleur : chaque kilo livré contient moins de bois et plus
   d'eau à évaporer ;
-* le **rendement PCI masque l'effet** (90,1 → 87,9 %, −2 points), car le PCI sur
+* le **rendement PCI masque l'effet** (90,2 → 88,0 %, −2 points), car le PCI sur
   brut a déjà retranché l'évaporation de l'eau ; le **rendement PCS le montre**
-  (80,2 → 70,1 %, −10 points). Pour juger un bois humide, raisonnez sur PCS ou,
+  (80,3 → 70,2 %, −10 points). Pour juger un bois humide, raisonnez sur PCS ou,
   mieux, en kg de bois sec par MWh ;
 * plus le bois est humide, plus le **point de rosée monte** (53,7 → 64,4 °C) :
   la condensation devient accessible avec un retour de réseau plus chaud ;
-* à 40 % d'humidité, le **condenseur** (fumées à 50 °C) récupère 220 kW de
-  chaleur latente (2 500 → 2 720 kW utiles) avec 8 % de bois en moins, et fait
-  passer le rendement PCS de 74,6 à 87,9 %. ``useful_heat_kW`` est la chaleur
+* à 40 % d'humidité, le **condenseur** (fumées à 50 °C) récupère 219 kW de
+  chaleur latente (2 500 → 2 719 kW utiles) avec 8 % de bois en moins, et fait
+  passer le rendement PCS de 74,7 à 88,0 %. ``useful_heat_kW`` est la chaleur
   **hors condensation** : la récupération s'y ajoute ;
 * 329 kg/h de condensat à traiter et à évacuer : c'est la contrepartie.
 

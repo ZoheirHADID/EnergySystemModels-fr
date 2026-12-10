@@ -24,6 +24,8 @@ Effet : à 80 °C, 92,6 m³/h réels injectés au lieu de 90, perte de charge +5
 croît avec l'eau glycolée. Contournement dit au lecteur : saisir le débit en kg/s.
 Correction attendue : convertir avec `rho(fluide, T, P)` de la source.
 
+**Corrigé** (constaté le 10/12/2026) : 24,298 kg/s et 66 890 Pa à 80 °C. Piège retiré de `noyau_calcul`.
+
 ## `ThermodynamicCycles.Chiller` — fluide sec à rendement élevé : refoulement à la saturation exacte, CoolProp refuse
 
 Constaté le 2026-11-21 (handbook, itération 62). Avec un fluide « sec » (R245fa) et

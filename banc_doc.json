@@ -74,8 +74,8 @@
   },
   "docs/source/001-heat_transfer/reseau_thermique.rst": {
    "blocs": 3,
-   "empreinte": "9d2204b62410215d",
-   "mesure": "2026-12-10T06:53",
+   "empreinte": "e68a27feaf92f977",
+   "mesure": "2026-12-10T10:47",
    "figures": [
     "../images/schema_reseau_thermique.svg"
    ],
@@ -160,8 +160,8 @@
   },
   "docs/source/002-thermodynamic_cycles/chaudiere_biomasse.rst": {
    "blocs": 3,
-   "empreinte": "ea093e6c24c31c70",
-   "mesure": "2026-12-08T22:34",
+   "empreinte": "7bdeddc72e85a7a1",
+   "mesure": "2026-12-10T10:47",
    "figures": [
     "../images/002_chaudiere_biomasse_bilan.svg"
    ],
@@ -238,8 +238,8 @@
   },
   "docs/source/002-thermodynamic_cycles/combustion_moteurs.rst": {
    "blocs": 10,
-   "empreinte": "9314579351582967",
-   "mesure": "2026-12-09T03:08",
+   "empreinte": "9fc40088d0ce7691",
+   "mesure": "2026-12-10T10:47",
    "figures": [
     "../images/schema_combustion_moteurs.svg"
    ],
@@ -469,8 +469,8 @@
   },
   "docs/source/002-thermodynamic_cycles/froid_absorption.rst": {
    "blocs": 9,
-   "empreinte": "1015d3e5dce82648",
-   "mesure": "2026-12-10T07:14",
+   "empreinte": "d3f4463cd26e9452",
+   "mesure": "2026-12-10T10:48",
    "figures": [
     "../images/schema_absorption.svg"
    ],
@@ -1246,8 +1246,8 @@
   },
   "docs/source/004-hydraulic/perte_pression_lineaire.rst": {
    "blocs": 7,
-   "empreinte": "c7ea5365ac2f872e",
-   "mesure": "2026-12-09T21:49",
+   "empreinte": "06e68982e32aa7a1",
+   "mesure": "2026-12-10T10:48",
    "figures": [
     "../images/schema_conduite_droite.svg",
     "../images/004_straightpipe_courbe_reseau.svg"
@@ -4225,8 +4225,8 @@
   },
   "docs/source/noyau_calcul.rst": {
    "blocs": 5,
-   "empreinte": "00e2904b443b37a1",
-   "mesure": "2026-12-08T14:07",
+   "empreinte": "966f9fd577be2468",
+   "mesure": "2026-12-10T10:48",
    "figures": [],
    "blocage": null,
    "motif": "",

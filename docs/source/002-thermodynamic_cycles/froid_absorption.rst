@@ -720,7 +720,7 @@ Sortie réelle :
    T_dew_C              83.3300
    glide_K               0.0000
    h_liquid_kJ_kg      131.7000
-   h_vapor_kJ_kg      1479.0000
+   h_vapor_kJ_kg      1478.7000
 
 Fonctions bas niveau utilisables directement :
 

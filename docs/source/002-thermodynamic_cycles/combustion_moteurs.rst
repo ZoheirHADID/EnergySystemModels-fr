@@ -403,7 +403,7 @@ Index du DataFrame ``eng.df`` : ``cycle``, ``taux_compression``, ``Rendement_%``
 
    .. code-block:: text
 
-                     ReciprocatingEngine
+                        ReciprocatingEngine
       Timestamp                        None
       cycle                            otto
       taux_compression                 12.0
@@ -1002,16 +1002,16 @@ Sortie réelle :
 .. code-block:: text
 
    T_eq = 3500.0 K, bouclage = 2.0e-15
-   H2O = 0.783200 mol
+   H2O = 0.783134 mol
 
 **Attention à la base.** ``composition_out`` donne des **fractions molaires**
 (H₂O = 0,478016, somme 1,00), alors que la Table III de l'article donne des
 **moles** rapportées à la mole d'alimentation (H₂O = 0,783153, somme **1,6383**).
 Les deux colonnes du tableau ci-dessous sont donc en moles : c'est
 ``composition_out[s] * 1,6383`` que l'on compare, pas ``composition_out[s]``.
-Oublier ce facteur fait croire à un écart de **39 %** là où il est de 0,01 %.
+Oublier ce facteur fait croire à un écart de **39 %** là où il est de 0,002 %.
 
-**Les dix espèces retrouvées**, en mol pour la base de l'article (somme 1,00) :
+**Les dix espèces retrouvées**, en mol pour la base de l'article (somme 1,6383) :
 
 .. list-table:: Table III de l'article, contre le calcul
    :header-rows: 1
@@ -1023,47 +1023,47 @@ Oublier ce facteur fait croire à un écart de **39 %** là où il est de 0,01 %
      - Écart
    * - H
      - 0,040668
-     - 0,040655
-     - −0,03 %
+     - 0,040652
+     - −0,04 %
    * - H2
      - 0,147730
-     - 0,147712
-     - −0,01 %
+     - 0,147700
+     - −0,02 %
    * - H2O
      - 0,783153
-     - 0,783200
-     - +0,01 %
+     - 0,783134
+     - −0,002 %
    * - N
      - 0,001414
      - 0,001414
-     - 0
+     - −0,02 %
    * - N2
      - 0,485247
-     - 0,485256
-     - +0,002 %
+     - 0,485215
+     - −0,007 %
    * - NH
      - 0,000693
      - 0,000693
-     - 0
+     - +0,01 %
    * - NO
      - 0,027399
-     - 0,027398
-     - −0,004 %
+     - 0,027395
+     - −0,01 %
    * - O
      - 0,017947
-     - 0,017942
-     - −0,03 %
+     - 0,017940
+     - −0,04 %
    * - O2
      - 0,037314
-     - 0,037309
-     - −0,01 %
+     - 0,037306
+     - −0,02 %
    * - OH
      - 0,096872
-     - 0,096859
-     - −0,01 %
+     - 0,096851
+     - −0,02 %
 
 **Ce que ça apprend — et c'est un des rares cas vraiment validés du guide.** Les
-dix espèces tombent à **mieux que 0,03 %**, et le bouclage élémentaire vaut
+dix espèces tombent à **0,04 % près au plus**, et le bouclage élémentaire vaut
 **2,0 × 10⁻¹⁵** : ce n'est pas un accord approximatif, c'est la même solution
 numérique. Le test asservit chaque espèce à **1e-4 mol**.
 
@@ -1102,14 +1102,14 @@ l'ordre de grandeur publié de la température de flamme.
         - Écart
       * - H2O
         - 0,783153
-        - 0,783200
-        - +0,01 %
+        - 0,783134
+        - −0,002 %
       * - OH
         - 0,096872
-        - 0,096859
-        - −0,01 %
+        - 0,096851
+        - −0,02 %
 
-   **Conclusion.** Validé : dix espèces à mieux que 0,03 %, bouclage élémentaire
+   **Conclusion.** Validé : dix espèces à 0,04 % près au plus, bouclage élémentaire
    2·10⁻¹⁵ (données de l'article ; avec gri30, écarts de données jusqu'à 8 %).
 
 .. _gibbs_scene:

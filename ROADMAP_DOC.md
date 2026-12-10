@@ -404,8 +404,8 @@ sans page**, traités un par tour dans cet ordre :
 - `fait` **F5 — `docs/generate_scene_figures.py`** (cf. D2 : livré sous le nom `generate_scene_exports.py`).
 - `à faire` **F3 — cliquet** : un test qui interdit le retour de
   `energysystemmodels.` et des classes fictives dans `docs/source/`.
-- `en cours` (2026-12-10 : relevés de scène contrôlés par `tools/releves_scenes.py`, 27 sur 27 ;
-  sorties Python comparées sans tolérance, balayage lancé) **F4 — mesure complète** : un tour dédié à `--all` (54 pages non
+- `fait` (2026-12-10 : relevés de scène contrôlés par `tools/releves_scenes.py`, 27 sur 27 ;
+  sorties Python des pages à exemples comparées sans tolérance, six pages corrigées) **F4 — mesure complète** : un tour dédié à `--all` (54 pages non
   mesurées, ~1 min par page).
 
 ## H. Les ports — la base, demandée par l'utilisateur (2026-09-27)
