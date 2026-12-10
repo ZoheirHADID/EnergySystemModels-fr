@@ -252,9 +252,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/compressor.rst": {
-   "blocs": 12,
-   "empreinte": "40eab1317d76d12c",
-   "mesure": "2026-12-10T08:04",
+   "blocs": 13,
+   "empreinte": "a18a396eeafca314",
+   "mesure": "2026-12-10T14:52",
    "figures": [
     "../images/schema_compressor.svg"
    ],
@@ -298,7 +298,7 @@
   "docs/source/002-thermodynamic_cycles/dessalement_evaporation.rst": {
    "blocs": 9,
    "empreinte": "bc721d1d9032ee09",
-   "mesure": "2026-12-10T11:09",
+   "mesure": "2026-12-10T14:52",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -410,7 +410,7 @@
   "docs/source/002-thermodynamic_cycles/echangeurs.rst": {
    "blocs": 14,
    "empreinte": "b76e9224d717c4a0",
-   "mesure": "2026-12-10T14:25",
+   "mesure": "2026-12-10T14:54",
    "figures": [
     "../images/schema_echangeurs_familles.svg",
     "../images/schema_echangeurs_connexions.svg",
@@ -472,7 +472,7 @@
   "docs/source/002-thermodynamic_cycles/froid_absorption.rst": {
    "blocs": 9,
    "empreinte": "d3f4463cd26e9452",
-   "mesure": "2026-12-10T10:48",
+   "mesure": "2026-12-10T14:52",
    "figures": [
     "../images/schema_absorption.svg"
    ],
@@ -487,7 +487,7 @@
   "docs/source/002-thermodynamic_cycles/geothermie_solaire.rst": {
    "blocs": 8,
    "empreinte": "bf90d0ffd352065b",
-   "mesure": "2026-12-10T10:05",
+   "mesure": "2026-12-10T14:52",
    "figures": [
     "../images/scene_sonde_geothermique_chiasson_2016_ex_5_1.svg",
     "../images/scene_capteur_solaire_plan_kalogirou_2014_ex_4_2.svg"
@@ -4258,7 +4258,7 @@
   "docs/source/quickstart.rst": {
    "blocs": 5,
    "empreinte": "0b7f8ee877216590",
-   "mesure": "2026-12-10T08:32",
+   "mesure": "2026-12-10T14:52",
    "figures": [],
    "blocage": null,
    "motif": "",

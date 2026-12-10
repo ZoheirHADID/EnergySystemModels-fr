@@ -614,6 +614,9 @@ Sortie réelle :
    Compression     : 15.9 kW
    Conso spécifique: 4.4 kWh/m3
 
+**Créez un objet neuf par cas.** Le premier calcul fige le débit d'alimentation : doubler ensuite ``mdot_permeate`` laisse la
+puissance inchangée, et changer ``recovery`` modifie la production (:ref:`règle générale <objet_neuf_par_calcul>`).
+
 MSF (dessalement flash multi-étage)
 -----------------------------------
 

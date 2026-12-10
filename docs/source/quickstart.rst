@@ -369,6 +369,20 @@ Trois règles évitent la plupart des erreurs :
 * **Une erreur** ``PropsSI(): incompatible function arguments`` **qui cite** ``NoneType``
   signale une entrée oubliée : liaison absente, ou ni ``HP_bar`` ni ``Tcond_degC``.
 
+.. _objet_neuf_par_calcul:
+
+.. warning::
+
+   **Étude de sensibilité : créez un objet neuf à chaque calcul.** Certains modèles écrivent leur résultat dans un réglage
+   laissé vide. Au calcul suivant, ils le prennent pour votre saisie, sans message. Sont concernés :
+
+   * ``Compressor`` : puissance, pression et température de refoulement (exemple chiffré : :ref:`compresseur_reutilise`) ;
+   * ``Pump``, avec une courbe : le second calcul échoue (:ref:`pompe_npsh`) ;
+   * ``ReverseOsmosis``, ``AmmoniaWater``, ``BoreholeHeatExchanger`` et ``TwoStreamSteadyHEX`` en mode ``lmtd_inverse``.
+
+   Mettez la création dans une fonction, et appelez-la dans la boucle. Les modèles à pas de temps (ballons, régulateurs)
+   font exception : eux doivent garder leur état.
+
 La suite (condenseur, détendeur, évaporateur) est dans
 :doc:`002-thermodynamic_cycles/chiller`, et le détail des liaisons dans
 :doc:`ports_connexions`.

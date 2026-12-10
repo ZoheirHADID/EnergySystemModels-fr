@@ -722,6 +722,9 @@ Sortie réelle :
    h_liquid_kJ_kg      131.7000
    h_vapor_kJ_kg      1478.7000
 
+**Créez un objet neuf par concentration.** Après un premier calcul, changer ``w_NH3_mass`` seul n'a aucun effet : le modèle
+garde la fraction molaire déjà calculée (:ref:`règle générale <objet_neuf_par_calcul>`).
+
 Fonctions bas niveau utilisables directement :
 
 .. code-block:: python

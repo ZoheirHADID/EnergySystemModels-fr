@@ -101,6 +101,65 @@ et pression de refoulement ``Outlet.P`` = 8 bar.
    viennent du port ``Inlet`` connecté à l'amont. Sans ``Fluid_connect`` ni
    consigne ``HP_bar``/``Tcond_degC``, ``calculate()`` lève une erreur.
 
+.. _compresseur_reutilise:
+
+Piège : recalculer le même compresseur
+--------------------------------------
+
+.. code-block:: python
+
+    from CoolProp.CoolProp import PropsSI
+    from ThermodynamicCycles.Compressor import Compressor
+
+    def nouveau():
+        c = Compressor.Object()
+        c.Inlet.fluid, c.Inlet.P, c.Inlet.F = "R134a", 3e5, 0.1
+        c.Inlet.h = PropsSI("H", "P", 3e5, "T", 283.15, "R134a")         # 10 °C à l'aspiration
+        return c
+
+    def ligne(nom, c):
+        print(f"{nom:34} : {c.HP / 1e5:5.2f} bar   {c.F:.3f} kg/s   {c.Q_comp / 1000:.2f} kW")
+
+    c = nouveau()
+    c.HP_bar = 20
+    c.calculate()
+    ligne("premier calcul, 20 bar", c)
+    c.HP_bar = 10
+    c.calculate()
+    ligne("même objet, 10 bar : FAUX", c)
+    c = nouveau()
+    c.HP_bar = 10
+    c.calculate()
+    ligne("objet neuf, 10 bar", c)
+
+    c = nouveau()
+    c.Tcond_degC = 40
+    c.calculate()
+    c.Tcond_degC = 60
+    c.calculate()
+    ligne("même objet, 40 puis 60 °C : FAUX", c)
+    c = nouveau()
+    c.Tcond_degC = 60
+    c.calculate()
+    ligne("objet neuf, 60 °C", c)
+
+Sortie réelle :
+
+.. code-block:: text
+
+    premier calcul, 20 bar             : 20.00 bar   0.100 kg/s   5.53 kW
+    même objet, 10 bar : FAUX          : 10.00 bar   0.158 kg/s   5.53 kW
+    objet neuf, 10 bar                 : 10.00 bar   0.100 kg/s   3.51 kW
+    même objet, 40 puis 60 °C : FAUX   : 10.17 bar   0.100 kg/s   3.56 kW
+    objet neuf, 60 °C                  : 16.82 bar   0.100 kg/s   5.03 kW
+
+* **La puissance du premier calcul reste imposée** : à 10 bar, le modèle garde 5,53 kW et gonfle le débit de 58 %.
+* **La pression du premier calcul reste imposée** : la nouvelle température de condensation est ignorée.
+* **La température de refoulement aussi** : de 10 à 20 bar, le calcul s'arrête sur ``DischargeBelowDewPointError``.
+
+**Créez un compresseur neuf par cas**, comme avec ``nouveau()``. À défaut, remettez à ``None`` avant chaque calcul ``Q_comp``,
+``Tdischarge_target``, ``HP`` et ``HP_bar``, puis redonnez vos réglages. Le défaut est signalé à la bibliothèque.
+
 Exemple graphique avec PyqtSimulator
 ------------------------------------
 

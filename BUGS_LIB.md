@@ -1746,3 +1746,10 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - `X_F`, `Y_hmt`, `Y_eta` prennent une dimension de plus à chaque calcul : le second lève « Found array with dim 3 », avec ou sans courbe saisie, avec ou sans pression de refoulement.
 - `compute_npsh()` lit `Ti_degC` du dernier calcul : changer `Inlet.h` ne change pas le NPSH disponible, sans message.
 - Traitement dans le guide : « Pièges du NPSH » de `002-thermodynamic_cycles/pompe.rst`.
+
+## Objet recalculé : l'ancien résultat repris comme une saisie (relevé le 2026-12-10)
+
+- **Statut.** ouvert, demande `sprint/demande-loop-doc-fr-objet-recalcule-2026-12-10.md`.
+- `Compressor` : `HP_bar` de 20 à 10 bar sur le même objet, 5,53 kW au lieu de 3,51 ; `Tcond_degC` de 40 à 60 °C, pression inchangée. `ReverseOsmosis`, `AmmoniaWater`, `BoreholeHeatExchanger`, `TwoStreamSteadyHEX` (`lmtd_inverse`) : même mécanisme, mesuré.
+- Traitement dans le guide : règle dans `quickstart.rst`, démonstration dans `compressor.rst`, renvois dans `geothermie_solaire`, `froid_absorption`, `dessalement_evaporation`, `echangeurs`.
+- Après correction : rejouer `compresseur_reutilise`, retirer les renvois.

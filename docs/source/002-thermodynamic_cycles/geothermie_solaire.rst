@@ -331,6 +331,9 @@ négative.
 Pièges (sonde)
 ~~~~~~~~~~~~~~
 
+**Créez une sonde neuve par cas** si un débit est donné : la température d'entrée du premier calcul reste imposée au
+suivant (:ref:`règle générale <objet_neuf_par_calcul>`).
+
 .. code-block:: python
 
     from ThermodynamicCycles.BoreholeHeatExchanger.BoreholeHeatExchanger import Object as BHE

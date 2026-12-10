@@ -3292,3 +3292,11 @@ expliqués dans la page.
 - **Mesuré.** Même frottement que `PlateVDI` : 0,44 / 0,88 / 1,98 à 30 / 45 / 60°. `facteur_surface` 1,22 au lieu de 1 : 37,6 kPa au lieu de 30,3.
 - **Vanne 3 voies.** Page relue : déjà complète, rien à ajouter hors `Kvs_bypass` et seuils d'autorité.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Dépouiller le balayage « second `calculate()` » lancé sur les pages de modèles.
+
+## 2026-12-10 (après-midi, 166) — Recalculer un même objet
+
+- **Unité.** Tous les modèles à `calculate()` : recherche dans le code des réglages que le calcul remplit puis relit. Le balayage par exécution, commencé, a été arrêté faute de mémoire (7 pages faites).
+- **Mesuré.** Cinq classes rendent un résultat faux ou un refus après changement d'une entrée. `Compressor`, de 20 à 10 bar : 5,53 kW au lieu de 3,51, sans message.
+- **Fait.** Règle « un objet neuf par calcul » dans `quickstart`, démonstration dans `compressor`, renvois sur quatre pages. Demande à la bibliothèque.
+- **Guide.** Recherche des compresseurs, osmoses, solutions et sondes recalculés dans les exemples : aucun résultat publié touché.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Six classes repérées à la lecture, non mesurées (aéroréfrigérant, coude, calandre, multi-effets, chambre de combustion, effet système).

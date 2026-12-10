@@ -333,6 +333,8 @@ Sortie réelle :
    Qth = -146.5 kW   DTLM = 27.42 K   UA = 5343 W/K
    débit froid déduit : 1.168 kg/s
 
+**Avant un second calcul**, remettez ``Inlet2.F`` à ``None``. Sinon le débit déduit reste imposé et le bilan est refusé.
+
 ``Qth`` est compté **négativement** : c'est la variation d'enthalpie du flux 1,
 qui cède. Si l'on renseigne aussi le débit froid, le problème est
 **surdéterminé** (deux débits et deux températures de sortie) : le modèle
