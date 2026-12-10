@@ -143,7 +143,9 @@ Paramètres à personnaliser
      - Plage usuelle
      - Unité
    * - ``T_efficiency``
-     - Efficacité de température demandée ; bornée par le plafond ci-dessous
+     - Efficacité de température demandée ; bornée par le plafond ci-dessous.
+       **À remettre avant chaque calcul** si vous réutilisez le même objet : la valeur
+       réduite reste en mémoire (voir :doc:`composant_recuperateur_roue`, Pièges)
      - 50 à 85
      - %
    * - ``T_target``
@@ -160,7 +162,7 @@ Variante : efficacité abaissée à 60 %
 -------------------------------------
 
 Moins d'efficacité, moins de récupération : l'air neuf sort à 9,57 degres C au
-lieu de 16,6 degres C, l'air extrait à 8,84 degres C, et le transfert tombe à 53,6 kW.
+lieu de 14,43 degres C avec 80 %, l'air extrait à 8,84 degres C, et le transfert tombe à 53,6 kW.
 Le plafond ``T_target`` ne joue pas ici : l'efficacité demandée est déjà
 plus faible que celle qu'il imposerait.
 

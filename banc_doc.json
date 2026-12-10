@@ -732,8 +732,8 @@
   },
   "docs/source/003-ahu_modules/composant_recuperateur_plaques.rst": {
    "blocs": 3,
-   "empreinte": "c55e21f83b16aac4",
-   "mesure": "2026-12-09T21:53",
+   "empreinte": "bf28146380fbaae9",
+   "mesure": "2026-12-10T04:49",
    "figures": [
     "../images/schema_heatplateexchanger.svg"
    ],
@@ -746,9 +746,9 @@
    "recul": null
   },
   "docs/source/003-ahu_modules/composant_recuperateur_roue.rst": {
-   "blocs": 2,
-   "empreinte": "b49ee9c3051820c2",
-   "mesure": "2026-12-09T21:53",
+   "blocs": 3,
+   "empreinte": "a0163d0488eec37f",
+   "mesure": "2026-12-10T04:48",
    "figures": [
     "../images/schema_thermalwheelexchanger.svg"
    ],

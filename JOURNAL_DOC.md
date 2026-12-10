@@ -2891,3 +2891,11 @@ expliqués dans la page.
 - **Corrigé.** La page disait qu'aucun exemple publié n'était rejoué : faux. Exemple `HeatingCoilNUT` refait avec les bonnes options (21,7 → 27,1 kW). Formule de `Eff` de `CoolingCoil_Tc`. `To_target` ne limite pas la sortie.
 - **Défauts signalés.** `CoolingCoil` ajoute de l'eau à un air plus sec que `w_target` ; défauts de `HeatingCoilNUT`.
 - **Banc.** 5 → 5. **Build.** 0 warning. **Suivant.** F8 : `composant_recuperateur_roue`, dernière page sans chiffre de contrôle, puis F7.
+
+## 2026-12-10 (nuit, 118) — `composant_recuperateur_roue` : ASHRAE 2008 rejoué, efficacité écrasée (F8)
+
+- **Unité.** `003-ahu_modules/composant_recuperateur_roue.rst` ; deux retouches sur `composant_recuperateur_plaques.rst`.
+- **Contrôlé.** ASHRAE 2008 ch. 25 ex. 1 : 29,5 °C des deux côtés, chaleur sensible +1 %. Latent −14,6 kW pour −10,9 : le livre lit 8,8 g/kg au lieu de 9,3.
+- **Corrigé.** La page disait qu'aucun exemple publié n'était rejoué : faux. Scène : la roue humidifie l'air neuf, la page n'en disait rien. Plaques : 14,43 °C à 80 %, pas 16,6.
+- **Défauts signalés.** `T_efficiency` écrasée d'un calcul à l'autre (roue et plaques) ; air rejeté à plus de 100 % HR.
+- **Banc.** 5 → 5. **Build.** 0 warning. **Suivant.** F8 n'a plus de page sans chiffre de contrôle, hors 006-pinch (verrouillé) et pages sans objet. F7 : classe suivante, `DoublePipe`.

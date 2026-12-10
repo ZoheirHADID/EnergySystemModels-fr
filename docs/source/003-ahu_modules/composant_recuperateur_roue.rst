@@ -104,11 +104,11 @@ Paramètres à personnaliser
      - Plage usuelle
      - Unité
    * - ``T_efficiency``
-     - Efficacité demandée, appliquée à l'**enthalpie** : chaleur et humidité
+     - Efficacité demandée, la même pour la **température** et pour l'**enthalpie**
      - 50 à 85
      - %
    * - ``T_target``
-     - Plafond de soufflage (comme la plaque)
+     - Plafond de soufflage en hiver (comme la plaque) ; sans effet en été
      - 14 à 20
      - °C
    * - débits des deux entrées
@@ -147,13 +147,139 @@ Sortie réelle :
 
    9.57 5.381 12.401 84.866
 
-.. admonition:: Validation : méthode de référence (pas encore d'exemple publié rejoué)
+Pièges
+------
+
+* **Remettez** ``T_efficiency`` **à sa valeur avant chaque calcul** si vous réutilisez le même objet.
+  Quand la roue atteint ``T_target``, le modèle réduit ``T_efficiency`` et garde la valeur réduite
+  pour les calculs suivants. Dans le contrôle ci-dessous, le retour à −5 °C ne rend plus que 59 kW au
+  lieu de 113.
+* **Par grand froid, contrôlez l'humidité de l'air rejeté** (``Outlet2.RH``). Le modèle ne calcule ni
+  condensation ni givre : il peut rendre plus de 100 % sans message. Le résultat n'est alors pas
+  physique.
+* **Une seule efficacité** pour la température et l'enthalpie. Une roue dont le constructeur donne deux
+  valeurs différentes ne peut pas être représentée.
+* **À débits égaux en m³/h, les masses d'air diffèrent** : l'air froid est plus dense. C'est pourquoi
+  l'exemple sort à 13,2 °C et non à −5 + 0,75 × 27 = 15,3 °C.
+
+Contrôle : exemple publié et cas limites
+----------------------------------------
+
+.. code-block:: python
+
+   from AHU.HeatRecovery.Thermal_wheel_exchanger import Object as ThermalWheel
+   from AHU.FreshAir.FreshAir import Object as FreshAir
+
+   def air(T, RH, sec_kgs=None, m3h=None):           # débit en kg/s d'air sec ou en m³/h
+       a = FreshAir()
+       a.T, a.RH = T, RH
+       if m3h:
+           a.F_m3h = m3h
+       else:
+           a.F = sec_kgs
+           a.calculate()
+           a.F = sec_kgs * (1 + a.w / 1000)
+       a.calculate()
+       return a.Outlet
+
+   def calcul(roue, neuf, extrait):
+       roue.Inlet1, roue.Inlet2 = neuf, extrait
+       roue.calculate()
+       return roue
+
+   # 1. ASHRAE 2008, ch. 25, exemple 1 : 35 °C / 20 % et 24 °C / 50 %, 5 kg/s chacun, 50 %
+   r = ThermalWheel()
+   r.T_efficiency = 50
+   calcul(r, air(35, 20, 5.0), air(24, 50, 5.0))
+   print(f"air neuf   : {r.T1o:.2f} °C (publié 29,5), {r.Outlet1.w:.2f} g/kg (publié 7,95)")
+   print(f"air rejeté : {r.T2o:.2f} °C (publié 29,5), {r.Outlet2.h:.1f} kJ/kg (publié 50,9)")
+   print(f"sensible   : {r.sensible_heat_transfer2:.1f} kW (publié 27,5)")
+   print(f"humidité de l'air extrait à 24 °C / 50 % : {r.Inlet2.w:.2f} g/kg (le livre lit 8,8)")
+   latent = r.heat_transfer2 - r.sensible_heat_transfer2
+   print(f"latent     : {latent:.1f} kW (publié -10,9) ; total {r.heat_transfer2:.1f} kW")
+
+   # 2. même objet réutilisé heure après heure : l'efficacité réduite reste en mémoire
+   print("objet réutilisé :")
+   r = ThermalWheel()
+   r.T_efficiency = 80
+   for T in (-5, 12, -5):
+       calcul(r, air(T, 80, m3h=10000), air(22, 50, m3h=10000))
+       print(f"  {T:3d} °C : efficacité {r.T_efficiency:.1f} %, {r.heat_transfer1:.1f} kW")
+
+   # 3. grand froid : humidité relative de l'air rejeté
+   print("air rejeté, roue à 80 % :")
+   for T in (0, -5, -10, -15, -20):
+       r = ThermalWheel()
+       r.T_efficiency, r.T_target = 80, 30
+       calcul(r, air(T, 80, m3h=10000), air(22, 50, m3h=10000))
+       print(f"  {T:3d} °C : {r.Outlet2.T:6.1f} °C, {r.Outlet2.RH:.0f} % HR")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   air neuf   : 29.51 °C (publié 29,5), 8.14 g/kg (publié 7,95)
+   air rejeté : 29.48 °C (publié 29,5), 50.5 kJ/kg (publié 50,9)
+   sensible   : 27.8 kW (publié 27,5)
+   humidité de l'air extrait à 24 °C / 50 % : 9.30 g/kg (le livre lit 8,8)
+   latent     : -14.6 kW (publié -10,9) ; total 13.2 kW
+   objet réutilisé :
+      -5 °C : efficacité 80.0 %, 113.2 kW
+      12 °C : efficacité 41.5 %, 18.2 kW
+      -5 °C : efficacité 41.5 %, 58.7 kW
+   air rejeté, roue à 80 % :
+       0 °C :    4.5 °C, 78 % HR
+      -5 °C :    0.5 °C, 82 % HR
+     -10 °C :   -3.4 °C, 93 % HR
+     -15 °C :   -7.4 °C, 112 % HR
+     -20 °C :  -11.3 °C, 140 % HR
+
+.. admonition:: Validation : ASHRAE 2008, ch. 25, exemple 1
    :class: validation
 
-   **Récupérateur rotatif** : efficacités sensible et latente au sens d'ASHRAE (éq. 4a-4c pour le latent).
-   Aucun test de la librairie ne confronte encore la roue à un exemple chiffré publié : c'est un chantier ouvert.
+   **Source** : ASHRAE Handbook, *HVAC Systems and Equipment*, 2008 (SI), ch. 25, exemple 1,
+   p. 25.3-25.4 ; valeurs transcrites dans le test de la bibliothèque.
+   **Montage** : première partie du code ci-dessus.
 
-   Source : **ASHRAE Handbook — HVAC Systems and Equipment, 2008 (SI)**, ch. 25 (*Air-to-Air Energy Recovery*).
+   .. list-table::
+      :header-rows: 1
+      :widths: 46 18 18 18
+
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - Température de l'air neuf en sortie
+        - 29,5 °C
+        - 29,5 °C
+        - 0
+      * - Température de l'air rejeté
+        - 29,5 °C
+        - 29,5 °C
+        - 0
+      * - Chaleur sensible
+        - 27,5 kW
+        - 27,8 kW
+        - +1 %
+      * - Enthalpie de l'air rejeté
+        - 50,9 kJ/kg
+        - 50,5 kJ/kg
+        - −0,8 %
+      * - Humidité de l'air neuf en sortie
+        - 7,95 g/kg
+        - 8,14 g/kg
+        - +2 %
+      * - Chaleur latente
+        - −10,9 kW
+        - −14,6 kW
+        - 34 %
+
+   **Ce que disent les chiffres.** L'écart sur la chaleur latente vient surtout de la lecture du livre :
+   il prend 8,8 g/kg pour de l'air à 24 °C et 50 %, alors que cet état contient 9,3 g/kg.
+
+   **Conclusion.** Les températures et la chaleur sensible sont validées à débits égaux et pour une
+   efficacité de 50 %. La chaleur latente ne l'est pas sur ce cas. Les débits inégaux, le régime d'hiver
+   et le givre n'ont pas de référence publiée ici.
 
 .. _roue_scene:
 
@@ -206,18 +332,9 @@ la même température et à la même humidité** : c'est exactement ce que fait 
 **enthalpique** — elle échange chaleur **et** humidité, et les deux flux tendent vers
 un état commun.
 
-**Le chiffre à retenir** : **−13,268 kW** échangés, soit **13,3 kW** de froid
-gratuit en été. Une roue purement sensible aurait laissé l'humidité inchangée et
-donné un tout autre état de sortie : c'est la différence entre efficacité
-**sensible** et efficacité **enthalpique**, et c'est cette dernière que le nœud
-applique ici (``heff = 50,0``).
+**Attention au signe de l'humidité.** La roue refroidit l'air neuf de 5,5 K, mais l'humidifie : il entre
+plus sec que l'air extrait (environ 7,0 contre 9,3 g/kg). Les **13,3 kW** affichés sont la différence entre environ
+28 kW de chaleur retirée et 15 kW d'humidité apportée. Par temps chaud et sec, une roue sans échange d'humidité
+refroidirait autant sans humidifier.
 
-.. warning::
-
-   **Aucun test de la librairie ne confronte encore la roue à un exemple chiffré
-   publié** — c'est dit dans l'encadré ci-dessous. Cette scène ne change rien à ce
-   constat : elle **montre** le modèle, elle ne le **valide** pas. Les 29,50 °C
-   affichés viennent du modèle lui-même, pas d'une source. Un « 29,5 °C publié »
-   figure dans le titre du capteur ; il ne faut pas le lire comme une validation.
-
-
+La scène reprend l'exemple publié d'ASHRAE ; la comparaison est faite dans le contrôle ci-dessus.

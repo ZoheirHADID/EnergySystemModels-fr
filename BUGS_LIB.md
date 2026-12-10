@@ -1548,3 +1548,11 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Constat 2.** `HeatingCoilNUT` par défaut : −12,7 % sur Çengel 2015 ex. 11-6, −20 % sur l'exemple du guide. Juste avec `arrangement` et `cp_water_model`.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-batteries-2026-12-10.md`.
 - **Statut.** ouvert. Après correction : retirer les deux avertissements, rejouer la page.
+
+## 2026-12-10 — Récupérateurs d'air : `T_efficiency` écrasée par `calculate()`
+
+- **Pages.** `003-ahu_modules/composant_recuperateur_roue`, `composant_recuperateur_plaques`.
+- **Constat 1.** L'efficacité réduite par `T_target` reste en mémoire : à −5 °C, après un calcul à 12 °C, 58,7 kW au lieu de 113,2 (roue), 37,1 au lieu de 71,5 (plaques).
+- **Constat 2.** Roue : air rejeté à 112 % HR à −15 °C, 140 % à −20 °C, sans message.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-recuperateurs-2026-12-10.md`.
+- **Statut.** ouvert. Après correction : reprendre les pièges des deux pages et le contrôle de la roue.
