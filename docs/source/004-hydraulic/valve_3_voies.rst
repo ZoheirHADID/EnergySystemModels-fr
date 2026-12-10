@@ -125,7 +125,8 @@ Autorité et dimensionnement
 La vanne est **correctement dimensionnée** quand sa perte de charge grande
 ouverte est du même ordre que la perte de charge de la branche à débit variable,
 soit une **autorité** :math:`a = \Delta P_{V100} / (\Delta P_{V100} + \Delta P_{\text{branche}}) \approx 0{,}5`
-(plage acceptable 0,3–0,7). Le critère dépend du montage :
+(plage acceptée par défaut : 0,3 à 0,7 ; ASHRAE conseille 0,25 à 0,5, :ref:`voir plus bas <vanne3v_debit_reel>`).
+Le critère dépend du montage :
 
 - **répartition / décharge** : :math:`\Delta P_{\text{vanne}} = \Delta P_{ls} + \Delta P_a`
 - **mélange** : :math:`\Delta P_{\text{vanne}} \approx \Delta P_{lp} = \Delta P_e`
@@ -213,6 +214,18 @@ Paramètres à personnaliser
      - débit de dimensionnement et perte de la branche à débit variable
      - Nécessaires à ``check_sizing()`` ; sans ``design_flow_kg_s``, le calcul
        prend ``F_max`` (10 kg/s par défaut).
+   * - ``authority_target``, ``authority_min``, ``authority_max``
+     - autorité visée (0,5) et plage acceptée (0,3 à 0,7)
+     - DN conseillé, et acceptation ou refus par ``check_sizing()``.
+   * - ``Kvs_bypass``
+     - Kvs de la voie d'équerre (m³/h), lu au catalogue ; vide, il vaut
+       ``bypass_kvs_ratio`` × Kvs de la voie directe
+     - Perte du bipasse seulement. En répartition, DN40 et 2 kg/s tout en
+       bipasse : 0,13 bar par défaut, 0,36 bar avec 12 m³/h.
+   * - ``F_min``, ``F_max``
+     - plage de débit prévue (0,1 à 10 kg/s)
+     - Hors plage, ``design_flow_violation`` passe à ``True`` et
+       ``last_warning`` le dit. Le calcul continue.
 
 Variante exécutée : commande d'ouverture et caractéristique
 -----------------------------------------------------------
@@ -280,6 +293,127 @@ Sortie réelle :
    petite » ; et inversement pour le DN50. **Fiez-vous au message, à
    l'autorité et au DN conseillé** (DN40 ici : le DN dont le Kvs est le plus
    proche du Kvs visé), pas au mot du verdict. Défaut consigné dans ``BUGS_LIB.md``.
+
+.. _vanne3v_debit_reel:
+
+Débit réel selon l'autorité
+---------------------------
+
+La caractéristique du catalogue est mesurée à pression constante. Sur un réseau, la pression aux bornes de la vanne monte
+quand elle se ferme : le débit baisse moins que prévu. ``installed_characteristic(x)`` donne ce débit réel, en fraction du
+débit grande ouverte :
+
+.. math::
+
+   \frac{Q}{Q_{max}} = \frac{\varphi(x)}{\sqrt{a + (1-a)\,\varphi(x)^2}}
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Valve3Way import Valve3Way
+
+    def vanne(DN, loi):
+        V = Valve3Way.Object(mode="mixing")
+        V.DN, V.valve_characteristic = DN, loi
+        V.design_flow_kg_s = 2.0                  # kg/s
+        V.dp_control_branch_bar = 0.20            # perte de la branche à débit variable
+        V.authority_min, V.authority_max = 0.25, 0.5     # plage conseillée par ASHRAE
+        V.authority_target = 0.35
+        return V
+
+    print("DN     autorité  accepté   débit réel (%) à 25 / 50 / 75 % d'ouverture")
+    for DN in ("DN32", "DN40", "DN50", "DN65"):
+        for loi in ("linear", "equal_percentage"):
+            V = vanne(DN, loi)
+            s = V.check_sizing()
+            q = [100 * V.installed_characteristic(x) for x in (0.25, 0.5, 0.75)]
+            print(f"{DN}   {s['authority']:.2f}      {'oui' if s['ok'] else 'non'}       "
+                  f"{q[0]:3.0f} / {q[1]:3.0f} / {q[2]:3.0f}   {loi}")
+    print("DN conseillé :", s["recommended_DN"], f"(Kvs visé {s['recommended_Kvs']:.1f})")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    DN     autorité  accepté   débit réel (%) à 25 / 50 / 75 % d'ouverture
+    DN32   0.64      non        31 /  58 /  82   linear
+    DN32   0.64      non         7 /  18 /  45   equal_percentage
+    DN40   0.39      oui        38 /  68 /  88   linear
+    DN40   0.39      oui         8 /  22 /  54   equal_percentage
+    DN50   0.22      non        48 /  77 /  92   linear
+    DN50   0.22      non        11 /  29 /  65   equal_percentage
+    DN65   0.09      non        64 /  88 /  97   linear
+    DN65   0.09      non        17 /  42 /  80   equal_percentage
+    DN conseillé : DN40 (Kvs visé 21.9)
+
+* **Une vanne trop grande ne règle presque plus.** En DN65 linéaire, un quart d'ouverture donne déjà 64 % du débit.
+* **L'égal pourcentage compense** une partie de cet effet : 17 % au même point.
+* **La plage change le choix.** Le DN32 (0,64) est accepté par défaut, refusé avec la plage d'ASHRAE.
+* **Appelez** ``check_sizing()`` **d'abord.** Sans autorité calculée, la méthode prend ``authority_target``, sans le dire.
+
+Contrôle : les courbes d'ASHRAE
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Valve3Way import Valve3Way
+
+    # ASHRAE HVAC Systems and Equipment 2024 (SI), ch. 46, fig. 21 p. 46.10 : débit (%) relevé sur les courbes
+    FIGURE = {0.10: (62.8, 82.5, 92.9, 98.5), 0.25: (42.3, 64.3, 80.6, 92.5),
+              0.50: (32.2, 53.9, 72.7, 88.5), 1.00: (24.9, 44.9, 64.9, 84.9)}
+    V = Valve3Way.Object(mode="mixing")           # caractéristique linéaire par défaut
+    for a, lu in FIGURE.items():
+        calcul = [100 * V.installed_characteristic(x, authority=a) for x in (0.25, 0.45, 0.65, 0.85)]
+        ecart = max((c - f for c, f in zip(calcul, lu)), key=abs)
+        print(f"a = {a:.2f}  modèle " + " ".join(f"{c:5.1f}" for c in calcul)
+              + "   figure " + " ".join(f"{f:5.1f}" for f in lu) + f"   écart max {ecart:+.1f} points")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    a = 0.10  modèle  63.2  84.7  93.8  98.1   figure  62.8  82.5  92.9  98.5   écart max +2.2 points
+    a = 0.25  modèle  45.9  71.0  86.3  95.5   figure  42.3  64.3  80.6  92.5   écart max +6.7 points
+    a = 0.50  modèle  34.3  58.0  77.1  91.6   figure  32.2  53.9  72.7  88.5   écart max +4.4 points
+    a = 1.00  modèle  25.0  45.0  65.0  85.0   figure  24.9  44.9  64.9  84.9   écart max +0.1 points
+
+.. admonition:: Validation partielle : débit réel d'une vanne linéaire
+   :class: validation
+
+   **Source.** *ASHRAE Handbook — HVAC Systems and Equipment*, 2024 (SI), ch. 46 : plage d'autorité 0,25 à 0,5 p. 46.9 ;
+   fig. 21 et 22 p. 46.10, courbes relevées au pixel.
+
+   **Montage.** Vanne linéaire, quatre ouvertures, quatre autorités.
+
+   .. list-table::
+      :header-rows: 1
+
+      * - Autorité
+        - Figure, à 45 % d'ouverture
+        - Modèle
+        - Écart le plus grand des quatre ouvertures
+      * - 0,10
+        - 82,5 %
+        - 84,7 %
+        - +2,2 points
+      * - 0,25
+        - 64,3 %
+        - 71,0 %
+        - +6,7 points
+      * - 0,50
+        - 53,9 %
+        - 58,0 %
+        - +4,4 points
+      * - 1,00
+        - 44,9 %
+        - 45,0 %
+        - +0,1 point
+
+   **Ce que disent les chiffres.** Le modèle et la figure montrent la même déformation. Aux autorités 0,25 et 0,5, le modèle
+   donne un peu plus de débit. Le livre n'imprime pas la formule de ses courbes : l'écart n'est pas expliqué.
+
+   **Conclusion.** Pour une vanne linéaire, comptez sur le débit réel à 7 points près. **L'égal pourcentage n'est pas
+   validé** : la figure 22 part d'une autre courbe de catalogue que R = 50, et la formule appliquée à cette courbe ne
+   redonne pas les autres. À 55 % d'ouverture et 0,1 d'autorité : 40 % calculés, 58 % lus.
 
 .. _validation_vanne_3_voies_ashrae:
 

@@ -3308,3 +3308,10 @@ expliqués dans la page.
 - **Fait.** Démonstration `coude_rayon_vide`, consigne sur quatre pages, liste du démarrage rapide complétée, demande à la bibliothèque complétée.
 - **Guide.** Tous les exemples de coude donnent `R_0` : aucun résultat publié touché.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Options de la bibliothèque absentes du guide.
+
+## 2026-12-10 (après-midi, 168) — Vanne trois voies : débit réel selon l'autorité
+
+- **Unité.** `Valve3Way` : `installed_characteristic`, `authority_target/min/max`, `Kvs_bypass`, `F_min`, jamais cités dans le guide.
+- **Fait.** Section « Débit réel selon l'autorité » dans `valve_3_voies` (quatre DN, deux caractéristiques), lignes ajoutées à la table de personnalisation.
+- **Contrôle.** ASHRAE HVAC Systems and Equipment 2024, ch. 46, fig. 21 p. 46.10, relevée au pixel : 2,2, 6,7, 4,4 et 0,1 points au plus. Fig. 22 (égal pourcentage) non retrouvée par la formule, dit sur la page.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Options restantes : gaines (`d_equiv_model`, `xi_singular`), coude rectangulaire (`a0_over_b0`), régulateur adaptatif.
