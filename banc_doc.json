@@ -75,7 +75,7 @@
   "docs/source/001-heat_transfer/reseau_thermique.rst": {
    "blocs": 3,
    "empreinte": "e68a27feaf92f977",
-   "mesure": "2026-12-10T10:47",
+   "mesure": "2026-12-10T21:56",
    "figures": [
     "../images/schema_reseau_thermique.svg"
    ],
@@ -88,9 +88,9 @@
    "recul": null
   },
   "docs/source/001-heat_transfer/reseau_transitoire.rst": {
-   "blocs": 4,
-   "empreinte": "f7d73f5b208cd589",
-   "mesure": "2026-12-10T06:21",
+   "blocs": 5,
+   "empreinte": "81e5ddea7bd27159",
+   "mesure": "2026-12-10T21:55",
    "figures": [],
    "blocage": null,
    "motif": "",

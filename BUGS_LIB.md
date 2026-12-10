@@ -1887,3 +1887,11 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Traitement dans le guide.** `003-batiment/buildingrc`, section des émetteurs, piège nommé.
 - **Demande.** `sprint/demande-loop-doc-fr-radiateur-retour-2026-12-10.md`.
 - **Statut.** ouvert.
+
+## `HeatTransfer.TransientNetwork.CapaciteThermique` — refusée par `ReseauTransitoire.noeud` (2026-12-10)
+
+- **Constat.** La docstring dit « c'est `ReseauTransitoire` qui l'intègre », mais `ReseauTransitoire(1).noeud(CapaciteThermique(500.0))` lève `TypeError: float() argument must be ... not 'CapaciteThermique'`. Aucun module de `src/` ne l'instancie : la classe n'est utilisée que par son test.
+- **Contrôlé juste.** `noeud(CapaciteThermique(500.0).capacite_J_K)` rend l'indice 0 ; capacité négative refusée par les deux.
+- **Traitement dans le guide.** Piège nommé dans `001-heat_transfer/reseau_transitoire`.
+- **Demande.** `sprint/demande-loop-doc-fr-capacite-thermique-2026-12-10.md`.
+- **Statut.** ouvert.

@@ -83,6 +83,10 @@ une itération. Les matériaux et la lame d'air (``material="Air"``) sont ceux d
 Paramètres à personnaliser
 --------------------------
 
+Chaque élément porte deux ports de chaleur ``HeatPort`` (``port_a``, ``port_b``) ; une température
+imposée n'en a qu'un (``port``). ``Heat_connect`` relie deux ports. Après ``solve()``, chaque port
+donne sa température (``T`` en K, ``T_degC`` en °C) ; avant, ``T`` vaut ``None``.
+
 .. list-table::
    :header-rows: 1
    :widths: 35 40 25

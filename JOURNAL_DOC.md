@@ -3538,3 +3538,11 @@ expliqués dans la page.
 - **Mesuré.** Trou gardé `nan` au pas ; à l'heure, 160 kW = moyenne de 3 quarts d'heure sur 4 (trou effacé sans signe, nommé en piège) ; t = 1 000 s : 110 en palier, 111,1 en linéaire.
 - **Banc.** Page au cran 5, 302 pages, aucun recul. Cliquet 0 nom faux. **Build.** 0 warning.
 - **Suivant.** Classes encore absentes de l'état par classe (`ThermalNetwork.HeatPort`, `TransientNetwork.CapaciteThermique`) ; reprises VB78, VB79.
+
+## 2026-12-10 (soir, 197) — Ports de chaleur et capacité thermique
+
+- **Unité.** `ThermalNetwork.HeatPort` et `TransientNetwork.CapaciteThermique`, absents de l'état par classe.
+- **Fait.** `reseau_thermique` : ports `port_a`/`port_b`/`port`, `Heat_connect`, `T` et `T_degC` après `solve()`. `reseau_transitoire` : piège exécuté, `noeud()` refuse une `CapaciteThermique`.
+- **Mesuré.** `noeud(CapaciteThermique(500.0))` → `TypeError` ; `.capacite_J_K` → indice 0. Défaut → BUGS_LIB, demande `sprint/demande-loop-doc-fr-capacite-thermique-2026-12-10.md`.
+- **Banc.** Deux pages au cran 5, 302 pages, aucun recul. Cliquet 0 nom faux. **Build.** 0 warning.
+- **Suivant.** Noyaux du solveur (`hydraulic.*Kernel`, `aeraulic.*Kernel`) : une table de correspondance composant → noyau dans `noyau_calcul` ; reprises VB78, VB79.

@@ -173,6 +173,28 @@ Pièges
 * **constantes_de_temps_s() ne donne pas la durée de réchauffement.** Elle sert à régler le découpage. Ici, elle affiche
   17,5 et 11,6 h, alors que l'ensemble se réchauffe avec une constante de temps de 110 h.
 * **Un nœud sans masse relié à rien** provoque l'erreur « Singular matrix ».
+* **noeud() attend un nombre, pas une CapaciteThermique.** La classe ``CapaciteThermique`` contrôle
+  qu'une capacité n'est pas négative, mais ``noeud()`` la refuse :
+
+  .. code-block:: python
+
+     from HeatTransfer.TransientNetwork import CapaciteThermique, ReseauTransitoire
+
+     r = ReseauTransitoire(1)
+     try:
+         r.noeud(CapaciteThermique(500.0))
+     except TypeError as err:
+         print("refusé :", err)
+     print("indice :", r.noeud(CapaciteThermique(500.0).capacite_J_K))
+
+  Sortie réelle :
+
+  .. code-block:: text
+
+     refusé : float() argument must be a string or a real number, not 'CapaciteThermique'
+     indice : 0
+
+  Passez ``.capacite_J_K``, ou directement le nombre. Signalé à la bibliothèque.
 
 Contrôle : Çengel et solution exacte
 ------------------------------------
