@@ -769,14 +769,16 @@ Pièges
 
 - **Un dictionnaire omis ou vide est ignoré.** Sans ``comp_params`` (ou avec
   ``comp_params={}``), les défauts de la table ne s'appliquent pas :
-  ``Tcond_degC`` reste à ``None`` et ``calculate_cycle()`` lève un
-  ``TypeError: PropsSI(): incompatible function arguments`` qui ne dit pas
-  quel paramètre manque. Même chose pour ``Ti_degC`` sans ``evap_params``.
+  ``Tcond_degC`` reste à ``None`` et ``calculate_cycle()`` lève
+  ``MissingInputError: Compresseur : donner HP_bar ou Tcond_degC``. Sans
+  ``evap_params``, c'est ``Ti_degC`` qui manque, et le message est moins clair :
+  ``TypeError: PropsSI(): incompatible function arguments``.
   Passez toujours les trois dictionnaires avec **au moins une clé** chacun
   (``comp_params={'eta_is': 0.8}`` suffit à déclencher les autres défauts).
-- **Une ligne parasite** ``test HP calculation 1016593.02…`` est imprimée par
-  le compresseur à chaque calcul (haute pression en Pa). Elle est omise des
-  sorties publiées sur cette page ; elle ne signale aucune erreur.
+- **Fluide sec et bon rendement : compression humide refusée.** Avec du R245fa
+  (45 °C / 105 °C, surchauffe 5 K, ``eta_is`` 0,85), le refoulement tombe dans
+  la cloche (titre 0,986) et le calcul lève ``WetDischargeError``. Augmentez la
+  surchauffe : à 10 K, le même cas passe, avec un COP de 4,10.
 - ``Q_comp`` s'exprime en **W** dans ``comp_params`` mais se lit en **kW**
   dans ``ch.df``.
 - ``Q_losses`` peut s'afficher ``-0.0`` : c'est un zéro.

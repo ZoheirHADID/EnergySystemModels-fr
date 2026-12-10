@@ -242,17 +242,17 @@ Cas limite refusé : basse pression non imposée
     # Outlet.P oublié
     try:
         v.calculate()
-    except TypeError as erreur:
-        print("Refusé :", type(erreur).__name__, "-", str(erreur).splitlines()[0])
+    except ValueError as erreur:
+        print("Refusé :", type(erreur).__name__, "-", erreur)
 
 Sortie réelle :
 
 .. code-block:: text
 
-   Refusé : TypeError - PropsSI(): incompatible function arguments. The following argument types are supported:
+   Refusé : MissingInputError - Détendeur : Outlet.P n'est pas renseigné.
 
-Le message vient de CoolProp et ne nomme pas ``Outlet.P`` : si vous le voyez
-sur un détendeur, vérifiez d'abord que la basse pression est imposée.
+Le message nomme l'entrée à renseigner. Une version plus ancienne affiche à la
+place une erreur de CoolProp (``PropsSI(): incompatible function arguments``).
 
 Pièges
 ~~~~~~
@@ -269,18 +269,20 @@ Pièges
     v.Inlet.P = 3.5e5
     v.Inlet.h = ThermoPropsSI("H", "P", 3.5e5, "T", 273.15, "R134a")
     v.Outlet.P = 10e5           # 10 bar en sortie pour 3,5 bar en entrée
-    v.calculate()
-    print("sortie :", round(v.Outlet.T - 273.15, 2), "°C, Q_exp =", v.Q_exp, "W")
+    try:
+        v.calculate()
+    except ValueError as erreur:
+        print("Refusé :", erreur)
 
 Sortie réelle :
 
 .. code-block:: text
 
-   sortie : -0.11 °C, Q_exp = 0.0 W
+   Refusé : Détendeur : pression de sortie 10 bar supérieure à l'entrée 3.5 bar.
 
-* **Une pression de sortie plus haute que l'entrée n'est pas refusée** : le
-  modèle « détend » de 3,5 à 10 bar sans message. Vérifiez
-  ``Outlet.P < Inlet.P``.
+* **Une pression de sortie plus haute que l'entrée est refusée** depuis le
+  10/12/2026. Avec une version plus ancienne, le modèle « détend » de 3,5 à
+  10 bar sans message : vérifiez ``Outlet.P < Inlet.P``.
 * **Le titre de sortie n'est pas publié** : ni ``df`` ni ``Outlet`` ne portent
   ``Q`` ; calculez-le comme dans la variante.
 * **Q_exp vaut toujours 0** : c'est la définition d'une détente

@@ -26,7 +26,9 @@ Correction attendue : convertir avec `rho(fluide, T, P)` de la source.
 
 **Corrigé** (constaté le 10/12/2026) : 24,298 kg/s et 66 890 Pa à 80 °C. Piège retiré de `noyau_calcul`.
 
-## `ThermodynamicCycles.Chiller` — fluide sec à rendement élevé : refoulement à la saturation exacte, CoolProp refuse
+## ✅ CORRIGÉ (lib 61e916dc, revérifié le 2026-12-10) — `ThermodynamicCycles.Chiller` — fluide sec à rendement élevé : refoulement à la saturation exacte, CoolProp refuse
+
+- Le cas lève `WetDischargeError` (titre 0,986) et dit d'augmenter la surchauffe ; à 10 K il passe (COP 4,10).
 
 Constaté le 2026-11-21 (handbook, itération 62). Avec un fluide « sec » (R245fa) et
 un rendement isentropique élevé, le calcul échoue dès que la condensation
@@ -1019,6 +1021,10 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Traitement dans le guide** : `pip install openpyxl` indiqué ; exemple protégé.
 - **Corrigé le 28/09/2026** : `setup.py` déclare désormais `openpyxl` et `requests` dans `install_requires`.
 
+## Relecture du 2026-12-10 : constats de novembre rejoués
+
+Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont été réexécutées. Sauf mention « corrigé », le défaut est **toujours là**. Non rejoués : `PlateHeatTransfer`, `Aeraulic`, `cavitation_state`, tracé de la chaudière fioul. Détendeur et compresseur corrigés par VB48 (lib `16ffdad0`) : pages `detente_distributeurs` et `chiller` mises à jour. Reste pour le Chiller : `evap_params` omis → `TypeError` de CoolProp. Reste pour le détendeur : titre de sortie non publié. Demande groupée : `EnergySystemModels/sprint/demande-loop-doc-fr-saisies-hors-domaine-2026-12-10.md`.
+
 ## AHU.FreshAir : `RH` > 100 % accepté sans erreur (relevé le 2026-11-22)
 - `FreshAir.Object()` avec `RH = 120` calcule sans lever d'exception (sortie : T 20,2 °C, w cohérent avec une HR non physique).
 - Attendu : `ValueError` hors de 0-100 %, comme le fait `Humidifier` pour une consigne au-delà de la saturation.
@@ -1037,10 +1043,11 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 
 ## ThermodynamicCycles.Chiller / Compressor : dictionnaire omis ou vide ignoré, `print` de débogage (relevé le 2026-11-23)
 - `Chiller(fluid='R134a', evap_params={'Ti_degC': 5})` puis `calculate_cycle()` : `TypeError: PropsSI(): incompatible function arguments` (`Compressor.py:67`, `HP` à `None`). Cause : `set_compressor_parameters` teste `if params:`, donc un dictionnaire absent **ou vide** (`{}`) n'applique aucun défaut (`Tcond_degC` reste `None`). Attendu : défauts appliqués, ou `ValueError` nommant le paramètre manquant.
-- `Compressor.calculate` imprime `test HP calculation <HP>` à chaque appel (`Compressor.py:56`) : ligne parasite dans toute sortie qui calcule un compresseur.
+- **Corrigé, revérifié le 2026-12-10** (plus aucune impression) : `Compressor.calculate` imprimait `test HP calculation <HP>` à chaque appel (`Compressor.py:56`) : ligne parasite dans toute sortie qui calcule un compresseur.
 - Traitement dans le guide : section « Pièges » de `002-thermodynamic_cycles/chiller.rst` ; ligne parasite omise des sorties publiées.
 
 ## Hydraulic.EdgedBend : angle et diamètre non contrôlés, corrections « handbook » sans citation (relevé le 2026-11-23)
+- **Angles corrigés avec le défaut `idelchik_6_7`, revérifié le 2026-12-10** : 90 rad, 270° et −90° refusés. `d_hyd = 0` rend toujours 0 Pa.
 - `delta = 90` (degrés saisis au lieu de radians) : aucune erreur, `ksi_loc` 1,7625 au lieu de 0,9875, `dP` 929,9 Pa au lieu de 521,0 (+78 %) ; seul signal : `delta_deg` = 5156,6 dans le `df`. Attendu : `ValueError` hors de 0 < delta <= pi.
 - `delta = math.radians(270)` et `math.radians(-90)` acceptés et rendus comme 90° (`ksi_loc` 0,9875, la formule en sin(delta/2) est paire et périodique).
 - `d_hyd = 0` : `dP` = 0 Pa au lieu d'une erreur ; `d_hyd = -0.05` accepté (même perte que +0.05).
@@ -1088,7 +1095,7 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - Le titre de sortie (gaz de flash, grandeur clé d'un détendeur) n'est ni dans `df` ni sur `Outlet` ; le guide le calcule avec `ThermoPropsSI("Q", "P", …, "H", …)`.
 - Traitement dans le guide : section `expansion_valve` de `002-thermodynamic_cycles/detente_distributeurs.rst`.
 
-## ThermodynamicCycles.MVR : débit négatif accepté, ports sans état (relevé le 2026-11-23)
+## ✅ CORRIGÉ (lib fb9bf578, revérifié le 2026-12-10) — ThermodynamicCycles.MVR : débit négatif accepté, ports sans état (relevé le 2026-11-23)
 - `mdot_vapor = -1.0` : accepté, `W_comp_kW` = -44,73. Attendu : `ValueError` pour `mdot_vapor <= 0` (les autres entrées sont, elles, contrôlées).
 - Après `calculate()`, `Inlet` / `Outlet` ne portent que `F` : `P` et `h` restent `None`, le modèle ne se chaîne pas par `Fluid_connect` à l'évaporateur qu'il est censé alimenter.
 - Traitement dans le guide : « Pièges (MVR) » de `002-thermodynamic_cycles/dessalement_evaporation.rst`.

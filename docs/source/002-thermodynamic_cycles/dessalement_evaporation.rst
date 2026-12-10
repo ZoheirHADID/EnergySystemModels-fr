@@ -468,13 +468,39 @@ Pièges (MVR)
   non 2 243 ; l'écart de 1,6 % vient de la surchauffe réelle du refoulement, que
   le condenseur évacue aussi.
 
-* **Les ports ne portent que le débit** : ``Outlet.P`` et ``Outlet.h`` restent
-  vides, le modèle ne se chaîne donc pas à un autre composant par
-  ``Fluid_connect``. Lisez les attributs (``P_discharge_bar``,
-  ``dh_comp_kJ_kg``…) et reportez-les à la main.
+* **Le sous-refroidissement d'un condenseur raccordé compte en plus** : les ports
+  portent l'état complet (``F``, ``P``, ``h``), un condenseur se branche donc sur
+  ``Outlet``. Mettez son ``subcooling`` à 0 pour retrouver ``Q_cond_kW`` (voir
+  ci-dessous).
 * **Le rapport h23/h45 annoncé par le docstring (3 à 9 % pour l'eau)** ne
   s'obtient qu'avec des lifts plus grands : 2,0 % à 5,5 K dans l'exemple,
   4,4 % (1 / 22,6) à 12 K. Ce n'est pas une erreur du calcul.
+
+Raccorder un condenseur au refoulement :
+
+.. code-block:: python
+
+    from ThermodynamicCycles.MVR import MVR
+    from ThermodynamicCycles.Condenser import Condenser
+    from ThermodynamicCycles.Connect import Fluid_connect
+
+    mvr = MVR.Object()
+    mvr.mdot_vapor = 0.5                     # kg/s de vapeur aspirée
+    mvr.calculate()
+
+    condenseur = Condenser.Object()
+    condenseur.subcooling = 0                # K : condensats à saturation
+    Fluid_connect(condenseur.Inlet, mvr.Outlet)
+    condenseur.calculate()
+    print(f"refoulement {mvr.Outlet.P / 1e5:.3f} bar, {mvr.Outlet.h / 1e3:.1f} kJ/kg")
+    print(f"chaleur rendue : MVR {mvr.Q_cond_kW:.1f} kW, condenseur {condenseur.Q_cond / 1e3:.1f} kW")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   refoulement 1.213 bar, 2719.7 kJ/kg
+   chaleur rendue : MVR 1139.5 kW, condenseur 1139.5 kW
 
 ReverseOsmosis (osmose inverse)
 -------------------------------

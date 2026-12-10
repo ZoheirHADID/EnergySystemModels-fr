@@ -3135,3 +3135,11 @@ expliqués dans la page.
 - **Équilibre chimique.** Le tableau White, Johnson & Dantzig donne maintenant les valeurs du code publié : 0,04 % d'écart au plus, et non 0,03 %.
 - **Non couvert.** Les nombres cités dans la prose et les tableaux des autres pages ; `openweathermap` (clé nécessaire) ; les blocs annoncés comme extraits.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Rejouer les défauts encore ouverts de `BUGS_LIB.md` : d'autres peuvent être corrigés sans que la page le dise.
+
+## 2026-12-10 (matin, 146) — Constats de novembre de BUGS_LIB rejoués
+
+- **Unité.** Entrées ouvertes de `BUGS_LIB.md` relevées du 21 au 24 novembre, réexécutées sur la bibliothèque du jour.
+- **Corrigé dans le guide.** `dessalement_evaporation` disait que les ports du MVR ne portent que le débit : ils portent l'état complet, exemple avec condenseur ajouté (1 139,5 kW des deux côtés). `chiller` signalait une ligne parasite disparue ; piège de la compression humide ajouté (R245fa).
+- **Encore là.** La plupart des saisies hors domaine restent acceptées sans message. Jamais transmises : demande groupée à la bibliothèque, classée par gravité.
+- **VB48 (lib `16ffdad0`), arrivé pendant l'itération.** `detente_distributeurs` : basse pression oubliée et pression de sortie trop haute sont refusées, deux exemples refaits. `chiller` : l'entrée manquante du compresseur est nommée.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Reste de VB48 : rejouer `gui_tools`, `compressor` et les trois pages de scène.

@@ -206,7 +206,7 @@
   "docs/source/002-thermodynamic_cycles/chiller.rst": {
    "blocs": 12,
    "empreinte": "c2e35c89056fdc65",
-   "mesure": "2026-12-10T08:32",
+   "mesure": "2026-12-10T11:23",
    "figures": [
     "../images/schema_cycle_chiller.svg",
     "../images/scene_machine_frigorifique.svg",
@@ -296,9 +296,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/dessalement_evaporation.rst": {
-   "blocs": 8,
-   "empreinte": "4753b50eb5d835a6",
-   "mesure": "2026-12-09T04:18",
+   "blocs": 9,
+   "empreinte": "bc721d1d9032ee09",
+   "mesure": "2026-12-10T11:09",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -310,8 +310,8 @@
   },
   "docs/source/002-thermodynamic_cycles/detente_distributeurs.rst": {
    "blocs": 8,
-   "empreinte": "ed71959716e74151",
-   "mesure": "2026-12-09T04:40",
+   "empreinte": "77f6bf37fd6cd39b",
+   "mesure": "2026-12-10T11:12",
    "figures": [
     "../images/schema_expansion_valve.svg"
    ],
