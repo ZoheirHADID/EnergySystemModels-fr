@@ -359,9 +359,10 @@ sans page**, traités un par tour dans cet ordre :
   `001-heat_transfer/reseau_transitoire`). `CondensationCalandre.CondensationCalandreDesign` (2026-12-10,
   `002-thermodynamic_cycles/condenseur_calandre`). `network.HeatExchangeElement` (2026-12-10,
   `004-hydraulic/temperatures_reseau`). `ThermalNetwork.ExteriorSurfaceConvection`,
-  `convection_exterieure.ConvectionDOE2` (2026-12-10, `001-heat_transfer/convection_vent`). Suivantes (liste F6 relue
-  le 2026-12-10, classes internes écartées) :
-  `enveloppe.ParoiOrientee` / `MasseInterne`.
+  `convection_exterieure.ConvectionDOE2` (2026-12-10, `001-heat_transfer/convection_vent`). `enveloppe.ParoiOrientee` /
+  `MasseInterne` (2026-12-10, `003-batiment/enveloppe_orientee`). Suivantes (liste F6 relue
+  le 2026-12-10, le reste est interne) : `WorkingPairs_NH3LiNO3.NH3LiNO3Pair`,
+  `TwoStreamPinchBalanceHEX`, `dynamics.FirstOrderLag` / `PlugFlowDelay`.
 - `en cours` **F8 — encadrés Validation au format commun** (demande de l'utilisateur,
   2026-12-08) : source → montage → table publié / modèle / écart → ce que disent les
   chiffres → conclusion (modèle : `002-thermodynamic_cycles/pompe.rst`). Une

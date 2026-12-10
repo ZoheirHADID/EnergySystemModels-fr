@@ -299,5 +299,6 @@ Sortie réelle :
 Voir aussi
 ----------
 
+- :doc:`enveloppe_orientee` — décrire chaque paroi séparément ;
 - :doc:`buildingrc` — les équations et les réglages avancés ;
 - :doc:`../008-meteo/index` — les données météo.

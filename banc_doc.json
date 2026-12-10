@@ -922,7 +922,7 @@
   "docs/source/003-batiment/avant_projet.rst": {
    "blocs": 4,
    "empreinte": "9ebc4be97d2c3525",
-   "mesure": "2026-12-10T05:22",
+   "mesure": "2026-12-10T07:03",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -939,6 +939,19 @@
    "figures": [
     "../images/schema_buildingrc_rc.svg"
    ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/003-batiment/enveloppe_orientee.rst": {
+   "blocs": 4,
+   "empreinte": "2e07f4ef32747032",
+   "mesure": "2026-12-10T07:03",
+   "figures": [],
    "blocage": null,
    "motif": "",
    "extraits": null,

@@ -2991,3 +2991,11 @@ expliqués dans la page.
 - **Contrôlé.** Mirsadeghi et al. 2013, éq. 30 et table 9 p. 141 (essais MoWiTT) : modèle +13 à +22 %. EnergyPlus 26.2 table 3.9 p. 103 relue. Réserve de l'article sur la rugosité (p. 143) citée.
 - **Défaut de la bibliothèque.** Fraction de pluie surpondérée (BUGS_LIB, demande déposée).
 - **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : `enveloppe.ParoiOrientee` / `MasseInterne`.
+
+## 2026-12-10 (nuit, 130) — Bâtiment décrit paroi par paroi : nouvelle page (F7)
+
+- **Unité.** `003-batiment/enveloppe_orientee.rst` (nouvelle) : `ParoiOrientee`, `MasseInterne`, `Fenetre` orientée ; liens dans `index` et `avant_projet`.
+- **Contenu.** Atelier en bardage, orientation du vitrage, couleur du toit, murs lourds, six refus, pièges.
+- **Contrôlé.** ASHRAE Fundamentals 2021 p. 18.48-18.49 relu : 66,0 °C retrouvé. BESTEST 620 et 920 rejoués : huit résultats dans les fourchettes (transcrites dans les tests, rapport non détenu). `MasseInterne` non couverte par ces cas.
+- **Défaut de la bibliothèque.** Aucun.
+- **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : `NH3LiNO3Pair` (liste F6 relue, trois sujets restants).

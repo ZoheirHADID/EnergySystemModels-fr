@@ -12,6 +12,7 @@ classe ``BuildingRC``, et tout ce qu'elle demande.
 
    buildingrc
    avant_projet
+   enveloppe_orientee
 
 La première page couvre le modèle de bout en bout : les équations, le besoin de
 chauffage, la question inverse, la simulation annuelle et le nœud
