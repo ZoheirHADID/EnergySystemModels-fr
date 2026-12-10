@@ -463,8 +463,9 @@ Bilans molaire & énergie
 Flux de méthane : ``n_CH4_in`` (mol/s, prioritaire) ou ``mdot_CH4/M_CH4``.
 Reformage de la fraction ``X_reform`` du CH4 ; ``n_reform = X_reform·n_CH4``.
 Water-gas shift : fraction ``x_wgs`` du CO déplacée ; ``n_shift = x_wgs·n_reform``.
-Si ``use_wgs_equilibrium = True``, ``x_wgs`` est estimé depuis l'équilibre à ``T`` par
-``Kp/(1+Kp)`` (borné à [0,1]) ; sinon ``x_wgs = X_wgs`` (paramètre).
+Si ``use_wgs_equilibrium = True``, ``x_wgs`` est calculé à l'équilibre à ``T`` ; sinon ``x_wgs = X_wgs``
+(paramètre). Le calcul par défaut, ``Kp/(1+Kp)``, est une approximation : préférez ``wgs_method = 'exact'``
+(voir :ref:`reformeur_equilibre`).
 
 Bilan molaire des espèces en sortie :
 
@@ -533,6 +534,14 @@ Paramètres (``__init__``)
      - Si True, ``x_wgs`` calculé depuis l'équilibre à T
      - bool
      - False
+   * - ``wgs_method``
+     - ``'legacy'`` : approximation ``Kp/(1+Kp)`` ; ``'exact'`` : équilibre résolu
+     - -
+     - ``'legacy'``
+   * - ``wgs_Kp_method``
+     - Constante d'équilibre : ``'correlation'``, ou ``'cantera'`` (données NASA, paquet ``cantera`` requis)
+     - -
+     - ``'correlation'``
 
 Sorties (mol/s) : ``n_CH4_out``, ``n_H2``, ``n_CO``, ``n_CO2``, ``n_H2O_out`` ;
 ``mdot_H2`` (kg/s), ``H2_yield``, ``Q_reform_W`` (W), ``Kp_wgs``.
@@ -576,6 +585,164 @@ Sortie réelle :
 Index de ``rf.df`` (clé ``'Reformer'``) : ``Timestamp``, ``CH4_in_mol_h``,
 ``SC_ratio``, ``X_reform``, ``X_wgs``, ``H2_yield_mol_per_CH4``, ``H2_produit_kg_h``,
 ``Q_reform_kW``, ``Kp_wgs``.
+
+.. _reformeur_equilibre:
+
+Quelle conversion saisir : la calculer à l'équilibre
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Par défaut, tout le méthane réagit (``X_reform = 1``). C'est vrai à basse pression et haute température, faux sous pression.
+Le reformeur ne connaît pas la pression : calculez la conversion avec le réacteur d'équilibre (:ref:`gibbs_reactor`), puis
+saisissez-la.
+
+.. code-block:: python
+
+    from ThermodynamicCycles.GibbsReactor import GibbsReactor
+    from ThermodynamicCycles.Reformer import Reformer
+
+    ESPECES = ["CH4", "H2O", "CO", "H2", "CO2"]
+
+    def conversion_equilibre(T_degC, P_Pa, vapeur_carbone):
+        """Part du méthane reformée à l'équilibre, et composition (fractions molaires)."""
+        g = GibbsReactor.Object(species=ESPECES)
+        g.Inlet.set_composition({"CH4": 1.0, "H2O": vapeur_carbone}, basis="mole", P=P_Pa, F=1.0)
+        g.mode, g.T_out_K = "TP", T_degC + 273.15
+        g.calculate()
+        y = g.composition_out
+        return (y["CO"] + y["CO2"]) / (y["CH4"] + y["CO"] + y["CO2"]), y
+
+    def reformeur(T_degC, vapeur_carbone, **reglages):
+        rf = Reformer.Object()
+        rf.n_CH4_in, rf.steam_carbon_ratio, rf.T_reactor_degC = 1.0, vapeur_carbone, T_degC
+        for nom, valeur in reglages.items():
+            setattr(rf, nom, valeur)
+        rf.calculate()
+        return rf
+
+    EXACT = dict(use_wgs_equilibrium=True, wgs_method="exact", wgs_Kp_method="cantera")
+
+    # Gmehling et al. (2019), exemple 12.6 : 1 100 K, 40 atm, 3,2 mol de vapeur par mol de méthane
+    T, P, SC = 1100 - 273.15, 40 * 101325, 3.2
+    X, y = conversion_equilibre(T, P, SC)
+    rf = reformeur(T, SC, X_reform=X, **EXACT)
+    PUBLIE = {"CH4": 0.06074, "H2O": 0.40162, "CO": 0.06308, "H2": 0.41749, "CO2": 0.05707}
+    print(f"part du méthane reformée : {X:.4f} (publié : {1 - 0.33580:.4f})")
+    for e in ESPECES:
+        print(f"{e:4} publié {PUBLIE[e]:.5f}   réacteur de Gibbs {y[e]:.5f}   reformeur {rf.Syngas_Outlet.composition[e]:.5f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    part du méthane reformée : 0.6687 (publié : 0.6642)
+    CH4  publié 0.06074   réacteur de Gibbs 0.05983   reformeur 0.05983
+    H2O  publié 0.40162   réacteur de Gibbs 0.39877   reformeur 0.39877
+    CO   publié 0.06308   réacteur de Gibbs 0.06240   reformeur 0.06240
+    H2   publié 0.41749   réacteur de Gibbs 0.42064   reformeur 0.42064
+    CO2  publié 0.05707   réacteur de Gibbs 0.05836   reformeur 0.05836
+
+.. admonition:: Validation : Gmehling et al. 2019, exemple 12.6
+   :class: validation
+
+   **Source.** J. Gmehling, M. Kleiber, B. Kolbe, J. Rarey, *Chemical Thermodynamics for Process Simulation*, 2e éd., 2019,
+   exemple 12.6 p. 531-534 et tableau 12.3 p. 535.
+
+   **Montage.** 1 mol de méthane et 3,2 mol de vapeur, 1 100 K, 40 atm, gaz parfaits (code ci-dessus).
+
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - Part du méthane reformée
+        - 0,6642
+        - 0,6687
+        - +0,7 %
+      * - CH₄
+        - 0,06074
+        - 0,05983
+        - −1,5 %
+      * - H₂O
+        - 0,40162
+        - 0,39877
+        - −0,7 %
+      * - CO
+        - 0,06308
+        - 0,06240
+        - −1,1 %
+      * - H₂
+        - 0,41749
+        - 0,42064
+        - +0,8 %
+      * - CO₂
+        - 0,05707
+        - 0,05836
+        - +2,3 %
+
+   **Ce que disent les chiffres.** Les cinq fractions sont retrouvées à 2,3 % près. Le livre et le modèle n'utilisent pas les
+   mêmes données thermodynamiques.
+
+   **Conclusion.** L'équilibre est validé sur ce point. Un réacteur réel reste un peu en dessous : la vitesse de réaction et le
+   catalyseur ne sont pas décrits.
+
+Variante : température, pression et chaleur du four
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: python
+
+    # variante : 1 mol/s de méthane, 3 de vapeur, selon la température et la pression
+    print("                 reformé   H2 par CH4   chaleur (kW)")
+    for T, bar in ((800, 1), (800, 20), (900, 20), (700, 20)):
+        X, _ = conversion_equilibre(T, bar * 1e5, 3.0)
+        rf = reformeur(T, 3.0, X_reform=X, **EXACT)
+        print(f"{T} °C, {bar:2d} bar    {100 * X:4.0f} %      {rf.H2_yield:4.2f}        {rf.Q_reform_W / 1000:5.1f}")
+
+    # conversion du CO dans un réacteur de shift à 400 °C : approximation et calcul exact
+    for nom, reglages in (("approximation (défaut)", dict(use_wgs_equilibrium=True)), ("exact", EXACT)):
+        print(f"CO converti à 400 °C, {nom:22} : {100 * reformeur(400, 3.0, **reglages).n_CO2:.0f} %")
+
+    # chaleur du four, alimentation préchauffée à 500 °C
+    g = GibbsReactor.Object(species=ESPECES)
+    g.Inlet.set_composition({"CH4": 1.0, "H2O": 3.0}, basis="mole", P=20e5, F=0.016043 + 3 * 0.018015)
+    g.Inlet.T, g.mode, g.T_out_K = 773.15, "TP", 1073.15
+    g.calculate()
+    print(f"four à 800 °C et 20 bar, gaz entrant à 500 °C : {g.Q_W / 1000:.0f} kW")
+
+    for nom, reglages in (("0,8 mol de vapeur", dict(steam_carbon_ratio=0.8)),
+                          ("1,5 mol, shift complet", dict(steam_carbon_ratio=1.5, X_wgs=1.0))):
+        try:
+            reformeur(800, 3.0, **reglages)
+        except ValueError as erreur:
+            print(nom, "->", erreur)
+
+Sortie réelle :
+
+.. code-block:: text
+
+                     reformé   H2 par CH4   chaleur (kW)
+    800 °C,  1 bar     100 %      3.34        191.3
+    800 °C, 20 bar      74 %      2.54        137.9
+    900 °C, 20 bar      92 %      3.05        177.9
+    700 °C, 20 bar      48 %      1.77         86.5
+    CO converti à 400 °C, approximation (défaut) : 92 %
+    CO converti à 400 °C, exact                  : 80 %
+    four à 800 °C et 20 bar, gaz entrant à 500 °C : 212 kW
+    0,8 mol de vapeur -> Reformer: rapport vapeur/carbone SC doit etre > 1 (tout convertir)
+    1,5 mol, shift complet -> Reformer: vapeur insuffisante (augmenter steam_carbon_ratio)
+
+* **La pression réduit la conversion** : à 800 °C, 100 % du méthane réagit à 1 bar, 74 % à 20 bar. Il faut chauffer plus.
+* **L'approximation par défaut surestime le shift** : 92 % du CO converti à 400 °C, contre 80 % à l'équilibre. Le gaz garde
+  donc 2,6 fois plus de CO qu'annoncé, ce qui compte pour une pile PEMFC.
+
+**Pièges.**
+
+* ``Q_reform_W`` **n'est pas la puissance du four.** C'est la chaleur de réaction à 25 °C : 138 kW à 800 °C et 20 bar. Avec
+  des gaz qui entrent à 500 °C, il en faut 212. Prenez ``Q_W`` du réacteur d'équilibre, en renseignant ``Inlet.T``. La
+  production de vapeur et le rendement du four s'ajoutent.
+* **Laissez une marge de vapeur.** Sous 1 mol par mol de méthane, le calcul est refusé ; avec un shift complet, il en faut 2.
+  Le modèle ne prévoit pas le dépôt de carbone, qui impose souvent davantage.
 
 .. _hp_gasifier:
 

@@ -3338,3 +3338,11 @@ expliqués dans la page.
 - **Mesuré.** Écart moyen 4,17 K à gains fixes, 0,99 K estimé, 0,86 K reçu. Retard saisi double : 5,48 K, pire que sans adaptation. Seuil de 2 K avec une sonde à ±0,2 K : gain lu 122 K pour 55.
 - **Contrôle.** Gain exact du procédé simulé ; aucune source publiée rejouée, dit sur la page.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Options restantes (`Reformer`, `airflow_reference_degC`, `StraightPipe.transport_hold`) ; reprises après VB60 et VB61.
+
+## 2026-12-10 (après-midi, 172) — Reformeur : conversion d'équilibre
+
+- **Unité.** `Reformer` (`wgs_method`, `wgs_Kp_method`, absents du guide) et `GibbsReactor`, page `hydrogene_piles`.
+- **Fait.** Conversion du méthane calculée à l'équilibre puis saisie dans le reformeur ; variante température / pression ; pièges : chaleur du four, marge de vapeur.
+- **Contrôle.** Gmehling 2019, exemple 12.6 p. 531-534 (1 100 K, 40 atm) : conversion 0,6687 pour 0,6642, cinq fractions à 2,3 % près.
+- **Mesuré.** Shift à 400 °C : 92 % par défaut, 80 % exact. Four à 800 °C et 20 bar : 212 kW, contre 138 pour `Q_reform_W`.
+- **Banc.** Aucun recul. **Build.** 0 warning. Exemples exécutés sur la version livrée de la bibliothèque (VB61 en cours dans `src/`). **Suivant.** `MulticomponentFlash.stability_check`, `CyclingLosses.heures_service_par_jour` ; reprises après VB60 et VB61.
