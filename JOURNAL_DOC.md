@@ -3277,3 +3277,10 @@ expliqués dans la page.
 - **Mesuré.** Crane retrouvé à l'arrondi (13,9 ft, 12,1 ft manquants, 194,3 gpm, 29,7 ft, 2,01 hp).
 - **Défaut.** Un second `calculate()` de la pompe échoue en mode courbe : BUGS_LIB et demande à la bibliothèque.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Vanne 3 voies (bipasse, seuils d'autorité), filtre (encrassement), PID adaptatif, flash (test de stabilité).
+
+## 2026-12-10 (après-midi, 164) — Filtre de CTA : encrassement et exposant
+
+- **Unité.** `Aeraulic.Filter` : la page niait trois fois un modèle d'encrassement qui existe.
+- **Fait.** `filtre` : courbe d'essai, `load_dust()`, seuil de remplacement, énergie du ventilateur, classes, refus. L'encadré « aucun cas publié » est remplacé par un contrôle sur Idel'chik, planche 12.13 p. 823, page relue.
+- **Mesuré.** Exposant 2 par défaut : −25 % et +25 % aux extrêmes sur le filtre FcR, −4 % et −7 % sur le FcV. Consigne : tirer l'exposant de deux points de la fiche.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Vanne 3 voies, PID adaptatif, flash (test de stabilité) ; chercher les autres classes dont un second `calculate()` échoue, comme la pompe.

@@ -40,5 +40,5 @@
 <text x="330.0" y="290.0" fill="#1f2933" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="12">exponent = 2.0</text>
 <rect x="24.0" y="364.0" width="912.0" height="44.0" rx="4" fill="#f4f6f8" stroke="#c9d1d9" stroke-width="1.0"/>
 <text x="34.0" y="384.0" fill="#1f2933" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12">Le point nominal (ΔP, débit) se lit sur la fiche du fabricant : le modèle ne connaît pas le média.</text>
-<text x="34.0" y="400.0" fill="#1f2933" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12">Pas de modèle d'encrassement : pour un filtre sale, on saisit sa perte de charge finale.</text>
+<text x="34.0" y="400.0" fill="#1f2933" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12">Encrassement (option) : courbe d'essai loading_curve, poussière ajoutée par load_dust().</text>
 </svg>

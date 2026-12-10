@@ -785,7 +785,7 @@ def filtre_air():
                    "qv_nominal_m3_h = 1000.0  # m³/h",
                    "exponent = 2.0"],
                   ["Le point nominal (ΔP, débit) se lit sur la fiche du fabricant : le modèle ne connaît pas le média.",
-                   "Pas de modèle d'encrassement : pour un filtre sale, on saisit sa perte de charge finale."],
+                   "Encrassement (option) : courbe d'essai loading_curve, poussière ajoutée par load_dust()."],
                   hauteur=420, noeud="aeraulic_filter")
 
 
