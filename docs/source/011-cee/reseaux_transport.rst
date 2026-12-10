@@ -304,7 +304,7 @@ Sortie réelle :
    * - ``TRA-EQ-126``
      - Remotorisation en propulsion électrique ou hybride d’un bateau naviguant en eaux intérieures
      - ``CEE.TRA_EQ_126(…)``
-     - ``motorisation_initiale`` : ``'thermique'`` · ``type_bateau`` : ``'plaisance'`` · ``heures_relevees`` : ex. 200 · ``puissance_initiale_kw`` : ex. 150 · ``puissance_initiale_ch`` : ex. None
+     - ``motorisation_initiale`` : ``'thermique'`` · ``type_bateau`` : ``'plaisance'`` · ``heures_relevees`` : ex. 200 · ``puissance_initiale_kw`` : ex. 150 · ``puissance_initiale_ch`` : laissé vide dans l'exemple
      - en vigueur, du 23/02/2022 au 28/02/2027
    * - ``TRA-EQ-127``
      - Acquisition d’un bateau neuf à propulsion électrique ou hybride, naviguant en eaux intérieures

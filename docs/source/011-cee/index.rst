@@ -540,7 +540,7 @@ dans :doc:`date_validite`.
    * - ``BAT-EQ-117``
      - Installation frigorifique utilisant du CO2 subcritique ou transcritique
      - ``CEE.BAT_EQ_117(…)``
-     - ``cas`` : ex. 1 · ``puissance_positive`` : ex. 100 · ``puissance_negative`` : ex. 0 · ``option`` : ``'standard'`` · ``regime_sature`` : ``'non'``
+     - ``cas`` : ex. 1 · ``puissance_positive`` : ex. 100 · ``puissance_negative`` : ex. 0 · ``option`` (cas 3) : ``'0'``, ``'1'``, ``'1bis'``, ``'2'`` · ``regime_sature`` (cas 3) : ``True``, ``False``
      - en vigueur, du 14/12/2016 au 31/03/2027
    * - ``BAT-EQ-123``
      - Moto-variateur synchrone à aimants permanents ou à reluctance
@@ -655,12 +655,12 @@ dans :doc:`date_validite`.
    * - ``BAT-TH-110``
      - Récupérateur de chaleur à condensation
      - ``CEE.BAT_TH_110(…)``
-     - ``surface`` : ex. 400 (<= 10 000) · ``usage`` : ``'chauffage'`` · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'`` · ``coefficient_r`` : ex. 0.8 (<= 1 ; < 1) · ``puissance_equipee`` : ex. None (< 1) · ``puissance_chaufferie`` : ex. None (< 1)
+     - ``surface`` : ex. 400 (<= 10 000) · ``usage`` : ``'chauffage'`` · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'`` · ``coefficient_r`` : ex. 0.8 (<= 1 ; < 1) · ``puissance_equipee`` : laissé vide dans l'exemple · ``puissance_chaufferie`` : laissé vide dans l'exemple
      - en vigueur depuis le 20/03/2015, sans fin connue
    * - ``BAT-TH-111``
      - Chauffe-eau solaire collectif (France métropolitaine)
      - ``CEE.BAT_TH_111(…)``
-     - ``besoin_annuel`` : ex. 100000 · ``taux_couverture`` : ex. 50 · ``production_solaire_utile`` : ex. None
+     - ``besoin_annuel`` : ex. 100000 · ``taux_couverture`` : ex. 50 · ``production_solaire_utile`` : laissé vide dans l'exemple
      - en vigueur depuis le 31/07/2015, sans fin connue
    * - ``BAT-TH-112``
      - Système de variation électronique de vitesse sur un moteur asynchrone
@@ -675,7 +675,7 @@ dans :doc:`date_validite`.
    * - ``BAT-TH-115``
      - Climatiseur performant (France d'outre mer)
      - ``CEE.BAT_TH_115(…)``
-     - ``secteur_activite`` : ``'bureaux'`` · ``classe_energetique`` : ``'A'`` · ``puissance_frigorifique`` : ex. 8.21 · ``puissance_btu`` : ex. None
+     - ``secteur_activite`` : ``'bureaux'`` · ``classe_energetique`` : ``'A'`` · ``puissance_frigorifique`` : ex. 8.21 · ``puissance_btu`` : laissé vide dans l'exemple
      - en vigueur depuis le 01/01/2015, sans fin connue
    * - ``BAT-TH-116``
      - Système de gestion technique du bâtiment pour le chauffage, l’eau chaude sanitaire, le refroidissement / climatisation, l’éclairage et les auxiliaires
@@ -740,7 +740,7 @@ dans :doc:`date_validite`.
    * - ``BAT-TH-142``
      - Système de déstratification d’air
      - ``CEE.BAT_TH_142(…)``
-     - ``zone`` : ``'H2'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``puissance_convectif`` : ex. 120 · ``puissance_radiatif`` : ex. 40 · ``hauteur`` : ex. 8 (>= 20) · ``type_batiment`` : ``'bureaux'``
+     - ``zone`` : ``'H2'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``puissance_convectif`` : ex. 120 · ``puissance_radiatif`` : ex. 40 · ``hauteur`` et ``type_batiment`` (``'sport_transport'``, ``'commerce_spectacle_loisirs_culte'``) : engagements avant le 01/08/2025 seulement
      - en vigueur, du 22/12/2015 au 31/07/2030
    * - ``BAT-TH-143``
      - Ventilo-convecteurs haute performance
@@ -805,17 +805,17 @@ dans :doc:`date_validite`.
    * - ``BAT-TH-162``
      - Système géothermique
      - ``CEE.BAT_TH_162(…)``
-     - ``surface`` : ex. 400 · ``puissance_thermique`` : ex. 100 · ``usage`` : ``'chauffage'`` · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'`` · ``etas`` : ex. 130 · ``cop`` : ex. None · ``puissance_chaufferie`` : ex. 300 · ``coefficient_r`` : ex. None
+     - ``surface`` : ex. 400 · ``puissance_thermique`` : ex. 100 · ``usage`` : ``'chauffage'`` · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'`` · ``etas`` : ex. 130 · ``cop`` : laissé vide dans l'exemple · ``puissance_chaufferie`` : ex. 300 · ``coefficient_r`` : laissé vide dans l'exemple
      - en vigueur, du 01/01/2026 au 31/12/2030
    * - ``BAT-TH-163``
      - Pompe à chaleur collective de type air/eau
      - ``CEE.BAT_TH_163(…)``
-     - ``surface`` : ex. 400 · ``puissance_thermique`` : ex. 100 · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'`` · ``etas`` : ex. 130 · ``cop`` : ex. None · ``puissance_chaufferie`` : ex. 300 · ``coefficient_r`` : ex. None
+     - ``surface`` : ex. 400 · ``puissance_thermique`` : ex. 100 · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'`` · ``etas`` : ex. 130 · ``cop`` : laissé vide dans l'exemple · ``puissance_chaufferie`` : ex. 300 · ``coefficient_r`` : laissé vide dans l'exemple
      - en vigueur, du 01/01/2026 au 31/12/2030
    * - ``BAT-TH-164``
      - Pompe à chaleur collective de type eau/eau ou eau glycolée/eau
      - ``CEE.BAT_TH_164(…)``
-     - ``surface`` : ex. 400 · ``puissance_thermique`` : ex. 100 · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'`` · ``etas`` : ex. 130 · ``cop`` : ex. None · ``puissance_chaufferie`` : ex. 300 · ``coefficient_r`` : ex. None
+     - ``surface`` : ex. 400 · ``puissance_thermique`` : ex. 100 · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'`` · ``etas`` : ex. 130 · ``cop`` : laissé vide dans l'exemple · ``puissance_chaufferie`` : ex. 300 · ``coefficient_r`` : laissé vide dans l'exemple
      - en vigueur, du 01/01/2026 au 31/12/2030
 
 **Industrie** — 40 fiches.
@@ -1129,7 +1129,7 @@ dans :doc:`date_validite`.
    * - ``AGRI-TH-108``
      - Pompe à chaleur de type air/eau ou eau/eau
      - ``CEE.AGRI_TH_108(…)``
-     - ``type_serre`` : ``'maraichere'`` · ``surface`` : ex. 5000 · ``puissance_thermique_nominale`` : ex. 200 · ``efficacite_saisonniere`` : ex. 130 (>= 126 ; < 126) · ``type_pac`` : ``'basse'`` · ``cop`` : ex. None
+     - ``type_serre`` : ``'maraichere'`` · ``surface`` : ex. 5000 · ``puissance_thermique_nominale`` : ex. 200 · ``efficacite_saisonniere`` : ex. 130 (>= 126 ; < 126) · ``type_pac`` : ``'basse'`` · ``cop`` : laissé vide dans l'exemple
      - en vigueur depuis le 20/03/2015, sans fin connue
    * - ``AGRI-TH-109``
      - Récupérateur de chaleur à condensation pour serres horticoles
@@ -1366,7 +1366,7 @@ dans :doc:`date_validite`.
    * - ``TRA-EQ-126``
      - Remotorisation en propulsion électrique ou hybride d’un bateau naviguant en eaux intérieures
      - ``CEE.TRA_EQ_126(…)``
-     - ``motorisation_initiale`` : ``'thermique'`` · ``type_bateau`` : ``'plaisance'`` · ``heures_relevees`` : ex. 200 · ``puissance_initiale_kw`` : ex. 150 · ``puissance_initiale_ch`` : ex. None
+     - ``motorisation_initiale`` : ``'thermique'`` · ``type_bateau`` : ``'plaisance'`` · ``heures_relevees`` : ex. 200 · ``puissance_initiale_kw`` : ex. 150 · ``puissance_initiale_ch`` : laissé vide dans l'exemple
      - en vigueur, du 23/02/2022 au 28/02/2027
    * - ``TRA-EQ-127``
      - Acquisition d’un bateau neuf à propulsion électrique ou hybride, naviguant en eaux intérieures

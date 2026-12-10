@@ -1473,3 +1473,13 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Par ailleurs.** 417 montants des 32 fiches industrielles comparés à leur section 5 : aucun écart.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-cee-bornes-2026-12-10.md`.
 - **Statut.** ouvert.
+
+## 2026-12-10 — `CEE.BAT_TH_116` : colonne ECS d'une rédaction remplacée avant son entrée en vigueur
+
+- **Page.** `011-cee/tertiaire`.
+- **Constat.** Le code suit la fiche A62.6 du JO du 30/08/2024. L'arrêté du 24/10/2024 (JO du 16/11/2024) l'a remplacée sous le même numéro, avec une autre colonne ECS.
+- **Mesuré.** kWh cumac/m², classe A, code puis fiche : enseignement 82 / 30, commerces 30 / 32, hôtellerie 32 / 87, santé 87 / 82. Classe B : 38 / 13, 13 / 14, 14 / 40, 40 / 38. Bureaux et autres usages exacts.
+- **Second point.** `BAT_TH_111(taux_couverture=0.5)` accepté pour 50 % : volume divisé par 100.
+- **Par ailleurs.** 1 460 montants des 53 autres fiches tertiaires : aucun écart.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-cee-gtb-ecs-2026-12-10.md`.
+- **Statut.** ouvert ; la page fournit la fonction `gtb`.

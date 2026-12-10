@@ -2777,3 +2777,12 @@ expliqués dans la page.
 - **Non contrôlé.** Site du ministère en maintenance (503) : IND-UT-139 lue en A62.1, pas en A73-2. Article 4 (outre-mer) non relu.
 - **Attention.** Relancer `tools/pages_cee.py` efface les ajouts manuels des pages.
 - **Banc.** 7 pages à 5, sans recul. **Build.** 0 warning. **Suivant.** Même contrôle pour `tertiaire`, puis `residentiel`, `reseaux_transport`, `agriculture` (fiches sur calculateur-cee.ademe.fr/user/fiches/<secteur>).
+
+## 2026-12-10 (nuit, 105) — CEE tertiaire : 1 598 montants contrôlés, colonne ECS de la GTB fausse (F8)
+
+- **Unité.** `011-cee/tertiaire.rst` (54 fiches codées, `CEE.fiches_bat`).
+- **Contrôlé.** 1 598 montants contre la section 5 des 54 fiches (copies ADEME, cinq fiches scannées lues sur l'image, BAT-TH-127 vA79.5 au JO du 30/12/2025). Sources fusionnées en 300.51.
+- **Défaut trouvé.** 24 écarts, tous sur l'ECS de BAT-TH-116 : le code suit la rédaction d'août 2024, remplacée en novembre 2024 sous le même numéro. BUGS_LIB, demande `sprint/demande-loop-doc-fr-cee-gtb-ecs-2026-12-10.md`. La page donne la fonction corrigée `gtb`.
+- **Corrigé.** Variante en double retirée ; section Pièges ajoutée ; valeurs inexistantes dans deux exemples (BAT-EQ-117 `option='standard'`, BAT-TH-142 `type_batiment='bureaux'`) ; cellules « ex. None » des quatre pages concernées.
+- **Non contrôlé.** Éligibilité et anciennes versions.
+- **Banc.** 5 → 5. **Build.** 0 warning. État par classe : 0 changement. **Suivant.** Même contrôle pour `residentiel`, puis `reseaux_transport` et `agriculture`. Comparer aussi les rédactions successives d'un même numéro de version.

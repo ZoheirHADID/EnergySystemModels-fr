@@ -178,7 +178,7 @@ Sortie réelle :
    * - ``AGRI-TH-108``
      - Pompe à chaleur de type air/eau ou eau/eau
      - ``CEE.AGRI_TH_108(…)``
-     - ``type_serre`` : ``'maraichere'`` · ``surface`` : ex. 5000 · ``puissance_thermique_nominale`` : ex. 200 · ``efficacite_saisonniere`` : ex. 130 (>= 126 ; < 126) · ``type_pac`` : ``'basse'`` · ``cop`` : ex. None
+     - ``type_serre`` : ``'maraichere'`` · ``surface`` : ex. 5000 · ``puissance_thermique_nominale`` : ex. 200 · ``efficacite_saisonniere`` : ex. 130 (>= 126 ; < 126) · ``type_pac`` : ``'basse'`` · ``cop`` : laissé vide dans l'exemple
      - en vigueur depuis le 20/03/2015, sans fin connue
    * - ``AGRI-TH-109``
      - Récupérateur de chaleur à condensation pour serres horticoles
