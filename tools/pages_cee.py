@@ -39,13 +39,14 @@ import valeurs_cee  # noqa: E402
 
 DATE = "2026-09-28"
 
-# Supprimées le 29/10/2026 (arrêté du 26/10/2026), encore « applicables » pour la bibliothèque
-SUPPRIMEES_2026 = set("""
+# Supprimées à l'automne 2026, encore « applicables » pour la bibliothèque
+SUPPRIMEES_2026 = dict.fromkeys("""
 AGRI-EQ-105 AGRI-EQ-106 BAR-EN-110 BAR-SE-105 BAR-TH-122 BAT-EN-111 BAT-SE-104
 IND-BA-114 IND-BA-117 IND-UT-104 IND-UT-105 IND-UT-118 IND-UT-130 TRA-EQ-104
 TRA-EQ-111 TRA-EQ-113 TRA-EQ-115 TRA-EQ-119 TRA-EQ-122 TRA-EQ-123 TRA-EQ-125
 TRA-SE-101 TRA-SE-102 TRA-SE-107 TRA-SE-111 TRA-SE-112 TRA-SE-113
-""".split())
+""".split(), "29/10/2026")
+SUPPRIMEES_2026.update({"BAR-TH-168": "04/11/2026", "BAR-TH-159": "25/11/2026"})
 
 
 def executer(blocs):
@@ -338,7 +339,8 @@ def table_dates(secteurs, exemples=(), toutes=False):
         valeur_cellule = " · ".join(detail).replace("\n", " ").replace("|", "/")
         debut, fin = _periode(info)
         if code in SUPPRIMEES_2026:
-            statut = "**supprimée le 29/10/2026**, ouverte depuis le %s" % debut
+            statut = ("**supprimée le %s**, ouverte depuis le %s"
+                      % (SUPPRIMEES_2026[code], debut))
         elif toutes:
             # une date de fin future n'abroge rien : la fiche reste en vigueur
             if not info["date_fin"]:
@@ -670,9 +672,9 @@ SECTEURS = {
         ref("AGRI-TH-101", "surface", surface=5000),
         ref("AGRI-TH-102", "surface", surface=5000),
         ref("AGRI-TH-103", "production_laitiere", production_laitiere=500000),
-        ref("AGRI-TH-104", "puissance_compresseurs", duree_besoins_ponderee=3000, duree_fonctionnement_compresseurs=2000, puissance_systeme_recuperation=50, puissance_a_couvrir=100, puissance_compresseurs=150, puissance_deja_recuperee=0, filiere="lait"),
+        ref("AGRI-TH-104", "puissance_compresseurs", duree_besoins_ponderee=3000, duree_fonctionnement_compresseurs=2000, puissance_systeme_recuperation=50, puissance_a_couvrir=100, puissance_compresseurs=150, puissance_deja_recuperee=0),
         ref("AGRI-TH-105", "production_laitiere", production_laitiere=500000),
-        ref("AGRI-TH-108", "efficacite_saisonniere", type_serre="maraichere", surface=5000, puissance_thermique_nominale=200, efficacite_saisonniere=130, type_pac="basse", cop=None),
+        ref("AGRI-TH-108", "efficacite_saisonniere", type_serre="maraichere", surface=5000, puissance_thermique_nominale=200, efficacite_saisonniere=130, type_pac="basse"),
         ref("AGRI-TH-109", "surface", type_serre="maraichere", surface=5000),
         ref("AGRI-TH-110", "surface", type_serre="maraichere", surface=5000, puissance_thermique_nominale=500),
         ref("AGRI-TH-113", "surface", surface=5000),

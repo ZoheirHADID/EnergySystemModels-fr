@@ -8,9 +8,12 @@ Fiches AGRI : serres, élevage, séchage, tracteurs et moteurs agricoles.
 
 .. warning::
 
-   **27 fiches sont supprimées depuis le 29 octobre 2026** (arrêté du 26 octobre 2026). La
-   bibliothèque les calcule encore. Les tableaux les signalent ; la liste et le contrôle à
+   **29 fiches ont été supprimées à l'automne 2026** : 27 le 29 octobre, BAR-TH-168 le
+   4 novembre, BAR-TH-159 le 25 novembre. La bibliothèque les calcule encore. Les tableaux les signalent ; la liste et le contrôle à
    ajouter à vos calculs sont dans :ref:`cee_fiches_supprimees_2026`.
+
+   **AGRI-TH-108 (pompe à chaleur de serre) a un nouveau barème** à la même date :
+   :ref:`cee_agri_th_108_2026`.
 
 Tableau du secteur
 ------------------
@@ -42,9 +45,9 @@ Les valeurs de l'avant-dernière colonne sont celles que **le code accepte** : c
    print("AGRI-TH-101 : " + mwh(calcul_CEE("AGRI-TH-101", date_engagement="2026-09-28", surface=5000)))
    print("AGRI-TH-102 : " + mwh(calcul_CEE("AGRI-TH-102", date_engagement="2026-09-28", surface=5000)))
    print("AGRI-TH-103 : " + mwh(calcul_CEE("AGRI-TH-103", date_engagement="2026-09-28", production_laitiere=500000)))
-   print("AGRI-TH-104 : " + mwh(calcul_CEE("AGRI-TH-104", date_engagement="2026-09-28", duree_besoins_ponderee=3000, duree_fonctionnement_compresseurs=2000, puissance_systeme_recuperation=50, puissance_a_couvrir=100, puissance_compresseurs=150, puissance_deja_recuperee=0, filiere='lait')))
+   print("AGRI-TH-104 : " + mwh(calcul_CEE("AGRI-TH-104", date_engagement="2026-09-28", duree_besoins_ponderee=3000, duree_fonctionnement_compresseurs=2000, puissance_systeme_recuperation=50, puissance_a_couvrir=100, puissance_compresseurs=150, puissance_deja_recuperee=0)))
    print("AGRI-TH-105 : " + mwh(calcul_CEE("AGRI-TH-105", date_engagement="2026-09-28", production_laitiere=500000)))
-   print("AGRI-TH-108 : " + mwh(calcul_CEE("AGRI-TH-108", date_engagement="2026-09-28", type_serre='maraichere', surface=5000, puissance_thermique_nominale=200, efficacite_saisonniere=130, type_pac='basse', cop=None)))
+   print("AGRI-TH-108 : " + mwh(calcul_CEE("AGRI-TH-108", date_engagement="2026-09-28", type_serre='maraichere', surface=5000, puissance_thermique_nominale=200, efficacite_saisonniere=130, type_pac='basse')))
    print("AGRI-TH-109 : " + mwh(calcul_CEE("AGRI-TH-109", date_engagement="2026-09-28", type_serre='maraichere', surface=5000)))
    print("AGRI-TH-110 : " + mwh(calcul_CEE("AGRI-TH-110", date_engagement="2026-09-28", type_serre='maraichere', surface=5000, puissance_thermique_nominale=500)))
    print("AGRI-TH-113 : " + mwh(calcul_CEE("AGRI-TH-113", date_engagement="2026-09-28", surface=5000)))
@@ -99,17 +102,17 @@ Sortie réelle :
    * - ``AGRI-EQ-101``
      - Module d’intégration de température installé sur un ordinateur climatique
      - ``CEE.AGRI_EQ_101(…)``
-     - ``type_serre`` : ``'maraichere'`` · ``surface`` : ex. 5000
+     - ``type_serre`` : ``'maraichere'``, ``'horticole'`` · ``surface`` : ex. 5000
      - en vigueur depuis le 01/01/2015, sans fin connue
    * - ``AGRI-EQ-102``
      - Double écran thermique
      - ``CEE.AGRI_EQ_102(…)``
-     - ``type_serre`` : ``'maraichere'`` · ``surface`` : ex. 5000
+     - ``type_serre`` : ``'maraichere'``, ``'horticole'`` · ``surface`` : ex. 5000
      - en vigueur, du 01/01/2015 au 31/03/2030
    * - ``AGRI-EQ-104``
      - Ecrans thermiques latéraux
      - ``CEE.AGRI_EQ_104(…)``
-     - ``type_serre`` : ``'maraichere'`` · ``surface`` : ex. 5000
+     - ``type_serre`` : ``'maraichere'``, ``'horticole'`` · ``surface`` : ex. 5000
      - en vigueur, du 01/01/2015 au 31/12/2029
    * - ``AGRI-EQ-105``
      - Stop & Start pour véhicules agricoles à moteur
@@ -119,12 +122,12 @@ Sortie réelle :
    * - ``AGRI-EQ-106``
      - Régulation de la ventilation des silos et des installations de stockage en vrac de céréales
      - ``CEE.AGRI_EQ_106(…)``
-     - ``type_regulation`` : ``'capteurs_thermiques'`` · ``volume_cereales`` : ex. 2000
+     - ``type_regulation`` : ``'capteurs_thermiques'``, ``'capteurs_thermiques_et_vitesse'`` · ``volume_cereales`` : ex. 2000
      - **supprimée le 29/10/2026**, ouverte depuis le 10/01/2020
    * - ``AGRI-EQ-107``
      - Isolation des parois de serre
      - ``CEE.AGRI_EQ_107(…)``
-     - ``type_serre`` : ``'maraichere'`` · ``surface`` : ex. 5000
+     - ``type_serre`` : ``'maraichere'``, ``'horticole'`` · ``surface`` : ex. 5000
      - en vigueur depuis le 31/07/2021, sans fin connue
    * - ``AGRI-EQ-108``
      - Stockage d’eau pour une serre bioclimatique
@@ -134,7 +137,7 @@ Sortie réelle :
    * - ``AGRI-EQ-109``
      - Couverture performante de serre
      - ``CEE.AGRI_EQ_109(…)``
-     - ``type_paroi`` : ``'double_paroi_etfe'`` · ``type_serre`` : ``'maraichere'`` · ``surface`` : ex. 5000
+     - ``type_paroi`` : ``'double_paroi_etfe'``, ``'double_paroi_verre_etfe'``, ``'simple_paroi_verre'``, ``'double_paroi_verre'`` · ``type_serre`` : ``'maraichere'``, ``'horticole'`` · ``surface`` : ex. 5000
      - en vigueur, du 31/07/2021 au 31/12/2028
    * - ``AGRI-EQ-110``
      - Séchage solaire par insufflation des produits et co-produits agricoles et forestiers utilisant des panneaux solaires hybrides
@@ -144,12 +147,12 @@ Sortie réelle :
    * - ``AGRI-EQ-111``
      - Simple écran thermique
      - ``CEE.AGRI_EQ_111(…)``
-     - ``type_serre`` : ``'maraichere'`` · ``surface`` : ex. 5000
+     - ``type_serre`` : ``'maraichere'``, ``'horticole'`` · ``surface`` : ex. 5000
      - en vigueur, du 31/08/2024 au 31/07/2029
    * - ``AGRI-EQ-112``
      - Double paroi gonflable
      - ``CEE.AGRI_EQ_112(…)``
-     - ``type_serre`` : ``'maraichere'`` · ``surface`` : ex. 5000
+     - ``type_serre`` : ``'maraichere'``, ``'horticole'`` · ``surface`` : ex. 5000
      - en vigueur, du 01/01/2025 au 31/08/2030
    * - ``AGRI-SE-101``
      - Contrôle et préconisations de réglage du moteur d’un tracteur
@@ -174,7 +177,7 @@ Sortie réelle :
    * - ``AGRI-TH-104``
      - Système de récupération de chaleur sur un groupe de production de froid hors tanks à lait
      - ``CEE.AGRI_TH_104(…)``
-     - ``duree_besoins_ponderee`` : ex. 3000 · ``duree_fonctionnement_compresseurs`` : ex. 2000 · ``puissance_systeme_recuperation`` : ex. 50 · ``puissance_a_couvrir`` : ex. 100 · ``puissance_compresseurs`` : ex. 150 · ``puissance_deja_recuperee`` : ex. 0 · ``filiere`` : ``'lait'``
+     - ``duree_besoins_ponderee`` : ex. 3000 · ``duree_fonctionnement_compresseurs`` : ex. 2000 · ``puissance_systeme_recuperation`` : ex. 50 · ``puissance_a_couvrir`` : ex. 100 · ``puissance_compresseurs`` : ex. 150 · ``puissance_deja_recuperee`` : ex. 0 · ``filiere`` : anciennes versions seulement
      - en vigueur depuis le 29/06/2015, sans fin connue
    * - ``AGRI-TH-105``
      - Récupérateur de chaleur sur tank à lait
@@ -184,17 +187,17 @@ Sortie réelle :
    * - ``AGRI-TH-108``
      - Pompe à chaleur de type air/eau ou eau/eau
      - ``CEE.AGRI_TH_108(…)``
-     - ``type_serre`` : ``'maraichere'`` · ``surface`` : ex. 5000 · ``puissance_thermique_nominale`` : ex. 200 · ``efficacite_saisonniere`` : ex. 130 (>= 126 ; < 126) · ``type_pac`` : ``'basse'`` · ``cop`` : laissé vide dans l'exemple
-     - en vigueur depuis le 20/03/2015, sans fin connue
+     - ``type_serre`` : ``'maraichere'``, ``'horticole'`` · ``surface`` : ex. 5000 · ``puissance_thermique_nominale`` : ex. 200 · jusqu'à 400 kW : ``efficacite_saisonniere`` (ex. 130, en %) et ``type_pac`` (``'basse'``, ``'moyenne'``, ``'haute'``) · au-delà : ``cop``
+     - **nouveau barème le 29/10/2026** (voir :ref:`cee_agri_th_108_2026`), en vigueur du 20/03/2015 au 30/09/2031
    * - ``AGRI-TH-109``
      - Récupérateur de chaleur à condensation pour serres horticoles
      - ``CEE.AGRI_TH_109(…)``
-     - ``type_serre`` : ``'maraichere'`` · ``surface`` : ex. 5000
+     - ``type_serre`` : ``'maraichere'``, ``'horticole'`` · ``surface`` : ex. 5000
      - en vigueur, du 01/01/2015 au 30/06/2028
    * - ``AGRI-TH-110``
      - Chaudière à haute performance énergétique pour serres horticoles
      - ``CEE.AGRI_TH_110(…)``
-     - ``type_serre`` : ``'maraichere'`` · ``surface`` : ex. 5000 · ``puissance_thermique_nominale`` : ex. 500
+     - ``type_serre`` : ``'maraichere'``, ``'horticole'`` · ``surface`` : ex. 5000 · ``puissance_thermique_nominale`` : ex. 500 (> 400)
      - en vigueur, du 01/01/2015 au 30/06/2028
    * - ``AGRI-TH-113``
      - Échangeur récupérateur de chaleur air/air dans un bâtiment d’élevage de volailles
@@ -224,12 +227,12 @@ Sortie réelle :
    * - ``AGRI-UT-101``
      - Moto-variateur synchrone à aimants permanents ou à reluctance
      - ``CEE.AGRI_UT_101(…)``
-     - ``application`` : ``'pompage_irrigation'`` · ``puissance_nominale`` : ex. 150
+     - ``application`` : ``'pompage_irrigation'``, ``'ventilation_batiments_elevage'``, ``'ventilation_serre'``, ``'pompe_vide_traite'``, ``'chaufferie_serre'``, ``'autres'`` · ``puissance_nominale`` : ex. 150
      - en vigueur depuis le 20/03/2015, sans fin connue
    * - ``AGRI-UT-102``
      - Système de variation électronique de vitesse sur un moteur asynchrone
      - ``CEE.AGRI_UT_102(…)``
-     - ``application`` : ``'pompe_irrigation'`` · ``puissance_nominale`` : ex. 150
+     - ``application`` : ``'pompe_irrigation'``, ``'ventilateur_batiments_elevage'``, ``'ventilation_serre'``, ``'pompe_vide_traite'``, ``'chauffage_serre'``, ``'autres'`` · ``puissance_nominale`` : ex. 150
      - en vigueur depuis le 01/01/2015, sans fin connue
    * - ``AGRI-UT-103``
      - Système de régulation sur un groupe de production de froid permettant d’avoir une basse pression flottante
@@ -239,27 +242,11 @@ Sortie réelle :
    * - ``AGRI-UT-104``
      - Système de régulation sur un groupe de production de froid permettant d’avoir une haute pression flottante
      - ``CEE.AGRI_UT_104(…)``
-     - ``type_condensation`` : ``'atmosphere'`` · ``puissance_electrique_nominale`` : ex. 150 · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3``
+     - ``type_condensation`` : ``'atmosphere'``, ``'eau_seule'`` · ``puissance_electrique_nominale`` : ex. 150 · ``zone`` ou ``departement``
      - en vigueur depuis le 20/10/2016, sans fin connue
 
-Les fiches ``AGRI-EQ-102`` sont détaillées en fin de page, avec un cas concret et sa sortie.
-
-AGRI-EQ-102 — Serre horticole
------------------------------
-
-Le même double écran en serre horticole : le forfait par m² dépend du type de serre.
-
-.. code-block:: python
-
-   # variante : même équipement en serre horticole
-   print(mwh(calcul_CEE("AGRI-EQ-102", date_engagement="2026-09-28",
-                        type_serre="horticole", surface=5000)))
-
-Sortie réelle :
-
-.. code-block:: text
-
-   1 200.0 MWh cumac
+AGRI-EQ-102 : double écran thermique
+------------------------------------
 
 Double écran thermique sur 5 000 m² de serre maraîchère (AGRI-EQ-102) :
 
@@ -308,9 +295,222 @@ Sortie réelle :
 
    1 200.0 MWh cumac
 
-.. admonition:: Validation : l'exemple publié
+.. _cee_agri_th_108_2026:
+
+AGRI-TH-108 : pompe à chaleur de serre depuis le 29 octobre 2026
+----------------------------------------------------------------
+
+Un arrêté du 26 octobre 2026 (JO du 28) remplace la fiche : les montants par m² sont
+environ triplés, et les conditions sont plus strictes. La bibliothèque applique encore
+l'ancien barème, sans alerte. Pour un engagement à partir du 29 octobre 2026, utilisez
+cette fonction :
+
+.. code-block:: python
+
+   def pac_serre(type_serre, surface, pacs):
+       """AGRI-TH-108, engagement depuis le 29/10/2026, en kWh cumac.
+
+       pacs : PAC air/eau montées en parallèle, [{"kW": 500, "cop": 4.1}] au-delà
+       de 400 kW, [{"kW": 350, "etas": 145}] jusqu'à 400 kW (etas en %)."""
+       i = ("maraichere", "horticole").index(type_serre)
+       par_m2 = []
+       for pac in pacs:
+           if pac["kW"] < 300:
+               raise ValueError("chaque PAC doit fournir au moins 300 kW")
+           if pac["kW"] <= 400:
+               valeur, mini, seuil, bas, haut = pac["etas"], 111, 140, (2600, 1200), (2900, 1400)
+           else:
+               valeur, mini, seuil, bas, haut = pac["cop"], 3.4, 4, (2700, 1300), (2800, 1300)
+           if valeur < mini:
+               raise ValueError(f"performance {valeur} sous le minimum de {mini}")
+           par_m2.append((haut if valeur >= seuil else bas)[i])
+       surface_retenue = min(surface, (20, 18)[i] * sum(pac["kW"] for pac in pacs))
+       return min(par_m2) * surface_retenue          # PAC différentes : le montant le plus faible
+
+   serre = dict(type_serre="maraichere", surface=20000)
+   print("bibliothèque, 28/10/2026 :", mwh(calcul_CEE("AGRI-TH-108", date_engagement="2026-10-28",
+                                                      puissance_thermique_nominale=500, cop=4.1, **serre)))
+   print("bibliothèque, 29/10/2026 :", mwh(calcul_CEE("AGRI-TH-108", date_engagement="2026-10-29",
+                                                      puissance_thermique_nominale=500, cop=4.1, **serre)))
+   print("nouveau barème           :", mwh(pac_serre(pacs=[{"kW": 500, "cop": 4.1}], **serre)))
+   print("500 kW + 350 kW          :", mwh(pac_serre(pacs=[{"kW": 500, "cop": 4.1}, {"kW": 350, "etas": 130}], **serre)))
+   try:
+       pac_serre(pacs=[{"kW": 200, "etas": 145}], **serre)
+   except ValueError as e:
+       print("refusé :", e)
+
+Sortie réelle :
+
+.. code-block:: text
+
+   bibliothèque, 28/10/2026 : 7 800.0 MWh cumac
+   bibliothèque, 29/10/2026 : 7 800.0 MWh cumac
+   nouveau barème           : 28 000.0 MWh cumac
+   500 kW + 350 kW          : 44 200.0 MWh cumac
+   refusé : chaque PAC doit fournir au moins 300 kW
+
+* **Surface retenue** : au plus 20 m² par kW en serre maraîchère, 18 en horticole. Ici, 500 kW
+  ne valorisent que 10 000 des 20 000 m².
+* **Conditions à vérifier vous-même** : PAC air/eau seulement (l'eau/eau n'est plus admise),
+  aucune chaudière à combustible conservée sauf secours, serre isolée, ballon d'au moins
+  150 m³ par hectare retenu, puissance électrique souscrite supérieure à la puissance
+  thermique des PAC.
+* **Performance** : le COP est mesuré à 35 °C en sortie. L'Etas est pris à 35 °C si le réseau
+  de la serre part à 35 °C au plus (minimum 126 %), à 55 °C sinon (minimum 111 %). La fonction
+  ne contrôle que le minimum de 111 %.
+* **PAC en série** : ne comptez que la dernière, celle qui alimente le circuit de chauffage.
+
+Pièges
+------
+
+.. code-block:: python
+
+   ref = dict(date_engagement="2026-09-28")
+
+   # 1. la puissance du matériel limite la surface valorisée
+   for surface in (2950, 20000):
+       print("AGRI-TH-110, 500 kW,", surface, "m² ->", mwh(calcul_CEE(
+           "AGRI-TH-110", type_serre="maraichere", surface=surface, puissance_thermique_nominale=500, **ref)))
+   # 2. cas refusés
+   for fiche, p in (("AGRI-UT-101", dict(application="pompe_irrigation", puissance_nominale=15)),
+                    ("AGRI-SE-101", dict(puissance_moteur_ch=78.5)),
+                    ("AGRI-TH-110", dict(type_serre="horticole", surface=5000, puissance_thermique_nominale=400))):
+       try:
+           calcul_CEE(fiche, **p, **ref)
+       except ValueError as e:
+           print("refusé :", e)
+
+Sortie réelle :
+
+.. code-block:: text
+
+   AGRI-TH-110, 500 kW, 2950 m² -> 56.0 MWh cumac
+   AGRI-TH-110, 500 kW, 20000 m² -> 56.0 MWh cumac
+   refusé : AGRI-UT-101 : application = 'pompe_irrigation' inconnu. Valeurs admises : 'pompage_irrigation', 'ventilation_batiments_elevage', 'ventilation_serre', 'pompe_vide_traite', 'chaufferie_serre', 'autres'.
+   refusé : AGRI-SE-101 : puissance_moteur_ch = 78.5 hors des tranches de la fiche.
+   refusé : AGRI-TH-110 : puissance thermique nominale 400.0 kW ; la fiche ne vise que les chaudières de plus de 400 kW.
+
+1. **Surface plafonnée.** Pour AGRI-TH-110, 500 kW valorisent au plus 2 950 m² de serre
+   maraîchère. Une surface plus grande ne change rien au volume.
+2. **Deux vocabulaires.** AGRI-UT-101 attend ``"pompage_irrigation"``, AGRI-UT-102
+   ``"pompe_irrigation"``. Le message d'erreur donne la liste.
+3. **Puissance du tracteur** : la fiche AGRI-SE-101 est écrite en chevaux entiers.
+   Arrondissez avant de saisir.
+
+Contrôle sur les fiches officielles
+-----------------------------------
+
+Ce bloc recopie les montants de la section 5 des fiches officielles et les compare au
+calcul. Il n'est utile que pour vérifier la bibliothèque, par exemple après une mise à
+jour.
+
+.. code-block:: python
+
+   cas = []                         # (fiche, paramètres, kWh cumac de la fiche officielle)
+   def ajoute(fiche, kwh, **p):
+       cas.append((fiche, p, kwh))
+   SERRES = ("maraichere", "horticole")
+
+   # montants par m² de serre (maraîchère, horticole)
+   for f, ms in {"AGRI-EQ-101": (83, 70), "AGRI-EQ-102": (290, 240), "AGRI-EQ-104": (48, 22), "AGRI-EQ-107": (170, 92),
+                 "AGRI-EQ-111": (360, 240), "AGRI-EQ-112": (410, 290), "AGRI-TH-109": (9, 86)}.items():
+       for s, m in zip(SERRES, ms):
+           ajoute(f, m * 5000, type_serre=s, surface=5000)
+   for paroi, ms in dict(double_paroi_etfe=(1060, 490), double_paroi_verre_etfe=(1060, 490), simple_paroi_verre=(1060, 490),
+                         double_paroi_verre=(1930, 900)).items():
+       for s, m in zip(SERRES, ms):
+           ajoute("AGRI-EQ-109", m * 5000, type_paroi=paroi, type_serre=s, surface=5000)
+
+   # montant unique
+   for f, nom, m in (("AGRI-EQ-105", "nombre_vehicules", 18400), ("AGRI-EQ-108", "surface", 390), ("AGRI-TH-101", "surface", 96),
+                     ("AGRI-TH-102", "surface", 130), ("AGRI-TH-103", "production_laitiere", .113),
+                     ("AGRI-TH-105", "production_laitiere", .138), ("AGRI-TH-113", "surface", 250), ("AGRI-TH-118", "surface", 370),
+                     ("AGRI-UT-103", "puissance_electrique_nominale", 830)):
+       ajoute(f, m * 100, **{nom: 100})
+   for t, m in dict(capteurs_thermiques=10, capteurs_thermiques_et_vitesse=12).items():
+       ajoute("AGRI-EQ-106", m * 2000, type_regulation=t, volume_cereales=2000)
+   for ch, m in ((50, 8000), (78, 8000), (79, 16800), (133, 16800), (134, 22400), (300, 22400)):
+       ajoute("AGRI-SE-101", m, puissance_moteur_ch=ch)
+
+   # moteurs et groupes froids, par kW
+   for a, m in dict(pompage_irrigation=2100, ventilation_batiments_elevage=18300, ventilation_serre=14900, pompe_vide_traite=2100,
+                    chaufferie_serre=6400, autres=4500).items():
+       ajoute("AGRI-UT-101", m * 15, application=a, puissance_nominale=15)
+   for a, m in dict(pompe_irrigation=1600, ventilateur_batiments_elevage=19600, ventilation_serre=11500, pompe_vide_traite=2800,
+                    chauffage_serre=7700, autres=2300).items():
+       ajoute("AGRI-UT-102", m * 15, application=a, puissance_nominale=15)
+   for z, air, eau in (("H1", 10600, 6200), ("H2", 10600, 6200), ("H3", 9700, 5400)):
+       ajoute("AGRI-UT-104", air * 50, type_condensation="atmosphere", puissance_electrique_nominale=50, zone=z)
+       ajoute("AGRI-UT-104", eau * 50, type_condensation="eau_seule", puissance_electrique_nominale=50, zone=z)
+
+   # récupération de chaleur : M = D x 9,9 x P récupérée, limitée à 2 x P compresseurs - P déjà récupérée
+   for besoins, comp, systeme, couvrir, pc, deja, D, P in ((3000, 2000, 50, 100, 150, 0, 2000, 50), (1500, 2000, 50, 100, 150, 0, 1500, 50),
+                                                           (3000, 2000, 120, 100, 150, 0, 2000, 100), (3000, 2000, 400, 500, 150, 80, 2000, 220)):
+       ajoute("AGRI-TH-104", D * 9.9 * P, duree_besoins_ponderee=besoins, duree_fonctionnement_compresseurs=comp,
+              puissance_systeme_recuperation=systeme, puissance_a_couvrir=couvrir, puissance_compresseurs=pc, puissance_deja_recuperee=deja)
+
+   # pompes à chaleur et chaudières : surface limitée selon la puissance
+   for s, par_kw, bas, haut, cop34, cop4 in (("maraichere", 15, 800, 970, 780, 1040), ("horticole", 31, 380, 460, 370, 490)):
+       for S in (1000, 50000):
+           for eta, t, m in ((111, "moyenne", bas), (125, "haute", bas), (126, "moyenne", haut), (126, "basse", haut)):
+               ajoute("AGRI-TH-108", m * min(S, par_kw * 400), type_serre=s, surface=S, puissance_thermique_nominale=400,
+                      efficacite_saisonniere=eta, type_pac=t)
+           for cop, m in ((3.4, cop34), (3.99, cop34), (4, cop4)):
+               ajoute("AGRI-TH-108", m * min(S, par_kw * 500), type_serre=s, surface=S, puissance_thermique_nominale=500, cop=cop)
+   for s, par_kw, m in (("maraichere", 5.9, 19), ("horticole", 31, 150)):
+       for S in (1000, 50000):
+           ajoute("AGRI-TH-110", m * min(S, par_kw * 500), type_serre=s, surface=S, puissance_thermique_nominale=500)
+
+   ecarts = [(f, p, o) for f, p, o in cas
+             if abs(calcul_CEE(f, date_engagement="2026-09-28", **p) - o) > 1e-6 * o]
+   print(len(cas), "montants,", len({c[0] for c in cas}), "fiches,", len(ecarts), "écart")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   93 montants, 25 fiches, 0 écart
+
+.. admonition:: Validation : 93 montants des fiches officielles
    :class: validation
 
-   **Secteur agricole du dispositif CEE** : la page applique les fiches du secteur telles qu'elles sont publiées.
+   **Source** : section 5 (« Montant de certificats en kWh cumac ») des 25 fiches
+   d'opérations standardisées agricoles calculées ici, relues dans la version en vigueur au
+   28/09/2026 : 23 copies publiées par l'ADEME (calculateur-cee.ademe.fr) et 2 annexes
+   d'arrêtés publiées par l'INERIS (aida.ineris.fr) pour AGRI-EQ-108 et 112.
+   **Montage** : section « Contrôle sur les fiches officielles » (code exécuté),
+   engagement au 28/09/2026.
 
-   Source : **Fiches d'opérations standardisées CEE, secteur agriculture** (annexe à l'arrêté du 22 décembre 2014 et ses avenants).
+   .. list-table::
+      :header-rows: 1
+      :widths: 52 18 18 12
+
+      * - Contrôle (kWh cumac)
+        - Publié
+        - Modèle
+        - Écart
+      * - AGRI-EQ-102 vA65.2, serre maraîchère, par m²
+        - 290
+        - 290
+        - 0
+      * - AGRI-UT-104, condensation par rapport à l'atmosphère, H1, par kW
+        - 10 600
+        - 10 600
+        - 0
+      * - Ensemble des 25 fiches au 28/09/2026
+        - 93 montants
+        - 93 identiques
+        - 0
+      * - AGRI-TH-108 depuis le 29/10/2026, COP ≥ 4, serre maraîchère, par m²
+        - 2 800
+        - 1 040
+        - −63 %
+
+   **Ce que disent les chiffres.** Tous les montants sont justes au 28/09/2026. Depuis le
+   29/10/2026, AGRI-TH-108 est sous-estimée et deux fiches sont supprimées (AGRI-EQ-105 et
+   106).
+
+   **Conclusion.** Secteur validé pour un engagement jusqu'au 28/10/2026 ; ensuite, prenez
+   ``pac_serre`` pour AGRI-TH-108. Cette fonction recopie le barème du Journal officiel, elle
+   n'est comparée à aucun exemple publié. L'éligibilité, les bonifications et les anciennes
+   versions ne sont pas contrôlées ici.

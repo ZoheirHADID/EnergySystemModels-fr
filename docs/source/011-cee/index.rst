@@ -11,9 +11,12 @@ des 214 fiches en vigueur au 28/09/2026 ont leur calcul, et les
 
 .. warning::
 
-   **27 fiches sont supprimées depuis le 29 octobre 2026** (arrêté du 26 octobre 2026). La
-   bibliothèque les calcule encore. Les tableaux les signalent ; la liste et le contrôle à
+   **29 fiches ont été supprimées à l'automne 2026** : 27 le 29 octobre, BAR-TH-168 le
+   4 novembre, BAR-TH-159 le 25 novembre. La bibliothèque les calcule encore. Les tableaux les signalent ; la liste et le contrôle à
    ajouter à vos calculs sont dans :ref:`cee_fiches_supprimees_2026`.
+
+   **AGRI-TH-108 (pompe à chaleur de serre) a un nouveau barème** à la même date :
+   :ref:`cee_agri_th_108_2026`.
 
 .. toctree::
    :maxdepth: 1
@@ -350,7 +353,7 @@ dans :doc:`date_validite`.
      - Pompe à chaleur hybride individuelle
      - ``CEE.BAR_TH_159(…)``
      - ``type_logement`` : ``'maison'`` · ``etas`` : ex. 145 · ``surface_chauffee`` : ex. 110 · ``zone`` : ``"H1"``, ``"H2"``, ``"H3"`` · ``departement`` : ex. 69
-     - en vigueur, du 26/07/2017 au 31/03/2028
+     - **supprimée le 25/11/2026**, ouverte depuis le 26/07/2017
    * - ``BAR-TH-160``
      - Isolation d’un réseau hydraulique de chauffage ou d’eau chaude sanitaire
      - —
@@ -395,7 +398,7 @@ dans :doc:`date_validite`.
      - Dispositif solaire thermique (France métropolitaine)
      - ``CEE.BAR_TH_168(…)``
      - ``surface`` : ex. 4 · ``usage`` : ``'ecs'`` · ``zone`` : ``"H1"``, ``"H2"``, ``"H3"`` · ``departement`` : ex. 69
-     - en vigueur, du 29/12/2021 au 31/12/2030
+     - **supprimée le 04/11/2026**, ouverte depuis le 29/12/2021
    * - ``BAR-TH-169``
      - Pompe à chaleur collective de type air/eau ou eau/eau pour l’eau chaude sanitaire
      - ``CEE.BAR_TH_169(…)``
@@ -1050,17 +1053,17 @@ dans :doc:`date_validite`.
    * - ``AGRI-EQ-101``
      - Module d’intégration de température installé sur un ordinateur climatique
      - ``CEE.AGRI_EQ_101(…)``
-     - ``type_serre`` : ``'maraichere'`` · ``surface`` : ex. 5000
+     - ``type_serre`` : ``'maraichere'``, ``'horticole'`` · ``surface`` : ex. 5000
      - en vigueur depuis le 01/01/2015, sans fin connue
    * - ``AGRI-EQ-102``
      - Double écran thermique
      - ``CEE.AGRI_EQ_102(…)``
-     - ``type_serre`` : ``'maraichere'`` · ``surface`` : ex. 5000
+     - ``type_serre`` : ``'maraichere'``, ``'horticole'`` · ``surface`` : ex. 5000
      - en vigueur, du 01/01/2015 au 31/03/2030
    * - ``AGRI-EQ-104``
      - Ecrans thermiques latéraux
      - ``CEE.AGRI_EQ_104(…)``
-     - ``type_serre`` : ``'maraichere'`` · ``surface`` : ex. 5000
+     - ``type_serre`` : ``'maraichere'``, ``'horticole'`` · ``surface`` : ex. 5000
      - en vigueur, du 01/01/2015 au 31/12/2029
    * - ``AGRI-EQ-105``
      - Stop & Start pour véhicules agricoles à moteur
@@ -1070,12 +1073,12 @@ dans :doc:`date_validite`.
    * - ``AGRI-EQ-106``
      - Régulation de la ventilation des silos et des installations de stockage en vrac de céréales
      - ``CEE.AGRI_EQ_106(…)``
-     - ``type_regulation`` : ``'capteurs_thermiques'`` · ``volume_cereales`` : ex. 2000
+     - ``type_regulation`` : ``'capteurs_thermiques'``, ``'capteurs_thermiques_et_vitesse'`` · ``volume_cereales`` : ex. 2000
      - **supprimée le 29/10/2026**, ouverte depuis le 10/01/2020
    * - ``AGRI-EQ-107``
      - Isolation des parois de serre
      - ``CEE.AGRI_EQ_107(…)``
-     - ``type_serre`` : ``'maraichere'`` · ``surface`` : ex. 5000
+     - ``type_serre`` : ``'maraichere'``, ``'horticole'`` · ``surface`` : ex. 5000
      - en vigueur depuis le 31/07/2021, sans fin connue
    * - ``AGRI-EQ-108``
      - Stockage d’eau pour une serre bioclimatique
@@ -1085,7 +1088,7 @@ dans :doc:`date_validite`.
    * - ``AGRI-EQ-109``
      - Couverture performante de serre
      - ``CEE.AGRI_EQ_109(…)``
-     - ``type_paroi`` : ``'double_paroi_etfe'`` · ``type_serre`` : ``'maraichere'`` · ``surface`` : ex. 5000
+     - ``type_paroi`` : ``'double_paroi_etfe'``, ``'double_paroi_verre_etfe'``, ``'simple_paroi_verre'``, ``'double_paroi_verre'`` · ``type_serre`` : ``'maraichere'``, ``'horticole'`` · ``surface`` : ex. 5000
      - en vigueur, du 31/07/2021 au 31/12/2028
    * - ``AGRI-EQ-110``
      - Séchage solaire par insufflation des produits et co-produits agricoles et forestiers utilisant des panneaux solaires hybrides
@@ -1095,12 +1098,12 @@ dans :doc:`date_validite`.
    * - ``AGRI-EQ-111``
      - Simple écran thermique
      - ``CEE.AGRI_EQ_111(…)``
-     - ``type_serre`` : ``'maraichere'`` · ``surface`` : ex. 5000
+     - ``type_serre`` : ``'maraichere'``, ``'horticole'`` · ``surface`` : ex. 5000
      - en vigueur, du 31/08/2024 au 31/07/2029
    * - ``AGRI-EQ-112``
      - Double paroi gonflable
      - ``CEE.AGRI_EQ_112(…)``
-     - ``type_serre`` : ``'maraichere'`` · ``surface`` : ex. 5000
+     - ``type_serre`` : ``'maraichere'``, ``'horticole'`` · ``surface`` : ex. 5000
      - en vigueur, du 01/01/2025 au 31/08/2030
    * - ``AGRI-SE-101``
      - Contrôle et préconisations de réglage du moteur d’un tracteur
@@ -1125,7 +1128,7 @@ dans :doc:`date_validite`.
    * - ``AGRI-TH-104``
      - Système de récupération de chaleur sur un groupe de production de froid hors tanks à lait
      - ``CEE.AGRI_TH_104(…)``
-     - ``duree_besoins_ponderee`` : ex. 3000 · ``duree_fonctionnement_compresseurs`` : ex. 2000 · ``puissance_systeme_recuperation`` : ex. 50 · ``puissance_a_couvrir`` : ex. 100 · ``puissance_compresseurs`` : ex. 150 · ``puissance_deja_recuperee`` : ex. 0 · ``filiere`` : ``'lait'``
+     - ``duree_besoins_ponderee`` : ex. 3000 · ``duree_fonctionnement_compresseurs`` : ex. 2000 · ``puissance_systeme_recuperation`` : ex. 50 · ``puissance_a_couvrir`` : ex. 100 · ``puissance_compresseurs`` : ex. 150 · ``puissance_deja_recuperee`` : ex. 0 · ``filiere`` : anciennes versions seulement
      - en vigueur depuis le 29/06/2015, sans fin connue
    * - ``AGRI-TH-105``
      - Récupérateur de chaleur sur tank à lait
@@ -1135,17 +1138,17 @@ dans :doc:`date_validite`.
    * - ``AGRI-TH-108``
      - Pompe à chaleur de type air/eau ou eau/eau
      - ``CEE.AGRI_TH_108(…)``
-     - ``type_serre`` : ``'maraichere'`` · ``surface`` : ex. 5000 · ``puissance_thermique_nominale`` : ex. 200 · ``efficacite_saisonniere`` : ex. 130 (>= 126 ; < 126) · ``type_pac`` : ``'basse'`` · ``cop`` : laissé vide dans l'exemple
-     - en vigueur depuis le 20/03/2015, sans fin connue
+     - ``type_serre`` : ``'maraichere'``, ``'horticole'`` · ``surface`` : ex. 5000 · ``puissance_thermique_nominale`` : ex. 200 · jusqu'à 400 kW : ``efficacite_saisonniere`` (ex. 130, en %) et ``type_pac`` (``'basse'``, ``'moyenne'``, ``'haute'``) · au-delà : ``cop``
+     - **nouveau barème le 29/10/2026** (voir :ref:`cee_agri_th_108_2026`), en vigueur du 20/03/2015 au 30/09/2031
    * - ``AGRI-TH-109``
      - Récupérateur de chaleur à condensation pour serres horticoles
      - ``CEE.AGRI_TH_109(…)``
-     - ``type_serre`` : ``'maraichere'`` · ``surface`` : ex. 5000
+     - ``type_serre`` : ``'maraichere'``, ``'horticole'`` · ``surface`` : ex. 5000
      - en vigueur, du 01/01/2015 au 30/06/2028
    * - ``AGRI-TH-110``
      - Chaudière à haute performance énergétique pour serres horticoles
      - ``CEE.AGRI_TH_110(…)``
-     - ``type_serre`` : ``'maraichere'`` · ``surface`` : ex. 5000 · ``puissance_thermique_nominale`` : ex. 500
+     - ``type_serre`` : ``'maraichere'``, ``'horticole'`` · ``surface`` : ex. 5000 · ``puissance_thermique_nominale`` : ex. 500 (> 400)
      - en vigueur, du 01/01/2015 au 30/06/2028
    * - ``AGRI-TH-113``
      - Échangeur récupérateur de chaleur air/air dans un bâtiment d’élevage de volailles
@@ -1175,12 +1178,12 @@ dans :doc:`date_validite`.
    * - ``AGRI-UT-101``
      - Moto-variateur synchrone à aimants permanents ou à reluctance
      - ``CEE.AGRI_UT_101(…)``
-     - ``application`` : ``'pompage_irrigation'`` · ``puissance_nominale`` : ex. 150
+     - ``application`` : ``'pompage_irrigation'``, ``'ventilation_batiments_elevage'``, ``'ventilation_serre'``, ``'pompe_vide_traite'``, ``'chaufferie_serre'``, ``'autres'`` · ``puissance_nominale`` : ex. 150
      - en vigueur depuis le 20/03/2015, sans fin connue
    * - ``AGRI-UT-102``
      - Système de variation électronique de vitesse sur un moteur asynchrone
      - ``CEE.AGRI_UT_102(…)``
-     - ``application`` : ``'pompe_irrigation'`` · ``puissance_nominale`` : ex. 150
+     - ``application`` : ``'pompe_irrigation'``, ``'ventilateur_batiments_elevage'``, ``'ventilation_serre'``, ``'pompe_vide_traite'``, ``'chauffage_serre'``, ``'autres'`` · ``puissance_nominale`` : ex. 150
      - en vigueur depuis le 01/01/2015, sans fin connue
    * - ``AGRI-UT-103``
      - Système de régulation sur un groupe de production de froid permettant d’avoir une basse pression flottante
@@ -1190,7 +1193,7 @@ dans :doc:`date_validite`.
    * - ``AGRI-UT-104``
      - Système de régulation sur un groupe de production de froid permettant d’avoir une haute pression flottante
      - ``CEE.AGRI_UT_104(…)``
-     - ``type_condensation`` : ``'atmosphere'`` · ``puissance_electrique_nominale`` : ex. 150 · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3``
+     - ``type_condensation`` : ``'atmosphere'``, ``'eau_seule'`` · ``puissance_electrique_nominale`` : ex. 150 · ``zone`` ou ``departement``
      - en vigueur depuis le 20/10/2016, sans fin connue
 
 **Réseaux et transport** — 57 fiches.

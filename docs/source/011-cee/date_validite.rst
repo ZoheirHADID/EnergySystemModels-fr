@@ -143,29 +143,47 @@ Pièges :
 
 .. _cee_fiches_supprimees_2026:
 
-27 fiches supprimées le 29 octobre 2026
----------------------------------------
+29 fiches supprimées à l'automne 2026
+-------------------------------------
 
-L'arrêté du 26 octobre 2026 (JO du 28) supprime 27 fiches dès le lendemain de sa
-publication. Elles ne restent utilisables que pour les opérations que le demandeur a
-déclarées au ministère dans les vingt jours suivant la publication, soit au plus tard le
-17 novembre 2026. La bibliothèque ne connaît pas encore cet arrêté : contrôlez la fiche
-avant de calculer.
+Trois arrêtés suppriment des fiches dès le lendemain de leur publication. Une opération
+déjà engagée ne reste admise que si le demandeur l'a déclarée au ministère dans le délai :
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 25 45
+
+   * - Fiches
+     - Supprimées le
+     - Opérations encore admises
+   * - 27 fiches (liste ci-dessous)
+     - 29/10/2026
+     - déclarées dans les 20 jours suivant le 28/10/2026 (17/11/2026)
+   * - BAR-TH-168, solaire thermique
+     - 04/11/2026
+     - déclarées dans les 10 jours suivant le 03/11/2026 (13/11/2026)
+   * - BAR-TH-159, PAC hybride
+     - 25/11/2026
+     - déclarées dans les 30 jours suivant le 24/11/2026 (24/12/2026), et achevées dans les
+       six mois
+
+La bibliothèque ne connaît pas encore ces arrêtés : contrôlez la fiche avant de calculer.
 
 .. code-block:: python
 
-   SUPPRIMEES = """
+   SUPPRIMEES = dict.fromkeys("""
        AGRI-EQ-105 AGRI-EQ-106 BAR-EN-110 BAR-SE-105 BAR-TH-122 BAT-EN-111 BAT-SE-104
        IND-BA-114 IND-BA-117 IND-UT-104 IND-UT-105 IND-UT-118 IND-UT-130 TRA-EQ-104
        TRA-EQ-111 TRA-EQ-113 TRA-EQ-115 TRA-EQ-119 TRA-EQ-122 TRA-EQ-123 TRA-EQ-125
        TRA-SE-101 TRA-SE-102 TRA-SE-107 TRA-SE-111 TRA-SE-112 TRA-SE-113
-   """.split()
+   """.split(), "2026-10-29")
+   SUPPRIMEES.update({"BAR-TH-168": "2026-11-04", "BAR-TH-159": "2026-11-25"})
 
    def supprimee(fiche, date_engagement):
        """Vrai si la fiche était déjà supprimée à cette date (AAAA-MM-JJ)."""
-       return fiche in SUPPRIMEES and date_engagement >= "2026-10-29"
+       return fiche in SUPPRIMEES and date_engagement >= SUPPRIMEES[fiche]
 
-   for fiche in ("TRA-EQ-115", "TRA-SE-105"):
+   for fiche in ("TRA-EQ-115", "BAR-TH-159", "TRA-SE-105"):
        print(fiche, "| bibliothèque :", validite_fiche(fiche, "2026-12-10")["statut"],
              "| supprimée :", supprimee(fiche, "2026-12-10"))
    ouvertes = [f for f in SUPPRIMEES if validite_fiche(f, "2026-12-10")["statut"] == "applicable"]
@@ -176,11 +194,17 @@ Sortie réelle :
 .. code-block:: text
 
    TRA-EQ-115 | bibliothèque : applicable | supprimée : True
+   BAR-TH-159 | bibliothèque : applicable | supprimée : True
    TRA-SE-105 | bibliothèque : applicable | supprimée : False
-   27 fiches supprimées sur 27 encore dites applicables
+   29 fiches supprimées sur 29 encore dites applicables
 
-Pour ces fiches, un volume calculé à une date postérieure au 28 octobre 2026 n'est pas
-valorisable, sauf opération déclarée à temps.
+Pour ces fiches, un volume calculé à une date postérieure n'est pas valorisable, sauf
+opération déclarée à temps.
+
+À la même période, AGRI-TH-108 change de barème (:ref:`cee_agri_th_108_2026`), et les
+bonifications résidentielles et transport changent pour les opérations engagées depuis le
+16 novembre 2026 (arrêté du 5 novembre 2026). Ces bonifications n'ont pas été contrôlées
+ici : vérifiez-les avant de chiffrer une prime.
 
 Une date de fin n'est pas une abrogation
 ----------------------------------------

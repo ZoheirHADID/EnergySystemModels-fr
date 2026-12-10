@@ -1505,3 +1505,13 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Par ailleurs.** 1 542 montants des 47 fiches réseaux et transport : aucun écart.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-cee-suppressions-2026-12-10.md`.
 - **Statut.** ouvert. Après correction : retirer l'avertissement des pages 011-cee et la fonction `supprimee` de `date_validite`.
+
+## 2026-12-10 — `CEE` : barème AGRI-TH-108 périmé depuis le 29/10/2026, BAR-TH-159 et BAR-TH-168 supprimées
+
+- **Pages.** `011-cee/agriculture`, `011-cee/date_validite`.
+- **Constat 1.** AGRI-TH-108 a un nouveau barème (arrêté du 26/10/2026). Pour 500 kW, COP 4,1, 20 000 m² maraîchers : 7 800 MWh cumac rendus sans alerte, 28 000 attendus.
+- **Constat 2.** BAR-TH-168 (supprimée le 04/11/2026) et BAR-TH-159 (le 25/11/2026) sont encore dites applicables. Total : 29 fiches.
+- **Constat 3.** Bonifications modifiées au 16/11/2026 (arrêté du 05/11/2026) : non comparées.
+- **Par ailleurs.** 93 montants des 25 fiches agricoles au 28/09/2026 : aucun écart.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-cee-automne-2026-2026-12-10.md`.
+- **Statut.** ouvert. Après correction : remplacer `pac_serre` par l'appel de la bibliothèque, retirer les avertissements 011-cee.

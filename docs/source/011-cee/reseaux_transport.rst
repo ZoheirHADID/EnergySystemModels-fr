@@ -10,8 +10,8 @@ secteurs de la taxonomie CEE, « Réseaux » et « Transport ».
 
 .. warning::
 
-   **27 fiches sont supprimées depuis le 29 octobre 2026** (arrêté du 26 octobre 2026). La
-   bibliothèque les calcule encore. Les tableaux les signalent ; la liste et le contrôle à
+   **29 fiches ont été supprimées à l'automne 2026** : 27 le 29 octobre, BAR-TH-168 le
+   4 novembre, BAR-TH-159 le 25 novembre. La bibliothèque les calcule encore. Les tableaux les signalent ; la liste et le contrôle à
    ajouter à vos calculs sont dans :ref:`cee_fiches_supprimees_2026`.
 
 Tableau du secteur

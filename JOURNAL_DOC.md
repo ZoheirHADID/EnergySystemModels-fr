@@ -2805,3 +2805,12 @@ expliqués dans la page.
 - **Défauts trouvés.** Masse en kg, concentration, `UnboundLocalError`. BUGS_LIB, demande `sprint/demande-loop-doc-fr-cee-suppressions-2026-12-10.md`.
 - **Non contrôlé.** Éligibilité, bonifications, anciennes versions.
 - **Banc.** 5 → 5 sur les six pages touchées. **Build.** 0 warning. État par classe : 0 changement. **Suivant.** `agriculture` (23 fiches), avec l'arrêté du 26/10/2026 qui révise AGRI-TH-108. Liste des PDF en vigueur : page INERIS de l'arrêté du 22/12/2014.
+
+## 2026-12-10 (nuit, 108) — CEE agriculture : 93 montants contrôlés ; textes de l'automne 2026 intégrés au guide (F8)
+
+- **Unité.** `011-cee/agriculture.rst` (25 fiches codées). Dernier secteur CEE.
+- **Contrôlé.** 93 montants contre la section 5 des 25 fiches en vigueur au 28/09/2026 (23 copies ADEME, 2 annexes INERIS) : aucun écart. Sources fusionnées en 300.51.
+- **Découvert.** AGRI-TH-108 : nouveau barème depuis le 29/10/2026, la bibliothèque rend 7 800 MWh cumac au lieu de 28 000 sur l'exemple. Section dédiée avec la fonction `pac_serre`. Chronologie INERIS parcourue : BAR-TH-168 et BAR-TH-159 supprimées aussi ; `date_validite` passe à 29 fiches avec les délais de déclaration.
+- **Corrigé.** Valeurs admises de 14 fiches écrites en entier, arguments sans effet retirés (AGRI-TH-104, 108), variante en double retirée. Section Pièges ajoutée.
+- **Non contrôlé.** Éligibilité, anciennes versions, bonifications (modifiées au 16/11/2026, signalé). `pac_serre` n'est comparée à aucun exemple publié.
+- **Banc.** 5 → 5 sur les six pages touchées. **Build.** 0 warning. État par classe : 0 changement. **Suivant.** F8 : 013-simulation-temporelle, en commençant par `bache_niveau`.

@@ -9,8 +9,8 @@ services dans les logements.
 
 .. warning::
 
-   **27 fiches sont supprimées depuis le 29 octobre 2026** (arrêté du 26 octobre 2026). La
-   bibliothèque les calcule encore. Les tableaux les signalent ; la liste et le contrôle à
+   **29 fiches ont été supprimées à l'automne 2026** : 27 le 29 octobre, BAR-TH-168 le
+   4 novembre, BAR-TH-159 le 25 novembre. La bibliothèque les calcule encore. Les tableaux les signalent ; la liste et le contrôle à
    ajouter à vos calculs sont dans :ref:`cee_fiches_supprimees_2026`.
 
 Tableau du secteur
@@ -453,7 +453,7 @@ Sortie réelle :
      - Pompe à chaleur hybride individuelle
      - ``CEE.BAR_TH_159(…)``
      - ``type_logement`` : ``'maison'`` · ``etas`` : ex. 145 · ``surface_chauffee`` : ex. 110 · ``zone`` : ``"H1"``, ``"H2"``, ``"H3"`` · ``departement`` : ex. 69
-     - en vigueur, du 26/07/2017 au 31/03/2028
+     - **supprimée le 25/11/2026**, ouverte depuis le 26/07/2017
    * - ``BAR-TH-160``
      - Isolation d’un réseau hydraulique de chauffage ou d’eau chaude sanitaire
      - —
@@ -498,7 +498,7 @@ Sortie réelle :
      - Dispositif solaire thermique (France métropolitaine)
      - ``CEE.BAR_TH_168(…)``
      - ``surface`` : ex. 4 · ``usage`` : ``'ecs'`` · ``zone`` : ``"H1"``, ``"H2"``, ``"H3"`` · ``departement`` : ex. 69
-     - en vigueur, du 29/12/2021 au 31/12/2030
+     - **supprimée le 04/11/2026**, ouverte depuis le 29/12/2021
    * - ``BAR-TH-169``
      - Pompe à chaleur collective de type air/eau ou eau/eau pour l’eau chaude sanitaire
      - ``CEE.BAR_TH_169(…)``
