@@ -50,7 +50,7 @@ Exemple : un atelier en bardage
            mur.add_layer(epaisseur, conductivity=conductivite, capacite_volumique=capacite)
        return mur
 
-   def atelier(vitrage=180, toit=0.8, masses=None, climatise=True):
+   def atelier(vitrage=180, toit=0.8, masses=None, climatise=True, fenetre=None):
        """Atelier de 200 m² en bardage, 20 m² de vitrage sur une façade (azimut : nord 0, est 90, sud 180, ouest 270)."""
        parois = [ParoiOrientee(couches(40 if azimut == vitrage else 60, (0.001, TOLE), (0.10, ISOLANT), (0.001, TOLE)),
                                azimut_deg=azimut, inclinaison_deg=90, absorptance=0.6, emissivite=0.9)
@@ -60,7 +60,7 @@ Exemple : un atelier en bardage
        parois.append(ParoiOrientee(couches(200, (0.10, ISOLANT), (0.15, BETON), he=1000.0),       # dalle, sol à 12 °C
                                    azimut_deg=0, inclinaison_deg=180, absorptance=0.0, temperature_imposee_C=12.0))
        zone = BuildingRC(volume_m3=800, t_ext_C=0.0, parois=parois, masses_internes=masses,
-                         fenetres=[Fenetre(20.0, 1.6, azimut_deg=vitrage, inclinaison_deg=90, facteur_g=0.6)],
+                         fenetres=[fenetre or Fenetre(20.0, 1.6, azimut_deg=vitrage, inclinaison_deg=90, facteur_g=0.6)],
                          debit_renouv_m3h=400, apports_internes_W=1000, t_consigne_C=19.0, t_consigne_froid_C=26.0,
                          h_rad_int_W_m2K=5.0, fraction_convective_solaire=0.0)
        zone.calculer_ensoleillement(meteo, 45.7, 4.9, 200.0, albedo=0.2, decalage_position_min=30, modele_ciel="perez")
@@ -111,6 +111,8 @@ Paramètres à personnaliser
        moitié de son épaisseur.
    * - ``h_rad_int_W_m2K``
      - Rayonnement entre les faces intérieures.
+   * - ``transmission_solaire``, ``modificateur_angle``
+     - ``Fenetre`` : part de g transmise en rayonnement, table d'angle. Déduites de U et g par ``Building.vitrage``.
    * - ``fraction_convective_solaire``
      - Part du soleil entrant qui chauffe l'air tout de suite. Le reste chauffe les parois.
    * - ``jours_prechauffage``
@@ -187,6 +189,79 @@ Sortie réelle :
 Une couche sans masse se déclare avec ``capacite_volumique=0``. Avec des parois orientées, seul ``simuler_annee`` est
 disponible.
 
+.. _vitrage_u_g:
+
+Vitrage connu par U et g seuls
+------------------------------
+
+Une fiche de fenêtre donne souvent U et le facteur solaire g, sans transmission directe ni table d'angle. Le module
+``Building.vitrage`` les déduit de U et g par le modèle « Simple Window » d'EnergyPlus (Engineering Reference 26.2,
+§ 7.7.4) :
+
+* ``transmission_solaire_normale(U, g)`` : part de g qui traverse en rayonnement (éq. 7.141 à 7.144, p. 302). Le reste,
+  g moins cette part, est la chaleur du verre rendue à la pièce ;
+* ``modificateur_angle_vitrage(U, g)`` : table d'angle, tous les 10°, à donner à ``Fenetre.modificateur_angle``
+  (éq. 7.151, table 7.5, figure 7.18, p. 303-305) ;
+* ``resistance_vitrage_nu(U)`` : résistance du vitrage sans ses films d'hiver (éq. 7.134 à 7.138).
+
+Même atelier, vitrage au sud, U = 1,4 et g = 0,6 (à la suite de l'exemple ci-dessus) :
+
+.. code-block:: python
+
+   from Building.vitrage import (transmission_solaire_normale, courbe_angulaire,
+                                 modificateur_angle_vitrage, resistance_vitrage_nu)
+
+   U, g = 1.4, 0.6                          # fiche du fabricant : U et g seuls
+   tau = transmission_solaire_normale(U, g)
+   angles, facteurs = modificateur_angle_vitrage(U, g)
+   print(f"transmission directe {tau:.3f}, chaleur du verre restituée {g - tau:.3f}")
+   print(f"courbe d'angle {courbe_angulaire(U, g)}, résistance du vitrage nu {resistance_vitrage_nu(U):.3f} m2.K/W")
+   print("facteur d'angle :", "  ".join(f"{a:.0f}° {f:.2f}" for a, f in zip(angles, facteurs)))
+
+   vitre = Fenetre(20.0, U, azimut_deg=180, inclinaison_deg=90, facteur_g=g,
+                   modificateur_angle=(angles, facteurs), transmission_solaire=tau)
+   ligne("U et g, sans angle", atelier(fenetre=Fenetre(20.0, U, azimut_deg=180, inclinaison_deg=90, facteur_g=g)))
+   ligne("U et g, angle + verre", atelier(fenetre=vitre))
+
+Sortie réelle :
+
+.. code-block:: text
+
+   transmission directe 0.524, chaleur du verre restituée 0.076
+   courbe d'angle E, résistance du vitrage nu 0.539 m2.K/W
+   facteur d'angle : 0° 1.00  10° 1.00  20° 0.99  30° 0.98  40° 0.97  50° 0.93  60° 0.82  70° 0.61  80° 0.31
+   U et g, sans angle     chauffage   9376 kWh, 4.6 kW   froid  875 kWh, 2.4 kW
+   U et g, angle + verre  chauffage   9731 kWh, 4.6 kW   froid  615 kWh, 2.1 kW
+
+**Ce qu'il faut retenir.** Sans correction d'angle, tout g passe à toutes les incidences : le soleil d'été, haut sur
+une façade sud, entre comme à midi en hiver. Avec la table d'angle et la part du verre, le besoin de froid baisse de
+875 à 615 kWh (−30 %) et le chauffage monte de 4 %. Pour un bilan de froid ou un confort d'été, renseignez les deux.
+
+Si le fabricant publie la transmission énergétique directe et la table d'angle, saisissez-les : elles priment sur ce
+modèle.
+
+**Cas refusés.** Seules les zones de la figure 7.18 à une seule courbe sont prises en charge. U = 1,6 et g = 0,6, un
+double vitrage courant, tombent dans une zone interpolée :
+
+.. code-block:: python
+
+   for U, g in ((1.6, 0.6), (8.0, 0.6)):
+       try:
+           modificateur_angle_vitrage(U, g)
+       except (NotImplementedError, ValueError) as e:
+           print(type(e).__name__, ":", e)
+
+Sortie réelle :
+
+.. code-block:: text
+
+   NotImplementedError : vitrage U = 1.6, g = 0.6 : zone interpolee de la figure 7.18, non prise en charge ; fournir la table d'angle du fabricant (Fenetre.modificateur_angle)
+   ValueError : vitrage : U hors du domaine ]0 ; 7] W/m2.K : 8.0
+
+Zones acceptées : U ≤ 1,42 avec g ≥ 0,45 ou g ≤ 0,35 ; U de 1,70 à 3,41 avec g ≥ 0,55 ; U de 4,54 à 7 avec g ≥ 0,65 ou
+g ≤ 0,30. Hors de ces zones, donnez la table d'angle du fabricant. La transmission directe, elle, se calcule pour tout
+U ≤ 7.
+
 Pièges
 ------
 
@@ -196,6 +271,7 @@ Pièges
 * **Ne comptez pas deux fois le rayonnement intérieur.** Le ``hi`` usuel de 7,7 W/m².K le contient déjà. Avec
   ``h_rad_int_W_m2K``, donnez la convection seule, vers 3 W/m².K.
 * **Surface d'un mur intérieur** : donnez celle d'une seule face. ``deux_faces=True`` compte l'autre.
+* **Un U de 1,6 n'a pas de table d'angle calculée.** Voir :ref:`vitrage_u_g` : la zone est refusée, pas approchée.
 * **Pas d'ombre portée.** Un brise-soleil se représente seulement par ``facteur_masque``, constant toute l'année.
 
 Contrôle : ASHRAE et BESTEST

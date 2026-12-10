@@ -3514,3 +3514,11 @@ expliqués dans la page.
 - **Mesuré.** Scène ouverte comme l'IHM : point fixe constaté. Prix 2026 moyen 61,1 EUR/MWh, 309 h négatives ; appoint 21,7 % de la chaleur, gain net 41 316 EUR/an, contre 157 076 dans la scène aux prix synthétiques (avec aFRR). Gain dit probablement sous-estimé (VB78).
 - **Banc.** 149 personnalisables, 153 sans exemple, 302 pages, aucun recul. **Build.** 0 warning.
 - **Suivant.** Champs de `Building` (`Fenetre`, `vitrage`, `RadiateurEauChaude.puissance_a`) ; reprise après VB78 (monotone du prix spot) et VB79 (FanPower).
+
+## 2026-12-10 (soir, 194) — Vitrage connu par U et g (`Building.vitrage`)
+
+- **Unité.** `Building.vitrage` (modèle « Simple Window », EnergyPlus Engineering Reference 26.2 § 7.7.4), branché sur `Fenetre.transmission_solaire` et `Fenetre.modificateur_angle`. Aucune page ne le citait.
+- **Fait.** Section `vitrage_u_g` dans `003-batiment/enveloppe_orientee` : nominal (U 1,4, g 0,6 : transmission 0,524, courbe E), variante dans l'atelier, cas refusés (U 1,6 zone interpolée ; U 8 hors domaine), zones acceptées, piège, ligne de la table. `atelier()` reçoit `fenetre=None` (sortie inchangée, 9 593 kWh).
+- **Mesuré.** Vitrage au sud, U et g sans angle : froid 875 kWh ; avec angle et part du verre : 615 kWh (−30 %), chauffage +4 %. Transmission recalculée à la main par l'éq. 7.144 : 0,5243.
+- **Banc.** Page au cran 5 ; 149 personnalisables, 153 sans exemple, 302 pages, aucun recul. Cliquet 0 nom faux. **Build.** 0 warning.
+- **Suivant.** `RadiateurEauChaude.puissance_a`, `ResistanceElectrique` (`Building.emetteur`) ; reprises VB78, VB79.
