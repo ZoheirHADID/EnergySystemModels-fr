@@ -375,6 +375,9 @@ En mode ``"auto"``, les deux placements sont testés et la solution de plus
 grande surface est retenue. Une entrée chaude trop proche de l'entrée froide
 (:math:`T_{1,in} \le T_{2,in} + \text{pinch}`) rend le problème infaisable.
 
+Ce mode garde la chaleur massique de l'entrée : il ne convient pas à un fluide qui condense
+ou qui bout. Dans ce cas, employez ``TwoStreamPinchBalanceHEX`` : voir :doc:`echangeur_pincement`.
+
 .. list-table:: Paramètres du mode pincement
    :header-rows: 1
    :widths: 22 16 62

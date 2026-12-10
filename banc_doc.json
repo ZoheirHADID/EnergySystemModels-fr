@@ -364,6 +364,19 @@
    "cran_max": 5,
    "recul": null
   },
+  "docs/source/002-thermodynamic_cycles/echangeur_pincement.rst": {
+   "blocs": 4,
+   "empreinte": "1ab9ed19b1a74850",
+   "mesure": "2026-12-10T07:33",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/002-thermodynamic_cycles/echangeur_plaques.rst": {
    "blocs": 4,
    "empreinte": "6f2976efd75b5e98",
@@ -393,7 +406,7 @@
   "docs/source/002-thermodynamic_cycles/echangeurs.rst": {
    "blocs": 12,
    "empreinte": "9a8b02d40ef18a3e",
-   "mesure": "2026-12-10T06:30",
+   "mesure": "2026-12-10T07:35",
    "figures": [
     "../images/schema_echangeurs_familles.svg",
     "../images/schema_echangeurs_connexions.svg",

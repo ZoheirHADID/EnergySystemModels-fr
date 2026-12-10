@@ -3007,3 +3007,11 @@ expliqués dans la page.
 - **Contrôlé.** Sun 1998, tables 4-5 p. 362-363 : titres à 0,06 point, circulation −0,5 %, COP 0,614 pour 0,6247 (deux erreurs publiées se compensent). Infante Ferreira 1984 p. 231 : optimums 98 et 126 °C pour 90 et 115.
 - **Défauts de la bibliothèque.** Vapeur saturée au générateur (COP +15 %), débit de vapeur négatif accepté, couple par défaut non quantitatif (BUGS_LIB, demande déposée).
 - **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : `TwoStreamPinchBalanceHEX`.
+
+## 2026-12-10 (nuit, 132) — Chaleur récupérable avec changement d'état : nouvelle page (F7)
+
+- **Unité.** `002-thermodynamic_cycles/echangeur_pincement.rst` (nouvelle) : `TwoStreamPinchBalanceHEX` ; renvoi dans `echangeurs`, `index`.
+- **Contenu.** Eau chaude sur gaz chauds d'ammoniac, débit d'eau, vapeur sur fumées, refus, pièges.
+- **Contrôlé.** Çengel 2015 ex. 11-3 p. 667-668 : surface −0,3 %. Pincement interne recalculé à la main : +0,3 % à 100 points, +0,02 % à 400 ; vapeur sur fumées +0,1 %.
+- **Défauts de la bibliothèque.** Point de rosée non échantillonné, `U` négatif accepté, modèle voisin muet en condensation (BUGS_LIB, demande déposée).
+- **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : `dynamics.FirstOrderLag` / `PlugFlowDelay`.

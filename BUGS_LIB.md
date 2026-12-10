@@ -1614,3 +1614,12 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Constat 3.** `get_pair("NH3-LiNO3")` rend le modèle de Raoult : 11,9 % de NH3 pour 53,5 % publiés. Cristallisation jamais contrôlée. LiBr-H2O accepte un évaporateur à −5 °C.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-absorption-ammoniac-2026-12-10.md`.
 - **Statut.** ouvert. Après correction : rejouer la page (premier piège, « Cas limites refusés »), `froid_absorption` et la page de scène Sun 1998.
+
+## 2026-12-10 — `TwoStreamPinchBalanceHEX` : pincement entre deux points, entrées non contrôlées
+
+- **Page.** `002-thermodynamic_cycles/echangeur_pincement`.
+- **Constat 1.** Le point de rosée ou de bulle n'est pas un point du profil : puissance surestimée de 9,6 % avec 10 points, 0,8 % avec 40 (défaut), 0,3 % avec 100.
+- **Constat 2.** `U` négatif accepté (surface négative) ; `pinch` négatif : « math domain error ».
+- **Constat 3.** `TwoStreamPinchConstrainedDesignHEX` accepte un fluide qui condense : 23,4 kW au lieu de 92, sans avertir.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-pincement-2026-12-10.md`.
+- **Statut.** ouvert. Après correction : rejouer « Cas limites » et le piège `n_segments`.

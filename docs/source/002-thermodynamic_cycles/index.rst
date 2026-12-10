@@ -15,6 +15,7 @@ Cycles thermodynamiques
    pompe
    detente_distributeurs
    echangeurs
+   echangeur_pincement
    echangeur_calandre
    condenseur_calandre
    echangeur_double_tube
