@@ -3451,3 +3451,10 @@ expliqués dans la page.
 - **Contrôle.** Wang et Xu 2006, tableaux 1 et 2 p. 427 : déphasage sur 24 h identique, amortissement +0,6 %, réduction 3R2C de −1,0 à +2,0 %.
 - **Outil.** Nouveau relevé des champs de dataclass, méthodes et fonctions absents du guide (hors dépôt). À traiter ensuite : `lame_air='cavite'` et émissivités (`CompositeWall`), `cout_annuel` (`FanPower`), `Filter`, `Balancing`, `DuctSizing`, vitrages (`Building.vitrage`), `receiver_sizing`.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Lame d'air en cavité ; reprises après VB66 et VB60.
+
+## 2026-12-10 (soir, 186) — Reprise après VB66 : fluide d'une pompe à chaleur haute température
+
+- **Unité.** `Chiller` et `Compressor` avec les fluides sans conductivité dans CoolProp ; page `compressor`.
+- **Fait.** Contournement retiré ; section `pac_haute_temperature_fluide` : huit fluides comparés à 60 / 130 °C (COP, chaleur par m³, surchauffe), source à 80 °C, refus au-dessus du point critique.
+- **Contrôle.** Arpagaus 2018, table 9 p. 26 : quatre fluides à 0,2 % près, trois à 2,2 % près au plus, R1234ze(Z) à −3,9 % en COP et −7,1 % en volume (non expliqué avec certitude). Surchauffe calculée, pas recopiée.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Lame d'air en cavité (`CompositeWall`) ; reprise après VB60 (pompe).

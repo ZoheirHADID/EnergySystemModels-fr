@@ -1805,7 +1805,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Concernés.** R1233zd(E), R1336mzz(Z) et (E), R1234ze(Z), R1224yd(Z), R365mfc, SES36, Novec 649, siloxanes (MM, MDM, D4, D5), CO, H2S, éthylène…
 - **Traitement dans le guide.** `compressor`, section `compresseur_fluide_sec` : fluides nommés, calcul par CoolProp seul.
 - **Demande.** `sprint/demande-loop-doc-fr-fluides-sans-conductivite-2026-12-10.md`.
-- **Statut.** ouvert.
+- **Statut.** ✅ CORRIGÉ (VB66, `1a7c5aee`). Vérifié : 16 tests de la lib passés, huit fluides calculés dans le guide ; contournement retiré, section `pac_haute_temperature_fluide` ajoutée.
 
 ## `PV.Electrique` — kVA additionnés sans phase, module au-dessus de sa puissance crête (2026-12-10)
 

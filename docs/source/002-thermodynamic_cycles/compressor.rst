@@ -244,38 +244,173 @@ N'acceptez que pour chiffrer un écart. Le rendement d'un catalogue ne vaut pas 
 qui condense en route. Dans l'interface, le même choix existe sur les nœuds du compresseur et
 du groupe froid.
 
-Fluides récents refusés par la bibliothèque
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. _pac_haute_temperature_fluide:
 
-Les ports calculent aussi la conductivité thermique. CoolProp ne l'a pas pour tous les fluides :
-**R1233zd(E), R1336mzz(Z), R1234ze(Z) et R365mfc sont refusés**, même pour un simple cycle. Le
-défaut est signalé. En attendant, la surchauffe se calcule avec CoolProp seul :
+Choisir le fluide d'une pompe à chaleur haute température
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Deux chiffres décident : le **COP** (la facture) et la **chaleur par m³ aspiré** (la taille du
+compresseur). À la suite du premier exemple :
 
 .. code-block:: python
 
-    def surchauffe_coolprop(fluide, T_evap, T_cond, rendement):
-        """Le même calcul sans la bibliothèque, pour les fluides que ses ports refusent."""
-        P1, P2 = (PropsSI("P", "T", T + 273.15, "Q", 1, fluide) for T in (T_evap, T_cond))
-        def marge(s):
-            h1, s1 = (PropsSI(x, "P", P1, "T", T_evap + s + 273.15, fluide) for x in "HS")
-            return h1 + (PropsSI("H", "P", P2, "S", s1, fluide) - h1) / rendement - PropsSI("H", "P", P2, "Q", 1, fluide)
-        return 0.0 if marge(0.01) > 0 else brentq(marge, 0.01, 60)
+    from ThermodynamicCycles.Chiller import Object as Chiller
 
-    try:
-        compresseur("R1233zd(E)", 45, 95, 10, 0.75)
-    except ValueError as e:
-        print("refusé :", str(e)[:54])
-    for fluide in ("R245fa", "R1233zd(E)", "R1336mzz(Z)"):
-        print(f"{fluide:11s} {surchauffe_coolprop(fluide, 45, 95, 0.75):4.1f} K")
+    def surchauffe_utile(fluide, T_evap, T_cond, rendement, marge=5):
+        """Surchauffe (K) : au moins « marge » à l'aspiration, et « marge » au-dessus de la rosée au refoulement."""
+        ecart = lambda s: compresseur(fluide, T_evap, T_cond, s, rendement, humide=True).To - 273.15 - T_cond - marge
+        return marge if ecart(marge) > 0 else brentq(ecart, marge, 60)
+
+    def pac(fluide, T_evap, T_cond, rendement=0.70, sous_refroidissement=5):
+        """COP, chaleur par m³ aspiré (kJ/m³), pressions (bar), surchauffe (K), refoulement (°C)."""
+        s = surchauffe_utile(fluide, T_evap, T_cond, rendement)
+        c = Chiller(fluide, dict(Ti_degC=T_evap, surchauff=s, F=1.0),
+                    dict(Tcond_degC=T_cond, eta_is=rendement, Tdischarge_target=None),
+                    dict(subcooling=sous_refroidissement))
+        c.calculate_cycle()
+        entree, sortie = c.COMP.Inlet, c.COMP.Outlet
+        return c.COP, c.Q_condTot * entree.rho / 1000, entree.P / 1e5, sortie.P / 1e5, s, sortie.T - 273.15
+
+    def tableau(T_evap, T_cond, fluides):
+        print(f"{T_evap} / {T_cond} °C     COP   kJ/m3   évap (bar)  cond (bar)  surchauffe (K)  refoulement (°C)")
+        for f in fluides:
+            cop, volumique, p1, p2, s, t2 = pac(f, T_evap, T_cond)
+            print(f"{f:12s}   {cop:4.2f}   {volumique:5.0f}   {p1:6.1f}      {p2:6.1f}       {s:6.1f}         {t2:6.1f}")
+
+    FLUIDES = ("R1233zd(E)", "R245fa", "R600", "R601", "R365mfc", "R1336mzz(Z)", "Novec649", "R1234ze(Z)")
+    tableau(60, 130, FLUIDES)
 
 Sortie réelle :
 
 .. code-block:: text
 
-    refusé : Thermal conductivity model is not available for this f
-    R245fa       2.2 K
-    R1233zd(E)   0.0 K
-    R1336mzz(Z)  9.3 K
+    60 / 130 °C     COP   kJ/m3   évap (bar)  cond (bar)  surchauffe (K)  refoulement (°C)
+    R1233zd(E)     3.07    2599      3.9        19.1          5.0          136.6
+    R245fa         2.85    2850      4.6        23.5          6.6          135.0
+    R600           2.80    3349      6.4        26.3          7.5          135.0
+    R601           3.27    1605      2.1        11.0         18.3          135.0
+    R365mfc        3.21    1536      2.0        11.4         21.1          135.0
+    R1336mzz(Z)    3.07    1739      2.4        13.5         17.8          135.0
+    Novec649       3.03    1064      1.5         8.8         40.9          135.0
+    R1234ze(Z)     2.94    3183      5.2        24.5          5.0          141.4
+
+* **Aucun fluide ne gagne sur les deux.** Le R601 (pentane) a le meilleur COP, mais demande un
+  compresseur deux fois plus gros que le R600. Les deux sont inflammables.
+* **R1233zd(E)** : meilleur COP que le R245fa, volume proche, peu de surchauffe.
+* **Novec649** : 41 K de surchauffe, donc un échangeur interne entre le liquide et l'aspiration.
+
+**Personnaliser** : températures de saturation, ``rendement``, ``sous_refroidissement``, ``marge``.
+Ce sont les températures du fluide : comptez le pincement des échangeurs, par exemple 5 K.
+
+.. code-block:: python
+
+    # variante : source plus chaude, 80 °C au lieu de 60
+    tableau(80, 130, ("R1233zd(E)", "R1336mzz(Z)"))
+
+    # cas refusé : condensation au-dessus de la température critique du R245fa
+    try:
+        pac("R245fa", 90, 160)
+    except ValueError as refus:
+        print(f"refusé (critique à {PropsSI('Tcrit', 'R245fa') - 273.15:.0f} °C) :", str(refus)[:110])
+
+Sortie réelle :
+
+.. code-block:: text
+
+    80 / 130 °C     COP   kJ/m3   évap (bar)  cond (bar)  surchauffe (K)  refoulement (°C)
+    R1233zd(E)     4.54    4328      6.6        19.1          5.0          136.1
+    R1336mzz(Z)    4.60    3054      4.3        13.5         14.4          135.0
+    refusé (critique à 154 °C) : Temperature to QT_flash [433.15 K] may not be above the numerical critical point of 427.009989695593 K
+
+* **20 K de moins à franchir : COP de 3,1 à 4,5.** Cherchez la source la plus chaude avant de
+  comparer les fluides.
+* **Certains fluides n'ont pas de conductivité ou de viscosité** dans CoolProp, dont le R1233zd(E).
+  Le cycle se calcule ; une perte de charge ou un échangeur à calandre calculé par sa géométrie est refusé. Une version de la
+  bibliothèque antérieure à décembre 2026 refuse aussi le cycle : mettez-la à jour.
+
+.. admonition:: Validation : huit fluides à 60 / 130 °C, Arpagaus et al. 2018, table 9
+   :class: validation
+
+   **Source.** Même article que ci-dessous, table 9, p. 26 du manuscrit accepté, relue.
+
+   **Montage.** Un étage, rendement isentropique 0,7, sous-refroidissement 5 K. La surchauffe est
+   calculée par l'exemple, pas recopiée.
+
+   .. list-table::
+      :header-rows: 1
+
+      * - Fluide
+        - COP attendu
+        - COP modèle
+        - Écart
+        - kJ/m³ attendu
+        - kJ/m³ modèle
+        - Écart
+      * - R1233zd(E)
+        - 3,07
+        - 3,07
+        - 0
+        - 2 594
+        - 2 599
+        - +0,2 %
+      * - R601
+        - 3,27
+        - 3,27
+        - 0
+        - 1 604
+        - 1 605
+        - +0,1 %
+      * - R365mfc
+        - 3,21
+        - 3,21
+        - 0
+        - 1 536
+        - 1 536
+        - 0
+      * - Novec649
+        - 3,03
+        - 3,03
+        - 0
+        - 1 064
+        - 1 064
+        - 0
+      * - R245fa
+        - 2,82
+        - 2,85
+        - +1,1 %
+        - 2 808
+        - 2 850
+        - +1,5 %
+      * - R600
+        - 2,76
+        - 2,80
+        - +1,4 %
+        - 3 284
+        - 3 349
+        - +2,0 %
+      * - R1336mzz(Z)
+        - 3,11
+        - 3,07
+        - −1,3 %
+        - 1 779
+        - 1 739
+        - −2,2 %
+      * - R1234ze(Z)
+        - 3,06
+        - 2,94
+        - −3,9 %
+        - 3 426
+        - 3 183
+        - −7,1 %
+
+   **Ce que disent les chiffres.** Pour le R245fa et le R600, l'article garde 5 K à l'aspiration et
+   accepte 3 K au refoulement ; l'exemple en demande 5. Pour le R1336mzz(Z), la surchauffe calculée est de
+   17,8 K contre 20,9 publiés. Pour le R1234ze(Z), les pressions concordent mais le refoulement est à
+   141 °C contre 151 : les propriétés du fluide diffèrent sans doute entre les deux calculs, et rien
+   ne dit lesquelles sont justes.
+
+   **Conclusion.** Le classement par COP est fiable, sauf pour le R1234ze(Z). Ce sont deux calculs, pas
+   des essais : pertes de charge, échangeurs et compresseur réel ne sont pas contrôlés.
 
 .. _validation_compresseur_fluide_sec:
 
