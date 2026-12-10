@@ -108,7 +108,8 @@ Paramètres possibles
 - ``F_m3h`` : Débit volumique [m³/h]
 - ``T`` : Température [°C]
 - ``RH`` : Humidité relative [%]
-- ``P`` : Pression atmosphérique [Pa] (défaut: 101325)
+- ``Inlet.P`` : Pression atmosphérique [Pa] (défaut : 101325). Le champ ``P`` est ignoré : voir
+  :ref:`cta_air_neuf_altitude`.
 
 **HeatingCoil (Batterie de chauffage)** :
 
@@ -220,6 +221,51 @@ l'humidité de l'air entrant n'humidifie rien (``F_water = 0``, l'air traverse
 inchangé) ; et ``RH`` n'est **pas contrôlé** à l'entrée (120 % est accepté
 sans erreur) — restez entre 0 et 100.
 
+.. _cta_air_neuf_altitude:
+
+Piège : en altitude, réglez ``Inlet.P`` et non ``P``
+----------------------------------------------------
+
+.. code-block:: python
+
+    # à la suite : la même CTA à 1 500 m d'altitude (84 556 Pa)
+    def cta(reglage):
+        air = FreshAir.Object()
+        air.F_m3h, air.T, air.RH = 3000, 5, 80
+        reglage(air)
+        air.calculate()
+        batterie = HeatingCoil.Object()
+        batterie.To_target = 20
+        Air_connect(batterie.Inlet, air.Outlet)
+        batterie.calculate()
+        vapeur = Humidifier.Object()
+        vapeur.HumidType, vapeur.wo_target = "vapeur", 8
+        Air_connect(vapeur.Inlet, batterie.Outlet)
+        vapeur.calculate()
+        return (f"air sec {batterie.Outlet.F_dry:.3f} kg/s   batterie {batterie.Q_th:.1f} kW   "
+                f"vapeur {3600 * vapeur.F_water:.1f} kg/h")
+
+    print("niveau de la mer  :", cta(lambda air: None))
+    print("P = 84556         :", cta(lambda air: setattr(air, "P", 84556)))
+    print("Inlet.P = 84556   :", cta(lambda air: setattr(air.Inlet, "P", 84556)))
+
+Sortie réelle :
+
+.. code-block:: text
+
+    niveau de la mer  : air sec 1.050 kg/s   batterie 16.0 kW   vapeur 13.9 kg/h
+    P = 84556         : air sec 1.050 kg/s   batterie 16.0 kW   vapeur 13.9 kg/h
+    Inlet.P = 84556   : air sec 0.875 kg/s   batterie 13.3 kW   vapeur 8.9 kg/h
+
+* **Le champ** ``P`` **est remplacé sans message** par la pression du port d'entrée. À 1 500 m, la batterie serait
+  choisie 20 % trop grande et le générateur de vapeur 57 % trop grand.
+* **Dans l'interface**, la pression du nœud « Air Supply » corrige bien le débit, mais ni l'humidité absolue ni
+  l'enthalpie : le débit de vapeur reste faux en altitude.
+* **La limite de saturation de l'humidificateur reste celle du niveau de la mer.** En altitude, il refuse certaines
+  consignes qui seraient possibles.
+
+Ces défauts sont signalés à la bibliothèque.
+
 Explication du modèle
 ----------------------
 
@@ -243,16 +289,90 @@ La fonction ``Air_connect()`` permet de chaîner les composants en connectant la
 - **Humidification vapeur** : Ligne quasi-horizontale (T légèrement augmente)
 - **Humidification adiabatique** : Ligne isoenthalpique (h constant)
 
-.. admonition:: Validation : par composant, sur des exemples publiés
+Contrôle : un chauffage et une injection de vapeur publiés
+----------------------------------------------------------
+
+.. code-block:: python
+
+    from AHU.air_humide import air_humide
+
+    # 1. Chauffage : 150 m³/min d'air à 10 °C et 80 %, porté à 30 °C sous 1 bar
+    air = FreshAir.Object()
+    air.Inlet.P = 100000                                 # et non air.P : voir le piège ci-dessus
+    air.F_m3h, air.T, air.RH = 150 * 60, 10, 80
+    air.calculate()
+    batterie = HeatingCoil.Object()
+    batterie.To_target = 30
+    Air_connect(batterie.Inlet, air.Outlet)
+    batterie.calculate()
+    print(f"chauffage   : air sec {60 * batterie.Outlet.F_dry:.1f} kg/min   w {batterie.Outlet.w:.2f} g/kg   "
+          f"{60 * batterie.Q_th:.0f} kJ/min   HR {batterie.Outlet.RH:.1f} %")
+
+    # 2. Vapeur : 52 kg/h à 110 °C dans 90 kg/min d'air sec à 22 °C, w = 2 g/kg
+    air = FreshAir.Object()
+    air.Inlet.P, air.T = 100000, 22
+    air.RH = air_humide.Air_RH(Pv_sat=air_humide.Air_Pv_sat(22), w=2.0, P=100000)
+    air.F = 90 / 60 * 1.002                              # débit humide, en kg/s
+    air.calculate()
+    vapeur = Humidifier.Object()
+    vapeur.HumidType, vapeur.T_vap = "vapeur", 110
+    vapeur.wo_target = air.Outlet.w + 1000 * (52 / 60) / 90
+    Air_connect(vapeur.Inlet, air.Outlet)
+    vapeur.calculate()
+    print(f"vapeur      : air sec {60 * vapeur.Outlet.F_dry:.1f} kg/min   w {vapeur.Outlet.w:.2f} g/kg   "
+          f"vapeur {3600 * vapeur.F_water:.1f} kg/h   h {vapeur.Outlet.h:.1f} kJ/kg   T {vapeur.Outlet.T:.1f} °C")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    chauffage   : air sec 182.7 kg/min   w 6.17 g/kg   3719 kJ/min   HR 23.1 %
+    vapeur      : air sec 90.0 kg/min   w 11.63 g/kg   vapeur 52.0 kg/h   h 53.1 kJ/kg   T 23.4 °C
+
+.. admonition:: Validation : Moran et al. 2003, exemples 10.2 et 10.4
    :class: validation
 
-   La chaîne n'a pas d'exemple publié d'un seul tenant ; chaque maillon est
-   validé sur sa page :
+   **Source** : M. J. Moran, H. N. Shapiro, B. R. Munson, D. P. DeWitt, *Introduction to Thermal Systems Engineering*,
+   Wiley, 2003, chapitre 10 : exemple 10.2 (chauffage de l'air humide) et exemple 10.4 (injection de vapeur).
+   **Montage** : code ci-dessus, sous 1 bar. Pour la vapeur, l'humidité d'entrée de 2 g/kg est celle que Moran lit sur
+   le diagramme.
 
-   * air neuf — ASHRAE Fundamentals 2021, ch. 1, Ex. 2 p. 1.12
-     (:ref:`validation_freshair_ashrae_ex2`) ;
-   * humidification à la vapeur — ASHRAE Fundamentals 2021, ch. 1, Ex. 5
-     p. 1.15 (:ref:`validation_humidifier_ashrae_ex5`).
+   .. list-table::
+      :header-rows: 1
+      :widths: 46 18 18 18
 
-   Le chauffage à humidité absolue constante suit l'éq. (41) du même
-   chapitre (Ex. 2 p. 1.12) : Q = ṁ_as (h2 − h1).
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - Chauffage : air sec (kg/min)
+        - 182,9
+        - 182,7
+        - −0,1 %
+      * - Chauffage : humidité absolue (g/kg)
+        - 6,16
+        - 6,17
+        - +0,2 %
+      * - Chauffage : puissance (kJ/min)
+        - 3 717
+        - 3 719
+        - +0,1 %
+      * - Chauffage : humidité relative de sortie (%)
+        - 23,1
+        - 23,1
+        - 0
+      * - Vapeur : humidité absolue de sortie (g/kg)
+        - 11,6
+        - 11,63
+        - +0,3 %
+      * - Vapeur : température de sortie (°C)
+        - 23,5 (diagramme), 24 (tables)
+        - 23,4
+        - −0,1 à −0,6 K
+
+   **Ce que disent les chiffres.** Le chauffage est retrouvé à 0,2 % près. Pour la vapeur, l'écart de température est
+   celui de la lecture : Moran donne deux valeurs selon qu'il lit le diagramme ou les tables.
+
+   **Conclusion.** La batterie et l'humidificateur à vapeur sont contrôlés chacun sur un exemple, pas enchaînés dans un
+   même exemple publié. L'humidification adiabatique n'est pas contrôlée ici. Autres contrôles :
+   :ref:`air neuf <validation_freshair_ashrae_ex2>` et :ref:`vapeur <validation_humidifier_ashrae_ex5>`, sur ASHRAE.

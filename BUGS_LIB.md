@@ -1712,3 +1712,12 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Constat.** Vanne à 10 % : la batterie est en erreur. Le volume affiche « ok » et 0,625 kW, moins que les 0,850 kW de la scène livrée, car il se calcule sans air neuf. La scène est bien en échec.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-volume-air-en-erreur-2026-12-10.md`.
 - **Statut.** ouvert. Après correction : retirer la dernière partie des pièges de `obs_volume_cta`.
+
+## 2026-12-10 — `FreshAir.P` ignoré : CTA en altitude calculée au niveau de la mer
+
+- **Pages.** `003-ahu_modules/cta_air_neuf`, `003-ahu_modules/composant_air_neuf`.
+- **Constat 1.** `calculate()` remplace `P` par `Inlet.P`, toujours à 101 325 Pa. À 84 556 Pa : 16,0 kW au lieu de 13,3 et 13,9 kg/h de vapeur au lieu de 8,9. Avec `Inlet.P`, le calcul est juste (CoolProp : 13,34 kW et 8,84 kg/h).
+- **Constat 2.** Nœud « Air Supply » : la pression corrige le débit massique, mais ni l'humidité absolue ni l'enthalpie.
+- **Constat 3.** `Humidifier` : saturation calculée avec P = 101 325 Pa en dur. À 84 556 Pa, 16 g/kg est refusé (« HR = 103,9 % ») alors que l'air serait à environ 86 %.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-pression-air-neuf-2026-12-10.md`.
+- **Statut.** ouvert. Après correction : reprendre la section `cta_air_neuf_altitude` et les deux tableaux de `composant_air_neuf`.

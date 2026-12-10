@@ -3222,3 +3222,12 @@ expliqués dans la page.
 - **Clos après vérification.** H4 (l'éthane passe dans `set_mixture`), I2 (aucune entrée *à documenter*), F8 (encadrés de validation).
 - **Reste ouvert.** L'historique git garde les anciennes versions. Les notes d'origine sont dans `coefficients_elec.json` de la bibliothèque : demande envoyée.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** G4, puis pages à rejouer après les corrections de la bibliothèque.
+
+## 2026-12-10 (midi, 157) — CTA d'air neuf : contrôle publié, pression d'altitude ignorée
+
+- **Unité.** `003-ahu_modules/cta_air_neuf`, dont l'encadré de validation n'avait aucun chiffre.
+- **Fait.** Contrôle exécuté sur Moran et al. 2003, exemples 10.2 et 10.4. Piège d'altitude exécuté. `composant_air_neuf` corrigé : il annonçait `P` comme réglage.
+- **Mesuré.** Chauffage 3 719 kJ/min contre 3 717 publiés ; vapeur 23,4 °C contre 23,5. À 1 500 m, `P` est ignoré : batterie +20 %, vapeur +57 %.
+- **Défauts.** `FreshAir.P`, nœud « Air Supply », limite de saturation de `Humidifier`. `BUGS_LIB.md`, demande à la bibliothèque.
+- **G4.** Rien à poser : aucune scène livrée pour les pages restantes.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Chercher dans le chapitre CTA les autres réglages annoncés mais sans effet.

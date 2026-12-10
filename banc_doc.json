@@ -774,8 +774,8 @@
   },
   "docs/source/003-ahu_modules/composant_air_neuf.rst": {
    "blocs": 3,
-   "empreinte": "c0d304c530fbdec6",
-   "mesure": "2026-12-09T21:53",
+   "empreinte": "53b5ae6a412a35af",
+   "mesure": "2026-12-10T13:43",
    "figures": [
     "../images/schema_freshair.svg"
    ],
@@ -889,9 +889,9 @@
    "recul": null
   },
   "docs/source/003-ahu_modules/cta_air_neuf.rst": {
-   "blocs": 2,
-   "empreinte": "814376e9d56ca494",
-   "mesure": "2026-12-09T21:53",
+   "blocs": 4,
+   "empreinte": "3812d88c95931f7c",
+   "mesure": "2026-12-10T13:43",
    "figures": [
     "../images/schema_cta_air_neuf.svg",
     "../images/003_cta_air_neuf_psychrometrique.svg"

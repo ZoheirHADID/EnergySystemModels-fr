@@ -73,7 +73,7 @@ Débit d'air sec :
      - m³/h
      - ``None``
    * - ``P``
-     - Pression
+     - Pression : **sans effet**, réglez ``Inlet.P``
      - Pa
      - ``101325``
 
@@ -119,8 +119,9 @@ Paramètres à personnaliser
      - Débit volumique ; les puissances aval lui sont proportionnelles
      - selon la CTA
      - m³/h
-   * - ``P``
-     - Pression ; l'altitude change la masse volumique, donc ``F``
+   * - ``Inlet.P``
+     - Pression ; l'altitude change la masse volumique, donc ``F``. Le champ ``P`` est ignoré :
+       :ref:`cta_air_neuf_altitude`
      - 101 325 (défaut), 85 000 (1 500 m)
      - Pa
 
