@@ -84,21 +84,66 @@ Sortie réelle :
    0     charge_kW     charge_kW        5          1  100.0  150.0    128.0           mean                             grandeur instantanée : moyenne
    1  prix_EUR_MWh  prix_EUR_MWh        6          0   49.0   60.0     54.0            sum  grandeur cumulée sur le pas (« mwh » dans le nom) : somme
 
-Lisez la dernière colonne : c'est le point délicat. ``charge_kW`` est une
-**grandeur instantanée**, elle se moyenne. ``prix_EUR_MWh`` contient « mwh » dans
-son nom, donc la table la traite comme une **grandeur cumulée sur le pas** et la
-somme. La colonne ``raison`` explicite ce raisonnement en clair, ligne à ligne —
-c'est la dernière colonne de ``describe()``.
+La méthode par défaut est déduite du **nom** de la colonne. Ici, elle est **fausse pour le
+prix** : le nom contient « mwh », la table le prend pour une énergie et l'additionnera.
+
+Changer de pas : ``resample``
+-----------------------------
+
+Indiquez toujours la méthode vous-même pour un prix, un débit ou un ratio :
+
+.. code-block:: python
+
+   heures = pd.date_range("2026-01-01", periods=48, freq="h")
+   site = TimeSeriesTable.from_dataframe(pd.DataFrame({
+       "horodatage": heures, "charge_kW": 100.0, "debit_m3h": 10.0, "prix_EUR_MWh": 50.0}))
+
+   print(site.resample("1D").to_string())              # méthodes par défaut
+   print(site.resample("1D", methods={                 # méthodes choisies
+       "charge_kW": ["integral_h", "max"],             # kWh du jour et pointe
+       "debit_m3h": "integral_h",                      # m³ du jour
+       "prix_EUR_MWh": "mean"}).to_string())
+
+Sortie réelle :
 
 .. code-block:: text
 
-   grandeur instantanée : moyenne
-   grandeur cumulée sur le pas (« mwh » dans le nom) : somme
+               charge_kW  debit_m3h  prix_EUR_MWh
+   horodatage                                    
+   2026-01-01      100.0      240.0        1200.0
+   2026-01-02      100.0      240.0        1200.0
+               charge_kW|integral_h  charge_kW|max  debit_m3h  prix_EUR_MWh
+   horodatage                                                              
+   2026-01-01                2400.0          100.0      240.0          50.0
+   2026-01-02                2400.0          100.0      240.0          50.0
 
-**Conséquence pratique** : un nom de colonne mal choisi change la méthode
-retenue. ``prix_EUR`` et ``prix_EUR_MWh`` ne se comportent pas pareil. Si le
-défaut ne convient pas, ``resample(..., methods=...)`` le force colonne par
-colonne.
+Le premier tableau donne un prix de 1 200 €/MWh et un débit de 240 m³/h : les 24 valeurs ont
+été additionnées. Le second est juste : 2 400 kWh, 240 m³ et 50 €/MWh par jour.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 26 40
+
+   * - Vous avez
+     - Vous voulez
+     - Méthode
+   * - une puissance (kW), un débit (m³/h)
+     - l'énergie (kWh), le volume (m³)
+     - ``"integral_h"``
+   * - une puissance, une température
+     - la moyenne
+     - ``"time_mean"`` ; ``"mean"`` seulement si le pas est régulier
+   * - une énergie par pas (kWh)
+     - le total
+     - ``"sum"``
+   * - un prix (€/MWh), un ratio
+     - la moyenne simple
+     - ``"mean"``
+   * - une marche (> 0)
+     - les heures de fonctionnement
+     - ``"hours_on"``
+
+Le pas s'écrit ``"15min"``, ``"1h"``, ``"1D"`` ou ``"mois"``.
 
 Les trous
 ---------
@@ -186,10 +231,9 @@ Les trois choix qui changent réellement le résultat, et ce qu'ils coûtent.
      - Ce qu'il change, et à quoi le reconnaître
    * - Nom des colonnes
      - libre
-     - Il **décide de la méthode de rééchantillonnage** : « mwh », « kwh »,
-       « wh » dans le nom → grandeur cumulée, donc **somme** ; tout le reste →
-       grandeur instantanée, donc **moyenne**. Renommer ``prix_EUR`` en
-       ``prix_EUR_MWh`` change le résultat du rééchantillonnage sans prévenir.
+     - Il **décide de la méthode par défaut** : somme si le nom contient « wh », « m3 »,
+       « conso », « energie », « volume », « rain »…, moyenne sinon. ``debit_m3h``,
+       ``conso_kW`` et ``temp_drain`` sont donc additionnés : donnez ``methods``.
    * - ``fill(how)``
      - ``none``
      - Cinq traitements seulement. Sur un trou isolé, ``interpolate`` place le
@@ -246,11 +290,107 @@ comblé à **134** et non 130 : l'interpolation tient compte de l'**instant** (2
 et non du nombre de lignes, ce qui est juste — mais qui surprend quand on lit le
 tableau ligne à ligne.
 
-.. admonition:: Validation : l'exemple publié
+Pièges et contrôle
+------------------
+
+Le bloc compare l'agrégation à des calculs faits à la main, puis montre deux pièges.
+
+.. code-block:: python
+
+   # pas irrégulier : 600 kW pendant 10 min, 0 jusqu'à 2 h, 120 kW pendant 1 h 30, puis 60 kW
+   mesure = TimeSeriesTable.from_dataframe(pd.DataFrame({
+       "horodatage": pd.to_datetime(["2026-01-01 00:00", "2026-01-01 00:10",
+                                     "2026-01-01 02:00", "2026-01-01 03:30"]),
+       "P_kW": [600.0, 0.0, 120.0, 60.0]}))
+   a_la_main = 600 * 10 / 60 + 0 + 120 * 1.5 + 60 * 0.5           # kWh, de 0 h à 4 h
+   r = mesure.resample("4h", methods={"P_kW": ["integral_h", "time_mean", "mean", "hours_on"]}).iloc[0]
+   print(f"énergie : à la main {a_la_main:.1f} kWh, modèle {r['P_kW|integral_h']:.1f} kWh")
+   print(f"puissance moyenne : à la main {a_la_main / 4:.1f} kW, time_mean {r['P_kW|time_mean']:.1f}, "
+         f"mean {r['P_kW|mean']:.1f}")
+   print(f"marche : à la main {10 / 60 + 2:.3f} h, modèle {r['P_kW|hours_on']:.3f} h")
+   par_heure = mesure.resample("1h", methods={"P_kW": "integral_h"})["P_kW"]
+   print("par heure :", [float(x) for x in par_heure], "-> total", float(par_heure.sum()))
+
+   # année horaire : total des 12 mois contre somme directe
+   annee = pd.date_range("2026-01-01", periods=8760, freq="h")
+   P = [100.0 + (k * 37 % 101) for k in range(8760)]
+   mois = TimeSeriesTable.from_dataframe(pd.DataFrame({"horodatage": annee, "P_kW": P})).resample(
+       "mois", methods={"P_kW": "integral_h"})
+   print(f"année : somme directe {sum(P):.0f} kWh, {len(mois)} mois {mois['P_kW'].sum():.0f} kWh")
+
+   # passage à l'heure d'hiver : 25 heures d'1 kWh le 25 octobre 2026
+   jour = pd.date_range("2026-10-25", periods=25, freq="h", tz="Europe/Paris")
+   for nom, temps in (("heure locale sans fuseau", jour.tz_localize(None)), ("avec fuseau", jour)):
+       t25 = TimeSeriesTable.from_dataframe(pd.DataFrame({"horodatage": temps, "energie_kWh": 1.0}))
+       print(f"heure d'hiver, {nom} : {t25.resample('1D')['energie_kWh'].sum():.0f} kWh pour 25")
+
+   # deux heures manquantes sur 24
+   trou = pd.DataFrame({"horodatage": heures[:24], "energie_kWh": [1.0] * 5 + [None] * 2 + [1.0] * 17})
+   t24 = TimeSeriesTable.from_dataframe(trou)
+   print("trou de 2 h :", float(t24.resample("1D")["energie_kWh"].iloc[0]), "kWh ; interpolé :",
+         float(t24.resample("1D", fill="interpolate")["energie_kWh"].iloc[0]), "kWh")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   énergie : à la main 310.0 kWh, modèle 310.0 kWh
+   puissance moyenne : à la main 77.5 kW, time_mean 77.5, mean 195.0
+   marche : à la main 2.167 h, modèle 2.167 h
+   par heure : [100.0, 0.0, 120.0, 90.0] -> total 310.0
+   année : somme directe 1313984 kWh, 12 mois 1313984 kWh
+   heure d'hiver, heure locale sans fuseau : 24 kWh pour 25
+   heure d'hiver, avec fuseau : 25 kWh pour 25
+   trou de 2 h : 22.0 kWh ; interpolé : 24.0 kWh
+
+* **Pas irrégulier** : ``mean`` fait la moyenne des lignes, pas du temps. Elle donne ici
+  195 kW au lieu de 77,5. Prenez ``time_mean`` ou ``integral_h``.
+* **Passage à l'heure d'hiver** : en heure locale, 2 h apparaît deux fois. La seconde ligne est
+  supprimée sans message, et une heure de consommation avec elle. Gardez le fuseau dans la
+  colonne de temps (DataFrame), ou convertissez le fichier en UTC avant de le lire. Un CSV dont
+  les dates mélangent ``+02:00`` et ``+01:00`` est refusé par une erreur de pandas.
+* **Trous** : la somme ignore les valeurs manquantes sans avertir. Regardez la colonne
+  ``manquants`` de ``describe()``, puis choisissez ``fill``.
+
+.. admonition:: Validation : agrégation comparée au calcul à la main
    :class: validation
 
-   **Séries chronologiques du noyau** : régularisation du pas, conservation de l'énergie sur le pas et comparaison à la solution discrète.
+   **Source** : aucun cas publié ; ce sont des additions, refaites à la main.
+   **Montage** : section ci-dessus (code exécuté). Chaque valeur est tenue jusqu'au point
+   suivant.
 
+   .. list-table::
+      :header-rows: 1
+      :widths: 46 18 18 18
+
+      * - Grandeur
+        - Attendu
+        - Modèle
+        - Écart
+      * - Énergie, pas irrégulier (``integral_h``)
+        - 310,0 kWh
+        - 310,0 kWh
+        - 0
+      * - Puissance moyenne (``time_mean``)
+        - 77,5 kW
+        - 77,5 kW
+        - 0
+      * - Puissance moyenne (``mean``, méthode par défaut)
+        - 77,5 kW
+        - 195,0 kW
+        - +152 %
+      * - Année horaire, total des 12 mois
+        - 1 313 984 kWh
+        - 1 313 984 kWh
+        - 0
+      * - Jour de 25 h, heure locale sans fuseau
+        - 25 kWh
+        - 24 kWh
+        - −1 kWh
+
+   **Conclusion.** Les méthodes pondérées par la durée conservent l'énergie. Les méthodes par
+   défaut ne conviennent ni à un pas irrégulier, ni à un prix, ni à un débit. Les scènes
+   ci-dessous ne sont comparées à aucune référence.
 
 
 Les trois scènes livrées : une série pilote un composant
@@ -293,40 +433,12 @@ exécution hors IHM) :
    Batterie (991) SOC 0,1000   energie 1,000 kWh
                   sature = plage de SOC   consigne -1,500
 
-**Ce que ces trois scènes apprennent, et qu'aucune page ne disait.**
+**À retenir :**
 
-**1. Le fichier ne fournit qu'une colonne, et c'est ``index`` qui compte.** Les
-trois séries publient ``n`` (48 ou 72), ``t = 0`` et ``index = 0`` : à l'instant
-initial, la valeur lue est la première ligne du CSV. C'est ce couple
-``index``/``t`` que la simulation temporelle fait avancer, pas ``n``.
-
-**2. La chaudière gaz est la seule à publier un rendement sur les deux bases.**
-83,16 % sur PCI et 74,43 % sur PCS : le rapport **74,43 / 83,16 = 0,895** est
-celui des deux pouvoirs calorifiques (9,8600 / 10,9362 = 0,9016), aux arrondis
-près. Une chaudière qui annonce « 83 % » sans dire sur quelle base surestime sa
-consommation de gaz de **11,5 %** si l'acheteur lit le chiffre comme un rendement
-sur PCS.
-
-**3. La scène PV ne converge pas, et c'est le cas le plus instructif.** À 0 h le
-soleil ne produit rien (``s_out = 0,000 kW``), les charges demandent 1,500 kW, et
-la batterie est déjà à son plancher (``soc = 0,1000``, ``soc_min = 0,100``) :
-elle est **saturée sur la plage de SOC** et ne peut pas fournir les 1,5 kW. Le
-nœud électrique affiche donc un **déficit de 1,500 kW** — et le solveur, qui
-cherche un point fixe, ne peut pas en trouver un puisque le système est
-physiquement infaisable à cet instant.
-
-**À retenir** : une série chronologique qui commence par un pas impossible fait
-échouer tout le calcul. Sur une étude d'autoconsommation réelle, il faut soit
-démarrer avec un SOC suffisant, soit accepter un déficit et le traiter comme un
-soutirage réseau — ce que la scène ne fait pas, puisqu'il n'y a pas de réseau.
-
-.. admonition:: Ce que cette section ne prétend pas
-   :class: note
-
-   Les deux scènes qui convergent **rejouent** ce que la validation ci-dessus
-   couvre déjà. La troisième est livrée **telle quelle, non convergente** : c'est
-   un exemple pédagogique de déficit, pas un cas validé. Aucune des trois ne
-   valide la régularisation du pas ni la conservation de l'énergie sur le pas —
-   cela reste le rôle du test.
-
-   Source : **Modèle de calcul temporel de la bibliothèque** (cf. docstring) ; **Moran & Shapiro** pour les bilans.
+* **Simuler** ne calcule que la première ligne du fichier (``index = 0``). Pour parcourir les
+  48 ou 72 pas, lancez la simulation dans le temps.
+* **Rendement de la chaudière** : 83,16 % sur PCI, 74,43 % sur PCS. Si vous appliquez 83 % à une
+  consommation de gaz en PCS, vous la sous-estimez d'environ 10 %.
+* **La scène PV affiche « non convergé »**. À 0 h, le soleil ne produit rien, les charges
+  demandent 1,5 kW et la batterie atteint son minimum (10 %). N'utilisez pas ses valeurs telles
+  quelles ; la cause de la non-convergence n'a pas été recherchée ici.

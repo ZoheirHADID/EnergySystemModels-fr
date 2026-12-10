@@ -2855,3 +2855,13 @@ expliqués dans la page.
 - **Corrigé.** Ancien encadré : Åström & Hägglund et Ziegler-Nichols cités sans comparaison. PID adaptatif : mode `online` (défaut) oublié ; phrase « 8 fois trop nerveux au gain bas » fausse et inversée. Une sortie actualisée.
 - **Non contrôlé.** Action dérivée, butées, anti-emballement, scène de débit.
 - **Banc.** 5 → 5. **Build.** 0 warning. **Suivant.** F8 : `series_chronologiques`.
+
+## 2026-12-10 (nuit, 114) — `series_chronologiques` : changement de pas documenté, trois pièges trouvés (F8)
+
+- **Unité.** `013-simulation-temporelle/series_chronologiques.rst`.
+- **Ajouté.** `resample`, absent de la page : exemple, choix de la méthode par besoin, section Pièges.
+- **Contrôlé.** Calcul à la main : énergie, moyenne et heures de marche sur pas irrégulier, total annuel par mois : aucun écart avec les méthodes pondérées.
+- **Défauts signalés.** Heure d'hiver supprimée sans message, prix et débits additionnés par défaut, décalages horaires mêlés refusés par pandas.
+- **Corrigé.** Ancien encadré sans comparaison ; erreur sur le rendement PCI/PCS (sous-estimation, pas surestimation) ; explication non vérifiée de la scène PV non convergée retirée.
+- **Non contrôlé.** Les trois scènes ; aucune source publiée (additions).
+- **Banc.** 5 → 5. **Build.** 0 warning. **Suivant.** F8 : `signaux_operations`.

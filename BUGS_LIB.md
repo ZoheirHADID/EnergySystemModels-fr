@@ -1522,3 +1522,12 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Constat.** Pas de 30 s, bande de 1 K : 10,0 démarrages/h pour 12,33 exacts. Énergie et temps de marche justes. `RefrigerationBangBang` accepte aussi des seuils inversés.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-chambre-froide-pas-2026-12-10.md`.
 - **Statut.** ouvert, priorité basse. Le guide conseille un pas de 5 s.
+
+## 2026-12-10 — `TimeSeriesTable` : heure d'hiver perdue, prix et débits additionnés
+
+- **Page.** `013-simulation-temporelle/series_chronologiques`.
+- **Constat 1.** Horodatages en double supprimés sans message : 24 kWh pour 25 le 25/10/2026 en heure locale.
+- **Constat 2.** Dates texte à décalages mêlés : erreur brute de pandas.
+- **Constat 3.** Somme par défaut pour `prix_EUR_MWh`, `debit_m3h`, `conso_kW`, `temp_drain_C`.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-timeseries-2026-12-10.md`.
+- **Statut.** ouvert. Après correction : reprendre `resample`, le tableau des réglages et la section « Pièges et contrôle ».
