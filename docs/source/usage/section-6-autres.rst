@@ -1,24 +1,41 @@
-===============
-Autres usages
-===============
+=====================================
+Vérifier, simuler dans le temps
+=====================================
 
-7.1. Modules détaillés - Référence complète
---------------------------------------------
+Cette page termine le parcours : vérifier les économies, suivre une installation
+dans le temps, puis contrôler votre installation de la bibliothèque.
 
-Pour une documentation détaillée de chaque module, consultez les sections
-correspondantes du sommaire général :
+7.1. Par quoi commencer, selon votre question
+---------------------------------------------
 
-- **TURPE / achat d'énergie** : :doc:`../010-achat-energie/index`
-- **CEE** : :doc:`../011-cee/index`
-- **Météorologie (OpenWeatherMap, MeteoCiel, DJU)** : :doc:`../008-meteo/index`
-- **Photovoltaïque** : :doc:`../009-pv-solaire/index`
-- **Cycles thermodynamiques** : :doc:`../002-thermodynamic_cycles/index`
-- **Transfert de chaleur** : :doc:`../001-heat_transfer/index`
-- **Hydraulique** : :doc:`../004-hydraulic/index`
-- **Aéraulique** : :doc:`../005-aeraulic/index`
-- **CTA / traitement d'air** : :doc:`../003-ahu_modules/index`
-- **Analyse Pinch** : :doc:`../006-pinch_analysis/index`
-- **IPMVP** : :doc:`../007-ipmvp/index`
+.. list-table::
+   :widths: 46 54
+   :header-rows: 1
+
+   * - Votre question
+     - Où aller
+   * - « Comment prouver mes économies ? »
+     - :doc:`../007-ipmvp/contexte` (la méthode), puis
+       :doc:`../007-ipmvp/exemples` (un cas complet)
+   * - « Quel modèle de référence pour ma consommation ? »
+     - :doc:`../007-ipmvp/modeles_mathematiques`
+   * - « Quelle économie, avec quelle incertitude ? »
+     - :doc:`../007-ipmvp/mesure_economies`
+   * - « Comment lancer un calcul dans le temps ? »
+     - :doc:`../013-simulation-temporelle/simulation_temporelle`
+   * - « Ma bâche va-t-elle déborder ou se vider ? »
+     - :doc:`../013-simulation-temporelle/bache_niveau`
+   * - « Quand mon ballon ne fournit-il plus d'eau chaude ? »
+     - :doc:`../013-simulation-temporelle/ballon_stratifie_temps`
+   * - « Comment cycle ma chambre froide ? »
+     - :doc:`../013-simulation-temporelle/chambre_froide`
+   * - « Quelle surpression à la fermeture d'une vanne ? »
+     - :doc:`../013-simulation-temporelle/coup_de_belier`
+   * - « Comment régler un PID ? »
+     - :doc:`../013-simulation-temporelle/regulation_pid`, avec des consignes fabriquées par
+       :doc:`../013-simulation-temporelle/signaux_operations`
+   * - « Ma sonde ou mon réseau réagit-il trop tard ? »
+     - :doc:`../013-simulation-temporelle/retards_mesure`
 
 7.2. Imports et dépendances
 ----------------------------
@@ -185,18 +202,8 @@ Deux extras optionnels existent : ``[dev]`` (``pytest``) et ``[combustion]``
 purement en script. Certaines fonctions restent tributaires d'un accès réseau
 (PVGIS pour le PV, scraping MeteoCiel).
 
-7.3. Conclusion
----------------
-
-Cette documentation couvre l'ensemble des fonctionnalités d'EnergySystemModels selon la chaîne de valeur énergétique :
-
-1. **Achat et Facturation** : TURPE, CEE
-2. **Données et Production** : Météo, PV
-3. **Transformation** : Cycles thermodynamiques
-4. **Distribution** : Transfert de chaleur, Hydraulique, Aéraulique
-5. **Usages finaux** : CTA, Pinch, IPMVP, Modèle RC
-
-Pour plus d'informations, consultez :
+7.3. Code source et licence
+---------------------------
 
 - Code source : https://github.com/ZoheirHADID/EnergySystemModels
 - Issues : https://github.com/ZoheirHADID/EnergySystemModels/issues

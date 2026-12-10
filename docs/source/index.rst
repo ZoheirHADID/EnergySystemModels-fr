@@ -30,7 +30,7 @@ Accès rapide
 Pour démarrer selon votre besoin :
 
 1. :doc:`quickstart` pour une prise en main rapide.
-2. :doc:`usage` pour le parcours fonctionnel complet.
+2. :doc:`usage` pour trouver la page qui répond à votre question.
 3. :doc:`gui_tools` pour l'interface graphique ``PyqtSimulator``.
 4. :doc:`api` pour les imports et points d'entrée réels.
 

@@ -3023,3 +3023,12 @@ expliqués dans la page.
 - **Contrôlé.** ASHRAE Fundamentals 2021 p. 7.2 relu : 63,2 % retrouvé. À la main : arrivée à débit variable 441,9 s pour 442, énergie comptée à 1,3 point près (pas de 1 s).
 - **Défaut de la bibliothèque.** Entrées négatives ou manquantes non contrôlées (BUGS_LIB, demande déposée).
 - **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : liste F6 épuisée, vérifier puis clore F7 et F8 ; ensuite premier item ouvert (C1).
+
+## 2026-12-10 (nuit, 134) — Le parcours de lecture mène à la bonne page (C1), F7 clos
+
+- **Unité.** `index.rst`, `usage.rst` et les sept pages `usage/`.
+- **Fait.** Vingt questions courantes dans `usage.rst`, chacune avec un lien direct. Sections complétées : échangeurs, chaudières, solveur de réseau, électricité, bâtiment, simulation temporelle.
+- **Corrigé.** La page Financement annonçait 33 fiches CEE et « aucune fiche résidentielle ou tertiaire » : `list_fiches()` en renvoie 214, dont 29 supprimées à l'automne 2026.
+- **Mesuré.** Pages de chapitre citées par le parcours : 112 sur 150, pour 47. Une seule page de chapitre à plus de deux clics de l'accueil (`003-ahu_modules/nomenclature`).
+- **F7** clos. **F8** reste ouvert : PV, électricité et exemples TURPE n'ont pas d'encadré de validation.
+- **Banc.** `section-6-autres` maintenue au cran 5, aucun recul. **Build.** 0 warning. **Suivant.** C2 (`quickstart.rst`), puis F8 sur `012-electrical`.

@@ -23,9 +23,8 @@ l'exemple. Les codes vivent dans les chapitres :doc:`../008-meteo/index` et
    :align: center
 
    Donnée d'entrée d'un côté (la météo), production de l'autre (le champ PV).
-   Les trois questions mènent aux deux chapitres cités en tête de page — c'est
-   la seule section qui renvoie à **deux** chapitres, parce qu'un productible
-   n'a pas de sens sans météo.
+   Les trois questions mènent aux deux chapitres cités en tête de page, parce
+   qu'un productible n'a pas de sens sans météo.
 
 
 Par quoi commencer, selon votre question
@@ -48,6 +47,9 @@ Par quoi commencer, selon votre question
    * - « Combien produira ma centrale photovoltaïque ? »
      - :doc:`../009-pv-solaire/index` — ``SolarSystem``, production horaire
        sur une année météorologique type
+   * - « Comment traiter les trous d'une année de mesures ? »
+     - :doc:`../013-simulation-temporelle/series_chronologiques` —
+       ``TimeSeriesTable``
    * - « Quelle facture pour cette énergie ? »
      - :doc:`section-1-achat-facturation`
 

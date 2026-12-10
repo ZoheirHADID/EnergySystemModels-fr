@@ -8,6 +8,7 @@ Cette page est un **point de départ** : elle vous dit quel modèle répond à v
 question sur les usages — traitement d'air, bâtiment, récupération de chaleur,
 suivi des économies — et vous renvoie à la page qui contient l'exemple
 exécutable. Les codes vivent dans les chapitres :doc:`../003-ahu_modules/index`,
+:doc:`../003-batiment/index`,
 :doc:`../006-pinch_analysis/index` et :doc:`../007-ipmvp/index`.
 
 .. note::
@@ -26,7 +27,7 @@ exécutable. Les codes vivent dans les chapitres :doc:`../003-ahu_modules/index`
 
    Les usages finaux se lisent du plus **local** au plus **global** : l'état de
    l'air neuf, la puissance d'une batterie, la réaction du bâtiment, puis la
-   récupération entre procédés. Le tableau ci-dessous donne les neuf entrées,
+   récupération entre procédés. Le tableau ci-dessous donne toutes les entrées,
    y compris les avertissements d'unités.
 
 
@@ -51,12 +52,15 @@ Par quoi commencer, selon votre question
    * - « Je veux simuler toute ma CTA d'un coup »
      - :doc:`../003-ahu_modules/generic_ahu` — CTA à recyclage
        (``AirRecyclingAHU``) ou à récupération (``AirRecoveryAHU``)
-   * - « Comment mon bâtiment réagit-il au chauffage et au soufflage ? »
-     - :doc:`../003-batiment/index` — ``BuildingRC``, zone parfaitement mélangée
-       avec inertie de paroi facultative
-   * - « Quelle puissance de chauffage pour tenir ma consigne ? »
-     - :doc:`../003-batiment/index` — ``BuildingRC``, et le nœud *Volume de
-       bâtiment* avec ses ports d'air neuf / extrait
+   * - « Rafraîchir l'air par évaporation d'eau ? »
+     - :doc:`../003-ahu_modules/refroidisseur_evaporatif`
+   * - « Quels besoins annuels de chaud et de froid ? »
+     - :doc:`../003-batiment/avant_projet` en avant-projet ;
+       :doc:`../003-batiment/enveloppe_orientee` pour décrire chaque paroi et
+       son orientation
+   * - « Comment mon bâtiment réagit-il, et quelle puissance pour tenir ma consigne ? »
+     - :doc:`../003-batiment/buildingrc` — ``BuildingRC``, zone parfaitement
+       mélangée avec inertie de paroi facultative
    * - « Quelle chaleur puis-je récupérer entre mes procédés ? »
      - :doc:`../006-pinch_analysis/index` — l'analyse de pincement
    * - « Mes travaux ont-ils vraiment fait économiser de l'énergie ? »
@@ -102,6 +106,7 @@ Pour aller plus loin
 ====================
 
 * :doc:`../003-ahu_modules/index` — les centrales de traitement d'air.
+* :doc:`../003-batiment/index` — le bâtiment.
 * :doc:`../006-pinch_analysis/index` — l'analyse de pincement.
 * :doc:`../007-ipmvp/index` — la mesure et la vérification des économies.
 * :doc:`section-6-financement-subvention` — la suite du parcours : financer les

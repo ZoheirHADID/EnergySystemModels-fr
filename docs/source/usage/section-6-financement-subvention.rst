@@ -21,35 +21,37 @@ Ce que la bibliothèque couvre — et ce qu'elle ne couvre pas
 
 Le module ``CEE`` chiffre le volume de **Certificats d'Économies d'Énergie**
 (en kWh cumac) d'une opération standardisée, et sa valorisation en euros.
-``list_fiches()`` en recense **33** en vigueur, mesurées dans la version
-installée :
+``list_fiches()`` renvoie **214** fiches (relevé du 10/12/2026) :
 
 .. list-table::
-   :widths: 30 12 58
+   :widths: 46 14 40
    :header-rows: 1
 
    * - Secteur
      - Fiches
-     - Exemples de ce qu'elles financent
-   * - Industrie · Utilités (``IND-UT-…``)
+     - La page
+   * - Résidentiel (``BAR-…``)
+     - 56
+     - :doc:`../011-cee/residentiel`
+   * - Tertiaire (``BAT-…``)
+     - 54
+     - :doc:`../011-cee/tertiaire`
+   * - Réseaux et transport (``RES-…``, ``TRA-…``)
+     - 47
+     - :doc:`../011-cee/reseaux_transport`
+   * - Industrie (``IND-…``)
+     - 32
+     - :doc:`../011-cee/industrie`
+   * - Agriculture (``AGRI-…``)
      - 25
-     - moteurs et variation de vitesse, chaudières et fours, froid, air
-       comprimé, chaleur fatale, isolation et mesurage
-   * - Bâtiment industriel (``IND-BA-…``)
-     - 4
-     - bâtiments des sites industriels
-   * - Enveloppe (``IND-EN-…``)
-     - 2
-     - enveloppe des bâtiments **en outre-mer**
-   * - Transport (``TRA-EQ-…``)
-     - 2
-     - transport intermodal (``TRA-EQ-101``, ``TRA-EQ-107``)
+     - :doc:`../011-cee/agriculture`
 
 .. warning::
-   **Aucune fiche résidentielle ou tertiaire** (``BAT-TH-…``, ``BAR-…``) n'est
-   implémentée. Isolation de combles, fenêtres, VMC ou chaudière collective d'un
-   immeuble de logements ne se chiffrent donc **pas** avec cette bibliothèque :
-   il faut se reporter aux fiches officielles publiées par le ministère.
+   **29 de ces fiches ont été supprimées à l'automne 2026**, et la bibliothèque les
+   calcule encore. Vérifiez la vôtre dans :ref:`cee_fiches_supprimees_2026` avant
+   de chiffrer une prime.
+
+Le module ne calcule que les CEE : ni les autres aides, ni un plan de financement.
 
 Par quoi commencer, selon votre question
 ========================================
@@ -60,22 +62,21 @@ Par quoi commencer, selon votre question
 
    * - Votre question
      - Où aller
-   * - « Mon opération est-elle éligible, et à quelle fiche ? »
-     - :doc:`../011-cee/index`, section « Principe » : ``list_fiches()`` donne
-       la liste exacte des fiches disponibles
-   * - « Combien de kWh cumac pour mon projet industriel ? »
-     - :doc:`../011-cee/index`, section « Secteur 1 — Industrie · Utilités » :
-       un exemple exécuté par fiche
+   * - « Comment calculer une prime ? »
+     - :doc:`../011-cee/principe` — ``calcul_CEE`` sur un premier exemple
+   * - « Quelle fiche pour mon opération ? »
+     - :doc:`../011-cee/index` — toutes les fiches par secteur, avec leurs
+       paramètres
+   * - « Ma fiche est-elle valable à ma date d'engagement ? »
+     - :doc:`../011-cee/date_validite`
    * - « Combien cela représente-t-il en euros ? »
-     - :doc:`../011-cee/index`, section « Principe » : le prix
-       ``CEE.euro_MWhcumac`` vaut **5 €/MWh cumac** par défaut et se modifie
-       avant le calcul
-   * - « Et pour le transport de marchandises ? »
-     - :doc:`../011-cee/index`, section « Secteur 3 — Transport »
+     - :doc:`../011-cee/principe` — ``CEE.euro_MWhcumac`` vaut
+       **5 €/MWh cumac** par défaut. Ce n'est pas un prix de marché : remplacez-le
+       par le vôtre
    * - « Quelles économies avant de chiffrer l'aide ? »
-     - le parcours technique : :doc:`section-3-transformation` (utilités),
-       :doc:`section-4-distribution` (réseaux), puis
-       :doc:`../007-ipmvp/index` pour mesurer et vérifier les économies réelles
+     - :doc:`section-3-transformation` (utilités),
+       :doc:`section-4-distribution` (réseaux), puis :doc:`../007-ipmvp/index`
+       pour vérifier les économies réelles
 
 Ce qu'est un kWh cumac
 ======================
@@ -92,5 +93,5 @@ Pour aller plus loin
 
 * :doc:`../011-cee/index` — le chapitre complet, un exemple exécuté par fiche.
 * :doc:`../api` — la liste des imports réels, module par module.
-* :doc:`section-1-achat-facturation` — le parcours reprend au début : l'achat
-  d'énergie.
+* :doc:`section-6-autres` — la suite du parcours : vérifier les économies et
+  simuler dans le temps.

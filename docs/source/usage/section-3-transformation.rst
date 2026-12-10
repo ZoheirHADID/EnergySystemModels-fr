@@ -27,8 +27,8 @@ codes et leurs résultats réels vivent dans le chapitre
 
    Trois façons d'aborder un cycle : le calculer **d'un bloc** (``chiller``),
    l'**assembler** composant par composant, ou produire du froid à partir de
-   chaleur (``froid_absorption``). Le tableau ci-dessous détaille les huit
-   entrées ; la figure montre seulement la bifurcation principale.
+   chaleur (``froid_absorption``). Les tableaux ci-dessous détaillent
+   toutes les entrées ; la figure montre seulement la bifurcation principale.
 
 
 Par quoi commencer, selon votre question
@@ -54,7 +54,8 @@ Par quoi commencer, selon votre question
        :doc:`../002-thermodynamic_cycles/sink` — les deux bouts de toute chaîne
    * - « Et si je produis du froid avec de la chaleur ? »
      - :doc:`../002-thermodynamic_cycles/froid_absorption` — LiBr-H2O et
-       NH3-H2O
+       NH3-H2O ; :doc:`../002-thermodynamic_cycles/absorption_froid_negatif` pour
+       le froid négatif
    * - « Ma chambre froide tient-elle sa consigne ? »
      - :doc:`../002-thermodynamic_cycles/refrigeration` — régulation tout-ou-rien
        d'une chambre froide
@@ -72,10 +73,97 @@ Par quoi commencer, selon votre question
      - :doc:`../gui_tools` — la plupart de ces composants existent comme nœuds
        de ``PyqtSimulator``, à assembler à la souris
 
+**Chaudières et chaleur renouvelable**
+
+.. list-table::
+   :widths: 46 54
+   :header-rows: 1
+
+   * - Votre question
+     - Où aller
+   * - « Quel rendement pour ma chaudière fioul ou biomasse ? »
+     - :doc:`../002-thermodynamic_cycles/chaudiere_fioul`,
+       :doc:`../002-thermodynamic_cycles/chaudiere_biomasse`
+   * - « Que coûtent les arrêts et redémarrages de ma chaudière ? »
+     - :doc:`../002-thermodynamic_cycles/pertes_cycle`
+   * - « Une chaudière électrique ? »
+     - :doc:`../002-thermodynamic_cycles/chaudiere_electrique` — puissance maximale,
+       modulation, temps de réponse
+   * - « Combustion, moteur, turbine à gaz ? »
+     - :doc:`../002-thermodynamic_cycles/combustion_moteurs`
+   * - « Sonde géothermique ou capteur solaire thermique ? »
+     - :doc:`../002-thermodynamic_cycles/geothermie_solaire`
+   * - « Hydrogène et pile à combustible ? »
+     - :doc:`../002-thermodynamic_cycles/hydrogene_piles`
+
+**Froid : aller plus loin que le COP nominal**
+
+.. list-table::
+   :widths: 46 54
+   :header-rows: 1
+
+   * - Votre question
+     - Où aller
+   * - « Que consomme mon groupe à charge partielle ? »
+     - :doc:`../002-thermodynamic_cycles/groupe_froid_charge_partielle`
+   * - « Quelle haute pression pour mon installation au CO2 ? »
+     - :doc:`../002-thermodynamic_cycles/refrigerant_transcritique`
+   * - « Que fait le givre sur mon évaporateur ? »
+     - :doc:`../002-thermodynamic_cycles/givrage`
+   * - « Où rejeter la chaleur ? »
+     - :doc:`../002-thermodynamic_cycles/aerorefrigerant` (à sec) ou
+       :doc:`../002-thermodynamic_cycles/ejecteur_tour_refroidissement` (tour)
+
+**Échangeurs et stockage**
+
+.. list-table::
+   :widths: 46 54
+   :header-rows: 1
+
+   * - Votre question
+     - Où aller
+   * - « Je connais la conductance UA, ou je la cherche »
+     - :doc:`../002-thermodynamic_cycles/echangeurs`
+   * - « Je connais les dimensions de l'échangeur »
+     - :doc:`../002-thermodynamic_cycles/echangeur_plaques`,
+       :doc:`../002-thermodynamic_cycles/echangeur_double_tube`,
+       :doc:`../002-thermodynamic_cycles/echangeur_calandre`
+   * - « Le fluide condense ou bout »
+     - :doc:`../002-thermodynamic_cycles/echangeur_pincement` (chaleur récupérable),
+       :doc:`../002-thermodynamic_cycles/condenseur_calandre` et
+       :doc:`../002-thermodynamic_cycles/echangeur_tubes_segmentes` (tubes connus)
+   * - « Quel ballon d'eau chaude ? »
+     - :doc:`../002-thermodynamic_cycles/ballon_stratifie`
+   * - « Mélanger ou répartir des débits ? »
+     - :doc:`../002-thermodynamic_cycles/raccords_fittings`,
+       :doc:`../002-thermodynamic_cycles/melangeur_flash_stockage`,
+       :doc:`../002-thermodynamic_cycles/collecteur_distributeur`
+
+**Procédés et analyse**
+
+.. list-table::
+   :widths: 46 54
+   :header-rows: 1
+
+   * - Votre question
+     - Où aller
+   * - « Évaporer, sécher, dessaler ? »
+     - :doc:`../002-thermodynamic_cycles/dessalement_evaporation`
+   * - « Séparer des constituants ? »
+     - :doc:`../002-thermodynamic_cycles/separation` (bilans matière),
+       :doc:`../002-thermodynamic_cycles/distillation` (colonne)
+   * - « Où se perd la qualité de l'énergie ? »
+     - :doc:`../002-thermodynamic_cycles/exergie`
+   * - « Tracer mon cycle, comparer deux cycles ? »
+     - :doc:`../002-thermodynamic_cycles/outils_diagrammes`
+   * - « Lire une grandeur au milieu d'une chaîne ? »
+     - :doc:`../002-thermodynamic_cycles/capteur_signaux`
+
 Les modèles disponibles
 =======================
 
-Chaque module ci-dessous est vérifié importable dans la version installée ; il
+Le tableau donne les composants d'un cycle ; les autres modules sont nommés dans
+leur page. Chaque module ci-dessous est vérifié importable ; il
 s'utilise par ``<module>.Object()``, sauf mention contraire dans sa page.
 
 .. list-table::

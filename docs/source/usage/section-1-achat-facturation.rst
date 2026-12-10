@@ -57,6 +57,12 @@ Par quoi commencer, selon votre question
    * - « Et en Algérie ? »
      - :doc:`../010-achat-energie/guide_audit_facture` § 10.3.3 (électricité
        Sonalgaz) et § 10.3.4 (gaz Sonalgaz, en thermies)
+   * - « Quel coefficient du TURPE s'applique à ma date ? »
+     - :doc:`../010-achat-energie/grilles_turpe` — tous les
+       coefficients, par profil et par date
+   * - « Une chaudière électrique à côté du gaz est-elle rentable ? »
+     - :doc:`../010-achat-energie/appoint_electrique_spot` — prix spot,
+       réserves RTE, puissance souscrite
    * - « Comment justifier mes calculs devant le fournisseur ? »
      - chaque calculateur produit des ``DataFrame`` auditables — formule, entrées,
        coefficient, résultat — décrits en § 10.3 et outillés par

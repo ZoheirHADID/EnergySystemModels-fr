@@ -234,7 +234,7 @@ réelle si le modèle en a une.
 
 ## C. Le parcours de lecture
 
-- `à faire` **C1 — `index.rst` + `usage.rst` + les 6 pages `usage/`** : un lecteur
+- `fait` (2026-12-10 : 20 questions dans `usage.rst` mènent droit à la page ; 112 pages de chapitre sur 150 citées par le parcours, 47 avant, les autres sont listées par l'index de leur chapitre) **C1 — `index.rst` + `usage.rst` + les pages `usage/`** : un lecteur
   qui arrive sans rien connaître doit trouver sa page en deux clics. Les pages
   `usage/` deviennent des renvois commentés vers les pages module (cf. A1).
 - `à faire` **C2 — `quickstart.rst`** : après A2, en faire une vraie prise en main
@@ -345,7 +345,7 @@ sans page**, traités un par tour dans cet ordre :
   Mesure du 2026-12-08 : ✅ 247 complète · 🟡 53 partielle · ❌ 131 absente
   (dont une majorité d'exceptions, de classes internes et du noyau `energysystemmodels`)
   · 54 sans objet.
-- `en cours` **F7 — classes réelles sans page** (lister avec l'outil F6) : une classe
+- `fait` (2026-12-10 : liste F6 relue, il ne reste que des classes internes) **F7 — classes réelles sans page** (lister avec l'outil F6) : une classe
   par tour, fiche de lecture + nominal / variante / refus. Fait : `Fan.Object`,
   `SteamLine.Object` (2026-12-08), `DoublePipe` (2026-12-10, `002-thermodynamic_cycles/echangeur_double_tube`),
   `part_load.GroupeFroidChargePartielle` (2026-12-10, `002-thermodynamic_cycles/groupe_froid_charge_partielle`).
@@ -382,6 +382,9 @@ sans page**, traités un par tour dans cet ordre :
   loi ΔP–Kv contre ISA éq. 1 : +2,8 % à 80 °C). Reste : les autres pages du
   chapitre 004, puis le reste du guide (audit du 2026-12-08 : 107 validations sur
   115 sans un nombre ; une douzaine converties le matin du 08/12).
+  **Relevé du 2026-12-10, pages à exemples encore sans encadré** : `009-pv-solaire/index`,
+  `012-electrical/index`, six exemples TURPE (`010-achat-energie/exemples/`), `grilles_turpe`
+  (sources CRE citées, pas d'encadré). 006-pinch est verrouillé.
 - `fait` **F9 — une page par scène** (demande de l'utilisateur, 2026-12-08) :
   `tools/scenes_exemple.py` écrit `interface/scenes.rst` (index par famille, état de
   validation de chaque scène) et `interface/scenes/<scène>.rst` (117 pages). Chaque
