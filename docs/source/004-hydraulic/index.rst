@@ -296,4 +296,5 @@ emploie, relevés dans le fichier de la scène.
    propagation_pression
    loi_des_noeuds
    resolution_circuit
+   pompe_reseau
    coups_de_belier

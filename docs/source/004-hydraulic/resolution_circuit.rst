@@ -158,7 +158,8 @@ Paramètres à personnaliser (solveur nodal)
    * - ``add_branch(nom, amont, aval, [éléments], fixed_flow=…)``
      - une liste d'éléments en série (``PipeElement``, ``KvElement``,
        ``LocalLossElement``, ``PumpElement``…), jamais vide
-     - Les débits de branche sont des résultats, sauf ``fixed_flow``.
+     - Les débits de branche sont des résultats, sauf ``fixed_flow``. Pour choisir la
+       courbe d'une pompe : :doc:`pompe_reseau`.
    * - ``solve(initial_flow, tol, max_iter)``
      - défauts 0,5 kg/s, 1e-8, 500
      - Rend un ``NetworkResult`` : ``flows``, ``pressures``, ``branch_dp``,

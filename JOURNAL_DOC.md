@@ -2934,3 +2934,12 @@ expliqués dans la page.
 - **Défaut de la bibliothèque.** Flux calculé avec l'ancien nombre de cellules quand le maillage est doublé (BUGS_LIB, demande déposée).
 - **Non contrôlé.** Aucun essai d'échangeur complet ; pertes de charge et assèchement absents du modèle.
 - **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : pompes de réseau (`ConstantPower`, `Piecewise`, `PowerCurve`).
+
+## 2026-12-10 (nuit, 123) — Courbes de pompe dans un réseau : nouvelle page (F7)
+
+- **Unité.** `004-hydraulic/pompe_reseau.rst` (nouvelle, trois classes plus `PumpElement`) ; liens dans `index` et `resolution_circuit`.
+- **Contenu.** Choix de la courbe selon les données disponibles, même pompe décrite de cinq façons, vitesse réduite, deux pompes, refus, pièges.
+- **Contrôlé.** EPANET 2.2 exécuté par `wntr` 1.5.0 : 0,00 % pour les trois courbes, 0,09 % pour la puissance constante.
+- **Piège mesuré.** `PumpElement` sur 9 points de catalogue : 51,3 m à 45 m³/h, contre 3,2 m par morceaux.
+- **Défaut de la bibliothèque.** Aucun nouveau.
+- **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : `network.ControlledValveElement`, `EmitterElement`, `PressureBreakerElement`.
