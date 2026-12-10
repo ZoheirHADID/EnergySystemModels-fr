@@ -1541,7 +1541,7 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Constat 2.** La simulation temporelle prend une autre valeur (1) pour la même saisie.
 - **Constat 3.** Substract et Mélangeur acceptent deux fluides différents.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-saisie-virgule-2026-12-10.md`.
-- **Statut.** ouvert. Après correction : reprendre les pièges et le contrôle de la page.
+- **Statut.** corrigé (VB29, lib `386961fc`, version 202612100003) ; page reprise le 10/12/2026. Reste VB44 : un élément illisible dans une liste (courbe de pompe) remplace toute la liste par défaut, sans message.
 
 ## 2026-12-10 — Batteries de CTA : `CoolingCoil` humidifie l'air, `HeatingCoilNUT` faux par défaut
 

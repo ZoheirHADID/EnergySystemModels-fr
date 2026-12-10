@@ -153,8 +153,8 @@ Sortie réelle :
 - **Add**, **Multiply** et **Divide** refusent les autres combinaisons (courant +
   nombre, courant × courant, Add de deux fluides différents…) : le nœud passe en
   erreur avec un message ;
-- **Substract** et le **Mélangeur** ne vérifient pas le fluide. De l'eau et de l'air
-  donnent un résultat étiqueté « water », sans message : contrôlez vous-même.
+- **Substract** et le **Mélangeur** refusent aussi deux fluides ou deux compositions
+  différents (depuis la version 202612100003 ; avant, eau et air donnaient de l'« eau »).
 
 L'afficheur
 -----------
@@ -387,10 +387,13 @@ Pièges
    additionner deux courants sommait leurs pressions et leurs enthalpies. Une
    scène construite avant cette date sur ce comportement change de résultat.
 
-- **Écrivez les décimales avec un point.** « 7,5 » est remplacé sans message : le
-  nœud Constante rend 0, la simulation temporelle prend 1. Un champ vide ou un texte
-  donnent la même chose. La plupart des nœuds lisent leurs champs par la même
-  fonction : relisez la valeur affichée après **Simuler**.
+- **Décimales : « 7,5 » et « 7.5 » sont lus de la même façon** depuis la version
+  202612100003, et un texte illisible met le nœud en erreur en nommant le champ. Avant,
+  « 7,5 » valait 0 ou 1 sans message : mettez la bibliothèque à jour.
+- **Exception : les listes, comme la courbe d'une pompe.** La virgule y sépare les valeurs.
+  Écrivez ``7.5, 8.2``. Un élément illisible fait reprendre toute la liste par défaut, sans message.
+- **Ne laissez pas un champ vide** : il prend une valeur par défaut, sans message (1 pour la
+  Constante en simulation temporelle).
 - **Le pas de temps doit être bien plus court que le signal.** Avec une période d'une
   heure et un pas d'une heure, un créneau reste toujours en haut et un sinus ne bouge
   plus (contrôle ci-dessous). Prenez un pas qui divise la durée du niveau haut.
@@ -426,14 +429,16 @@ Contrôle
    entree = (2.0 * 293.0 + 1.5 * 126.0)                                     # kW
    print(f"Add : entrée {entree:.1f} kW, sortie {m[1] * m[3] / 1000:.1f} kW")
 
-   # 4. ce qui passe sans message
+   # 4. saisie à virgule, texte illisible, fluides différents
    print("Constante « 7,5 » en simulation :", g.BY_OPCODE[830]({"value": "7,5"}, 0.0))
    air = ["air", 1.0, 2.0e5, 400_000.0]
-   print("eau - air :", CalcNode_Sub.evalOperation(noeud, depart, air))
-   try:
-       CalcNode_Add.evalOperation(noeud, depart, air)
-   except ValueError as exc:
-       print("eau + air refusé :", exc)
+   for essai in (lambda: g.BY_OPCODE[830]({"value": "sept"}, 0.0),
+                 lambda: CalcNode_Sub.evalOperation(noeud, depart, air),
+                 lambda: CalcNode_Add.evalOperation(noeud, depart, air)):
+       try:
+           print("accepté :", essai())
+       except ValueError as exc:
+           print("refusé :", exc)
 
 Sortie réelle :
 
@@ -447,9 +452,10 @@ Sortie réelle :
      pas 3600 s : créneau 9.00 m³/h, sinus 0.00 crête à crête
    rampe : 7.5000 m³ pour 7.5
    Add : entrée 775.0 kW, sortie 775.0 kW
-   Constante « 7,5 » en simulation : 1.0
-   eau - air : ['water', 1.0, 250000.0, -107000.0]
-   eau + air refusé : Add : impossible de réunir deux fluides différents ('water' et 'air').
+   Constante « 7,5 » en simulation : 7.5
+   refusé : Champ « value » : « sept » n'est pas un nombre.
+   refusé : Substract : les deux courants n'ont pas le même fluide ('water' et 'air').
+   refusé : Add : impossible de réunir deux fluides différents ('water' et 'air').
 
 .. admonition:: Validation : formules comparées au calcul à la main
    :class: validation

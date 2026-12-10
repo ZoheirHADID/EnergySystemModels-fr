@@ -3067,3 +3067,9 @@ expliqués dans la page.
 - **Corrigé.** La météo construite de la page n'a que 20 % de diffus (43 % dans l'année PVGIS de Lyon). Elle surestime le productible de 9 % et double l'effet de l'orientation : passer de 20 à 35° rapporte 2,9 %, pas 7,7. Table des deux météos ajoutée, conclusions réécrites.
 - **Non contrôlé.** Rendement de l'onduleur CEC, orientations hors sud, `Utilisation`, `Reseau`, centrale mesurée.
 - **Banc.** Cran 5, 16 blocs. **Build.** 0 warning. **Suivant.** F8 sur les exemples TURPE et `grilles_turpe`.
+
+## 2026-12-10 (matin, 138 bis) — Saisie à virgule corrigée dans la bibliothèque
+
+- **Unité.** `013-simulation-temporelle/signaux_operations.rst`, reprise après VB29 (lib `386961fc`, version 202612100003).
+- **Fait.** « 7,5 » vaut 7,5, texte illisible et fluides différents refusés : pièges et contrôle réécrits. Réserve ajoutée : dans une liste (courbe de pompe), la virgule sépare les valeurs (VB44 ouvert).
+- **Banc.** Tombée au cran 1 avec la correction, revenue au cran 5. **Build.** 0 warning. **Suivant.** F8 sur les exemples TURPE.
