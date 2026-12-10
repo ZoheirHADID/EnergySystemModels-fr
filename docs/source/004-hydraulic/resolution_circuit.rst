@@ -160,7 +160,7 @@ Paramètres à personnaliser (solveur nodal)
        ``LocalLossElement``, ``PumpElement``…), jamais vide
      - Les débits de branche sont des résultats, sauf ``fixed_flow``. Pour choisir la
        courbe d'une pompe : :doc:`pompe_reseau`. Vannes automatiques, buses et fuites :
-       :doc:`vannes_regulation_reseau`.
+       :doc:`vannes_regulation_reseau`. Puissances et températures : :doc:`temperatures_reseau`.
    * - ``solve(initial_flow, tol, max_iter)``
      - défauts 0,5 kg/s, 1e-8, 500
      - Rend un ``NetworkResult`` : ``flows``, ``pressures``, ``branch_dp``,

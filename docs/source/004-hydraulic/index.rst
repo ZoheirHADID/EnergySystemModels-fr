@@ -298,4 +298,5 @@ emploie, relevés dans le fichier de la scène.
    resolution_circuit
    pompe_reseau
    vannes_regulation_reseau
+   temperatures_reseau
    coups_de_belier

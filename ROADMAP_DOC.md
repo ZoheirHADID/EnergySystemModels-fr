@@ -357,8 +357,9 @@ sans page**, traités un par tour dans cet ordre :
   `004-hydraulic/vannes_regulation_reseau`). `PlateVDI.PlateGeometry` (2026-12-10,
   `002-thermodynamic_cycles/echangeur_plaques`). `TransientNetwork.ReseauTransitoire` (2026-12-10,
   `001-heat_transfer/reseau_transitoire`). `CondensationCalandre.CondensationCalandreDesign` (2026-12-10,
-  `002-thermodynamic_cycles/condenseur_calandre`). Suivantes (liste F6 relue
-  le 2026-12-10, classes internes écartées) : `network.HeatExchangeElement`,
+  `002-thermodynamic_cycles/condenseur_calandre`). `network.HeatExchangeElement` (2026-12-10,
+  `004-hydraulic/temperatures_reseau`). Suivantes (liste F6 relue
+  le 2026-12-10, classes internes écartées) :
   `ThermalNetwork.ExteriorSurfaceConvection` avec `convection_exterieure.ConvectionDOE2`,
   `enveloppe.ParoiOrientee` / `MasseInterne`.
 - `en cours` **F8 — encadrés Validation au format commun** (demande de l'utilisateur,

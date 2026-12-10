@@ -2975,3 +2975,11 @@ expliqués dans la page.
 - **Contrôlé.** Kakaç 2020, ex. 8.1 et 8.3 p. 266-273 : 1 232 à 1 490 W/m².K publiés, 1 409 au débit que le faisceau condense. Accord sur un seul cas, hors du domaine d'origine des formules : dit dans la page.
 - **Défauts de la bibliothèque.** Encrassement ignoré, formules de tube en calandre, puissance sans lien avec la surface (BUGS_LIB, demande déposée).
 - **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : `network.HeatExchangeElement`.
+
+## 2026-12-10 (nuit, 128) — Températures et puissances d'un réseau : nouvelle page (F7)
+
+- **Unité.** `004-hydraulic/temperatures_reseau.rst` (nouvelle) : `HeatExchangeElement`, `propagate_enthalpy`, `propagate_enthalpy_with_losses`, absents du guide jusqu'ici ; liens dans `index` et `resolution_circuit`.
+- **Contenu.** Deux circuits de chauffage, bypass ouvert, départ plus froid, calorifuge, refus, pièges (puissance imposée, kelvins).
+- **Contrôlé.** Çengel & Ghajar 2015, ex. 8-1 p. 484-485, relu : 115,0 °C pour 115 ; mélange refait à la main : 63,5 °C.
+- **Défaut de la bibliothèque.** Aucun. Constat : le bilan automatique n'existe que dans l'interface ; la page fournit une fonction `bilan`.
+- **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : `ThermalNetwork.ExteriorSurfaceConvection` et `ConvectionDOE2`.
