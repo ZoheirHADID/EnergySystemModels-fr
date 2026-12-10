@@ -299,10 +299,23 @@
    "cran_max": 5,
    "recul": null
   },
+  "docs/source/002-thermodynamic_cycles/echangeur_double_tube.rst": {
+   "blocs": 4,
+   "empreinte": "7cd77a82af4bf2e6",
+   "mesure": "2026-12-10T04:58",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/002-thermodynamic_cycles/echangeurs.rst": {
    "blocs": 12,
    "empreinte": "9a8b02d40ef18a3e",
-   "mesure": "2026-12-09T05:58",
+   "mesure": "2026-12-10T04:58",
    "figures": [
     "../images/schema_echangeurs_familles.svg",
     "../images/schema_echangeurs_connexions.svg",
@@ -2093,7 +2106,7 @@
   "docs/source/api.rst": {
    "blocs": 12,
    "empreinte": "434a7d3262fe3335",
-   "mesure": "2026-12-09T21:50",
+   "mesure": "2026-12-10T04:58",
    "figures": [],
    "blocage": null,
    "motif": "",

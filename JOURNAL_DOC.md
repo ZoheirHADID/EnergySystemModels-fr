@@ -2899,3 +2899,12 @@ expliqués dans la page.
 - **Corrigé.** La page disait qu'aucun exemple publié n'était rejoué : faux. Scène : la roue humidifie l'air neuf, la page n'en disait rien. Plaques : 14,43 °C à 80 %, pas 16,6.
 - **Défauts signalés.** `T_efficiency` écrasée d'un calcul à l'autre (roue et plaques) ; air rejeté à plus de 100 % HR.
 - **Banc.** 5 → 5. **Build.** 0 warning. **Suivant.** F8 n'a plus de page sans chiffre de contrôle, hors 006-pinch (verrouillé) et pages sans objet. F7 : classe suivante, `DoublePipe`.
+
+## 2026-12-10 (nuit, 119) — `DoublePipe` : nouvelle page `echangeur_double_tube` (F7)
+
+- **Unité.** `002-thermodynamic_cycles/echangeur_double_tube.rst` (nouvelle) ; liens dans `index`, `echangeurs`, `api`.
+- **Contenu.** Exemple eau / eau couplé à `TwoStreamSteadyHEX`, variante (longueur, encrassement, côtés inversés, longueur pour 45 °C), trois refus, pièges.
+- **Contrôlé.** Çengel 2015 ex. 11-1 (global −2,2 %, côté eau +13 % : autre formule) et 11-2 (0,1 %), pages relues ; VDI 2010 G2 § 7 cas a (moins de 0,1 %).
+- **Corrigé.** `echangeurs` et `api` disaient que la calandre est le seul modèle à `UA` calculé.
+- **Non contrôlé.** Pertes de charge, échangeur complet ; écart de 5 % interne au VDI en turbulent annulaire. **Défaut de la bibliothèque.** Aucun nouveau.
+- **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : `part_load.GroupeFroidChargePartielle`.

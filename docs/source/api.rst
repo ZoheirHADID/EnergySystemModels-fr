@@ -47,10 +47,10 @@ Les composants s'assemblent par ``Fluid_connect(aval.Inlet, amont.Outlet)``.
 Détails : :doc:`002-thermodynamic_cycles/index`.
 
 .. note::
-   ``EchangeurCalandreDesignHEX`` (alias ``ShellAndTubeDesignHEX``) est le seul
-   module de ``HEX`` où le ``UA`` **n'est pas une entrée** : il sort de la
-   géométrie de l'appareil, comme les deux pertes de charge. Voir
-   :doc:`002-thermodynamic_cycles/echangeur_calandre`.
+   ``EchangeurCalandreDesignHEX`` (alias ``ShellAndTubeDesignHEX``) calcule le
+   ``UA`` et les deux pertes de charge à partir de la géométrie de l'appareil. Voir
+   :doc:`002-thermodynamic_cycles/echangeur_calandre`. Pour un double tube :
+   :doc:`002-thermodynamic_cycles/echangeur_double_tube`.
 
 Hydraulique et aéraulique
 -------------------------

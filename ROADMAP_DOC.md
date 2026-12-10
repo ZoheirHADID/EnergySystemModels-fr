@@ -347,7 +347,7 @@ sans page**, traités un par tour dans cet ordre :
   · 54 sans objet.
 - `en cours` **F7 — classes réelles sans page** (lister avec l'outil F6) : une classe
   par tour, fiche de lecture + nominal / variante / refus. Fait : `Fan.Object`,
-  `SteamLine.Object` (2026-12-08). Suivantes : `DoublePipe`,
+  `SteamLine.Object` (2026-12-08), `DoublePipe` (2026-12-10, `002-thermodynamic_cycles/echangeur_double_tube`). Suivantes :
   `part_load.GroupeFroidChargePartielle`, `avant_projet.Batiment`,
   `EnergyBill.Object`, `SegmentedTubeCondenser.Object`, `network.*PumpElement`.
 - `en cours` **F8 — encadrés Validation au format commun** (demande de l'utilisateur,
