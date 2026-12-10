@@ -2059,6 +2059,19 @@
    "cran_max": 0,
    "recul": null
   },
+  "docs/source/010-achat-energie/prix_spot_prevision.rst": {
+   "blocs": 6,
+   "empreinte": "b0a407c7455d2936",
+   "mesure": "2026-12-10T20:37",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/011-cee/agriculture.rst": {
    "blocs": 6,
    "empreinte": "4f65c1f6b1a30826",

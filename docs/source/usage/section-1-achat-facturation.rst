@@ -63,6 +63,8 @@ Par quoi commencer, selon votre question
    * - « Une chaudière électrique à côté du gaz est-elle rentable ? »
      - :doc:`../010-achat-energie/appoint_electrique_spot` — prix spot,
        réserves RTE, puissance souscrite
+   * - « Quel sera le prix spot demain, ou sur une année future ? »
+     - :doc:`../010-achat-energie/prix_spot_prevision` — zone France
    * - « Comment justifier mes calculs devant le fournisseur ? »
      - chaque calculateur produit des ``DataFrame`` auditables — formule, entrées,
        coefficient, résultat — décrits en § 10.3 et outillés par

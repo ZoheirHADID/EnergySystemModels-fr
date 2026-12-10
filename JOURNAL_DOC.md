@@ -3498,3 +3498,11 @@ expliqués dans la page.
 - **Contrôle.** Mérigoux BM 4 500 § 3.4 p. 28-29 : 3,05 kW pour 3 lus, 3,20 pour 3,15.
 - **Banc.** 148 personnalisables, 152 sans exemple, 300 pages, aucun recul. **Build.** 0 warning.
 - **Suivant.** Champs de `Building` (`Fenetre`, `vitrage`, `RadiateurEauChaude.puissance_a`) ; prix spot France (`SpotPriceFR`, livré par la loop lib) ; reprise après VB60 (pompe).
+
+## 2026-12-10 (soir, 192) — Prévoir le prix spot en France
+
+- **Unité.** `Facture.SpotPriceFR` (VB70, livré le jour même, absent du guide) ; nouvelle page `010-achat-energie/prix_spot_prevision`.
+- **Fait.** Prix du lendemain et choix des heures, prix d'une année future, cinq hypothèses comparées, fiabilité pour un investissement, refus. Renvois depuis l'index, l'appoint électrique et la section Achat.
+- **Contrôle.** Koechlin 2025 table 7 p. 25 relue : +2,0 % (rejeu complet de la bibliothèque, non refait). Mesuré ici sur 30 jours de 2026 : six heures payées 37,3 EUR/MWh, 39,2 en recopiant un jour passé, 34,8 au mieux. Prévision annuelle : gain d'un équipement flexible sous-estimé, dit dans la page.
+- **Banc.** 149 personnalisables, 152 sans exemple, 301 pages, aucun recul. **Build.** 0 warning.
+- **Suivant.** Champs de `Building` (`Fenetre`, `vitrage`, `RadiateurEauChaude.puissance_a`) ; nœud du prix spot après VB74 ; reprise après VB60 (pompe).

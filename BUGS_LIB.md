@@ -1869,3 +1869,13 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Traitement dans le guide.** `005-aeraulic/ventilateur`, section `ventilateur_cout`.
 - **Demande.** `sprint/demande-loop-doc-fr-fanpower-cout-2026-12-10.md`.
 - **Statut.** ouvert.
+
+## `Facture.SpotPriceFR` — gain d'un équipement flexible sous-estimé, deux saisies non contrôlées (2026-12-10)
+
+- **Constat 1.** `AnnualHourlyPrice` prévoit trop peu d'heures très bon marché. Gain par MW sous 40 EUR/MWh, prix mensuels réels donnés : 54 kEUR pour 87 (2025, année 2024 rejouée), 65 pour 87 (scénario réel), 40 pour 79 (2024, année 2023 rejouée). Sous 20 EUR/MWh : 14 pour 31, 20 pour 31, 5 pour 30.
+- **Constat 2.** `weather_year_scenario` accepte un facteur négatif ; seul `out_of_range_share` (100 %) le montre.
+- **Constat 3.** `DayAheadPrice` garde ses tableaux par identité d'objet : une série modifiée sur place n'est pas relue (43,45 au lieu de 86,91 EUR/MWh après doublement). `backtest` avec fin avant début : `ValueError: No objects to concatenate`.
+- **Contrôlé juste.** Table 7 p. 25 de Koechlin 2025 relue ; 30 jours de 2026 : erreur 17,09 EUR/MWh, naïve 23,26.
+- **Traitement dans le guide.** `010-achat-energie/prix_spot_prevision`.
+- **Demande.** `sprint/demande-loop-doc-fr-prix-spot-2026-12-10.md`.
+- **Statut.** ouvert.

@@ -59,6 +59,9 @@ Les calculateurs du paquet ``Facture``
    * - ``Facture.HybridHeatDispatch`` — ``Object``
      - France : appoint électrique d'une chaufferie gaz (spot, réserves aFRR de RTE, puissance souscrite TURPE)
      - :doc:`appoint_electrique_spot`
+   * - ``Facture.SpotPriceFR`` — ``DayAheadPrice``, ``AnnualHourlyPrice``
+     - France : prix spot prévu, pour demain ou heure par heure sur une année
+     - :doc:`prix_spot_prevision`
    * - ``Facture.df_utils``
      - Mise en forme des tableaux auditables
      - :doc:`guide_audit_facture`, section 10.3.5
@@ -76,4 +79,5 @@ calcule pas. Les périodes couvertes sont données page par page.
    contrat_gaz
    guide_audit_facture
    appoint_electrique_spot
+   prix_spot_prevision
 

@@ -290,7 +290,8 @@ Sortie réelle :
   25 087 € contre 7 488 €.
 
 C'est un calcul sur des prix connus après coup, avec l'accise et le TURPE de juillet
-2026 : un ordre de grandeur, pas une prévision.
+2026 : un ordre de grandeur, pas une prévision. Pour une année future, voir
+:doc:`prix_spot_prevision`.
 
 .. _appoint_prix_gaz:
 
