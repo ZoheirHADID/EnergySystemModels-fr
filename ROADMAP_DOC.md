@@ -634,7 +634,8 @@ le code**.
   `param_angle_coude.svg` et `param_edgedbend.svg`. `SuddenContraction`,
   `SuddenExpansion`, `ConvergingTee`, `DivergingTee` : schémas, variantes, refus et validation déjà
   en place ; rôle de chaque entrée complété le 2026-12-10, dans 13 pages du chapitre.
-- `à faire` **G3 — étendre aux autres modèles géométriques**, par ordre d'utilité :
+- `en cours` (2026-12-10 : tés, sections brusques, vanne TA, paroi composite et échangeur à plaques faits ; reste la
+  conduite droite, altitude et hauteur statique) **G3 — étendre aux autres modèles géométriques**, par ordre d'utilité :
   tés convergent/divergent (répartition des débits, angles), contraction et
   élargissement brusques (rapport de sections), vanne TA (position d'ouverture),
   conduite droite (longueur, altitude, hauteur statique), échangeur à plaques

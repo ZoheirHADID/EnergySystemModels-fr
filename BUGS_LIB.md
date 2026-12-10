@@ -1698,3 +1698,10 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Constat.** Avec la corrélation par défaut, `Re_large` / `Re_small` reste à `None`. `apply_handbook_corrections = True` sans facteur ne change donc pas ζ, quel que soit le Reynolds. Les six autres modèles qui ont l'option appliquent bien × 1,1 au-delà de 40 000.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-corrections-rugosite-2026-12-10.md`.
 - **Statut.** ouvert ; piège exécuté dans les deux pages. Après correction : retirer ce piège et la mention « à donner » des deux fiches.
+
+## 2026-12-10 — `HEX.PlateHeatExchanger` : facteur de frottement contraire à l'article cité
+
+- **Page.** `002-thermodynamic_cycles/echangeur_plaques` (piège exécuté).
+- **Constat.** Le module cite l'équation 18 de Martin (1996), mais rend 1/(…) au lieu de 1/(…)², et emploie d'autres lois que les équations 6 à 10. À Re = 2 000 : 0,51 / 0,42 / 0,32 à 30 / 45 / 60°, contre 0,44 / 0,88 / 1,98 par `PlateVDI` et 0,94 mesuré à 45°. Les tests figent la mauvaise tendance.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-frottement-plaques-martin-2026-12-10.md`.
+- **Statut.** ouvert. Aucun autre module de `src/` ne l'importe. Après correction : retirer le piège de la page.

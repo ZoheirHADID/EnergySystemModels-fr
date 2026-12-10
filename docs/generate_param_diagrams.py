@@ -1138,6 +1138,90 @@ def plaque(nom="param_plateheattransfer.svg") -> Path:
     return _ecrire(nom, m), _verifier_debordements(nom, m, Lg)
 
 
+def plaques_chevrons(nom="param_plategeometry.svg") -> Path:
+    """Paramétrage de `HeatTransfer.PlateVDI.PlateGeometry` : angle, amplitude, onde, largeur, longueur."""
+    from HeatTransfer.PlateVDI import friction_factor
+
+    Lg, Hg = 900.0, 560.0
+    m = _entete(Lg, Hg, "Paramétrage d'une plaque à chevrons : phi_deg, amplitude, wavelength, width, length")
+    m.append(_texte(40, 34, "Plaque vue de face", 15, gras=True))
+    m.append(_texte(500, 34, "Coupe perpendiculaire aux ondulations", 15, gras=True))
+
+    def face(x, y, w, h, phi, pas):
+        """Plaque et ses chevrons ; phi compté depuis la longueur (verticale)."""
+        ident = f"plaque{phi}"
+        m.append(f'<clipPath id="{ident}"><rect x="{x}" y="{y}" width="{w}" height="{h}"/></clipPath>')
+        m.append(_rect(x, y, w, h, "#eef3f7", TRAIT, 0, 1.6))
+        monte = (w / 2) / math.tan(math.radians(phi))
+        pas_vertical = pas / math.sin(math.radians(phi))
+        d, yy = [], y
+        while yy < y + h + monte:
+            d.append(f"M {x:.1f} {yy:.1f} L {x + w / 2:.1f} {yy - monte:.1f} L {x + w:.1f} {yy:.1f}")
+            yy += pas_vertical
+        m.append(f'<path clip-path="url(#{ident})" d="{" ".join(d)}" fill="none" stroke="{AXE}" stroke-width="1.3"/>')
+
+    # 1. plaque à 60° cotée
+    x, y, w, h = 90.0, 60.0, 130.0, 300.0
+    face(x, y, w, h, 60, 13)
+    m += _cote_droite(x - 18, y, x - 18, y + h, "", 0)
+    m.append(_texte(x - 26, y + h / 2, "length", 13, COTE, "end", MONO))
+    m += _cote_droite(x, y + h + 18, x + w, y + h + 18, "", 0)
+    m.append(_texte(x + w / 2, y + h + 38, "width", 13, COTE, "middle", MONO))
+    # angle : sommet sur l'axe de la plaque, entre la longueur et une ondulation
+    V = (x + w / 2, y + 165.0)
+    m.append(_ligne(V[0], V[1], V[0], V[1] + 95, COTE, 1.6, pointille="5 4"))
+    s, c = math.sin(math.radians(60)), math.cos(math.radians(60))
+    m.append(_ligne(V[0], V[1], V[0] + 75 * s, V[1] + 75 * c, COTE, 2.2))
+    r = 46.0
+    m.append(f'<path d="M {V[0]:.1f} {V[1] + r:.1f} A {r} {r} 0 0 0 {V[0] + r * s:.1f} {V[1] + r * c:.1f}" '
+             f'fill="none" stroke="{COTE}" stroke-width="1.6"/>')
+    m.append(_ligne(V[0] + 24, V[1] + 40, x + w + 12, V[1] + 62, COTE, 1.0))
+    m.append(_texte(x + w + 15, V[1] + 67, "phi_deg = 60", 13, COTE, "start", MONO))
+    m.append(_ligne(x + w + 40, y + h - 10, x + w + 40, y + h - 55, FLUX, 2.2,
+                    marqueurs=' marker-end="url(#fleche_flux)"'))
+    m.append(_texte(x + w + 50, y + h - 25, "écoulement", 12, FLUX))
+
+    # 2. plaque à 30°, pour comparer
+    face(365, 60, 70, 160, 30, 13)
+    m.append(_texte(400, 240, "phi_deg = 30", 12, COTE, "middle", MONO))
+
+    # 3. coupe : deux plaques en contact par les crêtes
+    amp, onde, x0, ym = 30.0, 150.0, 520.0, 160.0
+    def profil(y_moyen, signe):
+        return [(x0 + i * 2.0, y_moyen - signe * amp * math.cos(2 * math.pi * i * 2.0 / onde)) for i in range(151)]
+    haut, bas = profil(ym, -1), profil(ym + 2 * amp, 1)
+    m.append(f'<polygon points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in haut + bas[::-1])}" '
+             f'fill="{EAU}" stroke="none"/>')
+    m.append(_polyligne(haut, TRAIT, 4))
+    m.append(_polyligne(bas, TRAIT, 4))
+    for yy in (ym, ym + 2 * amp):
+        m.append(_ligne(x0 - 8, yy, x0 + 345, yy, AXE, 1.0, pointille="4 4"))
+    # longueur d'onde, entre deux crêtes de la plaque du haut
+    m += _cote_droite(x0 + onde / 2, ym - amp - 22, x0 + 1.5 * onde, ym - amp - 22, "", 0)
+    for xx in (x0 + onde / 2, x0 + 1.5 * onde):
+        m.append(_ligne(xx, ym - amp - 28, xx, ym - amp - 3, COTE, 0.8))
+    m.append(_texte(x0 + onde, ym - amp - 30, "wavelength", 13, COTE, "middle", MONO))
+    # amplitude : de la ligne moyenne au creux de la plaque du bas
+    xa = x0 + onde / 2
+    m += _cote_droite(xa, ym + 2 * amp, xa, ym + 3 * amp, "", 0)
+    m.append(_ligne(xa, ym + 3 * amp + 3, xa, ym + 3 * amp + 22, COTE, 0.8))
+    m.append(_texte(xa, ym + 3 * amp + 37, "amplitude", 13, COTE, "middle", MONO))
+    # jeu moyen
+    m += _cote_droite(x0 + 335, ym, x0 + 335, ym + 2 * amp, "", 0)
+    m.append(_texte(x0 + 350, ym + 2 * amp + 52, "jeu = 2 × amplitude", 12, COTE, "end"))
+    m.append(_texte(x0 + onde / 2, ym + amp + 4, "fluide", 12, FLUX, "middle"))
+
+    xi = {a: friction_factor(2000.0, a) for a in (30, 60)}
+    nombre = lambda v: f"{v:.2f}".replace(".", ",")
+    m += _note(40, 435, 820, [
+        "phi_deg se compte entre la LONGUEUR de la plaque et l'ondulation. La plaque voisine est retournée : les ondulations se croisent.",
+        f"Facteur de frottement calculé à Re = 2 000 : {nombre(xi[30])} à 30° (plaque souple), {nombre(xi[60])} à 60° (plaque dure).",
+        "Toutes les cotes sont en mètres ; l'angle est en degrés.",
+        "wall_thickness est l'épaisseur de la tôle. Dessin hors échelle.",
+    ])
+    return _ecrire(nom, m), _verifier_debordements(nom, m, Lg)
+
+
 FIGURES = {
     "assemblage_curvedbend.svg": assemblage_coude_courbe,
     "assemblage_edgedbend.svg": assemblage_coude_vif,
@@ -1154,6 +1238,7 @@ FIGURES = {
     "param_pipeinsulation.svg": tuyauterie_isolee,
     "param_parallelepipedicbody.svg": corps_parallelepipedique,
     "param_plateheattransfer.svg": plaque,
+    "param_plategeometry.svg": plaques_chevrons,
 }
 
 

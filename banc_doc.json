@@ -380,10 +380,12 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/echangeur_plaques.rst": {
-   "blocs": 4,
-   "empreinte": "6f2976efd75b5e98",
-   "mesure": "2026-12-10T06:11",
-   "figures": [],
+   "blocs": 6,
+   "empreinte": "3b543b2451f63457",
+   "mesure": "2026-12-10T13:05",
+   "figures": [
+    "../images/param_plategeometry.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,

@@ -68,6 +68,12 @@ N6) ». L'amplitude, la longueur d'onde et l'épaisseur s'y saisissent en millim
 Paramètres à personnaliser
 --------------------------
 
+.. figure:: ../images/param_plategeometry.svg
+   :alt: Plaque à chevrons cotée : longueur, largeur, angle compté depuis la longueur, amplitude et longueur d'onde en coupe
+   :width: 100%
+
+   Où se mesure chaque cote.
+
 .. list-table::
    :header-rows: 1
    :widths: 26 74
@@ -150,6 +156,27 @@ Pièges
 * **L'angle n'a pas la même définition partout.** Ici, une plaque à 60° a plus de pertes qu'une plaque à 30°. Kakaç et
   ses coauteurs écrivent l'inverse (p. 415) : leur angle est compté autrement. Le VDI (p. 1515) prévient que les
   fabricants donnent aussi 90° − φ, ou 2φ. Demandez si la plaque est « dure » (fortes pertes) ou « souple ».
+* **N'employez pas** ``ThermodynamicCycles.HEX.PlateHeatExchanger`` : ce second module calcule lui aussi un facteur de
+  frottement, mais il baisse quand l'angle augmente, à l'inverse des mesures. À 60°, il donne six fois moins. Le défaut
+  est signalé à la bibliothèque.
+
+  .. code-block:: python
+
+     from HeatTransfer.PlateVDI import friction_factor
+     from ThermodynamicCycles.HEX.PlateHeatExchanger import facteur_frottement
+
+     for angle in (30, 45, 60):
+         print(f"{angle}° : PlateVDI {friction_factor(2000, angle):.2f}   "
+               f"HEX.PlateHeatExchanger {facteur_frottement(2000, angle)['f']:.2f}")
+
+  Sortie réelle :
+
+  .. code-block:: text
+
+     30° : PlateVDI 0.44   HEX.PlateHeatExchanger 0.51
+     45° : PlateVDI 0.88   HEX.PlateHeatExchanger 0.42
+     60° : PlateVDI 1.98   HEX.PlateHeatExchanger 0.32
+
 * **Les pertes des collecteurs ne sont pas comptées.** Ajoutez-les, surtout pour des plaques souples.
 * **Les cotes sont en mètres.** Des millimètres donnent un échange presque nul, sans message.
 * **Vérifiez la vitesse** : le VDI (p. 1520) juge économiques 0,2 à 0,8 m/s entre les plaques pour de l'eau.
@@ -276,8 +303,79 @@ Sortie réelle :
    pertes 2 à 8 % plus basses. L'angle de 45° évite la différence de convention entre les deux ouvrages.
 
    **Conclusion.** Comptez une incertitude de l'ordre de 10 à 20 % sur l'échange, et confirmez le choix par le calcul du
-   fabricant. Ni l'un ni l'autre exemple n'est une mesure. Les surfaces ne sont pas comparées : Kakaç retient
+   fabricant. Ni l'un ni l'autre exemple n'est une mesure : voir le contrôle suivant. Les surfaces ne sont pas comparées : Kakaç retient
    110 m² annoncés par le fabricant.
+
+Contrôle : mesures sur plaques industrielles
+--------------------------------------------
+
+Heavner et ses coauteurs ont mesuré cinq combinaisons de plaques. Le code compare le modèle à leurs lois, à Re = 1 000,
+2 000 et 5 000.
+
+.. code-block:: python
+
+   from HeatTransfer.PlateVDI import friction_factor, nusselt
+
+   # 3. mesures de Heavner sur plaques industrielles : angle, K corrigé, n, c, m
+   MESURES = ((23, 0.490, 0.181, 0.089, 0.718), (34, 0.545, 0.156, 0.118, 0.720), (45, 0.687, 0.141, 0.195, 0.692),
+              (56.5, 1.441, 0.135, 0.308, 0.667), (67.5, 1.458, 0.084, 0.278, 0.683))
+   for angle, K, n, c, m in MESURES:
+       frottement, echange = [], []
+       for Re in (1000, 2000, 5000):
+           frottement.append(100 * (friction_factor(Re, angle) / (4 * K / Re ** n) - 1))
+           echange.append(100 * (nusselt(Re, 1.0, angle) / (c * Re ** m) - 1))
+       print(f"{angle:4} °  frottement " + " / ".join(f"{e:+.0f}" for e in frottement)
+             + " %   échange " + " / ".join(f"{e:+.0f}" for e in echange) + " %")
+
+Sortie réelle :
+
+.. code-block:: text
+
+     23 °  frottement -41 / -37 / -29 %   échange -1 / -1 / -1 %
+     34 °  frottement -26 / -21 / -13 %   échange -3 / -2 / -2 %
+     45 °  frottement -12 / -6 / +1 %   échange -11 / -9 / -6 %
+   56.5 °  frottement -26 / -22 / -18 %   échange -19 / -15 / -11 %
+   67.5 °  frottement +3 / +5 / +2 %   échange -5 / -2 / +0 %
+
+.. admonition:: Validation : mesures de Heavner (1993)
+   :class: validation
+
+   **Source** : H. Martin, « A theoretical approach to predict the performance of chevron-type plate heat exchangers »,
+   *Chemical Engineering and Processing* 35 (1996), p. 301-310 : tableau 1 p. 305, qui reprend les lois de Heavner et al.
+   (1993), avec les valeurs de K corrigées dans la note de la même page.
+   **Montage** : facteur de frottement mesuré 4 K / Reⁿ, échange mesuré c Reᵐ. Les deux plaques d'un canal n'ont pas
+   toujours le même angle : la moyenne est retenue, comme dans l'article.
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 34 33 33
+
+      * - Angle moyen
+        - Écart sur les pertes de charge
+        - Écart sur l'échange
+      * - 23°
+        - −41 à −29 %
+        - −1 %
+      * - 34°
+        - −26 à −13 %
+        - −3 à −2 %
+      * - 45°
+        - −12 à +1 %
+        - −11 à −6 %
+      * - 56,5°
+        - −26 à −18 %
+        - −19 à −11 %
+      * - 67,5°
+        - +2 à +5 %
+        - −5 à 0 %
+
+   **Ce que disent les chiffres.** L'échange est retrouvé à 20 % près, presque toujours par défaut. Les pertes de charge
+   sont le plus souvent sous-estimées, surtout pour les plaques souples. L'article trace lui-même une bande allant de la
+   moitié au double de sa courbe (figure 3, p. 304).
+
+   **Conclusion.** Pour choisir la pompe, prenez une marge sur les pertes de charge : à 23°, la mesure atteint 1,7 fois
+   le calcul. Le contrôle de l'échange n'est pas indépendant : ses deux constantes sont des moyennes tirées de ces mêmes
+   mesures. Les mesures sont lues à travers les lois publiées, pas point par point.
 
 Voir aussi
 ----------

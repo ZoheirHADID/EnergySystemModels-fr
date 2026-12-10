@@ -3190,3 +3190,11 @@ expliqués dans la page.
 - **Fait.** 13 pages de 004-hydraulic : rôle écrit pour chaque entrée qui n'en avait pas. Les résultats rangés parmi les entrées (`ksi_S`, `K1`, `delta_P`…) sont marqués « résultat » : essai fait, la valeur saisie est écrasée par le calcul.
 - **Défaut.** Rétrécissement et élargissement brusques : la correction de rugosité automatique n'est jamais appliquée. `BUGS_LIB.md`, demande à la bibliothèque, piège exécuté dans les deux pages.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** G3 : relever ce qui manque encore aux schémas cotés.
+
+## 2026-12-10 (midi, 153) — G3 : échangeur à plaques, schéma coté et mesures
+
+- **Unité.** G3, page `002-thermodynamic_cycles/echangeur_plaques`. Relevé : les tés, les sections brusques, la vanne TA et la paroi composite avaient déjà leur schéma.
+- **Fait.** Schéma coté `param_plategeometry.svg` (angle, amplitude, longueur d'onde, largeur, longueur). Second contrôle, cette fois contre des mesures : lois de Heavner (1993) reprises par Martin (1996), tableau 1 p. 305.
+- **Mesuré.** Échange entre −19 et 0 % ; pertes de charge entre −41 et +5 %, surtout basses pour les plaques souples. La page demande une marge pour la pompe.
+- **Défaut.** `HEX.PlateHeatExchanger` : le frottement baisse quand l'angle augmente, à l'inverse de l'article qu'il cite. `BUGS_LIB.md`, demande à la bibliothèque, piège exécuté.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** G3 : conduite droite, angle et hauteur statique.
