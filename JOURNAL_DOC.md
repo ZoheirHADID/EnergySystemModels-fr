@@ -2883,3 +2883,11 @@ expliqués dans la page.
 - **Corrigé.** Sortie de la vanne rejouée (Kv 5,355 → 5,353) ; ancien encadré sans comparaison remplacé.
 - **Défaut de la bibliothèque.** Aucun. **Non contrôlé.** Fenêtres et export de l'IHM ; pas de cas publié pour ces scènes (renvoi à `bache_niveau` et `regulation_pid`).
 - **Banc.** 5 → 5. **Build.** 0 warning. **Suivant.** F8 : les quatre pages qui gardent le titre « l'exemple publié » (`004-hydraulic/vanne_boule`, `vanne_isolement`, `vanne_papillon`, `vanne_soupape`), puis `ng_boiler_efficiency`.
+
+## 2026-12-10 (nuit, 117) — `batteries` : six exemples publiés rejoués, deux défauts signalés (F8)
+
+- **Unité.** `003-ahu_modules/batteries.rst` ; titre de l'encadré corrigé sur `vanne_boule`, `vanne_isolement`, `vanne_papillon`, `vanne_soupape` (leur tableau contre Crane existait déjà).
+- **Contrôlé.** Six batteries contre ASHRAE 2021 (ch. 1 ex. 2-3), ASHRAE 2008 (ch. 22 ex. 1-3) et Çengel 2015 (ex. 11-6) : 1,1 % d'écart au plus, avec les options conseillées de `HeatingCoilNUT`.
+- **Corrigé.** La page disait qu'aucun exemple publié n'était rejoué : faux. Exemple `HeatingCoilNUT` refait avec les bonnes options (21,7 → 27,1 kW). Formule de `Eff` de `CoolingCoil_Tc`. `To_target` ne limite pas la sortie.
+- **Défauts signalés.** `CoolingCoil` ajoute de l'eau à un air plus sec que `w_target` ; défauts de `HeatingCoilNUT`.
+- **Banc.** 5 → 5. **Build.** 0 warning. **Suivant.** F8 : `composant_recuperateur_roue`, dernière page sans chiffre de contrôle, puis F7.

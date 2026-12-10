@@ -630,9 +630,9 @@
    "recul": null
   },
   "docs/source/003-ahu_modules/batteries.rst": {
-   "blocs": 9,
-   "empreinte": "e7ba4450770f852e",
-   "mesure": "2026-12-09T21:52",
+   "blocs": 10,
+   "empreinte": "599b8bf8378e569c",
+   "mesure": "2026-12-10T04:40",
    "figures": [
     "../images/schema_heatingcoil.svg",
     "../images/schema_coolingcoil.svg",
@@ -1216,7 +1216,7 @@
   "docs/source/004-hydraulic/vanne_boule.rst": {
    "blocs": 5,
    "empreinte": "bdeabf2ada9bf086",
-   "mesure": "2026-12-09T21:49",
+   "mesure": "2026-12-10T04:40",
    "figures": [
     "../images/schema_ballvalve.svg"
    ],
@@ -1247,7 +1247,7 @@
   "docs/source/004-hydraulic/vanne_isolement.rst": {
    "blocs": 4,
    "empreinte": "6b9dba76d5e5c572",
-   "mesure": "2026-12-08T14:07",
+   "mesure": "2026-12-10T04:40",
    "figures": [
     "../images/schema_gatevalve.svg"
    ],
@@ -1262,7 +1262,7 @@
   "docs/source/004-hydraulic/vanne_papillon.rst": {
    "blocs": 6,
    "empreinte": "97a038df3115f3ec",
-   "mesure": "2026-12-09T21:49",
+   "mesure": "2026-12-10T04:40",
    "figures": [
     "../images/schema_butterflyvalve.svg",
     "../images/schema_rectangularbutterflyvalve.svg"
@@ -1278,7 +1278,7 @@
   "docs/source/004-hydraulic/vanne_soupape.rst": {
    "blocs": 5,
    "empreinte": "5f310483d70efe73",
-   "mesure": "2026-12-09T21:49",
+   "mesure": "2026-12-10T04:40",
    "figures": [
     "../images/schema_globevalve.svg"
    ],

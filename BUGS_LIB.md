@@ -1540,3 +1540,11 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Constat 3.** Substract et Mélangeur acceptent deux fluides différents.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-saisie-virgule-2026-12-10.md`.
 - **Statut.** ouvert. Après correction : reprendre les pièges et le contrôle de la page.
+
+## 2026-12-10 — Batteries de CTA : `CoolingCoil` humidifie l'air, `HeatingCoilNUT` faux par défaut
+
+- **Page.** `003-ahu_modules/batteries`.
+- **Constat 1.** `CoolingCoil`, air plus sec que `w_target` : 7,26 g/kg en entrée, 7,72 en sortie ; 16,4 °C pour une consigne de 18. `Eff` négative dans le cas sensible.
+- **Constat 2.** `HeatingCoilNUT` par défaut : −12,7 % sur Çengel 2015 ex. 11-6, −20 % sur l'exemple du guide. Juste avec `arrangement` et `cp_water_model`.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-batteries-2026-12-10.md`.
+- **Statut.** ouvert. Après correction : retirer les deux avertissements, rejouer la page.

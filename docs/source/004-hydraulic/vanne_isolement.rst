@@ -267,7 +267,7 @@ Pour aller plus loin
 * Source vérifiée : Crane TP-410, *Flow of Fluids Through Valves, Fittings and
   Pipe*, éd. 2009, p. A-28 (vanne à opercule : K = 8 f_T) et p. A-27 (f_T).
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : coefficients publiés par Crane (tableau à la section suivante)
    :class: validation
 
    **Crane TP-410, p. A-28, GATE VALVES** : K₁ = 8 f_T à pleine ouverture (β = 1, θ = 0), f_T de la table de la p. A-27.

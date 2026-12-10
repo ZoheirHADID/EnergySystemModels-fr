@@ -245,7 +245,7 @@ Lignes du ``df`` de sortie : ``fluid``, ``F_kgs``, ``d_hyd_mm``, ``delta_deg``, 
 
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : coefficients publiés par Crane (tableau à la section suivante)
    :class: validation
 
    **Crane TP-410, p. A-29, BUTTERFLY VALVES** : matrice n(type de disque, plage de taille) — centré 45 / 35 / 25, double excentration 74 / 52 / 43, triple excentration 218 / 96 / 55 f_T ; f_T de la table de la p. A-27.

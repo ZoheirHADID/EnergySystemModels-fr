@@ -211,7 +211,7 @@ Sortie réelle :
 
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : coefficients publiés par Crane (tableau à la section suivante)
    :class: validation
 
    **Crane TP-410, p. A-28, GLOBE AND ANGLE VALVES** : K₁ = 340 f_T pour le corps droit (1er dessin), f_T de la table de la p. A-27.

@@ -210,7 +210,7 @@ Sortie réelle :
 
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : coefficients publiés par Crane (tableau à la section suivante)
    :class: validation
 
    **Crane TP-410, p. A-29, BALL VALVES** : K₁ = 3 f_T à pleine ouverture (β = 1, θ = 0), f_T de la table de la p. A-27.

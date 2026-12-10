@@ -181,11 +181,19 @@ de l'eau (``cp``, ``ρ``) sont évaluées via **CoolProp**.
    C_r = \frac{C_{min}}{C_{max}}, \qquad
    NUT = \frac{U\,S}{C_{min}}
 
-Efficacité (formule codée, échangeur à **courants croisés non brassés**) :
+L'efficacité ε vient de NUT, de :math:`C_r` et de l'arrangement des courants.
 
-.. math::
+.. warning::
 
-   \varepsilon = 1 - \exp\!\left[-\,\frac{NUT\,\big(1 - e^{-C_r\,NUT}\big)}{C_r}\right]
+   **Réglez toujours ces deux options** ; les valeurs par défaut donnent une puissance fausse :
+
+   * ``arrangement = "crossflow_both_unmixed"`` : courants croisés, fluides non brassés (batterie
+     à ailettes courante). La formule par défaut contient un facteur NUT en trop ;
+   * ``cp_water_model = "liquid"`` : chaleur massique de l'eau liquide (4 196 J/(kg.K) à 80 °C). Par
+     défaut, le modèle prend celle de la vapeur à basse pression, 1 882 J/(kg.K).
+
+   Sur l'exemple ci-dessous, la puissance par défaut est trop faible de 20 %. Dans l'interface, nœud
+   « Batterie chaude à eau » : choisissez « croisés, deux non brassés » et « eau liquide ».
 
 Puissance échangée puis état de sortie de l'air :
 
@@ -220,7 +228,14 @@ déduite. Si ``To_target <= T_in``, ``Q_th = 0``.
      - Coefficient d'échange global [W/m².K]
    * - ``To_target``
      - ``20``
-     - Consigne max de sortie air [°C] (garde-fou : au-delà, ``Q_th`` conservé)
+     - Seuil de marche [°C] : batterie à l'arrêt si l'air entre plus chaud. **Ne limite pas** la
+       température de sortie
+   * - ``arrangement``
+     - ``None``
+     - Mettre ``"crossflow_both_unmixed"`` (voir l'avertissement)
+   * - ``cp_water_model``
+     - ``"cp0_legacy"``
+     - Mettre ``"liquid"`` (voir l'avertissement)
    * - ``P_drop``
      - ``0``
      - Perte de charge air [Pa]
@@ -256,6 +271,8 @@ déduite. Si ``To_target <= T_in``, ``Q_th = 0``.
    # Batterie NUT-ε
    HC = HeatingCoilNUT()
    HC.S = 10; HC.U = 50; HC.To_target = 20
+   HC.arrangement = "crossflow_both_unmixed"   # à régler toujours
+   HC.cp_water_model = "liquid"                # à régler toujours
    Air_connect(HC.Inlet, AN.Outlet)     # côté air
    HC.Water_Inlet = water.Outlet        # côté eau
    HC.calculate()
@@ -267,22 +284,22 @@ Sortie réelle (air 5 °C / 90 % HR, 5000 m³/h ; eau 80 °C, 1 m³/h ; S=10, U=
 
                         HeatingCoilNUT
    ID                            2.000
-   Outlet.T (C)                 17.300
-   Outlet.RH (%)                39.700
+   Outlet.T (C)                 20.400
+   Outlet.RH (%)                32.700
    Outlet.F (kg/s)               1.757
    Outlet.F_dry (kg/s)           1.749
    Outlet.P (Pa)            101325.000
    Outlet.P/10^5 (bar)           1.000
-   Outlet.h (kJ/kg)             29.700
+   Outlet.h (kJ/kg)             32.900
    Outlet.w (g/kgdry)            4.858
-   Outlet.Pv_sat (Pa)         1980.100
-   Q_th (kW)                    21.700
-   NUT (-)                       0.980
-   Effectiveness (-)             0.570
-   T_water_out (C)              60.800
+   Outlet.Pv_sat (Pa)         2400.300
+   Q_th (kW)                    27.100
+   NUT (-)                       0.440
+   Effectiveness (-)             0.320
+   T_water_out (C)              56.000
 
-L'efficacité de l'échangeur (0,57) limite l'air soufflé à 17,4 °C (la consigne
-de 20 °C n'est pas atteinte), pour 21,7 kW, et l'eau ressort à 60,8 °C.
+L'air sort à 20,4 °C pour 27,1 kW, et l'eau à 56,0 °C. L'air dépasse la consigne de 20 °C : le modèle
+ne module pas le débit d'eau. Réduisez ``F_m3h`` de la source d'eau pour viser une température.
 
 Batterie froide avec déshumidification — ``CoolingCoil``
 --------------------------------------------------------
@@ -328,6 +345,14 @@ Le calcul distingue plusieurs cas selon la position de l'air d'entrée :
 * **Sinon** : aucune action (``Eff = 0``, ``h_out = h_in``).
 
 Puis ``Q_th = (h_out - h_in) · F_dry`` (négatif).
+
+.. warning::
+
+   **N'utilisez pas** ``CoolingCoil`` **si l'air entre plus sec que** ``w_target`` (cas
+   intermédiaire). Le modèle peut **ajouter** de l'eau à l'air et manquer ``T_target`` :
+   à 20 °C / 50 % (7,26 g/kg), avec une consigne de 18 °C, il rend 16,4 °C et 7,72 g/kg. Prenez
+   ``CoolingCoil_Expert``, qui garde l'humidité et sort à 18 °C (contrôle en fin de page). Dans le
+   cas sensible, ``Eff`` est en plus négative.
 
 **Paramètres** (``__init__``) :
 
@@ -408,7 +433,7 @@ sont calculés relativement à la température de surface ``T_sat``.
 
 .. math::
 
-   Eff = \frac{T_{target} - T_{sat}}{T_{in} - T_{sat}}, \qquad FB = 1 - Eff
+   Eff = \frac{T_{in} - T_{target}}{T_{in} - T_{sat}}, \qquad FB = 1 - Eff
 
 .. math::
 
@@ -748,6 +773,150 @@ paquet publié (vérifié sur la version ``20260924003``) ne le contient pas —
 ``import`` de ``AHU.Coil.old`` échoue chez un utilisateur de
 ``pip install energysystemmodels``.
 
+Contrôle : six exemples publiés
+-------------------------------
+
+.. code-block:: python
+
+   from AHU.AirPort.AirPort import AirPort
+   from AHU.air_humide import air_humide as ah
+   from AHU.Coil import (CoolingCoil, CoolingCoil_Expert, CoolingCoil_Sensible, CoolingCoil_Tc,
+                         HeatingCoil)
+
+   def air(T, w, sec_kgs):                          # °C, g/kg d'air sec, kg/s d'air sec
+       port = AirPort()
+       port.P, port.w, port.h = 101325.0, w, ah.Air_h(T_db=T, w=w)
+       port.F, port.F_dry = sec_kgs * (1 + w / 1000), sec_kgs
+       return port
+
+   def calcul(module, entree, **reglages):
+       b = module.Object()
+       b.Inlet = entree
+       for nom, valeur in reglages.items():
+           setattr(b, nom, valeur)
+       b.calculate()
+       return b
+
+   def ligne(nom, publie, modele):
+       print(f"{nom:46s} publié {publie:6.1f} kW  modèle {modele:6.1f} kW  {100 * (modele / publie - 1):+.1f} %")
+
+   # ASHRAE Fundamentals 2021, ch. 1, exemple 2 : air saturé à 2 °C, 10 m³/s, chauffé à 40 °C
+   w1 = ah.Air_w(T_db=2, RH=100)
+   b = calcul(HeatingCoil, air(2, w1, 10 / ah.Air_v_dry(T_db=2, w=w1)), To_target=40)
+   ligne("HeatingCoil", 490, b.Q_th)
+
+   # même chapitre, exemple 3 : 30 °C / 50 %, 5 m³/s, refroidi à 10 °C saturé
+   w1, w2 = ah.Air_w(T_db=30, RH=50), ah.Air_w(T_db=10, RH=100)
+   b = calcul(CoolingCoil, air(30, w1, 5 / ah.Air_v_dry(T_db=30, w=w1)), T_sat=10, w_target=w2)
+   ligne("CoolingCoil", 197, -b.Q_th)
+
+   # ASHRAE HVAC Systems and Equipment 2008, ch. 22, exemples 3, 1 et 2
+   b = calcul(CoolingCoil_Expert, air(27, 11.2, 1.2 * 3.2), w_target=9.7, Outlet_RH=100, T_sat=6.5)
+   ligne("CoolingCoil_Expert", 67.6, -b.Q_th)
+   b = calcul(CoolingCoil_Sensible, air(29.5, 0, 1.2 * 4.2), To_target=24)
+   ligne("CoolingCoil_Sensible", 27.7, -b.Q_th)
+   b = calcul(CoolingCoil_Tc, air(35, 0, 1.2 * 4.0), T_target=35 - 0.441 * 22, T_sat=13)
+   ligne("CoolingCoil_Tc", 46.6, -b.Q_th)
+
+   # Çengel & Ghajar 2015, exemple 11-6 : eau 0,6 kg/s à 90 °C, air chauffé de 20 à 40 °C
+   for nom, options in (("options conseillées", ("crossflow_both_unmixed", "liquid")),
+                        ("par défaut", (None, "cp0_legacy"))):
+       b = HeatingCoilNUT()
+       b.S, b.U, b.To_target = 0.408, 3347.0, 100
+       b.arrangement, b.cp_water_model = options
+       b.Inlet = air(20, 0, 62930 / (20 * 1006))
+       eau = Source.Object()
+       eau.fluid, eau.Ti_degC, eau.Pi_bar, eau.F = "Water", 90, 3, 0.6
+       eau.calculate()
+       b.Water_Inlet = eau.Outlet
+       b.calculate()
+       ligne(f"HeatingCoilNUT, {nom}", 62.93, b.Q_th)
+
+   # air plus sec que w_target = 8 g/kg, consigne 18 °C : CoolingCoil ajoute de l'eau
+   entree = air(20, ah.Air_w(T_db=20, RH=50), 1.6)
+   for module in (CoolingCoil, CoolingCoil_Expert):
+       b = calcul(module, entree, w_target=8, T_target=18, T_sat=7)
+       print(f"{module.__name__.split('.')[-1]:18s} : entrée {entree.w:.2f} g/kg, "
+             f"sortie {b.Outlet.T:.1f} °C, {b.Outlet.w:.2f} g/kg")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   HeatingCoil                                    publié  490.0 kW  modèle  490.9 kW  +0.2 %
+   CoolingCoil                                    publié  197.0 kW  modèle  199.1 kW  +1.1 %
+   CoolingCoil_Expert                             publié   67.6 kW  modèle   67.5 kW  -0.2 %
+   self.F_dry= 5.04 self.Inlet.P= 101325.0 self.F= 5.04
+   CoolingCoil_Sensible                           publié   27.7 kW  modèle   27.9 kW  +0.7 %
+   CoolingCoil_Tc                                 publié   46.6 kW  modèle   46.8 kW  +0.5 %
+   HeatingCoilNUT, options conseillées            publié   62.9 kW  modèle   62.9 kW  -0.0 %
+   HeatingCoilNUT, par défaut                     publié   62.9 kW  modèle   54.9 kW  -12.7 %
+   CoolingCoil        : entrée 7.26 g/kg, sortie 16.4 °C, 7.72 g/kg
+   CoolingCoil_Expert : entrée 7.26 g/kg, sortie 18.0 °C, 7.26 g/kg
+
+.. admonition:: Validation : ASHRAE 2021, ASHRAE 2008 et Çengel 2015
+   :class: validation
+
+   **Sources** : ASHRAE Handbook *Fundamentals* 2021 (SI), ch. 1, exemples 2 et 3, p. 1.13-1.14 ;
+   ASHRAE Handbook *HVAC Systems and Equipment* 2008 (SI), ch. 22, exemples 1 et 2 p. 22.8, exemple 3
+   p. 22.13 ; Çengel & Ghajar, *Heat and Mass Transfer*, 5e éd., 2015, exemple 11-6 p. 671. Les valeurs
+   sont celles transcrites dans les tests de la bibliothèque.
+   **Montage** : section ci-dessus (code exécuté).
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 34 22 14 14 16
+
+      * - Batterie
+        - Exemple
+        - Publié
+        - Modèle
+        - Écart
+      * - ``HeatingCoil``
+        - ASHRAE 2021, ex. 2
+        - 490 kW
+        - 490,9 kW
+        - +0,2 %
+      * - ``CoolingCoil``, déshumidification
+        - ASHRAE 2021, ex. 3
+        - 197 kW
+        - 199,1 kW
+        - +1,1 %
+      * - ``CoolingCoil_Expert``
+        - ASHRAE 2008, ex. 3
+        - 67,6 kW
+        - 67,5 kW
+        - −0,2 %
+      * - ``CoolingCoil_Sensible``
+        - ASHRAE 2008, ex. 1
+        - 27,7 kW
+        - 27,9 kW
+        - +0,7 %
+      * - ``CoolingCoil_Tc``
+        - ASHRAE 2008, ex. 2
+        - 46,6 kW
+        - 46,8 kW
+        - +0,5 %
+      * - ``HeatingCoilNUT``, options conseillées
+        - Çengel, ex. 11-6
+        - 62,93 kW
+        - 62,9 kW
+        - moins de 0,1 %
+      * - ``HeatingCoilNUT``, par défaut
+        - Çengel, ex. 11-6
+        - 62,93 kW
+        - 54,9 kW
+        - −12,7 %
+
+   **Ce que disent les chiffres.** ``CoolingCoil`` ne retranche pas l'énergie emportée par l'eau
+   condensée, d'où une partie du +1,1 %. Les exemples 1 et 2 d'ASHRAE 2008 arrondissent la chaleur
+   massique de l'air à 1,0 au lieu de 1,006 kJ/(kg.K).
+
+   **Conclusion.** Les puissances sont justes à environ 1 % près, sauf ``HeatingCoilNUT`` sans ses deux
+   options. Pour les batteries à sortie imposée, seul le bilan d'énergie est contrôlé : elles ne
+   dimensionnent pas la surface. L'exemple de Çengel donne U et S à partir du résultat ; il contrôle la
+   formule, pas la valeur de U. ``CoolingCoil`` est faux quand l'air entre plus sec que ``w_target``.
+
 Voir aussi
 ----------
 
@@ -756,13 +925,3 @@ Voir aussi
 * :doc:`generic_ahu` — CTA paramétrable sur série chronologique
 * :doc:`air_humide` — fonctions psychrométriques
 * :doc:`nomenclature` — symboles et unités
-
-.. admonition:: Validation : méthode de référence (pas encore d'exemple publié rejoué)
-   :class: validation
-
-   **Batteries à eau (NUT-ε) et batterie froide à droite de saturation avec facteur de by-pass.** Aucun test
-   de la librairie ne confronte encore ces batteries à un exemple chiffré publié : c'est un chantier ouvert.
-
-   Source : **ASHRAE Handbook — HVAC Systems and Equipment, 2008 (SI)**, ch. 22 (*Air-Cooling and Dehumidifying
-   Coils*) et ch. 26 (*Air-Heating Coils*).
-
