@@ -2874,3 +2874,12 @@ expliqués dans la page.
 - **Corrigé.** La page disait que toutes les opérations refusent deux fluides différents : faux pour Substract. Ancien encadré sans comparaison remplacé.
 - **Non contrôlé.** Afficheurs et liaisons de signal ; aucune source publiée.
 - **Banc.** 5 → 5. **Build.** 0 warning. **Suivant.** F8 : `simulation_temporelle`.
+
+## 2026-12-10 (nuit, 116) — `simulation_temporelle` : régime final et bilan d'eau contrôlés (F8)
+
+- **Unité.** `013-simulation-temporelle/simulation_temporelle.rst`.
+- **Contrôlé.** Scène PID : 9,0000 m³/h après 120 s aux deux pas ; perte de charge de la vanne refaite à la main. Scène de remplissage : bilan d'eau sur 6 h à moins de 1 L (`euler`), 5 L (`heun`, 60 s), 21 L (`heun`, 300 s).
+- **Piège ajouté.** Pompe à deux niveaux : niveau après 6 h 1,98 m au pas de 300 s, 2,23 m à 30 s ; 61,9 à 62,0 Wh/m³ dans tous les cas.
+- **Corrigé.** Sortie de la vanne rejouée (Kv 5,355 → 5,353) ; ancien encadré sans comparaison remplacé.
+- **Défaut de la bibliothèque.** Aucun. **Non contrôlé.** Fenêtres et export de l'IHM ; pas de cas publié pour ces scènes (renvoi à `bache_niveau` et `regulation_pid`).
+- **Banc.** 5 → 5. **Build.** 0 warning. **Suivant.** F8 : les quatre pages qui gardent le titre « l'exemple publié » (`004-hydraulic/vanne_boule`, `vanne_isolement`, `vanne_papillon`, `vanne_soupape`), puis `ng_boiler_efficiency`.

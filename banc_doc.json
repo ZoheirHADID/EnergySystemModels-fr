@@ -2076,9 +2076,9 @@
    "recul": null
   },
   "docs/source/013-simulation-temporelle/simulation_temporelle.rst": {
-   "blocs": 3,
-   "empreinte": "bc5c1faac21a7d83",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 4,
+   "empreinte": "fc56861f53c5d43d",
+   "mesure": "2026-12-10T04:30",
    "figures": [
     "../images/schema_simulation_temporelle.svg"
    ],
