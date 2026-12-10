@@ -395,9 +395,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/echangeur_tubes_segmentes.rst": {
-   "blocs": 4,
-   "empreinte": "094e0c1b7d52bcce",
-   "mesure": "2026-12-10T05:33",
+   "blocs": 5,
+   "empreinte": "d23be246b3112fde",
+   "mesure": "2026-12-10T22:08",
    "figures": [],
    "blocage": null,
    "motif": "",

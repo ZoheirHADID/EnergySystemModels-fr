@@ -3554,3 +3554,11 @@ expliqués dans la page.
 - **Mesuré.** 31 types avec noyau sur 48 acceptés par `service.capabilities()`. Premier essai avec un import `energysystemmodels.kernels.hydraulic` : recul au cran 1 (garde `API_FICTIVE` « energysystemmodels. » du banc) ; garde laissée telle quelle, exemple remplacé par une table relevée.
 - **Banc.** Page au cran 5, 302 pages, aucun recul. Cliquet 0 nom faux (3 730 citations). **Build.** 0 warning.
 - **Suivant.** La garde `API_FICTIVE` refuse les sous-modules réels de `energysystemmodels` : à trancher (liste des sous-modules réels) ; reprises VB78, VB79.
+
+## 2026-12-10 (soir, 199) — Kim & Mudawar en appel direct
+
+- **Unité.** `HeatTransfer.FlowBoiling.kim_mudawar_2013` et `KimMudawarRangeError`.
+- **Fait.** Piège exécuté dans `echangeur_tubes_segmentes` : domaine de la base (Dh 0,19-6,5 mm, G 19-1 608, P_R 0,005-0,69), appel direct accepté à 2 mm, refusé à 12 mm.
+- **Mesuré.** R134a à 5 °C, G 300, x 0,3, q 10 kW/m² : h = 3 135 W/m²K à Dh 2 mm ; 12 mm → `KimMudawarRangeError`. Vérifié : aucun modèle « à déployer » d'A12 (réglage PID, Bell-Delaware, Stodola, gorge fictive) n'existe encore dans `src/`.
+- **Banc.** Page au cran 5, 302 pages, aucun recul. Cliquet 0 nom faux. **Build.** 0 warning.
+- **Suivant.** Classes restantes de l'état par classe ; reprises VB78, VB79 ; garde `API_FICTIVE` à trancher.

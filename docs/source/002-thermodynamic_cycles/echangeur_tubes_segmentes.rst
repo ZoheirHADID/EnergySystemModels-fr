@@ -190,6 +190,31 @@ Pièges
 * **``n_tubes`` compte les tubes en parallèle.** Pour un circuit de plusieurs passes, allongez ``L``.
 * **Maillage doublé automatiquement.** Si ``N_used`` est plus grand que ``N``, l'échange d'ébullition est faussé
   (contrôle ci-dessous). Relancez avec ``N`` égal à ``N_used`` ou plus. Le défaut est signalé à la bibliothèque.
+* **Kim & Mudawar ne vaut que pour les mini-canaux.** Le domaine de la base (2013) est Dh de 0,19 à 6,5 mm,
+  G de 19 à 1 608 kg/(m² s), P/P_crit de 0,005 à 0,69. Hors domaine, ``KimMudawarRangeError`` (une ``ValueError``).
+  Appel direct de la formule :
+
+  .. code-block:: python
+
+     from CoolProp.CoolProp import PropsSI
+     from HeatTransfer import FlowBoiling
+
+     P = PropsSI("P", "T", 273.15 + 5, "Q", 0, "R134a")   # R134a à 5 °C
+     args = dict(fluid="R134a", P=P, G=300.0, x=0.3, q_H=10_000.0)
+     print("Dh 2 mm  : h =", round(FlowBoiling.kim_mudawar_2013(Dh=0.002, **args)), "W/m²K")
+     try:
+         FlowBoiling.kim_mudawar_2013(Dh=0.012, **args)
+     except FlowBoiling.KimMudawarRangeError as err:
+         print("Dh 12 mm : refusé :", err)
+
+  Sortie réelle :
+
+  .. code-block:: text
+
+     Dh 2 mm  : h = 3135 W/m²K
+     Dh 12 mm : refusé : Dh = 0.012 hors de la base [0.00019 ; 0.0065] (Kim & Mudawar 2013)
+
+  Pour un tube de 8 à 12 mm, prenez ``"gungor_winterton"``.
 
 Contrôle : article de Cavallini et intégration indépendante
 -----------------------------------------------------------
