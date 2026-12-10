@@ -88,9 +88,9 @@
    "recul": null
   },
   "docs/source/001-heat_transfer/reseau_transitoire.rst": {
-   "blocs": 5,
-   "empreinte": "81e5ddea7bd27159",
-   "mesure": "2026-12-10T21:55",
+   "blocs": 6,
+   "empreinte": "415a8f522c896eba",
+   "mesure": "2026-12-10T22:52",
    "figures": [],
    "blocage": null,
    "motif": "",

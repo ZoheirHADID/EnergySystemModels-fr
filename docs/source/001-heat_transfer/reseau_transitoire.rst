@@ -195,6 +195,23 @@ Pièges
      indice : 0
 
   Passez ``.capacite_J_K``, ou directement le nombre. Signalé à la bibliothèque.
+* **``Building.enveloppe.ReseauRC`` est l'ancien nom de cette classe.** Elle en hérite sans rien
+  ajouter ; un script qui l'emploie donne les mêmes résultats.
+
+  .. code-block:: python
+
+     from Building.enveloppe import ReseauRC
+     from HeatTransfer.TransientNetwork import ReseauTransitoire
+
+     print(issubclass(ReseauRC, ReseauTransitoire), ReseauRC.__mro__[1].__name__)
+     print("indice :", ReseauRC(0).noeud(500.0))
+
+  Sortie réelle :
+
+  .. code-block:: text
+
+     True ReseauTransitoire
+     indice : 0
 
 Contrôle : Çengel et solution exacte
 ------------------------------------

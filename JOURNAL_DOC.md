@@ -3609,3 +3609,10 @@ expliqués dans la page.
 - **Mesuré.** ✅ 274 → 278 complètes ; 🟡 51 → 86 partielles (noyaux nommés dans `noyau_calcul`, sans illustration ni encadré Validation) ; ❌ 106 → 67 absentes ; 54 sans objet. Les absentes restantes sont surtout le cœur `energysystemmodels.*` (planning, execution, runtime, solver) : un exemple exécuté demande un import de sous-module, refusé par la garde `API_FICTIVE` du banc (décision de Zoheir attendue).
 - **Banc.** Inchangé (aucune page modifiée), 302 pages. **Build.** non relancé (aucune source du guide modifiée).
 - **Suivant.** Selon la décision sur la garde : documenter le solveur séquentiel (`KernelSequentialSolver`, `CancellationToken`, `ExecutionProgress`) ; sinon classes absentes hors cœur.
+
+## 2026-12-10 (soir, 206) — Ancien nom ReseauRC
+
+- **Unité.** `Building.enveloppe.ReseauRC` (absente de l'état par classe).
+- **Fait.** Mention exécutée dans `001-heat_transfer/reseau_transitoire` : ancien nom, sous-classe de `ReseauTransitoire` sans ajout.
+- **Mesuré.** `issubclass` → True ; `ReseauRC(0).noeud(500.0)` → 0. **Banc.** Page au cran 5 (6 blocs), 302 pages, aucun recul. Cliquet 0 nom faux. **Build.** 0 warning.
+- **Suivant.** `NG_Boiler_Efficiency_EN1295X.HumidGasMixturePort`, `TimeSeries.SeriesInfo`, `Manifold.ManifoldPorts`.
