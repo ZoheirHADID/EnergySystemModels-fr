@@ -2000,9 +2000,9 @@
    "recul": null
   },
   "docs/source/013-simulation-temporelle/coup_de_belier.rst": {
-   "blocs": 2,
-   "empreinte": "652622dc85cf1889",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 3,
+   "empreinte": "aeb19a75da59cd78",
+   "mesure": "2026-12-10T03:52",
    "figures": [
     "../images/schema_coup_de_belier.svg",
     "../images/sim_belier.png"

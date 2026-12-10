@@ -2838,3 +2838,11 @@ expliqués dans la page.
 - **Corrigé.** L'ancien encadré annonçait un bilan d'humidité et une comparaison à BuildingRC qui n'existent pas. Durée de cycle (4,9 min réelles, 6 min simulées), instant d'atteinte de −40 °C décalé d'un pas (49 min). Pièges ajoutés : pas trop grand, apports supérieurs à la puissance, seuils inversés en Python.
 - **Non contrôlé.** Humidité, givre, puissance variable du groupe (non modélisés) ; aucun relevé réel.
 - **Banc.** 5 → 5. **Build.** 0 warning. **Suivant.** F8 : `coup_de_belier`.
+
+## 2026-12-10 (nuit, 112) — `coup_de_belier` : l'exemple de Frelin rejoué par une scène (F8)
+
+- **Unité.** `013-simulation-temporelle/coup_de_belier.rst`.
+- **Contrôlé.** Toute la chaîne de l'IHM (scène, permanent, conversion, fermeture) sur Frelin, BM 4 176, tableau 7 p. 25 : 0,20 m au plus sans frottement, 5,31 m avec le frottement que la scène garde toujours. La page liée ne contrôlait que le module.
+- **Corrigé.** Ancien encadré : Allievi, Joukowsky, Wylie & Streeter cités sans comparaison. Hausse de 5 m à l'amont : 3 m de pompe et 2 m d'onde, pas la pompe seule. Joukowsky n'est pas une borne haute stricte (305,7 m pour 301,7). Deux sorties actualisées. Fonction `conduite_gravitaire` ajoutée.
+- **Non contrôlé.** Frottement transitoire, réseaux avec pompe, cavitation. PDF de Frelin non retrouvé : valeurs de la transcription du test.
+- **Banc.** 5 → 5. **Build.** 0 warning. **Suivant.** F8 : `regulation_pid`.

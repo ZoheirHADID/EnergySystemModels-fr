@@ -113,7 +113,7 @@ Sortie réelle :
    Joukowsky (fermeture instantanée, c = 1200 m/s) : 139.2 m
    t = 0.0 s  amont 36.00 m  aval 21.66 m  débit  5.15 m³/h
    t = 0.5 s  amont 38.27 m  aval 19.76 m  débit  4.39 m³/h
-   t = 1.0 s  amont 39.57 m  aval 18.97 m  débit  3.08 m³/h
+   t = 1.0 s  amont 39.57 m  aval 18.97 m  débit  3.09 m³/h
    t = 1.5 s  amont 40.51 m  aval 18.44 m  débit  1.60 m³/h
    t = 2.0 s  amont 40.96 m  aval 18.24 m  débit  0.00 m³/h
    t = 2.5 s  amont 40.88 m  aval 18.24 m  débit  0.00 m³/h
@@ -140,15 +140,17 @@ Lecture :
 - l'onde met :math:`2L/c = 2 × 30 / 1200 = 0{,}05` s à faire l'aller-retour
   dans le tube amont : une fermeture en 2 s est **40 fois plus lente**, la
   colonne s'arrête en douceur ;
-- la charge amont monte de **5 m** seulement : c'est la pompe qui remonte sur
-  sa courbe quand le débit s'annule (18 m de hauteur à débit nul), pas une onde ;
+- la charge amont monte de **5 m** seulement : environ 3 m parce que la pompe remonte sur
+  sa courbe quand le débit s'annule (18,3 m de hauteur à débit nul), et 2 m d'onde ;
 - une fois la vanne fermée, une **onde résiduelle** d'environ ±2 m fait des
   allers-retours toutes les :math:`4L/c = 0{,}1` s (la courbe en dents de
   scie) : elle porte l'aval à 22,6 m. Un tableau échantillonné toutes les
   0,5 s — un multiple de la période — la manque complètement : lisez les
   extrêmes, pas quelques instants ;
 - Joukowsky (139 m, soit ≈ 14 bar) est ce qu'on obtiendrait avec une
-  fermeture **instantanée** : la borne haute, jamais atteinte ici.
+  fermeture **instantanée**. Ce n'est pas tout à fait un maximum : sur une conduite longue,
+  l'arrêt du frottement ajoute encore quelques mètres (+4 m sur 301 m dans le contrôle en
+  fin de page).
 
 ----
 
@@ -197,7 +199,7 @@ Sortie réelle :
 .. code-block:: text
 
    Fermeture en 0.2 s — pas de calcul 0.0025 s — INTERROMPU
-   Amont de la vanne : charge initiale 36.00 m, max 58.17 m (+22.17 m), min 36.00 m
+   Amont de la vanne : charge initiale 36.00 m, max 58.17 m (+22.18 m), min 36.00 m
    Aval de la vanne : max 21.66 m, min 0.12 m
    Joukowsky (fermeture instantanée, c = 1200 m/s) : 139.2 m
    ⚠ t = 0.133 s : CAVITATION : conduite b1:1765131208416/p3 a s = 0.0 m, pression absolue 0.012 bar < p_vap 0.0234 bar -- rupture de colonne, hors du domaine de la methode (Frelin §5.6) : calcul arrete
@@ -232,9 +234,116 @@ Voir aussi
 - :doc:`simulation_temporelle` — les autres simulations dans le temps ;
 - :doc:`../004-hydraulic/vanne_generique` — la vanne manœuvrée.
 
-.. admonition:: Validation : l'exemple publié
+Contrôle : l'exemple de Frelin, par une scène
+---------------------------------------------
+
+Le module de calcul est déjà comparé à cet exemple dans
+:ref:`validation_coups_de_belier_frelin`. Ici, on contrôle toute la chaîne que lance l'IHM :
+scène, régime permanent, conversion, puis fermeture de la vanne. La fonction
+``conduite_gravitaire`` sert aussi à étudier votre propre conduite.
+
+.. code-block:: python
+
+   # suite de la page : json, fichier, VANNE et les fonctions sont déjà définis
+   import math
+
+   def conduite_gravitaire(charge_m, longueur_m, diametre_mm, kvs):
+       """Scène réduite à : réserve, conduite, vanne ouverte, rejet à l'air libre."""
+       scene = json.loads(fichier.read_text(encoding="utf-8"))
+       par_titre = {n["title"]: n for n in scene["nodes"]}
+       chaine = [par_titre[t] for t in ("Bâche / vase", "Aller DN40", VANNE, "Retour bâche")]
+       reserve, conduite, vanne, rejet = (n["content"] for n in chaine)
+       reserve["p"] = str(1.01325 + charge_m * 998.2 * 9.80665 / 1e5)          # bar absolus
+       conduite.update(dmm=str(diametre_mm), length=str(longueur_m), rough="0.0001")
+       vanne.update(kvs=str(kvs), ouverture="100", d_mm=str(diametre_mm))
+       rejet["pimp"] = "1.01325"
+       lien = scene["edges"][0]
+       scene["nodes"] = chaine
+       scene["edges"] = [{**lien, "id": i, "start": a["outputs"][0]["id"], "end": b["inputs"][0]["id"]}
+                         for i, (a, b) in enumerate(zip(chaine, chaine[1:]), 1)]
+       return legacy_scene_to_model(scene).model
+
+   # Frelin, BM 4 176, §4.5 : 600 m, D 0,5 m, 153 m de charge, c = 1 200 m/s, fermeture en 2,1 s
+   kvs = 3600 * math.sqrt(1e5 / (998.2 * 9.80665) / 635)          # perte de la vanne : 635 q²
+   modele = conduite_gravitaire(153.0, 600, 500, round(kvs, 1))
+   out = simulate_water_hammer(modele, VANNE, 2.1, 1200.0, 5.0, dt=0.025)
+   reel = out["result"]
+   for tube in out["network"].pipes.values():                     # même calcul sans frottement
+       tube.f = 0.0
+   ideal = out["network"].run(5.0, dt=0.025)
+
+   ATM = 101325 / (998.2 * 9.80665)                                # charges absolues -> relatives
+   print("t (s)  publié  sans frottement  avec frottement (m)")
+   for t, publie in ((0.5, 195.46), (1.0, 252.87), (1.5, 259.99), (2.0, 240.79),
+                     (2.5, 159.90), (3.0, 83.48), (4.0, 222.52)):
+       h0, h1 = (r.node_heads[out["upstream"]][round(t / 0.025)] - ATM for r in (ideal, reel))
+       print(f"{t:4.1f}  {publie:7.2f}  {h0:8.2f} ({h0 - publie:+.2f})  {h1:8.2f} ({h1 - publie:+.2f})")
+
+   # fermeture quasi instantanée, comparée à Joukowsky
+   brusque = simulate_water_hammer(modele, VANNE, 0.01, 1200.0, 5.0, dt=0.025)
+   print(*summary_lines(brusque, 0.01, 1200.0)[1:4:2], sep="\n")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   t (s)  publié  sans frottement  avec frottement (m)
+    0.5   195.46    195.34 (-0.12)    190.49 (-4.97)
+    1.0   252.87    252.77 (-0.10)    247.56 (-5.31)
+    1.5   259.99    259.93 (-0.06)    257.72 (-2.27)
+    2.0   240.79    240.77 (-0.02)    242.32 (+1.53)
+    2.5   159.90    159.81 (-0.09)    161.34 (+1.44)
+    3.0    83.48     83.28 (-0.20)     81.97 (-1.51)
+    4.0   222.52    222.49 (-0.03)    223.63 (+1.11)
+   Amont de la vanne : charge initiale 159.06 m, max 464.76 m (+305.69 m), min -130.26 m
+   Joukowsky (fermeture instantanée, c = 1200 m/s) : 301.7 m
+
+.. admonition:: Validation : Frelin, BM 4 176, tableau 7 p. 25, par une scène
    :class: validation
 
-   **Coup de bélier en régime transitoire** : surpression selon Allievi / Joukowsky (éq. 13 et 40).
+   **Source** : M. Frelin, « Coups de bélier », *Techniques de l'Ingénieur* BM 4 176, 2002,
+   §4.5 p. 12-13 et tableau 7 p. 25 (solution exacte sans frottement). Les valeurs viennent
+   de la transcription du test de la bibliothèque (``test_coup_de_belier.py``) ; le PDF n'a
+   pas été relu ici.
+   **Montage** : section ci-dessus (code exécuté), scène à quatre nœuds, pas de 0,025 s.
 
-   Source : **Allievi (1913) ; Joukowsky (1898)** ; **Wylie & Streeter (1993)**.
+   .. list-table::
+      :header-rows: 1
+      :widths: 46 18 18 18
+
+      * - Charge à la vanne
+        - Publié
+        - Modèle
+        - Écart
+      * - À 1,5 s, sans frottement
+        - 259,99 m
+        - 259,93 m
+        - −0,06 m
+      * - À 1,5 s, avec frottement
+        - 259,99 m
+        - 257,72 m
+        - −2,27 m
+      * - À 3,0 s, sans frottement
+        - 83,48 m
+        - 83,28 m
+        - −0,20 m
+      * - À 3,0 s, avec frottement
+        - 83,48 m
+        - 81,97 m
+        - −1,51 m
+      * - Sept dates du tableau 7, sans frottement
+        - 83,48 à 259,99 m
+        - —
+        - 0,20 m au plus
+      * - Sept dates du tableau 7, avec frottement
+        - 83,48 à 259,99 m
+        - —
+        - 5,31 m au plus
+
+   **Ce que disent les chiffres.** Sans frottement, la chaîne complète retrouve le tableau
+   publié. Une scène garde toujours le frottement de la conduite, que Frelin néglige : il
+   prend ici 4 m au départ, d'où l'écart des lignes « avec frottement ».
+
+   **Conclusion.** Calcul lancé par l'IHM validé pour une conduite unique. Ne sont comparés à
+   aucune référence publiée : le frottement pendant le transitoire, les réseaux avec pompe
+   (dont l'exemple de cette page) et la cavitation, qui arrête le calcul.
