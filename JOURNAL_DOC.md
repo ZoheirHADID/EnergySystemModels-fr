@@ -3058,3 +3058,12 @@ expliqués dans la page.
 - **Nœuds.** Le catalogue datait du 09/11 : 134 nœuds, 185 aujourd'hui. Outil corrigé : paquet `Building`, page principale de dix nœuds.
 - **Corrigé.** La page électrique niait l'existence des nœuds « Compensation d'un moteur » et « Pertes de transformateur ».
 - **Banc.** Pages maintenues au cran 5. **Build.** 0 warning. **Suivant.** F8 sur le photovoltaïque (`009-pv-solaire/index`).
+
+## 2026-12-10 (matin, 138) — Photovoltaïque : contrôlé contre Kalogirou et PVGIS
+
+- **Unité.** `009-pv-solaire/index.rst` (F8).
+- **Ouvrage.** Kalogirou 2014, exemples 2.7 p. 69, 9.3 p. 497 et 9.9 p. 522 relus : angle d'incidence à 0,01°, tension, batterie, onduleur et bilan au nœud exacts à l'arrondi.
+- **Production annuelle.** Calculateur PVGIS 5.3, sans pertes : Lille, Lyon, Marseille, quatre inclinaisons. Écart sur le courant continu de −3,0 à +1,1 %.
+- **Corrigé.** La météo construite de la page n'a que 20 % de diffus (43 % dans l'année PVGIS de Lyon). Elle surestime le productible de 9 % et double l'effet de l'orientation : passer de 20 à 35° rapporte 2,9 %, pas 7,7. Table des deux météos ajoutée, conclusions réécrites.
+- **Non contrôlé.** Rendement de l'onduleur CEC, orientations hors sud, `Utilisation`, `Reseau`, centrale mesurée.
+- **Banc.** Cran 5, 16 blocs. **Build.** 0 warning. **Suivant.** F8 sur les exemples TURPE et `grilles_turpe`.

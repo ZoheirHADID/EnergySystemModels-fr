@@ -294,6 +294,50 @@ La série horaire du système est dans ``pv.ac_systeme`` (W). La même série ra
 à un module est dans ``pv.ac``, et le rayonnement sur le plan des modules dans
 ``pv.total_irradiance``.
 
+.. _pv_meteo_reelle:
+
+Ce que la météo construite fausse
+---------------------------------
+
+La météo construite a le bon total annuel, mais trop de soleil direct : 20 % de rayonnement diffus, contre
+43 % dans l'année type PVGIS de Lyon. Voici les résultats de cette page refaits avec l'année PVGIS
+(téléchargée le 10/12/2026) :
+
+.. list-table::
+   :header-rows: 1
+   :widths: 52 24 24
+
+   * - Résultat
+     - Météo construite
+     - Année type PVGIS
+   * - Ensoleillement horizontal
+     - 1 352 kWh/m².an
+     - 1 373 kWh/m².an
+   * - Productible à 20°, plein sud
+     - 1 420 kWh/kWc
+     - 1 308 kWh/kWc
+   * - Temps de retour de l'exemple
+     - 7,7 ans
+     - 8,5 ans
+   * - Gain de 20° à 35°
+     - +7,7 %
+     - +2,9 %
+   * - Sud-est 30°, contre sud 35°
+     - −10,2 %
+     - −4,9 %
+   * - Sud 10°, contre sud 35°
+     - −15,5 %
+     - −7,7 %
+   * - Autoconsommation de la toiture, sans batterie
+     - 80,1 %
+     - 80,4 %
+   * - Autoconsommation avec 20 kWh
+     - 81,5 %
+     - 82,2 %
+
+Le productible est surestimé de 9 % et l'effet de l'orientation est doublé. Le taux d'autoconsommation,
+lui, bouge peu. **Pour un projet, prenez l'année type PVGIS** : supprimez la ligne ``pv.weather = …``.
+
 Synthèse technique et économique
 --------------------------------
 
@@ -433,8 +477,9 @@ Sortie réelle :
    2        Sud 10           180                 10                   1292.7                 -15.5
    3        Est 85            90                 85                    711.9                 -53.4
 
-Plein sud à 35° est le meilleur des quatre. Le sud-est à 30° perd 10 %, une
-toiture quasi plate (10°) 15 %, et une façade est (85°) produit moitié moins.
+Plein sud à 35° est le meilleur des quatre. Les écarts sont ceux de la météo construite, qui les exagère : avec
+l'année PVGIS de Lyon, le sud-est à 30° perd 5 % (et non 10), la toiture quasi plate 8 % (et non 15), la
+façade est 44 % (et non 53). Le classement ne change pas.
 
 .. figure:: /009-pv-solaire/figures/009_pv_plot_orientation.png
    :width: 100%
@@ -931,13 +976,168 @@ Sortie réelle :
    Production par module : 311.9 kWh/an à 20° -> 335.8 kWh/an à 35°
    Gain : +7.7 %
 
-Quinze degrés d'inclinaison en plus rapportent 7,7 % de production à Lyon. Le
+Quinze degrés de plus rapportent 7,7 % sur la météo construite, mais **2,9 % seulement** avec l'année PVGIS de
+Lyon (:ref:`pv_meteo_reelle`) : c'est ce second chiffre qu'il faut retenir. Le
 gain se paie en hauteur de structure et en ombres portées entre rangées : sur une
 toiture plate, un angle faible permet souvent de loger plus de modules.
+
+Contrôle
+========
+
+Composants, contre un ouvrage
+-----------------------------
+
+.. code-block:: python
+
+   import pandas as pd
+   from PV.Electrique import GenerateurPV, NoeudElectrique, Onduleur
+   from PV.ProductionElectriquePV import SolarSystem
+   from PV.StockageBatterie import Batterie, simuler_autoconsommation
+
+   # Exemple 2.7 : plan à 45°, 10° à l'ouest du sud, 35° N, 16 juin, 14 h SOLAIRE
+   def incidence(instant):
+       s = SolarSystem(35.0, 0.0, "Kalogirou 2.7", 0, "UTC", azimut=190, inclinaison=45)
+       s.weather = pd.DataFrame({"ghi": [800.0], "dni": [900.0], "dhi": [100.0], "temp_air": [25.0]},
+                                index=pd.DatetimeIndex([instant]))
+       s.calculer_irradiance()
+       return s
+
+   midi_plus_2 = pd.Timestamp("2026-06-16 14:00", tz="UTC")
+   ecart_min = incidence(midi_plus_2).solpos["equation_of_time"].iloc[0]      # heure solaire - heure UTC
+   plan = incidence(midi_plus_2 - pd.Timedelta(minutes=ecart_min))
+   print(f"Angle d'incidence (°) : {plan.aoi.iloc[0]:.2f}")
+
+   # Exemple 9.3 : 46 cellules de 0,526 V en série, 55 rangées, 0,1 W par cellule (arrondi de l'ouvrage)
+   champ93 = GenerateurPV(nb_modules_par_chaine=46, nb_chaines=55, u0_module_V=0.526)
+   champ93.calculate(46 * 55 * 0.1 / 1000)
+   print(f"Tension du champ (V) : {champ93.U_V:.1f}")
+
+   # Exemple 9.9 : énergie à produire pour rendre 375 Wh la nuit, et 492,9 Wh alternatifs le jour
+   batterie = Batterie(capacite_kwh=10, puissance_charge_kw=5, rendement_aller_retour=0.75)
+   _, nuit = simuler_autoconsommation(pd.Series([0.5263, 0.0]), pd.Series([0.0, 1.0]), batterie, pas_h=1.0)
+   print(f"Nuit, rendu aux charges (Wh) : {nuit['decharge_kwh'] * 0.95 * 1000:.1f}")
+   onduleur = Onduleur(rendement=0.90)
+   onduleur.calculate(0.5765)
+   print(f"Jour, rendu aux charges (Wh) : {onduleur.S_sortie_kVA * 0.95 * 1000:.1f}")
+   noeud = NoeudElectrique()
+   noeud.brancher("champ PV", 1.2939)
+   for usage, kwh in (("jour DC", 0.1053), ("nuit DC", 0.5263), ("nuit AC", 0.0858), ("jour AC", 0.5765)):
+       noeud.brancher(usage, kwh, aval=True)
+   noeud.calculate()
+   print(f"Total à produire (Wh) : {noeud.S_sortie_kVA * 1000:.1f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Angle d'incidence (°) : 39.73
+   Tension du champ (V) : 24.2
+   Nuit, rendu aux charges (Wh) : 375.0
+   Jour, rendu aux charges (Wh) : 492.9
+   Total à produire (Wh) : 1293.9
+
+.. _pv_controle_pvgis:
+
+Production annuelle, contre le calculateur PVGIS
+------------------------------------------------
+
+PVGIS calcule aussi la production, avec ses propres modèles. On lui demande 1 kWc plein sud sans aucune
+perte (``loss=0``), et on compare au courant continu de ``SolarSystem`` sur l'année type du même service.
+Extrait non exécuté par le banc (réseau requis) :
+
+.. code-block:: python
+
+   import requests
+   from PV.ProductionElectriquePV import SolarSystem
+
+   lat, lon, inclinaison = 45.764, 4.8357, 35
+   reponse = requests.get("https://re.jrc.ec.europa.eu/api/v5_3/PVcalc", timeout=60, params=dict(
+       lat=lat, lon=lon, peakpower=1, loss=0, angle=inclinaison, aspect=0, outputformat="json"))
+   pvgis = reponse.json()["outputs"]["totals"]["fixed"]
+
+   s = SolarSystem(lat, lon, "Lyon", 200, "Europe/Paris", azimut=180, inclinaison=inclinaison)
+   s.retrieve_module_inverter_data()
+   s.calculate_solar_parameters()                     # télécharge l'année type PVGIS
+   continu = s.dc_systeme["p_mp"].sum() / 1000 / s.puissance_crete_kwc
+   print(f"Reçu par le plan : {s.poa_irradiation_kWh_m2:.0f} contre {pvgis['H(i)_y']:.0f} kWh/m².an")
+   print(f"Courant continu : {continu:.0f} contre {pvgis['E_y']:.0f} kWh/kWc.an")
+
+.. admonition:: Validation : Kalogirou 2014 et calculateur PVGIS 5.3
+   :class: validation
+
+   **Sources.** S. A. Kalogirou, *Solar Energy Engineering*, 2e éd., 2014 : exemple 2.7 p. 69, exemple 9.3
+   p. 497, exemple 9.9 p. 522. Calculateur PVGIS 5.3 de la Commission européenne, interrogé le 10/12/2026
+   (rayonnement SARAH-3, années 2005 à 2023).
+
+   **Montage.** Ouvrage : données de l'énoncé, distribution à 95 % appliquée à la main. PVGIS : plein sud,
+   module et onduleur par défaut de la classe, réglages par défaut.
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 46 18 18 18
+
+      * - Ouvrage
+        - Publié
+        - Modèle
+        - Écart
+      * - Angle d'incidence (°)
+        - 39,72
+        - 39,73
+        - 0,01°
+      * - Tension du champ (V)
+        - 24,2
+        - 24,2
+        - nul
+      * - Nuit, rendu aux charges (Wh)
+        - 375
+        - 375,0
+        - nul
+      * - Jour, rendu aux charges (Wh)
+        - 492,9
+        - 492,9
+        - nul
+      * - Total à produire (Wh)
+        - 1 293,9
+        - 1 293,9
+        - nul
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 28 24 24 24
+
+      * - Courant continu, kWh/kWc.an
+        - PVGIS
+        - Modèle
+        - Écart
+      * - Lille, 0° / 20° / 35° / 90°
+        - 1 039 / 1 196 / 1 245 / 894
+        - 1 051 / 1 201 / 1 241 / 895
+        - +1,1 / +0,4 / −0,3 / +0,2 %
+      * - Lyon, 0° / 20° / 35° / 90°
+        - 1 260 / 1 445 / 1 498 / 1 027
+        - 1 249 / 1 416 / 1 454 / 997
+        - −0,8 / −2,0 / −2,9 / −3,0 %
+      * - Marseille, 0° / 20° / 35° / 90°
+        - 1 545 / 1 807 / 1 888 / 1 287
+        - 1 541 / 1 797 / 1 869 / 1 280
+        - −0,3 / −0,6 / −1,0 / −0,5 %
+
+   **Ce que disent les chiffres.** L'écart ne dépasse pas 3 %. Il vient surtout du rayonnement reçu par le
+   plan : à Lyon, l'année type en donne 1,2 % de moins à plat que la moyenne des 19 ans de PVGIS, et 3,2 % de
+   moins à 35°. Avec ``modele_ciel = "perez"``, Lyon revient à −0,7 % à 35°, mais une façade passe à +4 % à
+   Lille et Marseille : aucun des deux modèles de ciel n'est meilleur partout.
+
+   **Conclusion.** Le rayonnement sur le plan et le courant continu annuels sont utilisables en avant-projet.
+   Les deux calculs partagent la même base de rayonnement : la comparaison contrôle les modèles, pas la
+   météo. Ne sont pas contrôlés : le rendement de l'onduleur de la base CEC, les orientations autres que
+   le sud, les classes ``Utilisation`` et ``Reseau``, la production d'une centrale mesurée.
 
 Pièges
 ======
 
+- **Retirez les pertes avant de promettre une production.** La classe ne compte ni câbles, ni salissures, ni
+  vieillissement. À Lyon, à 20°, elle donne 1 308 kWh/kWc en alternatif ; PVGIS, avec ses 14 % de pertes
+  par défaut, en annonce 1 243.
 - **La météo fait le résultat.** Le même champ donne des productibles différents
   selon la source : PVGIS, relevés, ou la météo construite de cette page, qui
   ignore les nuages réels. Ne comparez deux scénarios que sur la **même** météo.

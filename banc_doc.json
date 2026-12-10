@@ -1804,9 +1804,9 @@
    "recul": null
   },
   "docs/source/009-pv-solaire/index.rst": {
-   "blocs": 14,
-   "empreinte": "3273a9ad02dfdf62",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 16,
+   "empreinte": "9d2d6800803d28af",
+   "mesure": "2026-12-10T08:58",
    "figures": [
     "/images/schema_pv_installation.svg",
     "/009-pv-solaire/figures/009_pv_plot_production.png",
@@ -1815,7 +1815,7 @@
    ],
    "blocage": null,
    "motif": "",
-   "extraits": 1,
+   "extraits": 2,
    "cran": 5,
    "nom": "personnalisable",
    "cran_max": 5,
