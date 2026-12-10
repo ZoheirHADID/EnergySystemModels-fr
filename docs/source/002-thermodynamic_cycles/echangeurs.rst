@@ -147,8 +147,12 @@ puissance et les enthalpies de sortie découlent du bilan :
 
 Les :math:`c_p` sont évalués aux conditions d'entrée via CoolProp. Les deux
 débits doivent être non nuls et ``UA`` défini, sinon une exception est levée.
-La perte de charge éventuelle est appliquée au flux 1 (``Outlet1.P =
-Inlet1.P - P_drop``), le flux 2 conserve sa pression.
+Les pertes de charge sont imposées : ``P_drop`` pour le flux 1, ``P_drop_2`` pour le flux 2.
+
+.. warning::
+
+   Si un fluide condense, bout ou passe près de son point critique, réglez ``property_model = "segmented"``.
+   Sinon la puissance peut être fausse d'un facteur 2 à 4, sans message : :ref:`ntu_segments`.
 
 Le profil ci-dessous est celui que le modèle produit pour le cas de l'exemple
 suivant (eau 80 °C et 20 °C, 1 kg/s de part et d'autre, ``UA = 5000 W/K``) :
@@ -700,6 +704,18 @@ exemple de la page) :
      - ``0.0``
      - perte de charge appliquée au flux 1 (Pa)
      - 0 à 10⁵ Pa
+   * - ``P_drop_2``
+     - ``0.0``
+     - perte de charge appliquée au flux 2 (Pa)
+     - 0 à 10⁵ Pa
+   * - ``property_model``
+     - ``"constant_cp"``
+     - ``"segmented"`` suit la condensation, l'ébullition et les variations de cp ; contre-courant seulement
+     - —
+   * - ``n_segments_ntu``
+     - ``40``
+     - nombre de segments du mode ``"segmented"``
+     - 40 à 100
    * - ``Inlet1`` / ``Inlet2``
      - —
      - fluide, pression, débit et enthalpie de chaque flux (1 = chaud)
@@ -766,6 +782,121 @@ Sortie réelle :
 À UA égal, le courant croisé non brassé récupère 91 % de la puissance du
 contre-courant ; brasser les deux fluides en fait perdre 20 %. Dans le nœud
 NUT de PyqtSimulator, le même choix se fait par le menu « Arrangement ».
+
+.. _ntu_segments:
+
+Condensation, ébullition, CO₂ : calculer par segments
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Par défaut, le modèle garde le cp de l'entrée. ``property_model = "segmented"`` découpe l'échangeur et relit les propriétés
+dans chaque segment.
+
+.. code-block:: python
+
+    from CoolProp.CoolProp import PropsSI
+    from ThermodynamicCycles.HEX import TwoStreamEffectivenessNTUHEX
+
+    def echange(chaud, froid, UA, modele, segments=40):
+        e = TwoStreamEffectivenessNTUHEX()
+        for port, (fluide, P, T, debit) in ((e.Inlet1, chaud), (e.Inlet2, froid)):
+            port.fluid, port.P, port.F = fluide, P, debit
+            port.h = PropsSI("H", "P", P, "T", T + 273.15, fluide)
+        e.UA, e.property_model, e.n_segments_ntu = UA, modele, segments
+        e.calculate()
+        return e
+
+    P_nh3 = PropsSI("P", "T", 35 + 273.15, "Q", 1, "ammonia")        # condensation à 35 °C
+    cas = {
+        "eau 80 °C / eau 20 °C": (("water", 3e5, 80, 1.0), ("water", 3e5, 20, 1.0), 5000.0),
+        "CO2 90 bar 127 °C / eau 17 °C": (("CO2", 90e5, 127, 1.0), ("water", 3e5, 17, 2.0), 20000.0),
+        "ammoniac 110 °C / eau 15 °C": (("ammonia", P_nh3, 110, 0.1), ("water", 3e5, 15, 1.0), 10000.0),
+    }
+    for nom, donnees in cas.items():
+        for modele in ("constant_cp", "segmented"):
+            e = echange(*donnees, modele)
+            print(f"{nom:30} {modele:11} : {e.Qth / 1000:6.1f} kW   Eff {e.Eff:.3f}   Eff_enthalpy {e.Eff_enthalpy:.3f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    eau 80 °C / eau 20 °C          constant_cp :  136.8 kW   Eff 0.545   Eff_enthalpy 0.545
+    eau 80 °C / eau 20 °C          segmented   :  136.7 kW   Eff 0.545   Eff_enthalpy 0.545
+    CO2 90 bar 127 °C / eau 17 °C  constant_cp :  140.6 kW   Eff 1.000   Eff_enthalpy 0.451
+    CO2 90 bar 127 °C / eau 17 °C  segmented   :  298.4 kW   Eff 1.000   Eff_enthalpy 0.957
+    ammoniac 110 °C / eau 15 °C    constant_cp :   24.1 kW   Eff 1.000   Eff_enthalpy 0.169
+    ammoniac 110 °C / eau 15 °C    segmented   :   94.8 kW   Eff 1.000   Eff_enthalpy 0.664
+
+* **Eau contre eau : gardez le défaut.** Les deux calculs s'accordent à 0,1 %.
+* **CO₂ à 90 bar : le défaut donne la moitié de la puissance.** Le cp du CO₂ a un pic vers 40 °C, invisible à l'entrée.
+* **Ammoniac qui condense : le défaut donne le quart de la puissance.** Il ignore la chaleur latente.
+* **Ne vous fiez pas à ``Eff``.** Elle vaut 1 alors que la puissance est fausse. Lisez ``Eff_enthalpy`` : la puissance
+  divisée par le maximum possible entre les deux entrées.
+* **Autre arrangement que le contre-courant** : le mode par segments est refusé (``UnsupportedArrangementError``).
+
+Contrôle : condenseur de Çengel
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: python
+
+    # Çengel, exemple 11-3 : vapeur saturée à 30 °C, eau de lac à 14 °C, U = 2 100 W/m².K, 45 m²
+    P30 = PropsSI("P", "T", 303.15, "Q", 1, "water")
+    e = TwoStreamEffectivenessNTUHEX()
+    e.Inlet1.fluid, e.Inlet1.P, e.Inlet1.F = "water", P30, 0.5
+    e.Inlet1.h = PropsSI("H", "P", P30, "Q", 1, "water")
+    e.Inlet2.fluid, e.Inlet2.P, e.Inlet2.F = "water", 3e5, 1087e3 / (4184 * 8)
+    e.Inlet2.h = PropsSI("H", "P", 3e5, "T", 14 + 273.15, "water")
+    e.UA, e.property_model, e.n_segments_ntu = 2100 * 45, "segmented", 40
+    e.calculate()
+    print(f"Çengel : {e.Qth / 1000:.0f} kW   eau à {e.Outlet2.T - 273.15:.2f} °C")
+
+    # condensation de l'ammoniac : effet du nombre de segments
+    for segments in (10, 40, 100, 400):
+        e = echange(*cas["ammoniac 110 °C / eau 15 °C"], "segmented", segments)
+        print(f"ammoniac, {segments:3d} segments : {e.Qth / 1000:.1f} kW")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    Çengel : 1090 kW   eau à 22.02 °C
+    ammoniac,  10 segments : 97.6 kW
+    ammoniac,  40 segments : 94.8 kW
+    ammoniac, 100 segments : 94.7 kW
+    ammoniac, 400 segments : 94.6 kW
+
+.. admonition:: Validation : Çengel 2015, exemple 11-3
+   :class: validation
+
+   **Source** : Y. A. Çengel et A. J. Ghajar, *Heat and Mass Transfer*, 5e éd. (2015), exemple 11-3 p. 667-668 : vapeur
+   condensée à 30 °C par de l'eau de lac de 14 à 22 °C. **Montage** : code ci-dessus. La surface publiée (45 m²) est imposée et
+   la puissance est calculée. Le débit d'eau est déduit de la puissance publiée. La vapeur arrive en léger excès (0,5 kg/s)
+   et sort humide.
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 40 20 20 20
+
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - Puissance
+        - 1 087 kW
+        - 1 090 kW
+        - +0,3 %
+      * - Sortie d'eau
+        - 22 °C
+        - 22,02 °C
+        - +0,02 K
+
+   **Ce que disent les chiffres.** La condensation est bien suivie. L'écart est de l'ordre de l'arrondi de la surface publiée.
+   Pour l'ammoniac, 40 segments suffisent à 0,2 % près ; 10 segments surestiment de 3 %.
+
+   **Conclusion.** Le mode par segments est validé en condensation, avec un ``UA`` connu et uniforme. Le cas du CO₂ n'est
+   comparé à aucune mesure ici.
+
+Pour la chaleur maximale récupérable sans connaître ``UA``, voir :doc:`echangeur_pincement`.
 
 .. _echangeurs-solutionhex:
 

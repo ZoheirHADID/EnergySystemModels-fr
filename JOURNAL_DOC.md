@@ -3262,3 +3262,10 @@ expliqués dans la page.
 - **Mesuré.** Tous convergent quand le pas diminue ; l'échangeur givrant reste un cas isolé. Réservoir de vapeur, 10 min : 0,552 bar en un pas, 0,603 au pas de 60 s, 0,610 au pas de 1 s.
 - **Fait.** `melangeur_flash_stockage` : choix du pas, mode air humide avec condensat et purge, contrôle Atlas Copco 2015 § 5.6 (0,918 bar contre 0,92). La page niait ce mode : note retirée.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Autres options de la bibliothèque absentes du guide, ou dites « non traitées » à tort.
+
+## 2026-12-10 (midi, 162) — Échangeur NUT : calcul par segments
+
+- **Unité.** Options de la bibliothèque citées nulle part dans le guide : 37 classes en gardent au moins une après cette itération. Phrases « non traité », « pas encore » : relevées, pas encore confrontées au code.
+- **Fait.** `echangeurs` : `property_model = "segmented"`, `n_segments_ntu`, `P_drop_2`, `Eff_enthalpy` ; avertissement en tête du mode NUT ; la page disait à tort que le flux 2 garde toujours sa pression.
+- **Mesuré.** cp d'entrée contre segments : CO2 à 90 bar 140,6 contre 298,4 kW ; ammoniac qui condense 24,1 contre 94,8 kW. Çengel 11-3 : 1 090 kW contre 1 087.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Même liste : vanne 3 voies (autorité), pompe (NPSH), filtre (encrassement), PID adaptatif, flash (test de stabilité).

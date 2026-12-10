@@ -408,9 +408,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/echangeurs.rst": {
-   "blocs": 12,
-   "empreinte": "9a8b02d40ef18a3e",
-   "mesure": "2026-12-10T07:35",
+   "blocs": 14,
+   "empreinte": "b76e9224d717c4a0",
+   "mesure": "2026-12-10T14:25",
    "figures": [
     "../images/schema_echangeurs_familles.svg",
     "../images/schema_echangeurs_connexions.svg",
