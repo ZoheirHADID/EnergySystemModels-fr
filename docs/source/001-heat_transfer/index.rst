@@ -11,4 +11,5 @@ Transfert de chaleur
    composite_wall_heat_transfer
    pipe_insulation_analysis
    reseau_thermique
+   reseau_transitoire
    ../transfert_chaleur

@@ -2959,3 +2959,11 @@ expliqués dans la page.
 - **Contrôlé.** VDI Heat Atlas 2010, N6 § 5 p. 1520 : retrouvé. Kakaç 2020, exemple 11.1 p. 411-415, autres formules : k −12,3 %, pertes −2,3 et −8,1 %.
 - **Défaut de la bibliothèque.** Amplitude négative, épaisseur négative et cotes en mm acceptées (BUGS_LIB, demande déposée).
 - **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : `TransientNetwork.ReseauTransitoire`.
+
+## 2026-12-10 (nuit, 126) — Réseau thermique transitoire : nouvelle page (F7)
+
+- **Unité.** `001-heat_transfer/reseau_transitoire.rst` (nouvelle) ; liens dans `index` et `reseau_thermique`.
+- **Contenu.** Chambre froide en panne (temps avant 8 °C), six variantes, refus, pièges (changement d'état, nœud unique, sens des constantes de temps).
+- **Contrôlé.** Çengel & Ghajar 2015, ex. 4-1 p. 242-243 et 4-4 p. 257-259, relus : +0,2 %, +0,5 K, −2,2 K contre une lecture d'abaque. Chambre froide contre la solution exacte du réseau : +0,03 K à 24 h.
+- **Défaut de la bibliothèque.** `fraction_tau` négatif ou trop grand accepté (BUGS_LIB, demande déposée).
+- **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : `CondensationCalandre.CondensationCalandreDesign`.

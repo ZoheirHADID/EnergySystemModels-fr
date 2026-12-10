@@ -1584,3 +1584,10 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Constat.** Amplitude négative acceptée : `UA` de −43,8 kW/K, eau froide sortie à 83,5 °C pour une eau chaude à 80 °C. Longueur d'onde nulle : `ZeroDivisionError`. Épaisseur négative acceptée. Cotes en millimètres : 1,1 kW au lieu de 219,5, sans message.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-plaques-2026-12-10.md`.
 - **Statut.** ouvert. Après correction : rejouer « Cas limites refusés » et le piège sur les mètres.
+
+## 2026-12-10 — `ReseauTransitoire.avancer` : `fraction_tau` non contrôlé
+
+- **Page.** `001-heat_transfer/reseau_transitoire`.
+- **Constat.** `fraction_tau` négatif : l'état est rendu inchangé, sans message. À 3 : 2,6·10¹¹ °C, sans message. À 0 : `OverflowError`.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-reseau-transitoire-2026-12-10.md`.
+- **Statut.** ouvert. Après correction : rejouer « Cas limites refusés ».

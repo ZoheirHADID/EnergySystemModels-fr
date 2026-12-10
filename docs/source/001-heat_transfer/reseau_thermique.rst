@@ -17,6 +17,9 @@ somme des flux est nulle à chaque jonction (comme la loi des nœuds en
 hydraulique), et la méthode de Newton traite les éléments non linéaires
 (rayonnement, convection naturelle). Le statut de convergence est **mesuré**.
 
+Ce réseau est en régime établi. Pour des objets qui stockent de la chaleur, voir
+:doc:`reseau_transitoire`.
+
 Exemple : une paroi, dix mètres carrés
 --------------------------------------
 

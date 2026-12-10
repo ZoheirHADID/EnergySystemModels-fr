@@ -62,10 +62,23 @@
   "docs/source/001-heat_transfer/reseau_thermique.rst": {
    "blocs": 3,
    "empreinte": "9d2204b62410215d",
-   "mesure": "2026-12-08T21:50",
+   "mesure": "2026-12-10T06:21",
    "figures": [
     "../images/schema_reseau_thermique.svg"
    ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/001-heat_transfer/reseau_transitoire.rst": {
+   "blocs": 4,
+   "empreinte": "f7d73f5b208cd589",
+   "mesure": "2026-12-10T06:21",
+   "figures": [],
    "blocage": null,
    "motif": "",
    "extraits": null,
