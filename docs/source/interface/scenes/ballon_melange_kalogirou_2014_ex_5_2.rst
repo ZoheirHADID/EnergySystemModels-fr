@@ -33,7 +33,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Valeurs affichées
    * - Ballon 500 kg, 5 h (Kalogirou 5.2)
      - Ballon de stockage
-     - T° ballon (°C) = 38.81 ; Puissance stockage (kW) = -3.594 ; Déperdition par le port (W) = -
+     - T° ballon (°C) = 38.81 ; Puissance stockage (kW) = -3.594
    * - Référence
      - Libelle
      - Texte = Kalogirou, Solar Energy Engineering 2e éd. (2014), Example 5.2 p. 286-287 ; Ballon mélangé 500 kg, UA 12 W/K, local 20 °C, 45 °C au départ. ; 1re heure : Qu = 0, Ql = 12 MJ -> Q_in = -3 333,3 W. ; Publié (Euler horaire) : 38,7 °C ; solution exacte de la classe : 38,81 °C.

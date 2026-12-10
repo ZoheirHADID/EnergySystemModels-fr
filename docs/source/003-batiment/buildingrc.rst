@@ -789,17 +789,16 @@ Signaux publiés : ``besoin_chauffage_W``, ``t_zone_C``, ``pertes_enveloppe_W``,
 station météo ou la consigne par un régulateur.
 
 Une scène d'exemple est livrée : **File > Exemples > 4 - Composants et utilités
-> Volume de batiment - CTA et echangeur EC**. Elle enchaîne air neuf et air
-repris, CTA à récupération, batterie chaude à eau, volume, et circuit EC avec
-vanne réglante et puits.
+> Volume de batiment - CTA et echangeur EC**. Elle enchaîne CTA à récupération,
+batterie à eau chaude et volume. Résultats, variantes et pièges :
+:doc:`../interface/scenes/volume_de_batiment_cta_et_echangeur_ec`.
 
-.. warning::
+.. note::
 
-   **Dans cette scène, la régulation est manuelle.** Le PID n'y est pas câblé en
-   asservissement : sans mesure bouclée, il sort 0, ce qui ferme la vanne et
-   fait diverger sa perte de charge à 3,4 GPa — mesuré. Une boucle fermée
-   demande un **capteur** de température de départ piqué en sortie de vanne,
-   relié à l'entrée ``measurement`` du PID.
+   **Version 202612100009 et suivantes.** Un volume sans air raccordé est calculé
+   par « Simuler » ; avant, il ne l'était pas. En année horaire, si le signal
+   ``t_ext_horaire_C`` n'est pas relié, la scène est en échec et le message dit
+   quoi relier ; avant, elle s'affichait convergée sans aucun besoin.
 
 Aller plus loin
 

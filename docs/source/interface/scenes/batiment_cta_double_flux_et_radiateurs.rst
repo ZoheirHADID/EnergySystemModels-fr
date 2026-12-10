@@ -42,7 +42,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Température soufflage (°C) = 18.00 ; Humidité soufflage (%) = 15.57 ; Température rejet (°C) = 5.21
    * - Batiment RC 300 m3
      - Volume de bâtiment
-     - Besoin annuel de froid (MWh) = - ; Puissance max de froid sur l'année (kW) = - ; Besoins par m² : chauffage / froid (kWh/m²) = -
+     - Besoin de chauffage (kW) = 6.887 ; Température de zone (°C) = 20.00 ; Pertes par l'enveloppe (kW) = 1.125
    * - Radiateurs eau chaude
      - Émetteur de chauffage (terminal)
      - Puissance de chauffage transmise (W) = 6887.3 ; Capacité du terminal (W) = 7839.9 ; Taux de charge (%) = 87.8

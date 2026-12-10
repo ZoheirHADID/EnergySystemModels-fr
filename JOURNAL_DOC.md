@@ -3206,3 +3206,11 @@ expliqués dans la page.
 - **Mesuré.** Crane TP-410, exemple 7-14 p. 7-8 : 39,0 psi contre 38,9 publiés ; hauteur 32,49 contre 32,48.
 - **Reçu.** VB52 livré (`d2c8e388`) : scène « Volume de batiment - CTA et echangeur EC » réécrite.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Reprendre la page de cette scène et les pages du nœud 995.
+
+## 2026-12-10 (midi, 155) — Scène « Volume de batiment » reprise après VB52
+
+- **Unité.** Page générée `interface/scenes/volume_de_batiment_cta_et_echangeur_ec`, et `003-batiment/buildingrc`. Lib `d2c8e388`.
+- **Fait.** La scène calcule : besoin restant 0,85 kW, bilan expliqué terme à terme, trois variantes à essayer, deux pièges. `buildingrc` : l'avertissement sur un PID absent de la scène est retiré, les deux changements du nœud sont dits.
+- **Mesuré.** Scène livrée et sept variantes simulées. 1,125 + 0,225 − 0,500 = 0,850 kW.
+- **Défaut.** Si la batterie échoue, le volume se calcule sans air neuf et affiche « ok ». `BUGS_LIB.md`, demande à la bibliothèque.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** G4 ou I2, premier item encore ouvert.

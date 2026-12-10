@@ -783,13 +783,20 @@ def obs_chaudiere_serie(m):
 
 
 def obs_volume_cta(m):
-    return ("**La scène livrée ne calcule aucun besoin de chauffage** : le fil entre les deux nœuds ne transporte "
-            "rien, et le bâtiment affiche « relier le signal t_horaire_C… » dans son état. Le statut **convergé** dit "
-            "seulement que rien ne bouge. Pour la faire calculer, faites un clic droit sur ce fil, puis "
-            "**Configurer la liaison de signal…**. Choisissez le sens *Température extérieure → Volume de bâtiment*, émettez "
-            "``t_horaire_C``, recevez dans ``t_ext_horaire_C``, puis relancez **Simuler** : les 8 760 heures "
-            "sont calculées. Malgré son nom, la scène ne contient ni CTA ni échangeur. Pour un bâtiment avec sa "
-            "CTA, ouvrez plutôt :doc:`batiment_cta_double_flux_et_radiateurs`.")
+    v, bat = "Volume bureau 300 m3", "Batterie chaude a eau"
+    return (f"La récupération porte l'air neuf de −5 à {fr(m.v('CTA recuperation', 'Température soufflage (°C)'))} °C, sans "
+            f"consommer d'eau chaude. La batterie ajoute {fr(m.v(bat, 'Puissance (kW)'), 2)} kW et souffle à "
+            f"{fr(m.v(bat, 'T° sortie air (°C)'))} °C. Il reste **{fr(m.v(v, 'Besoin de chauffage (kW)'), 2)} kW** à fournir dans "
+            f"la pièce : {fr(m.v(v, 'Pertes par l’enveloppe (kW)'.replace('’', chr(39))), 3)} kW d'enveloppe, plus "
+            f"{fr(m.v(v, 'Pertes par renouvellement (kW)'), 3)} kW pour chauffer l'air soufflé jusqu'à 20 °C, moins 0,5 kW "
+            "d'apports.\n\n"
+            "**À essayer.** Eau à 50 °C au lieu de 70 : soufflage à 15,9 °C, besoin de 1,5 kW. Efficacité de récupération "
+            "à 80 % au lieu de 65 : besoin de 0,2 kW. Surface de batterie de 2 m² au lieu de 1 : −0,6 kW. Un besoin "
+            "négatif veut dire que l'air soufflé suffit et que la pièce dépasserait sa consigne.\n\n"
+            "**Pièges.** La vanne ne règle pas la puissance : la source impose le débit d'eau, l'ouverture ne change que la "
+            "perte de charge. Pour agir sur la batterie, changez le débit ou la température de la source. À 10 % "
+            "d'ouverture, la vanne est refusée et la scène échoue ; le volume affiche pourtant « ok » et 0,625 kW, comme "
+            "s'il n'était pas ventilé. N'utilisez pas cette valeur : lisez d'abord le statut de la scène.")
 
 
 def obs_synthetique(m):
@@ -1014,7 +1021,7 @@ SCENES: dict[str, tuple[str, callable]] = {
         "Une chaudière gaz de 1 MW chauffe l'eau d'un réseau de 60 à 80 °C. Un fichier donne le débit et la température de retour sur deux jours, au pas horaire. Ce profil est synthétique : nuit à 10 % de charge, pointe à 7 h, plateau l'après-midi.",
         obs_chaudiere_serie),
     '4 - Composants et utilites/Volume de batiment - CTA et echangeur EC.json': (
-        "Un bâtiment en mode « année horaire », un nœud qui fabrique une année de températures extérieures et une arrivée d'air. **Scène incomplète**, voir ci-dessous.",
+        "Un bureau de 300 m³ en hiver, par −5 °C. Une CTA récupère la chaleur de l'air repris pour préchauffer 600 m³/h d'air neuf, puis une batterie à eau chaude à 70 °C termine le chauffage. Le nœud *Volume de bâtiment* donne ce qu'il reste à fournir dans la pièce.",
         obs_volume_cta),
     '3 - Hydraulique/Reseau synthetique - 164 noeuds.json': (
         "Un réseau d'eau de 164 nœuds : une pompe, 65 tuyaux, 60 coudes, 9 vannes TA et un té. Il montre que le solveur traite un grand réseau ; ce n'est pas une installation réelle.",
@@ -1095,7 +1102,8 @@ def _valeurs_a_montrer(m: Mesure) -> list[tuple[str, str, str]]:
             items = [(k, r[k]) for k in ("Rendement sur PCI (%)", "Puissance combustible PCS (kW)",
                                          "Puissance utile calculée, bilan PCI (kW)") if k in r]
         else:
-            items = list(r.items())[:3]
+            # « - » : grandeur sans objet dans ce mode de calcul
+            items = [(k, v) for k, v in r.items() if v.strip() != "-"][:3]
         texte = " ; ".join(f"{k} = {v}" if k != "Afficheur" else str(v) for k, v in items)
         lignes.append((x["titre"], x["type"], texte))
     return lignes

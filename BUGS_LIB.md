@@ -1690,7 +1690,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Page.** `interface/scenes/volume_de_batiment_cta_et_echangeur_ec`.
 - **Constat.** La scène n'a plus que 3 nœuds sur 11 (remplacée par `33e40c78`, commit sur les références de chaudières). Le fil de signal n'a pas de voie affectée : aucun besoin calculé, statut `converged`.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-scene-volume-batiment-2026-12-10.md`.
-- **Statut.** ouvert. La page dit comment affecter la voie. Après correction : reprendre `obs_volume_cta` dans `tools/scenes_exemple.py`.
+- **Statut.** corrigé (VB52, `d2c8e388`, 202612100009) ; page refaite le 2026-12-10.
 
 ## 2026-12-10 — `SuddenContraction` / `SuddenExpansion` : correction de rugosité automatique jamais appliquée
 
@@ -1705,3 +1705,10 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Constat.** Le module cite l'équation 18 de Martin (1996), mais rend 1/(…) au lieu de 1/(…)², et emploie d'autres lois que les équations 6 à 10. À Re = 2 000 : 0,51 / 0,42 / 0,32 à 30 / 45 / 60°, contre 0,44 / 0,88 / 1,98 par `PlateVDI` et 0,94 mesuré à 45°. Les tests figent la mauvaise tendance.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-frottement-plaques-martin-2026-12-10.md`.
 - **Statut.** ouvert. Aucun autre module de `src/` ne l'importe. Après correction : retirer le piège de la page.
+
+## 2026-12-10 — Nœud « Volume de bâtiment » : air raccordé mais en erreur, besoin calculé sans ventilation
+
+- **Page.** `interface/scenes/volume_de_batiment_cta_et_echangeur_ec`.
+- **Constat.** Vanne à 10 % : la batterie est en erreur. Le volume affiche « ok » et 0,625 kW, moins que les 0,850 kW de la scène livrée, car il se calcule sans air neuf. La scène est bien en échec.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-volume-air-en-erreur-2026-12-10.md`.
+- **Statut.** ouvert. Après correction : retirer la dernière partie des pièges de `obs_volume_cta`.

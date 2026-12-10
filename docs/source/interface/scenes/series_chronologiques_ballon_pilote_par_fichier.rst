@@ -39,7 +39,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Temp. effective (°C) = 20.000 ; Pression effective (bar) = 2.000
    * - Ballon de stockage
      - Ballon de stockage
-     - T° ballon (°C) = 60.00 ; Puissance stockage (kW) = -8.550 ; Déperdition par le port (W) = -
+     - T° ballon (°C) = 60.00 ; Puissance stockage (kW) = -8.550
    * - Sortie
      - Sortie
      - Température (°C) = 60.0 °C ; Pression (bar) = 2.000 bar ; Débit (kg/h) = 180.000 kg/h

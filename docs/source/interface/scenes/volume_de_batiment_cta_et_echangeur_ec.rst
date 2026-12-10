@@ -8,19 +8,23 @@ Volume de batiment - CTA et echangeur EC
 .. figure:: ../../images/scene_volume_de_batiment_cta_et_echangeur_ec.svg
    :alt: Scène Volume de batiment - CTA et echangeur EC
    :align: center
-   :width: 398px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** Un bâtiment en mode « année horaire », un nœud qui fabrique une année de températures extérieures et une arrivée d'air. **Scène incomplète**, voir ci-dessous.
+**Ce qu'elle montre.** Un bureau de 300 m³ en hiver, par −5 °C. Une CTA récupère la chaleur de l'air repris pour préchauffer 600 m³/h d'air neuf, puis une batterie à eau chaude à 70 °C termine le chauffage. Le nœud *Volume de bâtiment* donne ce qu'il reste à fournir dans la pièce.
 
-**Nœuds employés** (3 nœuds, 2 liaisons) : Volume de bâtiment, Température extérieure, Air Supply.
+**Nœuds employés** (9 nœuds, 8 liaisons) : Air Supply ×2, CTA récupération air, Batterie chaude à eau, Volume de bâtiment, Afficheur, Source, Vanne générique (Kv), Sortie.
 
-**Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Volume de batiment - CTA et echangeur EC**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
+**Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Volume de batiment - CTA et echangeur EC**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : « convergence non mesurée » (une passe unique ne prouve rien).
 
-**Ce qu'on observe.** **La scène livrée ne calcule aucun besoin de chauffage** : le fil entre les deux nœuds ne transporte rien, et le bâtiment affiche « relier le signal t_horaire_C… » dans son état. Le statut **convergé** dit seulement que rien ne bouge. Pour la faire calculer, faites un clic droit sur ce fil, puis **Configurer la liaison de signal…**. Choisissez le sens *Température extérieure → Volume de bâtiment*, émettez ``t_horaire_C``, recevez dans ``t_ext_horaire_C``, puis relancez **Simuler** : les 8 760 heures sont calculées. Malgré son nom, la scène ne contient ni CTA ni échangeur. Pour un bâtiment avec sa CTA, ouvrez plutôt :doc:`batiment_cta_double_flux_et_radiateurs`.
+**Ce qu'on observe.** La récupération porte l'air neuf de −5 à 9,8 °C, sans consommer d'eau chaude. La batterie ajoute 2,02 kW et souffle à 19,0 °C. Il reste **0,85 kW** à fournir dans la pièce : 1,125 kW d'enveloppe, plus 0,225 kW pour chauffer l'air soufflé jusqu'à 20 °C, moins 0,5 kW d'apports.
+
+**À essayer.** Eau à 50 °C au lieu de 70 : soufflage à 15,9 °C, besoin de 1,5 kW. Efficacité de récupération à 80 % au lieu de 65 : besoin de 0,2 kW. Surface de batterie de 2 m² au lieu de 1 : −0,6 kW. Un besoin négatif veut dire que l'air soufflé suffit et que la pièce dépasserait sa consigne.
+
+**Pièges.** La vanne ne règle pas la puissance : la source impose le débit d'eau, l'ouverture ne change que la perte de charge. Pour agir sur la batterie, changez le débit ou la température de la source. À 10 % d'ouverture, la vanne est refusée et la scène échoue ; le volume affiche pourtant « ok » et 0,625 kW, comme s'il n'était pas ventilé. N'utilisez pas cette valeur : lisez d'abord le statut de la scène.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
@@ -31,15 +35,33 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Nœud
      - Type
      - Valeurs affichées
-   * - Volume de bâtiment
-     - Volume de bâtiment
-     - Besoin annuel de froid (MWh) = - ; Puissance max de froid sur l'année (kW) = - ; Besoins par m² : chauffage / froid (kWh/m²) = -
-   * - Température extérieure
-     - Température extérieure
-     - Température publiée t_ext_C (°C) = 0.18 ; Moyenne annuelle (°C) = 13.76 ; Minimum (°C) = -2.17
-   * - Air Supply
+   * - Air neuf -5 degC
      - Air Supply
-     - Teneur en eau (g/kg as) = 10.6480 ; Enthalpie (kJ/kg as) = 42.0180 ; Débit d'air sec (kg/s) = 1.00369
+     - Teneur en eau (g/kg as) = 1.9790 ; Enthalpie (kJ/kg as) = -0.0990 ; Débit d'air sec (kg/s) = 0.21871
+   * - Air repris 20 degC
+     - Air Supply
+     - Teneur en eau (g/kg as) = 5.0660 ; Enthalpie (kJ/kg as) = 32.9790 ; Débit d'air sec (kg/s) = 0.19907
+   * - CTA recuperation
+     - CTA récupération air
+     - Température soufflage (°C) = 9.79 ; Humidité soufflage (%) = 26.54 ; Température rejet (°C) = 3.96
+   * - Batterie chaude a eau
+     - Batterie chaude à eau
+     - Puissance (kW) = 2.021 ; Efficacité ε (-) = 0.160 ; NUT (-) = 0.191
+   * - Volume bureau 300 m3
+     - Volume de bâtiment
+     - Besoin de chauffage (kW) = 0.850 ; Température de zone (°C) = 20.00 ; Pertes par l'enveloppe (kW) = 1.125
+   * - Besoin de chauffage
+     - Afficheur
+     - 0.85 kW ; Source = Volume de bâtiment.besoin_chauffage_W / x 0.001
+   * - Depart EC 70 degC
+     - Source
+     - Temp. effective (°C) = 70.000 ; Pression effective (bar) = 4.000
+   * - Vanne reglante EC
+     - Vanne générique (Kv)
+     - Débit (m³/h) = 0.184 ; Kv effectif (m³/h) = 0.39 ; ζ (-) = 1.08743
+   * - Retour EC
+     - Sortie
+     - Température (°C) = 60.3 °C ; Pression (bar) = 3.787 bar ; Débit (kg/h) = 180.000 kg/h
 
 Validation
 ----------
