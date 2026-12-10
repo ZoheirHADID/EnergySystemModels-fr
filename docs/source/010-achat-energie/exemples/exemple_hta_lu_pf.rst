@@ -145,6 +145,88 @@ Sortie réelle (étapes intermédiaires résumées par « … ») :
 Une somme de carrés de 10 kW² (par exemple un seul pas de 10 minutes à
 3,2 kW au-dessus de la souscription) coûte 0,04 × 15,18 × √10 = 1,92 EUR.
 
+Contrôle
+~~~~~~~~
+
+L'acheminement refait à la main, avec les coefficients relus dans le texte officiel :
+
+.. code-block:: python
+
+   # coefficients recopiés de la délibération, pas de la bibliothèque
+   b = [34.48, 31.12, 18.61, 15.18, 14.19]      # €/kW/an
+   c = [3.16, 2.41, 1.83, 0.70, 0.53]           # c€/kWh
+   P = [500] * 5
+   E = [0, 10, 10, 10, 10]
+   gestion, comptage = 440.76, 383.76           # €/an
+
+   fixe_an = b[0] * P[0] + sum(b[i] * (P[i] - P[i - 1]) for i in range(1, len(P)))
+   a_la_main = {
+       "Gestion et comptage": (gestion + comptage) / 12,
+       "Soutirage fixe": fixe_an * 28 / 365,
+       "Soutirage variable": sum(ci * ei for ci, ei in zip(c, E)) / 100,
+       "Dépassement": 0.04 * b[3] * 10 ** 0.5,                     # somme des carrés : 10 kW²
+   }
+   modele = {
+       "Gestion et comptage": turpe_calculator.euro_CG + turpe_calculator.euro_CC,
+       "Soutirage fixe": turpe_calculator.euro_CS_fixe,
+       "Soutirage variable": turpe_calculator.euro_CS_variable,
+       "Dépassement": turpe_calculator.euro_mois_CMDPS,
+   }
+   for ligne, euros in a_la_main.items():
+       print(f"{ligne} : {euros:.2f} à la main, {modele[ligne]:.2f} par la bibliothèque")
+   print(f"Acheminement : {sum(a_la_main.values()):.2f} à la main, {turpe_calculator.euro_TURPE:.2f} par la bibliothèque")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Gestion et comptage : 68.71 à la main, 68.71 par la bibliothèque
+   Soutirage fixe : 1322.52 à la main, 1322.52 par la bibliothèque
+   Soutirage variable : 0.55 à la main, 0.54 par la bibliothèque
+   Dépassement : 1.92 à la main, 1.92 par la bibliothèque
+   Acheminement : 1393.70 à la main, 1393.69 par la bibliothèque
+
+.. admonition:: Validation : délibération de la CRE, recalcul à la main
+   :class: validation
+
+   **Sources.** Coefficients au 1er février 2025 : `délibération CRE n° 2025-08 <https://www.cre.fr/fileadmin/Documents/Deliberations/2025/250115__2025-08_Evolution_TURPE_6_HTA-BT.pdf>`__, p. 6, 9 et 10. Formules : `brochure Enedis au 01/08/2026 <https://www.enedis.fr/media/4717/download>`__, p. 10 et 11.
+
+   **Montage.** Mêmes puissances et mêmes kWh que l'exemple. Gestion et comptage au douzième, soutirage fixe sur
+   28 jours : c'est la règle par défaut de la bibliothèque.
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 43 19 19 19
+
+      * - Ligne (EUR HTVA)
+        - À la main
+        - Bibliothèque
+        - Écart
+      * - Gestion et comptage
+        - 68,71
+        - 68,71
+        - nul
+      * - Soutirage fixe
+        - 1 322,52
+        - 1 322,52
+        - nul
+      * - Soutirage variable
+        - 0,55
+        - 0,54
+        - −0,01
+      * - Dépassement
+        - 1,92
+        - 1,92
+        - nul
+      * - Acheminement
+        - 1 393,70
+        - 1 393,69
+        - −0,01
+
+   **Conclusion.** La grille et la formule d'acheminement sont justes, au centime près. Le découpage au jour ou au
+   mois dépend du fournisseur : voir :doc:`exemple_bt_p36_cu_facture_reelle`, comparée à une vraie facture. Les prix
+   de fourniture et l'accise sont des données saisies ; le taux de la CTA n'est pas contrôlé ici.
+
 Pièges
 ~~~~~~
 
@@ -166,5 +248,7 @@ Pièges
 4. **Gestion et comptage au douzième.** Sur une facture de 28 à 31 jours, CG
    et CC valent le douzième de l'annuel, et le total TURPE est la somme des
    lignes de ``df_acheminement``.
+5. **Puissances croissantes.** Le TURPE impose Pointe ≤ HPH ≤ HCH ≤ HPB ≤ HCB. La bibliothèque ne le vérifie
+   pas : une puissance qui baisse d'un poste au suivant donne un montant faux, sans message.
 
 Voir aussi : :doc:`../contrat_electricite`, :doc:`exemple_hta_cu_pf`.

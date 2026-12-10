@@ -151,6 +151,81 @@ longue utilisation économise **2 334,45 EUR d'acheminement** sur le mois : la
 part énergie baisse de 3 115 EUR, la part fixe n'augmente que de 781 EUR sur
 28 jours. Un site qui consomme peu pour sa puissance ferait le calcul inverse.
 
+Contrôle
+~~~~~~~~
+
+L'acheminement refait à la main, avec les coefficients relus dans le texte officiel :
+
+.. code-block:: python
+
+   # coefficients recopiés de la délibération, pas de la bibliothèque
+   b = [14.13] * 5                              # €/kW/an
+   c = [6.76, 4.84, 2.83, 0.82, 0.54]           # c€/kWh
+   P = [500] * 5
+   E = [30000, 60000, 50000, 60000, 50000]
+   gestion, comptage = 440.76, 383.76           # €/an
+
+   fixe_an = b[0] * P[0] + sum(b[i] * (P[i] - P[i - 1]) for i in range(1, len(P)))
+   a_la_main = {
+       "Gestion et comptage": (gestion + comptage) / 12,
+       "Soutirage fixe": fixe_an * 28 / 365,
+       "Soutirage variable": sum(ci * ei for ci, ei in zip(c, E)) / 100,
+   }
+   modele = {
+       "Gestion et comptage": calc.euro_CG + calc.euro_CC,
+       "Soutirage fixe": calc.euro_CS_fixe,
+       "Soutirage variable": calc.euro_CS_variable,
+   }
+   for ligne, euros in a_la_main.items():
+       print(f"{ligne} : {euros:.2f} à la main, {modele[ligne]:.2f} par la bibliothèque")
+   print(f"Acheminement : {sum(a_la_main.values()):.2f} à la main, {calc.euro_TURPE:.2f} par la bibliothèque")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Gestion et comptage : 68.71 à la main, 68.71 par la bibliothèque
+   Soutirage fixe : 541.97 à la main, 541.97 par la bibliothèque
+   Soutirage variable : 7109.00 à la main, 7109.00 par la bibliothèque
+   Acheminement : 7719.68 à la main, 7719.68 par la bibliothèque
+
+.. admonition:: Validation : délibération de la CRE, recalcul à la main
+   :class: validation
+
+   **Sources.** Coefficients au 1er février 2025 : `délibération CRE n° 2025-08 <https://www.cre.fr/fileadmin/Documents/Deliberations/2025/250115__2025-08_Evolution_TURPE_6_HTA-BT.pdf>`__, p. 6, 9 et 10. Formule : `brochure Enedis au 01/08/2026 <https://www.enedis.fr/media/4717/download>`__, p. 10.
+
+   **Montage.** Mêmes puissances et mêmes kWh que l'exemple. Gestion et comptage au douzième, soutirage fixe sur
+   28 jours : c'est la règle par défaut de la bibliothèque.
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 43 19 19 19
+
+      * - Ligne (EUR HTVA)
+        - À la main
+        - Bibliothèque
+        - Écart
+      * - Gestion et comptage
+        - 68,71
+        - 68,71
+        - nul
+      * - Soutirage fixe
+        - 541,97
+        - 541,97
+        - nul
+      * - Soutirage variable
+        - 7 109,00
+        - 7 109,00
+        - nul
+      * - Acheminement
+        - 7 719,68
+        - 7 719,68
+        - nul
+
+   **Conclusion.** La grille et la formule d'acheminement sont justes, au centime près. Le découpage au jour ou au
+   mois dépend du fournisseur : voir :doc:`exemple_bt_p36_cu_facture_reelle`, comparée à une vraie facture. Les prix
+   de fourniture et l'accise sont des données saisies ; le taux de la CTA n'est pas contrôlé ici.
+
 Pièges
 ~~~~~~
 
@@ -169,6 +244,8 @@ Pièges
 3. **ENR et pourcentage.** ``c_euro_kWh_ENR`` s'applique à
    ``pourcentage_ENR`` % des kWh ; ``pourcentage_ENR=None`` (défaut) vaut
    100 %. Avant le 28/09/2026 le pourcentage était ignoré.
+4. **Puissances croissantes.** Le TURPE impose Pointe ≤ HPH ≤ HCH ≤ HPB ≤ HCB. La bibliothèque ne le vérifie
+   pas : une puissance qui baisse d'un poste au suivant donne un montant faux, sans message.
 
 Voir aussi : :doc:`../contrat_electricite`, :doc:`exemple_hta_cu_pm`,
 :doc:`exemple_hta_lu_pf`.

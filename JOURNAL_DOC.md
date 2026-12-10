@@ -3073,3 +3073,13 @@ expliqués dans la page.
 - **Unité.** `013-simulation-temporelle/signaux_operations.rst`, reprise après VB29 (lib `386961fc`, version 202612100003).
 - **Fait.** « 7,5 » vaut 7,5, texte illisible et fluides différents refusés : pièges et contrôle réécrits. Réserve ajoutée : dans une liste (courbe de pompe), la virgule sépare les valeurs (VB44 ouvert).
 - **Banc.** Tombée au cran 1 avec la correction, revenue au cran 5. **Build.** 0 warning. **Suivant.** F8 sur les exemples TURPE.
+
+## 2026-12-10 (matin, 139) — TURPE : exemples refaits à la main, grille en vigueur vérifiée
+
+- **Unité.** Les sept pages `010-achat-energie/exemples/` et `grilles_turpe` (F8).
+- **Exemples.** Six acheminements recalculés avec les coefficients relus dans les délibérations CRE n° 2025-08 et n° 2024-122 : écart d'un centime au plus. Cinq puissances différentes et dépassement HTA compris.
+- **Grilles.** 96 coefficients au 01/08/2026 recopiés de la brochure Enedis : aucun écart sur les onze versions.
+- **Corrigé.** Quatre pièges périmés (grilles TURPE 7 dites absentes en CU4, CU_pm et LU_pm ; découpage BT > 36 kVA dit refusé). Sorties et figures de `exemple_bt_p36_cu` et `exemple_hta_lu_pm` rafraîchies (0,4 à 0,6 EUR).
+- **Défaut relevé.** Puissances souscrites décroissantes acceptées sans message : demande envoyée à la loop de la bibliothèque.
+- **Non contrôlé.** Grilles d'avant novembre 2024, taux de CTA.
+- **Banc.** Huit pages au cran 5. **Build.** 0 warning. **Suivant.** D1 (`gui_tools`, nœud `TAValveOptim` sans page).

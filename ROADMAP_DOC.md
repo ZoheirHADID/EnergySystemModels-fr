@@ -382,9 +382,8 @@ sans page**, traités un par tour dans cet ordre :
   loi ΔP–Kv contre ISA éq. 1 : +2,8 % à 80 °C). Reste : les autres pages du
   chapitre 004, puis le reste du guide (audit du 2026-12-08 : 107 validations sur
   115 sans un nombre ; une douzaine converties le matin du 08/12).
-  **Relevé du 2026-12-10, pages à exemples encore sans encadré** (`009-pv-solaire/index` faite le 2026-12-10) :
-  six exemples TURPE (`010-achat-energie/exemples/`), `grilles_turpe`
-  (sources CRE citées, pas d'encadré). 006-pinch est verrouillé. `012-electrical` fait le
+  **Relevé du 2026-12-10, pages à exemples encore sans encadré** toutes faites le 2026-12-10 : `009-pv-solaire/index`,
+  les sept exemples TURPE (`010-achat-energie/exemples/`), `grilles_turpe`. 006-pinch est verrouillé. `012-electrical` fait le
   2026-12-10 (Hofmann 2012 p. 119-120 ; Sumper & Baggini 2012 table 3.6 p. 36).
   `004-hydraulic/grille_plaque` rejouée le 2026-12-10 (lib `b1505e25`, VB7). Nœud de l'interface
   encore sans page : `TAValveOptim` (réglage des vannes TA), à traiter avec D1.

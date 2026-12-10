@@ -1642,3 +1642,10 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Constat 3.** `Compressor.calculate()` sans liaison ou sans `HP_bar`/`Tcond_degC` : erreur CoolProp illisible au lieu de `MissingInputError`.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-paquet-pypi-2026-12-10.md`.
 - **Statut.** constat 1 corrigé (lib `5e3b4f6d`, paquet `202612100002`), vérifié le 2026-12-10 sur le paquet téléchargé : interface chargée, 185 éléments ; avertissements retirés. Constat 3 ouvert (VB43).
+
+## 2026-12-10 — `TurpeCalculator` : puissances souscrites décroissantes acceptées
+
+- **Pages.** `010-achat-energie/exemples/*` (HTA et BT > 36 kVA).
+- **Constat.** Le TURPE impose P(i+1) ≥ P(i) (brochure Enedis au 01/08/2026, p. 10 et 15). 80 puis 60 kVA est accepté, part fixe trop basse, sans message.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-turpe-puissances-2026-12-10.md`.
+- **Statut.** ouvert, priorité moyenne. Après correction : reprendre le piège « Puissances croissantes ».

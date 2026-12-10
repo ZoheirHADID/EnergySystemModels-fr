@@ -163,6 +163,81 @@ La grille porte 0,0005 EUR/kWh — le taux réduit du « bouclier tarifaire »,
 plus en vigueur en 2025 : sans saisie, la facture reconstituée sous-estime
 l'accise de 31,54 EUR.
 
+Contrôle
+~~~~~~~~
+
+L'acheminement refait à la main, avec les coefficients relus dans le texte officiel :
+
+.. code-block:: python
+
+   # coefficients recopiés de la délibération, pas de la bibliothèque
+   b = [10.08]                                  # €/kVA/an
+   c = [7.50, 5.13, 1.60, 1.00]                 # c€/kWh
+   P = [12]
+   E = [570, 380, 0, 0]
+   gestion, comptage = 16.92, 22.44             # €/an
+
+   fixe_an = b[0] * P[0] + sum(b[i] * (P[i] - P[i - 1]) for i in range(1, len(P)))
+   a_la_main = {
+       "Gestion et comptage": (gestion + comptage) / 12,
+       "Soutirage fixe": fixe_an * 28 / 365,
+       "Soutirage variable": sum(ci * ei for ci, ei in zip(c, E)) / 100,
+   }
+   modele = {
+       "Gestion et comptage": calc.euro_CG + calc.euro_CC,
+       "Soutirage fixe": calc.euro_CS_fixe,
+       "Soutirage variable": calc.euro_CS_variable,
+   }
+   for ligne, euros in a_la_main.items():
+       print(f"{ligne} : {euros:.2f} à la main, {modele[ligne]:.2f} par la bibliothèque")
+   print(f"Acheminement : {sum(a_la_main.values()):.2f} à la main, {calc.euro_TURPE:.2f} par la bibliothèque")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Gestion et comptage : 3.28 à la main, 3.28 par la bibliothèque
+   Soutirage fixe : 9.28 à la main, 9.28 par la bibliothèque
+   Soutirage variable : 62.24 à la main, 62.24 par la bibliothèque
+   Acheminement : 74.80 à la main, 74.80 par la bibliothèque
+
+.. admonition:: Validation : délibération de la CRE, recalcul à la main
+   :class: validation
+
+   **Sources.** Coefficients au 1er février 2025 : `délibération CRE n° 2025-08 <https://www.cre.fr/fileadmin/Documents/Deliberations/2025/250115__2025-08_Evolution_TURPE_6_HTA-BT.pdf>`__, p. 6, 9 et 14. Formule : `brochure Enedis au 01/08/2026 <https://www.enedis.fr/media/4717/download>`__, p. 18.
+
+   **Montage.** Mêmes puissances et mêmes kWh que l'exemple. Gestion et comptage au douzième, soutirage fixe sur
+   28 jours : c'est la règle par défaut de la bibliothèque.
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 43 19 19 19
+
+      * - Ligne (EUR HTVA)
+        - À la main
+        - Bibliothèque
+        - Écart
+      * - Gestion et comptage
+        - 3,28
+        - 3,28
+        - nul
+      * - Soutirage fixe
+        - 9,28
+        - 9,28
+        - nul
+      * - Soutirage variable
+        - 62,24
+        - 62,24
+        - nul
+      * - Acheminement
+        - 74,80
+        - 74,80
+        - nul
+
+   **Conclusion.** La grille et la formule d'acheminement sont justes, au centime près. Le découpage au jour ou au
+   mois dépend du fournisseur : voir :doc:`exemple_bt_p36_cu_facture_reelle`, comparée à une vraie facture. Les prix
+   de fourniture et l'accise sont des données saisies ; le taux de la CTA n'est pas contrôlé ici.
+
 Pièges
 ~~~~~~
 
@@ -175,11 +250,9 @@ Pièges
 2. **Accise.** Sans ``c_euro_kwh_CSPE_TICFE``, le taux porté par la grille
    s'applique et ``AcciseNonVerifieeWarning`` le signale : ces taux de grille
    ne sont pas sourcés (0,0005 EUR/kWh ici). Saisissez celui de votre facture.
-3. **Période hors grille.** Une facture de 2026, ou à cheval sur deux grilles,
-   lève ``GrilleTURPEIntrouvableError`` : le message liste les grilles livrées
-   (ici du 2025-02-01 au 2025-07-31, le TURPE 7 étant entré en vigueur le
-   1er août 2025 sans grille BT < 36 kVA livrée) et, pour une facture à cheval,
-   la date où la découper.
+3. **Période sans grille.** Les grilles CU4 livrées vont d'août 2018 à juillet 2029, sauf d'août 2021 à
+   juillet 2022. Une facture dans ce trou, ou à cheval sur deux grilles, lève
+   ``GrilleTURPEIntrouvableError`` : le message liste les grilles et dit où découper la facture.
 4. **Gestion et comptage au douzième.** Pour une facture de 28 à 31 jours, les
    lignes CG et CC valent le douzième de l'annuel, et le total TURPE est la
    somme des lignes (depuis le 28/09/2026 ; il reproratisait CG et CC au jour).

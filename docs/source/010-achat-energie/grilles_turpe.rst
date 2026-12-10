@@ -127,6 +127,85 @@ Sortie réelle :
    TURPE 7 2025-08-01 HP 0.0494 HC 0.035 EUR/kWh ; b 13.49 EUR/kVA/an
    TURPE 7 2026-08-01 HP 0.0509 HC 0.0361 EUR/kWh ; b 13.9 EUR/kVA/an
 
+Contrôle : la grille en vigueur contre la brochure Enedis
+---------------------------------------------------------
+
+.. code-block:: python
+
+   # Grilles au 01/08/2026 recopiées de la brochure Enedis (p. 10, 15, 16 et 19), contrat unique
+   import json
+   from pathlib import Path
+   import Facture
+
+   enedis = {   # version : (b en €/kW/an ou €/kVA/an, c en c€/kWh)
+       ("HTA", "CU_pf"): ([14.85, 14.85, 14.85, 12.93, 11.56], [5.91, 4.36, 2.05, 1.04, 0.71]),
+       ("HTA", "CU_pm"): ([14.85, 14.85, 14.85, 12.93, 11.56], [7.22, 4.17, 2.05, 1.04, 0.71]),
+       ("HTA", "LU_pf"): ([36.40, 33.28, 21.01, 14.77, 11.91], [2.73, 2.16, 1.51, 0.95, 0.70]),
+       ("HTA", "LU_pm"): ([39.43, 35.34, 21.01, 14.77, 11.91], [3.25, 1.93, 1.51, 0.95, 0.70]),
+       ("BT > 36 kVA", "CU"): ([18.15, 16.45, 15.00, 12.34], [7.12, 4.34, 2.19, 1.57]),
+       ("BT > 36 kVA", "LU"): ([31.08, 21.82, 17.15, 12.75], [5.86, 3.58, 2.07, 1.54]),
+       ("BT < 36 kVA", "CU4"): ([10.42] * 4, [7.72, 4.09, 1.71, 1.20]),
+       ("BT < 36 kVA", "MU4"): ([12.49] * 4, [7.21, 3.84, 1.66, 1.14]),
+       ("BT < 36 kVA", "LU"): ([95.96] * 4, [1.29] * 4),
+       ("BT < 36 kVA", "CU"): ([11.41] * 4, [4.99] * 4),
+       ("BT < 36 kVA", "MUDT"): ([13.90] * 4, [5.09, 3.61, 5.09, 3.61]),
+   }
+   fichier = Path(Facture.__file__).parent / "coefficients_elec.json"
+   livrees = {(g["domaine_tension"], g["version_utilisation"]): g
+              for g in json.loads(fichier.read_text(encoding="utf-8"))["coefficients"]
+              if g["start_date"] == "2026-08-01" and g.get("cadre_contractuel") == "contrat unique"}
+   compares = ecarts = 0
+   for version, (b, c) in enedis.items():
+       g = livrees[version]
+       for officiel, livre in zip(b + c, g["b"] + [100 * x for x in g["c"]]):
+           compares += 1
+           ecarts += abs(officiel - livre) > 1e-6
+   print("Versions :", len(enedis), "sur", len(livrees), "livrées")
+   print("Coefficients comparés :", compares)
+   print("Coefficients différents :", ecarts)
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Versions : 11 sur 11 livrées
+   Coefficients comparés : 96
+   Coefficients différents : 0
+
+.. admonition:: Validation : brochure Enedis et délibérations de la CRE
+   :class: validation
+
+   **Sources.** `Brochure Enedis, TURPE 7 au 01/08/2026 <https://www.enedis.fr/media/4717/download>`__, p. 9 à 19.
+   CRE, `délibération n° 2025-08 <https://www.cre.fr/fileadmin/Documents/Deliberations/2025/250115__2025-08_Evolution_TURPE_6_HTA-BT.pdf>`__,
+   p. 6 à 16, et `n° 2024-122 <https://cre.fr/fileadmin/Documents/Deliberations/2024/240626_2024-122_Evolution_TURPE_6_HTA-BT_1er_aout_2024.pdf>`__,
+   p. 21, 23, 26 et 27.
+
+   **Montage.** Coefficients recopiés à la main depuis les documents, puis comparés au fichier de la bibliothèque.
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 40 20 20 20
+
+      * - Grandeur
+        - Attendu
+        - Fichier
+        - Écart
+      * - Coefficients comparés
+        - 96
+        - 96
+        - nul
+      * - Coefficients différents
+        - 0
+        - 0
+        - nul
+
+   **Ce que disent les chiffres.** Les onze versions en vigueur sont exactes. Les grilles de février 2025 (HTA, CU4)
+   et de novembre 2024 (BT > 36 kVA, CU) sont refaites à la main dans les exemples :
+   :doc:`exemples/exemple_hta_lu_pm`, :doc:`exemples/exemple_bt_p36_cu`, :doc:`exemples/exemple_bt_m36_cu4`.
+
+   **Conclusion.** Les prix actuels sont sûrs. Les grilles d'avant novembre 2024 ne sont pas relues ici : pour une
+   vieille facture, ouvrez la source citée sous le tableau.
+
 **Pièges.** Une grille couvre une période **entière** de facture, sinon ``GrilleTURPEIntrouvableError`` (sauf en BT > 36 kVA, découpée entre grilles) ; le cadre ``CARD`` ne change que la composante de gestion ; une grille retirée (fin de page) n'est plus jamais appliquée.
 
 Domaine HTA

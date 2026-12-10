@@ -163,6 +163,15 @@ Lecture des montants :
 
 Ce cas est verrouillé par ``test/Facture/France/test_turpe_factures_energem_bt36.py``.
 
+.. admonition:: Validation : facture réelle d'un fournisseur
+   :class: validation
+
+   **Source.** Une facture réelle de 32 jours, rendue anonyme. **Montage.** L'exemple de cette page, avec les prix
+   et l'accise lus sur la facture. **Attendu, calcul et écart** : tableau ci-dessus, dix lignes, aucun écart.
+
+   **Conclusion.** Fourniture, acheminement, CTA, accise et TVA sont justes au centime pour un site BT > 36 kVA en
+   CU facturé au mois. Une seule facture ne contrôle ni les autres versions, ni les dépassements.
+
 Pièges
 ~~~~~~
 

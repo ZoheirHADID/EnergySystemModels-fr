@@ -51,19 +51,19 @@ Sortie réelle :
 
                          Ligne                    Formule Entrée(s) Coefficient  Résultat Annuel
                     Fourniture                                                    2081.00
-          Acheminement (TURPE)                                                     934.31
-        Taxes et contributions                                                     334.49
-                  = Total HTVA Fourniture + TURPE + Taxes                         3349.80
-                       TVA 20%           Total_HTVA x 20%                          669.96
-                   = Total TTC                 HTVA + TVA                         4019.76
-           Coût HTVA (EUR/MWh)           Total_HTVA / MWh 14.70 MWh                227.88
+          Acheminement (TURPE)                                                     934.71
+        Taxes et contributions                                                     334.57
+                  = Total HTVA Fourniture + TURPE + Taxes                         3350.28
+                       TVA 20%           Total_HTVA x 20%                          670.06
+                   = Total TTC                 HTVA + TVA                         4020.34
+           Coût HTVA (EUR/MWh)           Total_HTVA / MWh 14.70 MWh                227.91
      Coût fourniture (EUR/MWh)           Fourniture / MWh                          141.56
-   Coût distribution (EUR/MWh)                TURPE / MWh                           63.56
-          Coût taxes (EUR/MWh)                Taxes / MWh                           22.75
+   Coût distribution (EUR/MWh)                TURPE / MWh                           63.59
+          Coût taxes (EUR/MWh)                Taxes / MWh                           22.76
 
-Les trois sections se somment au total HTVA : 2 081,00 + 934,31 + 334,49 =
-3 349,80 EUR. L'accise (14 700 kWh × 0,0205 = 301,35 EUR) fait l'essentiel des
-taxes ; la CTA en ajoute 33,14.
+Les trois sections se somment au total HTVA : 2 081,00 + 934,71 + 334,57 =
+3 350,28 EUR. L'accise (14 700 kWh × 0,0205 = 301,35 EUR) fait l'essentiel des
+taxes ; la CTA en ajoute 33,22.
 
 Figures produites par l'exemple
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -137,30 +137,104 @@ Sortie réelle :
 
 .. code-block:: text
 
-   CU: CS fixe annuel  1315.20 EUR/an  CS variable  783.21  TURPE du mois  934.31 EUR
-   LU: CS fixe annuel  2148.00 EUR/an  CS variable  663.56  TURPE du mois  885.39 EUR
+   CU: CS fixe annuel  1315.20 EUR/an  CS variable  783.21  TURPE du mois  934.71 EUR
+   LU: CS fixe annuel  2148.00 EUR/an  CS variable  663.56  TURPE du mois  885.79 EUR
 
 En janvier, LU coûte 48,92 EUR de moins : la part énergie baisse de 119,65 EUR,
 la part fixe monte de 832,80 EUR/an (70,73 EUR sur 31 jours). Le choix se fait
 **sur douze mois de relevés**, pas sur un seul : relancez la comparaison avec
 vos consommations d'été, où la part énergie pèse moins.
 
+Contrôle
+~~~~~~~~
+
+L'acheminement refait à la main, avec les coefficients relus dans le texte officiel :
+
+.. code-block:: python
+
+   # coefficients recopiés de la délibération, pas de la bibliothèque
+   b = [16.44, 13.70, 13.28, 12.92]             # €/kVA/an
+   c = [5.91, 4.53, 2.43, 1.68]                 # c€/kWh
+   P = [80] * 4
+   E = [8500, 6200, 0, 0]
+   gestion, comptage = 209.40, 268.20           # €/an
+
+   fixe_an = b[0] * P[0] + sum(b[i] * (P[i] - P[i - 1]) for i in range(1, len(P)))
+   a_la_main = {
+       "Gestion et comptage": (gestion + comptage) / 12,
+       "Soutirage fixe": fixe_an * 31 / 365,
+       "Soutirage variable": sum(ci * ei for ci, ei in zip(c, E)) / 100,
+   }
+   modele = {
+       "Gestion et comptage": calc.euro_CG + calc.euro_CC,
+       "Soutirage fixe": calc.euro_CS_fixe,
+       "Soutirage variable": calc.euro_CS_variable,
+   }
+   for ligne, euros in a_la_main.items():
+       print(f"{ligne} : {euros:.2f} à la main, {modele[ligne]:.2f} par la bibliothèque")
+   print(f"Acheminement : {sum(a_la_main.values()):.2f} à la main, {calc.euro_TURPE:.2f} par la bibliothèque")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Gestion et comptage : 39.80 à la main, 39.80 par la bibliothèque
+   Soutirage fixe : 111.70 à la main, 111.70 par la bibliothèque
+   Soutirage variable : 783.21 à la main, 783.21 par la bibliothèque
+   Acheminement : 934.71 à la main, 934.71 par la bibliothèque
+
+.. admonition:: Validation : délibération de la CRE, recalcul à la main
+   :class: validation
+
+   **Sources.** Coefficients au 1er novembre 2024 : `délibération CRE n° 2024-122 <https://cre.fr/fileadmin/Documents/Deliberations/2024/240626_2024-122_Evolution_TURPE_6_HTA-BT_1er_aout_2024.pdf>`__, p. 21, 23 et 26. Formule : `brochure Enedis au 01/08/2026 <https://www.enedis.fr/media/4717/download>`__, p. 15.
+
+   **Montage.** Mêmes puissances et mêmes kWh que l'exemple. Gestion et comptage au douzième, soutirage fixe sur
+   31 jours : c'est la règle par défaut de la bibliothèque.
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 43 19 19 19
+
+      * - Ligne (EUR HTVA)
+        - À la main
+        - Bibliothèque
+        - Écart
+      * - Gestion et comptage
+        - 39,80
+        - 39,80
+        - nul
+      * - Soutirage fixe
+        - 111,70
+        - 111,70
+        - nul
+      * - Soutirage variable
+        - 783,21
+        - 783,21
+        - nul
+      * - Acheminement
+        - 934,71
+        - 934,71
+        - nul
+
+   **Conclusion.** La grille et la formule d'acheminement sont justes, au centime près. Le découpage au jour ou au
+   mois dépend du fournisseur : voir :doc:`exemple_bt_p36_cu_facture_reelle`, comparée à une vraie facture. Les prix
+   de fourniture et l'accise sont des données saisies ; le taux de la CTA n'est pas contrôlé ici.
+
 Pièges
 ~~~~~~
 
-1. **Puissances croissantes.** Le calcul applique ``b1 × (PS_HCH − PS_HPH)`` :
-   une puissance souscrite plus faible sur un poste suivant donne une part fixe
-   négative, sans avertissement.
+1. **Puissances croissantes.** Le TURPE impose une puissance au moins égale à celle du poste précédent
+   (HPH ≤ HCH ≤ HPB ≤ HCB). La bibliothèque ne le vérifie pas : avec 80 puis 60 kVA, elle rend une part fixe trop
+   basse, sans message.
 2. **Accise.** Sans ``c_euro_kwh_CSPE_TICFE``, le taux porté par la grille
    s'applique (0,0005 EUR/kWh ici) et ``AcciseNonVerifieeWarning`` le signale :
    ces taux de grille ne sont pas sourcés. Saisissez celui de votre facture —
    ici 0,02050 EUR/kWh, tarif des catégories « PME » et « haute puissance » en
    janvier 2025 (impots.gouv.fr ; 0,02623 pour les PME à partir du
    1er février 2025).
-3. **Période hors grille.** Une facture à cheval sur deux grilles (par exemple
-   du 15 janvier au 14 février 2025) n'est couverte par aucune et lève
-   ``GrilleTURPEIntrouvableError``, dont le message indique la date où la
-   découper (ici au 31 janvier). La bibliothèque ne proratise pas entre grilles.
+3. **Facture à cheval sur deux grilles.** En BT > 36 kVA, la bibliothèque la découpe seule (par exemple du
+   15 janvier au 14 février 2025) et répartit les kWh au prorata des jours. Avec les index relevés au changement
+   de grille, faites plutôt deux factures. En HTA et en BT ≤ 36 kVA, elle lève ``GrilleTURPEIntrouvableError``.
 4. **Gestion et comptage au douzième.** Pour une facture de 28 à 31 jours, CG
    et CC valent le douzième de l'annuel et le total TURPE est la somme des
    lignes de ``calc.df_acheminement`` (depuis le 28/09/2026).

@@ -142,18 +142,93 @@ La baisse ne vaut que si aucun dépassement n'apparaît ensuite : renseignez les
 ``depassement_PS_<poste>`` mesurés pour chiffrer la pénalité CMDPS avant de
 décider.
 
+Contrôle
+~~~~~~~~
+
+L'acheminement refait à la main, avec les coefficients relus dans le texte officiel :
+
+.. code-block:: python
+
+   # coefficients recopiés de la délibération, pas de la bibliothèque
+   b = [14.13] * 5                              # €/kW/an
+   c = [8.05, 4.66, 2.83, 0.82, 0.54]           # c€/kWh
+   P = [300] * 5
+   E = [15000, 40000, 30000, 35000, 25000]
+   gestion, comptage = 440.76, 383.76           # €/an
+
+   fixe_an = b[0] * P[0] + sum(b[i] * (P[i] - P[i - 1]) for i in range(1, len(P)))
+   a_la_main = {
+       "Gestion et comptage": (gestion + comptage) / 12,
+       "Soutirage fixe": fixe_an * 31 / 365,
+       "Soutirage variable": sum(ci * ei for ci, ei in zip(c, E)) / 100,
+   }
+   modele = {
+       "Gestion et comptage": calc.euro_CG + calc.euro_CC,
+       "Soutirage fixe": calc.euro_CS_fixe,
+       "Soutirage variable": calc.euro_CS_variable,
+   }
+   for ligne, euros in a_la_main.items():
+       print(f"{ligne} : {euros:.2f} à la main, {modele[ligne]:.2f} par la bibliothèque")
+   print(f"Acheminement : {sum(a_la_main.values()):.2f} à la main, {calc.euro_TURPE:.2f} par la bibliothèque")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Gestion et comptage : 68.71 à la main, 68.71 par la bibliothèque
+   Soutirage fixe : 360.02 à la main, 360.02 par la bibliothèque
+   Soutirage variable : 4342.50 à la main, 4342.50 par la bibliothèque
+   Acheminement : 4771.23 à la main, 4771.23 par la bibliothèque
+
+.. admonition:: Validation : délibération de la CRE, recalcul à la main
+   :class: validation
+
+   **Sources.** Coefficients au 1er février 2025 : `délibération CRE n° 2025-08 <https://www.cre.fr/fileadmin/Documents/Deliberations/2025/250115__2025-08_Evolution_TURPE_6_HTA-BT.pdf>`__, p. 6, 9 et 11. Formule : `brochure Enedis au 01/08/2026 <https://www.enedis.fr/media/4717/download>`__, p. 10.
+
+   **Montage.** Mêmes puissances et mêmes kWh que l'exemple. Gestion et comptage au douzième, soutirage fixe sur
+   31 jours : c'est la règle par défaut de la bibliothèque.
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 43 19 19 19
+
+      * - Ligne (EUR HTVA)
+        - À la main
+        - Bibliothèque
+        - Écart
+      * - Gestion et comptage
+        - 68,71
+        - 68,71
+        - nul
+      * - Soutirage fixe
+        - 360,02
+        - 360,02
+        - nul
+      * - Soutirage variable
+        - 4 342,50
+        - 4 342,50
+        - nul
+      * - Acheminement
+        - 4 771,23
+        - 4 771,23
+        - nul
+
+   **Conclusion.** La grille et la formule d'acheminement sont justes, au centime près. Le découpage au jour ou au
+   mois dépend du fournisseur : voir :doc:`exemple_bt_p36_cu_facture_reelle`, comparée à une vraie facture. Les prix
+   de fourniture et l'accise sont des données saisies ; le taux de la CTA n'est pas contrôlé ici.
+
 Pièges
 ~~~~~~
 
-1. **Grille limitée au 31 juillet 2025.** Le TURPE 7 HTA-BT est entré en
-   vigueur le 1er août 2025 (délibération CRE n° 2025-78) et aucune grille
-   TURPE 7 CU_pm n'est livrée : une facture postérieure lève
-   ``GrilleTURPEIntrouvableError``, qui liste les grilles disponibles. La
-   grille TURPE 6 courait jusqu'au 31 décembre 2025 avant le 28/09/2026.
+1. **Facture à cheval sur deux grilles.** En HTA, elle lève ``GrilleTURPEIntrouvableError`` : découpez-la à la
+   date indiquée par le message. Les grilles CU_pm vont jusqu'en juillet 2029, TURPE 7 compris
+   (:doc:`../grilles_turpe`).
 2. **Accise.** Saisissez le taux de votre facture (ici 0,02250 EUR/kWh, tarif
    « haute puissance » au 1er février 2025, impots.gouv.fr). Sans
    ``c_euro_kwh_CSPE_TICFE``, le taux de la grille (0,0005 EUR/kWh) s'applique
    et ``AcciseNonVerifieeWarning`` le signale.
+3. **Puissances croissantes.** Le TURPE impose Pointe ≤ HPH ≤ HCH ≤ HPB ≤ HCB. La bibliothèque ne le vérifie
+   pas : une puissance qui baisse d'un poste au suivant donne un montant faux, sans message.
 
 Voir aussi : :doc:`../contrat_electricite`, :doc:`exemple_hta_cu_pf`,
 :doc:`exemple_hta_lu_pm`.
