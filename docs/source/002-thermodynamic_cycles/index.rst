@@ -28,6 +28,7 @@ Cycles thermodynamiques
    refrigeration
    refrigerant_transcritique
    froid_absorption
+   absorption_froid_negatif
    ejecteur_tour_refroidissement
    combustion_moteurs
    hydrogene_piles

@@ -1605,3 +1605,12 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Constat.** Mur isolé, 4 m/s : 6 449 kWh/an sec, 6 597 avec une heure de pluie sur dix, 7 778 avec `pluie = 0.1` à chaque heure, pour la même durée. La température équivalente est pondérée par les conductances (1 000 W/m².K mouillé), pas par la durée.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-pluie-convection-2026-12-10.md`.
 - **Statut.** ouvert. Sans effet avec `depuis_epw`, qui donne 0 ou 1. Après correction : rejouer « Cas limites refusés ».
+
+## 2026-12-10 — Absorption à l'ammoniac : vapeur du générateur saturée au lieu de surchauffée
+
+- **Page.** `002-thermodynamic_cycles/absorption_froid_negatif`.
+- **Constat 1.** `Desorber` prend `pair.h_vap(T_gen)`, vapeur saturée à T_gen (62 bar à 100 °C), au lieu de la vapeur à T_gen et P_cond. NH3-LiNO3, 100/30/25/−5 °C : 1 237 contre 1 478 kJ/kg, COP 0,708 au lieu de 0,614. Sans effet sensible pour LiBr-H2O.
+- **Constat 2.** `Desorber` accepte un générateur trop froid : débit de vapeur négatif, sans erreur.
+- **Constat 3.** `get_pair("NH3-LiNO3")` rend le modèle de Raoult : 11,9 % de NH3 pour 53,5 % publiés. Cristallisation jamais contrôlée. LiBr-H2O accepte un évaporateur à −5 °C.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-absorption-ammoniac-2026-12-10.md`.
+- **Statut.** ouvert. Après correction : rejouer la page (premier piège, « Cas limites refusés »), `froid_absorption` et la page de scène Sun 1998.

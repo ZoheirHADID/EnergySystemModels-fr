@@ -2999,3 +2999,11 @@ expliqués dans la page.
 - **Contrôlé.** ASHRAE Fundamentals 2021 p. 18.48-18.49 relu : 66,0 °C retrouvé. BESTEST 620 et 920 rejoués : huit résultats dans les fourchettes (transcrites dans les tests, rapport non détenu). `MasseInterne` non couverte par ces cas.
 - **Défaut de la bibliothèque.** Aucun.
 - **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : `NH3LiNO3Pair` (liste F6 relue, trois sujets restants).
+
+## 2026-12-10 (nuit, 131) — Froid négatif par absorption : nouvelle page (F7)
+
+- **Unité.** `002-thermodynamic_cycles/absorption_froid_negatif.rst` (nouvelle) : `NH3LiNO3Pair`, option Infante Ferreira 1984 ; `froid_absorption` corrigée (l'option quantitative n'y figurait pas) ; `index`.
+- **Contenu.** 100 kW à −10 °C, température de source, source minimale LiNO3 contre eau, refus, cristallisation.
+- **Contrôlé.** Sun 1998, tables 4-5 p. 362-363 : titres à 0,06 point, circulation −0,5 %, COP 0,614 pour 0,6247 (deux erreurs publiées se compensent). Infante Ferreira 1984 p. 231 : optimums 98 et 126 °C pour 90 et 115.
+- **Défauts de la bibliothèque.** Vapeur saturée au générateur (COP +15 %), débit de vapeur négatif accepté, couple par défaut non quantitatif (BUGS_LIB, demande déposée).
+- **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : `TwoStreamPinchBalanceHEX`.

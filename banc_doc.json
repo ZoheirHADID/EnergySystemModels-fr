@@ -100,6 +100,19 @@
    "cran_max": 5,
    "recul": null
   },
+  "docs/source/002-thermodynamic_cycles/absorption_froid_negatif.rst": {
+   "blocs": 4,
+   "empreinte": "3509288b4f6911c1",
+   "mesure": "2026-12-10T07:16",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/002-thermodynamic_cycles/aerorefrigerant.rst": {
    "blocs": 6,
    "empreinte": "598304f0df721fdc",
@@ -440,7 +453,7 @@
   "docs/source/002-thermodynamic_cycles/froid_absorption.rst": {
    "blocs": 9,
    "empreinte": "1015d3e5dce82648",
-   "mesure": "2026-12-09T07:32",
+   "mesure": "2026-12-10T07:14",
    "figures": [
     "../images/schema_absorption.svg"
    ],

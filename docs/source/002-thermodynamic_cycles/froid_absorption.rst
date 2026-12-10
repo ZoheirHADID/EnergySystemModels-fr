@@ -296,8 +296,12 @@ Absorbeur et désorbeur acceptent n'importe quel fournisseur de couple. La fabri
 Couples disponibles : ``LiBr-H2O`` (réfrigérant = eau, absorbant LiBr non volatil),
 ``NH3-H2O`` (réfrigérant = ammoniac, rectifieur idéal supposé, enthalpies via
 :ref:`AmmoniaWater <froid_abs_ammoniawater>`) et ``NH3-LiNO3`` (modèle simplifié
-Raoult idéal, **non quantitatif** — le module le documente explicitement et renvoie
-aux corrélations d'Infante Ferreira 1984 / Sun 1998 pour du quantitatif).
+Raoult idéal, **non quantitatif**). Pour des valeurs utilisables avec le nitrate de
+lithium, demandez ``"NH3-LiNO3 (Infante Ferreira 1984)"`` :
+voir :doc:`absorption_froid_negatif`.
+
+Avec un couple à l'ammoniac, ``Desorber`` sous-estime la chaleur du générateur : il prend
+la vapeur saturée au lieu de la vapeur surchauffée. La même page chiffre l'écart.
 
 
 .. _froid_abs_chiller:
