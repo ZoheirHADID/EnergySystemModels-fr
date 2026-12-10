@@ -2029,9 +2029,9 @@
    "recul": null
   },
   "docs/source/013-simulation-temporelle/regulation_pid.rst": {
-   "blocs": 5,
-   "empreinte": "306581463f1cbb46",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 6,
+   "empreinte": "e86aaf714f2edeec",
+   "mesure": "2026-12-10T04:00",
    "figures": [
     "../images/schema_boucle_pid.svg",
     "../images/scene_regulation_debit_pid.svg",

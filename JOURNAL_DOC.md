@@ -2846,3 +2846,12 @@ expliqués dans la page.
 - **Corrigé.** Ancien encadré : Allievi, Joukowsky, Wylie & Streeter cités sans comparaison. Hausse de 5 m à l'amont : 3 m de pompe et 2 m d'onde, pas la pompe seule. Joukowsky n'est pas une borne haute stricte (305,7 m pour 301,7). Deux sorties actualisées. Fonction `conduite_gravitaire` ajoutée.
 - **Non contrôlé.** Frottement transitoire, réseaux avec pompe, cavitation. PDF de Frelin non retrouvé : valeurs de la transcription du test.
 - **Banc.** 5 → 5. **Build.** 0 warning. **Suivant.** F8 : `regulation_pid`.
+
+## 2026-12-10 (nuit, 113) — `regulation_pid` : trois procédés publiés par Skogestad, règle de réglage ajoutée (F8)
+
+- **Unité.** `013-simulation-temporelle/regulation_pid.rst`.
+- **Contrôlé.** Skogestad 2003, tableau 3 p. 298 (cas 1, 2, 5), relu sur image : 12 valeurs (IAE, TV) à 1,0 % près. Marge de gain publiée 3,14 encadrée (stable à ×3,0, instable à ×3,3). Le PID était classé « bloqué, aucun ouvrage détenu » : demande de reclassement à la loop lib.
+- **Ajouté.** Méthode de réglage (`reglage_pi`, éq. 29-30) et pas conseillé : un dixième du retard.
+- **Corrigé.** Ancien encadré : Åström & Hägglund et Ziegler-Nichols cités sans comparaison. PID adaptatif : mode `online` (défaut) oublié ; phrase « 8 fois trop nerveux au gain bas » fausse et inversée. Une sortie actualisée.
+- **Non contrôlé.** Action dérivée, butées, anti-emballement, scène de débit.
+- **Banc.** 5 → 5. **Build.** 0 warning. **Suivant.** F8 : `series_chronologiques`.

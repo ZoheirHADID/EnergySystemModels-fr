@@ -198,7 +198,7 @@ Sortie réelle :
 
 .. code-block:: text
 
-   t =    0 s  consigne 6.0  débit  5.146 m³/h  ouverture  56.0 %
+   t =    0 s  consigne 6.0  débit  5.148 m³/h  ouverture  56.0 %
    t =    5 s  consigne 6.0  débit  6.031 m³/h  ouverture  55.2 %
    t =   10 s  consigne 6.0  débit  5.980 m³/h  ouverture  55.8 %
    t =   15 s  consigne 6.0  débit  6.002 m³/h  ouverture  55.7 %
@@ -389,12 +389,146 @@ Voir aussi
   signaux ;
 - :doc:`../004-hydraulic/vanne_generique` — la vanne que le PID pilote.
 
-.. admonition:: Validation : l'exemple publié
+Régler Kp et Ki, et contrôle sur un article publié
+--------------------------------------------------
+
+Pour régler un PI, donnez un petit échelon à la commande, régulateur arrêté, et relevez trois
+valeurs :
+
+* le **gain** : variation finale de la mesure divisée par celle de la commande ;
+* le **retard** : temps avant que la mesure ne bouge ;
+* la **constante de temps** : temps, après le retard, pour faire 63 % de la variation.
+
+La fonction ``reglage_pi`` en déduit ``Kp`` et ``Ki`` (règle de Skogestad, 2003). Prenez un
+pas de régulateur d'au plus **un dixième du retard**.
+
+Le reste du bloc rejoue trois procédés publiés dans le même article. IAE est l'écart cumulé,
+TV le mouvement total de la commande ; les deux premières colonnes sont pour un échelon de
+consigne, les deux suivantes pour une perturbation.
+
+.. code-block:: python
+
+   import math
+
+   def reglage_pi(gain, constante, retard):
+       """Kp et Ki d'un PI (Skogestad 2003, éq. 29-30). Temps en s."""
+       Kp = 0.5 * constante / (gain * retard)
+       return Kp, Kp / min(constante, 8 * retard)
+
+   def boucle(procede, Kp, Ki, dt, consigne=0.0, charge=0.0, gain=1.0):
+       """Boucle fermée, retard de 1 s : écart cumulé, mouvement de la commande, mesures."""
+       pid = PIDController()
+       pid.Kp, pid.Ki, pid.dt, pid.setpoint = Kp, Ki, dt, consigne
+       pid.out_min, pid.out_max, pid.i_min, pid.i_max = -1e6, 1e6, -1e6, 1e6    # sans butée
+       file, y, avant, iae, tv, mesures = [0.0] * round(1 / dt), 0.0, 0.0, 0.0, 0.0, []
+       for _ in range(round(100 / dt)):
+           pid.measurement = y
+           u = pid.calculate()
+           iae, tv, avant = iae + abs(consigne - y) * dt, tv + abs(u - avant), u
+           file.append(gain * (u + charge))
+           e = file.pop(0)                                      # commande reçue 1 s plus tard
+           if procede == "retard pur":
+               y = e
+           elif procede == "intégrateur":
+               y += e * dt
+           else:                                                # premier ordre, constante 4 s
+               y = e + (y - e) * math.exp(-dt / 4)
+           mesures.append(y)
+       return iae, tv, mesures
+
+   # tableau 3 : réglage, puis IAE et TV publiés (consigne, charge)
+   CAS = {"retard pur": ((0.0, 0.5), (2.17, 1.08, 2.17, 1.08)),
+          "intégrateur": ((0.5, 0.5 / 8), (3.92, 1.22, 16.0, 1.55)),
+          "premier ordre": (reglage_pi(1.0, 4.0, 1.0), (2.17, 4.11, 2.0, 1.08))}
+   for nom, (gains, publie) in CAS.items():
+       calcul = (*boucle(nom, *gains, 0.02, consigne=1.0)[:2], *boucle(nom, *gains, 0.02, charge=1.0)[:2])
+       print(f"{nom:13s} publié " + " ".join(f"{x:5.2f}" for x in publie)
+             + "   modèle " + " ".join(f"{x:5.2f}" for x in calcul))
+
+   # effet du pas du régulateur, premier ordre
+   for dt in (0.02, 0.1, 0.5, 1.0):
+       y = boucle("premier ordre", *CAS["premier ordre"][0], dt, consigne=1.0)[2]
+       print(f"pas = retard x {dt:4.2f} : dépassement {100 * (max(y) - 1):4.1f} %")
+
+   # le gain du procédé augmente sans que le PI soit réglé de nouveau (marge publiée : 3,14)
+   for gain in (1.0, 2.0, 3.0, 3.3):
+       y = boucle("premier ordre", *CAS["premier ordre"][0], 0.02, consigne=1.0, gain=gain)[2]
+       fin = max(abs(v - 1) for v in y[-500:])
+       print(f"gain x {gain} : dépassement {100 * (max(y[:1000]) - 1):4.0f} %, "
+             f"{'stable' if fin < 0.5 else 'INSTABLE'}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   retard pur    publié  2.17  1.08  2.17  1.08   modèle  2.18  1.09  2.18  1.09
+   intégrateur   publié  3.92  1.22 16.00  1.55   modèle  3.94  1.22 16.00  1.56
+   premier ordre publié  2.17  4.11  2.00  1.08   modèle  2.18  4.15  2.00  1.09
+   pas = retard x 0.02 : dépassement  4.4 %
+   pas = retard x 0.10 : dépassement  5.8 %
+   pas = retard x 0.50 : dépassement 14.9 %
+   pas = retard x 1.00 : dépassement 32.1 %
+   gain x 1.0 : dépassement    4 %, stable
+   gain x 2.0 : dépassement   51 %, stable
+   gain x 3.0 : dépassement  102 %, stable
+   gain x 3.3 : dépassement  233 %, INSTABLE
+
+.. admonition:: Validation : Skogestad 2003, tableau 3 p. 298
    :class: validation
 
-   **Régulateur PID** : réponse à un échelon comparée à la réponse du modèle continu (temps de montée, dépassement, anti-emballement).
+   **Source** : S. Skogestad, « Simple analytic rules for model reduction and PID controller
+   tuning », *Journal of Process Control* 13 (2003) 291-309, tableau 3 p. 298 (cas 1, 2 et 5),
+   tableau 2 et éq. 29-30 p. 297, relus.
+   **Montage** : section ci-dessus (code exécuté), retard de 1 s, pas de 0,02 s, sans butée.
 
-   Source : **Åström & Hägglund, *PID Controllers: Theory, Design and Tuning*, 2e éd. (1995)** ; **Ziegler & Nichols (1942)** pour le réglage.
+   .. list-table::
+      :header-rows: 1
+      :widths: 46 18 18 18
+
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - Intégrateur, IAE, consigne
+        - 3,92
+        - 3,94
+        - +0,5 %
+      * - Intégrateur, TV, consigne
+        - 1,22
+        - 1,22
+        - +0,0 %
+      * - Intégrateur, IAE, perturbation
+        - 16,00
+        - 16,00
+        - +0,0 %
+      * - Intégrateur, TV, perturbation
+        - 1,55
+        - 1,56
+        - +0,6 %
+      * - Premier ordre, IAE, consigne
+        - 2,17
+        - 2,18
+        - +0,5 %
+      * - Premier ordre, TV, consigne
+        - 4,11
+        - 4,15
+        - +1,0 %
+      * - Premier ordre, IAE, perturbation
+        - 2,00
+        - 2,00
+        - +0,0 %
+      * - Premier ordre, TV, perturbation
+        - 1,08
+        - 1,09
+        - +0,9 %
+
+   **Ce que disent les chiffres.** Les douze valeurs sont retrouvées à 1,0 % près.
+   L'article suppose un régulateur continu ; le faible écart vient du pas de 0,02 s. Quand le
+   pas atteint la moitié du retard, le dépassement triple.
+
+   **Conclusion.** Actions proportionnelle et intégrale validées. L'action dérivée, les butées
+   et l'anti-emballement ne sont pas comparés à une référence publiée, ni la scène de
+   régulation de débit.
 
 .. _pid_adaptatif:
 
@@ -430,11 +564,14 @@ Les rapports :math:`T_i = K_p/K_i` et :math:`T_d = K_d/K_p` sont **inchangés**,
 le **gain de boucle** :math:`K_p K` reste celui du réglage d'origine. Le terme
 intégral est conservé au changement de gain : la sortie ne saute pas.
 
-**D'où vient le gain du procédé.** Deux voies :
+**D'où vient le gain du procédé.** Trois modes :
 
 * ``adaptation = 'signal'`` — le gain est **reçu** par un lien de signal, d'un
   équipement qui le calcule à partir de sa physique (par exemple
   ``Valve3Way.gain_T_per_opening``) ; c'est l'ordonnancement de gains par modèle ;
+* ``adaptation = 'online'`` (valeur par défaut) — le gain est **estimé** pendant la marche, à
+  partir des commandes et des mesures ; il faut donner ``K0``, ``time_constant_s`` et
+  ``dead_time_s`` ;
 * ``adaptation = 'off'`` — le comportement est **exactement** celui d'un PID à
   gains fixes (la classe hérite de ``PIDController``).
 
@@ -470,14 +607,14 @@ Sortie réelle :
 
 **Ce que ça apprend.** Le gain de procédé **divisé par deux** double les gains du
 régulateur ; **multiplié par quatre** les divise par quatre. Et le produit
-:math:`K_p \\times K` vaut **toujours 1,0** — c'est le gain de boucle du réglage
+:math:`K_p \times K` vaut **toujours 1,0** — c'est le gain de boucle du réglage
 d'origine, préservé. C'est exactement ce qu'on veut : le régulateur réagit
 **toujours pareil**, quel que soit le point de fonctionnement du procédé.
 
-**Le piège que ce modèle évite** : sans adaptation, sur ce procédé dont le gain
-varie d'un facteur 8 (0,5 à 4), un PI réglé au point nominal serait **8 fois trop
-nerveux** au gain bas et **8 fois trop mou** au gain haut. Aucun réglage fixe ne
-convient aux deux.
+**Le piège que ce modèle évite.** Sans adaptation, un PI réglé pour un gain de 1 a un gain de
+boucle quatre fois trop fort quand le gain passe à 4, et deux fois trop faible à 0,5. Avec la
+règle de réglage ci-dessus, la boucle devient instable dès que le gain est multiplié par
+3,14 (contrôle précédent).
 
 .. admonition:: Ce que cette section ne prétend pas
    :class: note
@@ -485,5 +622,5 @@ convient aux deux.
    La section montre la **loi de recalage** et sa conservation du gain de boucle.
    Elle ne montre pas une **boucle fermée** sur un procédé non linéaire réel — le
    chapitre :doc:`../002-thermodynamic_cycles/capteur_signaux` décrit
-   ``OnOffController`` pour l'autre famille de régulateurs, et la page précédente
-   le PID à gains fixes.
+   ``OnOffController`` pour l'autre famille de régulateurs, et le
+   début de cette page le PID à gains fixes.
