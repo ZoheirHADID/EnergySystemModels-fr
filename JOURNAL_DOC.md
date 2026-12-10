@@ -2865,3 +2865,12 @@ expliqués dans la page.
 - **Corrigé.** Ancien encadré sans comparaison ; erreur sur le rendement PCI/PCS (sous-estimation, pas surestimation) ; explication non vérifiée de la scène PV non convergée retirée.
 - **Non contrôlé.** Les trois scènes ; aucune source publiée (additions).
 - **Banc.** 5 → 5. **Build.** 0 warning. **Suivant.** F8 : `signaux_operations`.
+
+## 2026-12-10 (nuit, 115) — `signaux_operations` : virgule décimale perdue, pas de temps trop long (F8)
+
+- **Unité.** `013-simulation-temporelle/signaux_operations.rst`.
+- **Contrôlé.** Calcul à la main : moyenne du créneau, volume de la rampe, bilan de Add : aucun écart si le pas est assez court. Créneau +11 % à 1 800 s et +33 % à 3 600 s pour une période d'une heure.
+- **Défauts signalés.** Saisie « 7,5 » lue 0 (1 en simulation) sans message ; Substract et Mélangeur acceptent deux fluides différents.
+- **Corrigé.** La page disait que toutes les opérations refusent deux fluides différents : faux pour Substract. Ancien encadré sans comparaison remplacé.
+- **Non contrôlé.** Afficheurs et liaisons de signal ; aucune source publiée.
+- **Banc.** 5 → 5. **Build.** 0 warning. **Suivant.** F8 : `simulation_temporelle`.

@@ -1531,3 +1531,12 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Constat 3.** Somme par défaut pour `prix_EUR_MWh`, `debit_m3h`, `conso_kW`, `temp_drain_C`.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-timeseries-2026-12-10.md`.
 - **Statut.** ouvert. Après correction : reprendre `resample`, le tableau des réglages et la section « Pièges et contrôle ».
+
+## 2026-12-10 — PyqtSimulator : « 7,5 » devient 0 sans message
+
+- **Page.** `013-simulation-temporelle/signaux_operations`.
+- **Constat 1.** `CalcNode.num` ne lit pas la virgule décimale et rend 0 ; le nœud n'est pas en erreur. Vérifié sur Constante, Échelon et Source (température).
+- **Constat 2.** La simulation temporelle prend une autre valeur (1) pour la même saisie.
+- **Constat 3.** Substract et Mélangeur acceptent deux fluides différents.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-saisie-virgule-2026-12-10.md`.
+- **Statut.** ouvert. Après correction : reprendre les pièges et le contrôle de la page.

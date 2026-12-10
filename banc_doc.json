@@ -2061,9 +2061,9 @@
    "recul": null
   },
   "docs/source/013-simulation-temporelle/signaux_operations.rst": {
-   "blocs": 4,
-   "empreinte": "3ec5744d9e714962",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 5,
+   "empreinte": "73eb3687403e3502",
+   "mesure": "2026-12-10T04:18",
    "figures": [
     "../images/sim_signaux.png"
    ],

@@ -150,9 +150,11 @@ Sortie réelle :
 - **Add** de deux courants du même fluide fait le bilan du **Mélangeur** : débits
   sommés, pression minimale, enthalpie moyenne pondérée par les débits
   ((2 × 293 + 1,5 × 126) / 3,5 = 221,4 kJ/kg ici) ;
-- toute autre combinaison (courant + nombre, courant × courant, deux fluides
-  différents…) lève ``ValueError`` : dans l'IHM, le nœud passe en erreur avec ce
-  message.
+- **Add**, **Multiply** et **Divide** refusent les autres combinaisons (courant +
+  nombre, courant × courant, Add de deux fluides différents…) : le nœud passe en
+  erreur avec un message ;
+- **Substract** et le **Mélangeur** ne vérifient pas le fluide. De l'eau et de l'air
+  donnent un résultat étiqueté « water », sans message : contrôlez vous-même.
 
 L'afficheur
 -----------
@@ -385,12 +387,107 @@ Pièges
    additionner deux courants sommait leurs pressions et leurs enthalpies. Une
    scène construite avant cette date sur ce comportement change de résultat.
 
+- **Écrivez les décimales avec un point.** « 7,5 » est remplacé sans message : le
+  nœud Constante rend 0, la simulation temporelle prend 1. Un champ vide ou un texte
+  donnent la même chose. La plupart des nœuds lisent leurs champs par la même
+  fonction : relisez la valeur affichée après **Simuler**.
+- **Le pas de temps doit être bien plus court que le signal.** Avec une période d'une
+  heure et un pas d'une heure, un créneau reste toujours en haut et un sinus ne bouge
+  plus (contrôle ci-dessous). Prenez un pas qui divise la durée du niveau haut.
 - En simulation temporelle, la consigne d'un PID doit venir **directement**
   d'un générateur : un générateur passé par Add ou Multiply avant le PID est
   refusé (« la consigne doit venir d'un générateur de signal »).
 - La fréquence du Sinus est en Hz, pas en rad/s ni en heures.
 - Le rapport cyclique hors de 0 à 1 est ramené dans cet intervalle sans
   message.
+
+Contrôle
+--------
+
+.. code-block:: python
+
+   import numpy as np
+
+   # 1. moyenne sur 24 h d'un créneau 9 / 6 m³/h : un quart d'heure en haut par heure
+   attendu = 6.0 + 0.25 * (9.0 - 6.0)
+   print(f"créneau, moyenne attendue {attendu:.2f} m³/h")
+   for pas in (60, 300, 900, 1800, 3600):                                   # s
+       t = np.arange(0, 86400, pas)
+       creneau = np.mean([g.square(9.0, 6.0, 3600.0, 0.25, x) for x in t])
+       sinus = np.ptp([g.sine(1.5, 1 / 3600, 0.0, 7.5, x) for x in t])      # crête à crête, attendu 3
+       print(f"  pas {pas:4d} s : créneau {creneau:.2f} m³/h, sinus {sinus:.2f} crête à crête")
+
+   # 2. volume d'une rampe de 6 à 9 m³/h en une heure : (6 + 9) / 2 = 7,5 m³
+   t = np.arange(0, 3600, 1.0) + 0.5
+   print(f"rampe : {np.mean([g.ramp(6.0, 3.0 / 3600, x) for x in t]):.4f} m³ pour 7.5")
+
+   # 3. Add de deux courants : la puissance d'enthalpie est conservée
+   m = CalcNode_Add.evalOperation(noeud, depart, retour)
+   entree = (2.0 * 293.0 + 1.5 * 126.0)                                     # kW
+   print(f"Add : entrée {entree:.1f} kW, sortie {m[1] * m[3] / 1000:.1f} kW")
+
+   # 4. ce qui passe sans message
+   print("Constante « 7,5 » en simulation :", g.BY_OPCODE[830]({"value": "7,5"}, 0.0))
+   air = ["air", 1.0, 2.0e5, 400_000.0]
+   print("eau - air :", CalcNode_Sub.evalOperation(noeud, depart, air))
+   try:
+       CalcNode_Add.evalOperation(noeud, depart, air)
+   except ValueError as exc:
+       print("eau + air refusé :", exc)
+
+Sortie réelle :
+
+.. code-block:: text
+
+   créneau, moyenne attendue 6.75 m³/h
+     pas   60 s : créneau 6.75 m³/h, sinus 3.00 crête à crête
+     pas  300 s : créneau 6.75 m³/h, sinus 3.00 crête à crête
+     pas  900 s : créneau 6.75 m³/h, sinus 3.00 crête à crête
+     pas 1800 s : créneau 7.50 m³/h, sinus 0.00 crête à crête
+     pas 3600 s : créneau 9.00 m³/h, sinus 0.00 crête à crête
+   rampe : 7.5000 m³ pour 7.5
+   Add : entrée 775.0 kW, sortie 775.0 kW
+   Constante « 7,5 » en simulation : 1.0
+   eau - air : ['water', 1.0, 250000.0, -107000.0]
+   eau + air refusé : Add : impossible de réunir deux fluides différents ('water' et 'air').
+
+.. admonition:: Validation : formules comparées au calcul à la main
+   :class: validation
+
+   **Source** : aucun cas publié ; les formes de signal ont une valeur exacte.
+   **Montage** : section ci-dessus (code exécuté).
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 52 16 16 16
+
+      * - Grandeur
+        - Attendu
+        - Modèle
+        - Écart
+      * - Moyenne du créneau, pas de 60 à 900 s
+        - 6,75 m³/h
+        - 6,75 m³/h
+        - 0
+      * - Moyenne du créneau, pas de 1 800 s
+        - 6,75 m³/h
+        - 7,50 m³/h
+        - +11 %
+      * - Moyenne du créneau, pas de 3 600 s
+        - 6,75 m³/h
+        - 9,00 m³/h
+        - +33 %
+      * - Volume de la rampe sur une heure
+        - 7,5 m³
+        - 7,5 m³
+        - 0
+      * - Puissance d'enthalpie après Add
+        - 775 kW
+        - 775 kW
+        - 0
+
+   **Conclusion.** Les formules sont justes. Les écarts viennent du pas de temps, pas du
+   générateur. L'afficheur et les liaisons de signal ne sont pas contrôlés ici.
 
 Voir aussi
 ----------
@@ -399,10 +496,3 @@ Voir aussi
 - :doc:`simulation_temporelle` — quand les signaux sont évalués au temps
   simulé ;
 - :doc:`../002-thermodynamic_cycles/capteur_signaux` — liaisons de signal.
-
-.. admonition:: Validation : l'exemple publié
-   :class: validation
-
-   **Signaux d'opération (TAB, scénarios)** : profils appliqués aux équipements, vérifiés par conservation sur le pas.
-
-   Source : **Modèle de signal de la bibliothèque** ; profils de scénario.
