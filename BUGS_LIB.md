@@ -164,7 +164,7 @@ un composant (désurchauffeur ou condenseur) évalue `h(P, T)` exactement à
 
 ## `Facture.SONALGAZ_Elec` — poste hors tarif accepté en silence ; libellés BT
 
-- **Corrigé en partie le 28/09/2026** : un poste saisi dont le prix est nul dans le barème lève `ValueError` listant les postes du tarif ; montants BT libellés « DA/trimestre » et formules « fixe_DA_mois x 3 » ; tests `TestSonalgazElecPosteHorsTarif`. **Reste ouvert** : le point « à vérifier » — la redevance fixe T41 n'a pas été confrontée au barème Sonalgaz (aucune source ouverte consultée).
+- **Corrigé en partie le 28/09/2026** : un poste saisi dont le prix est nul dans le barème lève `ValueError` listant les postes du tarif ; montants BT libellés « DA/trimestre » et formules « fixe_DA_mois x 3 » ; tests `TestSonalgazElecPosteHorsTarif`. **Point « à vérifier » levé le 2026-12-10** : la redevance fixe T41 de 38 673,35 DA/mois est bien celle de la fiche CREG HTA-MP, p. 5 (décision D/22-15/CD).
 - **Constat** : `kWh_jour` saisi en tarif 41 est facturé à 0 mais compte dans le seuil
   réactif (50 % de l'actif). En BT (codes 51 à 53), les montants sont trimestriels
   (×3) mais `df` les libelle « DA/mois ».
@@ -1443,4 +1443,14 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Grilles ATRD.** 07/2025 : TP = grille de 2024, T4 > 500 à 143,94 au lieu de 144,00. 07/2023 : T1, T2 et TP saisis hors Rf. 07/2022 : aucune option exacte ; une seule grille couvre 07/2019 à 06/2023 alors que la CRE l'a fait évoluer chaque année. 07/2026 absente (2026-96 p. 19).
 - **Stockage.** 04/2020 et 04/2021 à 0 (publié 78,63 et 185,11), 04/2022 à 139,07 (publié 261,08), 04/2026 absent (398,08) : 2026-63 p. 6.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-grilles-gaz-2026-12-10.md`.
+- **Statut.** ouvert.
+
+## 2026-12-10 — `Facture.SONALGAZ_Elec` : une taxe sur les produits énergétiques nulle est remplacée par 3 cDA/kWh
+
+- **Page.** `010-achat-energie/guide_audit_facture`, section 10.3.7 et piège 9.
+- **Constat.** `_calculate_taxe_produits_energetiques` remplace tout taux ≤ 0 par le défaut HTA. `EnergyBill.energy_products_tax_cDA_kWh = 0` est donc ignoré, alors que sa docstring réserve le défaut à `None`.
+- **Mesuré.** Facture tarif 42 de février 2025 (test `test_sonalgaz_elec_pdf_250326094756_0001.py`), qui ne porte pas cette taxe : total 71 679,47 DA au lieu de 71 287,00 (+392,47). Exact avec `1e-9`.
+- **Attendu.** `None` = défaut, 0 = pas de taxe ; défaut de `input_Facture` à `None` pour ne pas changer les factures existantes.
+- **Non tranché.** TVA à 19 % sur tous les codes : vérifiée en HTA et haute pression, aucune source relue pour les ménages (codes 5x et 23).
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-sonalgaz-taxe-nulle-2026-12-10.md`.
 - **Statut.** ouvert.

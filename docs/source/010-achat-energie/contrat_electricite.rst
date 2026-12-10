@@ -1359,5 +1359,7 @@ Exemples par option tarifaire
         - 0
 
    **Conclusion.** Chaque montant imprimé est reproduit au centime (détail :
-   :doc:`exemples/exemple_bt_p36_cu_facture_reelle`). Les domaines HTA et
-   BT < 36 kVA ne sont pas encore confrontés à une facture réelle.
+   :doc:`exemples/exemple_bt_p36_cu_facture_reelle`). En HTA longue utilisation,
+   l'acheminement d'une facture d'avril 2023 est aussi retrouvé au centime
+   (:doc:`guide_audit_facture`, section 10.3.7). Le BT < 36 kVA n'est pas encore
+   confronté à une facture réelle.

@@ -2748,3 +2748,12 @@ expliqués dans la page.
 - **Erreurs anciennes corrigées dans les relevés de scènes.** Pompe : `q` était publié en m³/h, c'est la puissance à l'arbre en kW (5 pages). STAP : circuit non régulé à 83 % du débit de la pompe, pas 89 %. Vannes 2 voies : l'écart de débit vient de l'ouverture, pas de la perte de charge. Pompes : débit d'une pompe seule calculé (23,0 m³/h sur le réseau du montage parallèle, 12,0 sur celui du montage série) au lieu d'un 16,5 sans source. Titres `###` (Markdown) remplacés par de vrais titres, morceaux de listes coupés remis en place.
 - **Banc.** `vanne_generique` 5 → 2 → 5 ; les autres sans recul. **Build.** 0 warning. État par classe : 0 verdict changé, lignes VB6 conservées.
 - **Suivant.** F8 : `guide_audit_facture`, puis `appoint_electrique_spot`.
+
+## 2026-12-10 (nuit, 102) — audit de facture : quatre factures réelles et les grilles de la CREG (F8)
+
+- **Unité.** `010-achat-energie/guide_audit_facture.rst` (`Facture.EnergyBill`, `SONALGAZ_Elec`, `SONALGAZ_gaz`).
+- **Fait.** `EnergyBill` était décrit sans code : section 10.3.7 exécutée, quatre factures réelles anonymes retrouvées au centime (HTA LU avril 2023, gaz T4 octobre 2025, Sonalgaz 42 février 2025, Sonalgaz gaz 11 mars 2025), coût marginal du gaz, dépassements, deux refus. Section 10.3.8 : 12 codes électricité et 4 codes gaz Sonalgaz identiques aux fiches de la CREG (décision D/22-15/CD), rangées en 300.51 ; la redevance fixe du tarif 41, en doute depuis septembre, est confirmée. Sortie tronquée de `df_utils` complétée. `contrat_electricite` : la HTA n'est plus « non confrontée ».
+- **Défaut trouvé.** Taxe sur les produits énergétiques saisie à 0 : remplacée par 3 cDA/kWh en HTA (+392,47 DA). BUGS_LIB, demande `sprint/demande-loop-doc-fr-sonalgaz-taxe-nulle-2026-12-10.md`.
+- **Non contrôlé.** Codes 31, 32 et 21T : certificat du site de la CREG expiré, fiche haute tension non servie par l'archive. TVA des ménages algériens : aucune source relue.
+- **Banc.** 5 → 5. **Build.** 0 warning. État par classe : `EnergyBill` ❌ → ✅.
+- **Suivant.** F8 : `appoint_electrique_spot`, puis `011-cee`.

@@ -547,6 +547,10 @@ Sortie réelle :
    ['Composante', 'Relevé (facture)', 'Calculé (Python)', 'Écart']
    150,000 kWh | 0.008273 | 1234.57
    OK | +50.00 (+5.00%)
+        Ligne    Formule Entrée(s)  Coefficient  Résultat Annuel
+   Abonnement    12 x 35                           420.00
+      Énergie kWh x prix 8,500 kWh 0.15 EUR/kWh  1,275.00
+
 
 10.3.6. Récupérer tous les tableaux en une fois
 -------------------------------------------------
@@ -636,9 +640,12 @@ Sortie réelle (une ligne « dépassement réactif » par tarif simulé, résum�
 
 Sur ce profil, le tarif 43 (jour / nuit) coûterait 37 493 DA de moins par mois
 que le 41. L'essentiel de l'écart vient de la redevance fixe du tarif 41
-(38 673,35 DA/mois dans la grille livrée, contre 515,65 DA/mois pour les
-tarifs 42 à 44) : vérifiez cette valeur sur votre propre facture avant de
-conclure.
+(38 673,35 DA/mois, contre 515,65 DA/mois pour les tarifs 42 à 44, valeurs
+publiées par la CREG). Le tarif 41 ne devient intéressant que pour une grosse
+consommation de nuit et d'heures pleines.
+
+Les postes suivent l'horaire de la CREG : pointe de 17 h à 21 h, nuit de 22 h 30 à
+6 h, heures pleines le reste du temps.
 
 Pièges
 ------
@@ -663,7 +670,9 @@ Pièges
 
 3. **Gaz : grilles jusqu'en 2026.** Les coefficients ATRT s'arrêtent au
    31 mars 2026 et les coefficients ATRD au 30 juin 2026 : une facture
-   ultérieure lève ``ValueError: Aucun coefficient ATRT trouve``.
+   ultérieure lève ``ValueError: Aucun coefficient ATRT trouve``. Certaines grilles
+   livrées sont fausses (TP, T4 au-delà de 500 MWh/j, périodes d'avant juillet
+   2024) : voir la section 4.5 de :doc:`contrat_gaz`.
 
 4. **Option TP.** ``type_tarif_acheminement="TP"`` exige
    ``input_Contrat(distance=...)`` en km : abonnement, souscription de
@@ -688,52 +697,238 @@ Pièges
    les autres (elle l'était cent fois trop cher avant le 28/09/2026), et la
    dernière tranche du 23NM (au-delà de 2 500 thermies/mois) est facturée.
 
+9. **Sonalgaz HTA : une taxe nulle est ignorée.** Saisir 0 pour la taxe sur les
+   produits énergétiques applique quand même 3 cDA/kWh. Sur la facture de février
+   2025 de la section suivante, le total est alors trop haut de 392,47 DA. Si la
+   taxe ne figure pas sur votre facture, saisissez ``1e-9``.
+
+10. **Sonalgaz : TVA à 19 % partout.** Ce taux est vérifié sur des factures HTA et
+    haute pression. Il ne l'est pas pour les ménages (codes 5x et 23) : comparez la
+    ligne TVA de la facture.
+
+10.3.7. Contrôler une facture complète avec EnergyBill
+--------------------------------------------------------
+
+``Facture.EnergyBill`` donne les **mêmes noms de postes** à toutes les factures :
+``fixed_charge``, ``capacity_charge``, ``peak_demand_charge``, ``energy_charge``,
+``reactive_charge``, ``total_excl_vat``, ``vat``, ``total_bill``. Il délègue le calcul
+aux modules précédents. C'est le nœud 982 de l'interface.
+
+Le bloc recalcule quatre factures réelles et affiche, pour chaque poste, le montant
+imprimé, le montant calculé et l'écart :
+
+.. code-block:: python
+
+   from Facture.EnergyBill import Object as Facture
+
+   def facture(**entrees):
+       f = Facture()
+       for nom, valeur in entrees.items():
+           if not hasattr(f, nom):
+               raise AttributeError(f"entrée inconnue : {nom}")
+           setattr(f, nom, valeur)
+       f.calculate()
+       return f
+
+   # 1) Électricité HTA LU_pf, avril 2023 (acheminement et CTA ; prix de fourniture non saisis)
+   elec_fr = dict(family="TURPE", start="2023-04-01", end="2023-04-30",
+                  voltage_domain="HTA", usage_version="LU_pf",
+                  PS_pointe_kW=129, PS_HPH_kW=129, PS_HCH_kW=129, PS_HPB_kW=129, PS_HCB_kW=250,
+                  kWh_HPB=15998, kWh_HCB=9287, fixed_billing="jour",
+                  electricity_excise_EUR_kWh=0.0005)
+   # 2) Gaz T4, octobre 2025
+   gaz_fr = dict(family="ATR_gaz", start="2025-10-01", end="2025-10-31",
+                 gas_access_tariff="T4", CAR_MWh=15466.8, CJA_MWh_j=109,
+                 gas_profile="P016", weather_station="PARIS-MONTSOURIS",
+                 transport_network="GRTgaz", regional_tariff_level=2,
+                 modulation_MWh_j=29.015, gas_kWh=1028546, gas_price_EUR_kWh=0.05036)
+   # 3) Électricité Sonalgaz, tarif 42, février 2025
+   elec_dz = dict(family="SONALGAZ_elec", tariff_code="42", start="2025-02-01", end="2025-02-28",
+                  PMD_kW=80, PMA_kW=37, kWh_hors_pointe=9665.97, kWh_pointe=3416.34,
+                  kvarh_reactif=11540.32, housing_tax_DA=100,
+                  energy_products_tax_cDA_kWh=1e-9)   # taxe absente de la facture (piège 9)
+   # 4) Gaz Sonalgaz, tarif 11, mars 2025
+   gaz_dz = dict(family="SONALGAZ_gaz", tariff_code="11", start="2025-03-01", end="2025-03-31",
+                 DMD_thermie_h=40000, DMA_thermie_h=37079, thermies=23177817.83,
+                 maintenance_fee_DA=18000)
+
+   # Montants imprimés sur les quatre factures
+   RELEVES = [
+       ("Élec. HTA", elec_fr, {"fixed_charge": 30.97 + 26.24, "capacity_charge": 308.44,
+                               "energy_charge": 127.98 + 62.22}),
+       ("Gaz T4", gaz_fr, {"network_charge": 4176.67 + 5638.49, "total_excl_vat": 78576.98,
+                           "vat": 15715.39, "total_bill": 94292.37}),
+       ("Élec. 42", elec_dz, {"fixed_charge": 515.65, "capacity_charge": 3096.00,
+                              "peak_demand_charge": 6681.46, "energy_charge": 17460.61 + 29791.17,
+                              "reactive_charge": 2276.12, "total_excl_vat": 59821.01,
+                              "vat": 11365.99, "total_bill": 71287.00}),
+       ("Gaz 11", gaz_dz, {"capacity_charge": 234400.00, "peak_demand_charge": 1074178.63,
+                           "energy_charge": 2878684.97, "total_excl_vat": 4259687.40,
+                           "vat": 809340.61, "total_bill": 5143756.99}),
+   ]
+   for nom, entrees, releve in RELEVES:
+       f = facture(**entrees)
+       for poste, montant in releve.items():
+           calcule = getattr(f, poste)
+           print(f"{nom:9s} {poste:18s} {montant:12.2f} {calcule:12.2f} {calcule - montant:+7.2f} {f.currency}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Élec. HTA fixed_charge              57.21        57.21   +0.00 EUR
+   Élec. HTA capacity_charge          308.44       308.44   +0.00 EUR
+   Élec. HTA energy_charge            190.20       190.20   +0.00 EUR
+   Gaz T4    network_charge          9815.16      9815.16   +0.00 EUR
+   Gaz T4    total_excl_vat         78576.98     78576.98   +0.00 EUR
+   Gaz T4    vat                    15715.39     15715.39   +0.00 EUR
+   Gaz T4    total_bill             94292.37     94292.37   +0.00 EUR
+   Élec. 42  fixed_charge             515.65       515.65   +0.00 DA
+   Élec. 42  capacity_charge         3096.00      3096.00   +0.00 DA
+   Élec. 42  peak_demand_charge      6681.46      6681.46   +0.00 DA
+   Élec. 42  energy_charge          47251.78     47251.78   -0.00 DA
+   Élec. 42  reactive_charge         2276.12      2276.12   -0.00 DA
+   Élec. 42  total_excl_vat         59821.01     59821.01   -0.00 DA
+   Élec. 42  vat                    11365.99     11365.99   +0.00 DA
+   Élec. 42  total_bill             71287.00     71287.00   -0.00 DA
+   Gaz 11    capacity_charge       234400.00    234400.00   +0.00 DA
+   Gaz 11    peak_demand_charge   1074178.63   1074178.63   +0.00 DA
+   Gaz 11    energy_charge        2878684.97   2878684.97   +0.00 DA
+   Gaz 11    total_excl_vat       4259687.40   4259687.40   +0.00 DA
+   Gaz 11    vat                   809340.61    809340.61   -0.00 DA
+   Gaz 11    total_bill           5143756.99   5143756.99   +0.00 DA
+
+Pour votre facture, recopiez un des quatre dictionnaires et changez les valeurs. Un
+écart sur ``energy_charge`` vient d'un prix ou d'une relève ; un écart sur
+``capacity_charge``, d'une puissance souscrite ou d'une grille.
+
+**Coût marginal, dépassements et refus.** La suite du même script :
+
+.. code-block:: python
+
+   # variante : 100 MWh de gaz en plus, puis des dépassements de puissance
+   base = facture(**gaz_fr)
+   plus = facture(**{**gaz_fr, "gas_kWh": gaz_fr["gas_kWh"] + 100_000})
+   print(f"gaz : coût moyen {base.average_price_excl_vat:.2f}, coût marginal "
+         f"{base.marginal_price_excl_vat_EUR_MWh:.2f} EUR/MWh "
+         f"(pente mesurée {(plus.total_excl_vat - base.total_excl_vat) / 100:.2f})")
+
+   depassement = facture(**{**elec_fr, "PS_overrun_sq_pointe_kW2": 400, "PS_overrun_sq_HCB_kW2": 2500})
+   print(f"HTA : dépassements {depassement.peak_demand_charge:.2f} EUR")
+
+   # cas refusés
+   for entrees in ({"PS_overrun_hours": 2}, {"end": "2023-05-31", "PS_overrun_sq_HPB_kW2": 100}):
+       try:
+           facture(**{**elec_fr, **entrees})
+       except ValueError as e:
+           print("refusé :", e)
+
+Sortie réelle :
+
+.. code-block:: text
+
+   gaz : coût moyen 76.40, coût marginal 66.97 EUR/MWh (pente mesurée 66.97)
+   HTA : dépassements 31.72 EUR
+   refusé : Facture TURPE : en HTA, la CMDPS se calcule sur Σ ΔP² par classe temporelle (kW²), pas sur des heures de dépassement
+   refusé : Facture TURPE : la CMDPS est mensuelle ; saisir les dépassements mois par mois (période de 61 jours)
+
+* **Une économie de gaz se chiffre au coût marginal**, 66,97 EUR/MWh, pas au coût moyen,
+  76,40 : l'abonnement et la capacité restent dus.
+* **Les dépassements** suivent le barème de la CRE (délibération 2022-158) :
+  0,04 × (22,75 × √400 + 6,76 × √2 500) = 31,72 EUR. En HTA on saisit Σ ΔP² par plage ;
+  en BT > 36 kVA, des heures (``PS_overrun_hours``).
+* **TVA de l'électricité française** : elle n'est calculée que si vous donnez
+  ``vat_rate``. Sinon ``vat`` et ``total_bill`` valent ``None``.
+
+10.3.8. Grilles Sonalgaz contrôlées sur les fiches de la CREG
+---------------------------------------------------------------
+
+Les tarifs algériens sont fixés par la décision CREG D/22-15/CD du 29 décembre 2015,
+hors taxes, depuis le 1er janvier 2016. Le bloc compare la grille livrée aux deux
+fiches tarifaires de la CREG (HTA et moyenne pression ; BT et basse pression) :
+
+.. code-block:: python
+
+   import json
+   from pathlib import Path
+   import Facture.EnergyBill as module_facture
+
+   # Fiche HTA-MP p. 4, 5 et 10 ; fiche BT-BP p. 4, 5, 6 et 10.
+   # Ordre : redevance fixe, puissance ou débit souscrit, puissance absorbée, prix de l'énergie
+   CREG = {"elec": {
+       "41": (38673.35, 25.85, 116.15, 872.02, 193.76, 102.40),
+       "42": (515.65, 38.70, 180.58, 872.02, 180.64),
+       "43": (515.65, 38.70, 154.56, 428.30, 102.40),
+       "44": (515.65, 38.70, 180.58, 375.62),
+       "51M": (286.44, 29.85, 811.47, 216.45, 120.50), "51NM": (286.44, 29.85, 811.47, 216.45, 120.50),
+       "52M": (66.40, 29.85, 811.47, 178.07), "52NM": (66.40, 29.85, 811.47, 178.07),
+       "53M": (66.40, 14.81, 486.98, 120.50), "53NM": (66.40, 14.81, 486.98, 120.50),
+       "54M": (4.37, 177.87, 417.89, 481.20, 547.96), "54NM": (4.37, 417.89, 481.20, 547.96)},
+       "gaz": {
+       "21": (7882.73, 12.42, 20.55), "22": (788.23, 3.02, 42.63),
+       "23M": (28.50, 16.82, 32.45, 40.25, 45.99), "23NM": (28.50, 32.45, 40.25, 45.99)}}
+
+   dossier = Path(module_facture.__file__).parent
+   for energie, publie in CREG.items():
+       grille = json.loads((dossier / f"coefficients_sonalgaz_{energie}.json").read_text(encoding="utf-8"))
+       grille = grille["coefficients"] if isinstance(grille, dict) else grille
+       livre = {g["code_tarif"]: tuple(v for k, v in g.items() if isinstance(v, (int, float)) and v
+                                       and "reactive" not in k and "_lim_" not in k) for g in grille}
+       exacts = [code for code, valeurs in publie.items() if livre[code] == valeurs]
+       print(f"{energie} : {len(exacts)} codes exacts sur {len(publie)}",
+             "| non contrôlés :", ", ".join(c for c in livre if c not in publie))
+
+Sortie réelle :
+
+.. code-block:: text
+
+   elec : 12 codes exacts sur 12 | non contrôlés : 31, 32
+   gaz : 4 codes exacts sur 4 | non contrôlés : 11, 21T
+
+Les bornes de tranches (125, 250 et 1 000 kWh, 1 125, 2 500 et 7 500 thermies par
+trimestre) et les prix du réactif (45,53 et 9,11 cDA/kvarh en HTA) sont aussi ceux des
+fiches.
+
 Voir aussi : :doc:`contrat_electricite`, :doc:`contrat_gaz`,
-:doc:`exemples/exemple_hta_cu_pf`.
+:doc:`exemples/exemple_hta_cu_pf`, :doc:`exemples/exemple_bt_p36_cu_facture_reelle`.
 
 **Module documenté :** ``Facture.EnergyBill``.
 
-**Rôle.** C'est la classe qui **assemble** une facture complète : fourniture,
-acheminement, taxes, totaux. Les calculateurs ``TURPE``, ``ATR_Transport_Distribution``
-et ``SONALGAZ_*`` font chacun **un** bloc ; ``EnergyBill`` les réunit et publie le
-récapitulatif. C'est ce que fait le nœud 982 dans l'interface.
-
-**Pourquoi passer par elle plutôt que par chaque calculateur.** Trois raisons
-concrètes :
-
-* elle **choisit** le bon calculateur selon la famille (``ATR_gaz``, etc.) et
-  refuse une combinaison incohérente au lieu de rendre un total faux ;
-* elle expose ``marginal_price_excl_vat_EUR_MWh`` — le **coût marginal** (molécule
-  + terme proportionnel ATRD + accise), la grandeur qui sert à arbitrer un
-  investissement ;
-* elle publie les **dépassements de puissance souscrite** (``PS_overrun_sq_*`` et
-  ``PS_overrun_hours``) dans l'unité qu'attend le barème — Σ ΔP² en HTA, heures
-  au-delà de 36 kVA en BT.
-
-**Les refus nommés** (jamais un champ ignoré en silence) : heures de dépassement
-en HTA, Σ ΔP² en BT > 36 kVA, tout dépassement en BT ≤ 36 kVA, valeur négative,
-période de plus de 31 jours (la CMDPS est mensuelle et sa racine n'est pas
-additive).
-
-**Contrôle chiffré** : 0,04 × (22,75 × √400 + 6,76 × √2 500) = **31,72 €** de
-dépassement, barème CRE 2022-158 ; et un coût marginal de **66,97 €/MWh** sur une
-facture EDF T4 d'octobre 2025 (50,36 + 1,18 + 15,43), retrouvé à 1e-3 par la pente
-de la facture à +100 MWh.
-
-Les quatre listings du livre sont rejoués par le nœud 982 : TURPE HTA de janvier
-2026, ATRD/ATRT gaz T4 de février 2026 (HT 140 246,81 €, TTC 168 296,17 €),
-SONALGAZ élec et SONALGAZ gaz tarif 11 (total 95 195,29 DA, identique au livre).
-
-.. admonition:: Ce que cette section ne prétend pas
-   :class: note
-
-   La section décrit la classe d'assemblage ; les **barèmes** et leurs sources sont
-   ceux des calculateurs (TURPE, ATR), décrits dans leurs pages respectives. Aucun
-   taux n'est écrit de mémoire.
-
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : quatre factures réelles et les fiches tarifaires de la CREG
    :class: validation
 
-   **Audit de facture** : chaque poste est rapproché du barème officiel (TURPE ou ATRD / ATRT) et de la facture du fournisseur.
+   **Source** : quatre factures réelles rendues anonymes, dont les montants sont relevés
+   dans les tests de la bibliothèque ; fiches tarifaires de la CREG, HTA et moyenne
+   pression (p. 4, 5, 10), BT et basse pression (p. 4 à 6, 10), relues.
+   **Montage** : ``EnergyBill``, sections 10.3.7 et 10.3.8 (codes exécutés).
 
-   Source : **TURPE 6** pour l'électricité ; **ATRD / ATRT** pour le gaz ; facture du fournisseur.
+   .. list-table::
+      :header-rows: 1
+
+      * - Facture
+        - Relevé
+        - Modèle
+      * - Électricité HTA LU, avril 2023 : gestion, comptage et soutirage
+        - 555,85 EUR
+        - 555,85
+      * - Gaz T4, octobre 2025 : total TTC
+        - 94 292,37 EUR
+        - 94 292,37
+      * - Électricité Sonalgaz 42, février 2025 : total
+        - 71 287,00 DA
+        - 71 287,00 (393 de trop si la taxe est saisie à 0)
+      * - Gaz Sonalgaz 11, mars 2025 : total
+        - 5 143 756,99 DA
+        - 5 143 756,99
+      * - Grilles Sonalgaz, 16 codes
+        - CREG
+        - 16 exacts
+
+   **Ce que disent les chiffres.** Les quatre calculateurs retrouvent une facture émise
+   au centime, à condition de recopier ses conventions : composantes fixes au jour,
+   modulation du gaz, taxes locales.
+
+   **Conclusion.** Validé pour ces quatre types de contrat. Ne sont pas contrôlés : les
+   codes Sonalgaz 31, 32 et 21T (fiche haute tension non obtenue) et la TVA des ménages
+   algériens. Le TURPE et le gaz français ont leurs propres validations
+   (:doc:`contrat_electricite`, :doc:`contrat_gaz`).
