@@ -2917,3 +2917,11 @@ expliqués dans la page.
 - **Corrigé.** `chiller`, Gordon & Ng : « la température pèse plus que la charge » ne découlait pas des chiffres ; remplacé par 2 % par kelvin et +38 % de 30 à 47,6 kW.
 - **Défaut de la bibliothèque.** Froid rendu supérieur à la capacité (BUGS_LIB, demande déposée).
 - **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : `avant_projet.Batiment`.
+
+## 2026-12-10 (nuit, 121) — `avant_projet.Batiment` : nouvelle page (F7)
+
+- **Unité.** `003-batiment/avant_projet.rst` (nouvelle) ; lien dans `003-batiment/index`.
+- **Contenu.** Maison de 100 m² avec météo fabriquée (copiable sans fichier), six variantes, sensibilité à l'échange extérieur, cinq refus, pièges. Lecture d'un EPW essayée à part (Vienne).
+- **Contrôlé.** Bilan à la main à −5 °C : 2 346 W des deux côtés. BESTEST 600 et 900 rejoués par la saisie : 8 grandeurs sur 8 dans les fourchettes (fourchettes des tests de la bibliothèque, rapport non détenu).
+- **Défaut de la bibliothèque.** Aucun.
+- **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : `EnergyBill.Object`.

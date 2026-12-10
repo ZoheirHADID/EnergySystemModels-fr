@@ -349,7 +349,7 @@ sans page**, traités un par tour dans cet ordre :
   par tour, fiche de lecture + nominal / variante / refus. Fait : `Fan.Object`,
   `SteamLine.Object` (2026-12-08), `DoublePipe` (2026-12-10, `002-thermodynamic_cycles/echangeur_double_tube`),
   `part_load.GroupeFroidChargePartielle` (2026-12-10, `002-thermodynamic_cycles/groupe_froid_charge_partielle`).
-  Suivantes : `avant_projet.Batiment`,
+  `avant_projet.Batiment` (2026-12-10, `003-batiment/avant_projet`). Suivantes :
   `EnergyBill.Object`, `SegmentedTubeCondenser.Object`, `network.*PumpElement`.
 - `en cours` **F8 — encadrés Validation au format commun** (demande de l'utilisateur,
   2026-12-08) : source → montage → table publié / modèle / écart → ce que disent les

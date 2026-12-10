@@ -854,10 +854,23 @@
    "cran_max": 5,
    "recul": null
   },
+  "docs/source/003-batiment/avant_projet.rst": {
+   "blocs": 4,
+   "empreinte": "9ebc4be97d2c3525",
+   "mesure": "2026-12-10T05:22",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/003-batiment/buildingrc.rst": {
    "blocs": 8,
    "empreinte": "1ae9c31053da52ef",
-   "mesure": "2026-12-09T23:15",
+   "mesure": "2026-12-10T05:22",
    "figures": [
     "../images/schema_buildingrc_rc.svg"
    ],
@@ -872,7 +885,7 @@
   "docs/source/003-batiment/index.rst": {
    "blocs": 0,
    "empreinte": "da39a3ee5e6b4b0d",
-   "mesure": "2026-12-08T14:07",
+   "mesure": "2026-12-10T05:22",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",

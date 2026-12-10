@@ -11,10 +11,13 @@ classe ``BuildingRC``, et tout ce qu'elle demande.
    :titlesonly:
 
    buildingrc
+   avant_projet
 
-La page couvre le modèle de bout en bout : les équations, le besoin de
+La première page couvre le modèle de bout en bout : les équations, le besoin de
 chauffage, la question inverse, la simulation annuelle et le nœud
-``PyqtSimulator`` *Volume de bâtiment* avec ses ports d'air.
+``PyqtSimulator`` *Volume de bâtiment* avec ses ports d'air. Pour estimer les
+besoins annuels d'un bâtiment à partir de ses surfaces et d'une météo, commencez
+par :doc:`avant_projet`.
 
 Il n'existe **aucun autre modèle de thermique du bâtiment** dans la
 bibliothèque. Les émetteurs (``Building.emetteur``) fournissent la puissance ;
