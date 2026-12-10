@@ -478,44 +478,8 @@ Sortie réelle :
    P_out_Pa      299829.588258
    hors domaine : False
 
-.. _coude_rayon_vide:
-
-**Piège : donnez toujours** ``R_0``. Laissé vide, il doit valoir la moitié du diamètre. Mais le raccordement lance déjà un
-calcul, avec le diamètre par défaut de 40 mm : le rayon reste figé à 20 mm.
-
-.. code-block:: python
-
-   from ThermodynamicCycles.Connect import Fluid_connect
-   from ThermodynamicCycles.Hydraulic import CurvedBend
-   from ThermodynamicCycles.Source import Source
-
-   def coude(D, rayon=None):
-       eau = Source.Object()
-       eau.fluid, eau.Ti_degC, eau.Pi_bar, eau.F = "water", 60, 3.0, 2.0
-       eau.calculate()
-       c = CurvedBend.Object()
-       Fluid_connect(c.Inlet, eau.Outlet)      # raccordé avant de donner le diamètre
-       c.d_hyd, c.K = D, 0.045e-3
-       if rayon is not None:
-           c.R_0 = rayon
-       c.calculate()
-       return c
-
-   for D in (0.05, 0.10):
-       for nom, c in (("R_0 laissé vide", coude(D)), ("R_0 = 0,5 D donné", coude(D, 0.5 * D))):
-           print(f"D = {1000 * D:3.0f} mm  {nom:18}: R_0 = {1000 * c.R_0:2.0f} mm   {c.delta_P:6.1f} Pa   hors domaine : {c.out_of_domain}")
-
-Sortie réelle :
-
-.. code-block:: text
-
-   D =  50 mm  R_0 laissé vide   : R_0 = 20 mm   1658.7 Pa   hors domaine : True
-   D =  50 mm  R_0 = 0,5 D donné : R_0 = 25 mm    954.4 Pa   hors domaine : False
-   D = 100 mm  R_0 laissé vide   : R_0 = 20 mm    512.6 Pa   hors domaine : True
-   D = 100 mm  R_0 = 0,5 D donné : R_0 = 50 mm     52.4 Pa   hors domaine : False
-
-À 100 mm, la perte est **dix fois trop forte**. Le seul signe est ``out_of_domain`` à ``True`` : lisez-le à chaque calcul.
-Le nœud de l'interface n'est pas touché, il transmet toujours le rayon saisi.
+**Rayon** ``R_0`` **laissé vide** : la moitié du diamètre, soit le coude le plus serré du diagramme. Avant la version
+202612100013, il pouvait rester figé à 20 mm, et la perte était dix fois trop forte en DN100.
 
 Lecture de l'exemple DN50 : à 1 m/s, ce coude coûte 170 Pa, dont 84 % par la déviation
 (``ksi_loc`` = 0,272) et 16 % par le frottement le long de l'arc (``ksi_fr`` =
@@ -553,7 +517,7 @@ Ce qu'on personnalise
      - —
    * - ``R_0`` (m)
      - Rayon de courbure à l'axe. Le rapport ``R_0/d_hyd`` est ce qui compte ;
-       donnez-le toujours (:ref:`piège <coude_rayon_vide>`)
+       vide, il vaut la moitié du diamètre
      - 0,5 ≤ R_0/d_hyd < 3
      - Idel'chik, diag. 6.1
    * - ``delta`` (rad)

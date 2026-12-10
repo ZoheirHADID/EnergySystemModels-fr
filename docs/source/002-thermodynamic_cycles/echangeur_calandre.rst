@@ -209,9 +209,6 @@ Ce que le modèle publie
 Limites, dites explicitement
 ----------------------------
 
-* **Créez un échangeur neuf par géométrie.** Le pas des tubes laissé vide est figé au premier calcul. Sur le cas ci-dessus,
-  passer le même objet de tubes de 20 mm à 16 mm donne 65,1 kW au lieu de 84,1 (:ref:`règle générale <objet_neuf_par_calcul>`).
-
 * **Pas de changement de phase.** Les propriétés sont prises à la température
   moyenne de chaque courant (hypothèse de Kern). Pour un service vapeur, la
   convection par condensation n'est pas dans ce module : utiliser

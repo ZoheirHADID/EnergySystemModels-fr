@@ -3363,3 +3363,11 @@ expliqués dans la page.
 - **Défauts.** Quatre constats dans BUGS_LIB, demande à la bibliothèque.
 - **Contrôle.** Pas de nouvelle source ; l'équation de Gibbs 1987 reste validée sur la page.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** `StraightPipe.transport_hold`, `ReverseOsmosis.P_permeate_Pa` ; reprises après VB60 et VB61.
+
+## 2026-12-10 (après-midi, 175) — Objets recalculés : mises en garde levées (VB61)
+
+- **Unité.** Règle « un objet neuf par calcul » de `quickstart` et ses renvois dans neuf pages.
+- **Fait.** `compressor` : la démonstration du défaut devient une étude de sensibilité sur un seul objet. Mises en garde retirées de `coudes_tes_singularites`, `aerorefrigerant`, `combustion_moteurs`, `dessalement_evaporation`, `echangeur_calandre`, `froid_absorption`, `geothermie_solaire`, `effet_systeme`. Version requise dite.
+- **Contrôle.** 52 tests de la bibliothèque rejoués sur la version livrée ; compresseur 20 → 10 bar : 3,51 kW (5,53 avant).
+- **Gardé.** La règle pour la pompe et neuf vannes et raccords, mesurés : perte de charge juste, pressions d'entrée et de sortie fausses.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Vannes après VB62 ; sinon `StraightPipe.transport_hold`, `ReverseOsmosis.P_permeate_Pa`.

@@ -373,18 +373,18 @@ Trois règles évitent la plupart des erreurs :
 
 .. warning::
 
-   **Étude de sensibilité : créez un objet neuf à chaque calcul.** Certains modèles écrivent leur résultat dans un réglage
-   laissé vide. Au calcul suivant, ils le prennent pour votre saisie, sans message. Sont concernés :
+   **Étude de sensibilité : créez un objet neuf à chaque calcul.** C'est la règle la plus sûre. Mettez la création dans une
+   fonction, et appelez-la dans la boucle. Elle reste nécessaire pour :
 
-   * ``Compressor`` : puissance, pression et température de refoulement (exemple chiffré : :ref:`compresseur_reutilise`) ;
    * ``Pump``, avec une courbe : le second calcul échoue (:ref:`pompe_npsh`) ;
-   * ``ReverseOsmosis``, ``AmmoniaWater``, ``BoreholeHeatExchanger`` et ``TwoStreamSteadyHEX`` en mode ``lmtd_inverse`` ;
-   * ``EchangeurCalandreDesignHEX``, ``AirCoolerDesignHEX``, ``FanSystemEffect``, ``Combustor_cantera`` et
-     ``MultiEffectEvaporator`` alimenté par un port solution ;
-   * ``CurvedBend`` sans rayon donné, **dès le premier calcul** (:ref:`exemple chiffré <coude_rayon_vide>`).
+   * ``BallValve``, ``ButterflyValve``, ``CheckValve``, ``GateValve``, ``GeneralValve``, ``GlobeValve``, ``Orifice``,
+     ``HooperMethod2K`` et ``DarbyMethod3K`` : au second calcul, la perte de charge est juste, mais la pression d'entrée est
+     modifiée et celle de sortie est fausse.
 
-   Mettez la création dans une fonction, et appelez-la dans la boucle. Les modèles à pas de temps (ballons, régulateurs)
-   font exception : eux doivent garder leur état.
+   ``Compressor`` et les échangeurs se recalculent sans risque **depuis la version 202612100013**
+   (:ref:`exemple <compresseur_reutilise>`). Avant, ils gardaient le premier résultat, sans message.
+
+   Les modèles à pas de temps (ballons, régulateurs) font exception : eux doivent garder leur état.
 
 La suite (condenseur, détendeur, évaporateur) est dans
 :doc:`002-thermodynamic_cycles/chiller`, et le détail des liaisons dans

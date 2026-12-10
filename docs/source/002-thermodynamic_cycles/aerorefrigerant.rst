@@ -334,9 +334,6 @@ pas sur une moyenne.
 Pièges
 ------
 
-**Créez un aéroréfrigérant neuf par cas.** Sur un même objet, passer les tubes de 12 à 6 m garde le ventilateur de 4,28 m au
-lieu de 3,03 m (:ref:`règle générale <objet_neuf_par_calcul>`).
-
 **1. Le nombre de baies est majoré, et il en faut au moins une.**
 ``nb_baie_design = max(1, ceil(nb_baie))`` : une baie commencée est une baie
 entière. Avec des tubes de 12 m, une seule baie suffit largement ; avec des tubes

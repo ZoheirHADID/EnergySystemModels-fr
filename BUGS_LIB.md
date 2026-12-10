@@ -1749,12 +1749,12 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 
 ## Objet recalculé : l'ancien résultat repris comme une saisie (relevé le 2026-12-10)
 
-- **Statut.** ouvert, demande `sprint/demande-loop-doc-fr-objet-recalcule-2026-12-10.md`.
+- **Statut.** ✅ corrigé le 10/12/2026 (VB61, `07945585`, PyPI 202612100013), vérifié (52 tests rejoués, compresseur et coude). Reste ouvert (VB62) : neuf vannes et raccords (`BallValve`, `ButterflyValve`, `CheckValve`, `DarbyMethod3K`, `GateValve`, `GeneralValve`, `GlobeValve`, `HooperMethod2K`, `Orifice`) : `Inlet.P` modifiée au second calcul, `delta_P` juste. Demande `sprint/demande-loop-doc-fr-objet-recalcule-2026-12-10.md`.
 - `Compressor` : `HP_bar` de 20 à 10 bar sur le même objet, 5,53 kW au lieu de 3,51 ; `Tcond_degC` de 40 à 60 °C, pression inchangée. `ReverseOsmosis`, `AmmoniaWater`, `BoreholeHeatExchanger`, `TwoStreamSteadyHEX` (`lmtd_inverse`) : même mécanisme, mesuré.
 - Traitement dans le guide : règle dans `quickstart.rst`, démonstration dans `compressor.rst`, renvois dans `geothermie_solaire`, `froid_absorption`, `dessalement_evaporation`, `echangeurs`.
 - Mesuré ensuite (it. 167) : `EchangeurCalandreDesignHEX` (`pas_tubes`), `AirCoolerDesignHEX` (`d_vent`), `FanSystemEffect` (`l_over_Le`), `Combustor_cantera` (`AIR_EXCESS`), `MultiEffectEvaporator` (`x_in`, port solution).
 - `CurvedBend` : `R_0` vide figé à 20 mm par le calcul que lance le raccordement, donc **faux dès le premier calcul** (DN100 : 512,6 Pa au lieu de 52,4 ; `out_of_domain` à `True`).
-- Après correction : rejouer `compresseur_reutilise` et `coude_rayon_vide`, retirer les renvois.
+- Guide repris à l'it. 175 : `compresseur_reutilise` rejoué, mises en garde retirées de huit pages. Après VB62 : retirer les vannes de la règle de `quickstart.rst`.
 
 ## `FlashTank.MulticomponentFlash` — flash non convergé rendu sans avertir, gaz nommé « liquid » (2026-12-10)
 

@@ -207,9 +207,6 @@ mise au point (``M_air=``, ``h1=``, composition, équilibrage, rapport Cantera) 
 sont donc plus publiées ici. Les grandeurs utiles sont dans ``COMB.df`` :
 PCI 50,03 MJ/kg et PCS 55,51 MJ/kg pour le méthane.
 
-**Créez un objet neuf par réglage.** L'excès d'air du premier calcul reste imposé : changer ensuite ``phi`` n'a pas l'effet
-demandé (:ref:`règle générale <objet_neuf_par_calcul>`).
-
 Index du DataFrame ``COMB.df`` : ``comb_LHV (MJ/kg)``, ``comb_HHV (MJ/kg)``,
 ``Total_Latent_heat_MJ_kgFuel``, ``LHV_kWh_Nm3``, ``HHV_kWh_Nm3``,
 ``LHV_kWh_Sm3``, ``HHV_kWh_Sm3``, ``Q_comb_LHV (kW)``, ``Q_comb_HHV (kW)``,
