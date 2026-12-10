@@ -1494,3 +1494,14 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Par ailleurs.** 1 287 montants des 56 fiches résidentielles : aucun écart.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-cee-residentiel-2026-12-10.md`.
 - **Statut.** ouvert.
+
+## 2026-12-10 — `CEE` : 27 fiches supprimées encore applicables, saisies des fiches transport
+
+- **Pages.** `011-cee/date_validite`, `011-cee/reseaux_transport`.
+- **Constat 1.** Arrêté du 26/10/2026 (JO du 28) : 27 fiches supprimées le 29/10/2026. `validite_fiche` les dit toutes applicables au 10/12/2026 et `calcul_CEE` rend un volume sans alerte.
+- **Constat 2.** `TRA_EQ_114` et `117` acceptent une masse en kg (1500) dans `masse_ordre_marche_t` : 172 600 au lieu de 116 000.
+- **Constat 3.** `TRA_EQ_119(concentration=1000)` accepté : volume un million de fois trop petit.
+- **Constat 4.** `TRA_EQ_101` et `107` : `UnboundLocalError` sur un texte inconnu.
+- **Par ailleurs.** 1 542 montants des 47 fiches réseaux et transport : aucun écart.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-cee-suppressions-2026-12-10.md`.
+- **Statut.** ouvert. Après correction : retirer l'avertissement des pages 011-cee et la fonction `supprimee` de `date_validite`.

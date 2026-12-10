@@ -12,6 +12,12 @@ Variateur électronique de vitesse
 
 Sur une pompe de 75 kW (IND-UT-102), puis sur un ventilateur de 30 kW : le forfait par kW ne change pas, c'est la puissance qui fait le volume.
 
+.. warning::
+
+   **27 fiches sont supprimées depuis le 29 octobre 2026** (arrêté du 26 octobre 2026). La
+   bibliothèque les calcule encore. Les tableaux les signalent ; la liste et le contrôle à
+   ajouter à vos calculs sont dans :ref:`cee_fiches_supprimees_2026`.
+
 Tableau du secteur
 ------------------
 
@@ -129,7 +135,7 @@ Sortie réelle :
      - Conduits de lumière naturelle
      - ``CEE.IND_BA_114(…)``
      - ``surface`` : ex. 500 · ``zone_geographique`` : ``"metropole"``, ``"outremer"``
-     - en vigueur depuis le 20/03/2015, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 20/03/2015
    * - ``IND-BA-115``
      - Tubes à LED à éclairage hémisphérique
      - —
@@ -144,7 +150,7 @@ Sortie réelle :
      - Chauffage décentralisé performant
      - ``CEE.IND_BA_117(…)``
      - ``type_appareil`` : ``'radiant'`` · ``fonctionnement`` : ``'3*8h_ArrWE'`` · ``puissance_nominale`` : ex. 50 · ``zone`` : ``'H1'`` · ``Department`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3``
-     - en vigueur depuis le 22/12/2017, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 22/12/2017
    * - ``IND-EN-101``
      - Isolation des murs (France d’outre-mer)
      - ``CEE.IND_EN_101(…)``
@@ -169,12 +175,12 @@ Sortie réelle :
      - Économiseur sur les effluents gazeux d’une chaudière de production de vapeur
      - ``CEE.IND_UT_104(…)``
      - ``fonctionnement`` : ``'3*8h_ArrWE'`` · ``puissance_nominale`` : ex. 5000
-     - en vigueur depuis le 01/01/2015, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 01/01/2015
    * - ``IND-UT-105``
      - Brûleur micromodulant sur chaudière industrielle
      - ``CEE.IND_UT_105(…)``
      - ``fonctionnement`` : ``'3*8h_ArrWE'`` · ``puissance_nominale`` : ex. 5000
-     - en vigueur depuis le 01/01/2015, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 01/01/2015
    * - ``IND-UT-112``
      - Moteur haut rendement de classe IE2
      - —
@@ -209,7 +215,7 @@ Sortie réelle :
      - Brûleur avec dispositif de récupération de chaleur sur un four industriel
      - ``CEE.IND_UT_118(…)``
      - ``nature`` : ``'recuperateur_fumees'`` · ``fonctionnement`` : ``'3*8h_ArrWE'`` · ``puissance_nominale`` : ex. 5000 · ``temperature_fumees`` : ex. 400
-     - en vigueur depuis le 01/01/2015, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 01/01/2015
    * - ``IND-UT-120``
      - Compresseur d’air basse pression à vis ou centrifuge
      - ``CEE.IND_UT_120(…)``
@@ -254,7 +260,7 @@ Sortie réelle :
      - Condenseur sur les effluents gazeux d’une chaudière de production de vapeur
      - ``CEE.IND_UT_130(…)``
      - ``fonctionnement`` : ``'3*8h_ArrWE'`` · ``puissance_nominale`` : ex. 5000
-     - en vigueur depuis le 22/12/2015, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 22/12/2015
    * - ``IND-UT-131``
      - Isolation thermique des parois planes ou cylindriques sur des installations industrielles (France métropolitaine)
      - ``CEE.IND_UT_131(…)``

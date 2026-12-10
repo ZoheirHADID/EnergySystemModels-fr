@@ -7,6 +7,12 @@ Résidentiel
 Fiches BAR : isolation, chauffage, eau chaude, rénovation d'ampleur et
 services dans les logements.
 
+.. warning::
+
+   **27 fiches sont supprimées depuis le 29 octobre 2026** (arrêté du 26 octobre 2026). La
+   bibliothèque les calcule encore. Les tableaux les signalent ; la liste et le contrôle à
+   ajouter à vos calculs sont dans :ref:`cee_fiches_supprimees_2026`.
+
 Tableau du secteur
 ------------------
 
@@ -202,7 +208,7 @@ Sortie réelle :
      - Fenêtre ou porte-fenêtre complète avec vitrage pariétodynamique
      - ``CEE.BAR_EN_110(…)``
      - ``nombre_fenetres`` : ex. 8 · ``zone`` : ``"H1"``, ``"H2"``, ``"H3"`` · ``departement`` : ex. 69
-     - en vigueur depuis le 24/07/2020, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 24/07/2020
    * - ``BAR-EQ-101``
      - Lampe fluo-compacte de classe A
      - —
@@ -257,7 +263,7 @@ Sortie réelle :
      - Contrat de Performance Energétique Services (CPE Services)
      - ``CEE.BAR_SE_105(…)``
      - ``duree_garantie`` : ex. 2 · ``nombre_appartements`` : ex. 40 · ``zone`` : ``"H1"``, ``"H2"``, ``"H3"`` · ``departement`` : ex. 69
-     - en vigueur depuis le 06/12/2018, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 06/12/2018
    * - ``BAR-SE-106``
      - Service de suivi des consommations d’énergie
      - ``CEE.BAR_SE_106(…)``
@@ -357,7 +363,7 @@ Sortie réelle :
      - Récupérateur de chaleur à condensation
      - ``CEE.BAR_TH_122(…)``
      - ``nombre_appartements`` : ex. 40 · ``puissance_chaudieres_equipees`` : ex. 200 · ``puissance_chaufferie`` : ex. 300 · ``avec_bar_th_150`` : ``True`` ou ``False`` · ``puissance_pac`` : kW, si ``avec_bar_th_150=True`` · ``zone`` : ``"H1"``, ``"H2"``, ``"H3"`` · ``departement`` : ex. 69
-     - en vigueur depuis le 20/03/2015, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 20/03/2015
    * - ``BAR-TH-123``
      - Optimiseur de relance en chauffage collectif
      - ``CEE.BAR_TH_123(…)``

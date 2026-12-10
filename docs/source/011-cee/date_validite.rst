@@ -141,6 +141,47 @@ Pièges :
 * sans date, la date du jour fait foi : un calcul refait plus tard peut changer ou tomber à 0 ; toujours passer ``date_engagement`` ;
 * le volume rendu est celui de la fiche **hors bonification**, sauf si ``bonification=`` est passé (voir :doc:`principe`).
 
+.. _cee_fiches_supprimees_2026:
+
+27 fiches supprimées le 29 octobre 2026
+---------------------------------------
+
+L'arrêté du 26 octobre 2026 (JO du 28) supprime 27 fiches dès le lendemain de sa
+publication. Elles ne restent utilisables que pour les opérations que le demandeur a
+déclarées au ministère dans les vingt jours suivant la publication, soit au plus tard le
+17 novembre 2026. La bibliothèque ne connaît pas encore cet arrêté : contrôlez la fiche
+avant de calculer.
+
+.. code-block:: python
+
+   SUPPRIMEES = """
+       AGRI-EQ-105 AGRI-EQ-106 BAR-EN-110 BAR-SE-105 BAR-TH-122 BAT-EN-111 BAT-SE-104
+       IND-BA-114 IND-BA-117 IND-UT-104 IND-UT-105 IND-UT-118 IND-UT-130 TRA-EQ-104
+       TRA-EQ-111 TRA-EQ-113 TRA-EQ-115 TRA-EQ-119 TRA-EQ-122 TRA-EQ-123 TRA-EQ-125
+       TRA-SE-101 TRA-SE-102 TRA-SE-107 TRA-SE-111 TRA-SE-112 TRA-SE-113
+   """.split()
+
+   def supprimee(fiche, date_engagement):
+       """Vrai si la fiche était déjà supprimée à cette date (AAAA-MM-JJ)."""
+       return fiche in SUPPRIMEES and date_engagement >= "2026-10-29"
+
+   for fiche in ("TRA-EQ-115", "TRA-SE-105"):
+       print(fiche, "| bibliothèque :", validite_fiche(fiche, "2026-12-10")["statut"],
+             "| supprimée :", supprimee(fiche, "2026-12-10"))
+   ouvertes = [f for f in SUPPRIMEES if validite_fiche(f, "2026-12-10")["statut"] == "applicable"]
+   print(len(ouvertes), "fiches supprimées sur", len(SUPPRIMEES), "encore dites applicables")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   TRA-EQ-115 | bibliothèque : applicable | supprimée : True
+   TRA-SE-105 | bibliothèque : applicable | supprimée : False
+   27 fiches supprimées sur 27 encore dites applicables
+
+Pour ces fiches, un volume calculé à une date postérieure au 28 octobre 2026 n'est pas
+valorisable, sauf opération déclarée à temps.
+
 Une date de fin n'est pas une abrogation
 ----------------------------------------
 

@@ -6,6 +6,12 @@ Agriculture
 
 Fiches AGRI : serres, élevage, séchage, tracteurs et moteurs agricoles.
 
+.. warning::
+
+   **27 fiches sont supprimées depuis le 29 octobre 2026** (arrêté du 26 octobre 2026). La
+   bibliothèque les calcule encore. Les tableaux les signalent ; la liste et le contrôle à
+   ajouter à vos calculs sont dans :ref:`cee_fiches_supprimees_2026`.
+
 Tableau du secteur
 ------------------
 
@@ -109,12 +115,12 @@ Sortie réelle :
      - Stop & Start pour véhicules agricoles à moteur
      - ``CEE.AGRI_EQ_105(…)``
      - ``nombre_vehicules`` : ex. 3
-     - en vigueur depuis le 19/12/2018, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 19/12/2018
    * - ``AGRI-EQ-106``
      - Régulation de la ventilation des silos et des installations de stockage en vrac de céréales
      - ``CEE.AGRI_EQ_106(…)``
      - ``type_regulation`` : ``'capteurs_thermiques'`` · ``volume_cereales`` : ex. 2000
-     - en vigueur depuis le 10/01/2020, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 10/01/2020
    * - ``AGRI-EQ-107``
      - Isolation des parois de serre
      - ``CEE.AGRI_EQ_107(…)``

@@ -2795,3 +2795,13 @@ expliqués dans la page.
 - **Défauts trouvés.** Texte accepté pour un booléen, taux en fraction, version A86.4 absente. BUGS_LIB, demande `sprint/demande-loop-doc-fr-cee-residentiel-2026-12-10.md`.
 - **Non contrôlé.** Éligibilité, bonifications, anciennes versions.
 - **Banc.** 5 → 5. **Build.** 0 warning. État par classe : 0 changement. **Suivant.** `reseaux_transport`, puis `agriculture`. Versions récentes : pages des arrêtés sur aida.ineris.fr.
+
+## 2026-12-10 (nuit, 107) — CEE réseaux et transport : 1 542 montants contrôlés ; 27 fiches supprimées signalées (F8)
+
+- **Unité.** `011-cee/reseaux_transport.rst` (47 fiches codées : 6 RES, 41 TRA).
+- **Contrôlé.** 1 542 montants contre la section 5 des 47 fiches en vigueur au 28/09/2026 : 39 copies ADEME, 8 annexes d'arrêtés (INERIS). Aucun écart. Sources fusionnées en 300.51.
+- **Découvert.** Arrêté du 26/10/2026 : 27 fiches supprimées le 29/10/2026, que la bibliothèque dit encore applicables. Signalé sur l'index et les cinq pages de secteur (54 cellules de date), liste et contrôle exécuté dans `date_validite`.
+- **Corrigé.** Huit exemples irréalistes (TRA-EQ-111 : 938 137,7 → 107,0 MWh cumac ; TRA-EQ-101, 104, 108, 113, 118, 119, 132), arguments sans effet retirés, cellules de 20 fiches réécrites, variante en double retirée. Section Pièges ajoutée.
+- **Défauts trouvés.** Masse en kg, concentration, `UnboundLocalError`. BUGS_LIB, demande `sprint/demande-loop-doc-fr-cee-suppressions-2026-12-10.md`.
+- **Non contrôlé.** Éligibilité, bonifications, anciennes versions.
+- **Banc.** 5 → 5 sur les six pages touchées. **Build.** 0 warning. État par classe : 0 changement. **Suivant.** `agriculture` (23 fiches), avec l'arrêté du 26/10/2026 qui révise AGRI-TH-108. Liste des PDF en vigueur : page INERIS de l'arrêté du 22/12/2014.

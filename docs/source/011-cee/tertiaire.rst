@@ -8,6 +8,12 @@ Fiches BAT : enveloppe, équipements, chauffage, climatisation et services
 des bâtiments tertiaires. Beaucoup appliquent un facteur selon le secteur
 d'activité du bâtiment.
 
+.. warning::
+
+   **27 fiches sont supprimées depuis le 29 octobre 2026** (arrêté du 26 octobre 2026). La
+   bibliothèque les calcule encore. Les tableaux les signalent ; la liste et le contrôle à
+   ajouter à vos calculs sont dans :ref:`cee_fiches_supprimees_2026`.
+
 Tableau du secteur
 ------------------
 
@@ -199,7 +205,7 @@ Sortie réelle :
      - Fenêtre ou porte-fenêtre complète avec vitrage pariétodynamique (France métropolitaine)
      - ``CEE.BAT_EN_111(…)``
      - ``surface`` : ex. 400 · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'``
-     - en vigueur depuis le 31/07/2021, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 31/07/2021
    * - ``BAT-EN-112``
      - Revêtements réflectifs en toiture
      - ``CEE.BAT_EN_112(…)``
@@ -299,7 +305,7 @@ Sortie réelle :
      - Contrat de performance énergétique Services (CPE Services) Chauffage
      - ``CEE.BAT_SE_104(…)``
      - ``surface`` : ex. 400 · ``duree_garantie`` : ex. 3 (>= 2) · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``postes`` : ``'climatisation'`` · ``secteur_activite`` : ``'bureaux'``
-     - en vigueur depuis le 31/07/2019, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 31/07/2019
    * - ``BAT-SE-105``
      - Abaissement de la température de retour vers un réseau de chaleur
      - ``CEE.BAT_SE_105(…)``

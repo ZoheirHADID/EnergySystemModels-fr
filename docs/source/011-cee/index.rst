@@ -9,6 +9,12 @@ opérations standardisées, à une **date d'engagement** donnée : 214
 des 214 fiches en vigueur au 28/09/2026 ont leur calcul, et les
 277 fiches publiées depuis 2015 ont leurs dates de validité.
 
+.. warning::
+
+   **27 fiches sont supprimées depuis le 29 octobre 2026** (arrêté du 26 octobre 2026). La
+   bibliothèque les calcule encore. Les tableaux les signalent ; la liste et le contrôle à
+   ajouter à vos calculs sont dans :ref:`cee_fiches_supprimees_2026`.
+
 .. toctree::
    :maxdepth: 1
    :titlesonly:
@@ -99,7 +105,7 @@ dans :doc:`date_validite`.
      - Fenêtre ou porte-fenêtre complète avec vitrage pariétodynamique
      - ``CEE.BAR_EN_110(…)``
      - ``nombre_fenetres`` : ex. 8 · ``zone`` : ``"H1"``, ``"H2"``, ``"H3"`` · ``departement`` : ex. 69
-     - en vigueur depuis le 24/07/2020, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 24/07/2020
    * - ``BAR-EQ-101``
      - Lampe fluo-compacte de classe A
      - —
@@ -154,7 +160,7 @@ dans :doc:`date_validite`.
      - Contrat de Performance Energétique Services (CPE Services)
      - ``CEE.BAR_SE_105(…)``
      - ``duree_garantie`` : ex. 2 · ``nombre_appartements`` : ex. 40 · ``zone`` : ``"H1"``, ``"H2"``, ``"H3"`` · ``departement`` : ex. 69
-     - en vigueur depuis le 06/12/2018, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 06/12/2018
    * - ``BAR-SE-106``
      - Service de suivi des consommations d’énergie
      - ``CEE.BAR_SE_106(…)``
@@ -254,7 +260,7 @@ dans :doc:`date_validite`.
      - Récupérateur de chaleur à condensation
      - ``CEE.BAR_TH_122(…)``
      - ``nombre_appartements`` : ex. 40 · ``puissance_chaudieres_equipees`` : ex. 200 · ``puissance_chaufferie`` : ex. 300 · ``avec_bar_th_150`` : ``True`` ou ``False`` · ``puissance_pac`` : kW, si ``avec_bar_th_150=True`` · ``zone`` : ``"H1"``, ``"H2"``, ``"H3"`` · ``departement`` : ex. 69
-     - en vigueur depuis le 20/03/2015, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 20/03/2015
    * - ``BAR-TH-123``
      - Optimiseur de relance en chauffage collectif
      - ``CEE.BAR_TH_123(…)``
@@ -511,7 +517,7 @@ dans :doc:`date_validite`.
      - Fenêtre ou porte-fenêtre complète avec vitrage pariétodynamique (France métropolitaine)
      - ``CEE.BAT_EN_111(…)``
      - ``surface`` : ex. 400 · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``secteur_activite`` : ``'bureaux'``
-     - en vigueur depuis le 31/07/2021, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 31/07/2021
    * - ``BAT-EN-112``
      - Revêtements réflectifs en toiture
      - ``CEE.BAT_EN_112(…)``
@@ -611,7 +617,7 @@ dans :doc:`date_validite`.
      - Contrat de performance énergétique Services (CPE Services) Chauffage
      - ``CEE.BAT_SE_104(…)``
      - ``surface`` : ex. 400 · ``duree_garantie`` : ex. 3 (>= 2) · ``zone`` : ``'H1'`` · ``departement`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3`` · ``postes`` : ``'climatisation'`` · ``secteur_activite`` : ``'bureaux'``
-     - en vigueur depuis le 31/07/2019, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 31/07/2019
    * - ``BAT-SE-105``
      - Abaissement de la température de retour vers un réseau de chaleur
      - ``CEE.BAT_SE_105(…)``
@@ -848,7 +854,7 @@ dans :doc:`date_validite`.
      - Conduits de lumière naturelle
      - ``CEE.IND_BA_114(…)``
      - ``surface`` : ex. 500 · ``zone_geographique`` : ``"metropole"``, ``"outremer"``
-     - en vigueur depuis le 20/03/2015, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 20/03/2015
    * - ``IND-BA-115``
      - Tubes à LED à éclairage hémisphérique
      - —
@@ -863,7 +869,7 @@ dans :doc:`date_validite`.
      - Chauffage décentralisé performant
      - ``CEE.IND_BA_117(…)``
      - ``type_appareil`` : ``'radiant'`` · ``fonctionnement`` : ``'3*8h_ArrWE'`` · ``puissance_nominale`` : ex. 50 · ``zone`` : ``'H1'`` · ``Department`` : numéro (69) ou code (``"2A"``) — cf. ``CEE.H1/H2/H3``
-     - en vigueur depuis le 22/12/2017, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 22/12/2017
    * - ``IND-EN-101``
      - Isolation des murs (France d’outre-mer)
      - ``CEE.IND_EN_101(…)``
@@ -888,12 +894,12 @@ dans :doc:`date_validite`.
      - Économiseur sur les effluents gazeux d’une chaudière de production de vapeur
      - ``CEE.IND_UT_104(…)``
      - ``fonctionnement`` : ``'3*8h_ArrWE'`` · ``puissance_nominale`` : ex. 5000
-     - en vigueur depuis le 01/01/2015, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 01/01/2015
    * - ``IND-UT-105``
      - Brûleur micromodulant sur chaudière industrielle
      - ``CEE.IND_UT_105(…)``
      - ``fonctionnement`` : ``'3*8h_ArrWE'`` · ``puissance_nominale`` : ex. 5000
-     - en vigueur depuis le 01/01/2015, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 01/01/2015
    * - ``IND-UT-112``
      - Moteur haut rendement de classe IE2
      - —
@@ -928,7 +934,7 @@ dans :doc:`date_validite`.
      - Brûleur avec dispositif de récupération de chaleur sur un four industriel
      - ``CEE.IND_UT_118(…)``
      - ``nature`` : ``'recuperateur_fumees'`` · ``fonctionnement`` : ``'3*8h_ArrWE'`` · ``puissance_nominale`` : ex. 5000 · ``temperature_fumees`` : ex. 400
-     - en vigueur depuis le 01/01/2015, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 01/01/2015
    * - ``IND-UT-120``
      - Compresseur d’air basse pression à vis ou centrifuge
      - ``CEE.IND_UT_120(…)``
@@ -973,7 +979,7 @@ dans :doc:`date_validite`.
      - Condenseur sur les effluents gazeux d’une chaudière de production de vapeur
      - ``CEE.IND_UT_130(…)``
      - ``fonctionnement`` : ``'3*8h_ArrWE'`` · ``puissance_nominale`` : ex. 5000
-     - en vigueur depuis le 22/12/2015, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 22/12/2015
    * - ``IND-UT-131``
      - Isolation thermique des parois planes ou cylindriques sur des installations industrielles (France métropolitaine)
      - ``CEE.IND_UT_131(…)``
@@ -1060,12 +1066,12 @@ dans :doc:`date_validite`.
      - Stop & Start pour véhicules agricoles à moteur
      - ``CEE.AGRI_EQ_105(…)``
      - ``nombre_vehicules`` : ex. 3
-     - en vigueur depuis le 19/12/2018, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 19/12/2018
    * - ``AGRI-EQ-106``
      - Régulation de la ventilation des silos et des installations de stockage en vrac de céréales
      - ``CEE.AGRI_EQ_106(…)``
      - ``type_regulation`` : ``'capteurs_thermiques'`` · ``volume_cereales`` : ex. 2000
-     - en vigueur depuis le 10/01/2020, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 10/01/2020
    * - ``AGRI-EQ-107``
      - Isolation des parois de serre
      - ``CEE.AGRI_EQ_107(…)``
@@ -1261,7 +1267,7 @@ dans :doc:`date_validite`.
    * - ``TRA-EQ-101``
      - Unité de transport intermodal pour le transport combiné rail-route
      - ``CEE.TRA_EQ_101(…)``
-     - ``longueur_uti`` : ``'UTIinf9'`` · ``nb_voyage_an`` : ex. 2000 · ``nb_uti`` : ex. 100
+     - ``longueur_uti`` : ``'UTIinf9'``, ``'UTIsup9'`` (aussi pour moins de 9 m et plus de 30 t) · ``nb_voyage_an`` : ex. 200, par UTI · ``nb_uti`` : ex. 10
      - en vigueur depuis le 01/01/2015, sans fin connue
    * - ``TRA-EQ-103``
      - Télématique embarquée pour le suivi de la conduite d’un véhicule
@@ -1271,8 +1277,8 @@ dans :doc:`date_validite`.
    * - ``TRA-EQ-104``
      - Lubrifiant économiseur d’énergie pour véhicules légers
      - ``CEE.TRA_EQ_104(…)``
-     - ``volume_diesel_l`` : ex. 10000 · ``fuel_economy_diesel_pct`` : ex. 5 · ``volume_essence_l`` : ex. 0 · ``fuel_economy_essence_pct`` : ex. 0 · ``volume_mixte_l`` : ex. 0 · ``fuel_economy_mixte_pct`` : ex. 0
-     - en vigueur depuis le 01/01/2015, sans fin connue
+     - ``volume_diesel_l`` : ex. 10000 · ``fuel_economy_diesel_pct`` : ex. 1.5, en % · mêmes paramètres pour ``essence`` et ``mixte``
+     - **supprimée le 29/10/2026**, ouverte depuis le 01/01/2015
    * - ``TRA-EQ-106``
      - Pneus de véhicules légers à basse résistance au roulement
      - ``CEE.TRA_EQ_106(…)``
@@ -1281,17 +1287,17 @@ dans :doc:`date_validite`.
    * - ``TRA-EQ-107``
      - Unité de transport intermodal pour le transport combiné fluvial-route
      - ``CEE.TRA_EQ_107(…)``
-     - ``type_bateau`` : ``'Bateau DEK (1 000 t)'`` · ``bassin_navigation`` : ``'Seine'`` · ``nb_voyage_uti`` : ex. 100
+     - ``type_bateau`` : ``'Bateau DEK (1 000 t)'``, ``'Bateau RHK (1 350 t)'``, ``'Bateau Grand Rhénan (2 500 t)'``, ``'Bateau Convois (4 400 t)'`` · ``bassin_navigation`` : ``'Seine'``, ``'Rhône'``, ``'Nord Pas-de-Calais'``, ``'Rhin/Moselle'``, ``'Interbassin'`` · ``nb_voyage_uti`` : voyages **par an**, ex. 100
      - en vigueur depuis le 31/07/2015, sans fin connue
    * - ``TRA-EQ-108``
      - Wagon d'autoroute ferroviaire
      - ``CEE.TRA_EQ_108(…)``
-     - ``type_ligne`` : ``'Calais_Folkstone'`` · ``nb_voyage_ligne`` : ex. 2000 · ``distance_routiere_france`` : ex. 800 · ``distance_feroviaire_france`` : ex. 800
+     - ``type_ligne`` : ``'Calais_Folkstone'``, ``'Autre'`` · ``nb_voyage_ligne`` : voyages du relevé de 6 mois, ex. 200 · ``distance_routiere_france``, ``distance_feroviaire_france`` : km, si ``'Autre'``
      - en vigueur depuis le 22/12/2015, sans fin connue
    * - ``TRA-EQ-109``
      - Barge fluviale
      - ``CEE.TRA_EQ_109(…)``
-     - ``bassin_navigation`` : ``'seine'`` · ``tkm_releve`` : ex. 1000000 (≤ 6)
+     - ``bassin_navigation`` : ``'seine'``, ``'rhone'``, ``'nord_pas_de_calais'``, ``'rhin_moselle'``, ``'interbassin'`` · ``tkm_releve`` : t.km du relevé de 6 mois, ex. 1000000
      - en vigueur depuis le 31/07/2015, sans fin connue
    * - ``TRA-EQ-110``
      - Automoteur fluvial
@@ -1301,42 +1307,42 @@ dans :doc:`date_validite`.
    * - ``TRA-EQ-111``
      - Groupes frigorifiques autonomes à haute efficacité énergétique pour camions, semi remorques, remorques et caisses mobiles frigorifiques
      - ``CEE.TRA_EQ_111(…)``
-     - ``rg_pondere`` : ex. 5000
-     - en vigueur depuis le 14/12/2016, sans fin connue
+     - ``rg_pondere`` : ex. 2.5 (> 1,93 kWh frigorifiques par litre)
+     - **supprimée le 29/10/2026**, ouverte depuis le 14/12/2016
    * - ``TRA-EQ-113``
      - Lubrifiant économiseur d’énergie pour des véhicules de transport de personnes ou de marchandises
      - ``CEE.TRA_EQ_113(…)``
-     - ``volume_lubrifiant_m3`` : ex. 1000 · ``y1_pct`` : ex. 2 · ``y2_pct`` : ex. 4
-     - en vigueur depuis le 01/01/2015, sans fin connue
+     - ``volume_lubrifiant_m3`` : ex. 10 · ``y1_pct`` : huile de référence, négatif, ex. -0.5 · ``y2_pct`` : huile testée, ex. 1
+     - **supprimée le 29/10/2026**, ouverte depuis le 01/01/2015
    * - ``TRA-EQ-114``
      - Achat ou location d’un véhicule léger électrique neuf ou opération de rétrofit électrique d’un véhicule léger, par une collectivité locale ou une autre personne morale
      - ``CEE.TRA_EQ_114(…)``
-     - ``origine`` : ``'neuf'`` · ``categorie_vehicule`` : ``'M1'`` · ``nb_vehicules`` : ex. 3 · ``masse_ordre_marche_t`` : ex. 2 (≤ 1,55) · ``type_beneficiaire`` : ``'collectivite'`` · ``annee`` : ex. 2026 · ``emission_co2_g_km`` : ex. 0
+     - ``origine`` : ``'neuf'``, ``'retrofit'`` · ``categorie_vehicule`` : ``'M1'``, ``'N1'``, ``'N2'`` · ``nb_vehicules`` : ex. 3 · ``masse_ordre_marche_t`` : **en tonnes**, pour N1 et N2 · ``type_beneficiaire``, ``annee``, ``emission_co2_g_km`` : anciennes versions seulement
      - en vigueur, du 29/06/2015 au 31/12/2029
    * - ``TRA-EQ-115``
      - Véhicules de transport de marchandises optimisé
      - ``CEE.TRA_EQ_115(…)``
      - ``nb_vehicules`` : ex. 3
-     - en vigueur depuis le 01/01/2015, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 01/01/2015
    * - ``TRA-EQ-117``
      - Achat ou location d’un véhicule léger électrique neuf ou opération de rétrofit électrique d’un véhicule léger par des personnes physiques
      - ``CEE.TRA_EQ_117(…)``
-     - ``origine`` : ``'neuf'`` · ``categorie_vehicule`` : ``'M1'`` · ``masse_ordre_marche_t`` : ex. 2 (≤ 1,55) · ``nb_vehicules`` : ex. 3 · ``emission_co2_g_km`` : ex. 0
+     - ``origine`` : ``'neuf'``, ``'retrofit'`` · ``categorie_vehicule`` : ``'M1'``, ``'N1'``, ``'N2'`` · ``masse_ordre_marche_t`` : **en tonnes**, pour N1 et N2 · ``nb_vehicules`` : ex. 3 · ``emission_co2_g_km`` : anciennes versions seulement
      - en vigueur, du 29/06/2015 au 31/12/2029
    * - ``TRA-EQ-118``
      - Lubrifiant économiseur d’énergie pour la pêche professionnelle
      - ``CEE.TRA_EQ_118(…)``
-     - ``navires`` : ex. [{'facade': 'manche' · ``gain_pct`` : ex. 2
+     - ``navires`` : liste de dictionnaires ``facade``, ``art``, ``longueur``, ``volume_m3`` (lubrifiant) · ``gain_pct`` : ex. 1.5, en %
      - en vigueur depuis le 20/03/2015, sans fin connue
    * - ``TRA-EQ-119``
      - Optimisation de la combustion et de la propreté des moteurs Diesel
      - ``CEE.TRA_EQ_119(…)``
-     - ``type_acquisition`` : ``'auxiliaire'`` · ``gain`` : ex. 0.05 · ``volume_auxiliaire_m3`` : ex. 100 · ``concentration`` : ex. 10 · ``volume_carburant_m3`` : ex. 1000
-     - en vigueur depuis le 01/01/2015, sans fin connue
+     - ``type_acquisition`` : ``'auxiliaire'``, ``'carburant_traite'`` · ``gain`` : fraction, ex. 0.03 · ``volume_auxiliaire_m3`` : ex. 1 · ``concentration`` : litres d'auxiliaire par litre de gazole, ex. 0.001 · ``volume_carburant_m3`` : si ``'carburant_traite'``
+     - **supprimée le 29/10/2026**, ouverte depuis le 01/01/2015
    * - ``TRA-EQ-120``
      - Hélice avec tuyère sur une unité de transport fluvial
      - ``CEE.TRA_EQ_120(…)``
-     - ``type_unite`` : ``'automoteur'`` · ``bassin_navigation`` : ``'seine'`` · ``port_en_lourd_t`` : ex. 400 · ``puissance_kw`` : ex. 100 · ``tkm_releve`` : ex. 1000000 (≤ 6) · ``km_releve`` : ex. 0 (≤ 6)
+     - ``type_unite`` : ``'automoteur'``, ``'pousseur'`` · ``bassin_navigation`` : ``'seine'`` · automoteur : ``port_en_lourd_t``, ``tkm_releve`` · pousseur : ``puissance_kw``, ``km_releve`` (relevés de 6 mois)
      - en vigueur depuis le 22/12/2017, sans fin connue
    * - ``TRA-EQ-121``
      - Vélo à assistance électrique
@@ -1347,12 +1353,12 @@ dans :doc:`date_validite`.
      - « Stop & Start » pour engins automoteurs non routiers neufs
      - ``CEE.TRA_EQ_122(…)``
      - ``nb_engins`` : ex. 3
-     - en vigueur depuis le 31/01/2020, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 31/01/2020
    * - ``TRA-EQ-123``
      - Simulateur de conduite
      - ``CEE.TRA_EQ_123(…)``
      - ``categorie_vehicule`` : ``'M1'`` · ``nb_simulateurs`` : ex. 2
-     - en vigueur depuis le 10/01/2020, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 10/01/2020
    * - ``TRA-EQ-124``
      - Branchement électrique des navires et bateaux à quai
      - ``CEE.TRA_EQ_124(…)``
@@ -1362,11 +1368,11 @@ dans :doc:`date_validite`.
      - « Stop & Start » pour véhicules ferroviaires
      - ``CEE.TRA_EQ_125(…)``
      - ``type_vehicule`` : ``'fret'`` · ``nb_heures_moteur`` : ex. 500
-     - en vigueur, du 31/07/2021 au 31/03/2027
+     - **supprimée le 29/10/2026**, ouverte depuis le 31/07/2021
    * - ``TRA-EQ-126``
      - Remotorisation en propulsion électrique ou hybride d’un bateau naviguant en eaux intérieures
      - ``CEE.TRA_EQ_126(…)``
-     - ``motorisation_initiale`` : ``'thermique'`` · ``type_bateau`` : ``'plaisance'`` · ``heures_relevees`` : ex. 200 · ``puissance_initiale_kw`` : ex. 150 · ``puissance_initiale_ch`` : laissé vide dans l'exemple
+     - ``motorisation_initiale`` : ``'thermique'``, ``'diesel_electrique'`` · ``type_bateau`` : ``'plaisance'`` · ``heures_relevees`` : ex. 200 · ``puissance_initiale_kw`` : ex. 150, ou ``puissance_initiale_ch``
      - en vigueur, du 23/02/2022 au 28/02/2027
    * - ``TRA-EQ-127``
      - Acquisition d’un bateau neuf à propulsion électrique ou hybride, naviguant en eaux intérieures
@@ -1376,12 +1382,12 @@ dans :doc:`date_validite`.
    * - ``TRA-EQ-128``
      - Achat ou location d’un autocar ou d’un autobus électrique neuf ou réalisation d’une opération de rétrofit électrique d’autocar ou d’autobus
      - ``CEE.TRA_EQ_128(…)``
-     - ``categorie_vehicule`` : ``'autocar_standard'`` · ``nb_vehicules`` : ex. 3 · ``commune_listee_annexe_I`` : ex. False (≤ 250 000) · ``annee_engagement`` : ex. 2
+     - ``categorie_vehicule`` : ``'autocar_standard'``, ``'autobus_standard'`` · ``nb_vehicules`` : ex. 3 · ``commune_listee_annexe_I`` : ``True`` ou ``False``, pour un autobus · ``annee_engagement`` : anciennes versions seulement
      - en vigueur, du 29/12/2023 au 31/12/2029
    * - ``TRA-EQ-129``
      - Achat ou location d’un véhicule lourd électrique neuf de transport de marchandises ou issu d’une opération de rétrofit électrique
      - ``CEE.TRA_EQ_129(…)``
-     - ``operation`` : ``'neuf'`` · ``type_vehicule`` : ``'porteur'`` · ``nb_vehicules`` : ex. 3 · ``ptac_t`` : ex. 19 · ``commune_listee_annexe_I`` : ex. False (≤ 250 000 ; > 1 572 900)
+     - ``operation`` : ``'neuf'``, ``'retrofit'`` · ``type_vehicule`` : ``'porteur'``, ``'tracteur_routier'``, ``'benne_ordures_menageres'`` · ``nb_vehicules`` : ex. 3 · ``ptac_t`` : ex. 19, pour un porteur · ``commune_listee_annexe_I`` : ``True`` ou ``False``, pour une benne
      - en vigueur, du 01/01/2025 au 31/12/2029
    * - ``TRA-EQ-130``
      - Achat ou location d’un quadricycle électrique neuf
@@ -1396,7 +1402,7 @@ dans :doc:`date_validite`.
    * - ``TRA-EQ-132``
      - Appareil de mesure, d’analyse et d’optimisation de la consommation de carburant d’un navire de pêche
      - ``CEE.TRA_EQ_132(…)``
-     - ``type_navire`` : ``'art_trainant'`` · ``longueur`` : ex. 100 (≤ 16) · ``nb_jours_mer`` : ex. 200
+     - ``type_navire`` : ``'art_trainant'``, ``'art_dormant'``, ``'navire_ecole'`` · ``longueur`` : ex. 20, en m · ``nb_jours_mer`` : ex. 200
      - en vigueur, du 01/01/2025 au 31/12/2029
    * - ``TRA-EQ-133``
      - Achat ou location d’une voiture particulière électrique d’occasion
@@ -1407,12 +1413,12 @@ dans :doc:`date_validite`.
      - Formation d’un chauffeur de transport à la conduite économe
      - ``CEE.TRA_SE_101(…)``
      - ``categorie_vehicule`` : ``'N2'`` · ``nb_personnes_formees`` : ex. 10
-     - en vigueur depuis le 01/01/2015, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 01/01/2015
    * - ``TRA-SE-102``
      - Formation d’un chauffeur de véhicule léger à la conduite économe
      - ``CEE.TRA_SE_102(…)``
      - ``categorie_vehicule`` : ``'M1'`` · ``nb_personnes_formees`` : ex. 10
-     - en vigueur depuis le 01/01/2015, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 01/01/2015
    * - ``TRA-SE-104``
      - Station de gonflage des pneumatiques
      - —
@@ -1426,13 +1432,13 @@ dans :doc:`date_validite`.
    * - ``TRA-SE-106``
      - Mesure et optimisation des consommations de carburant pour une unité de transport fluvial
      - ``CEE.TRA_SE_106(…)``
-     - ``type_unite`` : ``'automoteur'`` · ``bassin_navigation`` : ``'seine'`` · ``equipement`` : ``'debitmetre'`` · ``port_en_lourd_t`` : ex. 400 (≤ 400) · ``puissance_kw`` : ex. 100 · ``tkm_releve`` : ex. 1000000 (≤ 6) · ``km_releve`` : ex. 0 (≤ 6)
+     - ``type_unite`` : ``'automoteur'``, ``'pousseur'`` · ``bassin_navigation`` : ``'seine'`` · ``equipement`` : ``'debitmetre'``, ``'debitmetre_et_navigation'`` · automoteur : ``port_en_lourd_t``, ``tkm_releve`` · pousseur : ``puissance_kw``, ``km_releve`` (relevés de 6 mois)
      - en vigueur depuis le 31/07/2015, sans fin connue
    * - ``TRA-SE-107``
      - Carénage sur une unité de transport fluvial
      - ``CEE.TRA_SE_107(…)``
-     - ``type_unite`` : ``'automoteur'`` · ``bassin_navigation`` : ``'seine'`` · ``port_en_lourd_t`` : ex. 400 · ``puissance_kw`` : ex. 100 · ``tkm_releve`` : ex. 1000000 (≤ 6) · ``km_releve`` : ex. 0 (≤ 6)
-     - en vigueur depuis le 22/12/2015, sans fin connue
+     - ``type_unite`` : ``'automoteur'``, ``'pousseur'``, ``'barge'`` · ``bassin_navigation`` : ``'seine'`` · automoteur : ``port_en_lourd_t``, ``tkm_releve`` · pousseur : ``puissance_kw``, ``km_releve`` (relevés de 6 mois)
+     - **supprimée le 29/10/2026**, ouverte depuis le 22/12/2015
    * - ``TRA-SE-108``
      - Gestion externalisée de la globalité du poste pneumatique (Véhicules de transport de marchandises)
      - ``CEE.TRA_SE_108(…)``
@@ -1452,17 +1458,17 @@ dans :doc:`date_validite`.
      - Gestion optimisée de la globalité du poste pneumatique (Véhicules de transport de personnes)
      - ``CEE.TRA_SE_111(…)``
      - ``nb_vehicules`` : ex. 3
-     - en vigueur depuis le 01/01/2015, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 01/01/2015
    * - ``TRA-SE-112``
      - Service d’autopartage en boucle
      - ``CEE.TRA_SE_112(…)``
      - ``nb_abonnements`` : ex. 100
-     - en vigueur depuis le 20/03/2015, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 20/03/2015
    * - ``TRA-SE-113``
      - Suivi des consommations de carburants grâce à des cartes privatives
      - ``CEE.TRA_SE_113(…)``
      - ``nb_cartes`` : ex. 100
-     - en vigueur depuis le 01/01/2015, sans fin connue
+     - **supprimée le 29/10/2026**, ouverte depuis le 01/01/2015
    * - ``TRA-SE-114``
      - Covoiturage de longue distance
      - —
@@ -1476,12 +1482,12 @@ dans :doc:`date_validite`.
    * - ``TRA-SE-116``
      - Fret ferroviaire
      - ``CEE.TRA_SE_116(…)``
-     - ``type_flux`` : ``'existant'`` · ``tkm`` : ex. 1000000 · ``duree_contrat_mois`` : ex. 12 · ``categorie_nst`` : ``'autre'`` · ``traction_100_electrique`` : ex. False (> 6 ; <= 12)
+     - ``type_flux`` : ``'existant'``, ``'nouveau'`` · ``tkm`` : t.km du relevé, ex. 1000000 · ``duree_contrat_mois`` : 3 à 12 · ``categorie_nst`` : ``'01'``, ``'07'``, ``'autres'``…, pour un flux nouveau · ``traction_100_electrique`` : anciennes versions seulement
      - en vigueur, du 29/10/2022 au 31/12/2029
    * - ``TRA-SE-117``
      - Fret fluvial
      - ``CEE.TRA_SE_117(…)``
-     - ``type_flux`` : ``'existant'`` · ``trajets`` : ex. [{'type_bateau': 'automoteur' (< 400) · ``duree_contrat_mois`` : ex. 12
+     - ``type_flux`` : ``'existant'``, ``'nouveau'`` · ``trajets`` : liste de dictionnaires ``type_bateau``, ``port_en_lourd_t`` ou ``puissance_kw``, ``voie``, ``tkm`` · ``duree_contrat_mois`` : 3 à 12
      - en vigueur, du 01/01/2025 au 31/12/2029
 
 

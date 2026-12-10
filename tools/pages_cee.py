@@ -39,6 +39,14 @@ import valeurs_cee  # noqa: E402
 
 DATE = "2026-09-28"
 
+# Supprimées le 29/10/2026 (arrêté du 26/10/2026), encore « applicables » pour la bibliothèque
+SUPPRIMEES_2026 = set("""
+AGRI-EQ-105 AGRI-EQ-106 BAR-EN-110 BAR-SE-105 BAR-TH-122 BAT-EN-111 BAT-SE-104
+IND-BA-114 IND-BA-117 IND-UT-104 IND-UT-105 IND-UT-118 IND-UT-130 TRA-EQ-104
+TRA-EQ-111 TRA-EQ-113 TRA-EQ-115 TRA-EQ-119 TRA-EQ-122 TRA-EQ-123 TRA-EQ-125
+TRA-SE-101 TRA-SE-102 TRA-SE-107 TRA-SE-111 TRA-SE-112 TRA-SE-113
+""".split())
+
 
 def executer(blocs):
     """Exécute les blocs dans un même espace de noms ; rend leurs sorties."""
@@ -329,7 +337,9 @@ def table_dates(secteurs, exemples=(), toutes=False):
                               % (nom, valeurs_cee.cellule(valeur, bornes)))
         valeur_cellule = " · ".join(detail).replace("\n", " ").replace("|", "/")
         debut, fin = _periode(info)
-        if toutes:
+        if code in SUPPRIMEES_2026:
+            statut = "**supprimée le 29/10/2026**, ouverte depuis le %s" % debut
+        elif toutes:
             # une date de fin future n'abroge rien : la fiche reste en vigueur
             if not info["date_fin"]:
                 statut = "en vigueur depuis le %s, sans fin connue" % debut
@@ -681,46 +691,46 @@ SECTEURS = {
         ref("RES-EC-104", "nb_luminaires_gradation", nb_luminaires_gradation=100, nb_luminaires_gradation_detection=50),
     ],
     "Transport": [
-        ref("TRA-EQ-101", "nb_voyage_an", longueur_uti="UTIinf9", nb_voyage_an=2000, nb_uti=100),
+        ref("TRA-EQ-101", "nb_voyage_an", longueur_uti="UTIinf9", nb_voyage_an=200, nb_uti=10),
         ref("TRA-EQ-103", "nb_vehicules", categorie_vehicule="M1", nb_vehicules=3),
-        ref("TRA-EQ-104", "volume_diesel_l", volume_diesel_l=10000, fuel_economy_diesel_pct=5, volume_essence_l=0, fuel_economy_essence_pct=0, volume_mixte_l=0, fuel_economy_mixte_pct=0),
+        ref("TRA-EQ-104", "volume_diesel_l", volume_diesel_l=10000, fuel_economy_diesel_pct=1.5),
         ref("TRA-EQ-106", "nb_pneus_classe_a", kilometrage_annuel_moyen=50000, nb_pneus_classe_a=4, nb_pneus_classe_b=0, nb_pneus_classe_c=0),
         ref("TRA-EQ-107", "nb_voyage_uti", type_bateau="Bateau DEK (1 000 t)", bassin_navigation="Seine", nb_voyage_uti=100),
-        ref("TRA-EQ-108", "nb_voyage_ligne", type_ligne="Calais_Folkstone", nb_voyage_ligne=2000, distance_routiere_france=800, distance_feroviaire_france=800),
+        ref("TRA-EQ-108", "nb_voyage_ligne", type_ligne="Calais_Folkstone", nb_voyage_ligne=200),
         ref("TRA-EQ-109", "tkm_releve", bassin_navigation="seine", tkm_releve=1000000),
         ref("TRA-EQ-110", "tkm_releve", type_automoteur="dek", bassin_navigation="seine", tkm_releve=1000000),
-        ref("TRA-EQ-111", "rg_pondere", rg_pondere=5000),
-        ref("TRA-EQ-113", "volume_lubrifiant_m3", volume_lubrifiant_m3=1000, y1_pct=2, y2_pct=4),
-        ref("TRA-EQ-114", "nb_vehicules", origine="neuf", categorie_vehicule="M1", nb_vehicules=3, masse_ordre_marche_t=2, type_beneficiaire="collectivite", annee=2026, emission_co2_g_km=0),
+        ref("TRA-EQ-111", "rg_pondere", rg_pondere=2.5),
+        ref("TRA-EQ-113", "volume_lubrifiant_m3", volume_lubrifiant_m3=10, y1_pct=-0.5, y2_pct=1),
+        ref("TRA-EQ-114", "nb_vehicules", origine="neuf", categorie_vehicule="M1", nb_vehicules=3),
         ref("TRA-EQ-115", "nb_vehicules", nb_vehicules=3),
-        ref("TRA-EQ-117", "nb_vehicules", origine="neuf", categorie_vehicule="M1", masse_ordre_marche_t=2, nb_vehicules=3, emission_co2_g_km=0),
-        ref("TRA-EQ-118", "gain_pct", navires=[{"facade": "manche", "art": "trainants", "longueur": 20, "volume_m3": 100}], gain_pct=2),
-        ref("TRA-EQ-119", "volume_carburant_m3", type_acquisition="auxiliaire", gain=0.05, volume_auxiliaire_m3=100, concentration=10, volume_carburant_m3=1000),
-        ref("TRA-EQ-120", "tkm_releve", type_unite="automoteur", bassin_navigation="seine", port_en_lourd_t=400, puissance_kw=100, tkm_releve=1000000, km_releve=0),
+        ref("TRA-EQ-117", "nb_vehicules", origine="neuf", categorie_vehicule="M1", nb_vehicules=3),
+        ref("TRA-EQ-118", "gain_pct", navires=[{"facade": "manche", "art": "trainants", "longueur": 20, "volume_m3": 10}], gain_pct=1.5),
+        ref("TRA-EQ-119", "volume_auxiliaire_m3", type_acquisition="auxiliaire", gain=0.03, volume_auxiliaire_m3=1, concentration=0.001),
+        ref("TRA-EQ-120", "tkm_releve", type_unite="automoteur", bassin_navigation="seine", port_en_lourd_t=400, tkm_releve=1000000),
         ref("TRA-EQ-121", "nb_cycles", mode_acquisition="location", nb_cycles=100),
         ref("TRA-EQ-122", "nb_engins", nb_engins=3),
         ref("TRA-EQ-123", "nb_simulateurs", categorie_vehicule="M1", nb_simulateurs=2),
         ref("TRA-EQ-124", "consommation_kwh", type_port="maritime", consommation_kwh=1000000),
         ref("TRA-EQ-125", "nb_heures_moteur", type_vehicule="fret", nb_heures_moteur=500),
-        ref("TRA-EQ-126", "heures_relevees", motorisation_initiale="thermique", type_bateau="plaisance", heures_relevees=200, puissance_initiale_kw=150, puissance_initiale_ch=None),
+        ref("TRA-EQ-126", "heures_relevees", motorisation_initiale="thermique", type_bateau="plaisance", heures_relevees=200, puissance_initiale_kw=150),
         ref("TRA-EQ-127", "puissance_kw", motorisation="electrique", type_bateau="plaisance", heures_relevees=200, puissance_kw=50),
-        ref("TRA-EQ-128", "nb_vehicules", categorie_vehicule="autocar_standard", nb_vehicules=3, commune_listee_annexe_I=False, annee_engagement=2),
-        ref("TRA-EQ-129", "nb_vehicules", operation="neuf", type_vehicule="porteur", nb_vehicules=3, ptac_t=19, commune_listee_annexe_I=False),
+        ref("TRA-EQ-128", "nb_vehicules", categorie_vehicule="autocar_standard", nb_vehicules=3),
+        ref("TRA-EQ-129", "nb_vehicules", operation="neuf", type_vehicule="porteur", nb_vehicules=3, ptac_t=19),
         ref("TRA-EQ-130", "nb_vehicules", acquereur="autre_personne_morale", categorie_vehicule="L7e-C", nb_vehicules=3),
-        ref("TRA-EQ-132", "nb_jours_mer", type_navire="art_trainant", longueur=100, nb_jours_mer=200),
+        ref("TRA-EQ-132", "nb_jours_mer", type_navire="art_trainant", longueur=20, nb_jours_mer=200),
         ref("TRA-EQ-133", "nb_vehicules", nb_vehicules=3),
         ref("TRA-SE-101", "nb_personnes_formees", categorie_vehicule="N2", nb_personnes_formees=10),
         ref("TRA-SE-102", "nb_personnes_formees", categorie_vehicule="M1", nb_personnes_formees=10),
         ref("TRA-SE-105", "nb_pneumatiques", nb_pneumatiques=100),
-        ref("TRA-SE-106", "tkm_releve", type_unite="automoteur", bassin_navigation="seine", equipement="debitmetre", port_en_lourd_t=400, puissance_kw=100, tkm_releve=1000000, km_releve=0),
-        ref("TRA-SE-107", "tkm_releve", type_unite="automoteur", bassin_navigation="seine", port_en_lourd_t=400, puissance_kw=100, tkm_releve=1000000, km_releve=0),
+        ref("TRA-SE-106", "tkm_releve", type_unite="automoteur", bassin_navigation="seine", equipement="debitmetre", port_en_lourd_t=400, tkm_releve=1000000),
+        ref("TRA-SE-107", "tkm_releve", type_unite="automoteur", bassin_navigation="seine", port_en_lourd_t=400, tkm_releve=1000000),
         ref("TRA-SE-108", "nb_ensembles_articules", nb_ensembles_articules=3, nb_porteurs=3),
         ref("TRA-SE-109", "nb_vehicules", nb_vehicules=3),
         ref("TRA-SE-110", "nb_ensembles_articules", nb_ensembles_articules=3, nb_porteurs=3),
         ref("TRA-SE-111", "nb_vehicules", nb_vehicules=3),
         ref("TRA-SE-112", "nb_abonnements", nb_abonnements=100),
         ref("TRA-SE-113", "nb_cartes", nb_cartes=100),
-        ref("TRA-SE-116", "tkm", type_flux="existant", tkm=1000000, duree_contrat_mois=12, categorie_nst="autre", traction_100_electrique=False),
+        ref("TRA-SE-116", "tkm", type_flux="existant", tkm=1000000, duree_contrat_mois=12),
         ref("TRA-SE-117", "trajets", type_flux="existant", trajets=[{"type_bateau": "automoteur", "port_en_lourd_t": 500, "voie": "seine", "tkm": 1000000}], duree_contrat_mois=12),
     ],
 }
