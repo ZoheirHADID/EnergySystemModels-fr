@@ -53,7 +53,7 @@ Sortie réelle :
    date_fin_fiche       None
    applicable           True
 
-Le montant en euros vient du prix interne ``CEE.euro_MWhcumac`` (5 €/MWh cumac par défaut). **Ce n'est pas un prix de marché** : le renseigner avant tout chiffrage (voir la variante ci-dessous).
+Le montant en euros vient du prix interne ``CEE.CEE.euro_MWhcumac`` (5 €/MWh cumac par défaut). **Ce n'est pas un prix de marché** : le renseigner avant tout chiffrage (voir la variante ci-dessous). **Piège** : après un simple ``import CEE``, écrire ``CEE.euro_MWhcumac = 8`` ne change rien, sans message. Passez par ``from CEE import CEE``, comme dans la variante.
  La zone climatique se donne par ``zone=H1`` / ``H2`` / ``H3`` ou par le département (``departement=69``, ``departement=2A``), selon la répartition officielle du ministère.
  Le calcul donne un **montant**, il ne vérifie pas l'**éligibilité** : les conditions techniques de la fiche (performances minimales, qualification du professionnel, pièces justificatives) restent à contrôler sur la fiche officielle. Une valeur hors des tableaux de la fiche lève une ``ValueError`` explicite plutôt que de rendre 0.
 
@@ -227,7 +227,7 @@ Paramètres à personnaliser
    * - ``return_details``
      - dictionnaire complet au lieu des kWh cumac
      - ``True`` / ``False``
-   * - ``CEE.euro_MWhcumac``
+   * - ``CEE.CEE.euro_MWhcumac``
      - prix du MWh cumac pour la colonne euro
      - €/MWh cumac, défaut 5
    * - ``bonification``

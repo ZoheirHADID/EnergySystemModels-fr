@@ -783,7 +783,7 @@ l'humidité des occupants ni la condensation.
    * - Température / débit de soufflage CTA
      - Repli quand aucun air n'est câblé (0 m³/h = pas de CTA)
 
-Signaux publiés : ``besoin_chauffage_W``, ``T_zone_C``, ``pertes_enveloppe_W``,
+Signaux publiés : ``besoin_chauffage_W``, ``t_zone_C``, ``pertes_enveloppe_W``,
 ``pertes_renouv_W``, ``capacite_J_K``, ``apports_internes_W``. Les signaux
 **entrants** sont acceptés : on peut piloter la température extérieure par une
 station météo ou la consigne par un régulateur.

@@ -402,8 +402,9 @@ sans page**, traités un par tour dans cet ordre :
   construction des scènes de validation appartient à `/loop-energysystemmodels`
   (`validation_publications.py`) ; le guide reprend chaque nouvelle scène par F9.
 - `fait` **F5 — `docs/generate_scene_figures.py`** (cf. D2 : livré sous le nom `generate_scene_exports.py`).
-- `à faire` **F3 — cliquet** : un test qui interdit le retour de
-  `energysystemmodels.` et des classes fictives dans `docs/source/`.
+- `fait` (2026-12-10) **F3 — cliquet** : `tools/cliquet_noms.py` vérifie que chaque import, chemin
+  pointé ou nom composé cité dans `docs/source/` existe dans la bibliothèque. À lancer à chaque
+  itération, avec le banc ; code de sortie 1 s'il reste un nom faux.
 - `fait` (2026-12-10 : relevés de scène contrôlés par `tools/releves_scenes.py`, 27 sur 27 ;
   sorties Python des pages à exemples comparées sans tolérance, six pages corrigées) **F4 — mesure complète** : un tour dédié à `--all` (54 pages non
   mesurées, ~1 min par page).

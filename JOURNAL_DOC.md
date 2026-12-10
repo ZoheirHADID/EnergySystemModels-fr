@@ -3167,3 +3167,11 @@ expliqués dans la page.
 - **Mesuré.** Valeurs relues sur chaque scène simulée ; série de la chaudière déroulée sur 48 h ; variantes du groupe froid et de l'antenne vapeur exécutées.
 - **Défaut.** La scène « Volume de batiment - CTA et echangeur EC » ne calcule rien et s'affiche convergée : `BUGS_LIB.md`, demande à la bibliothèque.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Pages `industrie`, `residentiel` et `tertiaire` (011-cee) dès le commit de la bibliothèque ; sinon recadrer F3.
+
+## 2026-12-10 (midi, 150) — F3 : aucun nom cité ne manque dans la bibliothèque
+
+- **Unité.** F3, cliquet des noms. Le banc exécute le code, il ne lit ni la prose ni les tables.
+- **Fait.** `tools/cliquet_noms.py` contrôle imports, chemins pointés et noms composés des 298 pages. Les noms cités pour dire qu'ils n'existent pas sont déclarés par page.
+- **Corrigé.** `012-electrical` : attributs inexistants dans la table (`Q_residuel`, `I_nouveau`…), remplacés par les vrais. `buildingrc` : signal `t_zone_C`. `melangeur_flash_stockage` : chemin du ballon dynamique. `011-cee/principe` : piège du prix, sans effet si on l'écrit sur le paquet (9 650 € au lieu de 15 440 €).
+- **Limite.** Un nom composé est accepté s'il figure n'importe où dans le code : le contrôle ne dit pas qu'il appartient à la classe citée. Les noms simples en minuscules ne sont pas contrôlés.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** `industrie`, `residentiel` et `tertiaire` après VB23 (lib `e2fff3ce`).

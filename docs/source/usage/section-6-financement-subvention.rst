@@ -70,7 +70,7 @@ Par quoi commencer, selon votre question
    * - « Ma fiche est-elle valable à ma date d'engagement ? »
      - :doc:`../011-cee/date_validite`
    * - « Combien cela représente-t-il en euros ? »
-     - :doc:`../011-cee/principe` — ``CEE.euro_MWhcumac`` vaut
+     - :doc:`../011-cee/principe` — ``CEE.CEE.euro_MWhcumac`` vaut
        **5 €/MWh cumac** par défaut. Ce n'est pas un prix de marché : remplacez-le
        par le vôtre
    * - « Quelles économies avant de chiffrer l'aide ? »

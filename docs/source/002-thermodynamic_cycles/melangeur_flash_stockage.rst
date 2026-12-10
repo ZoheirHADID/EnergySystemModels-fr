@@ -305,8 +305,8 @@ Sortie réelle :
 
 .. _flashtank_dynamique:
 
-Ballon dynamique physique (``ThermodynamicCycles.FlashTankDynamique``)
-----------------------------------------------------------------------
+Ballon dynamique physique (``ThermodynamicCycles.FlashTank.FlashTankDynamique``)
+--------------------------------------------------------------------------------
 
 Rôle
 ~~~~

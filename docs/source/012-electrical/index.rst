@@ -46,9 +46,10 @@ Les deux modèles, figure et fiche
      - Ce que la classe calcule
      - Ce qui reste à votre charge
    * - ``MotorPFCompensation(I, cos_phi, U=400, cos_phi_cible=None, gamme=...)``
-     - ``P``, ``Q``, ``Q_limite`` (0,5·P par défaut), ``Qc_theorique``,
-       ``Qc_normalise`` (gamme du marché), ``Q_residuel``, ``cos_phi_nouveau``,
-       ``I_nouveau``, ``gain_courant_%``, ``gain_pertes_%``, ``conforme``
+     - ``P``, ``Q``, ``Q_limite`` (0,5·P), ``Qc_th`` (théorique),
+       ``Qc`` (gamme du marché), ``Q_new`` (réactif restant), ``cos_phi_new``,
+       ``I_new``, ``gain_I`` et ``gain_pertes`` (%), ``conforme``. Le tableau ``df``
+       les nomme autrement : ``Qc_theorique_kVAr``, ``I_nouveau_A``…
      - Relever ``I`` et ``cos φ`` sur la plaque, choisir la tension et la gamme ;
        les harmoniques, la résonance avec le réseau et la tenue du condensateur
        ne sont pas modélisées

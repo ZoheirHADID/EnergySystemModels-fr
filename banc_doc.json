@@ -556,7 +556,7 @@
   "docs/source/002-thermodynamic_cycles/melangeur_flash_stockage.rst": {
    "blocs": 7,
    "empreinte": "0b87f86c613e7ac6",
-   "mesure": "2026-12-08T14:07",
+   "mesure": "2026-12-10T12:33",
    "figures": [
     "../images/schema_flowsheet_primitives.svg"
    ],
@@ -975,7 +975,7 @@
   "docs/source/003-batiment/buildingrc.rst": {
    "blocs": 8,
    "empreinte": "1ae9c31053da52ef",
-   "mesure": "2026-12-10T05:22",
+   "mesure": "2026-12-10T12:33",
    "figures": [
     "../images/schema_buildingrc_rc.svg"
    ],
@@ -2097,8 +2097,8 @@
   },
   "docs/source/011-cee/principe.rst": {
    "blocs": 6,
-   "empreinte": "0cc8f2a1b0fad8a0",
-   "mesure": "2026-12-10T12:14",
+   "empreinte": "c36044d5f7ddbfe2",
+   "mesure": "2026-12-10T12:33",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -2149,8 +2149,8 @@
   },
   "docs/source/012-electrical/index.rst": {
    "blocs": 7,
-   "empreinte": "9dcbba8e83890bf9",
-   "mesure": "2026-12-10T08:47",
+   "empreinte": "6783aa030968bfa5",
+   "mesure": "2026-12-10T12:33",
    "figures": [
     "/images/schema_electrique_compensation.svg",
     "/images/schema_electrique_transfo.svg"
