@@ -1505,9 +1505,9 @@
    "recul": null
   },
   "docs/source/005-aeraulic/coude_aeraulique.rst": {
-   "blocs": 4,
-   "empreinte": "98b3a5d99f2547b7",
-   "mesure": "2026-12-09T21:49",
+   "blocs": 6,
+   "empreinte": "06f7b8a0f70a99e6",
+   "mesure": "2026-12-10T15:18",
    "figures": [
     "../images/schema_edgedbend_air.svg"
    ],
@@ -1578,9 +1578,9 @@
    "recul": null
   },
   "docs/source/005-aeraulic/perte_pression_lineaire.rst": {
-   "blocs": 4,
-   "empreinte": "f82cab0e395f19ad",
-   "mesure": "2026-12-09T21:50",
+   "blocs": 5,
+   "empreinte": "b074247214af3f49",
+   "mesure": "2026-12-10T15:18",
    "figures": [
     "../images/schema_straightpipe_air.svg"
    ],

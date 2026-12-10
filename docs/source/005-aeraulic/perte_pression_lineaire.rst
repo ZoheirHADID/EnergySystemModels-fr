@@ -100,9 +100,23 @@ Ce qu'on personnalise
      - ``'circular'`` (défaut), ``'rectangular'`` (``a × b``) ou ``'oblong'`` (``a ≥ b``) ;
        ``a`` et ``b`` donnés sans ``shape`` basculent en rectangulaire
      - —
+   * - ``friction_model``
+     - ``'haaland'`` (défaut, formule directe) ou ``'colebrook'`` (formule de référence, résolue par itérations)
+     - —
+   * - ``material``
+     - Matériau nommé, par exemple ``'galvanized_steel'`` : remplace ``epsilon`` par la valeur de Rennels, *Pipe Flow*
+       (2022), Table 8.1 p. 94. Si la table donne une plage, choisir ``material_bound`` = ``'min'`` ou ``'max'``
+     - —
+   * - ``singular_losses`` / ``xi_singular``
+     - Coefficients des singularités du tronçon : une liste, ou leur somme. Les deux s'ajoutent
+     - —
+   * - ``d_equiv_model``
+     - Formule du diamètre rond équivalent affiché : ``'ashrae'`` (défaut) ou ``'mfa'`` (formule de cours, environ 1 % de
+       plus). **Sans effet sur la perte de charge**
+     - —
 
 Le modèle calcule le nombre de Reynolds puis le coefficient de perte de charge λ
-(Colebrook pour le régime turbulent), et en déduit la perte de charge linéaire
+(Haaland par défaut en régime turbulent), et en déduit la perte de charge linéaire
 :math:`\Delta P = \dfrac{\lambda}{d_{hyd}} \cdot \dfrac{\rho\, u^2}{2} \cdot L`.
 
 .. note::
@@ -151,6 +165,56 @@ Sortie réelle :
 Donner ``a`` et ``b`` suffit : le modèle calcule le diamètre hydraulique
 :math:`d_{hyd} = 4S/p` = 0,24 m. À 4,6 m/s, la gaine perd 1,10 Pa/m, soit 11,0 Pa sur
 ses 10 m.
+
+Variante : un tronçon avec ses singularités
+-------------------------------------------
+
+2 000 m³/h dans 20 m de gaine de 500 × 300 mm, en changeant un réglage à la fois :
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Aeraulic import StraightPipe
+    from ThermodynamicCycles.Connect import Fluid_connect
+    from ThermodynamicCycles.Source import Source
+
+    def gaine(**reglages):
+        air = Source.Object()
+        air.fluid, air.Ti_degC, air.Pi_bar, air.F_m3h = "air", 20, 1.01325, 2000
+        air.calculate()
+        g = StraightPipe()
+        g.a, g.b, g.L = 0.50, 0.30, 20            # 500 × 300 mm, 20 m
+        for nom, valeur in reglages.items():
+            setattr(g, nom, valeur)
+        Fluid_connect(g.Inlet, air.Outlet)
+        g.calculate()
+        return g
+
+    CAS = {
+        "réglages par défaut":            {},
+        "friction_model = 'colebrook'":   dict(friction_model="colebrook"),
+        "material = 'galvanized_steel'":  dict(material="galvanized_steel"),
+        "deux coudes 0,21 et une grille 2": dict(singular_losses=[0.21, 0.21, 2.0]),
+    }
+    for nom, reglages in CAS.items():
+        g = gaine(**reglages)
+        print(f"{nom:33} {g.j_linear:.3f} Pa/m   linéaire {g.delta_P_linear:5.2f} + singulière {g.delta_P_singular:5.2f}"
+              f" = {g.delta_P:5.2f} Pa")
+    print(f"gaine ronde équivalente : {1000 * gaine().d_equiv:.0f} mm")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    réglages par défaut               0.423 Pa/m   linéaire  8.45 + singulière  0.00 =  8.45 Pa
+    friction_model = 'colebrook'      0.429 Pa/m   linéaire  8.57 + singulière  0.00 =  8.57 Pa
+    material = 'galvanized_steel'     0.438 Pa/m   linéaire  8.76 + singulière  0.00 =  8.76 Pa
+    deux coudes 0,21 et une grille 2  0.423 Pa/m   linéaire  8.45 + singulière 19.99 = 28.45 Pa
+    gaine ronde équivalente : 420 mm
+
+* **Les singularités dominent** : deux coudes et une grille perdent plus du double des 20 m de gaine.
+* **La formule de frottement compte peu** : 1,4 % entre Haaland et Colebrook.
+* **Nommer le matériau change la rugosité** : 0,15 mm dans Rennels, 0,09 mm par défaut. L'écart est de 4 % ici.
+* **Ne comptez pas un coude deux fois** : soit dans ``singular_losses``, soit comme composant :doc:`coude_aeraulique`.
 
 Éprouver le modèle
 ------------------

@@ -15,11 +15,12 @@ Coude aéraulique — EdgedBend
 
 Chiffrer la perte de charge singulière d'un **coude de gaine** : on donne la
 section, l'angle de déviation et le débit d'air ; le modèle rend
-:math:`\Delta P = \xi \cdot \rho u^2 / 2`. Deux sources pour le coefficient ``xi`` :
+:math:`\Delta P = \xi \cdot \rho u^2 / 2`. Trois réglages pour le coefficient ``xi`` :
 
 - ``model = 'idelchik_6_7'`` (**défaut** depuis le 09/12/2026) : le Diagramme
-  6.7 d'Idel'chik complet, ζ = C₁·A·ζ_loc, A et ζ_loc lus dans les tables. Il ne
-  connaît **que l'angle** : ni rayon de cintrage, ni gorges.
+  6.7 d'Idel'chik complet, ζ = C₁·A·ζ_loc, A et ζ_loc lus dans les tables. Il
+  connaît l'angle et, si on le donne, le rapport de forme (:ref:`gaine
+  rectangulaire <coude_gaine_rectangulaire>`) : ni rayon de cintrage, ni gorges.
 - ``model = 'idelchik'`` : l'ancien calcul, la seule forme approchée
   :math:`\xi = 0{,}95 \sin^2(\theta/2) + 2{,}05 \sin^4(\theta/2)`, sans le
   facteur A : −17 % à 90°. Conservé pour rejouer une étude antérieure.
@@ -27,7 +28,7 @@ section, l'angle de déviation et le débit d'air ; le modèle rend
   ASHRAE (Handbook-Fundamentals 2001, ch. 34), par le **code de construction** du
   coude (``'CD3-1'`` embouti, ``'CD3-9'`` à gorges, ``'CR3-1'`` rectangulaire…).
 
-L'écart entre les deux est de premier ordre (facteur 9 sur l'exemple ci-dessous) :
+L'écart entre Idel'chik et ASHRAE est de premier ordre (facteur 11 sur l'exemple ci-dessous) :
 pour un coude réel de catalogue, préférez ``'ashrae'``.
 
 .. warning::
@@ -97,7 +98,7 @@ Ce qu'on personnalise
      - Section : fixe la vitesse ``u``, donc ``delta_P`` en :math:`u^2`
      - m ; ``a × b`` pour une gaine rectangulaire
    * - ``angle_deg``
-     - Angle de déviation, seule entrée du modèle Idel'chik : l'angle dont
+     - Angle de déviation : l'angle dont
        tourne l'air, entre le prolongement de l'axe d'entrée et l'axe de
        sortie — pas l'angle intérieur (schéma : :ref:`angle_deviation_coude`)
      - degrés, défaut ``90.0``
@@ -107,6 +108,14 @@ Ce qu'on personnalise
    * - ``ashrae_code``
      - Type de coude du catalogue ASHRAE (mode ``'ashrae'`` seulement)
      - ``'CD3-1'``, ``'CD3-9'``, ``'CD3-17'``, ``'CR3-1'``…
+   * - ``a0_over_b0``
+     - Rapport de forme d'une gaine rectangulaire, modèle ``'idelchik_6_7'`` :
+       ``b0`` est le côté **dans le plan où la gaine tourne**
+     - 0,25 à 8 ; vide = gaine ronde ou carrée
+   * - ``aspect_ratio``, ``r_over_W``
+     - La même chose pour les codes ASHRAE ``CR3`` : H/W (W dans le plan du
+       virage), et rayon à l'axe sur W
+     - refusé s'il manque
 
 Variante : le même coude décrit comme un coude embouti ASHRAE ``CD3-1``.
 
@@ -161,6 +170,127 @@ Sortie réelle :
 À débit et section identiques, le coefficient tombe de 1,188 (coude vif,
 Idel'chik) à 0,11 (``CD3-1`` embouti au diamètre de 250 mm) : la perte de charge
 passe de 22,91 Pa à 2,12 Pa.
+
+.. _coude_gaine_rectangulaire:
+
+Gaine rectangulaire : dans quel sens tourne-t-elle ?
+----------------------------------------------------
+
+Une gaine plate perd moins si elle tourne dans sa petite largeur. 3 000 m³/h dans une gaine de 600 × 200 mm, coude à 90° :
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Aeraulic import EdgedBend
+    from ThermodynamicCycles.Connect import Fluid_connect
+    from ThermodynamicCycles.Source import Source
+
+    def coude(**reglages):
+        air = Source.Object()
+        air.fluid, air.Ti_degC, air.Pi_bar, air.F_m3h = "air", 20, 1.01325, 3000
+        air.calculate()
+        c = EdgedBend()
+        c.a, c.b = 0.60, 0.20                     # gaine 600 × 200 mm
+        for nom, valeur in reglages.items():
+            setattr(c, nom, valeur)
+        Fluid_connect(c.Inlet, air.Outlet)
+        c.calculate()
+        return c
+
+    embouti = dict(model="ashrae", ashrae_code="CR3-1")
+    CAS = {
+        "vif, rapport de forme oublié":       {},
+        "vif, tourne dans la largeur 200 mm": dict(a0_over_b0=600 / 200),
+        "vif, tourne dans la largeur 600 mm": dict(a0_over_b0=200 / 600),
+        "arrondi r/W = 1, largeur 200 mm":    dict(embouti, r_over_W=1.0, aspect_ratio=600 / 200),
+        "arrondi r/W = 1, largeur 600 mm":    dict(embouti, r_over_W=1.0, aspect_ratio=200 / 600),
+    }
+    for nom, reglages in CAS.items():
+        c = coude(**reglages)
+        print(f"{nom:36} xi = {c.xi():.3f}   {c.delta_P:5.1f} Pa   à {c.u:.2f} m/s")
+    try:
+        coude(a0_over_b0=10)
+    except ValueError as erreur:
+        print("rapport de 10 refusé :", erreur)
+
+Sortie réelle :
+
+.. code-block:: text
+
+    vif, rapport de forme oublié         xi = 1.188    34.5 Pa   à 6.94 m/s
+    vif, tourne dans la largeur 200 mm   xi = 0.986    28.6 Pa   à 6.94 m/s
+    vif, tourne dans la largeur 600 mm   xi = 1.295    37.6 Pa   à 6.94 m/s
+    arrondi r/W = 1, largeur 200 mm      xi = 0.180     5.2 Pa   à 6.94 m/s
+    arrondi r/W = 1, largeur 600 mm      xi = 0.263     7.6 Pa   à 6.94 m/s
+    rapport de 10 refusé : hors de la table : 10.0
+
+* **Piège :** ``a`` **et** ``b`` **ne fixent que la section.** Ils ne disent pas dans quel sens la gaine tourne. Sans
+  ``a0_over_b0``, le coefficient reste celui d'une gaine carrée : ici 21 % de trop ou 8 % de moins, sans message.
+* **Le sens du virage compte** : 28,6 ou 37,6 Pa pour la même gaine.
+* **Arrondir le coude compte bien plus** : 5,2 Pa avec un rayon égal à la largeur, au lieu de 28,6.
+
+Contrôle : deux ouvrages, deux tables
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Le modèle par défaut lit Idel'chik. ASHRAE publie sa propre table pour le même coude vif rectangulaire. Chaque case donne le
+modèle, puis la valeur imprimée par ASHRAE :
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Aeraulic import EdgedBend
+
+    # ASHRAE Fundamentals 2001 (SI), ch. 34, table CR3-6 p. 34.54 : coude vif rectangulaire, Co selon H/W
+    RAPPORTS = (0.25, 1.0, 2.0, 4.0, 8.0)
+    CR3_6 = {20: (0.08, 0.07, 0.07, 0.06, 0.05), 45: (0.38, 0.34, 0.31, 0.27, 0.24),
+             60: (0.60, 0.55, 0.49, 0.43, 0.38), 90: (1.30, 1.18, 1.07, 0.92, 0.83)}
+    print("H/W            " + "   ".join(f"{r:11.2f}" for r in RAPPORTS))
+    for angle, publie in CR3_6.items():
+        cases = []
+        for r, co in zip(RAPPORTS, publie):
+            c = EdgedBend()
+            c.angle_deg, c.a0_over_b0 = angle, r          # modèle par défaut : Idel'chik, Diagramme 6.7
+            cases.append(f"{c.xi():.3f} / {co:.2f}")
+        print(f"{angle:3d}°           " + "    ".join(cases))
+
+Sortie réelle :
+
+.. code-block:: text
+
+    H/W                   0.25          1.00          2.00          4.00          8.00
+     20°           0.138 / 0.08    0.125 / 0.07    0.113 / 0.07    0.098 / 0.06    0.088 / 0.05
+     45°           0.350 / 0.38    0.318 / 0.34    0.286 / 0.31    0.248 / 0.27    0.223 / 0.24
+     60°           0.611 / 0.60    0.555 / 0.55    0.499 / 0.49    0.433 / 0.43    0.388 / 0.38
+     90°           1.307 / 1.30    1.188 / 1.18    1.069 / 1.07    0.927 / 0.92    0.832 / 0.83
+
+.. admonition:: Validation : coude vif rectangulaire, Idel'chik contre ASHRAE
+   :class: validation
+
+   **Source.** *ASHRAE Handbook — Fundamentals*, 2001 (SI), ch. 34, table CR3-6 p. 34.54. Modèle : Idel'chik, *Handbook of
+   Hydraulic Resistance*, 4ᵉ éd., 2008, Diagramme 6.7 p. 433. Les deux pages ont été relues.
+
+   **Montage.** Les 66 valeurs de la table : six angles, onze rapports de forme de 0,25 à 8.
+
+   .. list-table::
+      :header-rows: 1
+
+      * - Angle
+        - Écart du modèle à ASHRAE
+      * - 90°
+        - −0,1 à +0,7 %
+      * - 75°
+        - −1,0 à +0,1 %
+      * - 60°
+        - +0,1 à +2,5 %
+      * - 45°
+        - −8,5 à −5,8 %
+      * - 30°
+        - −6,8 à −0,8 %
+      * - 20°
+        - **+61 à +88 %**
+
+   **Ce que disent les chiffres.** De 30 à 90°, les deux ouvrages s'accordent à 9 % près, quel que soit le rapport de forme.
+   À 20°, ils se contredisent : 0,125 contre 0,07 en gaine carrée. La perte y est faible dans les deux cas.
+
+   **Conclusion.** L'effet du rapport de forme est validé de 30 à 90°. À 20°, retenez la valeur la plus forte, celle du modèle.
 
 Éprouver le modèle
 ------------------

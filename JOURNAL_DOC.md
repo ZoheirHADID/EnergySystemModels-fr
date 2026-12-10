@@ -3315,3 +3315,11 @@ expliqués dans la page.
 - **Fait.** Section « Débit réel selon l'autorité » dans `valve_3_voies` (quatre DN, deux caractéristiques), lignes ajoutées à la table de personnalisation.
 - **Contrôle.** ASHRAE HVAC Systems and Equipment 2024, ch. 46, fig. 21 p. 46.10, relevée au pixel : 2,2, 6,7, 4,4 et 0,1 points au plus. Fig. 22 (égal pourcentage) non retrouvée par la formule, dit sur la page.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Options restantes : gaines (`d_equiv_model`, `xi_singular`), coude rectangulaire (`a0_over_b0`), régulateur adaptatif.
+
+## 2026-12-10 (après-midi, 169) — Gaine et coude rectangulaires
+
+- **Unité.** `Aeraulic.EdgedBend` (`a0_over_b0`, `aspect_ratio`, `r_over_W`) et `Aeraulic.StraightPipe` (`friction_model`, `material`, `singular_losses`, `d_equiv_model`).
+- **Corrigé.** `perte_pression_lineaire` annonçait Colebrook ; le défaut est Haaland.
+- **Fait.** Section « dans quel sens tourne-t-elle ? » dans `coude_aeraulique` ; variante avec singularités dans `perte_pression_lineaire`. Piège : `a` et `b` ne fixent pas le rapport de forme du coude.
+- **Contrôle.** Idel'chik 2008 Diagramme 6.7 p. 433 contre ASHRAE Fundamentals 2001 table CR3-6 p. 34.54, 66 valeurs : 9 % au plus de 30 à 90°, 61 à 88 % à 20°.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Options restantes : régulateur adaptatif, `Reformer`, `AirCoolerDesignHEX.airflow_reference_degC`.
