@@ -1483,7 +1483,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Attendu.** `ValueError` nommée si la fraction est hors de 0-1 et si la consigne sort de la plage de la fiche.
 - **Par ailleurs.** 417 montants des 32 fiches industrielles comparés à leur section 5 : aucun écart.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-cee-bornes-2026-12-10.md`.
-- **Statut.** ouvert.
+- **Statut.** en partie corrigé (VB23, lib `e2fff3ce`), vérifié le 2026-12-10 : `taux_freinage` hors de 0-1 refusé. Restent : `rendement` sans borne dans IND-UT-138 et 139 (40 pour 0,40 : 844 506 MWh cumac au lieu de 4 947), `UnboundLocalError` d'IND-UT-135.
 
 ## 2026-12-10 — `CEE.BAT_TH_116` : colonne ECS d'une rédaction remplacée avant son entrée en vigueur
 
@@ -1493,7 +1493,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Second point.** `BAT_TH_111(taux_couverture=0.5)` accepté pour 50 % : volume divisé par 100.
 - **Par ailleurs.** 1 460 montants des 53 autres fiches tertiaires : aucun écart.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-cee-gtb-ecs-2026-12-10.md`.
-- **Statut.** ouvert ; la page fournit la fonction `gtb`.
+- **Statut.** corrigé (VB23, lib `e2fff3ce`), vérifié le 2026-12-10 : 1 598 montants sur 1 598 ; taux en fraction refusé. Fonction `gtb` retirée de la page.
 
 ## 2026-12-10 — `CEE` résidentiel : « non » lu comme « oui », taux en fraction, version de BAR-TH-174/175
 
@@ -1504,7 +1504,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Constat 4.** `BAR_TH_141` ignore `puissance_frigorifique` si `puissance_btu` est donné, même incohérent.
 - **Par ailleurs.** 1 287 montants des 56 fiches résidentielles : aucun écart.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-cee-residentiel-2026-12-10.md`.
-- **Statut.** ouvert.
+- **Statut.** constat 2 corrigé (VB23, lib `e2fff3ce`). Constats 1, 3 et 4 ouverts : 1 et 3 rejoués le 2026-12-10, inchangés.
 
 ## 2026-12-10 — `CEE` : 27 fiches supprimées encore applicables, saisies des fiches transport
 

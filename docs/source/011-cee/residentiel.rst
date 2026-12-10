@@ -653,11 +653,9 @@ Pièges
        print("BAR-TH-122, avec_bar_th_150 =", repr(choix), "->", mwh(calcul_CEE(
            "BAR-TH-122", nombre_appartements=40, puissance_chaudieres_equipees=200, puissance_chaufferie=300,
            avec_bar_th_150=choix, puissance_pac=100, zone="H1", **ref)))
-   # 3. le taux de couverture solaire se saisit en %
-   for T in (50, 0.5):
-       print("BAR-TH-102, taux_couverture =", T, "->", mwh(calcul_CEE("BAR-TH-102", besoin_annuel=10000, taux_couverture=T, **ref)))
-   # 4. cas refusés
-   for fiche, p in (("BAR-TH-171", dict(type_logement="maison", etas=1.45, surface_chauffee=110, zone="H2")),
+   # 3. cas refusés
+   for fiche, p in (("BAR-TH-102", dict(besoin_annuel=10000, taux_couverture=0.5)),
+                    ("BAR-TH-171", dict(type_logement="maison", etas=1.45, surface_chauffee=110, zone="H2")),
                     ("BAR-TH-173", dict(nombre_emetteurs=10, type_logement="maison", zone="H1")),
                     ("BAR-TH-141", dict(puissance_frigorifique=3.5, seer=7))):
        try:
@@ -673,8 +671,7 @@ Sortie réelle :
    BAR-TH-171, 90 m² -> 109.2 MWh cumac
    BAR-TH-122, avec_bar_th_150 = False -> 652.0 MWh cumac
    BAR-TH-122, avec_bar_th_150 = 'non' -> 434.7 MWh cumac
-   BAR-TH-102, taux_couverture = 50 -> 98.0 MWh cumac
-   BAR-TH-102, taux_couverture = 0.5 -> 1.0 MWh cumac
+   refusé : BAR-TH-102 : taux_couverture = 0.5 est attendu en % (50 pour 50 %), pas en fraction.
    refusé : BAR-TH-171 : etas = 1.45 semble exprimé en fraction ; la fiche l'exprime en % (ex. 126 pour 126 %).
    refusé : BAR-TH-173 : nombre_emetteurs = 10 ; la fiche exige 2 <= N < 10.
    refusé : BAR-TH-141 : puissance_frigorifique = 3.5 inconnu. Valeurs admises : 2.05, 2.64.
@@ -683,7 +680,8 @@ Sortie réelle :
    habitable réellement chauffée par la pompe à chaleur, pas une valeur arrondie.
 2. **Texte lu comme « oui ».** ``avec_bar_th_150="non"`` est traité comme ``True`` : le
    volume perd un tiers, sans message.
-3. **BAR-TH-102 accepte 0,5 pour 50 %** et rend un volume 100 fois trop petit.
+3. **Pourcentages.** ``taux_couverture`` et ``etas`` se saisissent en % : une fraction est
+   refusée.
 4. **BAR-TH-174 et 175 : avertissement de version.** Depuis le 1er septembre 2026, la
    bibliothèque prévient que « le montant peut être faux ». Les montants du Journal officiel
    du 23 août 2026 sont les mêmes. Les conditions ont changé : le logement doit être de

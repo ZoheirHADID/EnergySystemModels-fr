@@ -2084,8 +2084,8 @@
   },
   "docs/source/011-cee/industrie.rst": {
    "blocs": 4,
-   "empreinte": "96cd22f03c2a3a01",
-   "mesure": "2026-12-10T10:29",
+   "empreinte": "ea3f2b34bb440d3d",
+   "mesure": "2026-12-10T12:40",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -2123,8 +2123,8 @@
   },
   "docs/source/011-cee/residentiel.rst": {
    "blocs": 6,
-   "empreinte": "8529c9874de3aaf7",
-   "mesure": "2026-12-10T10:29",
+   "empreinte": "4c26f0c9a1589383",
+   "mesure": "2026-12-10T12:40",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -2136,8 +2136,8 @@
   },
   "docs/source/011-cee/tertiaire.rst": {
    "blocs": 7,
-   "empreinte": "ef0fd2dbbe900e69",
-   "mesure": "2026-12-10T10:29",
+   "empreinte": "d7b1ae29bd603729",
+   "mesure": "2026-12-10T12:40",
    "figures": [],
    "blocage": null,
    "motif": "",

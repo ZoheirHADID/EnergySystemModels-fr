@@ -383,8 +383,10 @@ Pièges
 ------
 
 * **IND-UT-133** : ``taux_freinage`` est une **fraction** (0,30 pour 30 %). Saisir 30
-  multiplie le volume par 100, sans alerte. Même règle pour ``rendement`` dans
-  IND-UT-138 et IND-UT-139.
+  est refusé (version 202612100008 ou plus récente).
+* **IND-UT-138 et IND-UT-139** : ``rendement`` est aussi une fraction, mais **rien ne
+  contrôle la saisie**. Avec 40 au lieu de 0,40, IND-UT-138 rend un volume 171 fois trop
+  grand (voir le contrôle ci-dessous).
 * **IND-UT-131** : il n'y a pas de forfait entre 10 et 40 °C ; le calcul est refusé.
 * **IND-UT-135** : la fiche couvre des consignes de 12 à 21 °C. Hors de cette plage, le
   calcul s'arrête sur ``UnboundLocalError``, un message qui ne dit pas la cause.
@@ -486,16 +488,17 @@ jour.
              if abs(calcul_CEE(fiche, date_engagement="2026-09-28", **p) - officiel) > 1e-6 * officiel]
    print(len(cas), "montants,", len({c[0] for c in cas}), "fiches,", len(ecarts), "écart")
 
-   # cas refusé, et saisie fausse acceptée
-   try:
-       calcul_CEE("IND-UT-131", date_engagement="2026-09-28", fonctionnement="1*8h",
-                  Temperature=25, Geometry="plan", S=100)
-   except ValueError as e:
-       print("refusé :", e)
-   for F in (0.30, 30):
-       kwh = calcul_CEE("IND-UT-133", date_engagement="2026-09-28", heures_fonctionnement=2000,
-                        taux_freinage=F, puissance_utile=75)
-       print("taux_freinage =", F, "->", mwh(kwh))
+   # cas refusés
+   for fiche, p in (("IND-UT-131", dict(fonctionnement="1*8h", Temperature=25, Geometry="plan", S=100)),
+                    ("IND-UT-133", dict(heures_fonctionnement=2000, taux_freinage=30, puissance_utile=75))):
+       try:
+           calcul_CEE(fiche, date_engagement="2026-09-28", **p)
+       except ValueError as e:
+           print("refusé :", e)
+   # saisie fausse acceptée
+   for r in (0.40, 40):
+       kwh = calcul_CEE("IND-UT-138", date_engagement="2026-09-28", D=5000, Precup=300, rendement=r, Pconso=50)
+       print("IND-UT-138, rendement =", r, "->", mwh(kwh))
 
 Sortie réelle :
 
@@ -503,8 +506,9 @@ Sortie réelle :
 
    417 montants, 32 fiches, 0 écart
    refusé : IND-UT-131 vA37-2 : température du fluide 25.0 °C hors des plages de la fiche (-80 < T <= 10 ou T > 40).
-   taux_freinage = 0.3 -> 416.2 MWh cumac
-   taux_freinage = 30 -> 41 625.0 MWh cumac
+   refusé : IND-UT-133 : taux_freinage = 30 est une fraction entre 0 et 1 (0.05 pour 5 %).
+   IND-UT-138, rendement = 0.4 -> 4 946.9 MWh cumac
+   IND-UT-138, rendement = 40 -> 844 506.5 MWh cumac
 
 .. admonition:: Validation : 417 montants des fiches officielles
    :class: validation

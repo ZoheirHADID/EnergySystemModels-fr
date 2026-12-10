@@ -3175,3 +3175,11 @@ expliqués dans la page.
 - **Corrigé.** `012-electrical` : attributs inexistants dans la table (`Q_residuel`, `I_nouveau`…), remplacés par les vrais. `buildingrc` : signal `t_zone_C`. `melangeur_flash_stockage` : chemin du ballon dynamique. `011-cee/principe` : piège du prix, sans effet si on l'écrit sur le paquet (9 650 € au lieu de 15 440 €).
 - **Limite.** Un nom composé est accepté s'il figure n'importe où dans le code : le contrôle ne dit pas qu'il appartient à la classe citée. Les noms simples en minuscules ne sont pas contrôlés.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** `industrie`, `residentiel` et `tertiaire` après VB23 (lib `e2fff3ce`).
+
+## 2026-12-10 (midi, 151) — CEE : industrie, résidentiel et tertiaire après VB23
+
+- **Unité.** Trois pages de 011-cee, lib `e2fff3ce`.
+- **Fait.** `tertiaire` : la fonction de contournement `gtb` est retirée, la bibliothèque donne le bon montant d'ECS pour BAT-TH-116 ; un avertissement invite à refaire les dossiers déjà chiffrés. `industrie` et `residentiel` : les saisies en mauvaise unité sont montrées comme refusées.
+- **Mesuré.** 1 598 montants sur 1 598 pour les 54 fiches tertiaires (24 écarts auparavant). Toutes les sorties des trois pages rejouées.
+- **Reste ouvert côté bibliothèque.** `rendement` sans borne (IND-UT-138 et 139), erreur interne d'IND-UT-135, « non » lu comme « oui » (BAR-TH-122), avertissement de version de BAR-TH-174.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** G2b : réductions, élargissements et tés au squelette complet.

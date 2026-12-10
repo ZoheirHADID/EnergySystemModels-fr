@@ -588,45 +588,35 @@ Sortie réelle :
 Gestion technique du bâtiment (BAT-TH-116)
 ------------------------------------------
 
-.. warning::
-
-   Pour l'usage ``ecs``, la bibliothèque applique un barème remplacé avant son entrée en
-   vigueur. Seuls les bureaux sont justes. Les autres usages sont exacts. Calculez l'ECS
-   avec la table ci-dessous.
-
-La fiche A62.6 a été publiée deux fois sous le même numéro : le 30 août 2024, puis le
-16 novembre 2024 avec une colonne ECS corrigée (arrêté du 24 octobre 2024, article 1er).
-La seconde rédaction est celle qui s'applique depuis le 1er janvier 2025.
-
-Hôtel de 1 000 m² en zone H1, système de classe A, chauffage et ECS :
+La fiche compte chaque usage piloté : chauffage, refroidissement, ECS, éclairage et
+auxiliaires. Donnez la surface concernée par usage. Hôtel de 1 000 m² en zone H1, système
+de classe A :
 
 .. code-block:: python
 
-   # kWh cumac/m², rédaction du 16 novembre 2024
-   ECS_116 = {"A": {"bureaux": 15, "enseignement": 30, "commerces": 32, "hotellerie_restauration": 87, "sante": 82},
-              "B": {"bureaux": 7, "enseignement": 13, "commerces": 14, "hotellerie_restauration": 40, "sante": 38}}
-   ZONE_116 = {"H1": 1.1, "H2": 0.9, "H3": 0.6}
-
-   def gtb(surfaces, classe, zone, secteur_activite):
-       """BAT-TH-116 avec la colonne ECS en vigueur (kWh cumac)."""
-       autres = {u: s for u, s in surfaces.items() if u != "ecs"}
-       total = ECS_116[classe][secteur_activite] * ZONE_116[zone] * surfaces.get("ecs", 0)
-       if autres:
-           total += calcul_CEE("BAT-TH-116", date_engagement="2026-09-28", surfaces=autres,
-                               classe=classe, zone=zone, secteur_activite=secteur_activite)
-       return total
-
-   hotel = dict(surfaces={"chauffage": 1000, "ecs": 1000}, classe="A", zone="H1",
-                secteur_activite="hotellerie_restauration")
-   print("bibliothèque :", mwh(calcul_CEE("BAT-TH-116", date_engagement="2026-09-28", **hotel)))
-   print("fiche en vigueur :", mwh(gtb(**hotel)))
+   hotel = dict(classe="A", zone="H1", secteur_activite="hotellerie_restauration")
+   for surfaces in ({"chauffage": 1000}, {"chauffage": 1000, "ecs": 1000}):
+       print(" + ".join(surfaces), "->", mwh(calcul_CEE("BAT-TH-116", date_engagement="2026-09-28",
+                                                        surfaces=surfaces, **hotel)))
 
 Sortie réelle :
 
 .. code-block:: text
 
-   bibliothèque : 475.2 MWh cumac
-   fiche en vigueur : 535.7 MWh cumac
+   chauffage -> 440.0 MWh cumac
+   chauffage + ecs -> 535.7 MWh cumac
+
+.. warning::
+
+   **Dossier déjà chiffré avec l'ECS ?** Refaites le calcul avec la version 202612100008 ou
+   plus récente. Les versions précédentes appliquaient une colonne ECS remplacée avant son
+   entrée en vigueur : 475,2 MWh cumac pour cet hôtel, et trop pour l'enseignement et la
+   santé. Les bureaux et les autres usages étaient justes.
+
+La fiche A62.6 a été publiée deux fois sous le même numéro : le 30 août 2024, puis le
+16 novembre 2024 avec la colonne ECS corrigée (arrêté du 24 octobre 2024, article 1er).
+La seconde rédaction s'applique depuis le 1er janvier 2025. Si vous contrôlez un montant à
+la main, vérifiez la date de votre copie.
 
 Pièges
 ------
@@ -635,15 +625,13 @@ Pièges
 
    ref = dict(date_engagement="2026-09-28")
 
-   # 1. un taux se saisit en %, une efficacité en fraction
-   for T in (50, 0.5):
-       print("BAT-TH-111, taux_couverture =", T, "->", mwh(calcul_CEE("BAT-TH-111", besoin_annuel=100000, taux_couverture=T, **ref)))
-   # 2. pompe à chaleur : le facteur R saute à 40 % de la chaufferie
+   # 1. pompe à chaleur : le facteur R saute à 40 % de la chaufferie
    for P in (119, 120):
        print("BAT-TH-163,", P, "kW sur 300 ->", mwh(calcul_CEE("BAT-TH-163", surface=400, puissance_thermique=P, zone="H1",
              secteur_activite="bureaux", etas=130, puissance_chaufferie=300, **ref)))
-   # 3. cas refusés
-   for fiche, p in (("BAT-TH-154", dict(nombre_unites=10, efficacite=80, debits="egaux", usage="hotellerie", zone="H1")),
+   # 2. et 3. cas refusés
+   for fiche, p in (("BAT-TH-111", dict(besoin_annuel=100000, taux_couverture=0.5)),
+                    ("BAT-TH-154", dict(nombre_unites=10, efficacite=80, debits="egaux", usage="hotellerie", zone="H1")),
                     ("BAT-TH-121", dict(besoin_annuel=100000, taux_couverture=0.6, type_chauffe_eau="individuel")),
                     ("BAT-EN-101", dict(surface=400, zone="H1", secteur_activite="bureau"))):
        try:
@@ -655,19 +643,19 @@ Sortie réelle :
 
 .. code-block:: text
 
-   BAT-TH-111, taux_couverture = 50 -> 980.0 MWh cumac
-   BAT-TH-111, taux_couverture = 0.5 -> 9.8 MWh cumac
    BAT-TH-163, 119 kW sur 300 -> 228.5 MWh cumac
    BAT-TH-163, 120 kW sur 300 -> 576.0 MWh cumac
+   refusé : BAT-TH-111 : taux_couverture = 0.5 est attendu en % (50 pour 50 %), pas en fraction.
    refusé : BAT-TH-154 : efficacite = 80 > 1 ; l'exprimer en fraction (35 % -> 0,35).
    refusé : BAT-TH-121 : taux_couverture = 0.6 hors de ]50 ; 100] %.
    refusé : BAT-EN-101 : secteur_activite = 'bureau' inconnu. Valeurs admises : 'bureaux', 'enseignement', 'commerces', 'hotellerie_restauration', 'sante', 'autres'.
 
-1. **BAT-TH-111 accepte 0,5 pour 50 %** et rend un volume 100 fois trop petit. Saisissez
-   ``taux_couverture`` en pourcentage, ou donnez ``production_solaire_utile`` en kWh/an.
-2. **Facteur R.** Sous 40 % de la puissance de la chaufferie (BAT-TH-162, 163, 164), R est
+1. **Facteur R.** Sous 40 % de la puissance de la chaufferie (BAT-TH-162, 163, 164), R est
    le rapport des puissances ; à partir de 40 %, R = 1. Pour BAT-TH-110, le seuil est d'un
    tiers.
+2. **Un taux se saisit en %, une efficacité en fraction** : 50 pour ``taux_couverture``, 0,80
+   pour ``efficacite``. L'inverse est refusé. Pour BAT-TH-111, vous pouvez aussi donner
+   ``production_solaire_utile`` en kWh/an.
 3. **Les noms de secteur changent d'une fiche à l'autre** : ``"commerces"`` pour
    BAT-EN-101, ``"commerce"`` pour BAT-EN-106. Le message d'erreur liste les valeurs admises.
 
@@ -882,24 +870,13 @@ jour.
 
    ecarts = [(f, p, o, calcul_CEE(f, date_engagement="2026-09-28", **p)) for f, p, o in cas]
    ecarts = [(f, p, o, c) for f, p, o, c in ecarts if abs(c - o) > 1e-6 * max(o, 1)]
-   print(len(cas), "montants,", len({c[0] for c in cas}), "fiches,", len(ecarts), "écarts")
-   for f, p, o, c in ecarts:
-       if p["zone"] == "H1":
-           print(f, p["classe"], p["secteur_activite"], *p["surfaces"], f": fiche {o / 110:.0f}, calcul {c / 110:.0f} kWh cumac/m²")
+   print(len(cas), "montants,", len({c[0] for c in cas}), "fiches,", len(ecarts), "écart")
 
 Sortie réelle :
 
 .. code-block:: text
 
-   1598 montants, 54 fiches, 24 écarts
-   BAT-TH-116 A enseignement ecs : fiche 30, calcul 82 kWh cumac/m²
-   BAT-TH-116 A commerces ecs : fiche 32, calcul 30 kWh cumac/m²
-   BAT-TH-116 A hotellerie_restauration ecs : fiche 87, calcul 32 kWh cumac/m²
-   BAT-TH-116 A sante ecs : fiche 82, calcul 87 kWh cumac/m²
-   BAT-TH-116 B enseignement ecs : fiche 13, calcul 38 kWh cumac/m²
-   BAT-TH-116 B commerces ecs : fiche 14, calcul 13 kWh cumac/m²
-   BAT-TH-116 B hotellerie_restauration ecs : fiche 40, calcul 14 kWh cumac/m²
-   BAT-TH-116 B sante ecs : fiche 38, calcul 40 kWh cumac/m²
+   1598 montants, 54 fiches, 0 écart
 
 .. admonition:: Validation : 1 598 montants des fiches officielles
    :class: validation
@@ -929,22 +906,20 @@ Sortie réelle :
         - 0
       * - BAT-TH-116 A, hôtellerie, ECS, avant facteur de zone
         - 87
-        - 32
-        - −63 %
+        - 87
+        - 0
       * - BAT-TH-116 A, enseignement, ECS, avant facteur de zone
         - 30
-        - 82
-        - +173 %
-      * - 53 autres fiches
-        - 1 460 montants
-        - 1 460 identiques
+        - 30
+        - 0
+      * - 54 fiches, ensemble
+        - 1 598 montants
+        - 1 598 identiques
         - 0
 
-   **Ce que disent les chiffres.** Les 24 écarts sont tous dans la colonne ECS de
-   BAT-TH-116 : quatre secteurs, deux classes, trois zones. Le code suit la rédaction du
-   30 août 2024, remplacée le 16 novembre 2024.
+   **Ce que disent les chiffres.** Ce contrôle avait trouvé 24 écarts dans la colonne ECS de
+   BAT-TH-116 ; ils ont disparu avec la version 202612100008.
 
-   **Conclusion.** Montants validés à cette date pour 53 fiches. BAT-TH-116 est validée
-   hors ECS ; pour l'ECS, utilisez ``gtb``. L'éligibilité et les anciennes versions ne sont
+   **Conclusion.** Montants validés à cette date pour les 54 fiches. L'éligibilité et les anciennes versions ne sont
    pas contrôlées ici, ni les 15 fiches modifiées le 28/11/2026
    (:ref:`cee_fiches_modifiees_2026`).
