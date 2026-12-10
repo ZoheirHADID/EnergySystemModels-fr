@@ -556,9 +556,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/melangeur_flash_stockage.rst": {
-   "blocs": 10,
-   "empreinte": "46c287eafdae916c",
-   "mesure": "2026-12-10T14:17",
+   "blocs": 13,
+   "empreinte": "fc820c396b3b157d",
+   "mesure": "2026-12-10T16:01",
    "figures": [
     "../images/schema_flowsheet_primitives.svg"
    ],

@@ -1755,3 +1755,11 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - Mesuré ensuite (it. 167) : `EchangeurCalandreDesignHEX` (`pas_tubes`), `AirCoolerDesignHEX` (`d_vent`), `FanSystemEffect` (`l_over_Le`), `Combustor_cantera` (`AIR_EXCESS`), `MultiEffectEvaporator` (`x_in`, port solution).
 - `CurvedBend` : `R_0` vide figé à 20 mm par le calcul que lance le raccordement, donc **faux dès le premier calcul** (DN100 : 512,6 Pa au lieu de 52,4 ; `out_of_domain` à `True`).
 - Après correction : rejouer `compresseur_reutilise` et `coude_rayon_vide`, retirer les renvois.
+
+## `FlashTank.MulticomponentFlash` — flash non convergé rendu sans avertir, gaz nommé « liquid » (2026-12-10)
+
+- **Convergence.** `calculate` sort de la boucle à `max_iter=50` sans erreur ni statut. CH4 0,75 / C3H8 0,25, PR, 270 K : à 98 bar Psi = 0,5426 au lieu de 0,5320 (437 itérations) ; à 101 bar Psi = 0,527 alors que le mélange est monophasique.
+- **Phase.** `stability_test` nomme « liquid » tout mélange dont la cubique n'a qu'une racine : gaz naturel à 20 °C et 1 bar (Z = 0,997 ; 0,8 kg/m³).
+- **Contournement écrit.** `melangeur_flash_stockage`, pièges : `stability_check = True`, `max_iter=2000`, phase à ne pas lire.
+- **Demande.** `sprint/demande-loop-doc-fr-flash-convergence-2026-12-10.md`.
+- **Statut.** ouvert.

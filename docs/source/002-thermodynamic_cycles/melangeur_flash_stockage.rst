@@ -694,6 +694,10 @@ Paramètres à personnaliser (flash multi-constituants)
        (utilisés si ``K_values`` est vide)
      - —
      - K, Pa
+   * - ``stability_check``
+     - Vérifie d'abord que le mélange se sépare ; agit avec ``CoolPropEOS`` seulement. **À activer**
+     - ``False`` (défaut), ``True``
+     - —
    * - ``molar_masses``
      - Masses molaires, pour publier des débits massiques sur les ports ;
        absentes, ``Outlet_*.F`` restent ``None``
@@ -762,9 +766,157 @@ Sortie réelle :
 
    Refusé, phase : liquid
 
+.. _flash_coolprop:
+
+Variante : un gaz naturel refroidi, avec CoolProp
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``CoolPropEOS`` calcule les :math:`K_i` pour les corps purs de CoolProp : hydrocarbures, azote, CO₂… Ici, un gaz naturel
+à 40 bar : à partir de quelle température condense-t-il ?
+
+.. code-block:: python
+
+    # variante : équation d'état de CoolProp, pour tout mélange de ses corps purs
+    from ThermodynamicCycles.FlashTank.coolprop_eos import CoolPropEOS
+
+    def flash(melange, T_degC, P_bar, equation="PR", kij=None):
+        """Flash de 1 mol/s de mélange (noms CoolProp, fractions molaires)."""
+        ballon = MulticomponentFlash.Object()
+        ballon.Inlet.set_composition(melange, basis="mole")
+        ballon.F_mol = 1.0
+        ballon.eos = CoolPropEOS(list(melange), backend=equation, kij=kij)
+        ballon.T, ballon.P = T_degC + 273.15, P_bar * 1e5
+        ballon.stability_check = True
+        ballon.calculate()
+        return ballon
+
+    gaz = {"Methane": 0.85, "Ethane": 0.08, "n-Propane": 0.05, "n-Butane": 0.02}
+    for T in (-40, -20, -10, 0):
+        try:
+            ballon = flash(gaz, T, 40)
+            print(f"{T:4d} °C : {100 * ballon.L_mol:4.1f} % de condensat, dont {100 * ballon.x['n-Butane']:.0f} % de butane")
+        except SinglePhaseError:
+            print(f"{T:4d} °C : une seule phase, aucun condensat")
+
+Sortie réelle :
+
+.. code-block:: text
+
+     -40 °C : 11.0 % de condensat, dont 15 % de butane
+     -20 °C :  3.4 % de condensat, dont 27 % de butane
+     -10 °C :  0.3 % de condensat, dont 34 % de butane
+       0 °C : une seule phase, aucun condensat
+
+Le condensat apparaît entre 0 et −10 °C. Le butane condense en premier : 34 % du liquide à −10 °C, pour 2 % du gaz.
+
+* ``backend`` : ``'PR'`` (Peng-Robinson, défaut), ``'SRK'``, ou ``'HEOS'``, les équations de référence de CoolProp.
+* ``kij`` : correction d'interaction entre deux corps, repérés par leur rang : ``{(0, 1): 0.0267}``. Nulle par défaut, refusée
+  avec ``'HEOS'``.
+* Les corps se donnent dans le même ordre que la composition ; sinon, le calcul est refusé.
+
+.. _validation_flash_coolprop:
+
+Contrôle : azote et méthane à 144 K
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: python
+
+    # Gmehling et al. (2019), exemple 5.11 : azote-méthane à 144,26 K ; mesuré à 20,684 bar
+    azote_methane = {"Nitrogen": 0.35, "Methane": 0.65}
+    print("                        azote liquide   azote vapeur")
+    print("mesuré                      0.2152         0.5804")
+    for nom, equation, kij in (("SRK, kij = 0,0267", "SRK", {(0, 1): 0.0267}), ("SRK, sans kij", "SRK", None),
+                               ("PR, sans kij", "PR", None), ("HEOS (référence)", "HEOS", None)):
+        ballon = flash(azote_methane, 144.26 - 273.15, 20.684, equation, kij)
+        print(f"{nom:24}    {ballon.x['Nitrogen']:.4f}         {ballon.y['Nitrogen']:.4f}")
+
+    # pression d'équilibre quand le liquide contient 21,52 % d'azote (calcul du livre : 20,733 bar, vapeur à 0,5893)
+    from scipy.optimize import brentq
+
+    srk = lambda P: flash(azote_methane, 144.26 - 273.15, P, "SRK", {(0, 1): 0.0267})
+    P = brentq(lambda P: srk(P).x["Nitrogen"] - 0.2152, 20, 21)
+    print(f"pression d'équilibre : {P:.3f} bar, azote vapeur {srk(P).y['Nitrogen']:.4f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+                            azote liquide   azote vapeur
+    mesuré                      0.2152         0.5804
+    SRK, kij = 0,0267           0.2168         0.5904
+    SRK, sans kij               0.2430         0.6024
+    PR, sans kij                0.2480         0.6027
+    HEOS (référence)            0.2164         0.5888
+    pression d'équilibre : 20.599 bar, azote vapeur 0.5889
+
+.. admonition:: Validation : Gmehling et al. 2019, exemple 5.11
+   :class: validation
+
+   **Source.** J. Gmehling, M. Kleiber, B. Kolbe, J. Rarey, *Chemical Thermodynamics for Process Simulation*, 2e éd., 2019,
+   exemple 5.11 p. 238-242 : calcul du livre et mesure.
+
+   **Montage.** Azote-méthane à 144,26 K, équation SRK, :math:`k_{12} = 0{,}0267` (code ci-dessus).
+
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - Pression d'équilibre, calcul du livre (bar)
+        - 20,733
+        - 20,599
+        - −0,6 %
+      * - Azote dans la vapeur, calcul du livre
+        - 0,5893
+        - 0,5889
+        - −0,1 %
+      * - Azote dans le liquide à 20,684 bar, mesuré
+        - 0,2152
+        - 0,2168
+        - +0,7 %
+      * - Azote dans la vapeur à 20,684 bar, mesuré
+        - 0,5804
+        - 0,5904
+        - +1,7 %
+
+   **Ce que disent les chiffres.** Le calcul du livre est retrouvé à 0,6 % près, avec des constantes critiques un peu
+   différentes. Sans ``kij``, l'azote du liquide est surestimé de 13 % (SRK) à 15 % (PR).
+
+   **Conclusion.** Validé sur un mélange de deux corps et un point. Pour un mélange contenant azote ou CO₂, saisissez un
+   ``kij`` publié ou prenez ``'HEOS'``.
+
 Pièges (flash multi-constituants)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+- **Près du point critique, activez** ``stability_check``. Le calcul s'arrête après 50 itérations, même s'il n'a pas
+  convergé, et ne le dit pas :
+
+  .. code-block:: python
+
+      melange = {"Methane": 0.75, "n-Propane": 0.25}                      # 270 K, 101 bar : près du point critique
+      for controle in (False, True):
+          ballon = MulticomponentFlash.Object()
+          ballon.Inlet.set_composition(melange, basis="mole")
+          ballon.F_mol, ballon.T, ballon.P = 1.0, 270.0, 101e5
+          ballon.eos, ballon.stability_check = CoolPropEOS(list(melange)), controle
+          try:
+              ballon.calculate()
+              print(f"stability_check = {controle} : Psi = {ballon.psi:.3f} en {ballon.iterations} itérations")
+          except SinglePhaseError:
+              print(f"stability_check = {controle} : refusé, une seule phase")
+
+  Sortie réelle :
+
+  .. code-block:: text
+
+      stability_check = False : Psi = 0.527 en 50 itérations
+      stability_check = True : refusé, une seule phase
+
+  Si ``iterations`` vaut 50, relancez avec ``calculate(max_iter=2000)``.
+- **Avec** ``stability_check``, **ne vous fiez pas à la phase annoncée** (``erreur.phase``). Un gaz naturel à 20 °C et 1 bar est
+  refusé à juste titre, mais nommé « liquid ».
 - **Tout est en moles** : :math:`\Psi` est un rapport de débits molaires. En
   masse, la vapeur ne pèse ici que 10,3 % du débit (0,2074 sur 2,0042 kg/s),
   pas 12,19 %.

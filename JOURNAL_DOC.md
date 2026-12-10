@@ -3346,3 +3346,11 @@ expliqués dans la page.
 - **Contrôle.** Gmehling 2019, exemple 12.6 p. 531-534 (1 100 K, 40 atm) : conversion 0,6687 pour 0,6642, cinq fractions à 2,3 % près.
 - **Mesuré.** Shift à 400 °C : 92 % par défaut, 80 % exact. Four à 800 °C et 20 bar : 212 kW, contre 138 pour `Q_reform_W`.
 - **Banc.** Aucun recul. **Build.** 0 warning. Exemples exécutés sur la version livrée de la bibliothèque (VB61 en cours dans `src/`). **Suivant.** `MulticomponentFlash.stability_check`, `CyclingLosses.heures_service_par_jour` ; reprises après VB60 et VB61.
+
+## 2026-12-10 (après-midi, 173) — Flash d'un mélange avec CoolProp
+
+- **Unité.** `FlashTank.coolprop_eos.CoolPropEOS` et `stability_check`, absents du guide ; page `melangeur_flash_stockage`.
+- **Fait.** Condensat d'un gaz naturel à 40 bar selon la température, choix de l'équation et du `kij`, deux pièges.
+- **Contrôle.** Gmehling 2019, exemple 5.11 p. 238-242 (azote-méthane, SRK) : pression −0,6 %, vapeur −0,1 % contre le calcul du livre ; +0,7 % et +1,7 % contre la mesure.
+- **Défauts trouvés.** Flash non convergé rendu sans avertir près du point critique ; gaz nommé « liquid ». BUGS_LIB et demande à la bibliothèque.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** `CyclingLosses.heures_service_par_jour`, `StraightPipe.transport_hold` ; reprises après VB60 et VB61.
