@@ -1514,9 +1514,9 @@
    "recul": null
   },
   "docs/source/007-ipmvp/exemples.rst": {
-   "blocs": 3,
-   "empreinte": "1d95b19733513b09",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 5,
+   "empreinte": "0568ba562e21be68",
+   "mesure": "2026-12-10T01:04",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -1540,9 +1540,9 @@
    "recul": null
   },
   "docs/source/007-ipmvp/mesure_economies.rst": {
-   "blocs": 2,
-   "empreinte": "db2dfdc0d3cfc4b7",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 3,
+   "empreinte": "c7c682e30136aab3",
+   "mesure": "2026-12-10T01:04",
    "figures": [
     "../images/007_ipmvp_savings.png"
    ],
@@ -1556,8 +1556,8 @@
   },
   "docs/source/007-ipmvp/modeles_mathematiques.rst": {
    "blocs": 4,
-   "empreinte": "921eb763cdf7f325",
-   "mesure": "2026-12-08T14:07",
+   "empreinte": "ae60f334cb2562e4",
+   "mesure": "2026-12-10T01:04",
    "figures": [],
    "blocage": null,
    "motif": "page de développement : 4 extraits, imports vérifiés",

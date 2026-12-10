@@ -73,8 +73,8 @@ Valeurs de retour
   consommation sans l'action : la prédiction en ANTE-POST, le relevé de
   référence en POST-ANTE (voir :doc:`mesure_economies`).
 
-Critères de validation (ASHRAE Guideline 14)
---------------------------------------------
+Critères de conformité
+----------------------
 
 **R² (coefficient de détermination)** :
 
@@ -89,13 +89,13 @@ Critères de validation (ASHRAE Guideline 14)
 
    \text{CV(RMSE)} = \frac{1}{\bar{y}} \sqrt{\frac{\sum (y_i - \hat{y}_i)^2}{n - p}}
 
-Seuils de référence ASHRAE : ≤ 15 % (mensuel) / ≤ 30 % (horaire).
-
 .. note::
    Ces indicateurs sont fournis dans le ``DataFrame`` ``conformite`` retourné,
    avec le verdict ``conformité IPMVP``. Les seuils **codés dans le module**
    sont uniques : ``SEUIL_R2 = 0.75`` et ``SEUIL_CV_RMSE = 0.20``, sans
-   distinction mensuel/horaire.
+   distinction mensuel/horaire. Ils n'ont **pas de source relue** : l'IPMVP
+   détenu ne les donne pas et l'ASHRAE Guideline 14 n'est pas dans la
+   bibliothèque. Si votre contrat fixe des seuils, ce sont eux qui s'appliquent.
 
 .. warning::
    Avec le défaut ``conformite_sur_valeurs_arrondies=True``, R² et CV(RMSE) sont
@@ -162,7 +162,7 @@ Incertitude propagée des économies
 
 La fonction ``incertitude_savings`` propage l'erreur-type du modèle de
 référence (``rmse``, ``ddof``, moyenne de consommation) sur une durée de
-contrat et une période de reporting, selon le protocole IPMVP. Signature
+contrat et une période de reporting. Signature
 d'appel (``rmse``, ``ddof`` et ``moyenne`` viennent du modèle de référence) :
 
 .. code-block:: python
@@ -185,7 +185,9 @@ Formule (identique au calcul Excel M&V) :
    \qquad
    \text{prec}_{\text{abs}}(m) = t \cdot rmse \cdot \sqrt{m}
 
-où :math:`m` est le nombre de mois. La fonction est **pure** (aucun effet de
+où :math:`m` est le nombre de mois. Cette formule omet l'erreur sur les
+coefficients du modèle, sensible sur un contrat long : l'effet est chiffré dans
+:doc:`mesure_economies`. La fonction est **pure** (aucun effet de
 bord) et retourne un ``dict`` contenant les clés ``contrat`` et ``reporting``
 (chacune : ``mois``, ``economie_kwh``, ``precision_absolue_kwh``,
 ``precision_relative``). Voir :doc:`mesure_economies` pour une sortie réelle.
@@ -193,13 +195,44 @@ bord) et retourne un ``dict`` contenant les clés ``contrat`` et ``reporting``
 Références
 ----------
 
-* IPMVP Volume I (2012), Efficiency Valuation Organization (EVO) ;
-* ASHRAE Guideline 14 : Measurement of Energy, Demand, and Water Savings ;
+* Y. Dodge, *The Concise Encyclopedia of Statistics*, Springer, 2009 (régression,
+  rejouée dans :doc:`exemples`) ;
+* EVO, *IPMVP* : cadre de méthode (options A à D, période de référence ajustée) ;
+* ASHRAE Guideline 14 : Measurement of Energy, Demand, and Water Savings (non
+  relue) ;
 * ISO 50015 : Systèmes de management de l'énergie — Mesure et vérification.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : la régression, sur Dodge (2009)
    :class: validation
 
-   **IPMVP : régression sur la période de référence** (modèle de référence, incertitude et biais) ; les statistiques d'ajustement sont celles du protocole.
+   **Source** : Y. Dodge, *The Concise Encyclopedia of Statistics*, Springer,
+   2009, p. 460-461 et 494-496.
+   **Montage** : ``regression_model`` sur les données du livre ; code, sortie et
+   table complète dans :doc:`exemples`.
 
-   Source : **EVO, *IPMVP*, vol. I (2012)**, ch.4 ; **ASHRAE Guideline 14**.
+   .. list-table::
+      :header-rows: 1
+
+      * - Indicateur
+        - Publié
+        - Modèle
+      * - Pente et son erreur-type
+        - 0,226 / 0,054
+        - 0,2259 / 0,0537
+      * - R²
+        - 0,639
+        - 0,64
+      * - s² (carré de ``rmse``), constante libre
+        - 1,721
+        - 1,721
+      * - s², constante imposée à 0
+        - 1,8
+        - 1,976
+
+   **Ce que disent les chiffres.** Coefficients, erreurs-types, R² et ``rmse``
+   sont exacts à l'arrondi près quand la constante est estimée. Quand elle est
+   imposée, ``rmse`` est surestimé (``ddof`` trop petit de 1).
+
+   **Conclusion.** La statistique est validée à constante libre. Ne sont validés
+   ni les seuils de conformité (sans source relue), ni l'exclusion par z-score,
+   ni ``incertitude_savings``.

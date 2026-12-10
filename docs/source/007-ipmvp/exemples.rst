@@ -175,8 +175,8 @@ Paramètres à personnaliser
      - ``False`` pour un verdict strict
      - ``True``
    * - ``print_report``
-     - ``True`` écrit un rapport ``<site>_rapport_M&V_<date>.docx`` et deux
-       figures ``eco-*.png`` dans le dossier courant
+     - ``True`` écrit un rapport ``<site>_rapport_M&V_<date>.docx`` dans le
+       dossier courant ; ses figures sont dans le document
      - —
      - ``False``
    * - ``site``
@@ -294,6 +294,140 @@ constante mensuelle de 8 170 kWh qui n'a pas de sens pour un mois de 28 jours.
 ``Mathematical_Models`` : elle s'appelle seule, sur une seule période, et retourne
 ``(modèle, prédiction, df, conformité, incertitude)``.
 
+Régression publiée rejouée : Dodge (2009)
+-----------------------------------------
+
+Le calcul central du module est une régression linéaire. Dodge publie deux
+exemples avec leurs données : une régression simple sur 12 points, avec puis sans
+constante (p. 494-496), et une régression à quatre variables sur 13 gâchées de
+ciment dont on mesure la chaleur dégagée (p. 460-461). ``y`` est multiplié par
+1 000 parce que la table ``df`` arrondit les erreurs-types à une décimale.
+
+.. code-block:: python
+
+   import io, contextlib
+
+   def ajuster(X, y, **options):
+       """regression_model sans ses traces ; y en millièmes ; retourne df et conformité."""
+       with contextlib.redirect_stdout(io.StringIO()):
+           r = regression_model(X, pd.DataFrame({"y": 1000 * np.array(y, dtype=float)}),
+                                "modèle", **options)
+       return r[2]["modèle"], r[3]
+
+   def ligne_coef(m, nom):
+       return (f"{nom:6s} coef {m['coef_' + nom] / 1000:8.4f}"
+               f"   erreur-type {m['serr_' + nom] / 1000:8.4f}   t {m['stat_t_' + nom]:5.1f}")
+
+   # --- Régression simple, p. 494 ---
+   x_d = pd.DataFrame({"x": [50., 52, 55, 59, 57, 58, 62, 65, 68, 69, 70, 72]})
+   y_d = [6, 8, 9, 10, 8, 10, 12, 9, 11, 10, 11, 14]
+   libre, _ = ajuster(x_d, y_d)
+   print("Constante libre")
+   print(ligne_coef(libre, "const")); print(ligne_coef(libre, "x"))
+   print(f"R2 {libre['r2']:.2f}   s2 {(libre['rmse'] / 1000) ** 2:.3f}   ddof {libre['ddof']:.0f}")
+
+   origine, _ = ajuster(x_d, y_d, imposed_intercept=0)
+   print("Constante imposée à 0")
+   print(ligne_coef(origine, "x"))
+   print(f"s2 {(origine['rmse'] / 1000) ** 2:.3f}   ddof {origine['ddof']:.0f}")
+
+   # --- Quatre variables, ciment, p. 460 ---
+   ciment = pd.DataFrame(
+       [[7, 26, 6, 60], [1, 29, 15, 52], [11, 56, 8, 20], [11, 31, 8, 47], [7, 52, 6, 33],
+        [11, 55, 9, 22], [3, 71, 17, 6], [1, 31, 22, 44], [2, 54, 18, 22], [21, 47, 4, 26],
+        [1, 40, 23, 34], [11, 66, 9, 12], [10, 68, 8, 12]],
+       columns=["X1", "X2", "X3", "X4"], dtype=float)
+   chaleur = [78.5, 74.3, 104.3, 87.6, 95.9, 109.2, 102.7, 72.5, 93.1, 115.9, 83.9, 113.3, 109.4]
+   for y11 in (83.9, 83.8):            # 83,9 : valeur imprimée ; 83,8 : voir l'encadré
+       chaleur[10] = y11
+       m, _ = ajuster(ciment, chaleur)
+       print(f"Ciment, Y11 = {y11}   s {m['rmse'] / 1000:.3f}")
+       for nom in ("const", "X1", "X2", "X3", "X4"):
+           print(ligne_coef(m, nom))
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Constante libre
+   const  coef  -4.0396   erreur-type   3.3194   t  -1.2
+   x      coef   0.2259   erreur-type   0.0537   t   4.2
+   R2 0.64   s2 1.721   ddof 10
+   Constante imposée à 0
+   x      coef   0.1610   erreur-type   0.0063   t  25.7
+   s2 1.976   ddof 10
+   Ciment, Y11 = 83.9   s 2.456
+   const  coef  61.7510   erreur-type  70.3660   t   0.9
+   X1     coef   1.5592   erreur-type   0.7479   t   2.1
+   X2     coef   0.5163   erreur-type   0.7268   t   0.7
+   X3     coef   0.1119   erreur-type   0.7579   t   0.1
+   X4     coef  -0.1378   erreur-type   0.7120   t  -0.2
+   Ciment, Y11 = 83.8   s 2.446
+   const  coef  62.4054   erreur-type  70.0710   t   0.9
+   X1     coef   1.5511   erreur-type   0.7448   t   2.1
+   X2     coef   0.5102   erreur-type   0.7238   t   0.7
+   X3     coef   0.1019   erreur-type   0.7547   t   0.1
+   X4     coef  -0.1441   erreur-type   0.7091   t  -0.2
+
+.. admonition:: Validation : Dodge (2009), p. 460-461 et 494-496, relues
+   :class: validation
+
+   **Source** : Y. Dodge, *The Concise Encyclopedia of Statistics*, Springer,
+   2009 : « Simple Linear Regression » (p. 494-496) et « Ridge Regression »
+   (p. 460-461, étape des moindres carrés).
+   **Montage** : ``regression_model``, la régression qu'appelle
+   ``Mathematical_Models`` (code exécuté ci-dessus).
+
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Publié
+        - Modèle
+      * - Simple : constante / pente
+        - −4,04 / 0,226
+        - −4,040 / 0,2259
+      * - Simple : erreurs-types
+        - 3,31 / 0,054
+        - 3,319 / 0,0537
+      * - Simple : t
+        - −1,22 / 4,19
+        - −1,2 / 4,2
+      * - Simple : R² / s² / ddof
+        - 0,639 / 1,721 / 10
+        - 0,64 / 1,721 / 10
+      * - Par l'origine : pente
+        - 0,161
+        - 0,1610
+      * - Par l'origine : s² / ddof
+        - **1,8 / 11**
+        - **1,976 / 10**
+      * - Ciment (Y₁₁ = 83,8) : constante, X1 à X4
+        - 62,41 ; 1,5511 ; 0,5102 ; 0,1019 ; −0,1441
+        - 62,405 ; 1,5511 ; 0,5102 ; 0,1019 ; −0,1441
+      * - Ciment (Y₁₁ = 83,8) : erreurs-types
+        - 70,07 ; 0,7448 ; 0,7238 ; 0,7547 ; 0,7091
+        - 70,071 ; 0,7448 ; 0,7238 ; 0,7547 ; 0,7091
+      * - Ciment (Y₁₁ = 83,8) : s
+        - 2,446
+        - 2,446
+
+   **Ce que disent les chiffres.** Les régressions à constante libre retrouvent
+   la source à l'arrondi près. Pour le ciment, il faut lire 83,8 et non 83,9 pour
+   la 11ᵉ chaleur : avec la valeur imprimée, la constante vaut 61,75 au lieu de
+   62,41. Nous en déduisons une coquille du livre : sur 390 corrections d'une
+   seule donnée essayées, c'est la seule qui retrouve les coefficients, les
+   erreurs-types et s. La table de la p. 97 du même livre porte trois autres
+   valeurs différentes : ne pas l'utiliser. Avec une constante imposée, la pente
+   est juste, mais le module compte un degré de liberté de trop peu (10 au lieu
+   de 11) : s² est 10 % trop fort, donc ``rmse`` et l'incertitude 5 % trop forts.
+
+   **Conclusion.** La régression à constante libre est validée, à une et à quatre
+   variables. Avec ``imposed_intercept``, la pente est validée, pas ``rmse``,
+   ``cv_rmse`` ni l'incertitude (écart d'autant plus faible que les points sont
+   nombreux). Ces exemples valident la **statistique**, pas une économie
+   d'énergie : aucun cas publié de mesure et vérification n'est rejoué ici.
+
 Pièges
 ------
 
@@ -310,6 +444,29 @@ Pièges
 * **Pourcentage ANTE-POST** : rapporté à la référence ajustée depuis le
   28/09/2026 ; une version antérieure le rapportait à la consommation mesurée
   après travaux et affichait ici 19,03 % au lieu de 15,99 %.
+* **Variable à effet négatif** : la colonne ``conformité IPMVP`` compare
+  ``stat_t`` au seuil **avec son signe**. Une consommation qui baisse quand la
+  température extérieure monte donne un ``stat_t`` très négatif, déclaré ``False``
+  alors que la variable est très significative. La règle est \|t\| > seuil (Dodge,
+  p. 493) : jugez sur la valeur absolue, ou prenez les DJU.
+
+  .. code-block:: python
+
+     t_ext = pd.DataFrame({"T_ext": np.arange(24.0)})                   # °C
+     conso_t = 1000 - 20 * np.arange(24) + 5 * np.cos(np.arange(24) * 2.3)
+     print(ajuster(t_ext, conso_t)[1].loc[["r2", "stat_t_T_ext"]])
+
+  Sortie réelle :
+
+  .. code-block:: text
+
+                   valeur  conformité IPMVP
+     r2               1.0              True
+     stat_t_T_ext  -180.5             False
+
+* **Unités trop grandes** : ``rmse``, ``serr_*`` et ``stat_t_*`` sont arrondis à
+  une décimale. Avec des MWh, une erreur-type de 0,04 s'affiche 0,0 : donnez
+  ``y`` en kWh.
 * **Traces** : la fonction imprime de nombreuses lignes intermédiaires
   (``X_poly=``, ``serr====``…) ; ce ne sont pas des erreurs.
 
@@ -320,10 +477,3 @@ Pour aller plus loin
   (``incertitude_savings``) ;
 * :doc:`modeles_mathematiques` — formules, critères de conformité et seuils ;
 * :doc:`../008-meteo/degres_jours` — calculer les DJU de votre site.
-
-.. admonition:: Validation : l'exemple publié
-   :class: validation
-
-   **IPMVP : exemples d'application** (option A, B, C) du protocole, rejoués par ``Mathematical_Models``.
-
-   Source : **EVO, *IPMVP*, vol. I (2012)**, exemples d'application.

@@ -1411,3 +1411,24 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Effet.** Toute facture BT ≤ 36 kVA d'août 2021 à juillet 2022 lève `GrilleTURPEIntrouvableError`.
 - **À faire (lib).** Ajouter la grille TURPE 6 BT ≤ 36 kVA du 01/08/2021, relue dans la délibération de la CRE qui l'a fixée (référence non relue ici).
 - **Statut.** ouvert, transmis à la loop lib.
+
+## 2026-12-10 — `IPMVP.conformite_ipmvp` : statistique t comparée avec son signe
+
+- **Fichier.** `src/IPMVP/IPMVP.py`, `conformite_ipmvp` : `float(x) >= stat_t_normale95`.
+- **Constat (exécuté, page `007-ipmvp/exemples`).** Consommation décroissante avec la température extérieure : `stat_t_T_ext` = −180,5, déclaré non conforme. La règle est |t| > t(α/2, n−2) (Dodge, *The Concise Encyclopedia of Statistics*, 2009, p. 493).
+- **Effet.** Toute variable explicative à effet négatif est rejetée, si significative soit-elle.
+- **À faire (lib).** Comparer `abs(float(x))`.
+- **Statut.** ouvert.
+
+## 2026-12-10 — `IPMVP.regression_model` : `ddof` trop petit de 1 avec `imposed_intercept`
+
+- **Constat (exécuté).** Écart déjà déclaré dans le code (« ÉCART CONNU, NON CORRIGÉ »), désormais chiffré contre une source : Dodge 2009 p. 496, régression par l'origine sur 12 points : ddof 11, s² = 1,8 ; le module donne ddof 10, s² = 1,976 (+10 %, `rmse` +5 %).
+- **À faire (lib).** `ddof = n - p` quand la constante est imposée ; le cas de Dodge fait un test publié, la régression simple p. 494-495 et le ciment p. 460-461 (avec Y11 = 83,8, imprimé 83,9) aussi.
+- **Statut.** ouvert.
+
+## 2026-12-10 — `IPMVP.incertitude_savings` : erreur sur les coefficients du modèle omise
+
+- **Constat (exécuté, page `007-ipmvp/mesure_economies`).** La précision vaut t·rmse·√m. La variance d'une prévision comporte aussi l'erreur d'estimation (Cornillon & Matzner-Løber, *Régression avec R*, 2011, éq. 1.7 p. 20), commune à tous les mois. Pour m mois : σ²·(m + sᵀ(XᵀX)⁻¹s), s = somme des lignes prédites (extension à la somme faite ici, pas lue dans le livre).
+- **Effet.** Avec 57 mois de référence : ± 1 684 au lieu de 1 853 kWh sur 12 mois, ± 3 765 au lieu de 5 399 kWh sur 60 mois (43 % de plus). L'incertitude d'un contrat long est sous-estimée.
+- **À faire (lib).** Option qui prend `X` de référence et de suivi ; ancien calcul conservé par défaut.
+- **Statut.** ouvert.

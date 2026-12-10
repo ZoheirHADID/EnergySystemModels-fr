@@ -30,7 +30,7 @@ Code à copier
        datetime(2016, 9, 1), datetime(2021, 5, 1),
        datetime(2021, 10, 1), datetime(2022, 10, 1),
        degree=1, seuil_z_scores=3, site="exemple_site",
-       print_report=True,   # produit eco-ANTE-POST.png / eco-POST-ANTE.png
+       print_report=True,   # écrit le rapport .docx, figures comprises
    )
    df_bl, df_savings = res[1], res[8]
 
@@ -106,8 +106,8 @@ pourcentage de la valeur » de référence).
 ``incertitude_savings`` — précision de l'économie annoncée (niveau 90 %) : sur
 60 mois, 234 139 kWh à ± 3 765 kWh (précision relative 0,016) ; sur 12 mois,
 46 828 kWh à ± 1 684 kWh (0,036). La précision relative s'améliore avec la durée
-cumulée : plus la période d'observation est longue, plus l'économie annoncée est
-robuste au sens IPMVP.
+cumulée, mais moins vite que la fonction ne l'annonce : voir
+`Ce que l'incertitude annoncée ne compte pas`_.
 
 Paramètres à personnaliser
 --------------------------
@@ -183,19 +183,79 @@ de 1,673) ; avec un gain attendu plus faible, la précision **relative** se dég
 précision relative reste nettement inférieure à 50 % : c'est ce calcul qui dit si
 le compteur et le modèle suffisent à la démontrer.
 
+Ce que l'incertitude annoncée ne compte pas
+-------------------------------------------
+
+``incertitude_savings`` ne retient que la dispersion des relevés : t · rmse · √m.
+Les coefficients du modèle sont eux aussi estimés, sur un nombre limité de mois.
+Pour une valeur prévue, la variance est σ² (1 + 1/n + …) et non σ² (Cornillon et
+Matzner-Løber, *Régression avec R*, Springer, 2011, éq. 1.7 p. 20). Cette erreur
+est **commune à tous les mois** prédits : elle croît comme m, pas comme √m. Le
+bloc suivant l'ajoute, en répétant les 12 premiers mois de suivi sur la durée du
+contrat.
+
+.. code-block:: python
+
+   A = np.column_stack([np.ones(mask.sum()), X[mask]["DJU"]])            # référence
+   suivi = X[X.index >= datetime(2021, 10, 1)]["DJU"].to_numpy()[:12]    # 12 mois de suivi
+   for annees in (1, 5):
+       m = 12 * annees
+       somme = np.array([m, annees * suivi.sum()])                       # somme des lignes [1, DJU]
+       variance = m + somme @ np.linalg.inv(A.T @ A) @ somme
+       simple = inc["stat_t"] * rmse * np.sqrt(m)
+       complete = inc["stat_t"] * rmse * np.sqrt(variance)
+       print(f"{m:2d} mois : ± {simple:5.0f} kWh annoncés, ± {complete:5.0f} kWh "
+             f"avec l'erreur du modèle (x {complete / simple:.2f})")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   12 mois : ±  1684 kWh annoncés, ±  1853 kWh avec l'erreur du modèle (x 1.10)
+   60 mois : ±  3765 kWh annoncés, ±  5399 kWh avec l'erreur du modèle (x 1.43)
+
+L'écart est de 10 % sur un an et de **43 % sur cinq ans**, avec 57 mois de
+référence. En ordre de grandeur, multipliez la précision annoncée par
+√(1 + m/n), n étant le nombre de mois de référence. Sur un contrat long, une
+référence courte devient la première source d'incertitude.
+
 Figure produite
 ---------------
 
-``print_report=True`` génère ``eco-ANTE-POST.png`` : relevé de référence, relevé
-de suivi et modèle IPMVP appliqué à la période de suivi.
+``print_report=True`` écrit un rapport ``.docx`` qui contient la figure
+ANTE-POST : relevé de référence, relevé de suivi et modèle appliqué à la période
+de suivi. Depuis le 02/12/2026, les figures ne sont plus écrites en fichiers
+``.png`` séparés.
 
 .. image:: ../images/007_ipmvp_savings.png
    :width: 100%
    :alt: Application du modèle IPMVP sur la période de suivi (ANTE-POST)
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : aucun cas publié d'économie rejoué
    :class: validation
 
-   **IPMVP : option et frontière de mesure.** Les deux approches ANTE-POST et POST-ANTE, la figure du modèle et la propagation d'incertitude suivent le protocole.
+   **Source** : aucune. L'exemplaire de l'IPMVP détenu décrit les options de
+   mesure et la période de référence ajustée ; il ne donne pas d'équation à
+   rejouer.
+   **Montage** : contrôle de cohérence sur les données construites de cette page,
+   dont la baisse est connue.
 
-   Source : **Efficiency Valuation Organization, *International Performance Measurement and Verification Protocol*, vol. I (2012)**.
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Construit
+        - Modèle
+      * - Économie ANTE-POST
+        - 18 %
+        - 18,09 %
+      * - Économie POST-ANTE
+        - 18 %
+        - 18,09 %
+
+   **Ce que disent les chiffres.** Les deux approches retrouvent la baisse
+   introduite à 0,1 point près. L'incertitude annoncée est trop faible : elle
+   omet l'erreur sur les coefficients du modèle (section ci-dessus).
+
+   **Conclusion.** Calcul cohérent, non validé sur un cas publié. La régression
+   sous-jacente est validée sur Dodge (2009) : voir :doc:`exemples`.
