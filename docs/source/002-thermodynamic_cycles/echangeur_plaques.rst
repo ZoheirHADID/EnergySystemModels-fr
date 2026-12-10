@@ -156,26 +156,34 @@ Pièges
 * **L'angle n'a pas la même définition partout.** Ici, une plaque à 60° a plus de pertes qu'une plaque à 30°. Kakaç et
   ses coauteurs écrivent l'inverse (p. 415) : leur angle est compté autrement. Le VDI (p. 1515) prévient que les
   fabricants donnent aussi 90° − φ, ou 2φ. Demandez si la plaque est « dure » (fortes pertes) ou « souple ».
-* **N'employez pas** ``ThermodynamicCycles.HEX.PlateHeatExchanger`` : ce second module calcule lui aussi un facteur de
-  frottement, mais il baisse quand l'angle augmente, à l'inverse des mesures. À 60°, il donne six fois moins. Le défaut
-  est signalé à la bibliothèque.
+* **Pertes de charge seules.** ``ThermodynamicCycles.HEX.PlateHeatExchanger`` calcule la perte d'un canal sans l'échange.
+  Donnez ``facteur_surface``, la surface développée divisée par la surface projetée (1,22 est courant) :
 
   .. code-block:: python
 
      from HeatTransfer.PlateVDI import friction_factor
-     from ThermodynamicCycles.HEX.PlateHeatExchanger import facteur_frottement
+     from ThermodynamicCycles.HEX.PlateHeatExchanger import facteur_frottement, perte_de_charge
 
      for angle in (30, 45, 60):
          print(f"{angle}° : PlateVDI {friction_factor(2000, angle):.2f}   "
                f"HEX.PlateHeatExchanger {facteur_frottement(2000, angle)['f']:.2f}")
 
+     # eau à 40 °C, 0,4 m/s, jeu de 2,5 mm entre plaques, 60°, plaque de 1 m
+     for facteur in (1.0, 1.22):
+         r = perte_de_charge(992, 653e-6, 0.4, 2.5, 60, 1.0, facteur_surface=facteur)
+         print(f"facteur de surface {facteur:.2f} : {r['dp'] / 1000:.1f} kPa")
+
   Sortie réelle :
 
   .. code-block:: text
 
-     30° : PlateVDI 0.44   HEX.PlateHeatExchanger 0.51
-     45° : PlateVDI 0.88   HEX.PlateHeatExchanger 0.42
-     60° : PlateVDI 1.98   HEX.PlateHeatExchanger 0.32
+     30° : PlateVDI 0.44   HEX.PlateHeatExchanger 0.44
+     45° : PlateVDI 0.88   HEX.PlateHeatExchanger 0.88
+     60° : PlateVDI 1.98   HEX.PlateHeatExchanger 1.98
+     facteur de surface 1.00 : 30.3 kPa
+     facteur de surface 1.22 : 37.6 kPa
+
+  **Mettez la bibliothèque à jour** : avant la version 202612100011, ce module donnait six fois moins de frottement à 60°.
 
 * **Les pertes des collecteurs ne sont pas comptées.** Ajoutez-les, surtout pour des plaques souples.
 * **Les cotes sont en mètres.** Des millimètres donnent un échange presque nul, sans message.

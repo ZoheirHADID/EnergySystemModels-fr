@@ -3284,3 +3284,11 @@ expliqués dans la page.
 - **Fait.** `filtre` : courbe d'essai, `load_dust()`, seuil de remplacement, énergie du ventilateur, classes, refus. L'encadré « aucun cas publié » est remplacé par un contrôle sur Idel'chik, planche 12.13 p. 823, page relue.
 - **Mesuré.** Exposant 2 par défaut : −25 % et +25 % aux extrêmes sur le filtre FcR, −4 % et −7 % sur le FcV. Consigne : tirer l'exposant de deux points de la fiche.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Vanne 3 voies, PID adaptatif, flash (test de stabilité) ; chercher les autres classes dont un second `calculate()` échoue, comme la pompe.
+
+## 2026-12-10 (après-midi, 165) — Plaques : reprise après VB53
+
+- **Unité.** `HEX.PlateHeatExchanger`, corrigé dans la bibliothèque (version 202612100011).
+- **Fait.** `echangeur_plaques` : « N'employez pas » retiré, remplacé par l'usage du module et l'effet de `facteur_surface`. BUGS_LIB clos.
+- **Mesuré.** Même frottement que `PlateVDI` : 0,44 / 0,88 / 1,98 à 30 / 45 / 60°. `facteur_surface` 1,22 au lieu de 1 : 37,6 kPa au lieu de 30,3.
+- **Vanne 3 voies.** Page relue : déjà complète, rien à ajouter hors `Kvs_bypass` et seuils d'autorité.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Dépouiller le balayage « second `calculate()` » lancé sur les pages de modèles.

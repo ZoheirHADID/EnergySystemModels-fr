@@ -381,8 +381,8 @@
   },
   "docs/source/002-thermodynamic_cycles/echangeur_plaques.rst": {
    "blocs": 6,
-   "empreinte": "3b543b2451f63457",
-   "mesure": "2026-12-10T13:05",
+   "empreinte": "833548262f404a31",
+   "mesure": "2026-12-10T14:47",
    "figures": [
     "../images/param_plategeometry.svg"
    ],

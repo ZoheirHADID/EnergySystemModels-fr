@@ -1704,7 +1704,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Page.** `002-thermodynamic_cycles/echangeur_plaques` (piège exécuté).
 - **Constat.** Le module cite l'équation 18 de Martin (1996), mais rend 1/(…) au lieu de 1/(…)², et emploie d'autres lois que les équations 6 à 10. À Re = 2 000 : 0,51 / 0,42 / 0,32 à 30 / 45 / 60°, contre 0,44 / 0,88 / 1,98 par `PlateVDI` et 0,94 mesuré à 45°. Les tests figent la mauvaise tendance.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-frottement-plaques-martin-2026-12-10.md`.
-- **Statut.** ouvert. Aucun autre module de `src/` ne l'importe. Après correction : retirer le piège de la page.
+- **Statut.** ✅ corrigé (VB53, `84511437`, version 202612100011) : 0,44 / 0,88 / 1,98, comme `PlateVDI`. Piège retiré de la page.
 
 ## 2026-12-10 — Nœud « Volume de bâtiment » : air raccordé mais en erreur, besoin calculé sans ventilation
 
