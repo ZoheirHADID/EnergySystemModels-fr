@@ -113,16 +113,15 @@ Sortie réelle :
 
 
 Pour l'heure 0 (air neuf à −5 °C, 70 % recyclé) : l'air mélangé sort à 12,03 °C
-(``MXA``), la batterie chaude fournit 20,63 kW (``HC_Q_th``), et le
-post-chauffage 11,48 kW pour atteindre la consigne de soufflage 18 °C
+(``MXA``), la batterie chaude fournit 20,68 kW (``HC_Q_th``), et le
+post-chauffage 11,5 kW pour atteindre la consigne de soufflage 18 °C
 (``POSTHC_Outlet_T``).
 
 Mode récupération — ``AirRecoveryAHU``
 --------------------------------------
 
 Même principe, mais l'air neuf est préchauffé par un échangeur sur l'air extrait.
-La ``config`` remplace ``recycling`` par ``exchange_type`` / ``heat_exchanger`` et
-``heat_exchanger_efficiency`` ; les données ajoutent ``Fresh Air [m3/h]``,
+La ``config`` remplace ``recycling`` par ``exchange_type`` et ``heat_exchanger`` ; les données ajoutent ``Fresh Air [m3/h]``,
 ``Extracted Air [m3/h]``, ``Extracted Air [T°C]``, ``Extracted Air [HR %]`` et
 ``Heat exchanger efficiency [%]``.
 
@@ -242,6 +241,48 @@ cas sans récupérateur en demandait 84 kW à l'heure 0.
    La colonne ``Erreur`` **n'existe que si au moins une ligne a échoué** : sur un
    calcul sans refus, ``ahu.df["Erreur"]`` lève un ``KeyError``. Testez d'abord
    ``"Erreur" in ahu.df.columns``.
+
+Piège : un récupérateur mal nommé est ignoré sans message
+---------------------------------------------------------
+
+.. code-block:: python
+
+   # à la suite : première heure, humidificateur à vapeur, échangeur à plaques demandé de cinq façons
+   import contextlib, io
+
+   def batterie_chaude(efficacite=75, **reglage):
+       config = {"pre_heating_coil": False, "heating_coil": True, "cooling_coil": True,
+                 "humidifier": True, "humidifier_type": "vapeur", "post_heating_coil": True, **reglage}
+       heure = data.head(1).copy()
+       heure["Heat exchanger efficiency [%]"] = efficacite
+       cta = AirRecoveryAHU(config=config, data=heure)
+       with contextlib.redirect_stdout(io.StringIO()):      # l'échangeur affiche des messages de suivi
+           cta.calculate()
+       return f"{cta.df['HC_Q_th[kW]'].iloc[0]:.1f} kW"
+
+   plaques = "heat plate exchanger"
+   print("nom exact, 75 %            :", batterie_chaude(exchange_type=plaques, heat_exchanger=True))
+   print("majuscule en trop          :", batterie_chaude(exchange_type="Heat plate exchanger", heat_exchanger=True))
+   print("heat_exchanger oublié      :", batterie_chaude(exchange_type=plaques))
+   print("50 % écrits dans config    :", batterie_chaude(exchange_type=plaques, heat_exchanger=True,
+                                                         heat_exchanger_efficiency=50))
+   print("50 % écrits dans data      :", batterie_chaude(50, exchange_type=plaques, heat_exchanger=True))
+
+Sortie réelle :
+
+.. code-block:: text
+
+   nom exact, 75 %            : 22.0 kW
+   majuscule en trop          : 84.7 kW
+   heat_exchanger oublié      : 84.7 kW
+   50 % écrits dans config    : 22.0 kW
+   50 % écrits dans data      : 42.9 kW
+
+* **Recopiez le nom exact** : ``"heat plate exchanger"`` ou ``"energy wheel exchanger"``, en minuscules, avec
+  ``heat_exchanger=True``. Sinon la CTA est calculée sans récupérateur, et la batterie chaude presque quatre fois trop
+  grande.
+* **L'efficacité se donne dans** ``data``, colonne ``Heat exchanger efficiency [%]``. La clé
+  ``heat_exchanger_efficiency`` de ``config`` n'est pas lue.
 
 Colonnes de résultats
 ---------------------

@@ -368,16 +368,17 @@ Puis ``Q_th = (h_out - h_in) · F_dry`` (négatif).
      - Humidité absolue de consigne en sortie [g/kg air sec]
    * - ``T_target``
      - ``0``
-     - Température de consigne en sortie [°C]
+     - Température de consigne [°C], **sans effet en déshumidification** ; à toujours donner :
+       :ref:`piege_t_target_batterie_froide`
    * - ``T_sat``
      - ``7``
      - Température de surface (point de rosée) de la batterie froide [°C]
    * - ``Déshutype``
      - ``"Droite_sat"``
-     - Type de déshumidification (droite de saturation)
+     - **Sans effet** : le code ne le lit pas
    * - ``Eff`` / ``FB``
      - ``0.8`` / ``0.2``
-     - Efficacité / facteur de bypass (recalculés)
+     - Efficacité / facteur de bypass : **résultats**, une valeur saisie est écrasée
    * - ``P_drop``
      - ``0``
      - Perte de charge air [Pa]
@@ -422,6 +423,52 @@ L'humidité passe de 16,0 à 8,0 g/kg (déshumidification), l'air ressort à 11,
 proche de la saturation (96,5 % HR) ; la batterie extrait 62,6 kW pour une
 efficacité de 0,818 (facteur de bypass 0,182).
 
+.. _piege_t_target_batterie_froide:
+
+Piège : ``T_target`` ne règle pas la température de l'air séché
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+   # à la suite : l'air séché à 8 g/kg, puis réchauffé à 14 °C par une batterie chaude
+   from AHU.Coil import HeatingCoil
+
+   for t_target in (14, 20):
+       froide = CoolingCoil.Object()
+       froide.w_target, froide.T_sat, froide.T_target = 8, 7, t_target
+       Air_connect(froide.Inlet, AN.Outlet)
+       froide.calculate()
+       print(f"T_target = {t_target} : sortie {froide.Outlet.T:.1f} °C   {froide.Q_th:.1f} kW")
+
+   rechauffe = HeatingCoil.Object()
+   rechauffe.To_target = 14
+   Air_connect(rechauffe.Inlet, froide.Outlet)
+   rechauffe.calculate()
+   print(f"après réchauffe : {rechauffe.Outlet.T:.1f} °C   {rechauffe.Outlet.RH:.0f} %   {rechauffe.Q_th:.1f} kW")
+
+   # air de mi-saison, T_target oublié
+   mi_saison = FreshAir.Object()
+   mi_saison.T, mi_saison.RH, mi_saison.F_m3h = 28, 32, 5000
+   mi_saison.calculate()
+   oubli = CoolingCoil.Object()
+   Air_connect(oubli.Inlet, mi_saison.Outlet)
+   oubli.calculate()
+   print(f"T_target oublié : sortie {oubli.Outlet.T:.1f} °C   HR {oubli.Outlet.RH:.0f} %   {oubli.Q_th:.1f} kW")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   T_target = 14 : sortie 11.2 °C   -62.6 kW
+   T_target = 20 : sortie 11.2 °C   -62.6 kW
+   après réchauffe : 14.0 °C   80 %   4.4 kW
+   T_target oublié : sortie 0.4 °C   HR 144 %   -53.0 kW
+
+* **Quand la batterie sèche l'air**, ``w_target`` et ``T_sat`` fixent la sortie. Pour souffler à 14 °C, ajoutez une
+  batterie chaude : ici 4,4 kW.
+* **Donnez toujours** ``T_target``. Dès que l'air entre plus sec que ``w_target``, c'est lui qui commande, et son défaut
+  est 0 °C : le modèle rend alors un état impossible (144 % d'humidité), sans message.
+
 Batterie froide sensible (consigne T) — ``CoolingCoil_Tc``
 ----------------------------------------------------------
 
@@ -441,8 +488,8 @@ sont calculés relativement à la température de surface ``T_sat``.
    h_{out} = h_s(T_{target},\, P,\, w_{in}), \qquad
    Q_{th} = (h_{out} - h_{in})\, \dot m_{dry}
 
-Sinon, aucune action. Paramètres identiques à ``CoolingCoil`` (``w_target``,
-``T_target``, ``T_sat``, ``P_drop`` …).
+Sinon, aucune action. Réglages utiles : ``T_target`` et ``P_drop``. ``T_sat`` ne change que
+``Eff`` et ``FB``, pas la puissance. ``w_target`` existe mais reste sans effet.
 
 .. warning::
    Modèle **purement sensible** : aucune déshumidification n'est modélisée. Si
@@ -712,7 +759,7 @@ Les réglages qui pilotent une batterie, et leur effet :
      - 7 à 10
      - g/kg as
    * - ``T_target``
-     - Consigne des cas sensibles (``CoolingCoil_Tc``, ``CoolingCoil_Expert``)
+     - Consigne des cas sensibles ; sans effet quand la batterie sèche l'air
      - 12 à 20
      - °C
    * - ``P_drop``

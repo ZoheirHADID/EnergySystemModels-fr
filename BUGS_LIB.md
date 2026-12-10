@@ -1721,3 +1721,12 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Constat 3.** `Humidifier` : saturation calculée avec P = 101 325 Pa en dur. À 84 556 Pa, 16 g/kg est refusé (« HR = 103,9 % ») alors que l'air serait à environ 86 %.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-pression-air-neuf-2026-12-10.md`.
 - **Statut.** ouvert. Après correction : reprendre la section `cta_air_neuf_altitude` et les deux tableaux de `composant_air_neuf`.
+
+## 2026-12-10 — CTA : réglages acceptés mais sans effet
+
+- **Pages.** `003-ahu_modules/batteries`, `composant_humidificateur`, `generic_ahu`.
+- **Constat 1.** `AirRecoveryAHU` : un `exchange_type` inconnu avec `heat_exchanger=True` donne un calcul sans récupérateur, sans message (batterie chaude 84,7 kW au lieu de 22,0). Une clé de `config` inconnue est acceptée.
+- **Constat 2.** `CoolingCoil.T_target` vaut 0 °C par défaut : air à 28 °C et 32 %, sortie à 0,4 °C et 144 % d'humidité.
+- **Constat 3.** Jamais lus : `CoolingCoil.Déshutype`, `CoolingCoil_Tc.Déshutype`, `CoolingCoil_Tc.w_target`, `Humidifier.RH_out_target`.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-reglages-sans-effet-cta-2026-12-10.md`.
+- **Statut.** ouvert. Après correction : reprendre les deux sections « Piège » et les tableaux.

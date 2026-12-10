@@ -80,7 +80,7 @@ Le port de sortie prend :math:`w_{out} = w_{target}`,
      - °C
      - ``None``
    * - ``RH_out_target``
-     - Humidité relative de consigne
+     - **Sans effet** : réglez ``wo_target`` ou ``td_out_target``
      - %
      - ``60``
    * - ``P_drop``

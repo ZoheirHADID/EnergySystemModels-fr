@@ -756,9 +756,9 @@
    "recul": null
   },
   "docs/source/003-ahu_modules/batteries.rst": {
-   "blocs": 10,
-   "empreinte": "599b8bf8378e569c",
-   "mesure": "2026-12-10T04:40",
+   "blocs": 11,
+   "empreinte": "00be5a8426dbf58b",
+   "mesure": "2026-12-10T13:51",
    "figures": [
     "../images/schema_heatingcoil.svg",
     "../images/schema_coolingcoil.svg",
@@ -830,8 +830,8 @@
   },
   "docs/source/003-ahu_modules/composant_humidificateur.rst": {
    "blocs": 4,
-   "empreinte": "0d7162dcdfbb39b0",
-   "mesure": "2026-12-09T21:53",
+   "empreinte": "6ac0c035255dde57",
+   "mesure": "2026-12-10T13:52",
    "figures": [
     "../images/schema_humidifier.svg"
    ],
@@ -905,9 +905,9 @@
    "recul": null
   },
   "docs/source/003-ahu_modules/generic_ahu.rst": {
-   "blocs": 4,
-   "empreinte": "4570b4d681d7c6b5",
-   "mesure": "2026-12-10T10:05",
+   "blocs": 5,
+   "empreinte": "ad8cb88688f8d050",
+   "mesure": "2026-12-10T13:52",
    "figures": [
     "../images/scene_cta_recyclage_ashrae_fundamentals_2021_ch_1_ex_4.svg",
     "../images/scene_cta_recuperation_ashrae_hvac_2008_ch_25_ex_9.svg"

@@ -3231,3 +3231,11 @@ expliqués dans la page.
 - **Défauts.** `FreshAir.P`, nœud « Air Supply », limite de saturation de `Humidifier`. `BUGS_LIB.md`, demande à la bibliothèque.
 - **G4.** Rien à poser : aucune scène livrée pour les pages restantes.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Chercher dans le chapitre CTA les autres réglages annoncés mais sans effet.
+
+## 2026-12-10 (midi, 158) — CTA : réglages annoncés mais sans effet
+
+- **Unité.** Chapitre `003-ahu_modules` : attributs jamais lus par le code, puis variation des réglages de `CoolingCoil`, `CoolingCoil_Tc`, `CoolingCoil_Sensible` et des deux CTA génériques.
+- **Fait.** Deux pièges exécutés : `T_target` (`batteries`), récupérateur mal nommé (`generic_ahu`). Tableaux corrigés dans trois pages. Le guide conseillait `heat_exchanger_efficiency`, qui n'est pas lu : retiré.
+- **Mesuré.** Récupérateur mal nommé : 84,7 kW au lieu de 22,0. `T_target` oublié : 0,4 °C et 144 % d'humidité.
+- **Défauts.** `BUGS_LIB.md`, demande à la bibliothèque.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Même recherche d'attributs jamais lus sur le chapitre 002.
