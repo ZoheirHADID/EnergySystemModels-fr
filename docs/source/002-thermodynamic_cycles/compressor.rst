@@ -45,6 +45,10 @@ Paramètres
    * - ``Tdischarge_target``
      - Température de refoulement cible (compresseur refroidi ; ignorée sinon)
      - °C
+   * - ``allow_wet_discharge``
+     - Accepte un refoulement humide (défaut ``False`` : refusé), voir
+       :ref:`compresseur_fluide_sec`
+     - —
 
 Exemple
 -------
@@ -148,6 +152,184 @@ Sortie réelle :
 
 **Version requise : 202612100013.** Avant, le premier résultat restait imposé au calcul suivant : 5,53 kW au lieu de 3,51 en
 passant de 20 à 10 bar. Refaites les études de sensibilité antérieures menées sur un seul objet.
+
+.. _compresseur_fluide_sec:
+
+Pompe à chaleur haute température : quelle surchauffe à l'aspiration
+--------------------------------------------------------------------
+
+**À quoi ça sert.** Avec certains fluides (R245fa, R600a, isopentane), la vapeur peut
+condenser **pendant** la compression. Les gouttes abîment la machine. Il faut surchauffer
+assez à l'aspiration. Le bloc calcule la surchauffe minimale.
+
+.. code-block:: python
+
+    from CoolProp.CoolProp import PropsSI
+    from scipy.optimize import brentq
+    from ThermodynamicCycles.Compressor import Compressor
+
+    def compresseur(fluide, T_evap, T_cond, surchauffe, rendement, humide=False):
+        """Compresseur d'une pompe à chaleur, 1 kg/s. Températures en °C, surchauffe en K."""
+        P = PropsSI("P", "T", T_evap + 273.15, "Q", 1, fluide)
+        c = Compressor.Object()
+        c.Inlet.fluid, c.Inlet.F = fluide, 1.0
+        c.Inlet.h = PropsSI("H", "P", P, "T", T_evap + surchauffe + 273.15, fluide)
+        c.Inlet.P = P
+        c.Tcond_degC, c.eta_is, c.allow_wet_discharge = T_cond, rendement, humide
+        c.calculate()
+        return c
+
+    def surchauffe_minimale(fluide, T_evap, T_cond, rendement):
+        """Surchauffe (K) qui amène le refoulement juste sur la courbe de rosée."""
+        rosee = PropsSI("H", "T", T_cond + 273.15, "Q", 1, fluide)
+        marge = lambda s: compresseur(fluide, T_evap, T_cond, s, rendement, humide=True).Ho - rosee
+        return 0.0 if marge(0.01) > 0 else brentq(marge, 0.01, 60)
+
+    print("évaporation 45 °C, condensation 95 °C")
+    print("rendement isentropique                 0.65   0.75   0.85")
+    for fluide in ("R134a", "R600a", "R245fa", "Isopentane"):
+        valeurs = [surchauffe_minimale(fluide, 45, 95, r) for r in (0.65, 0.75, 0.85)]
+        print(f"{fluide:10s} surchauffe minimale (K) : " + "   ".join(f"{v:4.1f}" for v in valeurs))
+
+Sortie réelle :
+
+.. code-block:: text
+
+    évaporation 45 °C, condensation 95 °C
+    rendement isentropique                 0.65   0.75   0.85
+    R134a      surchauffe minimale (K) :  0.0    0.0    0.0
+    R600a      surchauffe minimale (K) :  0.0    1.8    4.6
+    R245fa     surchauffe minimale (K) :  0.0    2.2    5.5
+    Isopentane surchauffe minimale (K) :  5.1    9.4   12.7
+
+* **R134a** : aucun risque, quelle que soit la surchauffe.
+* **Un meilleur compresseur demande plus de surchauffe** : il échauffe moins la vapeur.
+* **Isopentane** : 9 K à 0,75. L'évaporateur seul les donne mal : prévoyez un échangeur entre
+  le liquide et l'aspiration.
+* C'est un minimum de calcul. Ajoutez une marge pour la régulation.
+
+**Personnaliser** : fluide, températures d'évaporation et de condensation, rendement
+isentropique du constructeur.
+
+Variante : refus, ou accord explicite
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Par défaut, le compresseur refuse ce régime. ``allow_wet_discharge = True`` l'accepte, et
+``discharge_quality`` donne le titre au refoulement (``None`` si la vapeur est sèche).
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Compressor.Compressor import WetDischargeError
+
+    # variante : R245fa, 45 / 105 °C, compresseur à 0,85
+    for surchauffe in (5, 10):
+        try:
+            c = compresseur("R245fa", 45, 105, surchauffe, 0.85)
+            print(f"surchauffe {surchauffe} K : refoulement à {c.To - 273.15:.1f} °C, {c.Q_comp / 1000:.1f} kW")
+        except WetDischargeError as e:
+            print(f"surchauffe {surchauffe} K, refusé :", e)
+
+    c = compresseur("R245fa", 45, 105, 5, 0.85, humide=True)
+    print(f"accepté : titre {c.discharge_quality:.3f}, soit {100 * (1 - c.discharge_quality):.1f} % de liquide, {c.Q_comp / 1000:.1f} kW")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    surchauffe 5 K, refusé : Refoulement adiabatique diphasique (titre 0.9862) a 14.117 bar (R245fa, eta_is 0.850) : compression humide. Augmenter la surchauffe a l'aspiration, ou accepter explicitement ce regime (allow_wet_discharge = True).
+    surchauffe 10 K : refoulement à 108.0 °C, 33.9 kW
+    accepté : titre 0.986, soit 1.4 % de liquide, 33.0 kW
+
+N'acceptez que pour chiffrer un écart. Le rendement d'un catalogue ne vaut pas pour une vapeur
+qui condense en route. Dans l'interface, le même choix existe sur les nœuds du compresseur et
+du groupe froid.
+
+Fluides récents refusés par la bibliothèque
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Les ports calculent aussi la conductivité thermique. CoolProp ne l'a pas pour tous les fluides :
+**R1233zd(E), R1336mzz(Z), R1234ze(Z) et R365mfc sont refusés**, même pour un simple cycle. Le
+défaut est signalé. En attendant, la surchauffe se calcule avec CoolProp seul :
+
+.. code-block:: python
+
+    def surchauffe_coolprop(fluide, T_evap, T_cond, rendement):
+        """Le même calcul sans la bibliothèque, pour les fluides que ses ports refusent."""
+        P1, P2 = (PropsSI("P", "T", T + 273.15, "Q", 1, fluide) for T in (T_evap, T_cond))
+        def marge(s):
+            h1, s1 = (PropsSI(x, "P", P1, "T", T_evap + s + 273.15, fluide) for x in "HS")
+            return h1 + (PropsSI("H", "P", P2, "S", s1, fluide) - h1) / rendement - PropsSI("H", "P", P2, "Q", 1, fluide)
+        return 0.0 if marge(0.01) > 0 else brentq(marge, 0.01, 60)
+
+    try:
+        compresseur("R1233zd(E)", 45, 95, 10, 0.75)
+    except ValueError as e:
+        print("refusé :", str(e)[:54])
+    for fluide in ("R245fa", "R1233zd(E)", "R1336mzz(Z)"):
+        print(f"{fluide:11s} {surchauffe_coolprop(fluide, 45, 95, 0.75):4.1f} K")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    refusé : Thermal conductivity model is not available for this f
+    R245fa       2.2 K
+    R1233zd(E)   0.0 K
+    R1336mzz(Z)  9.3 K
+
+.. _validation_compresseur_fluide_sec:
+
+Contrôle : surchauffes publiées pour le R600
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    # Arpagaus et al. 2018, section 4, p. 23 du manuscrit : R600, compression isentropique
+    for T_evap, T_cond, publie in ((0, 50, 5), (0, 125, 18), (40, 125, 14)):
+        print(f"R600, {T_evap} / {T_cond} °C : {surchauffe_minimale('R600', T_evap, T_cond, 1.0):.1f} K (publié {publie})")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    R600, 0 / 50 °C : 5.2 K (publié 5)
+    R600, 0 / 125 °C : 17.4 K (publié 18)
+    R600, 40 / 125 °C : 13.7 K (publié 14)
+
+.. admonition:: Validation : surchauffe minimale, Arpagaus et al. 2018
+   :class: validation
+
+   **Source.** Arpagaus, Bless, Uhlmann, Schiffmann et Bertsch, *High temperature heat pumps*,
+   Energy 152 (2018) 985-1010, section 4, p. 23 du manuscrit accepté.
+
+   **Montage.** Butane (R600), compression isentropique, trois couples de températures.
+
+   .. list-table::
+      :header-rows: 1
+
+      * - Évaporation / condensation
+        - Attendu
+        - Modèle
+        - Écart
+      * - 0 / 50 °C
+        - 5 K
+        - 5,2 K
+        - +0,2 K
+      * - 0 / 125 °C
+        - 18 K
+        - 17,4 K
+        - −0,6 K
+      * - 40 / 125 °C
+        - 14 K
+        - 13,7 K
+        - −0,3 K
+
+   **Ce que disent les chiffres.** L'article arrondit au kelvin ; l'écart reste sous 1 K.
+
+   **Conclusion.** La limite de compression sèche est retrouvée. Ce sont des calculs, pas des
+   essais : l'huile, les échanges dans la machine et le régime transitoire ne sont pas contrôlés.
+   L'article ne précise pas le rendement des deux premiers cas ; il est supposé de 1, comme pour
+   le troisième.
 
 Exemple graphique avec PyqtSimulator
 ------------------------------------

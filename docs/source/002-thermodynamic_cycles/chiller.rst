@@ -778,7 +778,8 @@ Pièges
 - **Fluide sec et bon rendement : compression humide refusée.** Avec du R245fa
   (45 °C / 105 °C, surchauffe 5 K, ``eta_is`` 0,85), le refoulement tombe dans
   la cloche (titre 0,986) et le calcul lève ``WetDischargeError``. Augmentez la
-  surchauffe : à 10 K, le même cas passe, avec un COP de 4,10.
+  surchauffe : à 10 K, le même cas passe, avec un COP de 4,10. Surchauffe minimale par
+  fluide : :ref:`compresseur_fluide_sec`.
 - ``Q_comp`` s'exprime en **W** dans ``comp_params`` mais se lit en **kW**
   dans ``ch.df``.
 - ``Q_losses`` peut s'afficher ``-0.0`` : c'est un zéro.

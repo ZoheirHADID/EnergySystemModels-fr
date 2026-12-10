@@ -3396,3 +3396,11 @@ expliqués dans la page.
 - **Contrôle.** Feidt 2010, BE 8 940 p. 16-17, relu : débit par ventilateur 94,6 m³/s, exact avec la référence à 20 °C.
 - **Défaut.** Hiver compté deux fois par défaut : BUGS_LIB et demande à la bibliothèque.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** `Compressor.allow_wet_discharge`, options de `PV` et `EnergyBill` ; reprises après VB60 et VB65.
+
+## 2026-12-10 (après-midi, 179) — Compresseur : surchauffe minimale des fluides secs
+
+- **Unité.** `Compressor.allow_wet_discharge` et `discharge_quality`, absents du guide ; page `compressor`, renvoi depuis `chiller`.
+- **Fait.** Surchauffe minimale par fluide et par rendement, refus par défaut et accord explicite, fluides récents refusés par les ports avec un calcul de remplacement.
+- **Contrôle.** Arpagaus et al. 2018, p. 23 du manuscrit : R600, 5,2 / 17,4 / 13,7 K pour 5 / 18 / 14 publiés.
+- **Défaut.** 73 fluides CoolProp sur 135 refusés par `FluidPort` faute de conductivité : BUGS_LIB et demande à la bibliothèque.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Options de `PV` et `EnergyBill` ; `Winandy` au-delà de 38 tr/s ; reprises après VB60 et VB65.

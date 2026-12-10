@@ -1798,3 +1798,11 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Traitement dans le guide.** `aerorefrigerant`, section `aerorefrigerant_ventilateurs` : saisir 20.
 - **Demande.** `sprint/demande-loop-doc-fr-aerorefrigerant-ventilateur-2026-12-10.md`.
 - **Statut.** ouvert.
+
+## `FluidPort` — 73 fluides CoolProp sur 135 refusés faute de conductivité thermique (2026-12-10)
+
+- **Constat.** `calculate_properties` appelle `ThermoPropsSI('L', …)` sans repli : « Thermal conductivity model is not available ». Le fluide est refusé même pour un cycle, qui n'en a pas besoin.
+- **Concernés.** R1233zd(E), R1336mzz(Z) et (E), R1234ze(Z), R1224yd(Z), R365mfc, SES36, Novec 649, siloxanes (MM, MDM, D4, D5), CO, H2S, éthylène…
+- **Traitement dans le guide.** `compressor`, section `compresseur_fluide_sec` : fluides nommés, calcul par CoolProp seul.
+- **Demande.** `sprint/demande-loop-doc-fr-fluides-sans-conductivite-2026-12-10.md`.
+- **Statut.** ouvert.
