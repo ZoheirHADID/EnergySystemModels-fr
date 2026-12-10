@@ -167,44 +167,86 @@ déjà engagée ne reste admise que si le demandeur l'a déclarée au ministère
      - déclarées dans les 30 jours suivant le 24/11/2026 (24/12/2026), et achevées dans les
        six mois
 
-La bibliothèque ne connaît pas encore ces arrêtés : contrôlez la fiche avant de calculer.
+Après ces dates, ``calcul_CEE`` rend 0 et dit pourquoi. Il faut la version 202612100005 de la
+bibliothèque, ou une plus récente : les précédentes rendent un montant sans alerte.
 
 .. code-block:: python
+
+   import warnings
+   from CEE.CEE import calcul_CEE
+   from CEE.validite import validite_fiche
 
    SUPPRIMEES = dict.fromkeys("""
        AGRI-EQ-105 AGRI-EQ-106 BAR-EN-110 BAR-SE-105 BAR-TH-122 BAT-EN-111 BAT-SE-104
        IND-BA-114 IND-BA-117 IND-UT-104 IND-UT-105 IND-UT-118 IND-UT-130 TRA-EQ-104
        TRA-EQ-111 TRA-EQ-113 TRA-EQ-115 TRA-EQ-119 TRA-EQ-122 TRA-EQ-123 TRA-EQ-125
        TRA-SE-101 TRA-SE-102 TRA-SE-107 TRA-SE-111 TRA-SE-112 TRA-SE-113
-   """.split(), "2026-10-29")
-   SUPPRIMEES.update({"BAR-TH-168": "2026-11-04", "BAR-TH-159": "2026-11-25"})
+   """.split(), "2026-10-28")                       # dernier jour d'engagement
+   SUPPRIMEES.update({"BAR-TH-168": "2026-11-03", "BAR-TH-159": "2026-11-24"})
 
-   def supprimee(fiche, date_engagement):
-       """Vrai si la fiche était déjà supprimée à cette date (AAAA-MM-JJ)."""
-       return fiche in SUPPRIMEES and date_engagement >= SUPPRIMEES[fiche]
+   identiques = [f for f, fin in SUPPRIMEES.items() if validite_fiche(f)["date_fin"] == fin]
+   print(len(identiques), "dates de fin identiques sur", len(SUPPRIMEES))
 
-   for fiche in ("TRA-EQ-115", "BAR-TH-159", "TRA-SE-105"):
-       print(fiche, "| bibliothèque :", validite_fiche(fiche, "2026-12-10")["statut"],
-             "| supprimée :", supprimee(fiche, "2026-12-10"))
-   ouvertes = [f for f in SUPPRIMEES if validite_fiche(f, "2026-12-10")["statut"] == "applicable"]
-   print(len(ouvertes), "fiches supprimées sur", len(SUPPRIMEES), "encore dites applicables")
+   simulateur = dict(categorie_vehicule="M1", nb_simulateurs=3)
+   for jour in ("2026-10-28", "2026-10-29"):
+       with warnings.catch_warnings(record=True) as alertes:
+           warnings.simplefilter("always")
+           kwh = calcul_CEE("TRA-EQ-123", date_engagement=jour, **simulateur)
+       print(jour, "|", round(kwh), "kWh cumac |", [a.category.__name__ for a in alertes])
 
 Sortie réelle :
 
 .. code-block:: text
 
-   TRA-EQ-115 | bibliothèque : applicable | supprimée : True
-   BAR-TH-159 | bibliothèque : applicable | supprimée : True
-   TRA-SE-105 | bibliothèque : applicable | supprimée : False
-   29 fiches supprimées sur 29 encore dites applicables
+   29 dates de fin identiques sur 29
+   2026-10-28 | 262200 kWh cumac | []
+   2026-10-29 | 0 kWh cumac | ['FicheNonApplicableWarning']
 
-Pour ces fiches, un volume calculé à une date postérieure n'est pas valorisable, sauf
-opération déclarée à temps.
+Le texte de l'alerte cite l'arrêté et la condition pour rester admis. Si votre opération a été
+déclarée à temps, calculez-la avec sa date d'engagement réelle, antérieure à la suppression.
 
 À la même période, AGRI-TH-108 change de barème (:ref:`cee_agri_th_108_2026`), et les
 bonifications résidentielles et transport changent pour les opérations engagées depuis le
 16 novembre 2026 (arrêté du 5 novembre 2026). Ces bonifications n'ont pas été contrôlées
 ici : vérifiez-les avant de chiffrer une prime.
+
+.. _cee_fiches_modifiees_2026:
+
+15 fiches tertiaires modifiées depuis le 28 novembre 2026
+---------------------------------------------------------
+
+Un arrêté du 20 novembre 2026 (JO du 27, NOR ECOR2624789A) remplace 15 fiches : BAT-TH-103,
+105, 108, 109, 110, 116, 122, 125, 126, 127, 143, 158, 162, 163 et 164.
+
+* **Exclus** : entrepôts logistiques, réserves, entrepôts frigorifiques ou non, locaux de
+  stockage. Le calcul ne connaît pas l'usage des locaux : retirez ces opérations vous-même.
+* **Anciennes fiches** : elles restent valables pour les opérations d'une liste transmise au
+  ministère dans les 15 jours calendaires suivant la publication, soit vers le 12/12/2026.
+* **Montants non vérifiés** : les articles ont été lus dans une copie publiée par un cabinet
+  d'avocats, sans les fiches annexées. La liste des 15 fiches vient de la presse spécialisée.
+  Comparez au texte du Journal officiel avant de chiffrer.
+
+La bibliothèque garde l'ancien montant et le signale :
+
+.. code-block:: python
+
+   MODIFIEES = ["BAT-TH-%d" % n for n in (103, 105, 108, 109, 110, 116, 122, 125, 126, 127,
+                                          143, 158, 162, 163, 164)]
+   for jour in ("2026-11-27", "2026-11-28"):
+       concernees = [f for f in MODIFIEES if "20/11/2026" in str(validite_fiche(f, jour)["version_en_vigueur"])]
+       with warnings.catch_warnings(record=True) as alertes:
+           warnings.simplefilter("always")
+           kwh = calcul_CEE("BAT-TH-108", date_engagement=jour, surface=400, zone="H1",
+                            secteur_activite="bureaux", energie_chauffage="combustible")
+       print(jour, "|", len(concernees), "fiches signalées sur", len(MODIFIEES),
+             "| BAT-TH-108 :", round(kwh), "kWh cumac |", [a.category.__name__ for a in alertes])
+
+Sortie réelle :
+
+.. code-block:: text
+
+   2026-11-27 | 0 fiches signalées sur 15 | BAT-TH-108 : 29040 kWh cumac | []
+   2026-11-28 | 15 fiches signalées sur 15 | BAT-TH-108 : 29040 kWh cumac | ['VersionFicheWarning']
 
 Une date de fin n'est pas une abrogation
 ----------------------------------------
@@ -268,5 +310,6 @@ Sortie réelle :
    **Ce que disent les chiffres.** Le dernier jour d'engagement est bien la veille de la
    date écrite.
 
-   **Conclusion.** Validé sur six fiches. Les dates de début, les fiches supprimées et les
-   autres secteurs n'ont pas été relus.
+   **Conclusion.** Validé sur six fiches. Les dates de fin des 29 fiches supprimées
+   à l'automne 2026 le sont aussi, plus haut. Les dates de début et les autres fiches n'ont pas
+   été relues.

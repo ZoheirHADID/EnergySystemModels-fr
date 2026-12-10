@@ -11,8 +11,12 @@ d'activité du bâtiment.
 .. warning::
 
    **29 fiches ont été supprimées à l'automne 2026** : 27 le 29 octobre, BAR-TH-168 le
-   4 novembre, BAR-TH-159 le 25 novembre. La bibliothèque les calcule encore. Les tableaux les signalent ; la liste et le contrôle à
-   ajouter à vos calculs sont dans :ref:`cee_fiches_supprimees_2026`.
+   4 novembre, BAR-TH-159 le 25 novembre. Pour un engagement postérieur, le calcul rend 0 avec
+   une alerte (version 202612100005 ou plus récente). Liste et opérations encore admises :
+   :ref:`cee_fiches_supprimees_2026`.
+
+   **15 fiches tertiaires BAT-TH sont modifiées depuis le 28 novembre 2026** : entrepôts et
+   locaux de stockage exclus, montants à vérifier (:ref:`cee_fiches_modifiees_2026`).
 
 Tableau du secteur
 ------------------
@@ -942,4 +946,5 @@ Sortie réelle :
 
    **Conclusion.** Montants validés à cette date pour 53 fiches. BAT-TH-116 est validée
    hors ECS ; pour l'ECS, utilisez ``gtb``. L'éligibilité et les anciennes versions ne sont
-   pas contrôlées ici.
+   pas contrôlées ici, ni les 15 fiches modifiées le 28/11/2026
+   (:ref:`cee_fiches_modifiees_2026`).

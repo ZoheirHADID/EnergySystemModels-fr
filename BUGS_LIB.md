@@ -1506,7 +1506,7 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Constat 4.** `TRA_EQ_101` et `107` : `UnboundLocalError` sur un texte inconnu.
 - **Par ailleurs.** 1 542 montants des 47 fiches réseaux et transport : aucun écart.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-cee-suppressions-2026-12-10.md`.
-- **Statut.** ouvert. Après correction : retirer l'avertissement des pages 011-cee et la fonction `supprimee` de `date_validite`.
+- **Statut.** corrigé par la bibliothèque (VB25, `a242e1f5`, PyPI 202612100005), vérifié le 10/12/2026 ; pages 011-cee reprises.
 
 ## 2026-12-10 — `CEE` : barème AGRI-TH-108 périmé depuis le 29/10/2026, BAR-TH-159 et BAR-TH-168 supprimées
 
@@ -1516,7 +1516,7 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Constat 3.** Bonifications modifiées au 16/11/2026 (arrêté du 05/11/2026) : non comparées.
 - **Par ailleurs.** 93 montants des 25 fiches agricoles au 28/09/2026 : aucun écart.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-cee-automne-2026-2026-12-10.md`.
-- **Statut.** ouvert. Après correction : remplacer `pac_serre` par l'appel de la bibliothèque, retirer les avertissements 011-cee.
+- **Statut.** ouvert. Après correction : remplacer `pac_serre` par l'appel de la bibliothèque, retirer les avertissements 011-cee. Constat 2 corrigé (VB25) ; AGRI-TH-108 avertit, barème encore à coder (VB26).
 
 ## 2026-12-10 — Chambre froide tout-ou-rien : démarrages sous-estimés de 19 % au pas par défaut
 

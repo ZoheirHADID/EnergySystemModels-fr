@@ -11,8 +11,9 @@ secteurs de la taxonomie CEE, « Réseaux » et « Transport ».
 .. warning::
 
    **29 fiches ont été supprimées à l'automne 2026** : 27 le 29 octobre, BAR-TH-168 le
-   4 novembre, BAR-TH-159 le 25 novembre. La bibliothèque les calcule encore. Les tableaux les signalent ; la liste et le contrôle à
-   ajouter à vos calculs sont dans :ref:`cee_fiches_supprimees_2026`.
+   4 novembre, BAR-TH-159 le 25 novembre. Pour un engagement postérieur, le calcul rend 0 avec
+   une alerte (version 202612100005 ou plus récente). Liste et opérations encore admises :
+   :ref:`cee_fiches_supprimees_2026`.
 
 Tableau du secteur
 ------------------
@@ -502,20 +503,23 @@ Pièges
    ref = dict(date_engagement="2026-09-28")
 
    # 1. masse du véhicule utilitaire en tonnes, pas en kg
-   for masse in (1.5, 1500):
-       print("TRA-EQ-114, masse_ordre_marche_t =", masse, "->", mwh(calcul_CEE(
-           "TRA-EQ-114", origine="neuf", categorie_vehicule="N1", nb_vehicules=1, masse_ordre_marche_t=masse, **ref)))
+   utilitaire = dict(origine="neuf", categorie_vehicule="N1", nb_vehicules=1)
+   print("TRA-EQ-114, masse_ordre_marche_t = 1.5 ->", mwh(calcul_CEE(
+       "TRA-EQ-114", masse_ordre_marche_t=1.5, **utilitaire, **ref)))
    # 2. relevé de 6 mois : doublé par le calcul, sauf pour TRA-EQ-101 et TRA-EQ-107
    print("TRA-EQ-108, 100 voyages en 6 mois ->", mwh(calcul_CEE(
        "TRA-EQ-108", type_ligne="Calais_Folkstone", nb_voyage_ligne=100, **ref)))
    print("TRA-EQ-107, 100 voyages en 6 mois ->", mwh(calcul_CEE(
        "TRA-EQ-107", type_bateau="Bateau DEK (1 000 t)", bassin_navigation="Seine", nb_voyage_uti=2 * 100, **ref)))
    # 3. concentration : litres d'auxiliaire par litre de gazole
-   for c in (0.001, 1000):
-       print("TRA-EQ-119, concentration =", c, "->", mwh(calcul_CEE(
-           "TRA-EQ-119", type_acquisition="auxiliaire", gain=0.03, volume_auxiliaire_m3=1, concentration=c, **ref)))
+   auxiliaire = dict(type_acquisition="auxiliaire", gain=0.03, volume_auxiliaire_m3=1)
+   print("TRA-EQ-119, concentration = 0.001 ->", mwh(calcul_CEE(
+       "TRA-EQ-119", concentration=0.001, **auxiliaire, **ref)))
    # 4. cas refusés
-   for fiche, p in (("TRA-EQ-129", dict(operation="neuf", type_vehicule="porteur", nb_vehicules=1, ptac_t=3.5)),
+   for fiche, p in (("TRA-EQ-114", dict(masse_ordre_marche_t=1500, **utilitaire)),
+                    ("TRA-EQ-119", dict(concentration=1000, **auxiliaire)),
+                    ("TRA-EQ-107", dict(type_bateau="1000 t", bassin_navigation="Seine", nb_voyage_uti=200)),
+                    ("TRA-EQ-129", dict(operation="neuf", type_vehicule="porteur", nb_vehicules=1, ptac_t=3.5)),
                     ("RES-CH-105", dict(dn=110, longueur=500, duree_utilisation_mois=12)),
                     ("TRA-SE-116", dict(type_flux="existant", tkm=1000000, duree_contrat_mois=24))):
        try:
@@ -528,25 +532,28 @@ Sortie réelle :
 .. code-block:: text
 
    TRA-EQ-114, masse_ordre_marche_t = 1.5 -> 116.0 MWh cumac
-   TRA-EQ-114, masse_ordre_marche_t = 1500 -> 172.6 MWh cumac
    TRA-EQ-108, 100 voyages en 6 mois -> 1 258.0 MWh cumac
    TRA-EQ-107, 100 voyages en 6 mois -> 760.0 MWh cumac
    TRA-EQ-119, concentration = 0.001 -> 291.0 MWh cumac
-   TRA-EQ-119, concentration = 1000 -> 0.0 MWh cumac
+   refusé : TRA-EQ-114 : masse_ordre_marche_t = 1500 ; la masse est en TONNES (1 500 kg -> 1.5) et un véhicule N1 ou N2 ne dépasse pas 12 t.
+   refusé : TRA-EQ-119 : concentration = 1000 ; Z est le rapport litres d'auxiliaire / litres de gazole traités, inférieur à 1 (1 L pour 1 000 L -> 0.001).
+   refusé : TRA-EQ-107 : type_bateau = '1000 t' inconnu. Valeurs admises : 'Bateau DEK (1 000 t)', 'Bateau RHK (1 350 t)', 'Bateau Grand Rhénan (2 500 t)', 'Bateau Convois (4 400 t)'.
    refusé : TRA-EQ-129 : ptac_t = 3.5 hors des tranches de la fiche.
    refusé : RES-CH-105 : dn = 110 inconnu. Valeurs admises : 32, 40, 50, 65, 80, 100, 125, 150, 175, 200, 250, 300, 350, 400, 450, 500, 550, 600, 700, 800, 900, 1000.
    refusé : TRA-SE-116 : duree_contrat_mois = 24 ; la fiche exige 3 à 12 mois.
 
-1. **Masse en kg.** La carte grise donne des kilogrammes. 1 500 est lu comme 1 500 tonnes :
-   le volume est celui des véhicules de plus de 2 t, 49 % trop haut, sans message.
+1. **Masse en tonnes.** La carte grise donne des kilogrammes : divisez par 1 000. Une masse
+   saisie en kg est refusée.
 2. **Voyages.** Pour TRA-EQ-101 et 107, saisissez les voyages **par an**, soit deux fois le
    relevé de 6 mois. Les autres fiches fluviales et TRA-EQ-108 attendent le relevé et le
    doublent.
-3. **Concentration.** Pour un dosage de 1 pour 1 000, saisissez 0,001. Avec 1 000, le volume
-   est un million de fois trop petit.
-4. **TRA-EQ-101 et 107 : texte exact.** Un type de bateau ou une longueur mal écrits donnent
-   une erreur Python (``UnboundLocalError``) au lieu de la liste des valeurs admises.
-   Recopiez les textes du tableau.
+3. **Concentration.** Pour un dosage de 1 pour 1 000, saisissez 0,001. Une valeur de 1 ou
+   plus est refusée.
+4. **TRA-EQ-101 et 107 : texte exact.** Un type de bateau mal écrit est refusé, avec la liste
+   des valeurs admises.
+
+Avant la version 202612100005, ces saisies donnaient un volume faux ou une erreur Python :
+vérifiez vos anciens calculs.
 
 Contrôle sur les fiches officielles
 -----------------------------------

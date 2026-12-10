@@ -15,8 +15,9 @@ Sur une pompe de 75 kW (IND-UT-102), puis sur un ventilateur de 30 kW : le forfa
 .. warning::
 
    **29 fiches ont été supprimées à l'automne 2026** : 27 le 29 octobre, BAR-TH-168 le
-   4 novembre, BAR-TH-159 le 25 novembre. La bibliothèque les calcule encore. Les tableaux les signalent ; la liste et le contrôle à
-   ajouter à vos calculs sont dans :ref:`cee_fiches_supprimees_2026`.
+   4 novembre, BAR-TH-159 le 25 novembre. Pour un engagement postérieur, le calcul rend 0 avec
+   une alerte (version 202612100005 ou plus récente). Liste et opérations encore admises :
+   :ref:`cee_fiches_supprimees_2026`.
 
 Tableau du secteur
 ------------------

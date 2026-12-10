@@ -3118,3 +3118,11 @@ expliqués dans la page.
 - **Mesuré.** 27 relevés contrôlés, un seul périmé. Les deux lignes encore signalées sont des comptes (32 coudes, 6 passes), pas des valeurs de la scène.
 - **Suivant.** Le banc tolère 0,2 % : une comparaison stricte montre de petites dérives (`chaudiere_biomasse`, `reseau_thermique`, `combustion_moteurs`). Les reprendre, prose comprise, quand le balayage est fini.
 - **À reprendre aussi.** Pages 011-cee : VB25 livré par la bibliothèque (`a242e1f5`, 29 fiches supprimées rendues à 0 avec alerte). Arrêté du 20/11/2026 signalé par la loop de la bibliothèque, non relu sur le texte officiel : 15 fiches BAT-TH modifiées depuis le 28/11 (103, 105, 108, 109, 110, 116, 122, 125, 126, 127, 143, 158, 162, 163, 164).
+
+## 2026-12-10 (matin, 144) — Pages CEE reprises après correction de la bibliothèque
+
+- **Unité.** 011-cee : `date_validite`, `reseaux_transport`, `agriculture`, `tertiaire` ; bandeau de six pages.
+- **Fait.** Les 29 fiches supprimées rendent 0 avec une alerte : le contrôle à la main est retiré, l'exemple montre la veille et le lendemain. Saisies transport fausses désormais refusées : pièges réécrits. Nouvelle section sur les 15 fiches BAT-TH modifiées depuis le 28/11/2026.
+- **Mesuré.** 29 dates de fin sur 29 identiques aux arrêtés. 1 542 montants réseaux et transport sans écart. 15 fiches sur 15 signalées à partir du 28/11.
+- **Non vérifié.** Montants des 15 fiches : articles de l'arrêté lus dans une copie (cabinet Kohen), sans les fiches annexées ; liste reprise de la presse (VeilleBâti, Quotidiag). Reste aussi : barème AGRI-TH-108 (VB26), bonifications au 16/11/2026.
+- **Suivant.** Petites dérives des sorties Python relevées par le balayage (F4).
