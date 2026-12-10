@@ -212,6 +212,38 @@ dans ``service.capabilities()["component_types"]`` (48 types : 37
 ``instrument.sensor``). Les nœuds de signal d'une scène (afficheurs) passent
 sans être calculés.
 
+.. _noyaux_par_type:
+
+Quel noyau calcule quel composant
+---------------------------------
+
+``solve()`` passe par le solveur nodal (``adapters/nodal_network.py``, Newton sur les
+pressions). Le solveur séquentiel ``KernelSequentialSolver`` (``solver.py``) calcule, lui,
+composant par composant, chacun par son **noyau** (``hydraulic.*Kernel``,
+``aeraulic.*Kernel``). Un noyau n'a pas de physique propre : il appelle le modèle du
+composant de même nom (``StraightPipeKernel`` → ``StraightPipe.Object``, ``PumpKernel`` → ``Pump.Object``…)
+et en hérite la validation, décrite sur la page du composant. Relevé dans le registre
+``default_hydraulic_registry()`` (``kernels/hydraulic.py``) : 31 types ont un noyau, sur les 48
+que ``service.capabilities()`` accepte.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 18 82
+
+   * - Famille
+     - Type → noyau
+   * - ``aeraulic``
+     - ``bend`` → ``AeraulicBendKernel`` ; ``damper`` → ``AeraulicDamperKernel`` ; ``fan_system_effect`` → ``FanSystemEffectKernel`` ; ``filter`` → ``AeraulicFilterKernel`` ; ``iris_damper`` → ``AeraulicIrisDamperKernel`` ; ``obstruction`` → ``AeraulicObstructionKernel`` ; ``straight_pipe`` → ``AeraulicStraightPipeKernel`` ; ``tee`` → ``AeraulicTeeKernel``
+   * - ``boundary``
+     - ``sink`` → ``SinkKernel`` ; ``source`` → ``SourceKernel``
+   * - ``hydraulic``
+     - ``coil`` → ``CoilKernel`` ; ``converging_tee`` → ``ConvergingTeeKernel`` ; ``curved_bend`` → ``CurvedBendKernel`` ; ``diverging_tee`` → ``DivergingTeeKernel`` ; ``dp_regulator`` → ``DpRegulatorKernel`` ; ``edged_bend`` → ``EdgedBendKernel`` ; ``entrance_shaft`` → ``EntranceShaftKernel`` ; ``ergun_packed_bed`` → ``ErgunPackedBedKernel`` ; ``free_discharge`` → ``FreeDischargeKernel`` ; ``gradual_contraction`` → ``GradualContractionKernel`` ; ``gradual_expansion`` → ``GradualExpansionKernel`` ; ``movable_flap`` → ``MovableFlapKernel`` ; ``pump`` → ``PumpKernel`` ; ``rect_butterfly_valve`` → ``RectButterflyValveKernel`` ; ``screen_grid`` → ``ScreenGridKernel`` ; ``straight_pipe`` → ``StraightPipeKernel`` ; ``sudden_contraction`` → ``SuddenContractionKernel`` ; ``sudden_expansion`` → ``SuddenExpansionKernel`` ; ``ta_valve`` → ``TAValveKernel`` ; ``thick_grid_plate`` → ``ThickGridPlateKernel``
+   * - ``instrument``
+     - ``sensor`` → ``SensorKernel``
+
+Les 17 types sans noyau (robinetterie, vannes de régulation PRV, PSV, FCV, émetteur, bâche,
+charge thermique…) ne se calculent que par le solveur nodal, donc par ``solve()``.
+
 Variante exécutée : un tronçon décrit à la main
 -----------------------------------------------
 

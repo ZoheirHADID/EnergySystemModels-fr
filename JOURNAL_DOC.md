@@ -3546,3 +3546,11 @@ expliqués dans la page.
 - **Mesuré.** `noeud(CapaciteThermique(500.0))` → `TypeError` ; `.capacite_J_K` → indice 0. Défaut → BUGS_LIB, demande `sprint/demande-loop-doc-fr-capacite-thermique-2026-12-10.md`.
 - **Banc.** Deux pages au cran 5, 302 pages, aucun recul. Cliquet 0 nom faux. **Build.** 0 warning.
 - **Suivant.** Noyaux du solveur (`hydraulic.*Kernel`, `aeraulic.*Kernel`) : une table de correspondance composant → noyau dans `noyau_calcul` ; reprises VB78, VB79.
+
+## 2026-12-10 (soir, 198) — Noyaux du solveur séquentiel
+
+- **Unité.** `hydraulic.*Kernel`, `aeraulic.*Kernel` (31 classes absentes de l'état par classe).
+- **Fait.** Section `noyaux_par_type` de `noyau_calcul` : solveur nodal (`solve()`) et solveur séquentiel, noyau = appel du modèle de même nom (vérifié : `StraightPipe.Object`, `Pump.Object`), table type → noyau relevée dans `default_hydraulic_registry()`, 17 types sans noyau.
+- **Mesuré.** 31 types avec noyau sur 48 acceptés par `service.capabilities()`. Premier essai avec un import `energysystemmodels.kernels.hydraulic` : recul au cran 1 (garde `API_FICTIVE` « energysystemmodels. » du banc) ; garde laissée telle quelle, exemple remplacé par une table relevée.
+- **Banc.** Page au cran 5, 302 pages, aucun recul. Cliquet 0 nom faux (3 730 citations). **Build.** 0 warning.
+- **Suivant.** La garde `API_FICTIVE` refuse les sous-modules réels de `energysystemmodels` : à trancher (liste des sous-modules réels) ; reprises VB78, VB79.
