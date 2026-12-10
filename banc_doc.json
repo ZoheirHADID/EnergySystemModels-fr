@@ -16,6 +16,19 @@
    "cran_max": 5,
    "recul": null
   },
+  "docs/source/001-heat_transfer/convection_vent.rst": {
+   "blocs": 4,
+   "empreinte": "095a126fc3fe52ac",
+   "mesure": "2026-12-10T06:52",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/001-heat_transfer/corps_parallelepipedique.rst": {
    "blocs": 2,
    "empreinte": "f42cd7acad921199",
@@ -62,7 +75,7 @@
   "docs/source/001-heat_transfer/reseau_thermique.rst": {
    "blocs": 3,
    "empreinte": "9d2204b62410215d",
-   "mesure": "2026-12-10T06:21",
+   "mesure": "2026-12-10T06:53",
    "figures": [
     "../images/schema_reseau_thermique.svg"
    ],

@@ -1598,3 +1598,10 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Constat.** 1) `geo.fouling_resistance` sans effet : `U` = 966 W/m².K avec 0 comme avec 1,8·10⁻⁴ m².K/W. 2) Shah 2009 et Cavallini 2006 valent pour une condensation dans un tube ; la classe les applique autour d'un faisceau. 3) `puissance` ne dépend pas de la surface d'échange.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-condenseur-calandre-2026-12-10.md`.
 - **Statut.** ouvert. Après correction : rejouer la page, retirer l'avertissement si une formule de faisceau est ajoutée.
+
+## 2026-12-10 — `ConvectionDOE2` : une fraction de pluie pèse beaucoup trop
+
+- **Page.** `001-heat_transfer/convection_vent`.
+- **Constat.** Mur isolé, 4 m/s : 6 449 kWh/an sec, 6 597 avec une heure de pluie sur dix, 7 778 avec `pluie = 0.1` à chaque heure, pour la même durée. La température équivalente est pondérée par les conductances (1 000 W/m².K mouillé), pas par la durée.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-pluie-convection-2026-12-10.md`.
+- **Statut.** ouvert. Sans effet avec `depuis_epw`, qui donne 0 ou 1. Après correction : rejouer « Cas limites refusés ».

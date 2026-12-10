@@ -2983,3 +2983,11 @@ expliqués dans la page.
 - **Contrôlé.** Çengel & Ghajar 2015, ex. 8-1 p. 484-485, relu : 115,0 °C pour 115 ; mélange refait à la main : 63,5 °C.
 - **Défaut de la bibliothèque.** Aucun. Constat : le bilan automatique n'existe que dans l'interface ; la page fournit une fonction `bilan`.
 - **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : `ThermalNetwork.ExteriorSurfaceConvection` et `ConvectionDOE2`.
+
+## 2026-12-10 (nuit, 129) — Vent sur une paroi extérieure : nouvelle page (F7)
+
+- **Unité.** `001-heat_transfer/convection_vent.rst` (nouvelle) : `ExteriorSurfaceConvection` et `ConvectionDOE2` ; liens dans `index` et `reseau_thermique`.
+- **Contenu.** Tôle nue contre bardage isolé, site, exposition, année complète avec `BuildingRC`, refus, pièges.
+- **Contrôlé.** Mirsadeghi et al. 2013, éq. 30 et table 9 p. 141 (essais MoWiTT) : modèle +13 à +22 %. EnergyPlus 26.2 table 3.9 p. 103 relue. Réserve de l'article sur la rugosité (p. 143) citée.
+- **Défaut de la bibliothèque.** Fraction de pluie surpondérée (BUGS_LIB, demande déposée).
+- **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : `enveloppe.ParoiOrientee` / `MasseInterne`.

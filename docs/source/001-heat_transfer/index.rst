@@ -12,4 +12,5 @@ Transfert de chaleur
    pipe_insulation_analysis
    reseau_thermique
    reseau_transitoire
+   convection_vent
    ../transfert_chaleur

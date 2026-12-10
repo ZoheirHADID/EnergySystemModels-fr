@@ -18,7 +18,7 @@ hydraulique), et la méthode de Newton traite les éléments non linéaires
 (rayonnement, convection naturelle). Le statut de convergence est **mesuré**.
 
 Ce réseau est en régime établi. Pour des objets qui stockent de la chaleur, voir
-:doc:`reseau_transitoire`.
+:doc:`reseau_transitoire`. Pour une face exposée au vent, voir :doc:`convection_vent`.
 
 Exemple : une paroi, dix mètres carrés
 --------------------------------------
