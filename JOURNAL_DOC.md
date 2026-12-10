@@ -3435,3 +3435,11 @@ expliqués dans la page.
 - **Contrôle.** Pas de nouvelle source : l'optimum de la page est déjà contrôlé par un programme linéaire. Contrat de gaz et devis supposés.
 - **Défauts.** Facture modifiée non relue, message trompeur : BUGS_LIB et demande à la bibliothèque.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Options gaz et Sonalgaz d'`EnergyBill` ; reprises après VB66 et VB60.
+
+## 2026-12-10 (après-midi, 184) — Gaz : accise et CTA contrôlées, tarif réduit
+
+- **Unité.** Taxes de `Facture.ATR_Transport_Distribution` ; page `contrat_gaz`.
+- **Fait.** Section 4.6 (contrôle de l'accise et de la CTA, variante à accise réduite) ; deux affirmations fausses corrigées (origine de la hausse de 2024, origine du coefficient de CTA) ; taux d'août 2026 ajouté.
+- **Source.** Guide 2026 du ministère p. 17-18, notice DGFiP 2040-TIC, six avis de la CRE ; documents rangés dans la bibliothèque.
+- **Défauts.** Accise d'août 2026 absente, coefficient de CTA 2021 et 2022 : BUGS_LIB et demande à la bibliothèque.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Reprises après VB66 et VB60 ; options Sonalgaz d'`EnergyBill`.

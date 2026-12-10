@@ -1832,3 +1832,12 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Traitement dans le guide.** `appoint_electrique_spot`, section `appoint_prix_gaz`.
 - **Demande.** `sprint/demande-loop-doc-fr-dispatch-facture-gaz-2026-12-10.md`.
 - **Statut.** ouvert.
+
+## `Facture.ATR_Transport_Distribution` — accise d'août 2026 et coefficient de CTA 2021-2022 (2026-12-10)
+
+- **Constat 1.** Accise gaz : 16,39 EUR/MWh livré jusqu'au 31/12/2026 ; 16,66 publié du 01/08/2026 au 31/01/2027. Sans effet sur une facture complète, refusée faute de grille ATRT et ATRD après mars 2026.
+- **Constat 2.** Coefficient de CTA : 0,8321 livré en 07/2021 et 07/2022 ; 0,8329 et 0,8413 publiés. Effet négligeable.
+- **Contrôlé juste.** Accise 2018 à 07/2026 (10 taux), taux de CTA 2021 à 2025, coefficient 2023 à 2025.
+- **Traitement dans le guide.** `contrat_gaz`, section 4.6.
+- **Demande.** `sprint/demande-loop-doc-fr-taxes-gaz-2026-12-10.md`.
+- **Statut.** ouvert.

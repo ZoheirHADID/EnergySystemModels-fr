@@ -858,9 +858,8 @@ Ou :
 
 - ``taux_distribution`` = **20,80 %** (constant)
 - ``taux_transport`` = **4,71 %** (constant)
-- ``coefficient_proportionnalite`` = coefficient CRE representant la **quote-part transport**
-  incluse indirectement dans l'abonnement de distribution. Ce coefficient est publie
-  par la CRE dans chaque deliberation ATRD.
+- ``coefficient_proportionnalite`` = rapport, pour toute la France, entre la part transport et la
+  part distribution. Il est fixé chaque année au 1er juillet par arrêté, après avis de la CRE.
 
 **Exemple (facture T4, ATRD7 2025-2026) :**
 
@@ -922,9 +921,9 @@ Ou :
 
 .. note::
 
-   Les taux de CTA (20,80% et 4,71%) sont restes constants depuis 2018.
-   Seul le coefficient de proportionnalite varie legerement entre les periodes ATRD
-   (de 0,8321 a 0,8357). Il est retourne a 0,8321 en ATRD7 2025-2026.
+   Ces valeurs sont celles de la bibliothèque. Le coefficient publié est 0,8329 au 1er juillet 2021
+   et 0,8413 au 1er juillet 2022 : contrôle en section 4.6. Au 1er juillet 2026, il passe à
+   **0,7271** (projet d'arrêté, avis CRE 2026-98, p. 2).
 
 **Accise sur les gaz naturels (ex-TICGN)**
 
@@ -995,15 +994,19 @@ Evolution historique des taux de l'accise gaz (ex-TICGN) :
      - 0,01543
      - 15,43
    * - 01/02/2026
-     - 31/12/2026
+     - 31/07/2026 (31/12/2026 dans la bibliothèque)
      - 0,01639
      - 16,39
+   * - 01/08/2026
+     - 31/01/2027
+     - 0,01666, **à saisir**
+     - 16,66
 
 .. note::
 
    La TICGN a ete renommee **accise sur les gaz naturels** depuis 2022.
-   Le taux a presque double entre 2023 (8,37 EUR/MWh) et 2024 (16,37 EUR/MWh),
-   suite a la fin du bouclier tarifaire. Les taux sont integres dans le fichier
+   Le taux a presque doublé entre 2023 (8,37 EUR/MWh) et 2024 (16,37 EUR/MWh), par la loi de
+   finances pour 2024 (article 92). Les taux sont integres dans le fichier
    ``coefficients_gaz_TICGN.json`` de la bibliotheque EnergySystemModels et
    selectionnes automatiquement en fonction de la periode de facturation.
 
@@ -1659,6 +1662,75 @@ S'y ajoute un terme nouveau, 5,73 EUR/an par Nm³/h, pour les clients T1 à T3 d
 débit normalisé dépasse 40 Nm³/h. Le terme de stockage est de 398,08 EUR/MWh/j/an au
 1er avril 2026 (délibération 2026-63, p. 6).
 
+.. _gaz_accise_cta:
+
+4.6 Accise et CTA : contrôle et tarif réduit
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: python
+
+   from Facture.ATR_Transport_Distribution import find_ticgn_rate
+
+   # Accise, EUR/MWh PCS, au premier jour de chaque période : ministère, Guide 2026, p. 18
+   ACCISE = {"2018-01": 8.45, "2019-01": 8.45, "2020-01": 8.45, "2021-01": 8.43, "2022-01": 8.41, "2023-01": 8.37,
+             "2024-01": 16.37, "2025-01": 17.16, "2025-08": 15.43, "2026-02": 16.39, "2026-08": 16.66}
+   # Coefficient de la CTA transport au 1er juillet : CRE 2021-156, 2022-131, 2023-122, 2024-82, 2025-119
+   CTA = {2021: 0.8329, 2022: 0.8413, 2023: 0.8351, 2024: 0.8357, 2025: 0.8321}
+
+   exacts = 0
+   for mois, publie in ACCISE.items():
+       livre = round(1000 * find_ticgn_rate(input_Facture(start=f"{mois}-01", end=f"{mois}-28")), 2)
+       exacts += livre == publie
+       if livre != publie:
+           print(f"accise {mois} : livré {livre}, publié {publie}")
+   print(f"accise : {exacts} périodes exactes sur {len(ACCISE)}")
+   for an, publie in CTA.items():
+       livre = find_atrd_coeff(input_Contrat(type_tarif_acheminement="T4"),
+                               input_Facture(start=f"{an}-07-01", end=f"{an}-07-31"))
+       taux = livre["distribution_cta_rate"], livre["transport_cta_rate"]
+       print(f"CTA 07/{an} : taux {taux}, coefficient livré {livre['coefficient_proportionnalite_cta']}, publié {publie}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   accise 2026-08 : livré 16.39, publié 16.66
+   accise : 10 périodes exactes sur 11
+   CTA 07/2021 : taux (0.208, 0.0471), coefficient livré 0.8321, publié 0.8329
+   CTA 07/2022 : taux (0.208, 0.0471), coefficient livré 0.8321, publié 0.8413
+   CTA 07/2023 : taux (0.208, 0.0471), coefficient livré 0.8351, publié 0.8351
+   CTA 07/2024 : taux (0.208, 0.0471), coefficient livré 0.8357, publié 0.8357
+   CTA 07/2025 : taux (0.208, 0.0471), coefficient livré 0.8321, publié 0.8321
+
+* **À partir du 1er août 2026, saisissez l'accise** : ``input_Tarif(ticgn_rate=0.01666)``, ou
+  ``gas_excise_EUR_kWh`` dans ``EnergyBill``.
+* **L'erreur de coefficient en 2021 et 2022 est négligeable** : 0,04 % de l'abonnement de distribution au plus.
+
+**Accise réduite.** Elle concerne les entreprises grandes consommatrices d'énergie : achats d'énergie d'au
+moins 3 % de la valeur de la production, ou taxes énergétiques de plus de 0,5 % de la valeur ajoutée. Il faut
+aussi être soumis aux quotas de CO₂ (1,52 EUR/MWh) ou exposé au risque de fuite de carbone (1,60 EUR/MWh).
+
+.. code-block:: python
+
+   # variante : la facture de février 2026 (section 4.1) avec un tarif réduit d'accise
+   for nom, taux in (("tarif normal", None), ("grand consommateur, quotas CO2", 0.00152),
+                     ("grand consommateur, fuite de carbone", 0.00160)):
+       a = ATR_calculation(contrat, facture, input_Tarif(prix_kWh=0.04580, ticgn_rate=taux))
+       a.calculate()
+       print(f"{nom:37s} : accise {a.euro_TICGN:8.2f}, total HT {a.euro_total_HTVA:9.2f} EUR")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   tarif normal                          : accise 33497.14, total HT 140246.81 EUR
+   grand consommateur, quotas CO2        : accise  3106.51, total HT 109856.18 EUR
+   grand consommateur, fuite de carbone  : accise  3270.01, total HT 110019.68 EUR
+
+* **L'enjeu est de 30 000 EUR sur ce seul mois**, soit 22 % du total hors taxes. Vérifiez l'éligibilité du site
+  avant toute étude d'économie de gaz : avec l'accise réduite, un MWh évité rapporte 15 EUR de moins.
+* **La bibliothèque ne vérifie pas l'éligibilité** : elle applique le taux saisi, en EUR/**kWh**.
+
 Voir aussi : :doc:`guide_audit_facture` (lecture des tableaux par section).
 
 .. admonition:: Validation : facture réelle et délibérations de la CRE, relues
@@ -1666,9 +1738,11 @@ Voir aussi : :doc:`guide_audit_facture` (lecture des tableaux par section).
 
    **Source** : une facture réelle de février 2026 (T4, 109 MWh/j), fournie par
    l'auteur de l'exemple ; délibérations de la CRE 2022-126, 2023-123, 2024-40
-   (traduction anglaise de la CRE), 2025-35, 2025-122 et 2026-63.
-   **Montage** : facture recalculée en section 4.1, grilles comparées en section 4.5
-   (codes exécutés).
+   (traduction anglaise de la CRE), 2025-35, 2025-122 et 2026-63. Taxes : ministère de
+   la Transition écologique, *Guide 2026 sur la fiscalité des énergies*, p. 17-18 ; DGFiP, notice
+   2040-TIC, cadre 2 ; avis de la CRE 2021-156, 2022-131, 2023-122, 2024-82 et 2025-119, p. 2.
+   **Montage** : facture recalculée en section 4.1, grilles comparées en section 4.5,
+   taxes en section 4.6 (codes exécutés).
 
    .. list-table::
       :header-rows: 1
@@ -1701,6 +1775,19 @@ Voir aussi : :doc:`guide_audit_facture` (lecture des tableaux par section).
         - 261,08 EUR/MWh/j/an
         - **139,07**
 
+      * - Accise, 01/2018 à 07/2026
+        - 10 taux
+        - exacts
+      * - Accise à partir du 01/08/2026
+        - 16,66 EUR/MWh
+        - **16,39**
+      * - CTA, taux de 20,80 % et 4,71 %
+        - 2021 à 2025
+        - exacts
+      * - Coefficient de CTA, 2023 à 2025 / 2021 / 2022
+        - 3 valeurs / 0,8329 / 0,8413
+        - exactes / **0,8321** / **0,8321**
+
    **Ce que disent les chiffres.** Les grilles récentes sont justes pour les options
    courantes. Les erreurs portent sur l'option TP, sur les T4 au-delà de 500 MWh/j et
    sur les périodes antérieures à juillet 2024.
@@ -1709,5 +1796,5 @@ Voir aussi : :doc:`guide_audit_facture` (lecture des tableaux par section).
    juillet 2024 à juin 2026 et le transport d'avril 2025 à mars 2026, à condition de
    donner la modulation ou l'abonnement transport facturé. Ailleurs, corrigez la
    grille (section 4.5). Ne sont pas contrôlés : les grilles ATRD d'avant
-   juillet 2022, le transport d'avant avril 2025, les coefficients Zi, les taux de CTA
-   et l'historique de l'accise.
+   juillet 2022, le transport d'avant avril 2025, les coefficients Zi, l'accise d'avant
+   2018 et la CTA d'avant juillet 2021.
