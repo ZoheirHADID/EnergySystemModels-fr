@@ -312,14 +312,14 @@ la roue (op 480) et deux capteurs de température.
      - ``ttarget``
      - 16 °C (consigne, non atteinte ici)
 
-**Paramètres et valeurs de la scène livrée** (relevé du 06/12/2026) :
+**Paramètres et valeurs de la scène livrée** (relevé du 10/12/2026) :
 
 .. code-block:: text
 
    État : converged, point fixe constaté (la passe reproduit les mêmes valeurs)
 
    Roue (480)
-      q     = -13.268 kW   (puissance échangée, négative : l'air neuf se refroidit)
+      q     = -13.296 kW   (puissance échangée, négative : l'air neuf se refroidit)
       t1o   = 29.50 °C     (air neuf soufflé)
       heff  = 50.0 %       (efficacité enthalpique effectivement appliquée)
    Capteur air neuf soufflé   29.50 °C   HR 31,72 %   w 8,138 g/kg

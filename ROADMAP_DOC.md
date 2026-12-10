@@ -309,7 +309,7 @@ sans page**, traités un par tour dans cet ordre :
   égales, **37,2 %** et dernier circuit à −37 % quand un circuit s'encrasse
   (ζ 30 → 90), 9 refus vérifiés, table de personnalisation, figure
   `002_collecteur_repartition.svg`, renvoi vers la vanne d'équilibrage.
-- `à faire` **E4 — `Signals.AdaptivePIDController`**
+- `fait` (constaté le 2026-12-10, cran 5 : `regulation_pid`, `separation`, `guide_audit_facture`) **E4 — `Signals.AdaptivePIDController`**
   (scène « départ chauffage PI adaptatif »), **E5 — `WastewaterAeration`**,
   **E6 — `Facture.EnergyBill`**.
 
@@ -404,7 +404,8 @@ sans page**, traités un par tour dans cet ordre :
 - `fait` **F5 — `docs/generate_scene_figures.py`** (cf. D2 : livré sous le nom `generate_scene_exports.py`).
 - `à faire` **F3 — cliquet** : un test qui interdit le retour de
   `energysystemmodels.` et des classes fictives dans `docs/source/`.
-- `à faire` **F4 — mesure complète** : un tour dédié à `--all` (54 pages non
+- `en cours` (2026-12-10 : relevés de scène contrôlés par `tools/releves_scenes.py`, 27 sur 27 ;
+  sorties Python comparées sans tolérance, balayage lancé) **F4 — mesure complète** : un tour dédié à `--all` (54 pages non
   mesurées, ~1 min par page).
 
 ## H. Les ports — la base, demandée par l'utilisateur (2026-09-27)

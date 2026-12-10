@@ -3109,3 +3109,11 @@ expliqués dans la page.
 - **Valeurs changées.** La régénération reprend des corrections déjà livrées de la bibliothèque, dont les constantes de l'air humide (`52a74ab0`, débits d'air sec +0,2 %). Air neuf, ASHRAE 2021 ex. 2 et 3 : l'écart passe de −0,21 % à 0,00 %. Humidification vapeur, ex. 5 : de +0,80 % à +1,07 %, dans la tolérance du test.
 - **Écartés.** `avant_projet` (la scène n'emploie pas ce mode) et `groupe_froid_charge_partielle` (deux symboles isolés). Les images de `bache_niveau`, `ballon_stratifie_temps` et `regulation_pid` sont inchangées : réexportée, celle du PID est moins lisible.
 - **Banc.** 146 personnalisables, aucun recul ; 15 verdicts changés dans l'état par classe. **Build.** 0 warning. **Suivant.** Rejouer les sorties des pages 003-ahu depuis `52a74ab0`, puis E4 à E6.
+
+## 2026-12-10 (matin, 143) — Valeurs recopiées : sont-elles encore vraies ?
+
+- **Unité.** Chapitre 003-ahu après la correction de l'air humide (`52a74ab0`) ; relevés de scène de tout le guide (F4, en cours) ; E4 à E6 clos, déjà documentés.
+- **Fait.** Exemples Python des pages CTA réexécutés : tous à jour. Roue de récupération : puissance relevée dans la scène corrigée, −13,296 kW au lieu de −13,268.
+- **Outil.** `tools/releves_scenes.py` rejoue les scènes et cherche chaque nombre recopié dans une page ; le banc ne le voyait pas. C'est un filtre : un nombre présent ailleurs dans la scène passe.
+- **Mesuré.** 27 relevés contrôlés, un seul périmé. Les deux lignes encore signalées sont des comptes (32 coudes, 6 passes), pas des valeurs de la scène.
+- **Suivant.** Le banc tolère 0,2 % : une comparaison stricte montre de petites dérives (`chaudiere_biomasse`, `reseau_thermique`, `combustion_moteurs`). Les reprendre, prose comprise, quand le balayage est fini.
