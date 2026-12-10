@@ -211,7 +211,7 @@ Toutes les entrées
 
    * - Entrée
      - Défaut
-     - Commentaire du code
+     - Rôle
    * - ``dn``
      - ``'STAP-DN25'``
      - cle TA_Valve -> Kv max ; None -> kv_max direct
@@ -226,10 +226,10 @@ Toutes les entrées
      - Pa, pression au point de reference (capillaire)
    * - ``delta_P``
      - ``None``
-     - —
+     - **résultat**, recalculé à chaque appel : perte de charge du régulateur (Pa)
    * - ``regulating``
      - ``None``
-     - —
+     - **résultat**, recalculé à chaque appel : ``True`` s'il régule, ``False`` s'il est grand ouvert, ``None`` sans ``p_return``
 
 Lignes du ``df`` de sortie : ``fluid``, ``F_kgs``, ``Q_m3h``, ``dn``, ``Kv_max``, ``dp_setpoint_Pa``, ``p_return_Pa``, ``dp_open_Pa``, ``dP_Pa``, ``regulating``, ``P_out_Pa``.
 

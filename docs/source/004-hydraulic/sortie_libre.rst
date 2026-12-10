@@ -69,16 +69,16 @@ Fiche du modèle
 
    * - Entrée
      - Défaut
-     - Commentaire du code
+     - Rôle
    * - ``d_hyd``
      - ``0.1``
-     - —
+     - m, diamètre hydraulique de la sortie
    * - ``velocity_profile``
      - ``'uniform'``
      - uniform \| power_law
    * - ``m_profile``
      - ``7.0``
-     - —
+     - exposant du profil de vitesse ; n'agit qu'avec le profil en puissance
 
 Lignes du ``df`` de sortie : ``fluid``, ``F_kgs``, ``d_hyd_mm``, ``velocity_profile``, ``m_profile``, ``w0_ms``, ``ksi_loc``, ``dP_Pa``.
 

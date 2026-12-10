@@ -78,7 +78,7 @@ Fiches des deux modèles
 
    * - Entrée
      - Défaut
-     - Commentaire du code
+     - Rôle
    * - ``d_hyd_small``
      - ``0.04``
      - m -- amont (Inlet)
@@ -87,19 +87,19 @@ Fiches des deux modèles
      - m -- aval (Outlet)
    * - ``correlation``
      - ``'Borda-Carnot'``
-     - —
+     - ``'Borda-Carnot'`` (défaut) ou ``'hooper'``
    * - ``roughness``
      - ``1.5e-06``
-     - m
+     - m ; n'agit qu'avec ``correlation = 'hooper'``
    * - ``apply_handbook_corrections``
      - ``False``
-     - —
+     - ``True`` applique les deux facteurs ci-dessous à ζ
    * - ``handbook_roughness_multiplier``
      - ``None``
-     - —
+     - facteur de rugosité sur ζ, ex. 1.2 ; **à donner** : laissé à ``None``, il vaut 1 avec la corrélation par défaut (voir Pièges)
    * - ``handbook_aspect_ratio``
      - ``None``
-     - —
+     - rapport a/b d'une section non circulaire ; hors de 0,6 à 1,7, ζ est majoré de 5 %
 
 Lignes du ``df`` de sortie : ``fluid``, ``F_kgs``, ``d_small_mm``, ``d_large_mm``, ``V_small_ms``, ``V_large_ms``, ``correlation``, ``Re_small``, ``darcy_factor``, ``ksi_loc_base``, ``ksi_loc``, ``dP_friction_Pa``, ``dP_static_Pa``.
 
@@ -135,7 +135,7 @@ Lignes du ``df`` de sortie : ``fluid``, ``F_kgs``, ``d_small_mm``, ``d_large_mm`
 
    * - Entrée
      - Défaut
-     - Commentaire du code
+     - Rôle
    * - ``d_hyd_small``
      - ``0.04``
      - m -- amont (Inlet)
@@ -147,19 +147,19 @@ Lignes du ``df`` de sortie : ``fluid``, ``F_kgs``, ``d_small_mm``, ``d_large_mm`
      - angle TOTAL du cone
    * - ``roughness``
      - ``1.5e-06``
-     - m
+     - m ; sans effet avec la table par défaut
    * - ``correlation``
      - ``'idelchik'``
-     - —
+     - ``'idelchik'`` (table, défaut), ``'idelchik_formula'`` ou ``'hooper'``
    * - ``ksi_exp``
      - ``None``
-     - —
+     - **résultat**, recalculé à chaque appel : part due à l'élargissement, avec ``'idelchik_formula'`` ; ``None`` sinon
    * - ``ksi_fr``
      - ``None``
-     - —
+     - **résultat**, recalculé à chaque appel : part due au frottement, avec ``'idelchik_formula'`` ; ``None`` sinon
    * - ``phi_exp``
      - ``None``
-     - —
+     - **résultat**, recalculé à chaque appel : facteur φ de la formule, avec ``'idelchik_formula'`` ; ``None`` sinon
 
 Lignes du ``df`` de sortie : ``fluid``, ``F_kgs``, ``d_small_mm``, ``d_large_mm``, ``angle_deg``, ``length_m``, ``V_small_ms``, ``V_large_ms``, ``Re_small``, ``correlation``, ``darcy_factor``, ``ksi_exp``, ``ksi_fr``, ``ksi_loc``, ``dP_friction_Pa``, ``dP_static_Pa``.
 
@@ -262,7 +262,7 @@ Pièges
 
 .. code-block:: python
 
-    # à la suite : trois saisies qui ne sont pas refusées proprement
+    # à la suite : trois saisies mal refusées, une option sans effet
     EL2 = SuddenExpansion.Object()
     EL2.d_hyd_small, EL2.d_hyd_large = 0.100, 0.050     # diamètres intervertis
     Fluid_connect(EL2.Inlet, source().Outlet)
@@ -274,6 +274,15 @@ Pièges
     Fluid_connect(D2.Inlet, source().Outlet)
     D2.calculate()
     print(f"cône inversé    : zeta {D2.ksi_loc:.3f}")
+
+    for facteur in (None, 1.1):                         # correction de rugosité
+        EL3 = SuddenExpansion.Object()
+        EL3.d_hyd_small, EL3.d_hyd_large = 0.050, 0.100
+        EL3.apply_handbook_corrections = True
+        EL3.handbook_roughness_multiplier = facteur
+        Fluid_connect(EL3.Inlet, source().Outlet)
+        EL3.calculate()
+        print(f"corrections, facteur {facteur} : zeta {EL3.ksi_loc:.3f}")
 
     D3 = GradualExpansion.Object()
     D3.angle_deg = 0.0
@@ -289,6 +298,8 @@ Sortie réelle :
 
    brusque inversé : zeta 9.00
    cône inversé    : zeta 0.105
+   corrections, facteur None : zeta 0.562
+   corrections, facteur 1.1 : zeta 0.619
    angle nul       : ZeroDivisionError
 
 * **Des diamètres intervertis ne sont pas refusés.** Avec ``d_hyd_small`` plus
@@ -296,6 +307,9 @@ Sortie réelle :
   rétrécissement (ζ = 9) et le diffuseur rend un ζ de 0,105 pour un cône qui
   rétrécit. Pour un passage du grand au petit diamètre, utilisez
   :doc:`reduction_section`.
+* **apply_handbook_corrections seul ne change rien** ici : la majoration de 10 %
+  prévue au-delà de Re = 40 000 n'est jamais appliquée avec la corrélation par
+  défaut. Donnez le facteur dans ``handbook_roughness_multiplier``.
 * **Un angle nul** lève une ``ZeroDivisionError`` brute (longueur infinie),
   au lieu du message « angle_deg doit être dans ]0, 180] » qu'affiche la
   formule d'Idel'chik.

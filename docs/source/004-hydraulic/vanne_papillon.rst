@@ -188,7 +188,7 @@ Fiches des modèles
 
    * - Entrée
      - Défaut
-     - Commentaire du code
+     - Rôle
    * - ``d_hyd``
      - ``0.05``
      - Diamètre hydraulique (m)
@@ -200,19 +200,19 @@ Fiches des modèles
      - 'centered' ou 'eccentric'
    * - ``source``
      - ``'legacy'``
-     - —
+     - ``'legacy'`` (coefficients internes) ou ``'crane'`` (Crane TP-410)
    * - ``crane_disc_type``
      - ``None``
-     - —
+     - ``'centric'``, ``'double_offset'`` ou ``'triple_offset'``, avec ``source = 'crane'`` ; ``None`` = déduit de ``center_type``
    * - ``coeff_base``
      - ``(table interne)``
-     - —
+     - coefficients internes ``K1`` et ``K_inf`` de chaque variante, lus avec ``source = 'legacy'``
    * - ``K1``
      - ``None``
-     - Coefficient laminaire
+     - **résultat**, recalculé à chaque appel : coefficient laminaire, lu dans ``coeff_base``
    * - ``K_inf``
      - ``None``
-     - Coefficient turbulent
+     - **résultat**, recalculé à chaque appel : coefficient turbulent, lu dans ``coeff_base``
 
 Lignes du ``df`` de sortie : ``fluid``, ``Center type``, ``Ouverture (%)``, ``Angle (°)``, ``V (m/s)``, ``Re``, ``ζ (-)``, ``ΔP (Pa)``, ``P_in (Pa)``, ``P_out (Pa)``.
 
@@ -233,7 +233,7 @@ Lignes du ``df`` de sortie : ``fluid``, ``Center type``, ``Ouverture (%)``, ``An
 
    * - Entrée
      - Défaut
-     - Commentaire du code
+     - Rôle
    * - ``d_hyd``
      - ``0.1``
      - m

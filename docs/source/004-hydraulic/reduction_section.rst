@@ -77,7 +77,7 @@ Fiches des modèles
 
    * - Entrée
      - Défaut
-     - Commentaire du code
+     - Rôle
    * - ``d_hyd_small``
      - ``0.04``
      - m -- aval (Outlet)
@@ -86,19 +86,19 @@ Fiches des modèles
      - m -- amont (Inlet)
    * - ``correlation``
      - ``'Idelcik'``
-     - —
+     - ``'Idelcik'`` (défaut) ou ``'hooper'``
    * - ``roughness``
      - ``1.5e-06``
-     - m
+     - m ; n'agit qu'avec ``correlation = 'hooper'``
    * - ``apply_handbook_corrections``
      - ``False``
-     - —
+     - ``True`` applique les deux facteurs ci-dessous à ζ
    * - ``handbook_roughness_multiplier``
      - ``None``
-     - —
+     - facteur de rugosité sur ζ, ex. 1.2 ; **à donner** : laissé à ``None``, il vaut 1 avec la corrélation par défaut (voir Pièges)
    * - ``handbook_aspect_ratio``
      - ``None``
-     - —
+     - rapport a/b d'une section non circulaire ; hors de 0,6 à 1,7, ζ est majoré de 5 %
 
 Lignes du ``df`` de sortie : ``fluid``, ``F_kgs``, ``d_small_mm``, ``d_large_mm``, ``V_small_ms``, ``V_large_ms``, ``correlation``, ``Re_large``, ``darcy_factor``, ``ksi_loc_base``, ``ksi_loc``, ``dP_friction_Pa``, ``dP_static_Pa``.
 
@@ -134,7 +134,7 @@ Lignes du ``df`` de sortie : ``fluid``, ``F_kgs``, ``d_small_mm``, ``d_large_mm`
 
    * - Entrée
      - Défaut
-     - Commentaire du code
+     - Rôle
    * - ``d_hyd_small``
      - ``0.04``
      - m -- aval (Outlet)
@@ -146,16 +146,16 @@ Lignes du ``df`` de sortie : ``fluid``, ``F_kgs``, ``d_small_mm``, ``d_large_mm`
      - angle TOTAL du cone
    * - ``roughness``
      - ``1.5e-06``
-     - m
+     - m ; sans effet avec la table par défaut
    * - ``correlation``
      - ``'idelchik'``
-     - —
+     - ``'idelchik'`` (table, défaut), ``'idelchik_formula'`` ou ``'hooper'``
    * - ``ksi_conv``
      - ``None``
-     - —
+     - **résultat**, recalculé à chaque appel : part due au rétrécissement, avec ``'idelchik_formula'`` ; ``None`` sinon
    * - ``ksi_fr``
      - ``None``
-     - —
+     - **résultat**, recalculé à chaque appel : part due au frottement, avec ``'idelchik_formula'`` ; ``None`` sinon
 
 Lignes du ``df`` de sortie : ``fluid``, ``F_kgs``, ``d_small_mm``, ``d_large_mm``, ``angle_deg``, ``length_m``, ``V_small_ms``, ``V_large_ms``, ``Re_small``, ``correlation``, ``darcy_factor``, ``ksi_conv``, ``ksi_fr``, ``ksi_loc``, ``dP_friction_Pa``, ``dP_static_Pa``.
 
@@ -278,6 +278,15 @@ Pièges
     C2.calculate()
     print(f"confuseur inversé   : zeta {C2.ksi_loc:.3f}")
 
+    for facteur in (None, 1.1):                    # correction de rugosité
+        RE3 = SuddenContraction.Object()
+        RE3.d_hyd_large, RE3.d_hyd_small = 0.100, 0.050
+        RE3.apply_handbook_corrections = True
+        RE3.handbook_roughness_multiplier = facteur
+        Fluid_connect(RE3.Inlet, source().Outlet)
+        RE3.calculate()
+        print(f"corrections, facteur {facteur} : zeta {RE3.ksi_loc:.3f}")
+
     C3 = GradualContraction.Object()
     C3.angle_deg = 0.0
     Fluid_connect(C3.Inlet, source().Outlet)
@@ -293,6 +302,8 @@ Sortie réelle :
 
    corrélation 'borda' : zeta 0.403 (comme le défaut)
    confuseur inversé   : zeta 0.040
+   corrections, facteur None : zeta 0.403
+   corrections, facteur 1.1 : zeta 0.443
    angle nul           : ZeroDivisionError
 
 * **SuddenContraction accepte n'importe quel nom de corrélation** : tout ce qui
@@ -302,6 +313,9 @@ Sortie réelle :
   la corrélation par défaut (tableau), un cône qui s'élargit reçoit un ζ de
   0,040. Pour un passage du petit au grand diamètre, utilisez
   :doc:`elargissement_section`.
+* **apply_handbook_corrections seul ne change rien** ici : la majoration de 10 %
+  prévue au-delà de Re = 40 000 n'est jamais appliquée avec la corrélation par
+  défaut. Donnez le facteur dans ``handbook_roughness_multiplier``.
 * **Un angle nul** lève une ``ZeroDivisionError`` brute, comme pour le
   diffuseur.
 * **delta_P_static est signé** (négatif = la pression baisse) ;

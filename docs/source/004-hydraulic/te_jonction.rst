@@ -92,7 +92,7 @@ Fiches des modèles
 
    * - Entrée
      - Défaut
-     - Commentaire du code
+     - Rôle
    * - ``d_hyd``
      - ``0.04``
      - m -- diametre commun (collecteur = passage droit)
@@ -107,13 +107,13 @@ Fiches des modèles
      - 'idelchik' (Diag. 7.1-7.4) \| 'legacy'
    * - ``A_factor``
      - ``None``
-     - Table 7.1
+     - **résultat**, recalculé à chaque appel : facteur A de la table 7.1 d'Idel'chik
    * - ``ksi_St``
      - ``None``
-     - —
+     - **résultat**, recalculé à chaque appel : ζ du passage droit, rapporté à la vitesse du collecteur
    * - ``ksi_S``
      - ``None``
-     - —
+     - **résultat**, recalculé à chaque appel : ζ de la branche, rapporté à la vitesse du collecteur
 
 Lignes du ``df`` de sortie : ``fluid``, ``F_St_kgs``, ``F_S_kgs``, ``F_C_kgs``, ``q_ratio``, ``Fs_Fc``, ``V_C_ms``, ``correlation``, ``ksi_St``, ``ksi_S``, ``dP_St_C_Pa``, ``dP_S_C_Pa``, ``alpha_deg``.
 
@@ -134,7 +134,7 @@ Lignes du ``df`` de sortie : ``fluid``, ``F_St_kgs``, ``F_S_kgs``, ``F_C_kgs``, 
 
    * - Entrée
      - Défaut
-     - Commentaire du code
+     - Rôle
    * - ``d_hyd``
      - ``0.04``
      - m -- diametre commun (collecteur = passage droit)
@@ -152,13 +152,13 @@ Lignes du ``df`` de sortie : ``fluid``, ``F_St_kgs``, ``F_S_kgs``, ``F_C_kgs``, 
      - 'idelchik' (Diag. 7.18/7.20) \| 'legacy'
    * - ``ksi_St``
      - ``None``
-     - —
+     - **résultat**, recalculé à chaque appel : ζ du passage droit, rapporté à la vitesse du collecteur
    * - ``ksi_S``
      - ``None``
-     - —
+     - **résultat**, recalculé à chaque appel : ζ de la branche, rapporté à la vitesse du collecteur
    * - ``domain_note``
      - ``''``
-     - —
+     - **résultat**, recalculé à chaque appel : avertissement si le cas sort des tables, vide sinon
 
 Lignes du ``df`` de sortie : ``fluid``, ``F_C_kgs``, ``F_St_kgs``, ``F_S_kgs``, ``q_ratio``, ``Fs_Fc``, ``V_C_ms``, ``correlation``, ``ksi_St``, ``ksi_S``, ``dP_C_St_Pa``, ``dP_C_S_Pa``, ``alpha_deg``.
 

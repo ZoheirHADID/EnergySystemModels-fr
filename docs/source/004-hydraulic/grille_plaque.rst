@@ -225,7 +225,7 @@ Fiches des modèles
 
    * - Entrée
      - Défaut
-     - Commentaire du code
+     - Rôle
    * - ``d_hyd``
      - ``0.1``
      - m
@@ -243,16 +243,16 @@ Fiches des modèles
      - diamètre du fil, m
    * - ``k0``
      - ``1.3``
-     - —
+     - état de surface du fil : 1,0 neuf, 1,3 courant, 2,1 soie
    * - ``apply_handbook_corrections``
      - ``False``
-     - —
+     - ``True`` applique les deux facteurs ci-dessous à ζ
    * - ``handbook_roughness_multiplier``
      - ``None``
-     - —
+     - facteur de rugosité sur ζ, ex. 1.2 ; ``None`` = 1,1 si Re > 40 000, sinon 1
    * - ``handbook_aspect_ratio``
      - ``None``
-     - —
+     - rapport a/b d'une section non circulaire ; hors de 0,6 à 1,7, ζ est majoré de 5 %
 
 Lignes du ``df`` de sortie : ``fluid``, ``F_kgs``, ``d_hyd_mm``, ``porosity``, ``shape_factor``, ``V_ms``, ``Re``, ``ksi_loc_base``, ``ksi_loc``, ``dP_Pa``, ``dP_mbar``.
 
@@ -273,7 +273,7 @@ Lignes du ``df`` de sortie : ``fluid``, ``F_kgs``, ``d_hyd_mm``, ``porosity``, `
 
    * - Entrée
      - Défaut
-     - Commentaire du code
+     - Rôle
    * - ``d_hyd``
      - ``0.1``
      - m
@@ -282,25 +282,25 @@ Lignes du ``df`` de sortie : ``fluid``, ``F_kgs``, ``d_hyd_mm``, ``porosity``, `
      - f = F0/F1
    * - ``l_over_dh``
      - ``0.2``
-     - —
+     - épaisseur de la plaque / diamètre hydraulique d'un trou
    * - ``lambda_fric``
      - ``0.02``
-     - —
+     - coefficient de frottement (Darcy) dans les trous
    * - ``tau_override``
      - ``None``
-     - —
+     - impose le coefficient τ ; ``None`` = τ déduit de ``l_over_dh``
    * - ``tau_model``
      - ``'table'``
      - ``'table'`` (colonne τ imprimée) \| ``'formule'`` \| ``'legacy'`` (avant le 08/12/2026)
    * - ``apply_handbook_corrections``
      - ``False``
-     - —
+     - ``True`` applique les deux facteurs ci-dessous à ζ
    * - ``handbook_roughness_multiplier``
      - ``None``
-     - —
+     - facteur de rugosité sur ζ, ex. 1.2 ; ``None`` = 1,1 si Re > 40 000, sinon 1
    * - ``handbook_aspect_ratio``
      - ``None``
-     - —
+     - rapport a/b d'une section non circulaire ; hors de 0,6 à 1,7, ζ est majoré de 5 %
 
 Lignes du ``df`` de sortie : ``fluid``, ``F_kgs``, ``d_hyd_mm``, ``free_area_ratio``, ``l_over_dh``, ``lambda_fric``, ``tau``, ``V_ms``, ``Re``, ``ksi_loc_base``, ``ksi_loc``, ``dP_Pa``.
 

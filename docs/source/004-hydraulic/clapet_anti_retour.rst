@@ -242,7 +242,7 @@ Toutes les entrées
 
    * - Entrée
      - Défaut
-     - Commentaire du code
+     - Rôle
    * - ``d_hyd``
      - ``0.05``
      - Diamètre hydraulique (m)
@@ -251,19 +251,19 @@ Toutes les entrées
      - 'tilting', 'swing', ou 'lift'
    * - ``source``
      - ``'legacy'``
-     - —
+     - ``'legacy'`` (coefficients internes) ou ``'crane'`` (Crane TP-410)
    * - ``alpha``
      - ``math.radians(5)``
      - Angle d'inclinaison pour tilting (rad)
    * - ``D_in_pouces``
      - ``2.0``
-     - —
+     - diamètre nominal (pouces) ; n'agit qu'avec ``source = 'crane'``
    * - ``dp_crack``
      - ``500``
      - Différence pression d'ouverture (Pa)
    * - ``zeta_coeff``
      - ``(table interne)``
-     - —
+     - ζ interne de chaque type de clapet, lu avec ``source = 'legacy'``
 
 Lignes du ``df`` de sortie : ``fluid``, ``Type``, ``Direction``, ``État``, ``V (m/s)``, ``Re``, ``ζ (-)``, ``ΔP (Pa)``, ``P_in (Pa)``, ``P_out (Pa)``.
 

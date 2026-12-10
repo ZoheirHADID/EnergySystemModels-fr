@@ -1031,8 +1031,8 @@
   },
   "docs/source/004-hydraulic/clapet_anti_retour.rst": {
    "blocs": 4,
-   "empreinte": "84a716f8ecaf6da0",
-   "mesure": "2026-12-09T22:20",
+   "empreinte": "344c71dc472475ba",
+   "mesure": "2026-12-10T12:49",
    "figures": [
     "../images/schema_checkvalve.svg"
    ],
@@ -1046,8 +1046,8 @@
   },
   "docs/source/004-hydraulic/clapet_volet.rst": {
    "blocs": 5,
-   "empreinte": "a61dd57e29a49260",
-   "mesure": "2026-12-09T21:48",
+   "empreinte": "dc42c2435b5d72eb",
+   "mesure": "2026-12-10T12:49",
    "figures": [
     "../images/schema_movableflap.svg"
    ],
@@ -1110,8 +1110,8 @@
   },
   "docs/source/004-hydraulic/elargissement_section.rst": {
    "blocs": 7,
-   "empreinte": "78464aa107a702ab",
-   "mesure": "2026-12-09T21:48",
+   "empreinte": "63904d62cc8d5bba",
+   "mesure": "2026-12-10T12:49",
    "figures": [
     "../images/assemblage_suddenexpansion.svg",
     "../images/schema_gradualexpansion.svg",
@@ -1127,8 +1127,8 @@
   },
   "docs/source/004-hydraulic/entree_conduite.rst": {
    "blocs": 5,
-   "empreinte": "73ed120f92a3c6a3",
-   "mesure": "2026-12-09T21:48",
+   "empreinte": "27426b107ab4116c",
+   "mesure": "2026-12-10T12:49",
    "figures": [
     "../images/schema_entranceshaft.svg"
    ],
@@ -1157,8 +1157,8 @@
   },
   "docs/source/004-hydraulic/grille_plaque.rst": {
    "blocs": 7,
-   "empreinte": "8827ca32486409e5",
-   "mesure": "2026-12-10T08:47",
+   "empreinte": "0eec95c3412d196e",
+   "mesure": "2026-12-10T12:49",
    "figures": [
     "../images/schema_screengrid.svg",
     "../images/schema_thickgridplate.svg"
@@ -1290,8 +1290,8 @@
   },
   "docs/source/004-hydraulic/reduction_section.rst": {
    "blocs": 8,
-   "empreinte": "df415d00dc5822c9",
-   "mesure": "2026-12-09T21:49",
+   "empreinte": "51769a65b7ea8f3c",
+   "mesure": "2026-12-10T12:50",
    "figures": [
     "../images/assemblage_suddencontraction.svg",
     "../images/schema_gradualcontraction.svg",
@@ -1307,8 +1307,8 @@
   },
   "docs/source/004-hydraulic/regulateur_dp.rst": {
    "blocs": 3,
-   "empreinte": "0c21dd5827a0df45",
-   "mesure": "2026-12-10T01:43",
+   "empreinte": "27eb79e92de0c073",
+   "mesure": "2026-12-10T12:50",
    "figures": [
     "../images/schema_dpregulator.svg"
    ],
@@ -1352,8 +1352,8 @@
   },
   "docs/source/004-hydraulic/sortie_libre.rst": {
    "blocs": 5,
-   "empreinte": "28dd24fd8497b264",
-   "mesure": "2026-12-09T21:49",
+   "empreinte": "52922a56bbb41327",
+   "mesure": "2026-12-10T12:50",
    "figures": [
     "../images/schema_freedischarge.svg"
    ],
@@ -1367,8 +1367,8 @@
   },
   "docs/source/004-hydraulic/te_jonction.rst": {
    "blocs": 7,
-   "empreinte": "4a6ca28e3c548a45",
-   "mesure": "2026-12-09T21:49",
+   "empreinte": "19958dbb04bcdacc",
+   "mesure": "2026-12-10T12:50",
    "figures": [
     "../images/assemblage_convergingtee.svg",
     "../images/assemblage_divergingtee.svg",
@@ -1413,8 +1413,8 @@
   },
   "docs/source/004-hydraulic/vanne_boule.rst": {
    "blocs": 5,
-   "empreinte": "bdeabf2ada9bf086",
-   "mesure": "2026-12-10T04:40",
+   "empreinte": "aedc3509e5f43494",
+   "mesure": "2026-12-10T12:50",
    "figures": [
     "../images/schema_ballvalve.svg"
    ],
@@ -1444,8 +1444,8 @@
   },
   "docs/source/004-hydraulic/vanne_isolement.rst": {
    "blocs": 4,
-   "empreinte": "6b9dba76d5e5c572",
-   "mesure": "2026-12-10T04:40",
+   "empreinte": "a325dc1dc38c5463",
+   "mesure": "2026-12-10T12:50",
    "figures": [
     "../images/schema_gatevalve.svg"
    ],
@@ -1459,8 +1459,8 @@
   },
   "docs/source/004-hydraulic/vanne_papillon.rst": {
    "blocs": 6,
-   "empreinte": "97a038df3115f3ec",
-   "mesure": "2026-12-10T04:40",
+   "empreinte": "723ead05b2164d38",
+   "mesure": "2026-12-10T12:50",
    "figures": [
     "../images/schema_butterflyvalve.svg",
     "../images/schema_rectangularbutterflyvalve.svg"
@@ -1475,8 +1475,8 @@
   },
   "docs/source/004-hydraulic/vanne_soupape.rst": {
    "blocs": 5,
-   "empreinte": "5f310483d70efe73",
-   "mesure": "2026-12-10T04:40",
+   "empreinte": "40d7a4aaa953e211",
+   "mesure": "2026-12-10T12:50",
    "figures": [
     "../images/schema_globevalve.svg"
    ],

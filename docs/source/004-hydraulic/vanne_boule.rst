@@ -76,7 +76,7 @@ Fiche du modèle
 
    * - Entrée
      - Défaut
-     - Commentaire du code
+     - Rôle
    * - ``d_hyd``
      - ``0.05``
      - Diamètre hydraulique (m)
@@ -88,16 +88,16 @@ Fiche du modèle
      - 'standard' ou 'full-bore'
    * - ``source``
      - ``'legacy'``
-     - —
+     - ``'legacy'`` (coefficients internes) ou ``'crane'`` (Crane TP-410)
    * - ``coeff_base``
      - ``(table interne)``
-     - —
+     - coefficients internes ``K1`` et ``K_inf`` de chaque variante, lus avec ``source = 'legacy'``
    * - ``K1``
      - ``None``
-     - Coefficient laminaire
+     - **résultat**, recalculé à chaque appel : coefficient laminaire, lu dans ``coeff_base``
    * - ``K_inf``
      - ``None``
-     - Coefficient turbulent
+     - **résultat**, recalculé à chaque appel : coefficient turbulent, lu dans ``coeff_base``
 
 Lignes du ``df`` de sortie : ``fluid``, ``Bore type``, ``Ouverture (%)``, ``Angle (°)``, ``V (m/s)``, ``Re``, ``ζ (-)``, ``ΔP (Pa)``, ``P_in (Pa)``, ``P_out (Pa)``.
 

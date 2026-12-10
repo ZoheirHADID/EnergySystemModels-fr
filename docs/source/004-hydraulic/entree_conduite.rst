@@ -70,7 +70,7 @@ Fiche du modèle
 
    * - Entrée
      - Défaut
-     - Commentaire du code
+     - Rôle
    * - ``d_hyd``
      - ``0.2``
      - m, D0
@@ -79,16 +79,16 @@ Fiche du modèle
      - 1..6 selon diagramme
    * - ``h_over_D``
      - ``0.5``
-     - —
+     - cote h du diagramme / diamètre de la gaine, de 0,1 à 1
    * - ``apply_handbook_corrections``
      - ``False``
-     - —
+     - ``True`` applique les deux facteurs ci-dessous à ζ
    * - ``handbook_roughness_multiplier``
      - ``None``
-     - —
+     - facteur de rugosité sur ζ, ex. 1.2 ; ``None`` = 1,1 si Re > 40 000, sinon 1
    * - ``handbook_aspect_ratio``
      - ``None``
-     - —
+     - rapport a/b d'une section non circulaire ; hors de 0,6 à 1,7, ζ est majoré de 5 %
 
 Lignes du ``df`` de sortie : ``fluid``, ``F_kgs``, ``d_hyd_mm``, ``scheme``, ``h_over_D``, ``V_ms``, ``Re``, ``ksi_loc_base``, ``ksi_loc``, ``dP_Pa``, ``dP_mbar``.
 

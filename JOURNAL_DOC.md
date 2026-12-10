@@ -3183,3 +3183,10 @@ expliqués dans la page.
 - **Mesuré.** 1 598 montants sur 1 598 pour les 54 fiches tertiaires (24 écarts auparavant). Toutes les sorties des trois pages rejouées.
 - **Reste ouvert côté bibliothèque.** `rendement` sans borne (IND-UT-138 et 139), erreur interne d'IND-UT-135, « non » lu comme « oui » (BAR-TH-122), avertissement de version de BAR-TH-174.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** G2b : réductions, élargissements et tés au squelette complet.
+
+## 2026-12-10 (midi, 152) — G2b : le rôle de chaque entrée des fiches hydrauliques
+
+- **Unité.** G2b. Les pages étaient complètes, sauf la colonne de rôle des fiches, souvent vide (« — »).
+- **Fait.** 13 pages de 004-hydraulic : rôle écrit pour chaque entrée qui n'en avait pas. Les résultats rangés parmi les entrées (`ksi_S`, `K1`, `delta_P`…) sont marqués « résultat » : essai fait, la valeur saisie est écrasée par le calcul.
+- **Défaut.** Rétrécissement et élargissement brusques : la correction de rugosité automatique n'est jamais appliquée. `BUGS_LIB.md`, demande à la bibliothèque, piège exécuté dans les deux pages.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** G3 : relever ce qui manque encore aux schémas cotés.
