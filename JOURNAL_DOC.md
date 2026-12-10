@@ -3101,3 +3101,11 @@ expliqués dans la page.
 - **Mesuré.** 117 scènes simulées : 19 vérifiées par le solveur nodal, 85 stables sans contrôle physique, 10 non mesurées, 3 en échec.
 - **Défauts relevés.** Quatre, dont deux expliquent les trois échecs : demande écrite.
 - **Banc.** `gui_tools` du cran 0 au cran 5. **Build.** 0 warning. **Suivant.** D2 : figures de scènes réelles.
+
+## 2026-12-10 (matin, 142) — Schémas de scène lisibles, posés dans les pages de modèles
+
+- **Unité.** D2, D3 et F5 (clos), G4 (en cours).
+- **Fait.** Les schémas des 117 pages de scène étaient muets : aucun nom sous les symboles, notes noires sur fond sombre, grand blanc dû au trait de coupe de l'éditeur. Ils portent maintenant le nom de chaque nœud, celui du tableau de la page. Huit schémas ajoutés : sonde géothermique, capteur solaire, tour de refroidissement, chaudière électrique, refroidisseur évaporatif, CTA recyclage et récupération, capteur d'air.
+- **Valeurs changées.** La régénération reprend des corrections déjà livrées de la bibliothèque, dont les constantes de l'air humide (`52a74ab0`, débits d'air sec +0,2 %). Air neuf, ASHRAE 2021 ex. 2 et 3 : l'écart passe de −0,21 % à 0,00 %. Humidification vapeur, ex. 5 : de +0,80 % à +1,07 %, dans la tolérance du test.
+- **Écartés.** `avant_projet` (la scène n'emploie pas ce mode) et `groupe_froid_charge_partielle` (deux symboles isolés). Les images de `bache_niveau`, `ballon_stratifie_temps` et `regulation_pid` sont inchangées : réexportée, celle du PID est moins lisible.
+- **Banc.** 146 personnalisables, aucun recul ; 15 verdicts changés dans l'état par classe. **Build.** 0 warning. **Suivant.** Rejouer les sorties des pages 003-ahu depuis `52a74ab0`, puis E4 à E6.

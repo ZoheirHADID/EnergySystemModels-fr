@@ -10,8 +10,9 @@ Paroi composite en reseau thermique
    :align: center
    :width: 100%
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** Une paroi extérieure (parpaings, laine de verre, plâtre) montée en réseau thermique : cinq éléments en série, de la convection extérieure à la convection intérieure, entre deux limites à −10 et 20 °C.
 

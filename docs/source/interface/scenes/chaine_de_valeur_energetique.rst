@@ -10,8 +10,9 @@ Chaine de valeur energetique
    :align: center
    :width: 100%
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** La chaîne complète d'une chaufferie au gaz : chaudière → 500 m de tuyauterie → usage, avec quatre **afficheurs** reliés par des liaisons de signal qui suivent l'énergie maillon par maillon.
 
@@ -47,10 +48,10 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - 900 kW ; Source = Chaudière GN.useful_heat_LHV
    * - Afficheur
      - Afficheur
-     - 70 kW ; Source = Tuyau droit.heat_loss_W / / 1000
+     - 70.1 kW ; Source = Tuyau droit.heat_loss_W / / 1000
    * - Heater_Cooler
      - Heater_Cooler
-     - Qth(kW) = -830.452 ; Temp. sortie (°C) = 60.00
+     - Qth(kW) = -830.369 ; Temp. sortie (°C) = 60.00
    * - Sortie
      - Sortie
      - Température (°C) = 60.0 °C ; Pression (bar) = 4.557 bar ; Débit (kg/h) = 30926.992 kg/h

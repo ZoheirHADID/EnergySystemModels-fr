@@ -8,10 +8,11 @@ Cycle de Brayton reel (Moran 2003 ex. 9.4)
 .. figure:: ../../images/scene_cycle_de_brayton_reel_moran_2003_ex_9_4.svg
    :alt: Scène Cycle de Brayton reel (Moran 2003 ex. 9.4)
    :align: center
-   :width: 100%
+   :width: 617px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** idem 9.3, compresseur et turbine à 80 %
 
@@ -80,7 +81,7 @@ Validation : ch. 9, Example 9.4 p. 242-243
 
 **Écart connu du modèle, déclaré.** Table A-22 du livre (air, cp variable) contre CoolProp.
 
-**Conclusion.** Relevé du 2026-12-08 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

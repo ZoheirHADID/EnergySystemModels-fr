@@ -8,10 +8,11 @@ Series chronologiques - chaudiere gaz pilotee par une serie
 .. figure:: ../../images/scene_series_chronologiques_chaudiere_gaz_pilotee_par_une_serie.svg
    :alt: Scène Series chronologiques - chaudiere gaz pilotee par une serie
    :align: center
-   :width: 100%
+   :width: 675px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
 

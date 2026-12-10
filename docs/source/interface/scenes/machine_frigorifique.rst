@@ -10,8 +10,9 @@ Machine frigorifique
    :align: center
    :width: 100%
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** Le cycle frigorifique à compression de vapeur de base, au R134a : compression de 1 à 12 bar, condenseur (sous-refroidissement 10 K), détendeur à 1 bar, évaporateur (surchauffe 5 K).
 

@@ -26,6 +26,15 @@ infinie** (Infinite Line Source, Kelvin), avec **résistance de forage**
 Référence : Capozza, De Carli, Zarrella, *Design of borehole heat
 exchangers for ground-source heat pumps*, Energy and Buildings 55 (2012).
 
+.. figure:: ../images/scene_sonde_geothermique_chiasson_2016_ex_5_1.svg
+   :alt: Source d'eau à 5 °C reliée à une sonde géothermique
+   :align: center
+   :width: 350px
+
+   Le modèle dans l'interface : une source d'eau alimente la sonde, dont la sortie reste libre.
+   Scène livrée :doc:`../interface/scenes/sonde_geothermique_chiasson_2016_ex_5_1` ; elle
+   retrouve 100,1 m pour 100 m publiés.
+
 Connecteurs
 ~~~~~~~~~~~
 
@@ -377,6 +386,15 @@ Capteur solaire thermique modélisé par son **rendement instantané**
 quasi-stationnaire (Hottel-Whillier-Bliss, formalisme de la norme
 **EN ISO 9806** des certificats Solar Keymark), rapporté à la surface
 d'ouverture.
+
+.. figure:: ../images/scene_capteur_solaire_plan_kalogirou_2014_ex_4_2.svg
+   :alt: Source d'eau à 50 °C reliée à un capteur solaire plan
+   :align: center
+   :width: 342px
+
+   Le modèle dans l'interface : l'eau entre à 50 °C, la météo se saisit dans le nœud du capteur.
+   Scène livrée :doc:`../interface/scenes/capteur_solaire_plan_kalogirou_2014_ex_4_2` ; elle
+   affiche 1,241 kW pour 1,239 kW publiés.
 
 Connecteurs
 ~~~~~~~~~~~

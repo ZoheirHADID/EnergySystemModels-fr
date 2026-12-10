@@ -8,10 +8,11 @@ Registre iris (Pithoud 2019 IRIS 080)
 .. figure:: ../../images/scene_registre_iris_pithoud_2019_iris_080.svg
    :alt: Scène Registre iris (Pithoud 2019 IRIS 080)
    :align: center
-   :width: 100%
+   :width: 346px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** IRIS 080 position 1, Kt 9,1 ; 70 et 50 l/s
 
@@ -75,7 +76,7 @@ Validation : p. 18, abaque IRIS 80
 
 **Écart connu du modèle, déclaré.** Kt = 9,1 (valeur arrondie du cours) : 59,17 Pa pour 60 (-1,4 %) et 30,19 Pa pour 30 (+0,6 %) ; écarts de lecture de l'abaque.
 
-**Conclusion.** Relevé du 2026-12-08 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

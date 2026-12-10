@@ -8,10 +8,11 @@ Conduite vapeur surchauffee (Crane 2009 ex. 7-10)
 .. figure:: ../../images/scene_conduite_vapeur_surchauffee_crane_2009_ex_7_10.svg
    :alt: Scène Conduite vapeur surchauffee (Crane 2009 ex. 7-10)
    :align: center
-   :width: 100%
+   :width: 375px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** vapeur 600 psig / 850 °F, 90 000 lb/h, 400 ft de 6 in Sch 80
 
@@ -69,7 +70,7 @@ Validation : ch. 7, Example 7-10 p. 7-6 ; table A-18 p. A-18
 
 **Écart connu du modèle, déclaré.** Le dP publié (47,1 psi, accessoires compris) utilise v = 1,430 ft3/lb, incohérent avec la table A-18 de la même édition (1,217, que CoolProp retrouve à 0,1 %) : il est surestimé de 17,5 % et n'est pas confronté. Écart résiduel de la conduite seule : f Colebrook (rugosité 0,046 mm) contre f = 0,015 lu en A-26.
 
-**Conclusion.** Relevé du 2026-12-08 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

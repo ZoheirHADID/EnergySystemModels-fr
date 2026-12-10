@@ -8,10 +8,11 @@ Batterie froide a sortie imposee (Trott 2000 ex. 24.8, ASHRAE 2008 ch. 22 ex. 2)
 .. figure:: ../../images/scene_batterie_froide_a_sortie_imposee_trott_2000_ex_24_8_ashrae_2008_ch_22_ex_2.svg
    :alt: Scène Batterie froide a sortie imposee (Trott 2000 ex. 24.8, ASHRAE 2008 ch. 22 ex. 2)
    :align: center
-   :width: 100%
+   :width: 388px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** ADP 7 °C, contact 0,78, 24 -> 10,7 °C ; batterie sèche 35 °C, Ea 0,441, 46 600 W
 
@@ -32,10 +33,10 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Valeurs affichées
    * - Air 24 °C, 8 g/kg
      - Air Supply
-     - Teneur en eau (g/kg as) = 7.9990 ; Enthalpie (kJ/kg as) = 44.5070 ; Débit d'air sec (kg/s) = 1.17037
+     - Teneur en eau (g/kg as) = 7.9990 ; Enthalpie (kJ/kg as) = 44.5070 ; Débit d'air sec (kg/s) = 1.17286
    * - Batterie ADP 7 °C -> 10,7 °C (Trott Ex. 24.8)
      - Batterie froide (Tc)
-     - Puissance (kW) = -15.891 ; T° sortie (°C) = 10.70 ; HR sortie (%) = 100.0
+     - Puissance (kW) = -15.925 ; T° sortie (°C) = 10.70 ; HR sortie (%) = 100.0
    * - Air standard 4,8 kg/s, 35 °C
      - Air Supply
      - Teneur en eau (g/kg as) = 0.0000 ; Enthalpie (kJ/kg as) = 35.2100 ; Débit d'air sec (kg/s) = 4.80000
@@ -85,7 +86,7 @@ Validation : Trott & Welch 2000 ch. 24 Ex. 24.8 p. 249-250 ; ASHRAE S&E 2008 ch.
 
 **Écart connu du modèle, déclaré.** ASHRAE : cp arrondi à 1,0 dans l'exemple, +0,6 % sur q. Trott : la partie humide (85 % de saturation) n'est pas couverte, la classe ne déshumidifie pas.
 
-**Conclusion.** Relevé du 2026-12-08 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

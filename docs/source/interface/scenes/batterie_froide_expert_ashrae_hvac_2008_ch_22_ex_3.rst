@@ -8,10 +8,11 @@ Batterie froide expert (ASHRAE HVAC 2008 ch. 22 ex. 3)
 .. figure:: ../../images/scene_batterie_froide_expert_ashrae_hvac_2008_ch_22_ex_3.svg
    :alt: Scène Batterie froide expert (ASHRAE HVAC 2008 ch. 22 ex. 3)
    :align: center
-   :width: 100%
+   :width: 381px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** air 27 °C / 19,5 °C humide, 3,84 kg/s, sortie saturée 13,5 °C
 
@@ -69,7 +70,7 @@ Validation : ch. 22, Example 3 p. 22.13
 
 **Écart connu du modèle, déclaré.** Q -0,2 % : eau condensée non comptée par la classe, enthalpies lues sur le diagramme.
 
-**Conclusion.** Relevé du 2026-12-08 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -10,8 +10,9 @@ Turboreacteur
    :align: center
    :width: 100%
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** Un turboréacteur simple flux en altitude : 27,8 kg/s d'air à −50 °C et 0,265 bar, diffuseur d'entrée (effet dynamique), compresseur à 11,67 bar, combustion à 1318 °C, turbine qui entraîne le compresseur (détente à 2,4 bar), tuyère de poussée détendue jusqu'à la pression ambiante.
 

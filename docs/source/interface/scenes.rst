@@ -16,7 +16,7 @@ page compare les valeurs publiées à celles que la scène affiche, avec l'écar
 Les autres sont des scènes de démonstration, **sans validation par un cas
 publié** ; leur page le dit.
 
-Chaque page a été produite le 2026-12-08 en ouvrant la scène **comme le fait
+Chaque page a été produite le 2026-12-10 en ouvrant la scène **comme le fait
 l'IHM**, puis en cliquant sur **Simuler** : l'export de la scène, les nœuds
 qu'elle emploie et les valeurs que ses nœuds affichent sont relevés, pas
 recopiés. Quand une scène ne calcule pas ce qu'elle annonce, sa page le dit.

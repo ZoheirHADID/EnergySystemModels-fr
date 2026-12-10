@@ -8,10 +8,11 @@ Moteurs Otto et Diesel (Moran 2003 ex. 9.1 et 9.2)
 .. figure:: ../../images/scene_moteurs_otto_et_diesel_moran_2003_ex_9_1_et_9_2.svg
    :alt: Scène Moteurs Otto et Diesel (Moran 2003 ex. 9.1 et 9.2)
    :align: center
-   :width: 100%
+   :width: 445px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** Otto r 8, T3 2000 K ; Diesel r 18, rc 2
 
@@ -74,7 +75,7 @@ Validation : Example 9.1 p. 228-229 et 9.2 p. 232-234
 
 **Écart connu du modèle, déclaré.** eta +0,4 % (Otto), +0,8 % (Diesel) : air réel CoolProp contre tables T-9.
 
-**Conclusion.** Relevé du 2026-12-08 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

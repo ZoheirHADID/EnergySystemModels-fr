@@ -8,10 +8,11 @@ Orifice mince (Crane ex. 7-12)
 .. figure:: ../../images/scene_orifice_mince_crane_ex_7_12.svg
    :alt: Scène Orifice mince (Crane ex. 7-12)
    :align: center
-   :width: 100%
+   :width: 349px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** orifice mince beta 0,67, Cd 0,6094, conduite 12 in Sch. 40
 
@@ -61,7 +62,7 @@ Validation : Example 7-12 p. 7-7, étapes 7 à 10
 
 **Écart connu du modèle, déclaré.** K 5,838 pour 5,84 : arrondi de l'ouvrage.
 
-**Conclusion.** Relevé du 2026-12-08 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

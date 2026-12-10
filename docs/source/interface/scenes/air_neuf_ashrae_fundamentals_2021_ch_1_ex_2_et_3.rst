@@ -8,10 +8,11 @@ Air neuf (ASHRAE Fundamentals 2021 ch. 1 ex. 2 et 3)
 .. figure:: ../../images/scene_air_neuf_ashrae_fundamentals_2021_ch_1_ex_2_et_3.svg
    :alt: Scène Air neuf (ASHRAE Fundamentals 2021 ch. 1 ex. 2 et 3)
    :align: center
-   :width: 100%
+   :width: 356px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** air saturé 2 °C, 10 m3/s ; air 30 °C 50 % HR
 
@@ -32,16 +33,16 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Valeurs affichées
    * - Air saturé 2 °C, 10 m3/s (ex. 2)
      - Air Supply
-     - Teneur en eau (g/kg as) = 4.3640 ; Enthalpie (kJ/kg as) = 12.9430 ; Débit d'air sec (kg/s) = 12.71268
+     - Teneur en eau (g/kg as) = 4.3640 ; Enthalpie (kJ/kg as) = 12.9430 ; Débit d'air sec (kg/s) = 12.73987
    * - Sortie Air saturé 2
      - AirOutput
-     - Humidité absolue (g/kg-as) = 4.36 g/kg-as ; Débit (kg/h) = 45965.4 kg/h ; Pression (bar) = 1.013 bar
+     - Humidité absolue (g/kg-as) = 4.36 g/kg-as ; Débit (kg/h) = 46063.7 kg/h ; Pression (bar) = 1.013 bar
    * - Air 30 °C, 50 % HR, 5 m3/s (ex. 3)
      - Air Supply
-     - Teneur en eau (g/kg as) = 13.3110 ; Enthalpie (kJ/kg as) = 64.2140 ; Débit d'air sec (kg/s) = 5.68816
+     - Teneur en eau (g/kg as) = 13.3110 ; Enthalpie (kJ/kg as) = 64.2140 ; Débit d'air sec (kg/s) = 5.70016
    * - Sortie Air 30 °C, 5
      - AirOutput
-     - Humidité absolue (g/kg-as) = 13.31 g/kg-as ; Débit (kg/h) = 20749.9 kg/h ; Pression (bar) = 1.013 bar
+     - Humidité absolue (g/kg-as) = 13.31 g/kg-as ; Débit (kg/h) = 20793.7 kg/h ; Pression (bar) = 1.013 bar
    * - Référence
      - Libelle
      - Texte = ASHRAE Fundamentals (SI) 2021, ch. 1, p. 1.12 (lectures du diagramme n° 1) ; Ex. 2 : saturé à 2 °C -> W 4,38 g/kg, h 13,0 kJ/kg, 12,74 kg/s d'air sec. ; Ex. 3 : 30 °C, 50 % HR -> W 13,3 g/kg, h 64,3 kJ/kg, v 0,877 m3/kg. ; Le nœud Air Supply calcule ces états par la classe FreshAir.
@@ -64,8 +65,8 @@ Validation : ch. 1, Examples 2 et 3 p. 1.12
      - Tolérance du test
    * - débit d'air sec (kg/s)
      - 12,74
-     - **12,71**
-     - **−0,21 %**
+     - **12,74**
+     - **−0,00 %**
      - ± 0,3 %
    * - enthalpie (kJ/kg)
      - 13,00
@@ -85,7 +86,7 @@ Validation : ch. 1, Examples 2 et 3 p. 1.12
 
 **Écart connu du modèle, déclaré.** Écarts de 0,1 à 0,4 % : lectures du diagramme psychrométrique.
 
-**Conclusion.** Relevé du 2026-12-08 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

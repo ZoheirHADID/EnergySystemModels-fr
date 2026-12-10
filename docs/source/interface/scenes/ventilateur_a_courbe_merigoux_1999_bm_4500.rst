@@ -8,10 +8,11 @@ Ventilateur a courbe (Merigoux 1999 BM 4500)
 .. figure:: ../../images/scene_ventilateur_a_courbe_merigoux_1999_bm_4500.svg
    :alt: Scène Ventilateur a courbe (Merigoux 1999 BM 4500)
    :align: center
-   :width: 100%
+   :width: 350px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** air 40 °C, 2,78 m3/s, 800 Pa, rendement 0,73, 2 450 tr/min
 
@@ -69,7 +70,7 @@ Validation : § 3.4 p. 28-29, Fig. 39
 
 **Écart connu du modèle, déclaré.** Contrôle faible : la courbe du nœud est construite pour passer par le point M publié ; seule la puissance (lue « 3 kW » sur la figure) est confrontée, +1,6 %. Le moteur ajoute 5 % de la valeur LUE dans le livre, du calculé ici.
 
-**Conclusion.** Relevé du 2026-12-08 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

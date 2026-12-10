@@ -23,10 +23,49 @@ os.environ.setdefault("QT_QPA_FONTDIR", "C:/Windows/Fonts")
 
 IMAGES = Path(__file__).resolve().parent / "source" / "images"
 
+# largeur (px de scène) au-delà de laquelle le nom d'un nœud passe à la ligne
+LARGEUR_NOM = 125.0
+
 # scène (relative à PyqtSimulator/json) -> fichier produit dans images/
 SCENES = {
     "2 - Froid et cryogenie/Machine frigorifique.json": "scene_machine_frigorifique.svg",
 }
+
+
+def nommer_les_noeuds(fenetre) -> None:
+    """Écrit sous chaque symbole le titre du nœud, celui du tableau de la page
+    (option « afficher le nom » du nœud dans l'IHM), et masque les notes de texte :
+    noires sur fond sombre et tronquées à l'export, leur texte est dans la page.
+    Agit sur la fenêtre ouverte seulement ; le fichier de la scène n'est pas touché."""
+    from PyQt5.QtWidgets import QApplication
+
+    for noeud in fenetre.scene.nodes:
+        if type(noeud).__module__.endswith(".text_note"):
+            noeud.grNode.setVisible(False)
+            continue
+        noeud.EQUIPMENT_NAME_MAX_WIDTH = LARGEUR_NOM
+        # Sans `set_node_display_options` : elle élargit le nœud à la longueur du
+        # nom, et les ports se décollent du symbole.
+        noeud.grNode.prepareGeometryChange()
+        noeud._display_name = noeud.title
+        noeud._show_equipment_name = True
+        noeud.grNode.update()
+    QApplication.processEvents()
+    fenetre.arrangeScene()
+    QApplication.processEvents()
+
+
+def cadre_visible(gr_scene):
+    """Rectangle des seuls éléments visibles (``itemsBoundingRect`` compte aussi
+    les éléments masqués), sans le trait de coupe de l'éditeur : vide, il est posé
+    à l'origine et étirait la figure d'un grand blanc."""
+    from PyQt5.QtCore import QRectF
+
+    cadre = QRectF()
+    for element in gr_scene.items():
+        if element.isVisible() and type(element).__name__ != "QDMCutLine":
+            cadre = cadre.united(element.sceneBoundingRect())
+    return cadre
 
 
 def exporter_fenetre(fenetre, sortie: Path, titre: str) -> None:
@@ -37,8 +76,9 @@ def exporter_fenetre(fenetre, sortie: Path, titre: str) -> None:
     from PyQt5.QtGui import QPainter
     from PyQt5.QtSvg import QSvgGenerator
 
+    nommer_les_noeuds(fenetre)
     gr_scene = fenetre.scene.grScene
-    source = gr_scene.itemsBoundingRect().adjusted(-24, -24, 24, 24)
+    source = cadre_visible(gr_scene).adjusted(-24, -24, 24, 24)
     taille = source.size().toSize()
     largeur, hauteur = max(1, taille.width()), max(1, taille.height())
 

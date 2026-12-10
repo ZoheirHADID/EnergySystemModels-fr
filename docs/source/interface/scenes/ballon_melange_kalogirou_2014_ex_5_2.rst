@@ -8,10 +8,11 @@ Ballon melange (Kalogirou 2014 ex. 5.2)
 .. figure:: ../../images/scene_ballon_melange_kalogirou_2014_ex_5_2.svg
    :alt: Scène Ballon melange (Kalogirou 2014 ex. 5.2)
    :align: center
-   :width: 100%
+   :width: 347px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** ballon 500 kg, UA 12 W/K, 1re heure (Qu 0, Ql 12 MJ)
 
@@ -61,7 +62,7 @@ Validation : Example 5.2 p. 286-287, Table 5.3
 
 **Écart connu du modèle, déclaré.** +0,11 K : solution exacte contre Euler explicite horaire de l'ouvrage.
 
-**Conclusion.** Relevé du 2026-12-08 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

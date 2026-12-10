@@ -8,10 +8,11 @@ Turbine a gaz air-standard (Moran 2003 ex. 9.3 et 9.4)
 .. figure:: ../../images/scene_turbine_a_gaz_air_standard_moran_2003_ex_9_3_et_9_4.svg
    :alt: Scène Turbine a gaz air-standard (Moran 2003 ex. 9.3 et 9.4)
    :align: center
-   :width: 100%
+   :width: 357px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** Brayton air-standard, rapport 10, 1400 K, 5,807 kg/s
 
@@ -84,7 +85,7 @@ Validation : ch. 9, Ex. 9.3 p. 238-240 et 9.4 p. 242-243
 
 **Écart connu du modèle, déclaré.** W_net +0,07 % (idéal) : air réel CoolProp contre table A-22 de l'ouvrage.
 
-**Conclusion.** Relevé du 2026-12-08 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -8,10 +8,11 @@ Givrage d'une plaque froide (Sahin 1994 fig. 3)
 .. figure:: ../../images/scene_givrage_d_une_plaque_froide_sahin_1994_fig_3.svg
    :alt: Scène Givrage d'une plaque froide (Sahin 1994 fig. 3)
    :align: center
-   :width: 100%
+   :width: 244px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** plaque 248 K, air 286 K, w = 0,0069, Re = 3 700, 100 min
 
@@ -61,7 +62,7 @@ Validation : Fig. 3 p. 109
 
 **Écart connu du modèle, déclaré.** +9 % à 100 min (+1,5 % à 60 min) ; surestimation croissante avec T paroi, documentée.
 
-**Conclusion.** Relevé du 2026-12-08 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -8,10 +8,11 @@ Ballon de flash R134a (Gicquel 2021 fig. 11.5)
 .. figure:: ../../images/scene_ballon_de_flash_r134a_gicquel_2021_fig_11_5.svg
    :alt: Scène Ballon de flash R134a (Gicquel 2021 fig. 11.5)
    :align: center
-   :width: 100%
+   :width: 372px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** liquide R134a 12 bar, 251,05 kJ/kg, détendu à 3,5 bar
 
@@ -66,7 +67,7 @@ Validation : ch. 11, Fig. 11.5 p. 291
 
 **Écart connu du modèle, déclaré.** Titre +9e-4 relatif, T -0,012 K : tables de Thermoptim contre CoolProp.
 
-**Conclusion.** Relevé du 2026-12-08 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

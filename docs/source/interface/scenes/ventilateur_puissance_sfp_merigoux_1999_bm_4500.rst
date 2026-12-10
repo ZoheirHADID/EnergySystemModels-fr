@@ -8,10 +8,11 @@ Ventilateur puissance SFP (Merigoux 1999 BM 4500)
 .. figure:: ../../images/scene_ventilateur_puissance_sfp_merigoux_1999_bm_4500.svg
    :alt: Scène Ventilateur puissance SFP (Merigoux 1999 BM 4500)
    :align: center
-   :width: 100%
+   :width: 232px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** 2,78 m3/s, 800 Pa total, rendement 0,73, transmission + 5 %
 
@@ -66,7 +67,7 @@ Validation : § 3.4 p. 28-29, Fig. 39
 
 **Écart connu du modèle, déclaré.** P = Qv ΔP / η = 3,047 kW pour « 3 kW » lus sur la figure (+1,6 %) ; transmission : le livre ajoute 5 % à la valeur lue, 3,199 kW calculés (+1,6 %).
 
-**Conclusion.** Relevé du 2026-12-08 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -259,7 +259,8 @@ réelle si le modèle en a une.
   Palette décrite depuis `CALC_NODES` par `interface/noeuds` (185 nœuds, tous rattachés à une page sauf `AirOutput`).
   Clos le 2026-12-10 : page réécrite pour l'utilisateur (premier calcul, statuts, Bouclage, pièges), partie
   développeur déplacée dans `interface/creer_un_noeud`.
-- `à faire` **D2 — figures de scènes réelles, par export headless** — recette
+- `fait` (2026-12-10 : `docs/generate_scene_exports.py` et `tools/scenes_exemple.py` ; noms des nœuds
+  sous les symboles, cadre ajusté ; huit schémas posés dans six pages de modèles) **D2 — figures de scènes réelles, par export headless** — recette
   **vérifiée le 2026-09-27** : `QT_QPA_PLATFORM=offscreen`,
   `CalculatorSubWindow().fileLoad(<scène>.json)`, puis
   `scene.grScene.render(...)` dans un `QSvgGenerator` (SVG) ou un `QImage` (PNG),
@@ -277,7 +278,7 @@ réelle si le modèle en a une.
   Livrable : `docs/generate_scene_figures.py` dans ce dépôt, qui exporte une scène
   nommée par thème vers `docs/source/images/scene_<thème>_<scène>.svg`, et les
   pages module qui s'en servent comme **schéma du modèle**.
-- `à faire` **D3 — 35 scènes disponibles** dans
+- `fait` (2026-12-10 : 117 scènes livrées, une page chacune dans `interface/scenes/`) **D3 — 35 scènes disponibles** dans
   `$LIB/src/PyqtSimulator/json/` (`1 - Cycles thermodynamiques`,
   `2 - Froid et cryogenie`, `3 - Hydraulique`, `4 - Composants et utilites`) :
   choisir celles qui illustrent un chapitre, et ne jamais inventer un graphe qui
@@ -400,7 +401,7 @@ sans page**, traités un par tour dans cet ordre :
   sans cas publié, dont **les 19 scènes hydrauliques** (aucune validée). La
   construction des scènes de validation appartient à `/loop-energysystemmodels`
   (`validation_publications.py`) ; le guide reprend chaque nouvelle scène par F9.
-- `à faire` **F5 — `docs/generate_scene_figures.py`** (cf. D2).
+- `fait` **F5 — `docs/generate_scene_figures.py`** (cf. D2 : livré sous le nom `generate_scene_exports.py`).
 - `à faire` **F3 — cliquet** : un test qui interdit le retour de
   `energysystemmodels.` et des classes fictives dans `docs/source/`.
 - `à faire` **F4 — mesure complète** : un tour dédié à `--all` (54 pages non
@@ -637,7 +638,8 @@ le code**.
   conduite droite (longueur, altitude, hauteur statique), échangeur à plaques
   (nombre de plaques, arrangement), paroi composite (ordre des couches,
   intérieur/extérieur).
-- `à faire` **G4 — schémas d'assemblage depuis l'IHM** (cf. D2) : pour les modèles
+- `en cours` (2026-12-10 : huit posés ; sans scène livrée pour `hydrogene_piles`, `dessalement_evaporation`,
+  `echangeur_tubes_segmentes` et les éléments de réseau) **G4 — schémas d'assemblage depuis l'IHM** (cf. D2) : pour les modèles
   qui s'assemblent (cycles, réseaux), le schéma vient de l'export d'une scène
   `PyqtSimulator` réelle ; les schémas cotés de G1 restent pour la géométrie d'un
   composant isolé.

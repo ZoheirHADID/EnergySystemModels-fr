@@ -8,10 +8,11 @@ Gaine spiralee (ASHRAE 2021 ch. 21 ex. 6)
 .. figure:: ../../images/scene_gaine_spiralee_ashrae_2021_ch_21_ex_6.svg
    :alt: Scène Gaine spiralee (ASHRAE 2021 ch. 21 ex. 6)
    :align: center
-   :width: 100%
+   :width: 379px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** acier galvanisé spiralé 0,12 mm, 470 L/s, D 250 mm, 1,8 m
 
@@ -69,7 +70,7 @@ Validation : ch. 21, Example 6 p. 21.6, Table 2
 
 **Écart connu du modèle, déclaré.** Résistance 1,2 % sous la valeur publiée : le livre arrondit la vitesse à 9,6 m/s et n'énonce pas la viscosité (test/Reference/test_ashrae2021_duct_examples.py).
 
-**Conclusion.** Relevé du 2026-12-08 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

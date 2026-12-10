@@ -8,10 +8,11 @@ Tour de refroidissement (ASHRAE 2008 ch. 39 ex. 1)
 .. figure:: ../../images/scene_tour_de_refroidissement_ashrae_2008_ch_39_ex_1.svg
    :alt: Scène Tour de refroidissement (ASHRAE 2008 ch. 39 ex. 1)
    :align: center
-   :width: 100%
+   :width: 356px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** bulbe humide 24 °C, eau froide 30 °C, L/G = 1,2, ranges 2 / 5 / 8 K
 
@@ -84,7 +85,7 @@ Validation : ch. 39, p. 39.16, Example 1, Table 2
      - **+0,52 %**
      - ± 0,8 %
 
-**Conclusion.** Relevé du 2026-12-08 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

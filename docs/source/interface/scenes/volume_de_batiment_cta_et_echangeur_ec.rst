@@ -8,10 +8,11 @@ Volume de batiment - CTA et echangeur EC
 .. figure:: ../../images/scene_volume_de_batiment_cta_et_echangeur_ec.svg
    :alt: Scène Volume de batiment - CTA et echangeur EC
    :align: center
-   :width: 100%
+   :width: 398px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
 
@@ -38,7 +39,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Température publiée t_ext_C (°C) = 0.18 ; Moyenne annuelle (°C) = 13.76 ; Minimum (°C) = -2.17
    * - Air Supply
      - Air Supply
-     - Teneur en eau (g/kg as) = 10.6480 ; Enthalpie (kJ/kg as) = 42.0180 ; Débit d'air sec (kg/s) = 1.00157
+     - Teneur en eau (g/kg as) = 10.6480 ; Enthalpie (kJ/kg as) = 42.0180 ; Débit d'air sec (kg/s) = 1.00369
 
 Validation
 ----------

@@ -8,10 +8,11 @@ Pouvoir calorifique du gaz naturel (Dewerdt 1984 TI A 1755)
 .. figure:: ../../images/scene_pouvoir_calorifique_du_gaz_naturel_dewerdt_1984_ti_a_1755.svg
    :alt: Scène Pouvoir calorifique du gaz naturel (Dewerdt 1984 TI A 1755)
    :align: center
-   :width: 100%
+   :width: 438px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** gaz à 6 constituants (exemple) et gaz de Lacq, 0 °C et 1,01325 bar
 
@@ -74,7 +75,7 @@ Validation : tableau 2 p. 3, exemple p. 6, tableau 1 p. 3
 
 **Écart connu du modèle, déclaré.** Constantes ATG 1983 : exemple à 2,4e-5 (volume molaire R T / P contre 22,41383 L du texte) ; Lacq 11,2242 pour 11,225 (-7e-5).
 
-**Conclusion.** Relevé du 2026-12-08 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -14,6 +14,15 @@ instrumenter n'importe quel point de la CTA.
 **Connecteurs.** ``Inlet`` (``AirPort`` observé, non modifié). ``calculate()``
 retourne ``self.value`` (la grandeur sélectionnée) et renseigne ``self.df``.
 
+.. figure:: ../images/scene_air_humide_melange_adiabatique_ashrae_2021_ex_4.svg
+   :alt: Deux airs mélangés, un capteur de température sur l'air mélangé
+   :align: center
+   :width: 475px
+
+   Dans l'interface, le capteur se branche en dérivation sur la sortie à mesurer ; il affiche ici la
+   température du mélange, 19,63 °C. Scène livrée
+   :doc:`../interface/scenes/air_humide_melange_adiabatique_ashrae_2021_ex_4`.
+
 **Types de mesure** (attribut ``measurement_type``) : ``Température`` (°C),
 ``Humidité absolue`` (g/kg air sec), ``Humidité relative`` (%),
 ``Débit air humide`` (kg/s), ``Débit air humide kg/h`` (kg/h),

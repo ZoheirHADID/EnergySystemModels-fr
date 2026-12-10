@@ -8,10 +8,11 @@ Turbines vapeur de Willans (Varbanov 2004)
 .. figure:: ../../images/scene_turbines_vapeur_de_willans_varbanov_2004.svg
    :alt: Scène Turbines vapeur de Willans (Varbanov 2004)
    :align: center
-   :width: 100%
+   :width: 381px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** HP 42 bara / 400 °C -> MP 9,6 bara, turbines T3 et T4
 
@@ -97,7 +98,7 @@ Validation : étude de cas, Table 9 p. 574, Fig. 24 et 25
 
 **Écart connu du modèle, déclaré.** <= 0,6 % à charge partielle, <= 0,07 % à pleine charge : delta h isentropique CoolProp (IAPWS-95) contre les tables de vapeur des auteurs.
 
-**Conclusion.** Relevé du 2026-12-08 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

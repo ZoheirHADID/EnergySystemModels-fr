@@ -8,10 +8,11 @@ Aerorefrigerant (Feidt 2010 BE 8940)
 .. figure:: ../../images/scene_aerorefrigerant_feidt_2010_be_8940.svg
    :alt: Scène Aerorefrigerant (Feidt 2010 BE 8940)
    :align: center
-   :width: 100%
+   :width: 367px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** hydrocarbure léger 180 kg/s 165 -> 95 °C, air 25 °C, U 540, 5 rangs
 
@@ -97,7 +98,7 @@ Validation : § 3.3.10, tableaux 7 et 8, p. BE 8 940-16/-17
 
 **Écart connu du modèle, déclaré.** Surface ailetée 15 377 m2 pour 15 375 : la source arrondit la surface nue par faisceau à 375 m2. Propriétés imposées aux valeurs de la source (options cp / rho, référence 20 °C) ; sans elles, débit d'air 99,7 m3/s au lieu de 94,6 (écart documenté dans AirCoolerDesignHEX).
 
-**Conclusion.** Relevé du 2026-12-08 : les **7 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **7 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -8,10 +8,11 @@ Groupe frigorifique assemble (Moran 2003 ex. 8.5 a 8.7)
 .. figure:: ../../images/scene_groupe_frigorifique_assemble_moran_2003_ex_8_5_a_8_7.svg
    :alt: Scène Groupe frigorifique assemble (Moran 2003 ex. 8.5 a 8.7)
    :align: center
-   :width: 100%
+   :width: 613px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** R-134a 0,08 kg/s : 0 / 26 °C idéal ; -10 °C / 9 bar idéal ; -10 °C / 9 bar, 80 %, liquide 30 °C
 
@@ -107,7 +108,7 @@ Validation : ch. 8, Examples 8.5, 8.6, 8.7 p. 212-216
 
 **Écart connu du modèle, déclaré.** Tables R-134a du livre contre CoolProp ; W et Q publiés à 2 ou 3 chiffres. Ex. 8.5 : Q +0,8 %.
 
-**Conclusion.** Relevé du 2026-12-08 : les **9 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **9 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

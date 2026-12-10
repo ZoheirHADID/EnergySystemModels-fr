@@ -8,10 +8,11 @@ Distributeur servovalve (Guillon 1991 TI B 6071)
 .. figure:: ../../images/scene_distributeur_servovalve_guillon_1991_ti_b_6071.svg
    :alt: Scène Distributeur servovalve (Guillon 1991 TI B 6071)
    :align: center
-   :width: 100%
+   :width: 371px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** vérin 10 cm2, 900 daN, 150 / 10 bar, catalogue 300 cm3/s à 200 bar
 
@@ -77,7 +78,7 @@ Validation : § 3.4 p. 20 (exemple de choix de servovalve)
 
 **Écart connu du modèle, déclaré.** Aucun : le calcul est celui du texte (loi Q ~ racine(dp), § 1.1.1 p. 3).
 
-**Conclusion.** Relevé du 2026-12-08 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

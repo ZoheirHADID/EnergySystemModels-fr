@@ -8,10 +8,11 @@ Batterie chaude NUT (Çengel 2015 ex. 11-6)
 .. figure:: ../../images/scene_batterie_chaude_nut_cengel_2015_ex_11_6.svg
    :alt: Scène Batterie chaude NUT (Çengel 2015 ex. 11-6)
    :align: center
-   :width: 100%
+   :width: 493px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** radiateur croisé non brassé, eau 0,6 kg/s 90 °C, air 20 °C, UA 1 366 W/K
 
@@ -69,7 +70,7 @@ Validation : Example 11-6 p. 671
 
 **Écart connu du modèle, déclaré.** Q < 0,01 % ; le défaut historique (formule à un NUT de trop) donne 37,4 kW.
 
-**Conclusion.** Relevé du 2026-12-08 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

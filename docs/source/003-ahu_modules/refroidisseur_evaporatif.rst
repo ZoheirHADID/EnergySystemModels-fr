@@ -86,6 +86,15 @@ Dans PyqtSimulator, le nœud **Refroidisseur évaporatif** (famille CTA) expose
 le type, l'efficacité en %, la température humide de l'air secondaire (en mode
 indirect) et la perte de charge.
 
+.. figure:: ../images/scene_refroidisseur_evaporatif_indirect_ashrae_2008_ch_40_fig_5.svg
+   :alt: Air neuf traversant un refroidisseur évaporatif, puis capteur de température
+   :align: center
+   :width: 486px
+
+   L'air neuf à 39 °C traverse le refroidisseur ; le capteur lit 23 °C en sortie. L'air secondaire
+   n'a pas de port : sa température humide se saisit dans le nœud. Scène livrée
+   :doc:`../interface/scenes/refroidisseur_evaporatif_indirect_ashrae_2008_ch_40_fig_5`.
+
 Ce qu'on personnalise
 ---------------------
 

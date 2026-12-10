@@ -8,10 +8,11 @@ CTA recyclage (ASHRAE Fundamentals 2021 ch. 1 ex. 4)
 .. figure:: ../../images/scene_cta_recyclage_ashrae_fundamentals_2021_ch_1_ex_4.svg
    :alt: Scène CTA recyclage (ASHRAE Fundamentals 2021 ch. 1 ex. 4)
    :align: center
-   :width: 100%
+   :width: 504px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** mélange de 2 m3/s d'air neuf et 6,25 m3/s d'air recyclé
 
@@ -32,16 +33,16 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Valeurs affichées
    * - Air neuf 4 °C / 2 °C humide, 2 m3/s
      - Air Supply
-     - Teneur en eau (g/kg as) = 3.5550 ; Enthalpie (kJ/kg as) = 12.9420 ; Débit d'air sec (kg/s) = 2.52745
+     - Teneur en eau (g/kg as) = 3.5550 ; Enthalpie (kJ/kg as) = 12.9420 ; Débit d'air sec (kg/s) = 2.53286
    * - Air recyclé 25 °C, 50 % HR, 6,25 m3/s
      - Air Supply
-     - Teneur en eau (g/kg as) = 9.8820 ; Enthalpie (kJ/kg as) = 50.3240 ; Débit d'air sec (kg/s) = 7.26859
+     - Teneur en eau (g/kg as) = 9.8820 ; Enthalpie (kJ/kg as) = 50.3240 ; Débit d'air sec (kg/s) = 7.28401
    * - Caisson de mélange
      - CTA recyclage air
-     - Température soufflage (°C) = 19.63 ; Humidité soufflage (%) = 58.03 ; Débit soufflage (kg/s) = 9.8769
+     - Température soufflage (°C) = 19.63 ; Humidité soufflage (%) = 58.03 ; Débit soufflage (kg/s) = 9.8979
    * - Air mélangé
      - AirOutput
-     - Humidité absolue (g/kg-as) = 8.25 g/kg-as ; Débit (kg/h) = 35556.7 kg/h ; Pression (bar) = 1.013 bar
+     - Humidité absolue (g/kg-as) = 8.25 g/kg-as ; Débit (kg/h) = 35632.3 kg/h ; Pression (bar) = 1.013 bar
    * - Référence
      - Libelle
      - Texte = ASHRAE Fundamentals (SI) 2021, ch. 1, Example 4 p. 1.14 (mélange adiabatique) ; Publiés, lus à la règle sur le diagramme : t3 = 19,5 °C, t3\* = 14,6 °C ; rapport 0,742.
@@ -75,7 +76,7 @@ Validation : ch. 1, Example 4 p. 1.14
 
 **Écart connu du modèle, déclaré.** +0,13 K : lecture du diagramme à la règle.
 
-**Conclusion.** Relevé du 2026-12-08 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -8,10 +8,11 @@ Mise en froid d'une saumure (ASHRAE Refrigeration 2018 ch. 13)
 .. figure:: ../../images/scene_mise_en_froid_d_une_saumure_ashrae_refrigeration_2018_ch_13.svg
    :alt: Scène Mise en froid d'une saumure (ASHRAE Refrigeration 2018 ch. 13)
    :align: center
-   :width: 100%
+   :width: 218px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** saumure 37,8 -> 21,1 °C, 12,51 GJ, 104,35 kW nets
 
@@ -61,7 +62,7 @@ Validation : ch. 13, Example 1 Pulldown Time, p. 13.4
 
 **Écart connu du modèle, déclaré.** 33,32 h pour 33,3 : pas de 60 s.
 
-**Conclusion.** Relevé du 2026-12-08 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

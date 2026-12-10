@@ -8,10 +8,11 @@ Purgeur vapeur defaillant ouvert (Taplin 2014 tab. 14.1)
 .. figure:: ../../images/scene_purgeur_vapeur_defaillant_ouvert_taplin_2014_tab_14_1.svg
    :alt: Scène Purgeur vapeur defaillant ouvert (Taplin 2014 tab. 14.1)
    :align: center
-   :width: 100%
+   :width: 361px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** vapeur 100 psi, purgeur ouvert, orifices 1/8, 1/4 et 1/2 in, 5 $/1000 lb, 8 760 h
 
@@ -114,7 +115,7 @@ Validation : ch. 14, Tableau 14.1 p. 265
 
 **Écart connu du modèle, déclaré.** 1/4 in, estimation haute : 16 600 $ publiés, incohérents avec la loi en d2 de ses deux voisines et de sa propre estimation basse (9 250 = 4 x 2 300) ; le modèle rend environ 12 650 $ (-24 %), non confronté. Vapeur à T_sat + 0,01 K (le nœud Source ne fixe pas de titre).
 
-**Conclusion.** Relevé du 2026-12-08 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

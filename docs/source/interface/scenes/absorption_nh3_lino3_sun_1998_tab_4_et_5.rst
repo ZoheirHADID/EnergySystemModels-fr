@@ -10,8 +10,9 @@ Absorption NH3-LiNO3 (Sun 1998 tab. 4 et 5)
    :align: center
    :width: 100%
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** NH3-LiNO3 Tg 100 / Tc 30 / Ta 25 / Te -5 °C, échangeur de solution 80 %, 1 kg/min de NH3
 
@@ -123,7 +124,7 @@ Validation : Tables 4 et 5 p. 362-363 (propriétés : Infante Ferreira 1984 éq.
 
 **Écart connu du modèle, déclaré.** Sun mêle deux références d'enthalpie (NH3 pur ASHRAE, b0 = 198,79 kJ/kg ; solution Infante Ferreira, 0) : Qg et Qa comparés après ajout de m1 b0. Vapeur saturée à 100 °C : CoolProp contre son polynôme, Qc -1,1 %.
 
-**Conclusion.** Relevé du 2026-12-08 : les **8 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **8 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

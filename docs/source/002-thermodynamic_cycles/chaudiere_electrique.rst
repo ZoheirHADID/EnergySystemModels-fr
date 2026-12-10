@@ -178,6 +178,16 @@ caractéristiques (``P_max_kW``, ``efficiency``, ``P_min_kW``,
 ``response_time_s``) à l'optimiseur d'appoint électrique : voir
 :doc:`../010-achat-energie/appoint_electrique_spot`.
 
+.. figure:: ../images/scene_appoint_electrique_d_une_chaufferie_gaz_spot_et_afrr.svg
+   :alt: Chaudière électrique entre le retour et le départ d'une chaufferie, reliée au nœud de dispatch
+   :align: center
+   :width: 652px
+
+   Trait plein : l'eau, du retour au départ de la chaufferie. Tirets : les données transmises au
+   nœud de dispatch (caractéristiques de la chaudière, charge et prix horaires). Scène livrée
+   :doc:`../interface/scenes/appoint_electrique_d_une_chaufferie_gaz_spot_et_afrr`, sur des séries
+   synthétiques : son gain annuel n'est pas une référence.
+
 .. admonition:: Validation : Moran et al. 2003, Table T-2 p. 522, relue
    :class: validation
 

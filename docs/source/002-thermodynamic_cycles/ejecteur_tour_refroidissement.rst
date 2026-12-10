@@ -399,6 +399,15 @@ Deux modes de calcul :
 * **RATING** (hors-conception) : ``tower_C`` imposé (caractéristique disponible)
   → résout ``To_degC`` par bissection.
 
+.. figure:: ../images/scene_tour_de_refroidissement_ashrae_2008_ch_39_ex_1.svg
+   :alt: Trois sources d'eau chaude alimentant chacune une tour de refroidissement
+   :align: center
+   :width: 356px
+
+   Le modèle dans l'interface, en mode demande : trois tours indépendantes, eau chaude à 32, 35 et
+   38 °C, eau froide à 30 °C. L'air se saisit dans le nœud de la tour. Scène livrée
+   :doc:`../interface/scenes/tour_de_refroidissement_ashrae_2008_ch_39_ex_1`.
+
 Connecteurs
 ~~~~~~~~~~~
 

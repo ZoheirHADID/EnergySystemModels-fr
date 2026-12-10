@@ -8,10 +8,11 @@ Air humide - humidification vapeur (ASHRAE 2021 ex. 5)
 .. figure:: ../../images/scene_air_humide_humidification_vapeur_ashrae_2021_ex_5.svg
    :alt: Scène Air humide - humidification vapeur (ASHRAE 2021 ex. 5)
    :align: center
-   :width: 100%
+   :width: 473px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** 20 °C sec / 8 °C humide -> point de rosée 13 °C, vapeur 110 °C, 2 kgda/s
 
@@ -32,10 +33,10 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Valeurs affichées
    * - Air 20 °C sec / 8 °C humide, 2 kg/s d'air sec
      - Air Supply
-     - Teneur en eau (g/kg as) = 1.7770 ; Enthalpie (kJ/kg as) = 24.6300 ; Débit d'air sec (kg/s) = 1.99145
+     - Teneur en eau (g/kg as) = 1.7770 ; Enthalpie (kJ/kg as) = 24.6300 ; Débit d'air sec (kg/s) = 1.99572
    * - Humidificateur vapeur (point de rosée 13 °C)
      - Humidifier
-     - débit d'eau g/s = 15.12
+     - débit d'eau g/s = 15.16
    * - t2 (publié 21 °C)
      - Capteur air humide
      - 21.02 °C
@@ -66,13 +67,13 @@ Validation : ch. 1, Example 5 p. 1.15
      - ± 0,1500
    * - débit de vapeur (g/s)
      - 15,00
-     - **15,12**
-     - **+0,80 %**
+     - **15,16**
+     - **+1,07 %**
      - ± 1,5 %
 
 **Écart connu du modèle, déclaré.** La classe fige h_vap à 100 °C (2683,4 kJ/kg) au lieu de 110 °C (2691,07) : t2 +0,07 °C, vapeur +0,9 % (story 8-x).
 
-**Conclusion.** Relevé du 2026-12-08 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -8,10 +8,11 @@ Vanne 3 voies, Kv (ASHRAE HVAC 2024 ch. 46)
 .. figure:: ../../images/scene_vanne_3_voies_kv_ashrae_hvac_2024_ch_46.svg
    :alt: Scène Vanne 3 voies, Kv (ASHRAE HVAC 2024 ch. 46)
    :align: center
-   :width: 100%
+   :width: 360px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** eau 2,27 m3/h, 6,9 kPa à la vanne grande ouverte
 
@@ -61,7 +62,7 @@ Validation : ch. 46 Valves, éq. (1)-(2) p. 46.10
 
 **Écart connu du modèle, déclaré.** +0,1 % : racine arrondie à 0,263 dans l'ouvrage, eau à 20 °C (SG 0,998).
 
-**Conclusion.** Relevé du 2026-12-08 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

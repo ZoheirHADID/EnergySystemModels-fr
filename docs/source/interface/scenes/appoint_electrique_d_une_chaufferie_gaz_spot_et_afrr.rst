@@ -8,10 +8,11 @@ Appoint electrique d'une chaufferie gaz - spot et aFRR
 .. figure:: ../../images/scene_appoint_electrique_d_une_chaufferie_gaz_spot_et_afrr.svg
    :alt: Scène Appoint electrique d'une chaufferie gaz - spot et aFRR
    :align: center
-   :width: 100%
+   :width: 652px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** Une chaudière électrique de 1 MW en appoint d'une chaufferie gaz, pilotée sur une année de prix spot et de charge thermique synthétiques, avec participation à la réserve aFRR de RTE ; un afficheur multi-signaux résume le bilan.
 

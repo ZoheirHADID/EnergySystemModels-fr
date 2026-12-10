@@ -176,8 +176,10 @@
   "docs/source/002-thermodynamic_cycles/chaudiere_electrique.rst": {
    "blocs": 3,
    "empreinte": "270b83de22ad6ce0",
-   "mesure": "2026-12-08T22:58",
-   "figures": [],
+   "mesure": "2026-12-10T10:05",
+   "figures": [
+    "../images/scene_appoint_electrique_d_une_chaufferie_gaz_spot_et_afrr.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -423,8 +425,10 @@
   "docs/source/002-thermodynamic_cycles/ejecteur_tour_refroidissement.rst": {
    "blocs": 6,
    "empreinte": "d25e92efd74ab22e",
-   "mesure": "2026-12-09T06:21",
-   "figures": [],
+   "mesure": "2026-12-10T10:05",
+   "figures": [
+    "../images/scene_tour_de_refroidissement_ashrae_2008_ch_39_ex_1.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -481,8 +485,11 @@
   "docs/source/002-thermodynamic_cycles/geothermie_solaire.rst": {
    "blocs": 8,
    "empreinte": "bf90d0ffd352065b",
-   "mesure": "2026-12-09T07:57",
-   "figures": [],
+   "mesure": "2026-12-10T10:05",
+   "figures": [
+    "../images/scene_sonde_geothermique_chiasson_2016_ex_5_1.svg",
+    "../images/scene_capteur_solaire_plan_kalogirou_2014_ex_4_2.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -807,8 +814,10 @@
   "docs/source/003-ahu_modules/composant_capteur_air.rst": {
    "blocs": 3,
    "empreinte": "903d4f618bcb8609",
-   "mesure": "2026-12-09T21:53",
-   "figures": [],
+   "mesure": "2026-12-10T10:05",
+   "figures": [
+    "../images/scene_air_humide_melange_adiabatique_ashrae_2021_ex_4.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -896,8 +905,11 @@
   "docs/source/003-ahu_modules/generic_ahu.rst": {
    "blocs": 4,
    "empreinte": "4570b4d681d7c6b5",
-   "mesure": "2026-12-09T21:53",
-   "figures": [],
+   "mesure": "2026-12-10T10:05",
+   "figures": [
+    "../images/scene_cta_recyclage_ashrae_fundamentals_2021_ch_1_ex_4.svg",
+    "../images/scene_cta_recuperation_ashrae_hvac_2008_ch_25_ex_9.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -935,8 +947,10 @@
   "docs/source/003-ahu_modules/refroidisseur_evaporatif.rst": {
    "blocs": 3,
    "empreinte": "69b1f420ba9281c2",
-   "mesure": "2026-12-09T21:10",
-   "figures": [],
+   "mesure": "2026-12-10T10:05",
+   "figures": [
+    "../images/scene_refroidisseur_evaporatif_indirect_ashrae_2008_ch_40_fig_5.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,

@@ -124,6 +124,14 @@ class Mesure:
         return not self.noeud(titre, n)["resultats"]
 
 
+def _largeur_affichee(svg: Path) -> str:
+    """Largeur de la figure dans la page : 1,4 fois la taille de la scène, au plus
+    toute la colonne (une scène de deux nœuds n'est pas étirée)."""
+    vue = re.search(r'viewBox="0 0 (\d+) ', svg.read_text(encoding="utf-8")[:600])
+    px = int(vue.group(1)) * 1.4 if vue else 10_000
+    return "100%" if px >= 700 else f"{px:.0f}px"
+
+
 def mesurer(chemin: Path, relatif: str) -> Mesure:
     from PyqtSimulator.calc_sub_window import CalculatorSubWindow
 
@@ -959,9 +967,10 @@ def _fiche(relatif: str, m: Mesure, image: str, montre: str, observation: str) -
     menu = " > ".join(["File", "Exemples"] + dossier.split("/") + [nom])
     L = [nom, "~" * len(nom), ""]
     L += [f".. figure:: ../images/{image}", f"   :alt: Scène {nom}", "   :align: center",
-          "   :width: 100%", "",
-          "   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en",
-          "   SVG… » de l'IHM.", ""]
+          f"   :width: {_largeur_affichee(IMAGES / image)}", "",
+          "   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la",
+          "   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les",
+          "   notes de texte de la scène sont masquées.", ""]
     L += [f"**Ce qu'elle montre.** {montre}", ""]
     L += [f"**Nœuds employés** ({len(m.noeuds)} nœuds, {m.n_liaisons} liaisons) : {noeuds}.", ""]
     L += [f"**Ouvrir.** Menu **{menu}**, puis bouton **Simuler** (la scène s'ouvre sans "

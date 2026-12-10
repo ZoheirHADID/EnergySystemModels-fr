@@ -8,10 +8,11 @@ Refroidisseur evaporatif indirect (ASHRAE 2008 ch. 40 fig. 5)
 .. figure:: ../../images/scene_refroidisseur_evaporatif_indirect_ashrae_2008_ch_40_fig_5.svg
    :alt: Scène Refroidisseur evaporatif indirect (ASHRAE 2008 ch. 40 fig. 5)
    :align: center
-   :width: 100%
+   :width: 486px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** air neuf 39 / 21,1 °C, reprise 17 °C humide, sortie 23 °C sec
 
@@ -32,7 +33,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Valeurs affichées
    * - Air neuf 39 °C sec / 21,1 °C humide
      - Air Supply
-     - Teneur en eau (g/kg as) = 8.2980 ; Enthalpie (kJ/kg as) = 60.5890 ; Débit d'air sec (kg/s) = 1.11360
+     - Teneur en eau (g/kg as) = 8.2980 ; Enthalpie (kJ/kg as) = 60.5890 ; Débit d'air sec (kg/s) = 1.11597
    * - Refroidisseur indirect (WBDE 16/22, reprise 17 °C humide)
      - Refroidisseur évaporatif
      - T sortie (°C) = 23.00 ; T humide entrée / sortie (°C) = 21.10 / 15.85 ; HR sortie (%) = 47.5
@@ -70,7 +71,7 @@ Validation : ch. 40, Fig. 5 p. 40.3-40.4
      - **+0,00 %**
      - ± 0,0100
 
-**Conclusion.** Relevé du 2026-12-08 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

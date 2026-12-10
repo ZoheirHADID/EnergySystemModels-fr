@@ -8,10 +8,11 @@ Groupe froid a charge partielle (ASHRAE 2024 ch. 43 fig. 13)
 .. figure:: ../../images/scene_groupe_froid_a_charge_partielle_ashrae_2024_ch_43_fig_13.svg
    :alt: Scène Groupe froid a charge partielle (ASHRAE 2024 ch. 43 fig. 13)
    :align: center
-   :width: 100%
+   :width: 353px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** groupe à vis, courbe « 5 K », points de contrôle 52 et 72 %
 
@@ -69,7 +70,7 @@ Validation : ch. 43, Fig. 13 p. 43.15
 
 **Écart connu du modèle, déclaré.** Interpolation linéaire du facteur d'EER entre les 9 points relevés : 48,72 % pour 48,9 et 68,15 % pour 68,1 (lecture de la figure à ~0,3 point).
 
-**Conclusion.** Relevé du 2026-12-08 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

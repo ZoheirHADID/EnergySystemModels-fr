@@ -8,10 +8,11 @@ Compensation de l'energie reactive (Hofmann 2012)
 .. figure:: ../../images/scene_compensation_de_l_energie_reactive_hofmann_2012.svg
    :alt: Scène Compensation de l'energie reactive (Hofmann 2012)
    :align: center
-   :width: 100%
+   :width: 374px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** usine 385 kW 0,65 -> 0,9 (855 A) ; moteur 60 kW 0,6 -> 0,9
 
@@ -89,7 +90,7 @@ Validation : éq. (8.4) p. 77 ; § 10.3 p. 118-119 ; ch. 8 Example 1 p. 83
 
 **Écart connu du modèle, déclaré.** Le livre arrondit tan phi (1,17 ; 0,484 ; 1,33) : écarts 0,1 %. Le courant du moteur de l'Example 1 n'est pas publié : calculé à 400 V pour P = 60 kW.
 
-**Conclusion.** Relevé du 2026-12-08 : les **6 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **6 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -8,10 +8,11 @@ Diffuseur de turboreacteur (Moran 2003 ex. 9.6)
 .. figure:: ../../images/scene_diffuseur_de_turboreacteur_moran_2003_ex_9_6.svg
    :alt: Scène Diffuseur de turboreacteur (Moran 2003 ex. 9.6)
    :align: center
-   :width: 100%
+   :width: 375px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** air 11,8 lbf/in2, 430 degR, 909,3 ft/s, diffuseur isentrope jusqu'au repos
 
@@ -64,7 +65,7 @@ Validation : ch. 9, Example 9.6 p. 313-314
 
 **Écart connu du modèle, déclaré.** +0,28 % : air réel (CoolProp) contre gaz parfait et interpolation de la Table T-9E.
 
-**Conclusion.** Relevé du 2026-12-08 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

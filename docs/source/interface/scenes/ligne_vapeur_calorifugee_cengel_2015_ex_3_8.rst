@@ -8,10 +8,11 @@ Ligne vapeur calorifugee (Cengel 2015 ex. 3-8)
 .. figure:: ../../images/scene_ligne_vapeur_calorifugee_cengel_2015_ex_3_8.svg
    :alt: Scène Ligne vapeur calorifugee (Cengel 2015 ex. 3-8)
    :align: center
-   :width: 100%
+   :width: 347px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** vapeur 320 °C, fonte 5 / 5,5 cm, laine de verre 3 cm, h1 60, h2 18, ambiance 5 °C
 
@@ -62,7 +63,7 @@ Validation : Example 3-8 p. 166-167
      - **−0,17 %**
      - ± 0,5000
 
-**Conclusion.** Relevé du 2026-12-08 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

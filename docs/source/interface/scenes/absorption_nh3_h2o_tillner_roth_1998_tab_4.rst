@@ -10,8 +10,9 @@ Absorption NH3-H2O (Tillner-Roth 1998 tab. 4)
    :align: center
    :width: 100%
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** NH3-H2O, absorbeur 20 °C / 150,56 kPa, générateur 110 °C / 693,71 kPa, échangeur 80 %, 1 kg/min de NH3
 
@@ -93,7 +94,7 @@ Validation : Table 4 p. 79 et 82 (propriétés : Pátek & Klomfar 1995 éq. 6, 9
 
 **Écart connu du modèle, déclaré.** Pátek & Klomfar contre Tillner-Roth : T de bulle à 0,3 K (20 °C) et 0,7 K (110 °C), soit 1,9e-3 et 2,9e-3 en fraction massique.
 
-**Conclusion.** Relevé du 2026-12-08 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

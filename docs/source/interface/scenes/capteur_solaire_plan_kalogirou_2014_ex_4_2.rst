@@ -8,10 +8,11 @@ Capteur solaire plan (Kalogirou 2014 ex. 4.2)
 .. figure:: ../../images/scene_capteur_solaire_plan_kalogirou_2014_ex_4_2.svg
    :alt: Scène Capteur solaire plan (Kalogirou 2014 ex. 4.2)
    :align: center
-   :width: 100%
+   :width: 342px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** capteur plan 2 m2, base Ti, 12 h solaire
 
@@ -61,7 +62,7 @@ Validation : Example 4.2 p. 244-245, Table 4.4
 
 **Écart connu du modèle, déclaré.** +0,18 % : l'ouvrage arrondit DT/Gt à 0,016 (15/950 = 0,01579).
 
-**Conclusion.** Relevé du 2026-12-08 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

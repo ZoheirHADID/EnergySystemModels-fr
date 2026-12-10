@@ -8,10 +8,11 @@ Groupe froid raccorde - eau glacee et condenseur a eau
 .. figure:: ../../images/scene_groupe_froid_raccorde_eau_glacee_et_condenseur_a_eau.svg
    :alt: Scène Groupe froid raccorde - eau glacee et condenseur a eau
    :align: center
-   :width: 100%
+   :width: 476px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
 

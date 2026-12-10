@@ -8,10 +8,11 @@ Rechauffeur ouvert (Moran 2003 ex. 8.4)
 .. figure:: ../../images/scene_rechauffeur_ouvert_moran_2003_ex_8_4.svg
    :alt: Scène Rechauffeur ouvert (Moran 2003 ex. 8.4)
    :align: center
-   :width: 100%
+   :width: 388px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** réchauffeur ouvert 0,7 MPa, soutirage y = 0,1966
 
@@ -66,7 +67,7 @@ Validation : ch. 8, Example 8.4 p. 204-206
 
 **Écart connu du modèle, déclaré.** -2,6e-5 sur h6 : y publié arrondi à 4 chiffres.
 
-**Conclusion.** Relevé du 2026-12-08 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

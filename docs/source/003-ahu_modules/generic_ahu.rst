@@ -22,6 +22,14 @@ pas de temps).
 Mode recyclage — ``AirRecyclingAHU``
 ------------------------------------
 
+.. figure:: ../images/scene_cta_recyclage_ashrae_fundamentals_2021_ch_1_ex_4.svg
+   :alt: Air neuf et air recyclé entrant dans un caisson de mélange, une sortie d'air mélangé
+   :align: center
+   :width: 504px
+
+   Dans l'interface, nœud « CTA recyclage air » : deux entrées d'air, une sortie soufflée. Scène livrée
+   :doc:`../interface/scenes/cta_recyclage_ashrae_fundamentals_2021_ch_1_ex_4`.
+
 **Configuration** (``dict`` de booléens décrivant la présence des composants) :
 
 .. list-table::
@@ -117,6 +125,15 @@ La ``config`` remplace ``recycling`` par ``exchange_type`` / ``heat_exchanger`` 
 ``heat_exchanger_efficiency`` ; les données ajoutent ``Fresh Air [m3/h]``,
 ``Extracted Air [m3/h]``, ``Extracted Air [T°C]``, ``Extracted Air [HR %]`` et
 ``Heat exchanger efficiency [%]``.
+
+.. figure:: ../images/scene_cta_recuperation_ashrae_hvac_2008_ch_25_ex_9.svg
+   :alt: Deux entrées d'air et deux sorties autour d'un récupérateur
+   :align: center
+   :width: 498px
+
+   Dans l'interface, nœud « CTA récupération air » : deux entrées et deux sorties, les flux ne se
+   mélangent pas. Ici, il sert de prérefroidisseur-réchauffeur. Scène livrée
+   :doc:`../interface/scenes/cta_recuperation_ashrae_hvac_2008_ch_25_ex_9`.
 
 .. code-block:: python
 

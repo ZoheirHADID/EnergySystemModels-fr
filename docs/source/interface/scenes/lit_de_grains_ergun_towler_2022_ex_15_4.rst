@@ -8,10 +8,11 @@ Lit de grains Ergun (Towler 2022 ex. 15.4)
 .. figure:: ../../images/scene_lit_de_grains_ergun_towler_2022_ex_15_4.svg
    :alt: Scène Lit de grains Ergun (Towler 2022 ex. 15.4)
    :align: center
-   :width: 100%
+   :width: 371px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** lit R150 : billes 1,588 mm, eps 0,4, L 1,262 m, D 1,829 m
 
@@ -66,7 +67,7 @@ Validation : Example 15.4 p. 552, éq. 15.28
 
 **Écart connu du modèle, déclaré.** dP +0,10 % : vitesse arrondie à 1,073 m/s dans l'ouvrage.
 
-**Conclusion.** Relevé du 2026-12-08 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

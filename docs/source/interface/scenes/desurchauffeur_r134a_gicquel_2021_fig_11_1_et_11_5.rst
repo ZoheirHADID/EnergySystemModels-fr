@@ -8,10 +8,11 @@ Desurchauffeur R134a (Gicquel 2021 fig. 11.1 et 11.5)
 .. figure:: ../../images/scene_desurchauffeur_r134a_gicquel_2021_fig_11_1_et_11_5.svg
    :alt: Scène Desurchauffeur R134a (Gicquel 2021 fig. 11.1 et 11.5)
    :align: center
-   :width: 100%
+   :width: 456px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** R134a 12 bar, 73,7 °C (1 kg/s) et 55,36 °C (1,41 kg/s)
 
@@ -80,7 +81,7 @@ Validation : ch. 11, Fig. 11.1 p. 288, Fig. 11.5 p. 291
 
 **Écart connu du modèle, déclaré.** Qdesurch -0,8 % et -2,0 % : enthalpies de vapeur surchauffée de Thermoptim 0,2 à 0,4 kJ/kg au-dessus de CoolProp à la même (P, T).
 
-**Conclusion.** Relevé du 2026-12-08 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

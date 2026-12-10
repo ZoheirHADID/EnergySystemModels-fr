@@ -8,10 +8,11 @@ Reacteur de Gibbs (White Johnson Dantzig 1958)
 .. figure:: ../../images/scene_reacteur_de_gibbs_white_johnson_dantzig_1958.svg
    :alt: Scène Reacteur de Gibbs (White Johnson Dantzig 1958)
    :align: center
-   :width: 100%
+   :width: 221px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** 1/2 N2H4 + 1/2 O2, 3 500 K, 750 psi, 10 espèces
 
@@ -66,7 +67,7 @@ Validation : exemple p. 753-755, Table III
 
 **Écart connu du modèle, déclaré.** Le nœud utilise les données NASA de gri30.yaml (Cantera), pas les F0/RT de la Table I (tables NBS 1947) : H2O et N2 à 0,6 %, espèces mineures jusqu'à 8 % (O), N atomique 3e-5 au lieu de 1,4e-3 mol -- écart de DONNÉES. Avec la Table I, la classe retrouve les 10 espèces à 1e-4 mol (test_reacteur_gibbs.py).
 
-**Conclusion.** Relevé du 2026-12-08 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

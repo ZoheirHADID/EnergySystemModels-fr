@@ -10,8 +10,9 @@ Batiment - CTA double flux et radiateurs
    :align: center
    :width: 100%
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
 
@@ -32,10 +33,10 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Valeurs affichées
    * - Air neuf -5 degC
      - Air Supply
-     - Teneur en eau (g/kg as) = 1.9790 ; Enthalpie (kJ/kg as) = -0.0990 ; Débit d'air sec (kg/s) = 0.05455
+     - Teneur en eau (g/kg as) = 1.9790 ; Enthalpie (kJ/kg as) = -0.0990 ; Débit d'air sec (kg/s) = 0.05466
    * - Air repris 20 degC
      - Air Supply
-     - Teneur en eau (g/kg as) = 6.5280 ; Enthalpie (kJ/kg as) = 36.6890 ; Débit d'air sec (kg/s) = 0.04953
+     - Teneur en eau (g/kg as) = 6.5280 ; Enthalpie (kJ/kg as) = 36.6890 ; Débit d'air sec (kg/s) = 0.04964
    * - CTA double flux
      - CTA récupération air
      - Température soufflage (°C) = 18.00 ; Humidité soufflage (%) = 15.57 ; Température rejet (°C) = 5.21

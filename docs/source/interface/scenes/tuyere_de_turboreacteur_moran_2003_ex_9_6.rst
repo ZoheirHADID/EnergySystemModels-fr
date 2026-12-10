@@ -8,10 +8,11 @@ Tuyere de turboreacteur (Moran 2003 ex. 9.6)
 .. figure:: ../../images/scene_tuyere_de_turboreacteur_moran_2003_ex_9_6.svg
    :alt: Scène Tuyere de turboreacteur (Moran 2003 ex. 9.6)
    :align: center
-   :width: 100%
+   :width: 360px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** air 77,2 -> 11,8 lbf/in2, tuyère isentrope, entrée au repos
 
@@ -64,7 +65,7 @@ Validation : ch. 9, Example 9.6 p. 313-315
 
 **Écart connu du modèle, déclaré.** -0,06 % : air réel (CoolProp) contre gaz parfait de la Table T-9E.
 
-**Conclusion.** Relevé du 2026-12-08 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

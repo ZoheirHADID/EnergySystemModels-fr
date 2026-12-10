@@ -8,10 +8,11 @@ Chambre de combustion (Colannino 2006 ex. 2.3)
 .. figure:: ../../images/scene_chambre_de_combustion_colannino_2006_ex_2_3.svg
    :alt: Scène Chambre de combustion (Colannino 2006 ex. 2.3)
    :align: center
-   :width: 100%
+   :width: 451px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** CH2,5 à 15 % d'excès d'air
 
@@ -66,7 +67,7 @@ Validation : ch. 2, Example 2.3 p. 136
 
 **Écart connu du modèle, déclaré.** O2 sec -0,4 % : air de la bibliothèque (Ar, CO2) contre 79/21.
 
-**Conclusion.** Relevé du 2026-12-08 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

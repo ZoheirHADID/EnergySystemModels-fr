@@ -8,10 +8,11 @@ Air humide - melange adiabatique (ASHRAE 2021 ex. 4)
 .. figure:: ../../images/scene_air_humide_melange_adiabatique_ashrae_2021_ex_4.svg
    :alt: Scène Air humide - melange adiabatique (ASHRAE 2021 ex. 4)
    :align: center
-   :width: 100%
+   :width: 475px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** 2 m³/s d'air à 4 °C sec / 2 °C humide + 6,25 m³/s à 25 °C / 50 % HR
 
@@ -32,10 +33,10 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Valeurs affichées
    * - Air extérieur 4 °C sec / 2 °C humide, 2 m³/s
      - Air Supply
-     - Teneur en eau (g/kg as) = 3.5530 ; Enthalpie (kJ/kg as) = 12.9360 ; Débit d'air sec (kg/s) = 2.52745
+     - Teneur en eau (g/kg as) = 3.5530 ; Enthalpie (kJ/kg as) = 12.9360 ; Débit d'air sec (kg/s) = 2.53287
    * - Air recyclé 25 °C, 50 % HR, 6,25 m³/s
      - Air Supply
-     - Teneur en eau (g/kg as) = 9.8820 ; Enthalpie (kJ/kg as) = 50.3240 ; Débit d'air sec (kg/s) = 7.26859
+     - Teneur en eau (g/kg as) = 9.8820 ; Enthalpie (kJ/kg as) = 50.3240 ; Débit d'air sec (kg/s) = 7.28401
    * - t3 (publié 19,5 °C)
      - Capteur air humide
      - 19.63 °C
@@ -65,7 +66,7 @@ Validation : ch. 1, Example 4 p. 1.14
      - **+0,67 %**
      - ± 0,3000
 
-**Conclusion.** Relevé du 2026-12-08 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

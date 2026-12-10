@@ -8,10 +8,11 @@ Compresseur a piston ouvert (Winandy 2002 R12)
 .. figure:: ../../images/scene_compresseur_a_piston_ouvert_winandy_2002_r12.svg
    :alt: Scène Compresseur a piston ouvert (Winandy 2002 R12)
    :align: center
-   :width: 100%
+   :width: 358px
 
-   Export SVG de la scène livrée, par le chemin de l'action « Exporter la scène en
-   SVG… » de l'IHM.
+   Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
+   scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
+   notes de texte de la scène sont masquées.
 
 **Ce qu'elle montre.** compresseur ouvert 680 cm3, R12, 495 et 366 tr/min
 
@@ -75,7 +76,7 @@ Validation : Table 1 p. 187 (essais mesurés B2 et A6)
 
 **Écart connu du modèle, déclaré.** Coefficients identifiés sur les 25 essais (pas publiés) : +0,7 % (B2) et +0,8 % (A6) ; sur les 25 essais 5,2 % rms (-11 à +7,4 %).
 
-**Conclusion.** Relevé du 2026-12-08 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-10 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------
