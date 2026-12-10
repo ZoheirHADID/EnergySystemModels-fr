@@ -14,13 +14,13 @@ Volume de batiment - CTA et echangeur EC
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** Un bâtiment en mode « année horaire », un nœud qui fabrique une année de températures extérieures et une arrivée d'air. **Scène incomplète**, voir ci-dessous.
 
 **Nœuds employés** (3 nœuds, 2 liaisons) : Volume de bâtiment, Température extérieure, Air Supply.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Volume de batiment - CTA et echangeur EC**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** **La scène livrée ne calcule aucun besoin de chauffage** : le fil entre les deux nœuds ne transporte rien, et le bâtiment affiche « relier le signal t_horaire_C… » dans son état. Le statut **convergé** dit seulement que rien ne bouge. Pour la faire calculer, faites un clic droit sur ce fil, puis **Configurer la liaison de signal…**. Choisissez le sens *Température extérieure → Volume de bâtiment*, émettez ``t_horaire_C``, recevez dans ``t_ext_horaire_C``, puis relancez **Simuler** : les 8 760 heures sont calculées. Malgré son nom, la scène ne contient ni CTA ni échangeur. Pour un bâtiment avec sa CTA, ouvrez plutôt :doc:`batiment_cta_double_flux_et_radiateurs`.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

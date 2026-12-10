@@ -14,13 +14,13 @@ Coudes 90 - influence du rayon R-D sur le debit
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** 20 m³/h d'eau à 25 °C se partagent entre deux branches DN 40 de seize coudes à 90°. Le rayon de courbure vaut 1,5 diamètre dans la branche A et 1 diamètre dans la branche B. Tout le reste est identique.
 
 **Nœuds employés** (41 nœuds, 40 liaisons) : Coude courbe ×32, Capteur ×5, Sortie ×2, Source, Distributeur / Collecteur.
 
 **Ouvrir.** Menu **File > Exemples > 3 - Hydraulique > Loi des noeuds > Coudes 90 - influence du rayon R-D sur le debit**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** La branche aux coudes larges prend **10,36 m³/h**, l'autre 9,64 : 7,4 % de plus, pour la même perte de charge de 112 mbar. L'effet est net parce que la branche ne contient que des coudes ; avec des tuyaux droits entre eux, il serait dilué. Les coefficients viennent d'Idel'chik, diagramme 6.1 (:doc:`../../004-hydraulic/coudes_tes_singularites`).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

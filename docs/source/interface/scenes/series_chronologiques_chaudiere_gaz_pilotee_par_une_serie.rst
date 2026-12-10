@@ -14,13 +14,13 @@ Series chronologiques - chaudiere gaz pilotee par une serie
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** Une chaudière gaz de 1 MW chauffe l'eau d'un réseau de 60 à 80 °C. Un fichier donne le débit et la température de retour sur deux jours, au pas horaire. Ce profil est synthétique : nuit à 10 % de charge, pointe à 7 h, plateau l'après-midi.
 
 **Nœuds employés** (4 nœuds, 4 liaisons) : Séries chronologiques, Source, Chaudière GN, Sortie.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Series chronologiques - chaudiere gaz pilotee par une serie**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** **Simuler** ne calcule que la première heure : 100 kW utiles, rendement de 83,2 % sur PCI. Double-cliquez sur le nœud *Séries chronologiques*, puis **Simuler la scène sur toute la série**. Le menu « Simulation temporelle… » ne convient pas : il ne traite que les réseaux hydrauliques et répond « type de composant non traduit ». Déroulé du 10/12/2026 sur les 48 heures : la puissance va de 100 à 829 kW et le rendement de 83,2 à 91,3 %. Les pertes par rayonnement restent à 11,3 kW quelle que soit la charge : elles pèsent 11 % de la puissance utile la nuit et 1,4 % à la pointe. Sur les deux jours, le rendement est de 89,1 %. **Piège.** Les arrêts et redémarrages du brûleur ne sont pas comptés : à faible charge, une chaudière réelle peut faire moins bien.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

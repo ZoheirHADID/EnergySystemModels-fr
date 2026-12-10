@@ -14,13 +14,13 @@ Batiment - CTA double flux et radiateurs
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** Un bureau de 300 m³ en hiver, par -5 °C : 120 m² de mur en brique, 15 m² de fenêtres, une dalle de 80 m². Une CTA double flux (efficacité 70 %, batterie chaude) souffle 150 m³/h à 18 °C, et des radiateurs à eau chaude couvrent le besoin que le bâtiment leur transmet par signal.
 
 **Nœuds employés** (7 nœuds, 8 liaisons) : Air Supply ×2, Afficheur multi-signaux ×2, CTA récupération air, Volume de bâtiment, Émetteur de chauffage (terminal).
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Batiment - CTA double flux et radiateurs**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** Il faut **6,89 kW** de chauffage pour tenir 20 °C : 6,15 kW partent par le mur et le sol, 1,12 kW par les fenêtres et 0,11 kW par l'air, soufflé à 18 °C ; les apports en rendent 0,50. Les radiateurs couvrent ce besoin à 88 % de leur capacité (7,84 kW avec de l'eau à 70/60 °C). **Piège.** L'air repris est saisi à 20 °C, il ne suit pas la température de la zone : si vous changez la consigne, changez aussi ce nœud.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

@@ -724,6 +724,84 @@ def obs_pv_batterie(m):
             "limite l'autoconsommation.")
 
 
+def obs_batiment_cta(m):
+    b, r = "Batiment RC 300 m3", "Radiateurs eau chaude"
+    return (f"Il faut **{fr(m.v(b, 'Besoin de chauffage (kW)'), 2)} kW** de chauffage pour tenir 20 °C : "
+            f"{fr(m.v(b, 'Pertes paroi massive + sol (kW)'), 2)} kW partent par le mur et le sol, "
+            f"{fr(m.v(b, 'Pertes par l\'enveloppe (kW)'), 2)} kW par les fenêtres et "
+            f"{fr(m.v(b, 'Pertes par renouvellement (kW)'), 2)} kW par l'air, soufflé à 18 °C ; les apports "
+            "en rendent 0,50. Les radiateurs couvrent ce besoin à "
+            f"{fr(m.v(r, 'Taux de charge (%)'), 0)} % de leur capacité "
+            f"({fr(m.v(r, 'Capacité du terminal (W)') / 1000, 2)} kW avec de l'eau à 70/60 °C). "
+            "**Piège.** L'air repris est saisi à 20 °C, il ne suit pas la température de la zone : "
+            "si vous changez la consigne, changez aussi ce nœud.")
+
+
+def obs_coudes_rayon(m):
+    a, b = m.v("Débit branche A", "Débit réel (m³/h)"), m.v("Débit branche B", "Débit réel (m³/h)")
+    return (f"La branche aux coudes larges prend **{fr(a, 2)} m³/h**, l'autre {fr(b, 2)} : {fr(100 * (a / b - 1))} % "
+            "de plus, pour la même perte de charge de "
+            f"{fr((m.v('Pression d\'alimentation', 'Pression (bar)') - 1.01325) * 1000, 0)} mbar. "
+            "L'effet est net parce que la branche ne contient que des coudes ; avec des tuyaux droits entre "
+            "eux, il serait dilué. Les coefficients viennent d'Idel'chik, diagramme 6.1 "
+            "(:doc:`../004-hydraulic/coudes_tes_singularites`).")
+
+
+def obs_groupe_raccorde(m):
+    g = "Groupe froid raccorde"
+    return (f"Le groupe produit **{fr(m.v(g, 'Froid produit (kW)'))} kW** de froid pour "
+            f"{fr(m.v(g, 'Puissance compresseur (kW)'))} kW au compresseur (EER {fr(m.v(g, 'EER (-)'), 2)}) et rejette "
+            f"{fr(m.v(g, 'Chaleur rejetée (kW)'))} kW, la somme des deux. L'eau de condenseur sort à "
+            f"{fr(m.v(g, 'T sortie fluide chaud (°C)'))} °C. Les températures du cycle suivent : évaporation à "
+            f"{fr(m.v(g, 'T évaporation (°C)'))} °C (départ moins 3 K), condensation à "
+            f"{fr(m.v(g, 'T condensation (°C)'))} °C (sortie plus 4 K). **À essayer.** Passez le débit d'eau de "
+            "condenseur de 8 à 5 kg/s : elle sort à 36,1 °C et l'EER tombe à 4,88. "
+            "**Piège.** La puissance est celle qu'il faut pour tenir 7 °C : la scène ne connaît pas la taille "
+            "de votre machine.")
+
+
+def obs_reseau_vapeur(m):
+    c, n = "Ligne principale calorifugee", "Antenne nue"
+    qc, qn = m.v(c, "Déperdition (kW)"), m.v(n, "Déperdition (kW)")
+    return (f"Les 30 m nus perdent **{fr(qn)} kW**, les 200 m calorifugés {fr(qc)} kW : par mètre, "
+            f"{fr(m.v(n, 'Déperdition linéique (W/m)'), 0)} W contre {fr(m.v(c, 'Déperdition linéique (W/m)'), 0)}, "
+            f"soit {fr(m.v(n, 'Déperdition linéique (W/m)') / m.v(c, 'Déperdition linéique (W/m)'), 0)} fois plus. "
+            f"Les purgeurs évacuent {fr(m.v(c, 'Condensat (kg/h)'))} et {fr(m.v(n, 'Condensat (kg/h)'))} kg/h de "
+            f"condensat. La surface nue est à {fr(m.v(n, 'T de surface (°C)'), 0)} °C : il y a risque de brûlure. "
+            "**À essayer.** Donnez 50 mm d'isolant à l'antenne : sa perte tombe à 1,6 kW.")
+
+
+def obs_chaudiere_serie(m):
+    c = "Chaudiere gaz 1 MW"
+    return (f"**Simuler** ne calcule que la première heure : {fr(m.v(c, 'Puissance utile calculée, bilan PCI (kW)'), 0)} kW "
+            f"utiles, rendement de {fr(m.v(c, 'Rendement sur PCI (%)'))} % sur PCI. " + DEROULER + " Déroulé du "
+            "10/12/2026 sur les 48 heures : la puissance va de 100 à 829 kW et le rendement de 83,2 à 91,3 %. "
+            "Les pertes par rayonnement restent à 11,3 kW quelle que soit la charge : elles pèsent 11 % de la "
+            "puissance utile la nuit et 1,4 % à la pointe. Sur les deux jours, le rendement est de 89,1 %. "
+            "**Piège.** Les arrêts et redémarrages du brûleur ne sont pas comptés : à faible charge, une "
+            "chaudière réelle peut faire moins bien.")
+
+
+def obs_volume_cta(m):
+    return ("**La scène livrée ne calcule aucun besoin de chauffage** : le fil entre les deux nœuds ne transporte "
+            "rien, et le bâtiment affiche « relier le signal t_horaire_C… » dans son état. Le statut **convergé** dit "
+            "seulement que rien ne bouge. Pour la faire calculer, faites un clic droit sur ce fil, puis "
+            "**Configurer la liaison de signal…**. Choisissez le sens *Température extérieure → Volume de bâtiment*, émettez "
+            "``t_horaire_C``, recevez dans ``t_ext_horaire_C``, puis relancez **Simuler** : les 8 760 heures "
+            "sont calculées. Malgré son nom, la scène ne contient ni CTA ni échangeur. Pour un bâtiment avec sa "
+            "CTA, ouvrez plutôt :doc:`batiment_cta_double_flux_et_radiateurs`.")
+
+
+def obs_synthetique(m):
+    p = next(n for n in m.noeuds if n["type"] == "Pompe")["resultats"]
+    ta = [_nombre(n["resultats"]["Perte de charge (Pa)"]) / 1e5 for n in m.noeuds if n["type"] == "Vanne TA"]
+    return (f"La pompe monte la pression de 7,32 à {fr(_nombre(p['P refoulement (bar)']), 2)} bar, pour "
+            f"{fr(_nombre(p['Débit de fonctionnement (m³/h)'].split()[0]), 2)} m³/h. Les {len(ta)} vannes TA consomment à "
+            f"elles seules {fr(sum(ta), 2)} bar : la pression se perd dans les réglages, pas dans les tuyaux. "
+            "**Piège.** La pompe affiche « hors courbe, extrapolé » : son débit sort de la courbe saisie. Sur "
+            "un projet, ce message impose de changer de pompe ou de compléter la courbe.")
+
+
 def obs_tuyau_calorifuge(m):
     t = "Tuyau calorifugé"
     return (f"Le tuyau perd **{fr(m.v(t, 'Déperdition (kW)'), 3)} kW** : sa surface est à "
@@ -920,6 +998,27 @@ SCENES: dict[str, tuple[str, callable]] = {
     '4 - Composants et utilites/Tuyau calorifuge et reseau thermique.json': (
         "Un tuyau d'eau chaude calorifugé dont la déperdition passe par un réseau thermique extérieur : convection naturelle et rayonnement en parallèle vers une ambiance à 20 °C.",
         obs_tuyau_calorifuge),
+    '4 - Composants et utilites/Batiment - CTA double flux et radiateurs.json': (
+        "Un bureau de 300 m³ en hiver, par -5 °C : 120 m² de mur en brique, 15 m² de fenêtres, une dalle de 80 m². Une CTA double flux (efficacité 70 %, batterie chaude) souffle 150 m³/h à 18 °C, et des radiateurs à eau chaude couvrent le besoin que le bâtiment leur transmet par signal.",
+        obs_batiment_cta),
+    '3 - Hydraulique/Loi des noeuds/Coudes 90 - influence du rayon R-D sur le debit.json': (
+        "20 m³/h d'eau à 25 °C se partagent entre deux branches DN 40 de seize coudes à 90°. Le rayon de courbure vaut 1,5 diamètre dans la branche A et 1 diamètre dans la branche B. Tout le reste est identique.",
+        obs_coudes_rayon),
+    '2 - Froid et cryogenie/Groupe froid raccorde - eau glacee et condenseur a eau.json': (
+        "Un groupe froid au R134a raccordé à ses deux circuits d'eau : 5 kg/s d'eau glacée à refroidir de 12 à 7 °C, et 8 kg/s d'eau de condenseur qui arrive à 30 °C.",
+        obs_groupe_raccorde),
+    '4 - Composants et utilites/Reseau vapeur - ligne calorifugee et antenne nue.json': (
+        "1 800 kg/h de vapeur à 10 bar absolus et 185 °C parcourent 200 m de ligne DN 80 calorifugée (50 mm), puis 30 m d'antenne DN 80 sans isolant, dans une ambiance à 10 °C. Chaque ligne a son purgeur.",
+        obs_reseau_vapeur),
+    '4 - Composants et utilites/Series chronologiques - chaudiere gaz pilotee par une serie.json': (
+        "Une chaudière gaz de 1 MW chauffe l'eau d'un réseau de 60 à 80 °C. Un fichier donne le débit et la température de retour sur deux jours, au pas horaire. Ce profil est synthétique : nuit à 10 % de charge, pointe à 7 h, plateau l'après-midi.",
+        obs_chaudiere_serie),
+    '4 - Composants et utilites/Volume de batiment - CTA et echangeur EC.json': (
+        "Un bâtiment en mode « année horaire », un nœud qui fabrique une année de températures extérieures et une arrivée d'air. **Scène incomplète**, voir ci-dessous.",
+        obs_volume_cta),
+    '3 - Hydraulique/Reseau synthetique - 164 noeuds.json': (
+        "Un réseau d'eau de 164 nœuds : une pompe, 65 tuyaux, 60 coudes, 9 vannes TA et un té. Il montre que le solveur traite un grand réseau ; ce n'est pas une installation réelle.",
+        obs_synthetique),
 }
 
 

@@ -1684,3 +1684,10 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Attendu.** `Drain.F = purge_flow`.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-purge-ballon-2026-12-10.md`.
 - **Statut.** ouvert. Après correction : retirer `PURGE` du générateur et refaire les deux pages (`python tools/scenes_exemple.py "Air comprime - compresseur"`).
+
+## 2026-12-10 — Scène livrée « Volume de batiment - CTA et echangeur EC » : ne calcule rien, dite convergée
+
+- **Page.** `interface/scenes/volume_de_batiment_cta_et_echangeur_ec`.
+- **Constat.** La scène n'a plus que 3 nœuds sur 11 (remplacée par `33e40c78`, commit sur les références de chaudières). Le fil de signal n'a pas de voie affectée : aucun besoin calculé, statut `converged`.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-scene-volume-batiment-2026-12-10.md`.
+- **Statut.** ouvert. La page dit comment affecter la voie. Après correction : reprendre `obs_volume_cta` dans `tools/scenes_exemple.py`.

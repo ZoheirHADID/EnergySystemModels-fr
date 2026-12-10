@@ -3159,3 +3159,11 @@ expliqués dans la page.
 - **Validation.** Arrêté du 29/12/2014 consolidé (aida.ineris.fr), articles 3-5-2, 3-6 et 3-9 lus mot à mot : 36 coefficients identiques sur 36. AGRI-TH-108 : 24 montants de plus, aucun écart.
 - **En attente.** `industrie`, `residentiel` et `tertiaire` montrent des fractions acceptées à tort ; la bibliothèque est en train de les refuser (non committé).
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Ces trois pages dès le commit de la bibliothèque ; sinon les sept scènes sans description.
+
+## 2026-12-10 (midi, 149) — Les sept dernières scènes sans description
+
+- **Unité.** Pages de `interface/scenes/`.
+- **Fait.** Sept scènes décrites : bâtiment avec CTA et radiateurs, coudes à 90°, groupe froid raccordé, réseau vapeur, chaudière pilotée par une série, volume de bâtiment, réseau de 164 nœuds. Plus aucune page « reste à rédiger ».
+- **Mesuré.** Valeurs relues sur chaque scène simulée ; série de la chaudière déroulée sur 48 h ; variantes du groupe froid et de l'antenne vapeur exécutées.
+- **Défaut.** La scène « Volume de batiment - CTA et echangeur EC » ne calcule rien et s'affiche convergée : `BUGS_LIB.md`, demande à la bibliothèque.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Pages `industrie`, `residentiel` et `tertiaire` (011-cee) dès le commit de la bibliothèque ; sinon recadrer F3.

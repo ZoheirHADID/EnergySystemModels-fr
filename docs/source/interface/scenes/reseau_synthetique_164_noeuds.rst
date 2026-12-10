@@ -14,13 +14,13 @@ Reseau synthetique - 164 noeuds
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** Un réseau d'eau de 164 nœuds : une pompe, 65 tuyaux, 60 coudes, 9 vannes TA et un té. Il montre que le solveur traite un grand réseau ; ce n'est pas une installation réelle.
 
 **Nœuds employés** (164 nœuds, 163 liaisons) : Tuyau droit ×65, Coude courbe ×60, Capteur ×18, Vanne TA ×9, Retrecissement ×4, Elargissement ×4, Source, Sortie, Té divergent, Pompe.
 
 **Ouvrir.** Menu **File > Exemples > 3 - Hydraulique > Reseau synthetique - 164 noeuds**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** La pompe monte la pression de 7,32 à 11,66 bar, pour 1,61 m³/h. Les 9 vannes TA consomment à elles seules 8,39 bar : la pression se perd dans les réglages, pas dans les tuyaux. **Piège.** La pompe affiche « hors courbe, extrapolé » : son débit sort de la courbe saisie. Sur un projet, ce message impose de changer de pompe ou de compléter la courbe.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
