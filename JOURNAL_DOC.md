@@ -3601,3 +3601,11 @@ expliqués dans la page.
 - **Mesuré.** Scène « Pompe et vanne d'équilibrage » : deux conditions (1,01325 et 3,6 bar) passées à 99 → résultats identiques ; cible inconnue → `invalid_model`. Défaut → BUGS_LIB, demande `sprint/demande-loop-doc-fr-boundary-conditions-2026-12-10.md`.
 - **Banc.** Page au cran 5 (6 blocs), 302 pages, aucun recul. Cliquet 0 nom faux. **Build.** 0 warning.
 - **Suivant.** `execution.*`, `compiler.CompiledSystem` ; reprises VB78, VB79.
+
+## 2026-12-10 (soir, 205) — État par classe régénéré
+
+- **Unité.** Document des sources et de l'état de la doc FR par classe (lib, `sprint/`).
+- **Fait.** `tools/etat_doc_par_classe.py` relancé après les itérations 197 à 204.
+- **Mesuré.** ✅ 274 → 278 complètes ; 🟡 51 → 86 partielles (noyaux nommés dans `noyau_calcul`, sans illustration ni encadré Validation) ; ❌ 106 → 67 absentes ; 54 sans objet. Les absentes restantes sont surtout le cœur `energysystemmodels.*` (planning, execution, runtime, solver) : un exemple exécuté demande un import de sous-module, refusé par la garde `API_FICTIVE` du banc (décision de Zoheir attendue).
+- **Banc.** Inchangé (aucune page modifiée), 302 pages. **Build.** non relancé (aucune source du guide modifiée).
+- **Suivant.** Selon la décision sur la garde : documenter le solveur séquentiel (`KernelSequentialSolver`, `CancellationToken`, `ExecutionProgress`) ; sinon classes absentes hors cœur.
