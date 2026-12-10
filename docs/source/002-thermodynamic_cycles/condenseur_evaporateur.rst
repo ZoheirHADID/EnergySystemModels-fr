@@ -736,9 +736,9 @@ Rôle
 
 Le package ``Frost`` modélise le **givrage d'un échangeur tube-ailettes** en
 fonctionnement à basse température (évaporateurs / batteries froides sous 0 °C).
-Il reproduit fidèlement le modèle de thèse Hadid (2012,
-``pastel.hal.science/tel-01674498v1``, chapitre 2 §6), avec des corrélations
-validées expérimentalement (60 essais maquettes M01–M04). Le composant intégré
+Il reprend les corrélations de la thèse Hadid (2012,
+``pastel.hal.science/tel-01674498v1``, chapitre 2 §6), recalées sur 60 essais
+(maquettes M01–M04). Le composant intégré
 principal est ``FrostedFinnedTubeHEX`` ; les autres modules sont ses briques ou
 des variantes autonomes portées depuis un modèle Modelica.
 
@@ -776,6 +776,12 @@ Modules du package
 
 FrostedFinnedTubeHEX
 ~~~~~~~~~~~~~~~~~~~~~
+
+.. warning::
+
+   **Ne dimensionnez rien avec cette classe pour l'instant.** Le frigoporteur n'agit qu'au premier pas de calcul, et la
+   puissance dépend du pas de temps : :ref:`piege_echangeur_givrant`. Pour une paroi de température connue, prenez
+   ``CroissanceDuGivre`` (:doc:`givrage`).
 
 **Connecteurs.** Contrairement au condenseur / évaporateur, ce module
 **n'utilise pas de** ``FluidPort`` (le ``FluidPort`` ne porte pas l'humidité).
@@ -867,7 +873,7 @@ Paramètres principaux (``__init__``)
      - Température d'air amont
      - K (286.0)
    * - ``P_air``
-     - Pression air
+     - Pression air : **sans effet**, le calcul reste au niveau de la mer
      - Pa (101325)
    * - ``HR_in``
      - Humidité relative amont
@@ -879,7 +885,8 @@ Paramètres principaux (``__init__``)
      - Corrélation air givrée (eq 2.91) vs sèche (eq 2.83)
      - bool (True)
    * - ``fluid_ref``
-     - Fluide côté réfrigérant / frigoporteur (``'water'``, ``'R134a'``…)
+     - Fluide côté réfrigérant / frigoporteur. Nom inconnu, ou eau sous 0 °C : remplacé **sans message** par une saumure
+       aux propriétés fixes
      - str ('water')
    * - ``T_in_ref``
      - Température réfrigérant amont
@@ -897,7 +904,7 @@ Paramètres principaux (``__init__``)
      - Pas de temps d'intégration
      - s (60.0)
    * - ``n_substeps_frost``
-     - Sous-pas du solveur givre
+     - **Sans effet** : le code ne le lit pas
      - – (30)
    * - ``delta_f``
      - Épaisseur initiale de givre (état dynamique)
@@ -994,12 +1001,62 @@ Sortie réelle :
    batterie) ; il ne décrit pas le brouillard qui se formerait. L'écart est
    signalé : ``hx.sursature_out`` vaut ``True`` et ``calculate()`` émet un
    ``RuntimeWarning``. Ne reprenez pas ``Tair_out_degC`` ni ``HR_out`` dans un
-   dimensionnement ; les autres grandeurs (givre, flux, perte de charge) ne sont
-   pas concernées.
+   dimensionnement. Les autres grandeurs ne sont pas sûres non plus : voir ci-dessous.
 
    Jusqu'au 28/09/2026, la température de sortie retranchait ``Q_total_W``,
    chaleur latente comprise : l'air sortait à −2,49 °C et ``HR_out`` valait
    1,89. Avec la seule part sensible, il sort à +1,81 °C.
+
+.. _piege_echangeur_givrant:
+
+Piège : ni le frigoporteur ni le pas de temps ne sont bien traités
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    # à la suite : le même givrage de 30 min, un seul réglage changé à chaque fois
+    import warnings
+    warnings.simplefilter("ignore", RuntimeWarning)      # sursaturation de sortie, déjà signalée ci-dessus
+
+    def givrage(pas=60.0, T_ref_mi_parcours=None, **reglages):
+        hx = FrostedHEX()
+        hx.T_in_air, hx.HR_in, hx.m_a, hx.t = 286.0, 0.80, 0.22, pas
+        for nom, valeur in reglages.items():
+            setattr(hx, nom, valeur)
+        n = round(1800 / pas)
+        for i in range(n):
+            if T_ref_mi_parcours and i == n // 2:
+                hx.T_in_ref = T_ref_mi_parcours
+            hx.calculate()
+        return f"{hx.Q_total:5.0f} W   {1000 * hx.Frost:4.0f} g   surface {hx.T_s_givre - 273.15:6.1f} °C"
+
+    print("exemple ci-dessus                 :", givrage())
+    print("frigoporteur : 0,05 kg/s          :", givrage(m_ref=0.05))
+    print("frigoporteur : 5 kg/s             :", givrage(m_ref=5.0))
+    print("frigoporteur à +20 °C dès 15 min  :", givrage(T_ref_mi_parcours=293.15))
+    print("pas de 10 s                       :", givrage(pas=10.0))
+    print("pas de 1 s                        :", givrage(pas=1.0))
+
+Sortie réelle :
+
+.. code-block:: text
+
+    exemple ci-dessus                 :  3395 W    941 g   surface  -20.8 °C
+    frigoporteur : 0,05 kg/s          :  3395 W    941 g   surface  -20.8 °C
+    frigoporteur : 5 kg/s             :  3395 W    941 g   surface  -20.8 °C
+    frigoporteur à +20 °C dès 15 min  :  3395 W    941 g   surface  -20.8 °C
+    pas de 10 s                       :  2052 W    802 g   surface   -0.9 °C
+    pas de 1 s                        :  1523 W    432 g   surface    3.9 °C
+
+* **Le frigoporteur ne commande pas l'échange.** Son débit peut varier de 1 à 100 sans rien changer. Passé à +20 °C, plus
+  chaud que l'air, il laisse le givre pousser à l'identique. ``T_in_ref`` ne sert qu'à fixer l'état de départ.
+* **Le pas de temps change le résultat.** De 60 s à 1 s, la masse de givre est divisée par deux, et la surface finit à
+  +3,9 °C, où le givre fondrait.
+* **Pourquoi.** La température de paroi est déduite de la surface du givre, et non du frigoporteur : rien ne retient la
+  surface froide.
+
+**Que faire.** Imposez la température de paroi dans ``CroissanceDuGivre``. Entre un pas de 60 s et un pas de 1 s, sa masse
+de givre ne varie que de 2 % (paroi à −25 °C, 1 h). Ses limites sont mesurées dans :ref:`validation_givrage_sahin`.
 
 CroissanceDuGivre (modèle 1D autonome)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1039,6 +1096,6 @@ Le DataFrame ``df`` fournit ``Tp_degC``, ``Ts_degC``, ``A_T_m2``, ``delta_f_mm``
    boucle caloportrice et une pompe à chaleur*, thèse de doctorat, MINES
    ParisTech, 2012** (HAL tel-01674498), ch.2 §5.2.4 p.86-87 et Tableau 2.2.
 
-   **Conclusion.** Écarts publiés par la thèse (±8 à ±15 %) ; aucun essai n'est
-   rejoué sur cette page, le modèle n'est donc pas re-mesuré ici.
+   **Conclusion.** Écarts publiés par la thèse (±8 à ±15 %) pour son propre modèle ; aucun essai n'est
+   rejoué ici. Ils ne valent pas pour ``FrostedFinnedTubeHEX`` : voir :ref:`piege_echangeur_givrant`.
 

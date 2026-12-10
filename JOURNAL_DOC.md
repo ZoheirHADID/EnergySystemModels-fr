@@ -3239,3 +3239,11 @@ expliqués dans la page.
 - **Mesuré.** Récupérateur mal nommé : 84,7 kW au lieu de 22,0. `T_target` oublié : 0,4 °C et 144 % d'humidité.
 - **Défauts.** `BUGS_LIB.md`, demande à la bibliothèque.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Même recherche d'attributs jamais lus sur le chapitre 002.
+
+## 2026-12-10 (midi, 159) — Échangeur givrant déconseillé
+
+- **Unité.** Réglages cités dans les tableaux et jamais lus par le code, chapitres 001 à 012 ; un seul vrai cas hors CTA : `FrostedFinnedTubeHEX`.
+- **Fait.** `condenseur_evaporateur` : avertissement en tête, piège exécuté, tableau corrigé. La page disait le givre et les flux « non concernés » par les réserves : c'était faux, retiré. `givrage` : renvoi corrigé.
+- **Mesuré.** Débit de frigoporteur de 1 à 100 : même puissance. Pas de 60 s à 1 s : 941 à 432 g. `CroissanceDuGivre` : 10,69 à 10,94 g, stable.
+- **Défauts.** `BUGS_LIB.md`, demande à la bibliothèque.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Autres modèles dynamiques du guide : le résultat dépend-il du pas de temps ?

@@ -1730,3 +1730,12 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Constat 3.** Jamais lus : `CoolingCoil.Déshutype`, `CoolingCoil_Tc.Déshutype`, `CoolingCoil_Tc.w_target`, `Humidifier.RH_out_target`.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-reglages-sans-effet-cta-2026-12-10.md`.
 - **Statut.** ouvert. Après correction : reprendre les deux sections « Piège » et les tableaux.
+
+## 2026-12-10 — `Frost.FrostedFinnedTubeHEX` : frigoporteur sans effet, résultat dépendant du pas de temps
+
+- **Page.** `002-thermodynamic_cycles/condenseur_evaporateur`.
+- **Constat 1.** Paroi déduite de la surface du givre, pas du frigoporteur : `m_ref` de 0,05 à 5 kg/s ou frigoporteur à +20 °C à mi-parcours, même résultat (3 395 W, 941 g).
+- **Constat 2.** Givrage de 30 min : 941 g au pas de 60 s, 802 à 10 s, 432 à 1 s (surface à +3,9 °C).
+- **Constat 3.** `P_air` et `n_substeps_frost` jamais lus. `fluid_ref` inconnu, ou eau à −40 °C : saumure de repli sans message.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-echangeur-givrant-2026-12-10.md`.
+- **Statut.** ouvert. Après correction : rejouer la section, lever l'avertissement de tête et les deux mentions « déconseillé » de `givrage`.
