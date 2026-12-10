@@ -21,6 +21,7 @@ Cycles thermodynamiques
    chiller
    groupe_froid_charge_partielle
    condenseur_evaporateur
+   echangeur_tubes_segmentes
    givrage
    refrigeration
    refrigerant_transcritique

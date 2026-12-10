@@ -533,7 +533,8 @@ réelle.
 
 * ``Compressor.ReciprocatingCompressorWinandy`` — débit et puissance ;
 * ``HEX.SegmentedTubeCondenser`` / ``ThermodynamicCycles.HEX.SegmentedTubeEvaporator`` — l'UA est
-  **calculé** par les coefficients locaux sur la géométrie donnée ;
+  **calculé** par les coefficients locaux sur la géométrie donnée
+  (:doc:`echangeur_tubes_segmentes`) ;
 * ``Expansion_Valve`` — détente isenthalpique.
 
 Deux équations en enthalpie (continues dans le diphasique) : sortie évaporateur =

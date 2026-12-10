@@ -14,6 +14,8 @@ Cette page documente les modules d'échangeurs de la bibliothèque
   les imposer ;
 - :doc:`echangeur_double_tube` — **échangeur double tube** (``DoublePipe``) : même
   principe, pour un tube placé dans un autre ;
+- :doc:`echangeur_tubes_segmentes` — **condenseur et évaporateur à tubes**, calculés
+  cellule par cellule ;
 - :ref:`SolutionHEX <echangeurs-solutionhex>` — échangeur de solution (SHE)
   d'une machine à absorption ;
 - :ref:`Desuperheater <echangeurs-desuperheater>` — désurchauffeur (retour de

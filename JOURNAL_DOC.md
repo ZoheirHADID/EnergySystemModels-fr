@@ -2925,3 +2925,12 @@ expliqués dans la page.
 - **Contrôlé.** Bilan à la main à −5 °C : 2 346 W des deux côtés. BESTEST 600 et 900 rejoués par la saisie : 8 grandeurs sur 8 dans les fourchettes (fourchettes des tests de la bibliothèque, rapport non détenu).
 - **Défaut de la bibliothèque.** Aucun.
 - **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : `EnergyBill.Object`.
+
+## 2026-12-10 (nuit, 122) — Condenseur et évaporateur à tubes segmentés : nouvelle page (F7)
+
+- **Unité.** `002-thermodynamic_cycles/echangeur_tubes_segmentes.rst` (nouvelle, deux classes) ; liens dans `index`, `echangeurs`, `chiller`.
+- **Écarté.** `EnergyBill.Object` était déjà documenté ; liste F7 refaite avec l'outil F6.
+- **Contrôlé.** Cavallini 2006 fig. 11 p. 36 (figure relue, valeurs du test ; courbe de calcul des auteurs) : 1 % au plus sur 4 points. Évaporateur réintégré avec scipy : 4 284,1 W pour 4 284,2.
+- **Défaut de la bibliothèque.** Flux calculé avec l'ancien nombre de cellules quand le maillage est doublé (BUGS_LIB, demande déposée).
+- **Non contrôlé.** Aucun essai d'échangeur complet ; pertes de charge et assèchement absents du modèle.
+- **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : pompes de réseau (`ConstantPower`, `Piecewise`, `PowerCurve`).

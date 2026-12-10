@@ -1563,3 +1563,10 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Constat.** Capacité 1 000 kW, demande 1 300 kW : `q_froid_kW` = 1 300 et compresseur à 260 kW (200 au nominal), malgré l'avertissement et `plr` = 1.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-charge-partielle-2026-12-10.md`.
 - **Statut.** ouvert. Après correction : retirer l'avertissement de la page, rejouer les cas limites.
+
+## 2026-12-10 — Échangeurs segmentés : flux faux quand le maillage est doublé
+
+- **Page.** `002-thermodynamic_cycles/echangeur_tubes_segmentes`.
+- **Constat.** `SegmentedTubeEvaporator._h_interieur` calcule le flux avec `self.N`, même quand `N_used` est plus grand. Évaporateur de 6 m, 10 cellules au final : échange maximal 2 936 W/(m².K) depuis N = 5, 3 469 depuis N = 10.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-echangeurs-segmentes-2026-12-10.md`.
+- **Statut.** ouvert. Après correction : retirer le dernier piège, rejouer le contrôle.

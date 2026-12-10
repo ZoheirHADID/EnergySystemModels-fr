@@ -349,8 +349,12 @@ sans page**, traités un par tour dans cet ordre :
   par tour, fiche de lecture + nominal / variante / refus. Fait : `Fan.Object`,
   `SteamLine.Object` (2026-12-08), `DoublePipe` (2026-12-10, `002-thermodynamic_cycles/echangeur_double_tube`),
   `part_load.GroupeFroidChargePartielle` (2026-12-10, `002-thermodynamic_cycles/groupe_froid_charge_partielle`).
-  `avant_projet.Batiment` (2026-12-10, `003-batiment/avant_projet`). Suivantes :
-  `EnergyBill.Object`, `SegmentedTubeCondenser.Object`, `network.*PumpElement`.
+  `avant_projet.Batiment` (2026-12-10, `003-batiment/avant_projet`). `SegmentedTubeCondenser.Object` et
+  `SegmentedTubeEvaporator.Object` (2026-12-10, `002-thermodynamic_cycles/echangeur_tubes_segmentes`).
+  `EnergyBill.Object` : déjà documenté (`guide_audit_facture` 10.3.7). Suivantes :
+  `network.ConstantPowerPumpElement` / `PiecewisePumpElement` / `PowerCurvePumpElement`,
+  `network.ControlledValveElement` / `EmitterElement` / `PressureBreakerElement`,
+  `PlateVDI.PlateGeometry`, `TransientNetwork.ReseauTransitoire`, `CondensationCalandre.CondensationCalandreDesign`.
 - `en cours` **F8 — encadrés Validation au format commun** (demande de l'utilisateur,
   2026-12-08) : source → montage → table publié / modèle / écart → ce que disent les
   chiffres → conclusion (modèle : `002-thermodynamic_cycles/pompe.rst`). Une
