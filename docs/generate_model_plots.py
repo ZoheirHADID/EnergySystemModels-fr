@@ -420,6 +420,53 @@ def generate_solid_fuel_boiler_plot() -> None:
     plt.close("all")
 
 
+def generate_balancing_plot() -> None:
+    """Page 004-hydraulic/equilibrage_reseau : le réseau est celui du premier
+    bloc de la page, exécuté tel quel (une seule définition)."""
+    import re
+    import textwrap
+
+    from ThermodynamicCycles.Hydraulic.TAValveOptim import TAValveOptim
+
+    page = (ROOT / "source" / "004-hydraulic" / "equilibrage_reseau.rst").read_text(encoding="utf-8")
+    bloc = re.search(r"\.\. code-block:: python\n\n((?:   .*\n|\n)+)", page).group(1)
+    ns: dict = {}
+    exec(textwrap.dedent(bloc), ns)
+    reseau = ns["reseau"]
+
+    net, cibles, _, _ = reseau()
+    seules = TAValveOptim(net, cibles).optimize()
+    net2, cibles2, principale, _ = reseau(vanne_principale=True)
+    avec = TAValveOptim(net2, cibles2, partner=principale).optimize()
+    net3, cibles3, _, pompe = reseau()
+    variable = TAValveOptim(net3, cibles3, speed_pumps=[pompe], speed_range=(0.4, 1.0)).optimize()
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.8))
+    noms = list(seules["valves"])
+    for k, (cle, libelle, couleur) in enumerate((
+            ("current_flow", "vannes ouvertes", "#c9a26b"), ("flow", "vannes réglées", "#2a6f97"))):
+        y = [seules["valves"][n][cle] / net.rho * 3600 for n in noms]
+        g.bar([i + 0.36 * k - 0.18 for i in range(len(noms))], y, 0.34, label=libelle, color=couleur)
+    for i, n in enumerate(noms):
+        q = seules["valves"][n]["target"] / net.rho * 3600
+        g.plot([i - 0.4, i + 0.4], [q, q], color="black", lw=1.8, label="débit visé" if i == 0 else None)
+    g.set_xticks(range(len(noms)), noms)
+    g.set_ylabel("Débit (m³/h)")
+    g.set_ylim(0, 9.5)
+    g.legend(frameon=False, ncol=3, fontsize=8, loc="upper center")
+    watts = [r["energy"]["recommended"]["pump_shaft_W"] for r in (seules, avec, variable)]
+    barres = d.bar(["vannes\nseules", "vanne\nprincipale", "vitesse\nvariable"], watts, 0.55, color="#2a6f97")
+    d.bar_label(barres, fmt="%.0f W", padding=2)
+    d.set_ylim(0, 760)
+    d.set_ylabel("Puissance à l'arbre de la pompe (W)")
+    for ax in (g, d):
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "004_equilibrage_reseau.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -428,6 +475,7 @@ def main() -> None:
     generate_general_valve_plot()
     generate_fuel_oil_boiler_plot()
     generate_solid_fuel_boiler_plot()
+    generate_balancing_plot()
     print("generated real model plots")
 
 

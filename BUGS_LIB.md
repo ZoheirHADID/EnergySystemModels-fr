@@ -1649,3 +1649,10 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Constat.** Le TURPE impose P(i+1) ≥ P(i) (brochure Enedis au 01/08/2026, p. 10 et 15). 80 puis 60 kVA est accepté, part fixe trop basse, sans message.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-turpe-puissances-2026-12-10.md`.
 - **Statut.** ouvert, priorité moyenne. Après correction : reprendre le piège « Puissances croissantes ».
+
+## 2026-12-10 — `TAValveOptim` : vanne principale arrondie du mauvais côté
+
+- **Page.** `004-hydraulic/equilibrage_reseau`.
+- **Constat.** Les tours de la vanne principale sont arrondis au plus proche. Si l'arrondi la ferme, le circuit défavorisé passe sous sa perte minimale : message « pression insuffisante » et méthode `proportional` sur un réseau équilibré à 0,7 %.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-vanne-principale-2026-12-10.md`.
+- **Statut.** ouvert, faible priorité. Après correction : rejouer la variante et le piège « Pression insuffisante ».

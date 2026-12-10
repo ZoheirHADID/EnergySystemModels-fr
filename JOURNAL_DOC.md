@@ -3083,3 +3083,13 @@ expliqués dans la page.
 - **Défaut relevé.** Puissances souscrites décroissantes acceptées sans message : demande envoyée à la loop de la bibliothèque.
 - **Non contrôlé.** Grilles d'avant novembre 2024, taux de CTA.
 - **Banc.** Huit pages au cran 5. **Build.** 0 warning. **Suivant.** D1 (`gui_tools`, nœud `TAValveOptim` sans page).
+
+## 2026-12-10 (matin, 140) — Équilibrer un réseau entier : nouvelle page
+
+- **Unité.** `004-hydraulic/equilibrage_reseau.rst` (nœud `TAValveOptim`, dernier modèle de calcul de la palette sans page).
+- **Fait.** Trois circuits réglés, variante vanne principale / vitesse variable (21 % de moins à l'arbre), pompe insuffisante, cas refusés, usage dans l'interface. Renvois depuis `TA_valve`, `resolution_circuit` et l'index.
+- **Contrôle.** Petitjean, TA Hydronics Manual n° 2 (2000) : figures 3.5 p. 13 et 5.7 p. 25 retrouvées sans écart (neuf vannes de circuit, vanne principale, 25 % de pompage) ; STAD 32 p. 48 : 3,42 tours pour 3,45.
+- **Non contrôlé.** Recherche de vitesse, partage du manque de pression, cible en écart de température.
+- **Défaut relevé.** Arrondi de la vanne principale : demande écrite pour la loop de la bibliothèque.
+- **Source rangée.** Manuel de Petitjean, bibliothèque, dossier 300.11.
+- **Banc.** Cran 5, 6 blocs. **Build.** 0 warning. **Suivant.** D1 : pièges de l'interface dans `gui_tools`.

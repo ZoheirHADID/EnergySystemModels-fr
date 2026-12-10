@@ -204,6 +204,12 @@ sauf mention contraire. Avant d'assembler un réseau, lire
      - —
      - :doc:`resolution_circuit`
    * - Résoudre un réseau entier
+     - ``TAValveOptim``
+     - équilibrage : tours à donner à toutes les vannes TA d'un réseau, pression
+       en trop, vitesse de pompe — pas de ``calculate()``
+     - TAValveOptim (réglage des vannes TA)
+     - :doc:`equilibrage_reseau`
+   * - Résoudre un réseau entier
      - ``transient``
      - coups de bélier : régime transitoire d'un réseau de liquide — pas de
        ``Object()``
@@ -272,6 +278,7 @@ emploie, relevés dans le fichier de la scène.
 
    perte_pression_lineaire
    TA_valve
+   equilibrage_reseau
    valve_3_voies
    vanne_generique
    vanne_isolement

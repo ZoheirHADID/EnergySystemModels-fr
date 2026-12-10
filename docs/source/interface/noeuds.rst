@@ -867,7 +867,7 @@ Libellé de la palette : « Hydraulique (reseau eau) » — 33 nœud(s).
        *Réglages* : Tolérance sur le débit visé (%), Vitesse visée d'une vanne sans débit visé (m/s ; 0 = vanne ignorée), ΔT visé d'une vanne sans ΔT visé, en cible thermique (K ; 0 = vanne ignorée), Pas de réglage du volant (tours ; 0 = sans arrondi), Perte minimale d'une vanne de circuit (kPa), Calcul, Cible des vannes, Si un circuit manque de pression
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.Hydraulic.TAValveOptim``, ``energysystemmodels.adapters.legacy_pyqt``, ``energysystemmodels.adapters.nodal_network``
-     - —
+     - :doc:`../004-hydraulic/equilibrage_reseau`
 
 Séparation
 ----------
@@ -1484,7 +1484,7 @@ Libellé de la palette : « Machines tournantes » — 18 nœud(s).
 
        *Réglages* : pression de ref (bar), refoidissement cible (°C), K1, K2, K3, eta_lim, eta_max, t_max, … (17 au total)
      - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
-     - ``ThermodynamicCycles.saisie``, ``ThermodynamicCycles.Compressor.Compressor_m``
+     - ``ThermodynamicCycles.Compressor.Compressor_m``
      - :doc:`../002-thermodynamic_cycles/compressor`
    * - |ic_140| **Détendeur**
 
@@ -1511,7 +1511,7 @@ Libellé de la palette : « Machines tournantes » — 18 nœud(s).
 
        *Réglages* : Pression refoulement (bar), Puissance hydraulique (kW), Débits courbe (m³/h), HMT courbe (m), Rendements courbe (-), Fréquence de fonctionnement (Hz), Fréquence nominale, celle de la courbe (Hz), Fréquence minimale admise (Hz, 0 = non renseignée), … (24 au total)
      - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
-     - ``ThermodynamicCycles.saisie``, ``ThermodynamicCycles.Pump.Pump``, ``ThermodynamicCycles.Pump.pump_hydraulics``
+     - ``ThermodynamicCycles.Pump.Pump``, ``ThermodynamicCycles.Pump.pump_hydraulics``
      - :doc:`../002-thermodynamic_cycles/pompe`, :doc:`../004-hydraulic/index`
    * - |ic_290| **Compresseur volumétrique**
 

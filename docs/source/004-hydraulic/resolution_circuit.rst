@@ -136,6 +136,8 @@ Lecture :
 * **Le collecteur doit fournir 25,1 kPa au lieu de 13,1** : équilibrer ne
   supprime pas de perte, il impose à la pompe la pression du départ le plus
   défavorable. C'est cette hauteur qui sert à choisir la pompe.
+* **À partir de trois départs**, laissez :doc:`equilibrage_reseau` chercher les
+  réglages.
 
 Paramètres à personnaliser (solveur nodal)
 ------------------------------------------

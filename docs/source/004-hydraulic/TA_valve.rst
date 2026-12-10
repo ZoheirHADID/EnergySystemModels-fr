@@ -7,6 +7,9 @@ Les vannes d'équilibrage **TA** (Tour & Andersson / IMI Hydronic Engineering) p
 
 Cette classe Python calcule les pertes de charge à travers différents modèles de vannes TA en utilisant les **données Kv officielles** du fabricant IMI TA en fonction du nombre de tours d'ouverture.
 
+Pour régler **toutes** les vannes d'un réseau d'un coup, voir
+:doc:`equilibrage_reseau`.
+
 Utilisation
 -----------
 

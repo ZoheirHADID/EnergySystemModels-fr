@@ -256,7 +256,8 @@ réelle si le modèle en a une.
   l'extrait intégral de `nodes/heating_coil.py`, la base `CalcNode` au lieu de
   l'alias `ESMNode`, l'extrait à deux sorties attribué à `nodes/splitter.py`,
   l'opcode réel `OP_NODE_HEATING_COIL = 200`.
-  Reste : décrire la palette depuis le registre `CALC_NODES` lu à l'exécution, et
+  Palette décrite depuis `CALC_NODES` par `interface/noeuds` (185 nœuds, tous rattachés à une page sauf `AirOutput`).
+  Reste : renvoyer `gui_tools` vers cette page, et
   dire les pièges de l'IHM listés dans `$LIB/CLAUDE.md` (statut de convergence,
   recyclages à froid).
 - `à faire` **D2 — figures de scènes réelles, par export headless** — recette
@@ -385,8 +386,8 @@ sans page**, traités un par tour dans cet ordre :
   **Relevé du 2026-12-10, pages à exemples encore sans encadré** toutes faites le 2026-12-10 : `009-pv-solaire/index`,
   les sept exemples TURPE (`010-achat-energie/exemples/`), `grilles_turpe`. 006-pinch est verrouillé. `012-electrical` fait le
   2026-12-10 (Hofmann 2012 p. 119-120 ; Sumper & Baggini 2012 table 3.6 p. 36).
-  `004-hydraulic/grille_plaque` rejouée le 2026-12-10 (lib `b1505e25`, VB7). Nœud de l'interface
-  encore sans page : `TAValveOptim` (réglage des vannes TA), à traiter avec D1.
+  `004-hydraulic/grille_plaque` rejouée le 2026-12-10 (lib `b1505e25`, VB7). Nœud
+  `TAValveOptim` : page `004-hydraulic/equilibrage_reseau` créée le 2026-12-10 (Petitjean 2000, fig. 3.5 et 5.7).
 - `fait` **F9 — une page par scène** (demande de l'utilisateur, 2026-12-08) :
   `tools/scenes_exemple.py` écrit `interface/scenes.rst` (index par famille, état de
   validation de chaque scène) et `interface/scenes/<scène>.rst` (117 pages). Chaque
