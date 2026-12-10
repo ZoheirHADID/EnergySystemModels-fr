@@ -378,6 +378,16 @@ Paramètres
    * - ``Chaleur``
      - ``None``
      - puissance thermique reçue (W) ; ``None`` vaut 0
+   * - ``UA_paroi`` + ``T_amb``
+     - ``None``
+     - échange avec le local : conductance de la paroi (W/K) et température ambiante (K). ``None`` : paroi isolée
+   * - ``Drain.F``
+     - ``None``
+     - purge en bas du ballon (kg/s). Écrit : capacité de la purge. Lu après ``calculate()`` : débit évacué
+   * - ``humid_air`` + ``RH0``
+     - ``False``
+     - contenu en air humide, avec condensat ; ``RH0`` : humidité relative initiale, de 0 à 1
+       (:ref:`reservoir_air_comprime`)
 
 Sorties : ``M`` (kg), ``U`` (J), ``P`` (Pa), ``T`` (K), ``x`` (titre, ``None``
 si monophasique), ``rho``, ``u``, ``niveau`` (fraction de volume liquide),
@@ -432,6 +442,134 @@ Sortie réelle :
    P   = 8.295 bar
    dP/dt = -2683.9 Pa/s
 
+Quel pas de temps choisir
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    # à la suite : même soutirage pendant 10 min, quatre pas de temps
+    for pas in (600, 60, 10, 1):
+        b = FlashTankDynamique.Object()
+        b.V, b.fluid, b.dt, b.P0, b.x0 = 2.0, "Water", pas, 10e5, 0.0
+        b.calculate()
+        b.Outlet.F = 0.5
+        for _ in range(600 // pas):
+            b.calculate()
+        print(f"pas {pas:3d} s : {b.P / 1e5:.3f} bar   résidu {b.bilan_energie_W / 1000:6.1f} kW")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    pas 600 s : 0.552 bar   résidu  -63.9 kW
+    pas  60 s : 0.603 bar   résidu   -8.9 kW
+    pas  10 s : 0.609 bar   résidu   -1.5 kW
+    pas   1 s : 0.610 bar   résidu   -0.2 kW
+
+Divisez le pas par 10 : si la pression ne bouge plus à la précision voulue, il est assez court. Ici, 60 s donnent la
+pression à 1 % près. Un seul pas de 600 s se trompe de 9 %.
+
+.. _reservoir_air_comprime:
+
+Réservoir d'air comprimé : condensat et purge
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Avec ``humid_air = True``, le ballon contient de l'air humide. L'eau se condense quand l'air refroidit, et la purge
+l'évacue.
+
+.. code-block:: python
+
+    # réservoir d'air comprimé : 1 m³ à 8 bar absolus, air saturé à 40 °C, local à 20 °C
+    reservoir = FlashTankDynamique.Object()
+    reservoir.humid_air = True
+    reservoir.V, reservoir.dt = 1.0, 300.0                           # m³, s
+    reservoir.P0, reservoir.T0, reservoir.RH0 = 8e5, 313.15, 1.0     # Pa, K, fraction de 0 à 1
+    reservoir.UA_paroi, reservoir.T_amb = 20.0, 293.15               # W/K, K
+
+    for minute in range(5, 61, 5):
+        reservoir.calculate()
+        if minute in (5, 15, 30, 60):
+            print(f"{minute:2d} min : {reservoir.T - 273.15:4.1f} °C   {reservoir.P / 1e5:.2f} bar   "
+                  f"condensat {1000 * reservoir.M_liquide:4.1f} g")
+
+    reservoir.Drain.F = 0.01                                         # purge ouverte : capacité de 10 g/s
+    reservoir.calculate()
+    print(f"purge  : {1000 * reservoir.Drain.F * reservoir.dt:.1f} g évacués, "
+          f"{1000 * reservoir.M_liquide:.1f} g restants")
+
+Sortie réelle :
+
+.. code-block:: text
+
+     5 min : 33.1 °C   7.80 bar   condensat 15.3 g
+    15 min : 25.2 °C   7.58 bar   condensat 28.0 g
+    30 min : 21.1 °C   7.47 bar   condensat 32.7 g
+    60 min : 20.1 °C   7.44 bar   condensat 33.9 g
+    purge  : 33.9 g évacués, 0.0 g restants
+
+* **La pression baisse sans aucun soutirage** : 0,56 bar perdu, car l'air refroidit et sa vapeur se condense.
+* **La purge ne retire que le condensat présent**, même si sa capacité est plus grande.
+* **Comptez environ 1 s de calcul par pas.**
+
+Contrôle : appel d'air intermittent (Atlas Copco)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    from CoolProp.CoolProp import PropsSI
+    from ThermodynamicCycles.FluidPort import humid_air as HA
+
+    rho_libre = PropsSI("D", "T", 303.15, "P", 1e5, HA.humid_air_fluid(0.0))   # air libre, 1 bar et 30 °C
+    for cas, UA in (("paroi très conductrice", 1e6), ("paroi isolée", None)):
+        r = FlashTankDynamique.Object()
+        r.humid_air = True
+        r.V, r.dt = 0.200 * 40 / 0.92, 10.0                          # 8,70 m³ : formule du manuel
+        r.P0, r.T0, r.RH0 = 7.42e5, 303.15, 0.0                      # 6,42 bar relatifs, air sec
+        r.UA_paroi, r.T_amb = UA, 303.15
+        r.calculate()
+        depart = r.P
+        r.Outlet.F = 0.200 * rho_libre                               # 200 l/s d'air libre pendant 40 s
+        for _ in range(4):
+            r.calculate()
+        print(f"{cas:22} : chute {(depart - r.P) / 1e5:.3f} bar   air à {r.T - 273.15:.1f} °C")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    paroi très conductrice : chute 0.918 bar   air à 30.0 °C
+    paroi isolée           : chute 1.269 bar   air à 13.8 °C
+
+.. admonition:: Validation : Atlas Copco 2015, § 5.6 p. 120
+   :class: validation
+
+   **Source** : Atlas Copco, *Compressed Air Manual*, 8ᵉ éd., 2015, § 5.6 p. 120 : 200 l/s d'air libre pendant 40 s, de
+   6,42 à 5,5 bar relatifs. Le manuel calcule V = q·t / (p₁ − p₂) ≈ 8 700 l. **Montage** : code ci-dessus, avec ce volume.
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 46 18 18 18
+
+      * - Chute de pression en 40 s (bar)
+        - Publié
+        - Modèle
+        - Écart
+      * - Paroi très conductrice (air à 30 °C)
+        - 0,92
+        - 0,918
+        - −0,2 %
+      * - Paroi isolée
+        - non traité
+        - 1,269
+        - —
+
+   **Ce que disent les chiffres.** La formule suppose que l'air garde sa température. En 40 s, un réservoir réel échange
+   peu : l'air se refroidit et la pression chute davantage, jusqu'à 38 % de plus si la paroi n'échange rien. Pour tenir
+   5,5 bar, prévoyez une marge sur le volume de la formule.
+
+   **Conclusion.** Vidange contrôlée contre une formule, pas contre une mesure. Le condensat n'est pas contrôlé ici : le test
+   de la bibliothèque le compare à CoolProp (``HAPropsSI``), à 3 % près.
+
 Validation (Moran 2003, § 4.3)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -448,11 +586,6 @@ registre des références du dépôt :
 
 Ces deux cas sont couverts par
 ``test/ThermodynamicCycles/FlashTank/test_flash_tank_dynamique.py``.
-
-.. note::
-   Le mode **air humide** (condensat par ``HAPropsSI`` à la pression du ballon)
-   n'est pas encore traité par cette classe : il relève du chantier « air
-   comprimé » du suivi de sprint.
 
 
 .. _flash_multiconstituants:

@@ -3255,3 +3255,10 @@ expliqués dans la page.
 - **Mesuré.** Purge : 0 kg/h au premier pas au lieu de 3 600. Volume : aucun besoin affiché au lieu de 0,625 kW ; scène livrée inchangée à 0,850 kW. Grilles : notes seules modifiées, aucun coefficient.
 - **En file côté bibliothèque.** VB57 échangeur givrant, VB58 pression d'air neuf, VB59 réglages de CTA.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Dépendance au pas de temps des modèles dynamiques (ballons, bâtiment, chambre froide).
+
+## 2026-12-10 (midi, 161) — Modèles dynamiques : pas de temps, réservoir d'air comprimé
+
+- **Unité.** `FlashTankDynamique`, `StratifiedStorageTank` et `BuildingRC.Object` rejoués à plusieurs pas. `MixedStorage` : intégration exacte, lue dans le code. Chambre froide, bâche et PID : déjà traités dans leurs pages.
+- **Mesuré.** Tous convergent quand le pas diminue ; l'échangeur givrant reste un cas isolé. Réservoir de vapeur, 10 min : 0,552 bar en un pas, 0,603 au pas de 60 s, 0,610 au pas de 1 s.
+- **Fait.** `melangeur_flash_stockage` : choix du pas, mode air humide avec condensat et purge, contrôle Atlas Copco 2015 § 5.6 (0,918 bar contre 0,92). La page niait ce mode : note retirée.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Autres options de la bibliothèque absentes du guide, ou dites « non traitées » à tort.
