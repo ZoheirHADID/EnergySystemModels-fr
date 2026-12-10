@@ -3427,3 +3427,11 @@ expliqués dans la page.
 - **Source.** Réactif et ordre des puissances : CRE 2025-78, p. 127, 150 et 165. Prix de fourniture inventés : pas de validation du total.
 - **Défauts.** Saisies ignorées sans message, CER non calculée, puissances décroissantes acceptées : BUGS_LIB et demande à la bibliothèque.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Options gaz et Sonalgaz d'`EnergyBill` ; `HybridHeatDispatch` ; reprises après VB66 et VB60.
+
+## 2026-12-10 (après-midi, 183) — Appoint électrique : prix du gaz lu sur la facture
+
+- **Unité.** `Facture.HybridHeatDispatch` (`gas_bill`, `subscription_options` absents du guide, `connection_cost_EUR` sans exemple) ; page `appoint_electrique_spot`.
+- **Fait.** Gain selon le prix de la molécule sur les prix spot réels de 2025, temps de retour du raccordement, trois erreurs à éviter.
+- **Contrôle.** Pas de nouvelle source : l'optimum de la page est déjà contrôlé par un programme linéaire. Contrat de gaz et devis supposés.
+- **Défauts.** Facture modifiée non relue, message trompeur : BUGS_LIB et demande à la bibliothèque.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Options gaz et Sonalgaz d'`EnergyBill` ; reprises après VB66 et VB60.

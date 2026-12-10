@@ -1824,3 +1824,11 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Traitement dans le guide.** `guide_audit_facture`, section `facture_hta_complete`.
 - **Demande.** `sprint/demande-loop-doc-fr-facture-turpe-saisies-ignorees-2026-12-10.md`.
 - **Statut.** ouvert.
+
+## `Facture.HybridHeatDispatch` — facture de gaz modifiée non relue (2026-12-10)
+
+- **Constat 1.** `gas_bill` déjà calculée, puis `gas_price_EUR_kWh` changé : `calculate()` garde l'ancien coût marginal, sans message (40 376 EUR/an au lieu de 1 778 dans l'exemple du guide).
+- **Constat 2.** `turpe_variable` donnée sans `domaine_tension` : le contrôle l'accepte, puis la part puissance échoue sur « Aucune grille TURPE None ».
+- **Traitement dans le guide.** `appoint_electrique_spot`, section `appoint_prix_gaz`.
+- **Demande.** `sprint/demande-loop-doc-fr-dispatch-facture-gaz-2026-12-10.md`.
+- **Statut.** ouvert.

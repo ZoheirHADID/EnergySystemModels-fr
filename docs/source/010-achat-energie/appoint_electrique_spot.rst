@@ -154,6 +154,12 @@ Paramètres à personnaliser
    * - ``gas_marginal_EUR_MWh_PCS``, ``gas_efficiency_PCS``
      - coût marginal du gaz, rendement PCS
      - ``Facture.ATR_Transport_Distribution`` et modèle EN 12952-15
+   * - ``gas_bill``
+     - facture de gaz dont le coût marginal est lu
+     - lue seulement si ``gas_marginal_EUR_MWh_PCS`` vaut ``None``
+   * - ``subscription_options``
+     - souscriptions à comparer
+     - liste de groupes de plages ; gardez ``()``, « ne rien souscrire »
    * - ``excise_EUR_MWh``
      - accise électricité
      - taux de la période : ``Facture.TURPE.ACCISE_TARIFS_NORMAUX``, tableau dans
@@ -285,6 +291,92 @@ Sortie réelle :
 
 C'est un calcul sur des prix connus après coup, avec l'accise et le TURPE de juillet
 2026 : un ordre de grandeur, pas une prévision.
+
+.. _appoint_prix_gaz:
+
+Variante : à partir de quel prix du gaz est-ce rentable ?
+---------------------------------------------------------
+
+Donnez la facture de gaz au lieu d'un coût marginal : la classe y lit la molécule, la part variable du
+réseau et l'accise.
+
+.. code-block:: python
+
+   # variante : à la suite du bloc précédent (prix de 2025, heures creuses d'été l'après-midi)
+   import copy
+   from Facture.EnergyBill import Object as Facture
+
+   def facture_gaz(molecule_EUR_MWh):
+       """Contrat T4 de la chaufferie ; seul le prix de la molécule change."""
+       g = Facture()
+       g.family, g.gas_access_tariff = "ATR_gaz", "T4"
+       g.start, g.end = "2026-01-01", "2026-01-31"
+       g.CAR_MWh, g.CJA_MWh_j = 11_000, 60               # consommation annuelle, débit journalier souscrit
+       g.gas_kWh = 1_500_000
+       g.gas_price_EUR_kWh = molecule_EUR_MWh / 1000
+       g.calculate()
+       return g
+
+   essai = copy.copy(D)
+   essai.gas_marginal_EUR_MWh_PCS = None                 # sinon la valeur saisie l'emporte sur la facture
+   essai.connection_cost_EUR = 250_000                   # devis de raccordement (hypothèse)
+   for molecule in (25, 35, 45):
+       essai.gas_bill = g = facture_gaz(molecule)
+       essai.calculate()
+       temps = f"{essai.payback_years:.1f} ans" if essai.payback_years else "jamais"
+       print(f"molécule {molecule} : gaz marginal {g.marginal_price_excl_vat_EUR_MWh:.1f} (moyen "
+             f"{g.average_price_excl_vat:.1f}) EUR/MWh PCS ; {essai.best_option}, {essai.net_gain_EUR:.0f} EUR/an, "
+             f"raccordement remboursé : {temps}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   molécule 25 : gaz marginal 41.6 (moyen 46.1) EUR/MWh PCS ; HPE+HCE, 1778 EUR/an, raccordement remboursé : 140.6 ans
+   molécule 35 : gaz marginal 51.6 (moyen 56.1) EUR/MWh PCS ; HPE+HCE, 18633 EUR/an, raccordement remboursé : 13.4 ans
+   molécule 45 : gaz marginal 61.6 (moyen 66.1) EUR/MWh PCS ; HPE+HCE, 40376 EUR/an, raccordement remboursé : 6.2 ans
+
+* **Le prix du gaz décide de tout.** Entre 25 et 45 EUR/MWh de molécule, le gain passe de 1 800 à
+  40 400 EUR/an. Testez plusieurs prix avant de conclure.
+* **Le coût moyen du gaz surestime le gain** : il dépasse ici le coût marginal de 4,5 EUR/MWh, car il
+  contient l'abonnement et la capacité, payés de toute façon.
+* **Le temps de retour ne porte que sur** ``connection_cost_EUR``. Ajoutez-y le prix de la chaudière
+  électrique.
+
+Trois erreurs à éviter :
+
+.. code-block:: python
+
+   g.gas_price_EUR_kWh = 0.025                           # prix changé sans recalculer la facture
+   essai.calculate()
+   print(f"facture non recalculée : {essai.net_gain_EUR:.0f} EUR/an")
+   g.calculate()
+   essai.calculate()
+   print(f"facture recalculée     : {essai.net_gain_EUR:.0f} EUR/an")
+
+   essai.subscription_options = [PERIODS]                # une seule option : souscrire partout
+   essai.calculate()
+   print(f"souscription imposée   : {essai.best_option}, {essai.net_gain_EUR:.0f} EUR/an")
+   essai.subscription_options = [(), ("HPE",)]           # heures pleines d'été sans les heures creuses
+   try:
+       essai.calculate()
+   except ValueError as e:
+       print("refusé :", e)
+
+Sortie réelle :
+
+.. code-block:: text
+
+   facture non recalculée : 40376 EUR/an
+   facture recalculée     : 1778 EUR/an
+   souscription imposée   : P+HPH+HCH+HPE+HCE, -18942 EUR/an
+   refusé : Puissances souscrites non croissantes (P ≤ HPH ≤ HCH ≤ HPE ≤ HCE exigé par le TURPE) : {'P': 250.0, 'HPH': 250.0, 'HCH': 250.0, 'HPE': 1250.0, 'HCE': 250.0}.
+
+* **Facture modifiée : relancez son** ``calculate()``. Sinon l'ancien prix est gardé, sans message.
+* **Gardez l'option** ``()`` dans ``subscription_options``. Sans elle, la classe retient la moins
+  mauvaise, même perdante.
+* **Les puissances doivent croître** de la pointe aux heures creuses d'été : ajouter de la puissance en
+  ``HPE`` oblige ici à en ajouter en ``HCE``.
 
 Pièges et limites
 -----------------

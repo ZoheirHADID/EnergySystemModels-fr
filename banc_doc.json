@@ -1854,9 +1854,9 @@
    "recul": null
   },
   "docs/source/010-achat-energie/appoint_electrique_spot.rst": {
-   "blocs": 3,
-   "empreinte": "917d1d4f5b374fd8",
-   "mesure": "2026-12-10T02:02",
+   "blocs": 5,
+   "empreinte": "2e948e458664baec",
+   "mesure": "2026-12-10T17:47",
    "figures": [
     "../images/schema_appoint_spot.svg"
    ],
