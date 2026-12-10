@@ -975,9 +975,9 @@
    "recul": null
   },
   "docs/source/003-batiment/buildingrc.rst": {
-   "blocs": 8,
-   "empreinte": "1ae9c31053da52ef",
-   "mesure": "2026-12-10T13:24",
+   "blocs": 10,
+   "empreinte": "eca90ac1828cd943",
+   "mesure": "2026-12-10T21:26",
    "figures": [
     "../images/schema_buildingrc_rc.svg"
    ],

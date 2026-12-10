@@ -744,6 +744,106 @@ fournissent la puissance à la zone. Ils vivent dans ``Building.emetteur`` et
 Chacun expose ``taux_charge`` : la fraction de la puissance nominale réellement
 fournie. C'est cette puissance que ``BuildingRC`` consomme dans son bilan.
 
+**Exemple : un radiateur passé en basse température.** Fiche : 1 500 W au régime
+75/65/20 °C, exposant 1,3. On cherche ce qu'il donne avec une pompe à chaleur
+(départ 55 °C ou moins) :
+
+.. code-block:: python
+
+   from Building.emetteur import RadiateurEauChaude, ResistanceElectrique
+
+   # fiche : 1 500 W au régime 75/65/20 °C, exposant n = 1,3
+   fiche = dict(puissance_nominale_W=1500, t_depart_nom_C=75, t_retour_nom_C=65,
+                t_ambiante_nom_C=20, exposant_n=1.3)
+
+   r = RadiateurEauChaude(**fiche, t_depart_C=55, debit_m3h=0.06, t_ambiante_C=20, besoin_W=800)
+   r.calculer()
+   print(f"départ 55 °C, 60 l/h : capacité {r.capacite_W:.0f} W, retour {r.t_retour_calcule_C:.1f} °C, "
+         f"fourni {r.puissance_chauffage_W:.0f} W, charge {r.taux_charge:.2f}")
+
+   for depart in (75, 65, 55, 45, 40):
+       r = RadiateurEauChaude(**fiche, t_depart_C=depart, t_retour_C=depart - 10, t_ambiante_C=20)
+       print(f"régime {depart}/{depart - 10} °C : {r.calculer():5.0f} W, "
+             f"à retour 5 K plus bas : {r.puissance_a(depart - 15):5.0f} W")
+
+   e = ResistanceElectrique(puissance_nominale_W=2000, besoin_W=2500)
+   e.calculer()
+   print(f"résistance 2 kW, besoin 2,5 kW : {e.puissance_chauffage_W:.0f} W, charge {e.taux_charge:.2f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   départ 55 °C, 60 l/h : capacité 749 W, retour 44.1 °C, fourni 749 W, charge 1.00
+   régime 75/65 °C :  1500 W, à retour 5 K plus bas :  1394 W
+   régime 65/55 °C :  1120 W, à retour 5 K plus bas :  1018 W
+   régime 55/45 °C :   766 W, à retour 5 K plus bas :   670 W
+   régime 45/35 °C :   445 W, à retour 5 K plus bas :   353 W
+   régime 40/30 °C :   299 W, à retour 5 K plus bas :   206 W
+   résistance 2 kW, besoin 2,5 kW : 2000 W, charge 1.00
+
+**Lecture.** À 55 °C de départ et 60 l/h, le radiateur ne donne que 749 W, la
+moitié de sa fiche : un besoin de 800 W n'est pas tenu (charge 1,00). À 45/35 °C,
+il reste 445 W, soit 30 %. Un retour plus froid de 5 K coûte 7 à 31 % : plus le
+régime est bas, plus le retour pèse. Pour passer un réseau en basse température,
+comptez les radiateurs à ajouter avec ``puissance_a``, retour par retour.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 66
+
+   * - Paramètre
+     - Ce qu'il change
+   * - ``puissance_nominale_W``, ``t_depart_nom_C``, ``t_retour_nom_C``, ``t_ambiante_nom_C``
+     - Point de la fiche du constructeur, par exemple 75/65/20 °C.
+   * - ``exposant_n``
+     - Exposant de la fiche. Sans fiche, 1,3 retrouve la table 2 d'ASHRAE pour un radiateur.
+   * - ``t_retour_C`` **ou** ``debit_m3h``
+     - L'un ou l'autre. Avec le débit, le retour est calculé par le bilan de l'eau.
+   * - ``t_ambiante_C``
+     - Température de la zone : le signal ``t_zone_C`` du bâtiment.
+   * - ``besoin_W``
+     - Plafonne la puissance fournie. Vide : l'émetteur donne sa capacité.
+
+**Cas refusés.**
+
+.. code-block:: python
+
+   essais = {
+       "départ 18 °C, pièce à 20 °C": lambda: RadiateurEauChaude(**fiche, t_depart_C=18, t_retour_C=16).calculer(),
+       "retour ET débit donnés": lambda: RadiateurEauChaude(**fiche, t_depart_C=55, t_retour_C=45, debit_m3h=0.06),
+       "exposant oublié": lambda: RadiateurEauChaude(**{**fiche, "exposant_n": 0}, t_depart_C=55, t_retour_C=45),
+       "retour plus chaud que le départ": lambda: RadiateurEauChaude(**fiche, t_depart_C=50, t_retour_C=60).calculer(),
+   }
+   for nom, essai in essais.items():
+       try:
+           print(f"{nom} : accepté, {essai():.0f} W")
+       except ValueError as err:
+           print(f"{nom} : refusé : {err}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   départ 18 °C, pièce à 20 °C : refusé : depart 18.0 degC pas plus chaud que l'ambiance 20.0 degC
+   retour ET débit donnés : refusé : donner SOIT la temperature de retour, SOIT le debit d'eau
+   exposant oublié : refusé : exposant n a saisir (fiche constructeur) : 0
+   retour plus chaud que le départ : accepté, 939 W
+
+**Pièges.**
+
+* **Retour plus chaud que le départ : accepté.** Le calcul rend 939 W au lieu de
+  refuser. Vérifiez vos saisies. Signalé à la bibliothèque.
+* **Pas de régime sous l'ambiance.** Un départ à 35 °C avec un retour 15 K plus bas
+  (20 °C dans une pièce à 20 °C) lève une erreur : il n'y a plus d'écart
+  logarithmique.
+* **Validation partielle.** La loi suit ASHRAE HVAC Systems and Equipment 2024,
+  ch. 36, éq. (1) p. 36.3 et table 2 p. 36.4 (27 facteurs retrouvés à 0,013 près
+  avec n = 1,3). L'écart logarithmique, départ différent du retour, n'a pas de
+  valeur publiée détenue : la norme EN 442-2 manque.
+* **Résistance électrique** : validée sur Çengel & Ghajar 2015, exemple 1-5
+  p. 19-20 (1 689,6 W, 16,9 kWh en 10 h).
+
 .. _batiment_noeud_pyqt:
 
 Le nœud PyqtSimulator

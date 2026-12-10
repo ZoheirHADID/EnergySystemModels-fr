@@ -1879,3 +1879,11 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Traitement dans le guide.** `010-achat-energie/prix_spot_prevision`.
 - **Demande.** `sprint/demande-loop-doc-fr-prix-spot-2026-12-10.md`.
 - **Statut.** ouvert.
+
+## `Building.emetteur.RadiateurEauChaude` — retour plus chaud que le départ accepté (2026-12-10)
+
+- **Constat.** `RadiateurEauChaude(1500 W, 75/65/20, n 1,3, t_depart_C=50, t_retour_C=60).calculer()` rend 939 W sans erreur. Le constructeur refuse déjà un point nominal à départ ≤ retour, pas le point de fonctionnement. Même chose par `puissance_a(t_retour)` avec un retour au-dessus du départ.
+- **Contrôlé juste.** Régime 45/35 °C : 445 W, recalculé à la main (ΔT_ln 19,58 K pour 49,83 K, puissance 0,2968).
+- **Traitement dans le guide.** `003-batiment/buildingrc`, section des émetteurs, piège nommé.
+- **Demande.** `sprint/demande-loop-doc-fr-radiateur-retour-2026-12-10.md`.
+- **Statut.** ouvert.

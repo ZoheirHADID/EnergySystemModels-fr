@@ -3522,3 +3522,11 @@ expliqués dans la page.
 - **Mesuré.** Vitrage au sud, U et g sans angle : froid 875 kWh ; avec angle et part du verre : 615 kWh (−30 %), chauffage +4 %. Transmission recalculée à la main par l'éq. 7.144 : 0,5243.
 - **Banc.** Page au cran 5 ; 149 personnalisables, 153 sans exemple, 302 pages, aucun recul. Cliquet 0 nom faux. **Build.** 0 warning.
 - **Suivant.** `RadiateurEauChaude.puissance_a`, `ResistanceElectrique` (`Building.emetteur`) ; reprises VB78, VB79.
+
+## 2026-12-10 (soir, 195) — Émetteurs (`Building.emetteur`)
+
+- **Unité.** `RadiateurEauChaude` (`puissance_a`, débit ou retour imposé) et `ResistanceElectrique`. La section des émetteurs de `buildingrc` n'avait aucun exemple.
+- **Fait.** Exemple nominal (radiateur 1 500 W 75/65/20 passé à 55 °C, 60 l/h), variante (régimes 75/65 à 40/30, retour 5 K plus bas), résistance plafonnée, table de personnalisation, quatre cas limites, pièges, validations citées (ASHRAE HVAC S&E 2024 ch. 36 ; Çengel 2015 ex. 1-5).
+- **Mesuré.** 749 W à 55 °C (moitié de la fiche) ; 445 W à 45/35, recalculé à la main. Défaut : retour plus chaud que le départ accepté (939 W) → BUGS_LIB, demande `sprint/demande-loop-doc-fr-radiateur-retour-2026-12-10.md` (61c95d62).
+- **Banc.** Aucun recul, 302 pages. Cliquet 0 nom faux. **Build.** 0 warning.
+- **Suivant.** Programme de tests de validation demandé par Zoheir (document des sources) ; reprises VB78, VB79.
