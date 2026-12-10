@@ -45,8 +45,9 @@ Pour le chauffage, avec :math:`a = T_{max}-T_{min}` et
 
 Pour le rafraîchissement, le code prend :math:`a = T_{max}-\text{base}_{raf}` et
 :math:`b = a/(T_{max}-T_{min})`, puis la même expression
-:math:`a \cdot b \cdot (0.08 + 0.42\, b)`. Ce n'est **pas** le miroir exact de la
-formule de chauffage : voir « Pièges » ci-dessous.
+:math:`a \cdot b \cdot (0.08 + 0.42\, b)`. La formule publiée est
+:math:`a \cdot (0.08 + 0.42\, b)` : le code a un facteur :math:`b` **de trop**. Voir
+`Comparaison à la formule publiée`_.
 
 Exemple : trois journées types
 ------------------------------
@@ -127,34 +128,126 @@ Trois degrés de base en moins retirent **28 %** des DJU de la semaine. Un ratio
 « kWh par DJU » n'a donc de sens qu'accompagné de sa base : comparer deux sites
 ou deux années exige la même.
 
+Comparaison à la formule publiée
+--------------------------------
+
+Météo-France publie les deux formules, déficit (chauffage) et excédent
+(climatisation), sous le nom de méthode « Professionnels de l'énergie ». Le bloc
+les recopie et les compare à ``DJU_costic`` sur toutes les journées de −10 à
+40 °C par pas de 1 °C, puis sur une semaine d'été construite.
+
+.. code-block:: python
+
+   def fiche_meteo_france(tn, tx, s_chaud=18, s_froid=23):
+       """Méthode « Professionnels de l'énergie », fiche du 30/03/2005, p. 2."""
+       moy = (tn + tx) / 2
+       if s_chaud > tx:
+           deficit = s_chaud - moy
+       elif s_chaud <= tn:
+           deficit = 0
+       else:
+           deficit = (s_chaud - tn) * (0.08 + 0.42 * (s_chaud - tn) / (tx - tn))
+       if s_froid > tx:
+           excedent = 0
+       elif s_froid <= tn:
+           excedent = moy - s_froid
+       else:
+           excedent = (tx - s_froid) * (0.08 + 0.42 * (tx - s_froid) / (tx - tn))
+       return deficit, excedent
+
+   journees = [(tn, tx) for tn in range(-10, 40) for tx in range(tn + 1, 41)]
+   ecart = [max(abs(DJU_costic(*j)[k] - fiche_meteo_france(*j)[k]) for j in journees) for k in (0, 1)]
+   print(f"{len(journees)} journées : écart maximal chauffage {ecart[0]:.3f}, "
+         f"rafraîchissement {ecart[1]:.3f} DJU")
+
+   for j in [(5, 25), (18, 28), (20, 26), (24, 30)]:
+       print(f"{j[0]:2d} / {j[1]} °C  rafraîchissement : publié {fiche_meteo_france(*j)[1]:.3f}"
+             f"   DJU_costic {DJU_costic(*j)[1]:.3f}")
+
+   ete = [(15, 27), (16, 29), (18, 31), (20, 33), (19, 30), (17, 26), (16, 28)]   # construits
+   publie, code = (sum(f(*j)[1] for j in ete) for f in (fiche_meteo_france, DJU_costic))
+   print(f"semaine d'été : publié {publie:.2f}   DJU_costic {code:.2f} DJU ({100 * (code / publie - 1):+.0f} %)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   1275 journées : écart maximal chauffage 0.000, rafraîchissement 2.530 DJU
+    5 / 25 °C  rafraîchissement : publié 0.244   DJU_costic 0.024
+   18 / 28 °C  rafraîchissement : publié 1.450   DJU_costic 0.725
+   20 / 26 °C  rafraîchissement : publié 0.870   DJU_costic 0.435
+   24 / 30 °C  rafraîchissement : publié 4.000   DJU_costic 4.000
+   semaine d'été : publié 13.63   DJU_costic 8.12 DJU (-40 %)
+
+.. admonition:: Validation : fiche méthode de Météo-France (2005), relue
+   :class: validation
+
+   **Source** : Météo-France, Direction de la Climatologie, *Fiche méthode Degrés
+   Jours*, version 1.1 du 30/03/2005, p. 2. La plaquette *Degrés-Jours Unifiés*
+   2019-2020 du COSTIC (p. 2) donne la même formule pour le chauffage, en base
+   18 °C ; elle ne traite pas le rafraîchissement.
+   **Montage** : formules de la fiche recopiées et comparées à ``DJU_costic``
+   (code exécuté ci-dessus). La fiche ne donne pas d'exemple chiffré.
+
+   .. list-table::
+      :header-rows: 1
+
+      * - Journée (Tmin / Tmax)
+        - Formule publiée
+        - ``DJU_costic``
+      * - Chauffage, toutes les journées
+        - référence
+        - écart nul
+      * - Rafraîchissement, 24 / 30 °C
+        - 4,000
+        - 4,000
+      * - Rafraîchissement, 20 / 26 °C
+        - 0,870
+        - **0,435**
+      * - Rafraîchissement, 5 / 25 °C
+        - 0,244
+        - **0,024**
+
+   **Ce que disent les chiffres.** Le chauffage suit la formule publiée sur toutes
+   les journées. Le rafraîchissement n'est juste que si la nuit reste au-dessus de
+   la base ; sinon il est sous-estimé, de 40 % sur la semaine d'été de l'exemple.
+
+   **Conclusion.** DJU de chauffage : validés. DJU de rafraîchissement : **faux
+   pour les journées mixtes**, c'est-à-dire dès que la nuit passe sous la base.
+   Utilisez le calcul de la section suivante.
+
+Obtenir des DJU de rafraîchissement justes
+------------------------------------------
+
+Les deux formules publiées sont symétriques : changer le signe des températures
+transforme un excédent en déficit. La branche chauffage, qui est validée, calcule
+donc aussi le rafraîchissement :
+
+.. code-block:: python
+
+   def dju_rafraichissement(tmin, tmax, base=23):
+       """DJU de rafraîchissement par la branche chauffage, températures changées de signe."""
+       return DJU_costic(-tmax, -tmin, base_chauffage=-base, base_refroidissement=100)[0]
+
+   ecart = max(abs(dju_rafraichissement(*j) - fiche_meteo_france(*j)[1]) for j in journees)
+   print(f"écart maximal à la fiche : {ecart:.3f} DJU")
+   print(f"semaine d'été : {sum(dju_rafraichissement(*j) for j in ete):.2f} DJU")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   écart maximal à la fiche : 0.000 DJU
+   semaine d'été : 13.63 DJU
+
 Pièges
 ------
 
-.. warning::
-   **Le rafraîchissement d'une journée mixte n'est pas le miroir du chauffage.**
-   Deux journées symétriques — 10 / 16 °C autour d'une base de chauffage de 13 °C,
-   20 / 26 °C autour d'une base de rafraîchissement de 23 °C — devraient donner le
-   même nombre de degrés-jours. Mesuré :
-
-   .. code-block:: python
-
-      ch, _ = DJU_costic(10, 16, base_chauffage=13)          # chauffage : 3 °C traversés sur 6
-      _, raf = DJU_costic(20, 26, base_refroidissement=23)   # rafraîchissement : même géométrie
-      print(f"chauffage 10/16 °C, base 13 : {ch:.3f} DJU")
-      print(f"rafraîchissement 20/26 °C, base 23 : {raf:.3f} DJU")
-
-   Sortie réelle :
-
-   .. code-block:: text
-
-      chauffage 10/16 °C, base 13 : 0.870 DJU
-      rafraîchissement 20/26 °C, base 23 : 0.435 DJU
-
-   Le code multiplie le rafraîchissement par un facteur :math:`b` supplémentaire
-   (ici 0,5). Les DJU de chauffage sont conformes à la formule annoncée ; les DJU
-   de rafraîchissement des journées mixtes sont **sous-estimés** — d'un facteur 10
-   dans le cas 5 / 25 °C de l'exemple. Le défaut est consigné dans ``BUGS_LIB.md``.
-
+- **Ne pas utiliser la deuxième valeur de** ``DJU_costic`` pour une journée qui
+  traverse la base de rafraîchissement (section ci-dessus).
+- **Deux méthodes portent le nom de degrés-jours.** La méthode « Météo » de la
+  même fiche prend ``base − moyenne``, sans traiter à part les journées mixtes.
+  Les totaux diffèrent en mi-saison : ne mélangez pas les deux dans un suivi.
 - ``Tmin`` et ``Tmax`` sont les extrêmes **journaliers**. Appliquer la fonction à
   deux relevés horaires consécutifs n'a pas de sens.
 - Aucune garde sur l'ordre : ``DJU_costic(10, 2)`` ne lève rien et calcule sur
@@ -168,10 +261,3 @@ Renvois
   mois (``df_month``) et par année (``df_year``).
 - :doc:`../007-ipmvp/index` — les DJU comme variable explicative du modèle de
   référence.
-
-.. admonition:: Validation : l'exemple publié
-   :class: validation
-
-   **DJU unifiés de Météo-France** : les degrés-jours sont ceux de la méthode officielle (base 18 °C, DJU unifiés).
-
-   Source : **Météo-France**, degrés-jours unifiés (DJU) publiés par station.

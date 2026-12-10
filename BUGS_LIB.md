@@ -124,6 +124,7 @@ un composant (désurchauffeur ou condenseur) évalue `h(P, T)` exactement à
 
 ## `MeteoCiel.DJU_costic` — DJU de rafraîchissement des journées mixtes affectés d'un facteur `b` en trop
 
+- **Source trouvée le 10/12/2026, défaut confirmé, à corriger (lib)** : Météo-France, *Fiche méthode Degrés Jours*, v1.1 du 30/03/2005, p. 2, excédent pour TN < S ≤ TX : DJ = (TX − S)·(0,08 + 0,42·(TX − S)/(TX − TN)). Le facteur `b` du code est en trop. Écart jusqu'à 2,53 DJU par jour, −40 % sur une semaine d'été construite. Chauffage exact sur 1 275 journées ; même formule dans la plaquette COSTIC 2019-2020 p. 2. Les deux PDF sont dans la bibliothèque (400.31). Demande : `EnergySystemModels/sprint/demande-loop-doc-fr-dju-ipmvp-2026-12-10.md`.
 - **Toujours ouvert au 28/09/2026** : la méthode COSTIC n'est détenue ni par la bibliothèque (`BIBLIOGRAPHIE_REFERENCES.md`), ni dans la bibliographie ou les normes de l'auteur : rien ne permet de dire laquelle des deux branches est fidèle. Formule inchangée ; commentaire « ÉCART DOCUMENTÉ, NON CORRIGÉ » ajouté dans `DJU_costic.py` ; test de verrouillage conservé.
 - **Page concernée** : `docs/source/008-meteo/degres_jours.rst` (section « Pièges »).
 - **Reproduction** :

@@ -220,9 +220,10 @@ Renvois
 - :doc:`meteociel` — historique et degrés-jours.
 - :doc:`../gui_tools` — le nœud Météo de ``PyqtSimulator``.
 
-.. admonition:: Validation : l'exemple publié
+.. admonition:: Validation : sans objet
    :class: validation
 
-   **API OpenWeatherMap** : la page lit l'état courant et les prévisions, sans modèle propre à valider.
-
-   Source : **API OpenWeatherMap** (documentation de l'API).
+   Le paquet lit une API et convertit deux unités (kelvins en °C, hPa en Pa) : il
+   n'y a pas de modèle physique à comparer à une publication. Les exemples de
+   cette page utilisent une réponse **construite** ; ils vérifient la lecture et
+   les conversions, pas la justesse de la météo fournie par le service.
