@@ -1749,12 +1749,12 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 
 ## Objet recalculé : l'ancien résultat repris comme une saisie (relevé le 2026-12-10)
 
-- **Statut.** ✅ corrigé le 10/12/2026 (VB61, `07945585`, PyPI 202612100013), vérifié (52 tests rejoués, compresseur et coude). Reste ouvert (VB62) : neuf vannes et raccords (`BallValve`, `ButterflyValve`, `CheckValve`, `DarbyMethod3K`, `GateValve`, `GeneralValve`, `GlobeValve`, `HooperMethod2K`, `Orifice`) : `Inlet.P` modifiée au second calcul, `delta_P` juste. Demande `sprint/demande-loop-doc-fr-objet-recalcule-2026-12-10.md`.
+- **Statut.** ✅ corrigé le 10/12/2026 (VB61, `07945585`, PyPI 202612100013), vérifié (52 tests rejoués, compresseur et coude). Neuf vannes et raccords corrigés aussi (VB62, `cf9e3a8c`, PyPI 202612100014), vérifié (26 tests rejoués). Avant VB62 : neuf vannes et raccords (`BallValve`, `ButterflyValve`, `CheckValve`, `DarbyMethod3K`, `GateValve`, `GeneralValve`, `GlobeValve`, `HooperMethod2K`, `Orifice`) : `Inlet.P` modifiée au second calcul, `delta_P` juste. Demande `sprint/demande-loop-doc-fr-objet-recalcule-2026-12-10.md`.
 - `Compressor` : `HP_bar` de 20 à 10 bar sur le même objet, 5,53 kW au lieu de 3,51 ; `Tcond_degC` de 40 à 60 °C, pression inchangée. `ReverseOsmosis`, `AmmoniaWater`, `BoreholeHeatExchanger`, `TwoStreamSteadyHEX` (`lmtd_inverse`) : même mécanisme, mesuré.
 - Traitement dans le guide : règle dans `quickstart.rst`, démonstration dans `compressor.rst`, renvois dans `geothermie_solaire`, `froid_absorption`, `dessalement_evaporation`, `echangeurs`.
 - Mesuré ensuite (it. 167) : `EchangeurCalandreDesignHEX` (`pas_tubes`), `AirCoolerDesignHEX` (`d_vent`), `FanSystemEffect` (`l_over_Le`), `Combustor_cantera` (`AIR_EXCESS`), `MultiEffectEvaporator` (`x_in`, port solution).
 - `CurvedBend` : `R_0` vide figé à 20 mm par le calcul que lance le raccordement, donc **faux dès le premier calcul** (DN100 : 512,6 Pa au lieu de 52,4 ; `out_of_domain` à `True`).
-- Guide repris à l'it. 175 : `compresseur_reutilise` rejoué, mises en garde retirées de huit pages. Après VB62 : retirer les vannes de la règle de `quickstart.rst`.
+- Guide repris à l'it. 175 : `compresseur_reutilise` rejoué, mises en garde retirées de huit pages. It. 177 : vannes retirées de la règle de `quickstart.rst`.
 
 ## `FlashTank.MulticomponentFlash` — flash non convergé rendu sans avertir, gaz nommé « liquid » (2026-12-10)
 
@@ -1780,4 +1780,13 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Constat 2.** `heat_loss=True` ignore sans message `include_static_head` (colonne de 20 m : 1,9 bar de trop), `transport_delay` et `transport_delay_s` (reste `None`) ; `df` reste vide.
 - **Traitement dans le guide.** `perte_pression_lineaire` (pièges, section `conduite_eau_isolee`), règle de `quickstart`.
 - **Demande.** `sprint/demande-loop-doc-fr-tuyau-recalcul-deperditions-2026-12-10.md`.
+- **Statut.** ouvert.
+
+## `ReverseOsmosis` — saumure non contrôlée, unité du flux de sel (2026-12-10)
+
+- **Constat 1.** `dP_bar` n'est comparé qu'à la pression osmotique de l'alimentation. 35 g/L, 65 bar, conversion 60 % : 3,45 kWh/m³ rendus sans message, alors que la saumure (87 g/L) demande 74 bar.
+- **Constat 2.** `Js_flux` = `B_perm` × (g/L) / 1000 : mille fois trop petit en kg/(m²·s), unité non dite.
+- **Constat 3.** van't Hoff idéal : 29,7 bar à 35 g/L contre 25,4 (Stoughton et Lietzke, cité par Seader 2011 p. 532).
+- **Traitement dans le guide.** `dessalement_evaporation`, sections `osmose_conversion` et `validation_osmose_inverse`.
+- **Demande.** `sprint/demande-loop-doc-fr-osmose-inverse-2026-12-10.md`.
 - **Statut.** ouvert.

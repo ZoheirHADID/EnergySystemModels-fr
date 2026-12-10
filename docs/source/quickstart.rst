@@ -377,12 +377,12 @@ Trois règles évitent la plupart des erreurs :
    fonction, et appelez-la dans la boucle. Elle reste nécessaire pour :
 
    * ``Pump``, avec une courbe : le second calcul échoue (:ref:`pompe_npsh`) ;
-   * ``StraightPipe``, ``BallValve``, ``ButterflyValve``, ``CheckValve``, ``GateValve``, ``GeneralValve``, ``GlobeValve``, ``Orifice``,
-     ``HooperMethod2K`` et ``DarbyMethod3K`` : au second calcul, la perte de charge est juste, mais la pression d'entrée est
-     modifiée et celle de sortie est fausse.
+   * ``StraightPipe`` : au second calcul, la perte de charge est juste, mais la pression d'entrée est modifiée et celle de
+     sortie est fausse.
 
    ``Compressor`` et les échangeurs se recalculent sans risque **depuis la version 202612100013**
-   (:ref:`exemple <compresseur_reutilise>`). Avant, ils gardaient le premier résultat, sans message.
+   (:ref:`exemple <compresseur_reutilise>`), les vannes, l'orifice et les raccords 2K et 3K **depuis la 202612100014**.
+   Avant, ils gardaient une partie du premier résultat, sans message.
 
    Les modèles à pas de temps (ballons, régulateurs) font exception : eux doivent garder leur état.
 

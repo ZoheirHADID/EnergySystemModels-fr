@@ -3379,3 +3379,11 @@ expliqués dans la page.
 - **Contrôle.** ASHRAE Refrigeration 2018, table 5 p. 10.6 : 17 cases identiques sur 20 (65 sur 76 hors page), les autres à une taille près. Le seuil de condensation seul n'est pas contrôlé : la limite de 25 W/m² fixe toujours l'épaisseur.
 - **Défauts.** Tuyau recalculé ou raccordé avant la géométrie : pressions fausses. Hauteur et retard ignorés avec `heat_loss`. BUGS_LIB et demande à la bibliothèque ; `StraightPipe` ajouté à la règle de `quickstart`.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Vannes après VB62 ; sinon `transport_hold`, `ReverseOsmosis.P_permeate_Pa`.
+
+## 2026-12-10 (après-midi, 177) — Osmose inverse : taux de conversion, membrane, contrôle publié ; vannes après VB62
+
+- **Unité.** `ReverseOsmosis` (`P_permeate_Pa` absent du guide), page `dessalement_evaporation` ; règle de `quickstart`.
+- **Fait.** Sections « Choisir le taux de conversion », surface de membrane et pressions de sortie, cas refusés, piège d'unité. Neuf vannes et raccords retirés de la règle « un objet neuf par calcul ».
+- **Contrôle.** Seader 2011, exemple 14.11 p. 533 : flux d'eau −2,2 %, flux de sel +0,2 %, pression osmotique +8 % (+17 % à 35 g/L). VB62 : 26 tests rejoués sur la version livrée.
+- **Défauts.** Saumure non contrôlée, unité de `Js_flux`, van't Hoff idéal : BUGS_LIB et demande à la bibliothèque.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** `StraightPipe.transport_hold`, `AirCoolerDesignHEX.airflow_reference_degC` ; reprises après VB60 et VB65.
