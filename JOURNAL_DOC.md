@@ -3586,3 +3586,10 @@ expliqués dans la page.
 - **Mesuré.** `hasattr` → False ; entrée 965,0000 = sortie 965,0000 lbmol/h (Seader ex. 5.3). Défaut → BUGS_LIB, demande `sprint/demande-loop-doc-fr-kremser-residu-bilan-2026-12-10.md`.
 - **Banc.** Page au cran 5 (10 blocs), 302 pages, aucun recul. Cliquet 0 nom faux. **Build.** 0 warning.
 - **Suivant.** `registry.Source`/`Citation` ; reprises VB78, VB79.
+
+## 2026-12-10 (soir, 203) — Registre des sources : Source et Citation
+
+- **Unité.** `ThermodynamicCycles.References.registry.Source`, `Citation` (absentes de l'état par classe).
+- **Fait.** Section « Remonter à la source d'une valeur » dans `api` : citation d'un résultat (Kremser → `seader_2011`, p. 186-188, détenu), `cite()` et refus d'une clé inconnue (`UnknownSourceError`).
+- **Mesuré.** Sortie exécutée, sans le nombre de sources (variable). **Banc.** `api` au cran 5 (13 blocs), 302 pages, aucun recul. Cliquet 0 nom faux (3 745 citations). **Build.** 0 warning.
+- **Suivant.** Classes publiques restantes de l'état par classe (`domain.BoundaryCondition`, `execution.*`, `compiler.CompiledSystem`) ; reprises VB78, VB79.

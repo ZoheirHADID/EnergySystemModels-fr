@@ -144,6 +144,43 @@ Certificats d'Économies d'Énergie — ``CEE``
 
 Détails : :doc:`011-cee/index`.
 
+Remonter à la source d'une valeur — ``ThermodynamicCycles.References``
+-----------------------------------------------------------------------
+
+Un modèle qui reprend une corrélation publiée porte sa ``citation`` : un objet
+``Citation`` (chapitre, section, table, page, note) qui pointe vers une ``Source``
+(clé, titre, auteur, édition, année, ``available`` = ouvrage détenu ou non).
+``cite(clé, ...)`` fabrique une citation et refuse une clé inconnue.
+
+.. code-block:: python
+
+   from ThermodynamicCycles.References import cite, get_source, UnknownSourceError
+   from Separation import KremserCascade
+
+   res = KremserCascade(n_stages=6, vapeur_entrante={"C1": 160.0}, liquide_entrant={"huile": 164.17},
+                        k_values={"C1": 6.65, "huile": 0.0001}).calculate()
+   c = res.citation
+   print(type(c).__name__, "->", type(c.source).__name__, c.source.key)
+   print("page :", c.page, "| détenu :", c.source.available)
+
+   print(cite("ashrae_fundamentals_2021", chapter=21, page=609))
+   try:
+       get_source("ashrae_2021")
+   except UnknownSourceError:
+       print("clé inconnue refusée")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Citation -> Source seader_2011
+   page : 186-188 | détenu : True
+   ASHRAE Handbook-Fundamentals (2021 SI), ch.21, p.609
+   clé inconnue refusée
+
+``list_sources()`` donne toutes les clés du registre ; ``citation.as_dict()`` la
+même information en dictionnaire, pour un rapport ou un export.
+
 Paramètres à personnaliser : deux conventions d'appel
 -----------------------------------------------------
 
