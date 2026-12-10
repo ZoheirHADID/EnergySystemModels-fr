@@ -3117,3 +3117,4 @@ expliqués dans la page.
 - **Outil.** `tools/releves_scenes.py` rejoue les scènes et cherche chaque nombre recopié dans une page ; le banc ne le voyait pas. C'est un filtre : un nombre présent ailleurs dans la scène passe.
 - **Mesuré.** 27 relevés contrôlés, un seul périmé. Les deux lignes encore signalées sont des comptes (32 coudes, 6 passes), pas des valeurs de la scène.
 - **Suivant.** Le banc tolère 0,2 % : une comparaison stricte montre de petites dérives (`chaudiere_biomasse`, `reseau_thermique`, `combustion_moteurs`). Les reprendre, prose comprise, quand le balayage est fini.
+- **À reprendre aussi.** Pages 011-cee : VB25 livré par la bibliothèque (`a242e1f5`, 29 fiches supprimées rendues à 0 avec alerte). Arrêté du 20/11/2026 signalé par la loop de la bibliothèque, non relu sur le texte officiel : 15 fiches BAT-TH modifiées depuis le 28/11 (103, 105, 108, 109, 110, 116, 122, 125, 126, 127, 143, 158, 162, 163, 164).
