@@ -3330,3 +3330,11 @@ expliqués dans la page.
 - **Fait.** Équations, table, exemple et variantes refaits sur le nouveau couplage. Exemple ramené dans le domaine de la thèse (air à 5 °C, frigoporteur à −25 °C). Mentions « déconseillé » levées.
 - **Contrôle.** Hadid 2012, figure 2.41 p. 114, relue : échange côté air à 2 % ; surface du givre à −0,1 K au départ, −1,1 K après 1 h. La figure est une simulation de la thèse, pas une mesure.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Régulateur adaptatif (`memory_s`, `change_threshold`) ; reprises après VB60 et VB61.
+
+## 2026-12-10 (après-midi, 171) — Régulateur adaptatif en boucle fermée
+
+- **Unité.** `Signals.AdaptivePIDController`, mode `'online'` (le défaut), sans exemple jusqu'ici.
+- **Fait.** Départ chauffage simulé 2 h dans `regulation_pid` (primaire de 40 à 80 °C), table des dix réglages, quatre pièges mesurés.
+- **Mesuré.** Écart moyen 4,17 K à gains fixes, 0,99 K estimé, 0,86 K reçu. Retard saisi double : 5,48 K, pire que sans adaptation. Seuil de 2 K avec une sonde à ±0,2 K : gain lu 122 K pour 55.
+- **Contrôle.** Gain exact du procédé simulé ; aucune source publiée rejouée, dit sur la page.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Options restantes (`Reformer`, `airflow_reference_degC`, `StraightPipe.transport_hold`) ; reprises après VB60 et VB61.

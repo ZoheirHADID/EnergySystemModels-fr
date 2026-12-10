@@ -617,11 +617,146 @@ boucle quatre fois trop fort quand le gain passe à 4, et deux fois trop faible 
 règle de réglage ci-dessus, la boucle devient instable dès que le gain est multiplié par
 3,14 (contrôle précédent).
 
-.. admonition:: Ce que cette section ne prétend pas
+.. _pid_adaptatif_boucle:
+
+En boucle fermée : un départ chauffage dont le primaire change
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Une vanne mélange le primaire et un retour à 25 °C. L'eau met 50 s à atteindre la sonde, qui a une constante de temps de
+30 s. Le PI est réglé avec un primaire à 40 °C. Au bout d'une heure, le primaire passe à 80 °C : le gain de la vanne passe de
+15 à 55 K, soit 3,7 fois plus.
+
+.. code-block:: python
+
+   import math
+   import random
+   from ThermodynamicCycles.Signals.AdaptivePIDController import Object as PIDAdaptatif
+
+   RETOUR, RETARD, SONDE, PAS = 25.0, 50.0, 30.0, 5.0        # °C, s de trajet dans le tuyau, s de sonde, s
+
+   def depart(bruit=0.0, **reglages):
+       """Départ chauffage, 2 h : le primaire passe de 40 à 80 °C au bout de 1 h. bruit : écart-type de la sonde (K)."""
+       pid = PIDAdaptatif()
+       pid.K0 = 40.0 - RETOUR                                # gain au réglage : 15 K de la vanne fermée à ouverte
+       pid.Kp0 = 0.5 * SONDE / (pid.K0 * RETARD)             # règle de Skogestad, voir plus haut
+       pid.Ki0 = pid.Kp0 / SONDE
+       pid.time_constant_s, pid.dead_time_s, pid.dt = SONDE, RETARD, PAS
+       for nom, valeur in reglages.items():
+           setattr(pid, nom, valeur)
+       tuyau, mesure, ecart, course, avant = [RETOUR] * round(RETARD / PAS), RETOUR, 0.0, 0.0, 0.0
+       alea = random.Random(1)
+       for k in range(round(7200 / PAS)):
+           t = k * PAS
+           primaire = 40.0 if t < 3600 else 80.0
+           pid.Timestamp, pid.measurement = t, mesure + alea.gauss(0.0, bruit)
+           pid.setpoint = 30.0 if int(t // 600) % 2 == 0 else 35.0     # consigne changée toutes les 10 min
+           if pid.adaptation == "signal":
+               pid.process_gain = primaire - RETOUR
+           ouverture = pid.calculate()
+           tuyau.append(RETOUR + ouverture * (primaire - RETOUR))
+           arrivee = tuyau.pop(0)
+           mesure = arrivee + (mesure - arrivee) * math.exp(-PAS / SONDE)
+           if t >= 4800:                                     # bilan de 1 h 20 à 2 h
+               ecart += abs(pid.setpoint - mesure) / (2400 / PAS)
+               course += abs(ouverture - avant)
+           avant = ouverture
+       gain = "-" if pid.process_gain is None else f"{pid.process_gain:.1f}"
+       return f"écart moyen {ecart:5.2f} K   course de vanne {course:5.1f}   gain vu {gain:>5}"
+
+   CAS = {
+       "gains fixes ('off')":            dict(adaptation="off"),
+       "gain reçu ('signal')":           dict(adaptation="signal"),
+       "gain estimé ('online')":         dict(),
+       "  seuil 2 K":                    dict(change_threshold=2.0),
+       "  mémoire 1 200 s":              dict(memory_s=1200.0),
+       "  ratio_max = 2":                dict(ratio_max=2.0),
+       "  retard saisi 25 s":            dict(dead_time_s=25.0),
+       "  retard saisi 100 s":           dict(dead_time_s=100.0),
+       "  sonde à ±0,2 K":               dict(bruit=0.2),
+       "  sonde à ±0,2 K, seuil 2 K":    dict(bruit=0.2, change_threshold=2.0),
+       "  sonde à ±0,2 K, seuil 5 K":    dict(bruit=0.2, change_threshold=5.0),
+   }
+   print("gain réel après le changement : 55 K")
+   for nom, reglages in CAS.items():
+       print(f"{nom:28}", depart(**reglages))
+   try:
+       PIDAdaptatif().calculate()
+   except ValueError as erreur:
+       print("sans constante de temps, refusé :", erreur)
+
+Sortie réelle (« course de vanne » : 1 = un trajet complet) :
+
+.. code-block:: text
+
+   gain réel après le changement : 55 K
+   gains fixes ('off')          écart moyen  4.17 K   course de vanne   8.9   gain vu     -
+   gain reçu ('signal')         écart moyen  0.86 K   course de vanne   0.4   gain vu  55.0
+   gain estimé ('online')       écart moyen  0.99 K   course de vanne   0.8   gain vu  54.1
+     seuil 2 K                  écart moyen  0.86 K   course de vanne   0.4   gain vu  55.1
+     mémoire 1 200 s            écart moyen  1.91 K   course de vanne   3.3   gain vu  24.2
+     ratio_max = 2              écart moyen  1.19 K   course de vanne   1.3   gain vu  54.3
+     retard saisi 25 s          écart moyen  0.99 K   course de vanne   0.8   gain vu  55.7
+     retard saisi 100 s         écart moyen  5.48 K   course de vanne  12.7   gain vu  -5.5
+     sonde à ±0,2 K             écart moyen  0.99 K   course de vanne   1.4   gain vu  54.5
+     sonde à ±0,2 K, seuil 2 K  écart moyen  1.54 K   course de vanne   0.9   gain vu 122.1
+     sonde à ±0,2 K, seuil 5 K  écart moyen  0.89 K   course de vanne   1.0   gain vu  58.5
+   sans constante de temps, refusé : PID adaptatif en ligne : la constante de temps du procédé (time_constant_s) est obligatoire et > 0.
+
+* **À gains fixes, la boucle oscille** : 4,2 K d'écart moyen, et une vanne qui parcourt neuf fois sa course en 40 min.
+* **Si le gain se calcule, transmettez-le** (``'signal'``) : c'est le plus sûr. La vanne trois voies le publie dans
+  ``gain_T_per_opening``.
+* **Sinon, l'estimation suffit** : 54,1 K estimés pour 55 réels, et un écart presque aussi faible.
+
+Ce qu'on personnalise
+^^^^^^^^^^^^^^^^^^^^^
+
+.. list-table::
+   :header-rows: 1
+   :widths: 26 20 54
+
+   * - Réglage
+     - Défaut
+     - Comment le choisir
+   * - ``K0``
+     - obligatoire
+     - Gain du procédé le jour du réglage : variation de la mesure pour une commande de 0 à 1
+   * - ``time_constant_s``
+     - obligatoire (``'online'``)
+     - Mesurée sur un échelon de commande, comme pour le PI
+   * - ``dead_time_s``
+     - 0
+     - Retard mesuré sur le même échelon. **Ne le surestimez pas**
+   * - ``memory_s``
+     - 5 × (constante + retard)
+     - Durée de mesures prise en compte. Plus longue, elle filtre mieux mais suit moins vite
+   * - ``change_threshold``
+     - vide (inactif)
+     - Écart de prévision (K) qui fait oublier les anciennes mesures. Bien au-dessus du bruit de la sonde : sur ce cas, 5 K convient pour un écart-type de 0,2 K, 2 K non
+   * - ``change_discount``
+     - 0,05
+     - Part des anciennes mesures gardée à ce moment
+   * - ``du_min``
+     - 0,005
+     - Mouvement de commande sous lequel l'estimation est gelée
+   * - ``ratio_min``, ``ratio_max``
+     - 0,1 et 10
+     - Bornes du gain estimé, en multiples de ``K0``
+
+Pièges
+^^^^^^
+
+* **Un retard saisi trop long est pire que pas d'adaptation.** À 100 s au lieu de 50, le gain estimé devient négatif. Le
+  régulateur garde alors le réglage d'origine et la boucle oscille. À 25 s, l'effet est négligeable : dans le doute, saisissez
+  un retard court.
+* **Un seuil trop bas prend le bruit pour un changement.** Avec une sonde à ±0,2 K et un seuil de 2 K, le gain estimé monte à
+  122 K et la régulation devient molle. Sans seuil, le même bruit ne gêne pas.
+* **Une borne trop serrée bride l'adaptation** : avec ``ratio_max = 2``, le gain n'est corrigé qu'à moitié.
+* **Rien ne bouge, rien ne s'apprend.** À consigne et charge constantes, l'estimation reste gelée. Lisez
+  ``adaptation_status`` : il dit si le réglage est adapté, borné ou resté à la référence.
+
+.. admonition:: Ce qui est contrôlé, et ce qui ne l'est pas
    :class: note
 
-   La section montre la **loi de recalage** et sa conservation du gain de boucle.
-   Elle ne montre pas une **boucle fermée** sur un procédé non linéaire réel — le
-   chapitre :doc:`../002-thermodynamic_cycles/capteur_signaux` décrit
-   ``OnOffController`` pour l'autre famille de régulateurs, et le
-   début de cette page le PID à gains fixes.
+   Le gain estimé est comparé au gain exact du procédé simulé : 54,1 K pour 55, et 55,1 K avec un seuil de 2 K. Aucun essai
+   réel ni exemple publié n'est rejoué. Le procédé simulé est linéaire à chaque régime : une vanne à égal pourcentage
+   donnerait un gain moyen sur la plage parcourue.
