@@ -20,7 +20,7 @@ Air comprime - compresseur a vitesse variable, ballon et purge
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Air comprime - compresseur a vitesse variable, ballon et purge**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **non convergé**.
 
-**Ce qu'on observe.** **Simuler** s'arrête sur « non convergé », et c'est normal : d'une passe à l'autre, le régulateur et le ballon se répondent, sans que le temps avance. N'utilisez pas les valeurs du tableau. Double-cliquez sur le nœud *Séries chronologiques*, puis **Simuler la scène sur toute la série**. Le menu « Simulation temporelle… » ne convient pas : il ne traite que les réseaux hydrauliques et répond « type de composant non traduit ». Déroulé du 10/12/2026, 19 premières minutes sur 30, au pas de 15 s : la pression se cale à 8,00 bar. À 10 min, l'appel passe de 0,20 à 0,45 kg/s ; la pression tombe à 5,9 bar en un pas, puis repasse 8 bar en 75 s avec un léger dépassement (8,11 bar). Le débit se stabilise à 0,455 kg/s : l'appel, plus 0,005 kg/s de condensat purgé. Pour limiter cette chute, augmentez le volume du ballon ou les gains du régulateur. **Piège.** Le nœud *Purge condensat* affiche 3 600 kg/h : c'est la capacité saisie (1 kg/s), pas le condensat évacué. Lisez la purge sur le nœud du ballon.
+**Ce qu'on observe.** **Simuler** s'arrête sur « non convergé », et c'est normal : d'une passe à l'autre, le régulateur et le ballon se répondent, sans que le temps avance. N'utilisez pas les valeurs du tableau. Double-cliquez sur le nœud *Séries chronologiques*, puis **Simuler la scène sur toute la série**. Le menu « Simulation temporelle… » ne convient pas : il ne traite que les réseaux hydrauliques et répond « type de composant non traduit ». Déroulé du 10/12/2026, 19 premières minutes sur 30, au pas de 15 s : la pression se cale à 8,00 bar. À 10 min, l'appel passe de 0,20 à 0,45 kg/s ; la pression tombe à 5,9 bar en un pas, puis repasse 8 bar en 75 s avec un léger dépassement (8,11 bar). Le débit se stabilise à 0,455 kg/s : l'appel, plus 0,005 kg/s de condensat purgé. Pour limiter cette chute, augmentez le volume du ballon ou les gains du régulateur.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
@@ -51,7 +51,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Température (°C) = 50.8 °C ; Pression (bar) = 11.383 bar ; Débit (kg/h) = 720.000 kg/h
    * - Purge condensat
      - Sortie
-     - Température (°C) = 50.5 °C ; Pression (bar) = 11.383 bar ; Débit (kg/h) = 3600.000 kg/h
+     - Température (°C) = 50.5 °C ; Pression (bar) = 11.383 bar ; Débit (kg/h) = 0.000 kg/h
 
 Validation
 ----------

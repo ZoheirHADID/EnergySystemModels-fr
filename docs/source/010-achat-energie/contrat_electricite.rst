@@ -351,7 +351,7 @@ la bibliothèque : elles ne sont pas calculables.
    * - ``facturation_fixe``
      - ``None`` (défaut), ``"jour"``, ``"mois"``
      - Comment le fournisseur facture CG, CC, soutirage fixe et CACS : au
-       prorata des jours (``"jour"``, EDF) ou au douzième par mois facturé
+       prorata des jours (``"jour"``) ou au douzième par mois facturé
        (``"mois"``, une période de 28 à 33 jours compte pour un mois). ``None`` :
        CG et CC au douzième de 28 à 31 jours, le reste au jour. Voir
        :doc:`exemples/exemple_bt_p36_cu_facture_reelle`

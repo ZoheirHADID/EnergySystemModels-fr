@@ -876,7 +876,7 @@ Ou :
 
 .. note::
 
-   L'assiette CTA transport (3 681,88 EUR dans l'exemple) est visible sur la facture EDF.
+   L'assiette CTA transport (3 681,88 EUR dans l'exemple) est visible sur la facture.
    Elle n'est **pas** l'abonnement transport reel (ATRT = 4 176,67 EUR) mais un montant
    calcule a partir de l'ATRD fixe via le coefficient de proportionnalite CRE.
    Ce mecanisme simplifie le calcul de la CTA : au lieu de dependre de l'ATRT reel

@@ -24,7 +24,7 @@ Volume de batiment - CTA et echangeur EC
 
 **À essayer.** Eau à 50 °C au lieu de 70 : soufflage à 15,9 °C, besoin de 1,5 kW. Efficacité de récupération à 80 % au lieu de 65 : besoin de 0,2 kW. Surface de batterie de 2 m² au lieu de 1 : −0,6 kW. Un besoin négatif veut dire que l'air soufflé suffit et que la pièce dépasserait sa consigne.
 
-**Pièges.** La vanne ne règle pas la puissance : la source impose le débit d'eau, l'ouverture ne change que la perte de charge. Pour agir sur la batterie, changez le débit ou la température de la source. À 10 % d'ouverture, la vanne est refusée et la scène échoue ; le volume affiche pourtant « ok » et 0,625 kW, comme s'il n'était pas ventilé. N'utilisez pas cette valeur : lisez d'abord le statut de la scène.
+**Piège.** La vanne ne règle pas la puissance : la source impose le débit d'eau, l'ouverture ne change que la perte de charge. Pour agir sur la batterie, changez le débit ou la température de la source. À 10 % d'ouverture, la vanne est refusée : la batterie et le volume passent en erreur, sans besoin affiché.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

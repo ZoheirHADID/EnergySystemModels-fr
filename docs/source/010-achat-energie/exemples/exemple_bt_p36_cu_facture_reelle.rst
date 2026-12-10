@@ -177,7 +177,7 @@ Pièges
    historique s'applique : gestion et comptage au douzième pour 28 à 31 jours
    seulement, soutirage fixe au prorata des jours. Sur 32 jours, le soutirage
    fixe vaudrait alors 2 465,40 × 32 / 365 = 216,15 EUR, soit 10,70 EUR de trop
-   par rapport à la facture. C'est une pratique du fournisseur (EDF facture au
+   par rapport à la facture. C'est une pratique du fournisseur (certains facturent au
    jour), pas du domaine de tension : lisez l'en-tête des lignes fixes de la
    facture.
 2. **Accise.** Sans ``c_euro_kwh_CSPE_TICFE``, le taux de la grille s'applique

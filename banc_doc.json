@@ -1870,8 +1870,8 @@
   },
   "docs/source/010-achat-energie/contrat_electricite.rst": {
    "blocs": 14,
-   "empreinte": "74c9c9873f1d5afe",
-   "mesure": "2026-12-10T13:34",
+   "empreinte": "7e9733dc608403dc",
+   "mesure": "2026-12-10T14:09",
    "figures": [
     "../images/schema_turpe.svg"
    ],
@@ -1886,7 +1886,7 @@
   "docs/source/010-achat-energie/contrat_gaz.rst": {
    "blocs": 5,
    "empreinte": "2e4132de1930bf0b",
-   "mesure": "2026-12-10T01:28",
+   "mesure": "2026-12-10T14:09",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -1931,7 +1931,7 @@
   "docs/source/010-achat-energie/exemples/exemple_bt_p36_cu_facture_reelle.rst": {
    "blocs": 2,
    "empreinte": "2d658096dfb3010d",
-   "mesure": "2026-12-10T13:34",
+   "mesure": "2026-12-10T14:09",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -2008,7 +2008,7 @@
   "docs/source/010-achat-energie/grilles_turpe.rst": {
    "blocs": 3,
    "empreinte": "3c16a1491dc53d12",
-   "mesure": "2026-12-10T13:35",
+   "mesure": "2026-12-10T14:09",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -2640,8 +2640,8 @@
   },
   "docs/source/interface/scenes/air_comprime_compresseur_a_vitesse_variable_ballon_et_purge.rst": {
    "blocs": 0,
-   "empreinte": "4590d110d67e97f3",
-   "mesure": "2026-12-08T14:07",
+   "empreinte": "1fb19a9d8038d539",
+   "mesure": "2026-12-10T14:10",
    "figures": [
     "../../images/scene_air_comprime_compresseur_a_vitesse_variable_ballon_et_purge.svg"
    ],
@@ -2655,8 +2655,8 @@
   },
   "docs/source/interface/scenes/air_comprime_compresseur_tout_ou_rien_ballon_dimensionne_et_purge.rst": {
    "blocs": 0,
-   "empreinte": "d8a591e58aafea30",
-   "mesure": "2026-12-08T14:07",
+   "empreinte": "1c8c4bcfaa5df1b8",
+   "mesure": "2026-12-10T14:10",
    "figures": [
     "../../images/scene_air_comprime_compresseur_tout_ou_rien_ballon_dimensionne_et_purge.svg"
    ],
@@ -4200,8 +4200,8 @@
   },
   "docs/source/interface/scenes/volume_de_batiment_cta_et_echangeur_ec.rst": {
    "blocs": 0,
-   "empreinte": "9223de27015fdac0",
-   "mesure": "2026-12-08T14:07",
+   "empreinte": "3d29c94d974bd6f0",
+   "mesure": "2026-12-10T14:10",
    "figures": [
     "../../images/scene_volume_de_batiment_cta_et_echangeur_ec.svg"
    ],

@@ -692,16 +692,12 @@ DEROULER = ("Double-cliquez sur le nœud *Séries chronologiques*, puis **Simule
             "que les réseaux hydrauliques et répond « type de composant non traduit ».")
 
 
-PURGE = (" **Piège.** Le nœud *Purge condensat* affiche 3 600 kg/h : c'est la capacité saisie "
-         "(1 kg/s), pas le condensat évacué. Lisez la purge sur le nœud du ballon.")
-
-
 def obs_air_tout_ou_rien(m):
     return ("**Simuler** ne calcule que le premier pas. " + DEROULER + " Déroulé du 10/12/2026 "
             "(61 pas de 10 s) : la pression oscille entre 7,9 et 8,6 bar et le compresseur "
             "démarre 5 fois, toutes les 140 à 150 s. La formule donne 120 s pour une bande de "
             "0,5 bar. Les deux derniers cycles parcourent 0,57 bar, car le régulateur ne lit la "
-            "pression que toutes les 10 s : la formule donne alors 136 s, pour 140 s relevées." + PURGE)
+            "pression que toutes les 10 s : la formule donne alors 136 s, pour 140 s relevées.")
 
 
 def obs_air_vitesse_variable(m):
@@ -712,7 +708,7 @@ def obs_air_vitesse_variable(m):
             "à 0,45 kg/s ; la pression tombe à 5,9 bar en un pas, puis repasse 8 bar en 75 s avec "
             "un léger dépassement (8,11 bar). Le débit se stabilise à 0,455 kg/s : l'appel, plus "
             "0,005 kg/s de condensat purgé. Pour limiter cette chute, augmentez le volume du "
-            "ballon ou les gains du régulateur." + PURGE)
+            "ballon ou les gains du régulateur.")
 
 
 def obs_pv_batterie(m):
@@ -793,10 +789,9 @@ def obs_volume_cta(m):
             "**À essayer.** Eau à 50 °C au lieu de 70 : soufflage à 15,9 °C, besoin de 1,5 kW. Efficacité de récupération "
             "à 80 % au lieu de 65 : besoin de 0,2 kW. Surface de batterie de 2 m² au lieu de 1 : −0,6 kW. Un besoin "
             "négatif veut dire que l'air soufflé suffit et que la pièce dépasserait sa consigne.\n\n"
-            "**Pièges.** La vanne ne règle pas la puissance : la source impose le débit d'eau, l'ouverture ne change que la "
+            "**Piège.** La vanne ne règle pas la puissance : la source impose le débit d'eau, l'ouverture ne change que la "
             "perte de charge. Pour agir sur la batterie, changez le débit ou la température de la source. À 10 % "
-            "d'ouverture, la vanne est refusée et la scène échoue ; le volume affiche pourtant « ok » et 0,625 kW, comme "
-            "s'il n'était pas ventilé. N'utilisez pas cette valeur : lisez d'abord le statut de la scène.")
+            "d'ouverture, la vanne est refusée : la batterie et le volume passent en erreur, sans besoin affiché.")
 
 
 def obs_synthetique(m):

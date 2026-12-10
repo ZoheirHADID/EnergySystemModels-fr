@@ -1683,7 +1683,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Constat.** Scène tout-ou-rien, pas 5 : compresseur 0,05 kg/s, `purge_flow` 0,00066 kg/s, mais `Drain.F` = 1,0 kg/s. Le nœud Sortie affiche 3 600 kg/h. Un composant branché sur la purge recevrait 1 500 fois trop de condensat.
 - **Attendu.** `Drain.F = purge_flow`.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-purge-ballon-2026-12-10.md`.
-- **Statut.** ouvert. Après correction : retirer `PURGE` du générateur et refaire les deux pages (`python tools/scenes_exemple.py "Air comprime - compresseur"`).
+- **Statut.** corrigé (VB51, `70dcbb53`, 202612100010) ; piège retiré, deux pages refaites le 2026-12-10.
 
 ## 2026-12-10 — Scène livrée « Volume de batiment - CTA et echangeur EC » : ne calcule rien, dite convergée
 
@@ -1711,7 +1711,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Page.** `interface/scenes/volume_de_batiment_cta_et_echangeur_ec`.
 - **Constat.** Vanne à 10 % : la batterie est en erreur. Le volume affiche « ok » et 0,625 kW, moins que les 0,850 kW de la scène livrée, car il se calcule sans air neuf. La scène est bien en échec.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-volume-air-en-erreur-2026-12-10.md`.
-- **Statut.** ouvert. Après correction : retirer la dernière partie des pièges de `obs_volume_cta`.
+- **Statut.** corrigé (VB55, `49fad608`, 202612100010), rejoué : vanne à 10 %, aucun besoin affiché. Page refaite le 2026-12-10.
 
 ## 2026-12-10 — `FreshAir.P` ignoré : CTA en altitude calculée au niveau de la mer
 

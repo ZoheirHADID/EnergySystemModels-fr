@@ -3247,3 +3247,11 @@ expliqués dans la page.
 - **Mesuré.** Débit de frigoporteur de 1 à 100 : même puissance. Pas de 60 s à 1 s : 941 à 432 g. `CroissanceDuGivre` : 10,69 à 10,94 g, stable.
 - **Défauts.** `BUGS_LIB.md`, demande à la bibliothèque.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Autres modèles dynamiques du guide : le résultat dépend-il du pas de temps ?
+
+## 2026-12-10 (midi, 160) — Trois corrections de la bibliothèque reprises
+
+- **Unité.** Pages qui décrivaient des défauts corrigés par VB51, VB55 et VB56 (PyPI 202612100010).
+- **Fait.** Scènes d'air comprimé : piège de la purge retiré. Scène « Volume de batiment » : la fausse valeur à 10 % d'ouverture n'existe plus. `grilles_turpe` régénérée ; dernières mentions d'un fournisseur retirées de trois pages d'achat d'énergie.
+- **Mesuré.** Purge : 0 kg/h au premier pas au lieu de 3 600. Volume : aucun besoin affiché au lieu de 0,625 kW ; scène livrée inchangée à 0,850 kW. Grilles : notes seules modifiées, aucun coefficient.
+- **En file côté bibliothèque.** VB57 échangeur givrant, VB58 pression d'air neuf, VB59 réglages de CTA.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Dépendance au pas de temps des modèles dynamiques (ballons, bâtiment, chambre froide).
