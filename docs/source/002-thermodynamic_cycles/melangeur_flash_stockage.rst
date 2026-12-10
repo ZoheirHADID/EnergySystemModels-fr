@@ -469,6 +469,101 @@ Sortie réelle :
 Divisez le pas par 10 : si la pression ne bouge plus à la précision voulue, il est assez court. Ici, 60 s donnent la
 pression à 1 % près. Un seul pas de 600 s se trompe de 9 %.
 
+.. _volume_reservoir_air:
+
+Quel volume de réservoir d'air comprimé ?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Deux besoins, deux calculs : limiter les démarrages du compresseur, ou couvrir un appel d'air ponctuel.
+
+.. code-block:: python
+
+    from ThermodynamicCycles.FlashTank.receiver_sizing import receiver_volume_intermittent, receiver_volume_load_unload
+
+    # Compresseur tout ou rien : 10 m3/min d'air libre, un cycle toutes les 30 s au plus, 0,5 bar entre marche et arrêt
+    COMPRESSEUR = dict(q_c=10 / 60, p1=1.0e5, T1=293.15, T0=308.15)      # m3/s, Pa absolus, K (aspiration), K (réservoir)
+    V = receiver_volume_load_unload(**COMPRESSEUR, f_max=1 / 30, dp_band=0.5e5)
+    print(f"marche / arrêt : {1000 * V:.0f} litres")
+
+    # Durée d'un cycle avec ce volume, selon la demande d'air
+    def duree_cycle(volume, part, dp_band=0.5e5):
+        q = COMPRESSEUR["q_c"] * COMPRESSEUR["T0"] / COMPRESSEUR["T1"] * COMPRESSEUR["p1"]      # débit ramené au réservoir, Pa.m3/s
+        return volume * dp_band * (1 / (q * part) + 1 / (q * (1 - part)))
+
+    for part in (0.1, 0.3, 0.5, 0.7, 0.9):
+        print(f"  demande à {100 * part:.0f} % du débit : un cycle toutes les {duree_cycle(V, part):.0f} s")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    marche / arrêt : 2628 litres
+      demande à 10 % du débit : un cycle toutes les 83 s
+      demande à 30 % du débit : un cycle toutes les 36 s
+      demande à 50 % du débit : un cycle toutes les 30 s
+      demande à 70 % du débit : un cycle toutes les 36 s
+      demande à 90 % du débit : un cycle toutes les 83 s
+
+Le pire cas est une demande à **mi-débit** : le réservoir se remplit et se vide aussi vite. C'est lui que la formule
+retient.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 26 74
+
+   * - Réglage
+     - Valeur à saisir
+   * - ``q_c``
+     - Débit du compresseur en **air libre**, en m³/s. À vitesse variable : débit à la vitesse minimale
+   * - ``p1``, ``T1``
+     - Pression absolue (Pa) et température maximale (K) à l'aspiration
+   * - ``T0``
+     - Température de l'air dans le réservoir, en K : environ 10 K au-dessus du local
+   * - ``f_max``
+     - Cycles par seconde admis par le constructeur. ``1 / 30`` chez Atlas Copco
+   * - ``dp_band``
+     - Écart de pression entre marche et arrêt, en **Pa**
+
+.. code-block:: python
+
+    # variante : écart de pression entre marche et arrêt
+    for bande in (0.3, 0.5, 1.0):
+        V = receiver_volume_load_unload(**COMPRESSEUR, f_max=1 / 30, dp_band=bande * 1e5)
+        print(f"écart {bande} bar : {1000 * V:.0f} litres")
+
+    # variante : une machine prend 100 l/s pendant 20 s ; le réseau peut passer de 7,0 à 6,2 bar
+    V = receiver_volume_intermittent(q=0.100, t=20, p_high=7.0e5, p_low=6.2e5, p_free_air=1.0e5)
+    print(f"appel ponctuel : {1000 * V:.0f} litres, jusqu'à {1400 * V:.0f} si l'air n'a pas le temps de se réchauffer")
+
+    # cas refusé : pressions inversées
+    try:
+        receiver_volume_intermittent(q=0.100, t=20, p_high=6.2e5, p_low=7.0e5, p_free_air=1.0e5)
+    except ValueError as refus:
+        print("refusé :", refus)
+
+    # contrôle : manuel Atlas Copco 2015
+    V1 = receiver_volume_load_unload(q_c=0.450, p1=1e5, T1=303, T0=313, f_max=1 / 30, dp_band=0.5e5)
+    V2 = receiver_volume_intermittent(q=0.200, t=40, p_high=6.42e5, p_low=5.5e5, p_free_air=1e5)
+    print(f"§ 5.3.3 : {1000 * V1:.0f} litres (imprimé 6895) ; § 5.6 : {1000 * V2:.0f} litres (publié 8700)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    écart 0.3 bar : 4380 litres
+    écart 0.5 bar : 2628 litres
+    écart 1.0 bar : 1314 litres
+    appel ponctuel : 2500 litres, jusqu'à 3500 si l'air n'a pas le temps de se réchauffer
+    refusé : receiver_volume_intermittent : p_high > p_low attendu
+    § 5.3.3 : 6973 litres (imprimé 6895) ; § 5.6 : 8696 litres (publié 8700)
+
+* **Doubler le volume permet de réduire l'écart de moitié**, donc de baisser la pression haute du compresseur.
+* **Prenez la taille du commerce au-dessus** : c'est un volume minimal.
+* **Appel ponctuel** : la formule ne compte pas l'air fourni par le compresseur pendant l'appel. Placez le réservoir près de la machine.
+  Le compresseur doit pouvoir le remplir avant l'appel suivant.
+* **Contrôle** : Atlas Copco, *Compressed Air Manual*, 8ᵉ éd., 2015, § 5.3.3 p. 116 et § 5.6 p. 120. Le second cas est exact à l'arrondi. Pour le
+  premier, le manuel imprime 6,895, soit 1,1 % de moins que sa propre formule avec ses données.
+
 .. _reservoir_air_comprime:
 
 Réservoir d'air comprimé : condensat et purge

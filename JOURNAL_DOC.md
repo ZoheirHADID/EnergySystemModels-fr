@@ -3475,3 +3475,10 @@ expliqués dans la page.
 - **Défaut.** `terminal=True` rend le plus petit diamètre (80 m/s dans l'exemple), entrées non vérifiées : BUGS_LIB et demande `dimensionnement-gaines`.
 - **Banc.** 147 personnalisables, 152 sans exemple, 299 pages, aucun recul. **Build.** 0 warning.
 - **Suivant.** Réservoir d'air comprimé (`receiver_sizing`, absent du guide) ; reprise après VB60 (pompe).
+
+## 2026-12-10 (soir, 189) — Volume d'un réservoir d'air comprimé
+
+- **Unité.** `FlashTank.receiver_sizing` (absent du guide) ; page `melangeur_flash_stockage`, section `volume_reservoir_air`.
+- **Fait.** Volume pour limiter les cycles, volume pour un appel ponctuel, effet de l'écart de pression, refus.
+- **Contrôle.** Atlas Copco 2015 § 5.6 p. 120 : 8 696 l pour 8 700 ; § 5.3.3 p. 116 : 6 973 l pour 6 895 imprimés (erreur du manuel). Bilan de cycle indépendant : 30 s à mi-débit.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** `Exergy` (`stream_exergy`, `ControlRegion`), `ProjectEconomics` ; reprise après VB60 (pompe).
