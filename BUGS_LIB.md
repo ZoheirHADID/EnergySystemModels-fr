@@ -1806,3 +1806,12 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Traitement dans le guide.** `compressor`, section `compresseur_fluide_sec` : fluides nommés, calcul par CoolProp seul.
 - **Demande.** `sprint/demande-loop-doc-fr-fluides-sans-conductivite-2026-12-10.md`.
 - **Statut.** ouvert.
+
+## `PV.Electrique` — kVA additionnés sans phase, module au-dessus de sa puissance crête (2026-12-10)
+
+- **Constat 1.** `NoeudElectrique` additionne les puissances apparentes. Atelier 100 kW à cos φ 0,80 et onduleur de 60 kW : 65 kVA au lieu de 85. Juste seulement à cos φ égaux.
+- **Constat 2.** `GenerateurPV.depuis_module` sans `s_dispo_kVA` : un module de 220 Wc rend 350 W sans message ; le refus ne vient qu'à U0²/4R = 365 W.
+- **Constat 3.** `Onduleur` sans puissance maximale (dit dans la docstring).
+- **Traitement dans le guide.** `009-pv-solaire`, section `pv_composants_chaine`.
+- **Demande.** `sprint/demande-loop-doc-fr-pv-composants-electriques-2026-12-10.md`.
+- **Statut.** ouvert.

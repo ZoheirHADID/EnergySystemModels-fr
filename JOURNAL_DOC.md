@@ -3404,3 +3404,11 @@ expliqués dans la page.
 - **Contrôle.** Arpagaus et al. 2018, p. 23 du manuscrit : R600, 5,2 / 17,4 / 13,7 K pour 5 / 18 / 14 publiés.
 - **Défaut.** 73 fluides CoolProp sur 135 refusés par `FluidPort` faute de conductivité : BUGS_LIB et demande à la bibliothèque.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Options de `PV` et `EnergyBill` ; `Winandy` au-delà de 38 tr/s ; reprises après VB60 et VB65.
+
+## 2026-12-10 (après-midi, 180) — Photovoltaïque : composants enchaînés, cos φ du site
+
+- **Unité.** `PV.Electrique` (`s_dispo_kVA`, `resistance_module_ohm`, puissances de batterie, `facteur_puissance` absents du guide) ; page `009-pv-solaire`, renvoi depuis `012-electrical`.
+- **Fait.** Chaîne champ → onduleur → batterie → site → réseau sur quatre instants, dégradation du cos φ avec le photovoltaïque, deux pièges.
+- **Contrôle.** Pas de cas chiffré publié. Principe : Hofmann et al. 2012, ch. 16 p. 189-193 ; chiffres par S² = P² + Q².
+- **Défauts.** kVA additionnés sans phase, module au-dessus de sa crête : BUGS_LIB et demande à la bibliothèque.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** `EnergyBill` (options absentes) ; reprises après VB60 et VB65.

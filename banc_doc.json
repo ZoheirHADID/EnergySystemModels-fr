@@ -1836,9 +1836,9 @@
    "recul": null
   },
   "docs/source/009-pv-solaire/index.rst": {
-   "blocs": 16,
-   "empreinte": "9d2d6800803d28af",
-   "mesure": "2026-12-10T08:58",
+   "blocs": 19,
+   "empreinte": "34f4aaf1895777c6",
+   "mesure": "2026-12-10T17:21",
    "figures": [
     "/images/schema_pv_installation.svg",
     "/009-pv-solaire/figures/009_pv_plot_production.png",
@@ -2153,7 +2153,7 @@
   "docs/source/012-electrical/index.rst": {
    "blocs": 7,
    "empreinte": "6783aa030968bfa5",
-   "mesure": "2026-12-10T12:33",
+   "mesure": "2026-12-10T17:21",
    "figures": [
     "/images/schema_electrique_compensation.svg",
     "/images/schema_electrique_transfo.svg"

@@ -331,6 +331,8 @@ Pièges
   sur le rendement du moteur.
 * ``cos_phi`` hors de ]0, 1], ``I`` négatif ou ``gamme`` inconnue lèvent
   ``ValueError`` dès la création de l'objet.
+* **Site avec photovoltaïque** : le cos φ au compteur baisse, les condensateurs sont à
+  recalculer. Exemple chiffré : :ref:`pv_composants_chaine`.
 
 .. _electrical-transformerenergybalance:
 

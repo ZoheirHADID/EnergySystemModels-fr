@@ -895,6 +895,148 @@ d'autoconsommation tombe de 80 à 64 %, quand l'autoproduction passe de 38 à
 le surplus du week-end reste hors de sa portée. C'est l'arbitrage à chiffrer avec le prix évité et le tarif d'injection,
 que ``summary`` confond en un seul ``tarif_elec_eur_mwh``.
 
+.. _pv_composants_chaine:
+
+Enchaîner les composants électriques
+====================================
+
+**À quoi ça sert.** Suivre la puissance du champ jusqu'au réseau à un instant donné, et voir ce
+qui limite la batterie. Pour une année entière, gardez ``simuler_autoconsommation`` (étape 5).
+
+.. code-block:: python
+
+   import pvlib
+   from PV.Electrique import GenerateurPV, Onduleur, Reseau, StockageBatterie, Utilisation
+
+   module = pvlib.pvsystem.retrieve_sam("SandiaMod")["Canadian_Solar_CS5P_220M___2009_"]
+   crete_kW = 77 * module["Vmpo"] * module["Impo"] / 1000
+
+   def instant(ensoleillement, P_site_kW, batterie, duree_h=1.0):
+       """Un pas de temps : 7 chaînes de 11 modules, onduleur, batterie, site, réseau (cos φ = 1)."""
+       champ = GenerateurPV.depuis_module(module, 11, 7, s_dispo_kVA=crete_kW * ensoleillement)
+       champ.calculate(crete_kW)                                    # demande : tout ce qui est disponible
+       onduleur = Onduleur(rendement=0.96)
+       onduleur.calculate(champ.S_sortie_kVA, champ.U_V)
+       site = Utilisation(puissance_kW=P_site_kW).calculate()
+       surplus = onduleur.S_sortie_kVA - site
+       echange_batterie = batterie.calculate(surplus, duree_h)      # surplus : charge ; manque : décharge
+       reseau = Reseau()
+       reseau.calculate(surplus + echange_batterie)
+       return champ, onduleur, batterie, reseau
+
+   batterie = StockageBatterie(capacite_kWh=20, soc=0.5, soc_min=0.1, soc_max=0.9, puissance_charge_kW=6,
+                               puissance_decharge_kW=8, rendement_aller_retour=0.90)
+   for nom, soleil, site_kW in (("midi", 1.0, 5.0), ("14 h", 0.8, 10.0), ("soir", 0.0, 10.0), ("nuit", 0.0, 8.0)):
+       champ, onduleur, _, reseau = instant(soleil, site_kW, batterie)
+       print(f"{nom} : onduleur {onduleur.S_sortie_kVA:4.1f} kW, site {site_kW:4.1f}, batterie à {100 * batterie.soc:2.0f} % "
+             f"({batterie.sature}), injecté {reseau.injection_kVA:4.1f}, soutiré {reseau.soutirage_kVA:3.1f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   midi : onduleur 16.2 kW, site  5.0, batterie à 78 % (puissance de charge), injecté  5.2, soutiré 0.0
+   14 h : onduleur 13.0 kW, site 10.0, batterie à 90 % (plage de SOC), injecté  0.6, soutiré 0.0
+   soir : onduleur  0.0 kW, site 10.0, batterie à 48 % (puissance de décharge), injecté  0.0, soutiré 2.0
+   nuit : onduleur  0.0 kW, site  8.0, batterie à 10 % (plage de SOC), injecté  0.0, soutiré 0.8
+
+Entre parenthèses, ce qui a limité la batterie. À midi et le soir, c'est sa **puissance** ; à
+14 h et la nuit, sa **capacité**. Une batterie plus grosse n'aurait donc rien changé à midi.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 36 64
+
+   * - Réglage
+     - Ce qu'il change
+   * - ``GenerateurPV`` : ``s_dispo_kVA``
+     - Puissance disponible à cet instant. **À saisir toujours**, voir les pièges
+   * - ``GenerateurPV`` : ``resistance_module_ohm``
+     - Chute de tension par module. ``depuis_module`` la déduit de la fiche
+   * - ``StockageBatterie`` : ``capacite_kWh``, ``soc``, ``soc_min``, ``soc_max``
+     - Énergie, charge au départ et plage permise
+   * - ``StockageBatterie`` : ``puissance_charge_kW``, ``puissance_decharge_kW``
+     - Puissances maximales. La décharge prend la valeur de la charge si elle manque
+   * - ``Utilisation`` : ``facteur_puissance``
+     - cos φ du site. Voir la variante avant de le changer
+
+Variante : le cos φ du site se dégrade avec le photovoltaïque
+-------------------------------------------------------------
+
+L'onduleur fournit les kW. Les kvar des moteurs viennent toujours du réseau. Le cos φ vu par le
+compteur baisse donc, sans qu'aucun appareil du site ait changé.
+
+.. code-block:: python
+
+   # variante : atelier de 100 kW à cos φ = 0,80 ; l'onduleur ne fournit que de la puissance active
+   import math
+   from PV.Electrique import NoeudElectrique
+
+   def livraison(P_site, cos_phi, P_pv):
+       """Puissances active (kW), réactive (kvar) et apparente (kVA) au point de livraison."""
+       P, Q = P_site - P_pv, P_site * math.tan(math.acos(cos_phi))
+       return P, Q, math.hypot(P, Q)
+
+   for P_pv in (0, 40, 60, 80):
+       P, Q, S = livraison(100, 0.80, P_pv)
+       noeud = NoeudElectrique()
+       noeud.brancher("onduleur", P_pv)
+       noeud.brancher("atelier", Utilisation(100, facteur_puissance=0.80).calculate(), aval=True)
+       print(f"PV {P_pv:2d} kW : réseau {P:3.0f} kW, {Q:.0f} kvar, {S:3.0f} kVA, cos φ {P / S:.2f}, "
+             f"tan φ {Q / P:.2f} ; nœud de la bibliothèque {-noeud.calculate():3.0f} kVA ; "
+             f"condensateurs pour tan φ = 0,4 : {Q - 0.4 * P:.0f} kvar")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   PV  0 kW : réseau 100 kW, 75 kvar, 125 kVA, cos φ 0.80, tan φ 0.75 ; nœud de la bibliothèque 125 kVA ; condensateurs pour tan φ = 0,4 : 35 kvar
+   PV 40 kW : réseau  60 kW, 75 kvar,  96 kVA, cos φ 0.62, tan φ 1.25 ; nœud de la bibliothèque  85 kVA ; condensateurs pour tan φ = 0,4 : 51 kvar
+   PV 60 kW : réseau  40 kW, 75 kvar,  85 kVA, cos φ 0.47, tan φ 1.87 ; nœud de la bibliothèque  65 kVA ; condensateurs pour tan φ = 0,4 : 59 kvar
+   PV 80 kW : réseau  20 kW, 75 kvar,  78 kVA, cos φ 0.26, tan φ 3.75 ; nœud de la bibliothèque  45 kVA ; condensateurs pour tan φ = 0,4 : 67 kvar
+
+* **Avec 60 kW de panneaux, le cos φ tombe de 0,80 à 0,47.** La puissance apparente ne baisse que
+  de 125 à 85 kVA. Ne réduisez pas la puissance souscrite de 60.
+* **Les condensateurs sont à revoir** : 59 kvar au lieu de 35 pour tenir un tan φ de 0,4. Ce seuil
+  est celui de l'exemple ; prenez celui de votre contrat.
+* **Le nœud de la bibliothèque se trompe ici** : il annonce 65 kVA au lieu de 85. Il additionne
+  les kVA comme des kW, ce qui n'est juste que si tous les cos φ sont égaux. Employez
+  ``livraison``.
+
+**Source du principe** : Hofmann, Schlabbach et Just, *Reactive Power Compensation*, Wiley, 2012,
+ch. 16, p. 189-193. La figure 16.2 p. 192 montre un site dont le cos φ passe de 0,73 à 0,23 quand
+son générateur couvre une partie des kW. Les auteurs conseillent alors de compenser jusqu'à cos φ = 1. La
+figure ne donne pas les puissances : elle confirme l'effet, pas les chiffres ci-dessus, calculés
+par :math:`S^2 = P^2 + Q^2`.
+
+Pièges de ces composants
+------------------------
+
+.. code-block:: python
+
+   for demande in (0.200, 0.2197, 0.300, 0.350, 0.400):             # kW demandés à un seul module de 220 Wc
+       g = GenerateurPV.depuis_module(module)
+       try:
+           g.calculate(demande)
+           print(f"{1000 * demande:.0f} W demandés : {1000 * g.S_sortie_kVA:.0f} W rendus, {g.U_V:.1f} V, {g.I_A:.2f} A")
+       except ValueError as e:
+           print("refusé :", e)
+
+Sortie réelle :
+
+.. code-block:: text
+
+   200 W demandés : 200 W rendus, 49.5 V, 4.04 A
+   220 W demandés : 220 W rendus, 48.3 V, 4.55 A
+   300 W demandés : 300 W rendus, 42.1 V, 7.12 A
+   350 W demandés : 350 W rendus, 35.6 V, 9.84 A
+   refusé : courant_serie : la puissance demandée (400.0 W) dépasse ce que la maille peut fournir (U0²/4R = 364.7 W) : aucune solution.
+
+* **Un module de 220 Wc livre 350 W sans message** si ``s_dispo_kVA`` n'est pas saisie. La droite
+  tension-courant n'est juste qu'entre le point à vide et le point de puissance maximale.
+* **L'onduleur n'a pas de puissance maximale.** À midi, il rend 16,2 kW, alors que celui de
+  l'étape 2 est limité à 15. Plafonnez vous-même, ou employez ``SolarSystem``.
+
 Paramètres à personnaliser
 ==========================
 
