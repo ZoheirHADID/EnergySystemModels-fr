@@ -244,6 +244,7 @@ d'isolation.
    Le modèle est **stationnaire et unidimensionnel** : il ignore l'inertie de la
    paroi, les ponts thermiques et la migration de vapeur. Il répond à « combien
    de watts en régime établi », pas à « quelle température demain matin ».
+   Pour l'amortissement et le déphasage d'un mur : :ref:`paroi_inertie`.
 
 ----
 

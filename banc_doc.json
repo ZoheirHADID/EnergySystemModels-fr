@@ -2,9 +2,9 @@
  "version": 1,
  "pages": {
   "docs/source/001-heat_transfer/composite_wall_heat_transfer.rst": {
-   "blocs": 5,
-   "empreinte": "94963fdb8e58d42e",
-   "mesure": "2026-12-09T21:24",
+   "blocs": 8,
+   "empreinte": "08896f7d69dbfff9",
+   "mesure": "2026-12-10T18:10",
    "figures": [
     "../images/schema_mur_composite.svg"
    ],
@@ -4258,7 +4258,7 @@
   "docs/source/quickstart.rst": {
    "blocs": 5,
    "empreinte": "0b7f8ee877216590",
-   "mesure": "2026-12-10T17:30",
+   "mesure": "2026-12-10T18:10",
    "figures": [],
    "blocage": null,
    "motif": "",

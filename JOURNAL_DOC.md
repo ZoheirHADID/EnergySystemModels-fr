@@ -3443,3 +3443,11 @@ expliqués dans la page.
 - **Source.** Guide 2026 du ministère p. 17-18, notice DGFiP 2040-TIC, six avis de la CRE ; documents rangés dans la bibliothèque.
 - **Défauts.** Accise d'août 2026 absente, coefficient de CTA 2021 et 2022 : BUGS_LIB et demande à la bibliothèque.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Reprises après VB66 et VB60 ; options Sonalgaz d'`EnergyBill`.
+
+## 2026-12-10 (après-midi, 185) — Paroi composite : amortissement et déphasage
+
+- **Unité.** `HeatTransfer.CompositeWall` (`reponse_frequentielle`, `reduire_3r2c`, `thickness_for_heat_loss`, `capacite_volumique` absents du guide) ; pages `composite_wall_heat_transfer` et `quickstart`.
+- **Fait.** Comparaison de trois murs de même U, épaisseur d'isolant pour une perte visée, refus, contrôle publié. Affirmation fausse corrigée (« aucune méthode ne rend l'épaisseur »).
+- **Contrôle.** Wang et Xu 2006, tableaux 1 et 2 p. 427 : déphasage sur 24 h identique, amortissement +0,6 %, réduction 3R2C de −1,0 à +2,0 %.
+- **Outil.** Nouveau relevé des champs de dataclass, méthodes et fonctions absents du guide (hors dépôt). À traiter ensuite : `lame_air='cavite'` et émissivités (`CompositeWall`), `cout_annuel` (`FanPower`), `Filter`, `Balancing`, `DuctSizing`, vitrages (`Building.vitrage`), `receiver_sizing`.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** Lame d'air en cavité ; reprises après VB66 et VB60.

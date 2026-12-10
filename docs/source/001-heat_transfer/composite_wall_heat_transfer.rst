@@ -255,11 +255,190 @@ Pièges d'usage
   de roche…), ne passer que ``conductivity``.
 - **Lame d'air.** ``material='Air'`` applique une résistance tabulée selon
   l'épaisseur (0,11 à 0,16 m²·K/W), et non une conduction.
-- **Pas de dimensionnement inverse.** Aucune méthode ne rend l'épaisseur
-  d'isolant nécessaire pour une perte cible : balayer les épaisseurs ou
-  résoudre par dichotomie dans le code appelant.
+- **Épaisseur pour une perte visée** : ``thickness_for_heat_loss`` la donne directement
+  (:ref:`exemple <paroi_inertie>`). Elle ne modifie pas la paroi.
 - **Ordre des couches.** La première couche ajoutée touche le milieu à ``Te``,
   la dernière celui à ``Ti``.
+
+.. _paroi_inertie:
+
+Inertie : amortissement et déphasage d'une paroi
+------------------------------------------------
+
+**À quoi ça sert.** Comparer des murs de même U face à la chaleur d'une journée d'été. Donnez à chaque
+couche sa capacité volumique ρ·cp ; ``reponse_frequentielle`` fait le reste.
+
+.. code-block:: python
+
+   import math
+   import numpy as np
+   from HeatTransfer import CompositeWall
+
+   BETON = dict(thickness=0.20, conductivity=1.63, capacite_volumique=2300 * 1000)     # ρ·cp en J/(m³·K)
+   ISOLANT = dict(thickness=0.14, conductivity=0.035, capacite_volumique=30 * 1030)
+   TOLE = dict(thickness=0.001, conductivity=50, capacite_volumique=7800 * 480)
+
+   def paroi(*couches):
+       """Couches de l'EXTÉRIEUR vers l'intérieur."""
+       p = CompositeWall.Object(he=25, hi=7.7, Ti=20, Te=0, A=1)
+       for c in couches:
+           p.add_layer(**c)
+       p.calculate()
+       return p
+
+   def journee(p, periode_h=24):
+       """Amortissement (-), déphasage (h) et admittance intérieure (W/m²K) pour un cycle d'une journée."""
+       _, traversant, interieur = p.reponse_frequentielle([2 * math.pi / (periode_h * 3600)])[:, 0]
+       retard = (-np.angle(-traversant)) % (2 * math.pi) * periode_h / (2 * math.pi)
+       return abs(traversant) * p.R_total, retard, abs(interieur)
+
+   MURS = {"béton isolé par l'extérieur": (ISOLANT, BETON), "béton isolé par l'intérieur": (BETON, ISOLANT),
+           "bardage métallique isolé": (TOLE, ISOLANT, TOLE)}
+   for nom, couches in MURS.items():
+       p = paroi(*couches)
+       f, retard, admittance = journee(p)
+       print(f"{nom:28s} : U {1 / p.R_total:.3f} W/m2K, amortissement {f:.2f}, déphasage {retard:4.1f} h, "
+             f"admittance intérieure {admittance:.2f} W/m2K")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   béton isolé par l'extérieur  : U 0.233 W/m2K, amortissement 0.17, déphasage  8.4 h, admittance intérieure 5.82 W/m2K
+   béton isolé par l'intérieur  : U 0.233 W/m2K, amortissement 0.32, déphasage  7.5 h, admittance intérieure 0.27 W/m2K
+   bardage métallique isolé     : U 0.240 W/m2K, amortissement 0.99, déphasage  1.0 h, admittance intérieure 0.44 W/m2K
+
+* **Amortissement** : part de la variation extérieure qui traverse le mur. Plus il est bas, mieux c'est.
+  À U égal, le bardage laisse passer 99 % de la pointe, une heure après ; le béton isolé par l'extérieur,
+  17 %, huit heures après.
+* **Admittance intérieure** : chaleur que le mur absorbe quand l'air de la pièce varie de 1 K. Le béton isolé
+  par l'extérieur absorbe vingt fois plus que le même béton isolé par l'intérieur : sa masse reste
+  au contact de la pièce.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 66
+
+   * - Réglage
+     - Valeur à saisir
+   * - ``capacite_volumique``
+     - ρ·cp de la couche, en J/(m³·K). La bibliothèque n'en fournit aucune. ``0`` : couche sans masse
+   * - ``periode_h`` (fonction de l'exemple)
+     - 24 pour une journée, 168 pour une semaine
+   * - ``he``, ``hi``
+     - Échanges de surface, en W/(m²·K). Ils comptent dans l'amortissement
+
+.. code-block:: python
+
+   # variante : quelle épaisseur d'isolant pour perdre 4 W/m2 entre 20 et 0 °C ?
+   p = paroi(ISOLANT, BETON)
+   e = p.thickness_for_heat_loss(0, Q_target_W=4.0)                   # couche 0 = la première ajoutée ; A = 1 m2
+   verif = paroi({**ISOLANT, "thickness": e}, BETON)
+   f, retard, _ = journee(verif)
+   print(f"isolant : {1000 * e:.0f} mm, perte {verif.Q:.2f} W/m2, amortissement {f:.2f}, déphasage {retard:.1f} h")
+
+   # cas refusés
+   for essai in (lambda: p.thickness_for_heat_loss(1, 1.0),           # avec le béton seul
+                 lambda: journee(paroi(dict(thickness=0.20, conductivity=1.63)))):
+       try:
+           essai()
+       except ValueError as refus:
+           print("refusé :", refus)
+
+Sortie réelle :
+
+.. code-block:: text
+
+   isolant : 165 mm, perte 4.00 W/m2, amortissement 0.16, déphasage 8.7 h
+   refusé : Deperdition cible 1 W inatteignable pour la couche 1 dans [0 ; 1] m : Q va de 4.79631 W (e_min) a 4.18116 W (e_max) ; epaisseur requise 25.8031 m.
+   refusé : regime dynamique : capacite volumique manquante pour la couche None (add_layer(..., capacite_volumique=rho*cp) ; 0 pour une couche sans masse)
+
+* **Le soleil n'est pas compté.** Le calcul part d'une variation de température extérieure, pièce à température
+  constante. Pour un bâtiment entier sur une année : :doc:`../003-batiment/enveloppe_orientee`.
+* **N'employez pas** ``pas_de_temps`` **pour un mur isolé** : cette méthode met toute la masse à la température
+  ``Ti``, isolant ou non entre les deux.
+
+Contrôle sur un mur publié
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+   # Wang & Xu 2006, tableau 1 : brique 105 mm, lame d'air 0,180 m2K/W, béton 100 mm
+   mur = CompositeWall.Object(he=1 / 0.060, hi=1 / 0.120, Ti=20, Te=0, A=1)
+   mur.add_layer(0.105, conductivity=0.84, capacite_volumique=1700 * 800)
+   mur.add_layer(0.180, conductivity=1.0, capacite_volumique=0)       # lame d'air : R = 0,180, sans masse
+   mur.add_layer(0.100, conductivity=1.63, capacite_volumique=2300 * 1000)
+   mur.calculate()
+
+   # Coefficients publiés (pas d'une heure), calculés par une autre méthode
+   b = (0.000179, 0.013915, 0.043460, 0.018036, 0.001034, 0.000005)
+   d = (1.0, -1.620834, 0.726131, -0.065025, 0.001594)
+   U = sum(b) / sum(d)
+   print(f"U : publié {U:.4f}, modèle {1 / mur.R_total:.4f} W/m2K")
+   for periode in (168, 24, 12):
+       z = np.exp(2j * math.pi / periode)
+       publie = sum(x * z ** -k for k, x in enumerate(b)) / sum(x * z ** -k for k, x in enumerate(d))
+       retard = (-np.angle(publie)) % (2 * math.pi) * periode / (2 * math.pi)
+       f, r, _ = journee(mur, periode)
+       print(f"cycle de {periode:3d} h : amortissement {abs(publie) / U:.4f} / {f:.4f}, déphasage {retard:.3f} / {r:.3f} h")
+
+   r = mur.reduire_3r2c()
+   for nom, publie in (("R1_m2K_W", 0.0929), ("C2_J_m2K", 122420), ("R3_m2K_W", 0.3111), ("C4_J_m2K", 250380),
+                       ("R5_m2K_W", 0.1415)):
+       print(f"{nom} : publié {publie:10.4f}, modèle {r[nom]:11.4f} ({100 * (r[nom] / publie - 1):+.1f} %)")
+
+Sortie réelle (publié / modèle) :
+
+.. code-block:: text
+
+   U : publié 1.8303, modèle 1.8303 W/m2K
+   cycle de 168 h : amortissement 0.9627 / 0.9629, déphasage 10.444 / 10.444 h
+   cycle de  24 h : amortissement 0.4013 / 0.4036, déphasage 7.400 / 7.400 h
+   cycle de  12 h : amortissement 0.1577 / 0.1614, déphasage 5.394 / 5.394 h
+   R1_m2K_W : publié     0.0929, modèle      0.0945 (+1.7 %)
+   C2_J_m2K : publié 122420.0000, modèle 124821.1653 (+2.0 %)
+   R3_m2K_W : publié     0.3111, modèle      0.3112 (+0.0 %)
+   C4_J_m2K : publié 250380.0000, modèle 247978.8347 (-1.0 %)
+   R5_m2K_W : publié     0.1415, modèle      0.1407 (-0.6 %)
+
+.. admonition:: Validation : Wang et Xu 2006, tableaux 1 et 2 p. 427, relus
+   :class: validation
+
+   **Source** : S. Wang et X. Xu, *Simplified building model for transient thermal performance estimation
+   using GA-based parameter identification*, International Journal of Thermal Sciences 45 (2006) 419-432.
+   **Montage** : mur brique, lame d'air, béton ; couches et coefficients du tableau 1, réduction à trois
+   résistances et deux capacités du tableau 2.
+
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - Amortissement, cycle de 24 h
+        - 0,4013
+        - 0,4036
+        - +0,6 %
+      * - Déphasage, cycle de 24 h
+        - 7,400 h
+        - 7,400 h
+        - 0
+      * - Amortissement, cycle de 12 h
+        - 0,1577
+        - 0,1614
+        - +2,3 %
+      * - Réduction, cinq paramètres
+        - tableau 2
+        - 
+        - −1,0 à +2,0 %
+
+   **Ce que disent les chiffres.** L'amortissement et le déphasage publiés sont déduits ici des coefficients du
+   tableau 1, prévus pour un pas d'une heure. L'écart d'amortissement grandit quand le cycle raccourcit, ce
+   qu'un tel pas explique.
+
+   **Conclusion.** Validé sur un mur lourd, contre un autre calcul et non contre une mesure. Les murs de l'exemple et
+   l'admittance intérieure ne sont pas contrôlés.
 
 Explication du modèle
 ----------------------
