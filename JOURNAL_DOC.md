@@ -3570,3 +3570,11 @@ expliqués dans la page.
 - **Mesuré.** Liste de `BranchState` → `AttributeError` ; dictionnaire 120/95/70 Pa → registres 0/25/50 Pa. Pas un défaut de calcul : classe descriptive non branchée (laissée hors BUGS_LIB).
 - **Banc.** Page au cran 5, 302 pages, aucun recul. Cliquet 0 nom faux (3 736 citations). **Build.** 0 warning.
 - **Suivant.** Classes publiques restantes : `fluid_regime.FluidRegime`, `registry.Source`/`Citation`, `ResultatCristallisoir`, `ResultatCascade`.
+
+## 2026-12-10 (soir, 201) — Régime du fluide d'une conduite
+
+- **Unité.** `ThermodynamicCycles.Hydraulic.fluid_regime.FluidRegime` et `detect_regime` (absents de l'état par classe).
+- **Fait.** Section « Quel régime le calcul retient » dans `004-hydraulic/perte_pression_lineaire` : quatre régimes et leur méthode (incompressible, Crane/Rennels, Lockhart-Martinelli selon Perry, repli signalé), exemple exécuté sur cinq états.
+- **Mesuré.** Eau 3 bar 60 °C → liquid ; vapeur 42 bar 454 °C → gas ; 10 bar titre 0,9 → two_phase ; INCOMP::MEG-30% → liquid ; h absent → undetermined, sans exception.
+- **Banc.** Page au cran 5 (15 blocs), 302 pages, aucun recul. Cliquet 0 nom faux. **Build.** 0 warning.
+- **Suivant.** `registry.Source`/`Citation`, `ResultatCristallisoir`, `ResultatCascade`.

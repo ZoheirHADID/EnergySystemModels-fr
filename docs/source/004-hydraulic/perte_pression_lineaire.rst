@@ -299,6 +299,47 @@ Sortie réelle :
 
 .. _conduite_en_pente:
 
+Quel régime le calcul retient : ``detect_regime``
+-------------------------------------------------
+
+Avant de calculer, le tube lit l'état d'entrée (P, h) et en déduit un régime
+(``FluidRegime`` : ``regime``, ``quality`` = titre, ``reason``). Le régime choisit
+la méthode :
+
+* ``liquid`` : calcul incompressible, inchangé ;
+* ``gas`` : Crane / Rennels, masse volumique moyenne au-delà de 10 % de perte ;
+* ``two_phase`` : Lockhart-Martinelli (Perry), précision annoncée d'environ 50 % ;
+* ``undetermined`` : calcul incompressible, et le port le signale.
+
+.. code-block:: python
+
+   from CoolProp.CoolProp import PropsSI
+   from ThermodynamicCycles.Hydraulic.fluid_regime import detect_regime
+
+   cas = {
+       "eau à 3 bar, 60 °C": ("Water", 3e5, PropsSI("H", "P", 3e5, "T", 333.15, "Water")),
+       "vapeur à 42 bar, 454 °C": ("Water", 42e5, PropsSI("H", "P", 42e5, "T", 727.6, "Water")),
+       "vapeur humide à 10 bar, titre 0,9": ("Water", 10e5, PropsSI("H", "P", 10e5, "Q", 0.9, "Water")),
+       "eau glycolée INCOMP::MEG-30%": ("INCOMP::MEG-30%", 3e5, 0.0),
+       "état incomplet (h absent)": ("Water", 3e5, None),
+   }
+   for nom, (fluide, P, h) in cas.items():
+       r = detect_regime(fluide, P, h)
+       print(f"{nom:36s} {r.regime:12s} titre={r.quality}  {r.reason}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   eau à 3 bar, 60 °C                   liquid       titre=None
+   vapeur à 42 bar, 454 °C              gas          titre=None
+   vapeur humide à 10 bar, titre 0,9    two_phase    titre=0.9
+   eau glycolée INCOMP::MEG-30%         liquid       titre=None  fluide incompressible CoolProp
+   état incomplet (h absent)            undetermined titre=None  etat incomplet
+
+La vapeur saturée sèche (titre 1) compte comme gaz, le liquide saturé (titre 0)
+comme liquide. Un état incomplet n'est pas refusé : il rend ``undetermined``.
+
 Conduite qui monte ou qui descend
 ---------------------------------
 
