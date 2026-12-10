@@ -380,6 +380,29 @@ Limites à garder en tête
 - **Pas d'énergie.** Aucun de ces modèles ne donne de charge thermique : la
   vapeur du cristalliseur ou le solvant à régénérer se chiffrent ensuite avec
   :doc:`dessalement_evaporation` ou :doc:`echangeurs`.
+- **Bilan matière à refaire soi-même.** La docstring de ``ResultatCascade`` annonce un
+  ``residu_bilan_matiere`` mesuré ; l'attribut n'existe pas. Bouclez le bilan à la main :
+
+  .. code-block:: python
+
+     from Separation import KremserCascade
+
+     gaz = {"C1": 160.0, "C2": 370.0, "C3": 240.0, "nC4": 25.0, "nC5": 5.0}
+     huile = {"nC4": 0.05, "nC5": 0.78, "huile": 164.17}
+     K = {"C1": 6.65, "C2": 1.64, "C3": 0.584, "nC4": 0.195, "nC5": 0.0713, "huile": 0.0001}
+     res = KremserCascade(n_stages=6, vapeur_entrante=gaz, liquide_entrant=huile, k_values=K).calculate()
+     print(type(res).__name__, hasattr(res, "residu_bilan_matiere"))
+     entree = sum(gaz.values()) + sum(huile.values())
+     print(f"bilan : entrée {entree:.4f}, sortie {res.V1 + res.LN:.4f}")
+
+  Sortie réelle :
+
+  .. code-block:: text
+
+     ResultatCascade False
+     bilan : entrée 965.0000, sortie 965.0000
+
+  Signalé à la bibliothèque.
 
 .. _validation_separation_seader:
 

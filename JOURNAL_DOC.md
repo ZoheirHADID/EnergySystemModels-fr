@@ -3578,3 +3578,11 @@ expliqués dans la page.
 - **Mesuré.** Eau 3 bar 60 °C → liquid ; vapeur 42 bar 454 °C → gas ; 10 bar titre 0,9 → two_phase ; INCOMP::MEG-30% → liquid ; h absent → undetermined, sans exception.
 - **Banc.** Page au cran 5 (15 blocs), 302 pages, aucun recul. Cliquet 0 nom faux. **Build.** 0 warning.
 - **Suivant.** `registry.Source`/`Citation`, `ResultatCristallisoir`, `ResultatCascade`.
+
+## 2026-12-10 (soir, 202) — Résultats de séparation : bilan de la cascade de Kremser
+
+- **Unité.** `Separation.KremserCascade.ResultatCascade`, `EvaporativeCrystallizer.ResultatCristallisoir` (absentes de l'état par classe).
+- **Fait.** Les propriétés des deux résultats étaient déjà employées dans `separation` (V1, LN, taux_absorption, to_frame ; masse_cristaux, saturee, fraction_molaire_eau, pression). Ajout d'un piège exécuté : `residu_bilan_matiere`, annoncé par la docstring, n'existe pas ; bilan refait à la main.
+- **Mesuré.** `hasattr` → False ; entrée 965,0000 = sortie 965,0000 lbmol/h (Seader ex. 5.3). Défaut → BUGS_LIB, demande `sprint/demande-loop-doc-fr-kremser-residu-bilan-2026-12-10.md`.
+- **Banc.** Page au cran 5 (10 blocs), 302 pages, aucun recul. Cliquet 0 nom faux. **Build.** 0 warning.
+- **Suivant.** `registry.Source`/`Citation` ; reprises VB78, VB79.

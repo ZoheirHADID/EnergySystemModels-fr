@@ -1895,3 +1895,11 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Traitement dans le guide.** Piège nommé dans `001-heat_transfer/reseau_transitoire`.
 - **Demande.** `sprint/demande-loop-doc-fr-capacite-thermique-2026-12-10.md`.
 - **Statut.** ouvert.
+
+## `Separation.KremserCascade.ResultatCascade` — `residu_bilan_matiere` annoncé, absent (2026-12-10)
+
+- **Constat.** La docstring dit « `residu_bilan_matiere` est MESURE, pas suppose (invariant n.3) » ; `hasattr(res, "residu_bilan_matiere")` rend `False` sur l'exemple 5.3 de Seader.
+- **Contrôlé juste.** Bilan global refait à la main : entrée 965,0000 = sortie V1 + LN 965,0000 lbmol/h.
+- **Traitement dans le guide.** Piège exécuté dans `002-thermodynamic_cycles/separation`.
+- **Demande.** `sprint/demande-loop-doc-fr-kremser-residu-bilan-2026-12-10.md`.
+- **Statut.** ouvert.
