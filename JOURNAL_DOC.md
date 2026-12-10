@@ -2830,3 +2830,11 @@ expliqués dans la page.
 - **Corrigé.** Le guide conseillait « 20 couches ou plus » pour une autonomie : il conseille 100. Sur la journée type, 9 h servies au lieu de 8. Variante étendue à 100 couches.
 - **Non contrôlé.** Mélange au piquage (non modélisé) ; aucune mesure sur un ballon réel (Kleinbach 1993 ne publie pas ses séries d'entrée).
 - **Banc.** 5 → 5. **Build.** 0 warning. **Suivant.** F8 : `chambre_froide`.
+
+## 2026-12-10 (nuit, 111) — `chambre_froide` : mise en froid ASHRAE et cycle exact (F8)
+
+- **Unité.** `013-simulation-temporelle/chambre_froide.rst` ; encadré de `002-thermodynamic_cycles/refrigeration.rst` mis en accord.
+- **Contrôlé.** ASHRAE Refrigeration 2018, ch. 13, p. 13.4-13.5 (relu) : 120,1 h pour 121,5 publiées (−1,2 %). Cycle tout-ou-rien exact : temps de marche juste, démarrages −19 % au pas de 30 s, −3 % à 5 s.
+- **Corrigé.** L'ancien encadré annonçait un bilan d'humidité et une comparaison à BuildingRC qui n'existent pas. Durée de cycle (4,9 min réelles, 6 min simulées), instant d'atteinte de −40 °C décalé d'un pas (49 min). Pièges ajoutés : pas trop grand, apports supérieurs à la puissance, seuils inversés en Python.
+- **Non contrôlé.** Humidité, givre, puissance variable du groupe (non modélisés) ; aucun relevé réel.
+- **Banc.** 5 → 5. **Build.** 0 warning. **Suivant.** F8 : `coup_de_belier`.

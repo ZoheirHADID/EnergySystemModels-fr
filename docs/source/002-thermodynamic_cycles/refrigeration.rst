@@ -534,6 +534,7 @@ froide décrite par ses parois et sa porte, et
         - 400.00
         - 0
 
-   **Conclusion.** Bilan d'énergie de la chambre validé ; la régulation
-   tout-ou-rien n'est pas confrontée à un cas publié (détail :
-   :ref:`validation_cold_storage_cengel`).
+   **Conclusion.** Bilan d'énergie de la chambre validé ; détail :
+   :ref:`validation_cold_storage_cengel`. La mise en froid (ASHRAE) et le cycle
+   tout-ou-rien (solution exacte) sont contrôlés dans
+   :doc:`../013-simulation-temporelle/chambre_froide`.

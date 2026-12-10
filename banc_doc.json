@@ -561,7 +561,7 @@
   "docs/source/002-thermodynamic_cycles/refrigeration.rst": {
    "blocs": 6,
    "empreinte": "2f47baf45f5e42f1",
-   "mesure": "2026-12-09T11:24",
+   "mesure": "2026-12-10T03:40",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -1985,9 +1985,9 @@
    "recul": null
   },
   "docs/source/013-simulation-temporelle/chambre_froide.rst": {
-   "blocs": 2,
-   "empreinte": "49d630240a7dd137",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 3,
+   "empreinte": "b1da464738540db5",
+   "mesure": "2026-12-10T03:39",
    "figures": [
     "../images/sim_chambre_froide.png"
    ],

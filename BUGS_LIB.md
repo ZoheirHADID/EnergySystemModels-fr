@@ -1515,3 +1515,10 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Par ailleurs.** 93 montants des 25 fiches agricoles au 28/09/2026 : aucun écart.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-cee-automne-2026-2026-12-10.md`.
 - **Statut.** ouvert. Après correction : remplacer `pac_serre` par l'appel de la bibliothèque, retirer les avertissements 011-cee.
+
+## 2026-12-10 — Chambre froide tout-ou-rien : démarrages sous-estimés de 19 % au pas par défaut
+
+- **Page.** `013-simulation-temporelle/chambre_froide`.
+- **Constat.** Pas de 30 s, bande de 1 K : 10,0 démarrages/h pour 12,33 exacts. Énergie et temps de marche justes. `RefrigerationBangBang` accepte aussi des seuils inversés.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-chambre-froide-pas-2026-12-10.md`.
+- **Statut.** ouvert, priorité basse. Le guide conseille un pas de 5 s.
