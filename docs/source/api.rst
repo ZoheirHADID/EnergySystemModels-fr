@@ -50,7 +50,8 @@ Détails : :doc:`002-thermodynamic_cycles/index`.
    ``EchangeurCalandreDesignHEX`` (alias ``ShellAndTubeDesignHEX``) calcule le
    ``UA`` et les deux pertes de charge à partir de la géométrie de l'appareil. Voir
    :doc:`002-thermodynamic_cycles/echangeur_calandre`. Pour un double tube :
-   :doc:`002-thermodynamic_cycles/echangeur_double_tube`.
+   :doc:`002-thermodynamic_cycles/echangeur_double_tube`. Pour des plaques :
+   :doc:`002-thermodynamic_cycles/echangeur_plaques`.
 
 Hydraulique et aéraulique
 -------------------------

@@ -2951,3 +2951,11 @@ expliqués dans la page.
 - **Contrôlé.** EPANET 2.2 exécuté par `wntr` 1.5.0 : six montages, 0,02 % au plus sur les débits, 1 cm sur les charges.
 - **Défaut de la bibliothèque.** Courbe de perte décroissante ou négative acceptée (mineur, BUGS_LIB, demande déposée).
 - **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : `PlateVDI.PlateGeometry`.
+
+## 2026-12-10 (nuit, 125) — Échangeur à plaques à chevrons : nouvelle page (F7)
+
+- **Unité.** `002-thermodynamic_cycles/echangeur_plaques.rst` (nouvelle) ; liens dans `index`, `echangeurs` et `api`.
+- **Contenu.** Eau 80 °C contre eau 50 °C, effet de l'angle, du nombre de plaques et de l'encrassement, refus, pièges (définition de l'angle, inverse entre VDI et Kakaç).
+- **Contrôlé.** VDI Heat Atlas 2010, N6 § 5 p. 1520 : retrouvé. Kakaç 2020, exemple 11.1 p. 411-415, autres formules : k −12,3 %, pertes −2,3 et −8,1 %.
+- **Défaut de la bibliothèque.** Amplitude négative, épaisseur négative et cotes en mm acceptées (BUGS_LIB, demande déposée).
+- **Banc.** Nouvelle page au cran 5. **Build.** 0 warning. **Suivant.** F7 : `TransientNetwork.ReseauTransitoire`.

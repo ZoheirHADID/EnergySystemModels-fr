@@ -17,6 +17,7 @@ Cycles thermodynamiques
    echangeurs
    echangeur_calandre
    echangeur_double_tube
+   echangeur_plaques
    aerorefrigerant
    chiller
    groupe_froid_charge_partielle

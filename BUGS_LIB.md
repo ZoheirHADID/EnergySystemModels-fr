@@ -1577,3 +1577,10 @@ Entrées déplacées le 28/09/2026 (lots hydraulique, facture, échangeurs/CTA, 
 - **Constat.** Pertes `[20, 5, 0]` ou `[0, -5, -20]` acceptées sans message ; les valeurs négatives donnent le même débit que les positives (23,6 m³/h sur le réseau de la page).
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-courbe-de-perte-2026-12-10.md`. Mineur.
 - **Statut.** ouvert. Après correction : retirer le piège et ajouter le refus aux cas limites.
+
+## 2026-12-10 — `PlateGeometry` : cotes de l'ondulation non contrôlées
+
+- **Page.** `002-thermodynamic_cycles/echangeur_plaques`.
+- **Constat.** Amplitude négative acceptée : `UA` de −43,8 kW/K, eau froide sortie à 83,5 °C pour une eau chaude à 80 °C. Longueur d'onde nulle : `ZeroDivisionError`. Épaisseur négative acceptée. Cotes en millimètres : 1,1 kW au lieu de 219,5, sans message.
+- **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-plaques-2026-12-10.md`.
+- **Statut.** ouvert. Après correction : rejouer « Cas limites refusés » et le piège sur les mètres.
