@@ -1763,3 +1763,13 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Contournement écrit.** `melangeur_flash_stockage`, pièges : `stability_check = True`, `max_iter=2000`, phase à ne pas lire.
 - **Demande.** `sprint/demande-loop-doc-fr-flash-convergence-2026-12-10.md`.
 - **Statut.** ouvert.
+
+## `Combustion.CyclingLosses` — la chaudière simulée en tout-ou-rien ne redémarre pas (2026-12-10)
+
+- **Constat 1.** `regulation_pid = False` : `livree` tend vers `p_min` sans l'atteindre, le test `livree >= p_min` n'est vrai que par arrondi, après 37 pas de 60 s à `inertie_s = 60` ; jamais en 200 min à 120 s (défaut).
+- **Constat 2.** Demande entre 0 et `p_min` : chaudière arrêtée tout du long, aucun cycle compté, chaleur non fournie comptée utile.
+- **Constat 3.** `calculate()` avec `profil_demande` garde `charge_moyenne_kW` : 77,95 % (charge par défaut) contre 78,78 % par `simuler_profil()`.
+- **Constat 4.** PID, pas de 60 s et `inertie_s` de 1 à 30 s : oscillation, jusqu'à 101 démarrages sur un palier à 90 %.
+- **Guide corrigé.** `pertes_cycle` concluait à tort à +0,45 point pour le PID.
+- **Demande.** `sprint/demande-loop-doc-fr-cyclage-chaudiere-2026-12-10.md`.
+- **Statut.** ouvert. Après correction : rejouer « Mode simulation », retirer l'avertissement.

@@ -171,41 +171,48 @@ Déduire la fréquence d'une charge **moyenne** ne suffit pas. Tognoli et al.
 chaudière. Une heure à 10 % du nominal fait plus de dégâts qu'un service
 régulier à 30 %.
 
-``simuler_profil()`` déroule donc un **profil** et compte les démarrages réels :
+``simuler_profil()`` déroule un **profil** et compte les arrêts et les redémarrages :
 
 .. code-block:: python
 
     from ThermodynamicCycles.Combustion.CyclingLosses import Object as Cycle
 
-    # 40 min a 90 % du nominal, 40 min a 10 % (sous la 1re allure), 40 min a 90 %
+    # 40 min à 90 % du nominal, 40 min à 10 % (sous la 1re allure), 40 min à 90 %
     profil = [0.9] * 40 + [0.1] * 40 + [0.9] * 40
-    for reg in (False, True):
+    for regulation, inertie in ((True, 60.0), (True, 120.0), (False, 60.0), (False, 120.0)):
         c = Cycle()
-        c.puissance_nominale_kW = 1000.0
-        c.rendement_etabli = 0.80
-        c.p_min_fraction = 0.60
-        c.profil_demande = profil
-        c.pas_profil_s = 60.0
-        c.inertie_s = 60.0
-        c.regulation_pid = reg
+        c.puissance_nominale_kW, c.rendement_etabli, c.p_min_fraction = 1000.0, 0.80, 0.60
+        c.profil_demande, c.pas_profil_s = profil, 60.0
+        c.regulation_pid, c.inertie_s = regulation, inertie
         r = c.simuler_profil()
-        print(f"PID={reg!s:5}  demarrages={r['demarrages']:2d}"
-              f"  arret={100*r['fraction_arret']:5.1f} %"
-              f"  refroidissement={r['perte_refroidissement_kWh']:6.1f} kWh"
-              f"  eta={100*r['rendement_corrige']:5.2f} %")
+        print(f"PID={regulation!s:5} inertie {inertie:3.0f} s : {r['temps_arret_s'] / 60:2.0f} min d'arrêt, "
+              f"{r['demarrages']} démarrage, refroidissement {r['perte_refroidissement_kWh']:4.1f} kWh, "
+              f"rendement {100 * r['rendement_corrige']:.2f} %")
 
 Sortie réelle :
 
 .. code-block:: text
 
-    PID=False  demarrages= 1  arret= 64.2 %  refroidissement=  20.5 kWh  eta=78.78 %
-    PID=True   demarrages= 1  arret= 34.2 %  refroidissement=  11.5 kWh  eta=79.23 %
+    PID=True  inertie  60 s : 41 min d'arrêt, 1 démarrage, refroidissement 11.5 kWh, rendement 79.23 %
+    PID=True  inertie 120 s : 42 min d'arrêt, 1 démarrage, refroidissement 11.7 kWh, rendement 79.21 %
+    PID=False inertie  60 s : 77 min d'arrêt, 1 démarrage, refroidissement 20.5 kWh, rendement 78.78 %
+    PID=False inertie 120 s : 80 min d'arrêt, 0 démarrage, refroidissement 21.5 kWh, rendement 78.93 %
 
-**À charge moyenne égale** (63,3 % dans les deux cas), la régulation PID
-maintient la chaudière en marche là où le tout-ou-rien la laisse à l'arrêt
-pendant les 40 minutes sous la 1re allure. Résultat : 34 % d'arrêt au lieu de
-64 %, la perte de refroidissement réduite de presque moitié, et **+0,45 point
-de rendement** — sans une calorie de combustible en plus.
+Avec la régulation PID, la chaudière s'arrête pendant les 40 min à faible demande, puis redémarre : c'est le résultat attendu.
+
+.. warning::
+
+   **N'utilisez pas** ``regulation_pid = False`` **pour l'instant.** En tout-ou-rien, la puissance simulée s'approche de la
+   première allure sans l'atteindre, et la chaudière ne redémarre pas quand la demande revient : 37 min de retard avec une
+   inertie de 60 s, aucun redémarrage avec 120 s, la valeur par défaut. L'écart avec le PID ne mesure donc pas un gain de
+   régulation. Une version précédente de cette page concluait à +0,45 point : c'était faux.
+
+**Deux autres limites.**
+
+* **Sous la première allure, la chaudière simulée reste arrêtée.** Une vraie chaudière alterne marche et arrêt pour fournir
+  ces 10 %. Le profil ne compte pas ces cycles : relevez-les et saisissez ``cycles_par_heure``.
+* **Lisez le résultat de** ``simuler_profil()``, **pas celui de** ``calculate()``. Ce dernier reprend le nombre de démarrages du
+  profil, mais garde ``charge_moyenne_kW`` (300 par défaut) au lieu de la charge du profil.
 
 Les paramètres de la simulation :
 
@@ -247,6 +254,57 @@ mémoire qu'aucune chaleur ne justifie.
    comportement non linéaire qu'aucun PID linéaire ne décrit exactement ; Tognoli
    et al. ajustent leurs gains sur chaque configuration. Réglez ``Kp_pid`` et
    ``Ki_pid`` sur vos relevés avant de conclure sur un rendement.
+
+.. _pertes_cycle_nuit:
+
+Une équipe par jour : compter aussi la nuit
+-------------------------------------------
+
+``heures_service_par_jour`` réduit les kWh perdus, **pas le rendement** : pertes et chaleur utile baissent ensemble. La nuit à
+l'arrêt n'est pas comptée. Ajoutez-la avec un profil :
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Combustion.CyclingLosses import Object as Cycle
+
+    def une_equipe(**reglages):
+        """1 000 kW nominal, 300 kW demandés, quatre cycles par heure, service de 8 h par jour."""
+        c = Cycle()
+        c.puissance_nominale_kW, c.charge_moyenne_kW, c.rendement_etabli = 1000.0, 300.0, 0.80
+        c.cycles_par_heure, c.heures_service_par_jour = 4.0, 8.0
+        for nom, valeur in reglages.items():
+            setattr(c, nom, valeur)
+        return c
+
+    for heures in (24.0, 8.0):
+        r = une_equipe(heures_service_par_jour=heures).calculate()["Pertes de cycle"]
+        print(f"{heures:2.0f} h/j : pertes {r['perte totale cycle (kWh/j)']:5.1f} kWh/j, "
+              f"utile {r['chaleur utile (kWh/j)']:4.0f} kWh/j, rendement {r['rendement corrige (%)']:.2f} %")
+
+    # les 16 h de nuit : un arrêt continu et un redémarrage
+    nuit = une_equipe(cycles_par_heure=None, profil_demande=[0.0] * 16 * 60 + [1.0] * 8 * 60).simuler_profil()
+    perte_nuit = nuit["perte_refroidissement_kWh"] + nuit["perte_balayages_kWh"]
+    print(f"nuit : {nuit['temps_arret_s'] / 3600:.1f} h d'arrêt, {nuit['demarrages']} démarrage, {perte_nuit:.0f} kWh")
+
+    r = une_equipe().calculate()["Pertes de cycle"]
+    utile = r["chaleur utile (kWh/j)"]
+    rendement = utile / (utile / 0.80 + r["perte totale cycle (kWh/j)"] + perte_nuit)
+    print(f"rendement de la journée, nuit comprise : {100 * rendement:.2f} %")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    24 h/j : pertes 635.0 kWh/j, utile 7200 kWh/j, rendement 74.73 %
+     8 h/j : pertes 211.7 kWh/j, utile 2400 kWh/j, rendement 74.73 %
+    nuit : 16.0 h d'arrêt, 1 démarrage, 246 kWh
+    rendement de la journée, nuit comprise : 69.42 %
+
+La nuit coûte plus que les 32 cycles de la journée : 246 kWh contre 212. Le rendement passe de 74,7 à 69,4 %.
+
+**Hypothèse à vérifier.** Les 1,5 % de perte de veille (``qs_fraction``) sont appliqués pendant 16 h, comme si la chaudière
+restait chaude. C'est le cas d'une chaudière maintenue en pression. Si elle refroidit, la perte baisse au fil des heures et ce
+calcul la surestime ; il faut alors ajouter la remise en température du matin.
 
 Exemple d'école : chaudière deux allures surdimensionnée
 --------------------------------------------------------
@@ -492,6 +550,10 @@ Ce qu'on personnalise
      - **1,5 %**
      - La perte de **veille** (tirage), en fraction du nominal. C'est le terme
        dominant d'une heure d'arrêt : 54 000 kJ sur 56 700.
+   * - ``heures_service_par_jour``
+     - 24
+     - Durée de service. Change les kWh par jour, pas le rendement : la nuit se compte à part
+       (:ref:`pertes_cycle_nuit`).
    * - ``cycles_par_heure``
      - ``None``
      - Si on l'impose, il **fait foi** et le profil simulé est ignoré.

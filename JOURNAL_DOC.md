@@ -3354,3 +3354,12 @@ expliqués dans la page.
 - **Contrôle.** Gmehling 2019, exemple 5.11 p. 238-242 (azote-méthane, SRK) : pression −0,6 %, vapeur −0,1 % contre le calcul du livre ; +0,7 % et +1,7 % contre la mesure.
 - **Défauts trouvés.** Flash non convergé rendu sans avertir près du point critique ; gaz nommé « liquid ». BUGS_LIB et demande à la bibliothèque.
 - **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** `CyclingLosses.heures_service_par_jour`, `StraightPipe.transport_hold` ; reprises après VB60 et VB61.
+
+## 2026-12-10 (après-midi, 174) — Pertes de cycle : nuit à l'arrêt, et une conclusion fausse retirée
+
+- **Unité.** `Combustion.CyclingLosses` (`heures_service_par_jour`, absent du guide), page `pertes_cycle`.
+- **Fait.** Section « Une équipe par jour » : la nuit à l'arrêt ajoutée au bilan, 74,7 % → 69,4 %. Hypothèse de veille chaude dite.
+- **Corrigé.** La page attribuait +0,45 point à la régulation PID : artefact, la chaudière simulée en tout-ou-rien ne redémarre pas. Conclusion retirée, avertissement écrit.
+- **Défauts.** Quatre constats dans BUGS_LIB, demande à la bibliothèque.
+- **Contrôle.** Pas de nouvelle source ; l'équation de Gibbs 1987 reste validée sur la page.
+- **Banc.** Aucun recul. **Build.** 0 warning. **Suivant.** `StraightPipe.transport_hold`, `ReverseOsmosis.P_permeate_Pa` ; reprises après VB60 et VB61.
