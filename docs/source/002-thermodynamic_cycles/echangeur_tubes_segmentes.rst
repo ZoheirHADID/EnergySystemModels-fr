@@ -215,6 +215,28 @@ Pièges
      Dh 12 mm : refusé : Dh = 0.012 hors de la base [0.00019 ; 0.0065] (Kim & Mudawar 2013)
 
   Pour un tube de 8 à 12 mm, prenez ``"gungor_winterton"``.
+* **Les formules lisent les propriétés au point de saturation, à P.** Vérifiez-les avec
+  ``SaturationProperties`` : T_sat, ρ liquide et vapeur, viscosités, k et cp du liquide,
+  chaleur latente, Pr du liquide, pression critique (CoolProp).
+
+  .. code-block:: python
+
+     from CoolProp.CoolProp import PropsSI
+     from HeatTransfer.FlowBoiling import SaturationProperties
+
+     P = PropsSI("P", "T", 273.15 + 5, "Q", 0, "R134a")
+     s = SaturationProperties("R134a", P)
+     print(f"T_sat {s.T_sat - 273.15:.2f} °C, h_lv {s.h_lv / 1000:.1f} kJ/kg")
+     print(f"rho_l {s.rho_l:.1f}, rho_v {s.rho_v:.2f} kg/m3, Pr_l {s.Pr_l:.2f}, P/Pcrit {P / s.P_crit:.3f}")
+
+  Sortie réelle :
+
+  .. code-block:: text
+
+     T_sat 5.00 °C, h_lv 194.7 kJ/kg
+     rho_l 1278.1, rho_v 17.13 kg/m3, Pr_l 3.77, P/Pcrit 0.086
+
+  P/P_crit = 0,086 est dans le domaine de Kim & Mudawar (0,005 à 0,69).
 
 Contrôle : article de Cavallini et intégration indépendante
 -----------------------------------------------------------

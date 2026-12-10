@@ -3644,3 +3644,10 @@ expliqués dans la page.
 - **Fait.** Variante de `reseau_thermique` : élément à loi propre Q = C·ΔT^1,25 par héritage (`heat_flow` rend Q et ses deux dérivées), relié en série à un film de convection.
 - **Mesuré.** Convergé en 3 itérations ; 200,7 W, interface 40,07 °C, R sécante 0,1989 K/W. Recalcul : 10 × 20,07 = 200,7 ; 2 × 39,93^1,25 = 200,7. **Banc.** Page au cran 5 (4 blocs), 302 pages, aucun recul. Cliquet 0 nom faux. **Build.** 0 warning (soulignement de titre corrigé).
 - **Suivant.** `branch_equivalent.BranchEquivalent`, `nodal_network.PidLoop` (garde `API_FICTIVE`) ; classes privées laissées sans objet.
+
+## 2026-12-10 (soir, 211) — Propriétés de saturation de l'ébullition
+
+- **Unité.** `HeatTransfer.FlowBoiling.SaturationProperties` (absente de l'état par classe).
+- **Fait.** Piège exécuté dans `echangeur_tubes_segmentes` : vérifier les propriétés lues par les formules d'ébullition.
+- **Mesuré.** R134a à 5 °C : h_lv 194,7 kJ/kg, ρ_l 1 278,1, ρ_v 17,13 kg/m³, Pr_l 3,77, P/P_crit 0,086. **Banc.** Page au cran 5 (6 blocs), 302 pages, aucun recul. Cliquet 0 nom faux. **Build.** 0 warning.
+- **Suivant.** Hors cœur, il ne reste que des classes privées (sans objet) et la Pinch verrouillée ; le cœur `energysystemmodels.*` attend la décision sur la garde `API_FICTIVE`.
