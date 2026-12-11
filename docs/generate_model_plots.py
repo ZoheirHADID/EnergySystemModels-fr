@@ -683,6 +683,36 @@ def generate_electrolyzer_plot() -> None:
     plt.close("all")
 
 
+def generate_fuel_cell_plot() -> None:
+    """Page 002-thermodynamic_cycles/hydrogene_piles, section FuelCell :
+    500 kW electriques vises, tension de cellule de 0,55 a 0,85 V ; debit
+    d'hydrogene et chaleur de cogeneration lus sur l'objet ``FuelCell``."""
+    from ThermodynamicCycles.FuelCell import FuelCell
+
+    tensions = [0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85]
+    h2, chaleur = [], []
+    for v in tensions:
+        fc = FuelCell.Object()
+        fc.P_el_target_W, fc.V_cell = 500e3, v
+        fc.calculate()
+        h2.append(fc.mdot_H2 * 3600)
+        chaleur.append(fc.Q_waste / 1000)
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    g.plot(tensions, h2, marker="o", color="#2a6f97")
+    g.set_ylabel("Hydrogène consommé (kg/h)")
+    d.plot(tensions, chaleur, marker="o", color="#c9a26b")
+    d.set_ylabel("Chaleur de cogénération (kW)")
+    for ax in (g, d):
+        ax.axvspan(0.6, 0.7, color="#888888", alpha=0.12)
+        ax.set_xlabel("Tension de cellule (V)")
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "002_pile_tension.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -698,6 +728,7 @@ def main() -> None:
     generate_msf_plot()
     generate_spray_dryer_plot()
     generate_electrolyzer_plot()
+    generate_fuel_cell_plot()
     print("generated real model plots")
 
 

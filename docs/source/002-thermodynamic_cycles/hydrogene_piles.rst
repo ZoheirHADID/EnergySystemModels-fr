@@ -441,6 +441,17 @@ Index de ``fc.df`` (clé ``'FuelCell'``) : ``Timestamp``, ``H2_consomme_kg_h``,
 ``eta_HHV``, ``eta_LHV``, ``P_electrique_kW``, ``Q_cogeneration_kW``,
 ``O2_consomme_kg_h``, ``H2O_produite_kg_h``.
 
+.. figure:: ../images/002_pile_tension.svg
+   :alt: Hydrogène consommé et chaleur de cogénération d'une pile de 500 kW en fonction de la tension de cellule
+   :align: center
+   :width: 652px
+
+   500 kW électriques visés (``P_el_target_W``), ``V_cell`` de 0,55 à 0,85 V au lieu de
+   ``eta_HHV`` : rendement PCS = V / 1,481. Zone grisée : 0,6 à 0,7 V, ordre de grandeur
+   d'une pile PEM donné plus haut. À 0,65 V, 28,9 kg/h d'H2 et 640 kW de chaleur ; à
+   0,85 V, 22,1 kg/h et 371 kW. Le modèle ne relie pas la tension au courant : la perte de
+   tension avec la charge (courbe de polarisation) est à fournir par le constructeur.
+
 .. _hp_reformer:
 
 Reformer (reformage vapeur du méthane, SMR)

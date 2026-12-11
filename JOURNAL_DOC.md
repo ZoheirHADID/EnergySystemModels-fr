@@ -3729,3 +3729,10 @@ expliqués dans la page.
 - **Fait.** `generate_electrolyzer_plot` (`docs/generate_model_plots.py`, appelée dans `main()`) : 1 MW, rendement faradique 0,98, tension de cellule 1,5 à 2,2 V ; énergie spécifique (40,7 → 59,7 kWh/kg) et chaleur fatale (32 → 340 kW) lues sur l'objet. Figure `002_electrolyseur_tension.svg` sous la variante, légende : énergie ∝ V, chaleur = 1 MW × (1 − 1,481 × 0,98 / V), pas de courbe de polarisation dans le modèle.
 - **Banc.** `hydrogene_piles` cran 5 (inchangé), 302 pages. **Build.** 0 warning.
 - **Suivant.** `FuelCell`, `Reformer`, `Gasifier` de la même page.
+
+## 2026-12-11 (223) — Figure `FuelCell` dans `hydrogene_piles`
+
+- **Unité.** `FuelCell.Object`.
+- **Fait.** `generate_fuel_cell_plot` (appelée dans `main()`) : 500 kW visés, `V_cell` 0,55 à 0,85 V ; H2 consommé (34,2 → 22,1 kg/h) et chaleur de cogénération (847 → 371 kW) lus sur l'objet. Figure `002_pile_tension.svg` en fin de section, zone 0,6–0,7 V (ordre de grandeur PEM déjà donné par la page) ; légende : pas de courbe de polarisation dans le modèle.
+- **Banc.** `hydrogene_piles` cran 5 (inchangé), 302 pages. **Build.** 0 warning. **F6.** `Electrolyzer.Object` et `FuelCell.Object` complètes.
+- **Suivant.** `Reformer`, puis `Gasifier`.
