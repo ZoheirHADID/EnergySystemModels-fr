@@ -835,6 +835,53 @@ def generate_nodal_split_plot() -> None:
     plt.close("all")
 
 
+def generate_insulated_pipe_plot() -> None:
+    """Page 001-heat_transfer/reseau_thermique, variante tuyau calorifuge : DN50,
+    eau a 80 degC, air a 20 degC, 30 m, laine de 5 a 100 mm ; deperdition
+    (convection naturelle et rayonnement) et surface de l'isolant lues sur le
+    reseau ``ThermalNetwork``."""
+    from HeatTransfer.ThermalNetwork import (
+        ThermalNetwork, FixedTemperature, Convection, Heat_connect, CylindricalLayer,
+        Radiation, NaturalConvectionHorizontalCylinder)
+
+    epaisseurs = [5, 10, 20, 30, 40, 60, 80, 100]
+    q_conv, q_ray, t_surf = [], [], []
+    for e in epaisseurs:
+        d_ext = 0.0603 + 2 * e / 1000
+        eau, air = FixedTemperature(80), FixedTemperature(20)
+        film = Convection(3780.7, 0.1649 * 30)
+        tube = CylindricalLayer(0.0525, 0.0603, 50.0, 30)
+        laine = CylindricalLayer(0.0603, d_ext, 0.04, 30)
+        conv = NaturalConvectionHorizontalCylinder(d_ext, 30, RH=40)
+        ray = Radiation(0.9, 3.1416 * d_ext * 30)
+        for a, b in ((eau.port, film.port_a), (film.port_b, tube.port_a),
+                     (tube.port_b, laine.port_a)):
+            Heat_connect(a, b)
+        for x in (conv, ray):
+            Heat_connect(laine.port_b, x.port_a)
+            Heat_connect(x.port_b, air.port)
+        ThermalNetwork(eau).solve()
+        q_conv.append(conv.Q_W)
+        q_ray.append(ray.Q_W)
+        t_surf.append(laine.Tb_degC)
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    g.stackplot(epaisseurs, q_conv, q_ray, colors=["#2a6f97", "#c9a26b"],
+                labels=["convection naturelle", "rayonnement"])
+    g.set_ylabel("Déperdition des 30 m (W)")
+    g.legend(frameon=False, fontsize=8)
+    d.plot(epaisseurs, t_surf, marker="o", color="#2a6f97")
+    d.set_ylabel("Surface de l'isolant (°C)")
+    for ax in (g, d):
+        ax.axvline(30, color="#888888", linestyle="--", linewidth=1)
+        ax.set_xlabel("Épaisseur de laine (mm)")
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "001_tuyau_calorifuge_epaisseur.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -854,6 +901,7 @@ def main() -> None:
     generate_reformer_plot()
     generate_gasifier_plot()
     generate_nodal_split_plot()
+    generate_insulated_pipe_plot()
     print("generated real model plots")
 
 

@@ -158,6 +158,17 @@ Avec les hypothèses de :doc:`pipe_insulation_analysis` (``beta=0.0034``,
 retrouve ce modèle à 10⁻⁹ près sur cinq cas chauds, froids et proches de
 l'ambiance (tests ``test/HeatTransfer/test_thermal_network.py``).
 
+.. figure:: ../images/001_tuyau_calorifuge_epaisseur.svg
+   :alt: Déperdition et température de surface d'un tuyau DN50 calorifugé selon l'épaisseur de laine
+   :align: center
+   :width: 652px
+
+   Même réseau, épaisseur de laine de 5 à 100 mm (diamètre extérieur 60,3 mm + 2 × épaisseur ;
+   ``CylindricalLayer`` prend des **diamètres**). Tirets : 30 mm, l'exemple. Passer de 30 à
+   60 mm fait tomber la perte de 588 à 392 W ; au-delà, chaque centimètre gagne de moins en
+   moins. Le rayonnement reste la plus grosse part : la surface de l'isolant, à 26 °C, n'est
+   qu'à quelques degrés de l'air, où la convection naturelle est faible.
+
 Rayonnement entre deux surfaces finies
 --------------------------------------
 

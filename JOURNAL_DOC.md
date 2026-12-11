@@ -3765,3 +3765,10 @@ expliqués dans la page.
 - **Fait.** `schema_solveur_nodal.svg` (dessiné à la main comme les autres `schema_*`) avant le code de la variante : nœud « depart » (`demand` = −3 m³/h), nœud « retour » (`fixed_pressure` 3 bar), deux `Branch` de `KvElement` (Kv 5,30 et 3,00 = 8 et 25 kPa à 1,5 m³/h, calculés). Légende : `add_node` / `add_branch`, au moins un nœud à pression imposée — vérifié par exécution (`ValueError` « aucun noeud a pression imposee »).
 - **Mesuré.** F6 : ✅ 244 → 246 (`Branch`, `Node`). **Banc.** `resolution_circuit` cran 5, 302 pages. **Build.** 0 warning.
 - **Suivant.** `network.*` restants (`TeeElement`, `ThreeWayValveElement`, `Tank`…) : chacun n'a qu'une mention dans la liste des classes ; à illustrer là où un exemple les emploie, sinon passer à `reseau_thermique`.
+
+## 2026-12-11 (228) — Figure du tuyau calorifugé (`reseau_thermique`)
+
+- **Unité.** `ThermalNetwork.CylindricalLayer`, `NaturalConvectionHorizontalCylinder`, `Radiation` (variante tuyau calorifugé).
+- **Fait.** `generate_insulated_pipe_plot` (appelée dans `main()`) : même réseau DN50, laine de 5 à 100 mm ; convection naturelle + rayonnement empilés et surface de l'isolant lus sur le réseau (30 mm → 587,8 W et 26,11 °C, identiques à la sortie de la page ; 60 mm → 392 W). Figure `001_tuyau_calorifuge_epaisseur.svg`. Légende : `CylindricalLayer` prend des **diamètres** (vérifié dans le code : `ln(d_out/d_in)`), piège pour qui saisirait des rayons.
+- **Mesuré.** F6 : ✅ 246 → 249. **Banc.** `reseau_thermique` cran 5, 302 pages. **Build.** 0 warning.
+- **Suivant.** `RadiationExchange`, `ThermalElement`, `HeatPort`… de la même page.
