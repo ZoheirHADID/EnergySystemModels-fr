@@ -3665,3 +3665,10 @@ expliqués dans la page.
 - **Fait.** `separation`, section « Ce que contient le résultat » : table des attributs (masses, `saturee`, `fraction_molaire_eau`, `pression`, `to_frame`, `citation`), exemple exécuté, cas anhydre, refus de la fraction molaire sans masse molaire du sel.
 - **Mesuré.** Seader Ex. 4.17 : cristaux 549,1 = 477,7 sel + 71,4 eau liée ; solution mère 1 450,9 à 0,36 ; bilan 5 000,0. Anhydre : 437,5 lb de cristaux (recalcul : 1 000 − 0,36 × 1 000 / 0,64). **Banc.** Page au cran 5 (11 blocs), 302 pages, aucun recul. **Build.** 0 warning (`-W --keep-going`).
 - **Suivant.** `References.registry.Citation` / `Source` (méta, utilisées par `cite()`), puis classes privées sans objet, Pinch verrouillée, cœur `energysystemmodels.*` (décision de Zoheir).
+
+## 2026-12-11 (214) — Registre des sources : Source, Citation
+
+- **Unité.** `ThermodynamicCycles.References.registry.Source` et `Citation` (absentes de l'état par classe : déjà présentées dans `api.rst`, mais sans le nom du module).
+- **Fait.** `api.rst`, section « Remonter à la source d'une valeur » complétée, pas de page nouvelle : module d'origine, `list_sources()` et `as_dict()` exécutés, pièges (source non détenue citée sans erreur, `chapter`/`page` en texte, `Source` figée).
+- **Mesuré.** 141 sources, 5 non détenues (ashrae_dfdb_2016, imi_ta_fiches, iso_9906, miller_ifs, nf_en_1506) ; `cite("ashrae_dfdb_2016")` rend `available` False sans erreur ; `get_source(...).year = 2022` → `FrozenInstanceError`. **Banc.** `api.rst` au cran 5 (14 blocs), 302 pages, aucun recul. **Build.** 0 warning (`-W --keep-going`, relancé après un arrêt pour mémoire basse).
+- **Suivant.** Il ne reste que des classes privées (sans objet), la Pinch verrouillée et le cœur `energysystemmodels.*` (garde `API_FICTIVE`, décision de Zoheir) ; puis les 🟡 partielles (illustration, encadré Validation).

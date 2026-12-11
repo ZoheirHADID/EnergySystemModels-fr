@@ -178,8 +178,45 @@ Sortie réelle :
    ASHRAE Handbook-Fundamentals (2021 SI), ch.21, p.609
    clé inconnue refusée
 
-``list_sources()`` donne toutes les clés du registre ; ``citation.as_dict()`` la
-même information en dictionnaire, pour un rapport ou un export.
+Les deux classes sont définies dans ``ThermodynamicCycles.References.registry``
+(``registry.Source``, ``registry.Citation``) et réexportées par
+``ThermodynamicCycles.References``. ``list_sources()`` donne toutes les clés du
+registre ; ``citation.as_dict()`` la même information en dictionnaire, pour un
+rapport ou un export :
+
+.. code-block:: python
+
+   from ThermodynamicCycles.References import list_sources
+
+   cles = list_sources()
+   non_detenues = [k for k in cles if not get_source(k).available]
+   print(f"{len(cles)} sources, {len(non_detenues)} non détenues : {', '.join(non_detenues)}")
+
+   print(cite("ashrae_fundamentals_2021", chapter=21, section="3.1 Friction Losses", page=609).as_dict())
+
+   # Une source non détenue se cite sans erreur : seul `available` le dit
+   c2 = cite("ashrae_dfdb_2016", page=1)
+   print(c2, "| détenu :", c2.as_dict()["available"])
+
+Sortie réelle :
+
+.. code-block:: text
+
+   141 sources, 5 non détenues : ashrae_dfdb_2016, imi_ta_fiches, iso_9906, miller_ifs, nf_en_1506
+   {'source': 'ashrae_fundamentals_2021', 'title': 'ASHRAE Handbook-Fundamentals', 'edition': '2021 SI', 'chapter': '21', 'section': '3.1 Friction Losses', 'table': '', 'page': '609', 'note': '', 'available': True}
+   ASHRAE Duct Fitting Database (2016), p.1 | détenu : False
+
+Pièges :
+
+* **Une source non détenue n'est pas refusée.** ``cite()`` ne contrôle que la clé.
+  Un ouvrage absent de la bibliothèque (``available = False``) est déclaré pour
+  dire d'où *viendrait* une valeur, pas pour la justifier : dans un rapport,
+  filtrer sur ``as_dict()["available"]``.
+* **``chapter`` et ``page`` deviennent du texte** (``'21'``, ``'609'``) : comparer
+  à ``"609"``, pas à ``609``.
+* **Une ``Source`` ne se modifie pas** (classe figée) : ``get_source(...).year = 2022``
+  lève ``FrozenInstanceError``. Le registre se complète dans la bibliothèque, pas
+  depuis un script.
 
 Paramètres à personnaliser : deux conventions d'appel
 -----------------------------------------------------
