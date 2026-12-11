@@ -1061,6 +1061,47 @@ Sortie réelle :
    Air sortie      : 89.1 °C, HR 8.3 %
    Conso spécifique: 2667.0 kJ/kg
 
+.. figure:: ../images/002_sechoir_debit_air.svg
+   :alt: Température, humidité relative et consommation du sécheur selon le débit d'air sec
+   :width: 100%
+   :align: center
+
+   Même sécheur (lait, 121,1 g/s, air à 160 °C), débit d'air sec de 1,45 à 4 kg/s : moins d'air
+   donne un air de sortie plus froid et plus humide, et une consommation spécifique plus basse ;
+   sous 1,443 kg/s, l'air sortirait sursaturé (``docs/generate_model_plots.py``).
+
+Piège : le refus sous la saturation n'est pas un message du modèle, mais une
+erreur de CoolProp, illisible pour l'exploitant.
+
+.. code-block:: python
+
+    # à la suite : moins d'air, l'air de sortie se rapproche de la saturation
+    for air in (4.0, 2.471, 1.5, 1.2):
+        sec = SprayDryer.Object()
+        sec.mdot_product_in, sec.x_in, sec.x_out, sec.T_product_in_degC = 0.1211, 0.3942, 0.942, 25.0
+        sec.mdot_dry_air, sec.w_in, sec.T_air_in_degC = air, 0.008, 160.0
+        try:
+            sec.calculate()
+            print(f"{air:5.3f} kg/s : sortie {sec.T_air_out_degC:5.1f} °C, HR {sec.RH_out_pct:5.1f} %, {sec.specific_consumption_kJ_kg:.0f} kJ/kg")
+        except ValueError as erreur:
+            print(f"{air:5.3f} kg/s : refusé, {str(erreur)[:70]}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   4.000 kg/s : sortie 115.4 °C, HR   2.3 %, 2717 kJ/kg
+   2.471 kg/s : sortie  89.1 °C, HR   8.3 %, 2667 kJ/kg
+   1.500 kg/s : sortie  46.6 °C, HR  78.4 %, 2585 kJ/kg
+   1.200 kg/s : refusé, The output for key (7) with value (3.91576) is outside the range of va
+
+Lecture : « key (7) … 3.91576 » veut dire que l'humidité relative calculée
+vaudrait 392 % : il n'y a pas assez d'air pour emporter 70,4 g/s d'eau. Réduire
+le débit d'air économise de l'énergie (2 585 kJ/kg à 1,5 kg/s contre 2 717 à
+4 kg/s) mais rapproche l'air de la saturation : la poudre risque de reprendre
+l'humidité. En dessous du seuil, augmenter le débit d'air ou sa température.
+Défaut signalé (``BUGS_LIB.md``) : le modèle devrait refuser par un message nommé.
+
 .. admonition:: Validation : Gicquel 2021, ch. 17 p. 471-472 et 478, relu
    :class: validation
 

@@ -3708,3 +3708,10 @@ expliqués dans la page.
 - **Fait.** `generate_msf_plot()` : cas de l'exemple (1 kg/s, 90 → 40 °C) ; figure `002_msf_etages_tete.svg` (vapeur vive pour 1 à 24 étages, saumure recirculée pour une tête de 70 à 110 °C) et lecture : recirculation en 1/(T_top − T_bottom), GOR linéaire en n = idéalisation, majorant au-delà de quelques étages.
 - **Mesuré.** Vapeur vive 1,621 / 0,540 / 0,270 / 0,135 / 0,068 kg/s à 1 / 3 / 6 / 12 / 24 étages (GOR 14,81 à 24) ; saumure 19,02 / 11,41 / 8,15 kg/s à 70 / 90 / 110 °C. Plage d'exploitation de la tête non citée : renvoyée au constructeur. **Banc.** Page au cran 5 (4 figures), 302 pages, aucun recul. **Build.** 0 warning.
 - **Suivant.** Figure du sécheur par atomisation ; puis F6 sensible à la section.
+
+## 2026-12-11 (220) — Figure du sécheur et refus sous la saturation
+
+- **Unité.** `ThermodynamicCycles.SprayDryer.Object` (section sans figure propre ; G4).
+- **Fait.** `generate_spray_dryer_plot()` : lait de l'exemple, air sec 1,45 à 4 kg/s ; figure `002_sechoir_debit_air.svg` (T et HR de sortie, consommation spécifique, zone de refus) ; piège exécuté (4 / 2,471 / 1,5 / 1,2 kg/s) et lecture du message CoolProp. Défaut dans `BUGS_LIB.md` : erreur CoolProp brute et sorties à moitié écrites sous 1,443 kg/s.
+- **Mesuré.** 115,4 °C / 2,3 % / 2 717 kJ/kg à 4 kg/s ; 89,1 / 8,3 / 2 667 à 2,471 ; 46,6 / 78,4 / 2 585 à 1,5 ; seuil de saturation 1,443 kg/s (42,5 °C, HR 100 %) ; 1,2 kg/s → HR 392 %, refus. **Banc.** Page au cran 5 (5 figures), 302 pages, aucun recul. **Build.** 0 warning.
+- **Suivant.** Les cinq sections de `dessalement_evaporation` ont leur figure. Ensuite : F6 sensible à la section (verdict par section), puis `hydrogene_piles` (4 classes sans figure).

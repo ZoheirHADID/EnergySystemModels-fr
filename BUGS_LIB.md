@@ -1927,3 +1927,11 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Attendu.** Écriture silencieuse de l'entrée remontée, comme `TwoPortPressureMixin._set_p_silent`.
 - **Traitement dans le guide.** Piège nommé dans `004-hydraulic/propagation_pression`.
 - **Statut.** ouvert.
+
+## `ThermodynamicCycles.SprayDryer.Object` — air de sortie sursaturé : erreur CoolProp brute (2026-12-11)
+
+- **Constat.** Lait de l'exemple (121,1 g/s, 39,42 → 94,2 %, air à 160 °C, w_in 0,008) : sous 1,443 kg/s d'air sec, `calculate()` lève `ValueError: The output for key (7) with value (3.91576) is outside the range of validity` (1,2 kg/s). La ligne fautive est `RH_out_pct = HAPropsSI('R', …)` ; `T_air_out_degC` a déjà été écrit avec l'état sursaturé, `w_out` aussi.
+- **Risque.** Message illisible pour l'ingénieur (« key (7) » = humidité relative, 392 %) ; objet laissé à moitié calculé. Invariant n° 2 : un cas hors domaine doit lever une exception nommée qui dit quoi changer.
+- **Attendu.** Contrôle de `w_out` contre la saturation à la température de sortie avant `HAPropsSI('R')`, exception nommée (débit d'air minimal à fournir), sorties non écrites.
+- **Traitement dans le guide.** Piège exécuté et figure dans `002-thermodynamic_cycles/dessalement_evaporation`.
+- **Statut.** ouvert.

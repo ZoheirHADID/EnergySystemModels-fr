@@ -614,6 +614,45 @@ def generate_msf_plot() -> None:
     plt.close("all")
 
 
+def generate_spray_dryer_plot() -> None:
+    """Page 002-thermodynamic_cycles/dessalement_evaporation, section SprayDryer :
+    le lait de l'exemple (121,1 g/s, 39,42 -> 94,2 %, air a 160 degC), debit d'air
+    sec de 1,45 a 4 kg/s ; temperature, humidite relative et consommation
+    specifique lues sur l'objet ``SprayDryer``. Sous 1,443 kg/s l'air sortirait
+    sursature : le modele refuse (erreur CoolProp)."""
+    from ThermodynamicCycles.SprayDryer import SprayDryer
+
+    debits = [1.45, 1.5, 1.6, 1.75, 2.0, 2.25, 2.471, 2.75, 3.0, 3.5, 4.0]
+    t_out, hr, conso = [], [], []
+    for a in debits:
+        dryer = SprayDryer.Object()
+        dryer.mdot_product_in, dryer.x_in, dryer.x_out = 0.1211, 0.3942, 0.942
+        dryer.T_product_in_degC, dryer.mdot_dry_air = 25.0, a
+        dryer.w_in, dryer.T_air_in_degC = 0.008, 160.0
+        dryer.calculate()
+        t_out.append(dryer.T_air_out_degC)
+        hr.append(dryer.RH_out_pct)
+        conso.append(dryer.specific_consumption_kJ_kg)
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    g.plot(debits, t_out, marker="o", color="#2a6f97", label="température de sortie (°C)")
+    g.plot(debits, hr, marker="s", color="#c9a26b", label="humidité relative de sortie (%)")
+    for ax in (g, d):
+        ax.axvspan(1.0, 1.443, color="#b03a2e", alpha=0.12)
+        ax.set_xlim(1.0, 4.1)
+        ax.set_xlabel("Débit d'air sec (kg/s)")
+        ax.spines[["top", "right"]].set_visible(False)
+    g.text(1.04, 105, "air sursaturé :\nrefus", fontsize=8, color="#b03a2e")
+    g.set_ylim(0, 125)
+    g.legend(frameon=False, fontsize=8, loc="center right")
+    d.plot(debits, conso, marker="o", color="#2a6f97")
+    d.set_ylabel("Conso. spécifique (kJ/kg évaporé)")
+    fig.tight_layout()
+    fig.savefig(IMAGES / "002_sechoir_debit_air.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -627,6 +666,7 @@ def main() -> None:
     generate_mvr_plot()
     generate_reverse_osmosis_plot()
     generate_msf_plot()
+    generate_spray_dryer_plot()
     print("generated real model plots")
 
 
