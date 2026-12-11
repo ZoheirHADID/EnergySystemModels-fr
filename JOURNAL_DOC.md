@@ -3672,3 +3672,10 @@ expliqués dans la page.
 - **Fait.** `api.rst`, section « Remonter à la source d'une valeur » complétée, pas de page nouvelle : module d'origine, `list_sources()` et `as_dict()` exécutés, pièges (source non détenue citée sans erreur, `chapter`/`page` en texte, `Source` figée).
 - **Mesuré.** 141 sources, 5 non détenues (ashrae_dfdb_2016, imi_ta_fiches, iso_9906, miller_ifs, nf_en_1506) ; `cite("ashrae_dfdb_2016")` rend `available` False sans erreur ; `get_source(...).year = 2022` → `FrozenInstanceError`. **Banc.** `api.rst` au cran 5 (14 blocs), 302 pages, aucun recul. **Build.** 0 warning (`-W --keep-going`, relancé après un arrêt pour mémoire basse).
 - **Suivant.** Il ne reste que des classes privées (sans objet), la Pinch verrouillée et le cœur `energysystemmodels.*` (garde `API_FICTIVE`, décision de Zoheir) ; puis les 🟡 partielles (illustration, encadré Validation).
+
+## 2026-12-11 (215) — Encadré Validation de la convection naturelle sur plaque
+
+- **Unité.** `HeatTransfer.PlateHeatTransfer.Object` (🟡 partielle : encadré Validation manquant).
+- **Fait.** `transfert_chaleur` : encadré « Validation : Çengel & Ghajar 2015, exemple 9-2 » au format commun (source → montage → table publié / modèle / écart → chiffres → conclusion), bâti sur la variante déjà exécutée.
+- **Mesuré.** Ra 7,649·10⁸ et 1,195·10⁷ retrouvés ; Q 114,6 / 128,4 / 64,2 W pour 115 / 128 / 64,2 publiés (± 0,3 %, arrondi de l'ouvrage) ; « legacy » 7 535,2 W en vertical (× 65,5) et 124,3 W face vers le bas (× 1,94). **Banc.** Page au cran 5, 302 pages, aucun recul. **Build.** 0 warning.
+- **Suivant.** Autres 🟡 manquant seulement l'encadré Validation (6 classes au relevé, dont `FluidPort.UnknownHumidGasSpeciesError`), puis les 84 sans illustration.

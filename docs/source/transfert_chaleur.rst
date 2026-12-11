@@ -170,6 +170,58 @@ corrélation par défaut est **66 fois trop forte** sur la plaque verticale (ell
 bibliothèque) et **deux fois trop forte** face chaude vers le bas ; l'accord
 face vers le haut est une coïncidence.
 
+.. admonition:: Validation : Çengel & Ghajar 2015, exemple 9-2
+   :class: validation
+
+   **Source** : Çengel & Ghajar, *Heat and Mass Transfer*, 5ᵉ éd. SI, 2015, ch. 9, table 9-1 p. 542 et
+   exemple 9-2 p. 546-547 (plaque de 0,6 × 0,6 m à 90 °C, pièce à 30 °C, une face isolée).
+   **Montage** : variante ci-dessus, propriétés de l'air à 60 °C reprises de l'ouvrage, convection seule
+   (``e = 0``), ``correlation = "cengel"``.
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 40 15 15 15 15
+
+      * - Grandeur
+        - Publié
+        - Modèle « cengel »
+        - Écart
+        - « legacy »
+      * - Ra, plaque verticale
+        - 7,649·10⁸
+        - 7,649·10⁸
+        - 0
+        - —
+      * - Q, plaque verticale (W)
+        - 115
+        - 114,6
+        - −0,3 %
+        - 7 535,2
+      * - Ra, plaque horizontale
+        - 1,195·10⁷
+        - 1,195·10⁷
+        - 0
+        - —
+      * - Q, face chaude vers le haut (W)
+        - 128
+        - 128,4
+        - +0,3 %
+        - 128,9
+      * - Q, face chaude vers le bas (W)
+        - 64,2
+        - 64,2
+        - 0
+        - 124,3
+
+   **Ce que disent les chiffres.** Les écarts de ± 0,3 % viennent de l'arrondi des valeurs publiées
+   (115 et 128 W, arrondis par l'ouvrage). La corrélation par défaut est fausse d'un facteur 65,5 en
+   vertical et de 1,94 face vers le bas ; son accord face vers le haut est fortuit (le test de la
+   bibliothèque le mesure à 0,65 pour Ra = 5,5·10⁴).
+
+   **Conclusion.** ``correlation = "cengel"`` est validée sur les trois orientations, dans les domaines de
+   la table 9-1 (face vers le haut : jusqu'à Ra = 1,2·10⁷, refus au-delà). ``"legacy"`` ne l'est pas.
+   Test de la bibliothèque : ``test/HeatTransfer/test_convection_naturelle_cengel.py``.
+
 Le défaut vertical ne touche que les Rayleigh inférieurs à 10⁹, soit les
 plaques de moins de 0,65 m environ. Sur la boîte de l'exemple principal
 (côtés de 1,5 m de haut), il ne joue pas :
