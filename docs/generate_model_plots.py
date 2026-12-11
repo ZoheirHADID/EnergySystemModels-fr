@@ -713,6 +713,47 @@ def generate_fuel_cell_plot() -> None:
     plt.close("all")
 
 
+def generate_reformer_plot() -> None:
+    """Page 002-thermodynamic_cycles/hydrogene_piles, section Reformer : 1 mol/s de
+    methane, 3 de vapeur, 600 a 1 000 degC a 1 et 20 bar. Conversion a l'equilibre
+    par ``GibbsReactor``, puis H2 par CH4 lu sur ``Reformer`` (shift exact), comme
+    dans la variante de la page."""
+    from ThermodynamicCycles.GibbsReactor import GibbsReactor
+    from ThermodynamicCycles.Reformer import Reformer
+
+    especes = ["CH4", "H2O", "CO", "H2", "CO2"]
+    temperatures = list(range(600, 1001, 50))
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    for bar, couleur in ((1, "#2a6f97"), (20, "#c9a26b")):
+        conv, h2 = [], []
+        for T in temperatures:
+            eq = GibbsReactor.Object(species=especes)
+            eq.Inlet.set_composition({"CH4": 1.0, "H2O": 3.0}, basis="mole", P=bar * 1e5, F=1.0)
+            eq.mode, eq.T_out_K = "TP", T + 273.15
+            eq.calculate()
+            y = eq.composition_out
+            X = (y["CO"] + y["CO2"]) / (y["CH4"] + y["CO"] + y["CO2"])
+            rf = Reformer.Object()
+            rf.n_CH4_in, rf.steam_carbon_ratio, rf.T_reactor_degC = 1.0, 3.0, T
+            rf.X_reform, rf.use_wgs_equilibrium = X, True
+            rf.wgs_method, rf.wgs_Kp_method = "exact", "cantera"
+            rf.calculate()
+            conv.append(100 * X)
+            h2.append(rf.H2_yield)
+        g.plot(temperatures, conv, marker="o", color=couleur, label=f"{bar} bar")
+        d.plot(temperatures, h2, marker="o", color=couleur, label=f"{bar} bar")
+    g.set_ylabel("Méthane reformé (%)")
+    d.set_ylabel("H2 produit (mol par mol CH4)")
+    for ax in (g, d):
+        ax.set_xlabel("Température du réacteur (°C)")
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.legend(frameon=False, fontsize=8)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "002_reformeur_equilibre.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -729,6 +770,7 @@ def main() -> None:
     generate_spray_dryer_plot()
     generate_electrolyzer_plot()
     generate_fuel_cell_plot()
+    generate_reformer_plot()
     print("generated real model plots")
 
 

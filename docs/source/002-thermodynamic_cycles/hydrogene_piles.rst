@@ -757,6 +757,17 @@ Sortie réelle :
 * **L'approximation par défaut surestime le shift** : 92 % du CO converti à 400 °C, contre 80 % à l'équilibre. Le gaz garde
   donc 2,6 fois plus de CO qu'annoncé, ce qui compte pour une pile PEMFC.
 
+.. figure:: ../images/002_reformeur_equilibre.svg
+   :alt: Part du méthane reformée et hydrogène produit en fonction de la température, à 1 et 20 bar
+   :align: center
+   :width: 652px
+
+   Même méthode que la variante (3 mol de vapeur par mol de méthane, conversion à l'équilibre
+   par ``GibbsReactor``, puis ``Reformer`` en shift exact), de 600 à 1 000 °C. À 1 bar, le
+   méthane est reformé à plus de 97 % dès 700 °C ; à 20 bar, il faut 900 °C pour 92 %.
+   L'hydrogène par mole de méthane passe par un maximum (3,36 à 750 °C, 1 bar) : plus chaud,
+   le shift recule et rend du CO.
+
 **Pièges.**
 
 * ``Q_reform_W`` **n'est pas la puissance du four.** C'est la chaleur de réaction à 25 °C : 138 kW à 800 °C et 20 bar. Avec

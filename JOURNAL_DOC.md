@@ -3736,3 +3736,10 @@ expliqués dans la page.
 - **Fait.** `generate_fuel_cell_plot` (appelée dans `main()`) : 500 kW visés, `V_cell` 0,55 à 0,85 V ; H2 consommé (34,2 → 22,1 kg/h) et chaleur de cogénération (847 → 371 kW) lus sur l'objet. Figure `002_pile_tension.svg` en fin de section, zone 0,6–0,7 V (ordre de grandeur PEM déjà donné par la page) ; légende : pas de courbe de polarisation dans le modèle.
 - **Banc.** `hydrogene_piles` cran 5 (inchangé), 302 pages. **Build.** 0 warning. **F6.** `Electrolyzer.Object` et `FuelCell.Object` complètes.
 - **Suivant.** `Reformer`, puis `Gasifier`.
+
+## 2026-12-11 (224) — Figure `Reformer` dans `hydrogene_piles`
+
+- **Unité.** `Reformer.Object`.
+- **Fait.** `generate_reformer_plot` (appelée dans `main()`) : méthode de la variante (conversion à l'équilibre par `GibbsReactor`, puis `Reformer` en shift exact), 3 mol de vapeur, 600 à 1 000 °C, 1 et 20 bar. Figure `002_reformeur_equilibre.svg` sous la variante : à 1 bar > 97 % reformé dès 700 °C, à 20 bar 92 % à 900 °C ; H2 par CH4 maximal à 3,36 (750 °C, 1 bar). Points 800 °C/20 bar identiques à la variante (74 %, 2,54).
+- **Banc.** `hydrogene_piles` cran 5 (inchangé), 302 pages. **Build.** 0 warning.
+- **Suivant.** `Gasifier`, dernière classe sans figure de la page.
