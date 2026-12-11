@@ -962,6 +962,58 @@ def generate_thermal_element_plot() -> None:
     plt.close("all")
 
 
+def generate_ejector_plot() -> None:
+    """Page 002-thermodynamic_cycles/ejecteur_tour_refroidissement, section
+    Ejector : chaine Nozzle -> Mixing_Chamber -> Diffuser de l'exemple (R134a,
+    liquide sature a 10 bar, secondaire vapeur saturee a 3 bar), debit aspire
+    de 0,005 a 0,08 kg/s ; taux d'entrainement et de compression lus sur les
+    trois objets."""
+    from CoolProp.CoolProp import PropsSI
+    from ThermodynamicCycles.Ejector.Nozzle import Object as Nozzle
+    from ThermodynamicCycles.Ejector.Mixing_Chamber import Object as Mixing_Chamber
+    from ThermodynamicCycles.Ejector.Diffuser import Object as Diffuser
+
+    fluide, p_cond, p_evap = "R134a", 10e5, 3e5
+    tuyere = Nozzle()
+    tuyere.Inlet.fluid, tuyere.Inlet.P = fluide, p_cond
+    tuyere.Inlet.h = PropsSI("H", "P", p_cond, "Q", 0, fluide)
+    tuyere.Outlet.P, tuyere.epsilon_s, tuyere.A = p_evap, 0.7, 1e-5
+    tuyere.calculate()
+
+    debits = [0.005, 0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.08]
+    entrainement, compression = [], []
+    for f in debits:
+        chambre = Mixing_Chamber()
+        chambre.Inlet_primary.fluid = fluide
+        chambre.Inlet_primary.h, chambre.Inlet_primary.F = tuyere.Outlet.h, tuyere.Outlet.F
+        chambre.Inlet_secondary.fluid, chambre.Inlet_secondary.P = fluide, p_evap
+        chambre.Inlet_secondary.h = PropsSI("H", "P", p_evap, "Q", 1, fluide)
+        chambre.Inlet_secondary.F = f
+        chambre.v_1, chambre.epsilon_m = tuyere.v_1, 0.8
+        chambre.calculate()
+        diffuseur = Diffuser()
+        diffuseur.Inlet.fluid, diffuseur.Inlet.P = fluide, chambre.Outlet.P
+        diffuseur.Inlet.h, diffuseur.Inlet.F = chambre.Outlet.h, chambre.Outlet.F
+        diffuseur.v_3, diffuseur.epsilon_d = chambre.v_3, 0.7
+        diffuseur.calculate()
+        entrainement.append(f / tuyere.m_flow)
+        compression.append(diffuseur.P_out / p_evap)
+
+    plt.close("all")
+    fig, ax = plt.subplots(figsize=(6.5, 3.8))
+    ax.plot(entrainement, compression, marker="o", color="#2a6f97")
+    for f, x, y in zip(debits, entrainement, compression):
+        if f in (0.02, 0.04):
+            ax.annotate(f"{f:.2f} kg/s".replace(".", ","), (x, y), (6, 6),
+                        textcoords="offset points", fontsize=8, color="#b03a2e")
+    ax.set_xlabel("Taux d'entraînement (aspiré / primaire)")
+    ax.set_ylabel("Taux de compression (P sortie / P aspiration)")
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "002_ejecteur_entrainement.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -984,6 +1036,7 @@ def main() -> None:
     generate_insulated_pipe_plot()
     generate_radiation_exchange_plot()
     generate_thermal_element_plot()
+    generate_ejector_plot()
     print("generated real model plots")
 
 

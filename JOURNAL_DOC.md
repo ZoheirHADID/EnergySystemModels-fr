@@ -3786,3 +3786,10 @@ expliqués dans la page.
 - **Fait.** `generate_thermal_element_plot` (appelée dans `main()`) : contact Q = 2 ΔT^1,25 + film 10 W/K, source de 30 à 150 °C ; flux et résistance sécante (`R_K_W`) lus sur le réseau résolu (80 °C → 200,7 W, 0,1989 K/W, identiques à la page ; 30 °C → 0,302 ; 150 °C → 0,167 K/W). Figure `001_element_non_lineaire.svg`.
 - **Mesuré.** F6 : ✅ 250 → 251. **Banc.** `reseau_thermique` cran 5, 302 pages. **Build.** 0 warning.
 - **Suivant.** Classes restantes de `reseau_thermique` (`HeatPort`, `FixedHeatFlow`, `SurfaceResistance`, `ThermalNetworkError`), puis éjecteur / distributeurs.
+
+## 2026-12-11 (231) — Figure de l'éjecteur (`ejecteur_tour_refroidissement`)
+
+- **Unité.** `Nozzle`, `Mixing_Chamber`, `Diffuser`, `Ejector` (section Éjecteur). `reseau_thermique` laissé de côté pour `HeatPort`, `FixedHeatFlow`, `SurfaceResistance`, `ThermalNetworkError` : cités seulement dans la table de paramètres et les pièges, une figure n'y illustrerait rien de propre.
+- **Fait.** `generate_ejector_plot` (appelée dans `main()`) : chaîne de l'exemple (R134a, 10 → 3 bar), débit aspiré 0,005 à 0,08 kg/s ; taux de compression en fonction de l'entraînement lus sur les objets (0,02 → 0,48 / 1,059 et 0,04 → 0,96 / 1,027, identiques à la page ; de 1,158 à 1,010). Figure `002_ejecteur_entrainement.svg` ; légende renvoyant aux pièges (pas de choc, pas comparable à un supersonique).
+- **Mesuré.** F6 : ✅ 251 → 255. **Banc.** page cran 5, 302 pages. **Build.** 0 warning.
+- **Suivant.** `detente_distributeurs` (DCV_3_2, DCV_4_2, DCV_4_3_B), puis `exergie`.

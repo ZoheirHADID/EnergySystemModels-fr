@@ -345,6 +345,17 @@ divise le gain de pression par plus de deux** (+5,9 % → +2,7 %) : la même
 quantité de mouvement primaire se répartit sur un débit plus grand. C'est le
 compromis de tout éjecteur, entre débit aspiré et remontée de pression.
 
+.. figure:: ../images/002_ejecteur_entrainement.svg
+   :alt: Taux de compression de l'éjecteur en fonction du taux d'entraînement
+   :align: center
+   :width: 520px
+
+   Même chaîne tuyère → chambre → diffuseur, débit aspiré de 0,005 à 0,08 kg/s (débit primaire
+   fixé par la tuyère à 0,0416 kg/s). Repères : 0,02 kg/s (exemple, 0,48 et 1,059) et 0,04 kg/s
+   (variante, 0,96 et 1,027). Le gain de pression tombe de +15,8 % à +1,0 % quand
+   l'entraînement passe de 0,12 à 1,92. C'est la forme de courbe à demander au constructeur ;
+   ses valeurs ne se comparent pas à celles d'un éjecteur supersonique (voir les pièges).
+
 Pièges (éjecteur)
 ~~~~~~~~~~~~~~~~~
 
