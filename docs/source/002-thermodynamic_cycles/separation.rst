@@ -197,6 +197,66 @@ Sur 5 000 lb, 3 000 lb partent en vapeur et 549 lb de cristaux hydratés sont
 récupérés (le livre, qui arrondit, écrit 550) ; la solution mère saturée tourne
 sous 4,37 psia, un peu en dessous de la tension de vapeur de l'eau pure.
 
+Ce que contient le résultat — ``ResultatCristallisoir``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+``calculate()`` rend un objet ``ResultatCristallisoir``. Ses masses sont dans
+l'unité de l'alimentation (ici la livre) :
+
+.. list-table::
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Attribut
+     - Ce qu'il donne
+   * - ``masse_eau_evaporee``
+     - vapeur produite (à condenser ou à valoriser)
+   * - ``masse_cristaux``
+     - cristaux **hydratés** = ``masse_sel_cristallise`` + ``masse_eau_cristallisation``
+   * - ``masse_solution``
+     - solution mère = ``masse_sel_en_solution`` + ``masse_eau_en_solution``
+   * - ``saturee``, ``concentration_solution``
+     - la solution a-t-elle atteint la saturation ; son titre en sel anhydre
+       (= la solubilité si ``saturee``)
+   * - ``fraction_molaire_eau``, ``pression(P_sat)``
+     - :math:`x_{H_2O}` de la solution mère et pression de marche
+       :math:`P = P_{sat,H_2O}\,x_{H_2O}` (Seader éq. 4-33)
+   * - ``to_frame()``, ``citation``
+     - tableau vapeur / cristaux / solution mère ; source du modèle
+
+.. code-block:: python
+
+   print(f"Cristaux {r.masse_cristaux:.1f} = sel anhydre {r.masse_sel_cristallise:.1f} + eau liée {r.masse_eau_cristallisation:.1f}")
+   print(f"Solution mère {r.masse_solution:.1f} = sel {r.masse_sel_en_solution:.1f} + eau {r.masse_eau_en_solution:.1f} (titre {r.concentration_solution:.2f})")
+   print(f"Bilan : {r.masse_eau_evaporee + r.masse_cristaux + r.masse_solution:.1f} sortis pour 5000.0 entrés")
+
+   # Même alimentation, sel anhydre : pas d'eau liée, pas de masse molaire nécessaire...
+   ra = EvaporativeCrystallizer(5000.0, 0.20, 0.75, 0.36).calculate()
+   print(f"Anhydre : cristaux {ra.masse_cristaux:.1f}, solution {ra.masse_solution:.1f}")
+   # ... sauf pour la fraction molaire, donc pour la pression : refus nommé
+   from Separation import CrystallizerSpecificationError
+   try:
+       ra.fraction_molaire_eau
+   except CrystallizerSpecificationError as exc:
+       print("fraction_molaire_eau :", exc)
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Cristaux 549.1 = sel anhydre 477.7 + eau liée 71.4
+   Solution mère 1450.9 = sel 522.3 + eau 928.6 (titre 0.36)
+   Bilan : 5000.0 sortis pour 5000.0 entrés
+   Anhydre : cristaux 437.5, solution 1562.5
+   fraction_molaire_eau : fraction molaire : la masse molaire du sel anhydre n'a pas ete fournie. Elle ne se devine pas.
+
+Lecture : le monohydrate emporte 71,4 lb d'eau (18/120,4 = 0,1495 lb par lb de
+sel) ; la solution mère garde bien 36 % de sel (522,3 / 1 450,9). Recalcul à la
+main du cas anhydre : 1 000 lb d'eau restent, la solution saturée en dissout
+0,36 × 1 000 / 0,64 = 562,5 lb, il cristallise 1 000 − 562,5 = 437,5 lb. Piège :
+sans ``masse_molaire_sel``, les masses sont justes mais la pression de marche
+est refusée — ``pression()`` passe par la fraction molaire.
+
 Extraction liquide-liquide — ``ExtractionCascade``
 --------------------------------------------------
 

@@ -698,9 +698,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/separation.rst": {
-   "blocs": 10,
-   "empreinte": "ce205fc6e3889b32",
-   "mesure": "2026-12-10T22:27",
+   "blocs": 11,
+   "empreinte": "383f2eae3a89dab6",
+   "mesure": "2026-12-11T10:15",
    "figures": [
     "../images/schema_separation.svg"
    ],

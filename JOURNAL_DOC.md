@@ -3658,3 +3658,10 @@ expliqués dans la page.
 - **Fait.** `004-hydraulic/propagation_pression` passe de la prose aux exemples : deux vannes en série, sens direct puis aval imposé ; bloc `propagation_context` (file, vidage, même résultat) ; table de personnalisation (`pressure_propagation`, `async_mode`, `max_steps`) ; variante `forward` ; pièges (source écrasée, coude écrêté à 1 bar, erreurs avalées par `solve()`, `max_steps` muet, tube droit).
 - **Mesuré.** Pertes 99 924 + 40 284 Pa ; aval 2 bar → entrée V2 2,4028, entrée V1 3,4021 bar (= 2 + 0,403 + 0,999) ; différé : 1 en file, 3 recalculs, pressions identiques au synchrone. Coude : ΔP 3 830 Pa, sortie 100 000 au lieu de 98 170 Pa. Deux défauts dans `BUGS_LIB.md` (écrêtage `MIN_VALID_PRESSURE_PA`, `StraightPipe` réécrit l'aval imposé : 200 000,77 Pa). **Banc.** Page cran 0 → 5 (4 blocs), 302 pages, aucun recul. **Build.** 0 warning (`-W --keep-going`).
 - **Suivant.** Le reste des classes absentes : privées (sans objet), Pinch verrouillée, cœur `energysystemmodels.*` (garde `API_FICTIVE`, décision de Zoheir). Banc lancé avec `py -3.13` (3.12 absent du lanceur).
+
+## 2026-12-11 (213) — Résultat du cristalliseur évaporatif
+
+- **Unité.** `Separation.EvaporativeCrystallizer.ResultatCristallisoir` (absente de l'état par classe).
+- **Fait.** `separation`, section « Ce que contient le résultat » : table des attributs (masses, `saturee`, `fraction_molaire_eau`, `pression`, `to_frame`, `citation`), exemple exécuté, cas anhydre, refus de la fraction molaire sans masse molaire du sel.
+- **Mesuré.** Seader Ex. 4.17 : cristaux 549,1 = 477,7 sel + 71,4 eau liée ; solution mère 1 450,9 à 0,36 ; bilan 5 000,0. Anhydre : 437,5 lb de cristaux (recalcul : 1 000 − 0,36 × 1 000 / 0,64). **Banc.** Page au cran 5 (11 blocs), 302 pages, aucun recul. **Build.** 0 warning (`-W --keep-going`).
+- **Suivant.** `References.registry.Citation` / `Source` (méta, utilisées par `cite()`), puis classes privées sans objet, Pinch verrouillée, cœur `energysystemmodels.*` (décision de Zoheir).
