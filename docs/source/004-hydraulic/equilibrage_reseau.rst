@@ -90,6 +90,18 @@ Sortie :
 * **Il reste 26 kPa en trop**, même sur la vanne la moins fermée. Cette pression
   est payée par la pompe et perdue dans les vannes.
 
+.. figure:: ../images/004_equilibrage_point_fonctionnement.svg
+   :alt: Courbe de la pompe et courbes du réseau avant et après réglage des vannes TA
+   :align: center
+   :width: 520px
+
+   Courbe de la pompe à 50 Hz et courbe du réseau, vannes à 4 tours puis aux tours
+   conseillés (1,3 / 2,6 / 1,1). Le point de fonctionnement passe de 17,72 m³/h
+   sous 12,14 m à 12,97 m³/h sous 13,01 m : 12,97 m³/h est la somme de la colonne
+   « après » du tableau (3,98 + 5,94 + 3,05). Fermer les vannes remonte la courbe
+   du réseau ; la puissance à l'arbre baisse de 791 à 646 W parce que le débit
+   total baisse, pas parce que la pression en trop disparaît.
+
 Personnaliser
 -------------
 

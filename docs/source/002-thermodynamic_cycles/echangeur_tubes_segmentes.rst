@@ -144,6 +144,18 @@ Sortie réelle :
 * **Formule** : les trois formules de condensation donnent la même puissance à 1 % près sur ce cas.
 * **Évaporateur** : il faut environ 4 m pour que le fluide sorte en vapeur.
 
+.. figure:: ../images/002_tubes_segmentes_profils.svg
+   :alt: Échange intérieur et titre de vapeur par cellule le long du condenseur de 7 m et de l'évaporateur de 4 m
+   :align: center
+   :width: 652px
+
+   Profils par cellule lus sur ``SegmentedTubeCondenser`` (exemple, 7 m) et ``SegmentedTubeEvaporator``
+   (variante, 4 m) : ``h_i_profile`` en bleu, ``x_profile`` en ocre, cellules monophasiques en rouge pâle.
+   Au condenseur, la cellule 11 redonne l'exemple : titre 0,89 et 2 631 W/(m².K). Les 7 premières cellules
+   (vapeur surchauffée) et les 4 dernières (liquide) échangent autour de 400 W/(m².K). À l'évaporateur,
+   l'échange monte à 3 491 W/(m².K), puis tombe à environ 320 W/(m².K) dans les 5 dernières cellules,
+   en vapeur : c'est là que la sortie passe à 6,3 °C.
+
 Cas limites refusés
 -------------------
 
@@ -237,6 +249,15 @@ Pièges
      rho_l 1278.1, rho_v 17.13 kg/m3, Pr_l 3.77, P/Pcrit 0.086
 
   P/P_crit = 0,086 est dans le domaine de Kim & Mudawar (0,005 à 0,69).
+
+  .. figure:: ../images/002_r134a_proprietes_saturation.svg
+     :alt: Chaleur latente et pression réduite du R134a saturé entre -10 et 60 °C
+     :align: center
+     :width: 652px
+
+     ``SaturationProperties`` du R134a, de −10 à 60 °C. Le point à 5 °C redonne la sortie ci-dessus :
+     194,7 kJ/kg et P/P_crit = 0,086. La chaleur latente baisse de 206,0 à 139,1 kJ/kg ; la pression
+     réduite monte de 0,049 à 0,414, toujours sous la limite de 0,69 de Kim & Mudawar.
 
 Contrôle : article de Cavallini et intégration indépendante
 -----------------------------------------------------------

@@ -215,6 +215,15 @@ Sortie réelle :
 
   La branche la plus chargée (B1) garde son registre ouvert ; les autres reçoivent l'écart.
 
+  .. figure:: ../images/005_registres_branches_equilibrage.svg
+     :alt: Perte de charge de chaque branche et perte ajoutée par son registre
+     :align: center
+     :width: 520px
+
+     Les trois ``BranchState`` de l'exemple, convertis en dictionnaire pour ``required_register_losses``. B1, la plus
+     chargée avec 120 Pa, garde son registre ouvert ; B2 reçoit 25 Pa et B3 50 Pa, comme dans la sortie. Les trois
+     branches finissent à 120 Pa : le registre égalise les pertes sur celle de la branche la plus chargée.
+
 Contrôle sur l'exemple 8 d'ASHRAE
 ---------------------------------
 

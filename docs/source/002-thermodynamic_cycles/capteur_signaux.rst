@@ -564,6 +564,18 @@ repassé en charge. Ce n'est pas le temps de la marche à vide *en cours* mais l
 **total depuis le début** — c'est ce qu'il faut pour l'énergie, pas pour surveiller
 la temporisation courante.
 
+.. figure:: ../images/002_tout_ou_rien_hysteresis.svg
+   :alt: Mesure et sortie de l'OnOffController dans le temps, pour le thermostat 19/21 °C et le compresseur 8/6 bar avec marche à vide
+   :align: center
+   :width: 652px
+
+   Les deux exemples ci-dessus rejoués par ``OnOffController``, pas de 60 s. À
+   gauche, le thermostat : la sortie passe à 1 à t = 120 s (19,0 °C) et revient à 0
+   à t = 360 s (21,0 °C) ; à 240 s et 540 s la mesure est dans la bande grise et
+   l'état ne change pas, d'où 2 démarrages. À droite, le compresseur : la fraction
+   de puissance tombe à 0,25 (marche à vide) sous 6 bar sans arrêt du moteur ;
+   ``motor_starts`` = 1 et ``energy_J`` = 5,8125 kWh, comme dans la sortie imprimée.
+
 Paramètres à personnaliser
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 

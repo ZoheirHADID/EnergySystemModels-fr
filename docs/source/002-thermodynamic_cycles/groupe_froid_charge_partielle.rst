@@ -54,6 +54,17 @@ L'EER du compresseur est meilleur à mi-charge qu'à pleine charge, puis il chut
 chute : à 150 kW, l'EER complet n'est plus que de 2,60. L'EER nominal de 5 et les auxiliaires sont des valeurs
 d'exemple.
 
+.. figure:: ../images/002_groupe_froid_eer_charge.svg
+   :alt: EER du compresseur, EER avec auxiliaires et puissance électrique du groupe à vis de 1 000 kW selon le taux de charge
+   :align: center
+   :width: 652px
+
+   Le même groupe, demande balayée de 110 à 1 000 kW. À gauche, l'EER du compresseur culmine à 5,36 vers 55 % de
+   charge ; avec les auxiliaires, le maximum tombe à 4,74 vers 65 %. Les points redonnent le tableau ci-dessus, par
+   exemple 5,32 et 4,63 à 500 kW, 108,0 kW électriques à droite. Sous 15 % (bande rouge), le facteur est extrapolé
+   à plat ; à 10 % et moins, le groupe est arrêté. La droite en tirets (EER 5 constant, sans auxiliaires) reste
+   sous la puissance totale sur toute la plage, et l'écart grandit à faible charge : 57,6 kW contre 30 kW à 150 kW.
+
 **Dans l'interface** : nœud « Groupe froid à charge partielle ». Une scène livrée reprend cette courbe :
 :doc:`../interface/scenes/groupe_froid_a_charge_partielle_ashrae_2024_ch_43_fig_13`.
 

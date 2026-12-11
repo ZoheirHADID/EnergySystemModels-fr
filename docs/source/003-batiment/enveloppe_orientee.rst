@@ -153,6 +153,16 @@ Sortie réelle :
 * **Murs lourds** : le froid baisse aussi de 43 %, et le chauffage de 2 %. Sans climatisation, ils retirent 1,4 K au plus
   chaud.
 
+.. figure:: ../images/003_masse_interne_surface.svg
+   :alt: Besoin de froid annuel et température maximale sans climatisation de l'atelier selon la surface de murs intérieurs en béton
+   :align: center
+   :width: 652px
+
+   Atelier de l'exemple, vitrage au sud, avec 0 à 300 m² de murs intérieurs en béton de 20 cm (``MasseInterne``,
+   ``deux_faces=True``). À gauche, le besoin de froid climatisé ; à droite, la température la plus haute sans
+   climatisation. Les points à 0 et 150 m² redonnent la sortie : 849 kWh et 29,2 °C, 480 kWh et 27,8 °C. Les 50 premiers
+   m² retirent 201 kWh, les 100 m² ajoutés au-delà de 200 m² seulement 56 kWh : le gain s'essouffle.
+
 Cas limites refusés
 -------------------
 

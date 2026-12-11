@@ -1098,6 +1098,1321 @@ def generate_steam_line_plot() -> None:
     plt.close("all")
 
 
+def generate_pompe_reseau_plot() -> None:
+    """Page 004-hydraulic/pompe_reseau, section « Exemple : la même pompe,
+    décrite de cinq façons » : la courbe constructeur (0-40 m³/h, 12 -> 5 m)
+    décrite par ``PiecewisePumpElement`` (5 points), ``PowerCurvePumpElement``
+    (3 points puis 1 point) et ``ConstantPowerPumpElement`` (650 W), eau à
+    60 °C, réseau de Kv 35. Hauteur H(Q) lue par ``head()`` de chaque pompe
+    (après résolution, pour que la pompe à puissance constante connaisse rho),
+    courbe du réseau lue par ``KvElement.dp``, points de fonctionnement résolus
+    par ``HydraulicNetwork.solve``. Droite : puissance hydraulique
+    rho . g . Q . H(Q) le long de chaque courbe."""
+    from ThermodynamicCycles.Hydraulic.network import (
+        G, ConstantPowerPumpElement, HydraulicNetwork, KvElement,
+        PiecewisePumpElement, PowerCurvePumpElement)
+
+    debits = [0, 10, 20, 30, 40]
+    hauteurs = [12.0, 11.6, 10.4, 8.2, 5.0]
+    modeles = (
+        ("par morceaux, 5 points", PiecewisePumpElement(debits, hauteurs), "#2a6f97", "-"),
+        ("puissance, 3 points", PowerCurvePumpElement([0, 20, 40], [12.0, 10.4, 5.0]), "#c9a26b", "-"),
+        ("puissance, 1 point", PowerCurvePumpElement([30], [8.2]), "#c9a26b", "--"),
+        ("puissance constante 650 W", ConstantPowerPumpElement(650.0), "#b03a2e", "-"),
+    )
+
+    points = []
+    for nom, pompe, _, _ in modeles:
+        net = HydraulicNetwork(fluid="water", T_K=333.15)
+        net.add_node("retour", fixed_pressure=2.0e5)
+        net.add_node("depart")
+        net.add_branch("pompe 1", "retour", "depart", [pompe])
+        kv = KvElement(35.0)
+        net.add_branch("reseau", "depart", "retour", [kv])
+        r = net.solve()
+        q = r.flows["reseau"] / net.rho * 3600
+        points.append((q, pompe.head_m, pompe.hydraulic_power_W))
+        print(f"{nom:26s} réseau {q:5.2f} m³/h   hauteur {pompe.head_m:5.2f} m   "
+              f"puissance hydraulique {pompe.hydraulic_power_W:4.0f} W")
+    rho = net.rho
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    for (nom, pompe, couleur, style), (q0, h0, p0) in zip(modeles, points):
+        qmin = 3.0 if isinstance(pompe, ConstantPowerPumpElement) else 0.0
+        qs = [qmin + i * (45.0 - qmin) / 180 for i in range(181)]
+        hs = [pompe.head(q) for q in qs]
+        ps = [rho * G * q / 3600 * h for q, h in zip(qs, hs)]
+        g.plot(qs, hs, color=couleur, linestyle=style, label=nom)
+        d.plot(qs, ps, color=couleur, linestyle=style, label=nom)
+        g.plot(q0, h0, "o", color=couleur, markersize=5)
+        d.plot(q0, p0, "o", color=couleur, markersize=5)
+    g.plot(debits, hauteurs, "s", color="#888888", markersize=4, label="points constructeur")
+    qr = [i * 0.25 for i in range(181)]
+    hr = [(q / 35.0) ** 2 * 1e5 / (rho * G) for q in qr]   # KvElement : dP = (Q/Kv)² bar
+    g.plot(qr, hr, color="#888888", linewidth=1, label="réseau Kv 35")
+    g.set_ylim(0, 16)
+    g.set_ylabel("Hauteur (m)")
+    d.set_ylim(0, 800)
+    d.set_ylabel("Puissance hydraulique (W)")
+    g.legend(frameon=False, fontsize=8, loc="lower left")
+    for ax in (g, d):
+        ax.set_xlim(0, 45)
+        ax.axvspan(40, 45, color="#888888", alpha=0.10)
+        ax.set_xlabel("Débit (m³/h)")
+        ax.spines[["top", "right"]].set_visible(False)
+    d.text(40.5, 60, "hors\ncourbe", fontsize=8, color="#888888")
+    fig.tight_layout()
+    fig.savefig(IMAGES / "004_pompe_reseau_quatre_courbes.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
+def generate_vannes_regulation_plot() -> None:
+    """Page 004-hydraulic/vannes_regulation_reseau, section « Variante : autres vannes,
+    limites du reducteur, fuite » : la rampe de lavage de l'exemple (100 m de conduite
+    de 50 mm, 10 buses de K = 20 en ``EmitterElement``), pression d'alimentation de
+    1 a 10 bar relatifs ; sans vanne, avec ``ControlledValveElement("PRV")`` a 3 bar,
+    ``PressureBreakerElement`` de 2 bar et ``HeadLossCurveElement`` [0, 20, 40] m3/h /
+    [0, 5, 20] m. Pression de rampe et debit lus sur le resultat du solveur."""
+    from ThermodynamicCycles.Hydraulic.network import (
+        ControlledValveElement, EmitterElement, HeadLossCurveElement, HydraulicNetwork,
+        PipeElement, PressureBreakerElement)
+
+    atm = 101325.0
+
+    def lavage(vanne, alimentation):
+        net = HydraulicNetwork(fluid="water", T_K=288.15)
+        net.add_node("arrivee", fixed_pressure=atm + alimentation * 1e5)
+        net.add_node("rampe")
+        net.add_node("air", fixed_pressure=atm)
+        net.add_branch("conduite", "arrivee", "rampe", [PipeElement(100, 0.05)] + ([vanne] if vanne else []))
+        net.add_branch("buses", "rampe", "air", [EmitterElement.k_factor(20 * 10)])
+        r = net.solve()
+        assert r.converged
+        return r.flows["conduite"] / net.rho * 3600, (r.pressures["rampe"] - atm) / 1e5
+
+    cas = [
+        ("sans vanne", lambda: None, "#888888", "o"),
+        ("réducteur PRV à 3 bar", lambda: ControlledValveElement("PRV", atm + 3e5, kv_max=30), "#2a6f97", "s"),
+        ("brise-charge de 2 bar", lambda: PressureBreakerElement(2e5, kv_max=30), "#c9a26b", "^"),
+        ("courbe de perte", lambda: HeadLossCurveElement([0, 20, 40], [0, 5, 20]), "#b03a2e", "D"),
+    ]
+    alims = [1.0, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0]
+    resultats = {}
+    for nom, fabrique, _, _ in cas:
+        resultats[nom] = [lavage(fabrique(), a) for a in alims]
+        q7, p7 = resultats[nom][alims.index(7.0)]
+        print(f"{nom:24s} 7 bar : {q7:5.1f} m3/h  rampe {p7:4.2f} bar")
+    q25, p25 = resultats["réducteur PRV à 3 bar"][alims.index(2.5)]
+    print(f"PRV a 2,5 bar : {q25:.1f} m3/h  rampe {p25:.2f} bar")
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    for nom, _, couleur, marque in cas:
+        q = [x[0] for x in resultats[nom]]
+        p = [x[1] for x in resultats[nom]]
+        g.plot(alims, p, marker=marque, ms=4, color=couleur, label=nom)
+        d.plot(alims, q, marker=marque, ms=4, color=couleur, label=nom)
+    for ax in (g, d):
+        ax.axvline(7.0, color="#888888", lw=0.8, ls=":")
+        ax.set_xlabel("Pression d'alimentation (bar relatifs)")
+        ax.spines[["top", "right"]].set_visible(False)
+    g.set_ylabel("Pression de la rampe (bar relatifs)")
+    d.set_ylabel("Débit des buses (m³/h)")
+    g.legend(frameon=False, fontsize=8, loc="upper left")
+    fig.tight_layout()
+    fig.savefig(IMAGES / "004_vannes_pression_alimentation.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
+def generate_reseau_transitoire_plot() -> None:
+    """Page 001-heat_transfer/reseau_transitoire, section « Exemple : une chambre
+    froide en panne » : chambre froide de l'exemple (UA 30 W/K, 2000 kg de
+    produits a 3600 J/kg.K, dalle 20 m2 x 10 cm de beton, 30 degC dehors), pas
+    d'une heure sur 72 h. A gauche, produits et dalle avec ``ReseauTransitoire`` ;
+    les marqueurs refont le cas avec ``Building.enveloppe.ReseauRC`` et des
+    capacites passees par ``CapaciteThermique(...).capacite_J_K``. A droite, la
+    temperature des produits pour les variantes de la section « Variante »."""
+    from Building.enveloppe import ReseauRC
+    from HeatTransfer.TransientNetwork import CapaciteThermique, ReseauTransitoire
+
+    def chambre(UA=30.0, produits_kg=2000.0, classe=ReseauTransitoire, capacite=float):
+        r = classe(nb_entrees=2)
+        air = r.noeud()
+        produits = r.noeud(capacite(produits_kg * 3600))
+        dalle = r.noeud(capacite(20 * 0.10 * 2300 * 880))
+        r.borne(air, 0, UA)
+        r.lien(air, produits, 480.0)
+        r.lien(air, dalle, 120.0)
+        r.flux(air, 1)
+        return r
+
+    def profil(reseau, T_ext=30.0, puissance=0.0, duree_h=72):
+        etat, prod, dalle = [3.0, 3.0], [3.0], [3.0]
+        for _ in range(duree_h):
+            etat = reseau.avancer(etat, 3600, [T_ext, puissance])
+            prod.append(etat[0])
+            dalle.append(etat[1])
+        return prod, dalle
+
+    heures = list(range(73))
+    prod, dalle = profil(chambre())
+    prod_rc, dalle_rc = profil(chambre(classe=ReseauRC,
+                                       capacite=lambda c: CapaciteThermique(c).capacite_J_K))
+    depasse = next(h for h in heures if prod[h] > 8.0)
+
+    variantes = (
+        ("cas de base", chambre(), {}, "#2a6f97", "-"),
+        ("moitié moins de produits", chambre(produits_kg=1000), {}, "#b03a2e", "-"),
+        ("parois deux fois plus isolantes", chambre(UA=15), {}, "#c9a26b", "-"),
+        ("éclairage resté allumé, 200 W", chambre(), dict(puissance=200.0), "#b03a2e", "--"),
+        ("groupe de secours, 700 W de froid", chambre(), dict(puissance=-700.0), "#888888", "-"),
+    )
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    g.plot(heures, prod, color="#2a6f97", label="produits (ReseauTransitoire)")
+    g.plot(heures, dalle, color="#c9a26b", label="dalle (ReseauTransitoire)")
+    g.plot(heures[::6], prod_rc[::6], "o", color="#2a6f97", markerfacecolor="none",
+           label="ReseauRC + CapaciteThermique")
+    g.plot(heures[::6], dalle_rc[::6], "s", color="#c9a26b", markerfacecolor="none")
+    g.plot([depasse], [prod[depasse]], "o", color="#b03a2e")
+    g.annotate(f"{depasse} h : {prod[depasse]:.1f} °C", (depasse, prod[depasse]),
+               xytext=(depasse + 4, prod[depasse] - 2.5), fontsize=8, color="#b03a2e")
+    g.legend(frameon=False, fontsize=8, loc="lower right")
+    for nom, reseau, options, couleur, style in variantes:
+        d.plot(heures, profil(reseau, **options)[0], color=couleur, linestyle=style, label=nom)
+    d.legend(frameon=False, fontsize=7, loc="upper left")
+    for ax in (g, d):
+        ax.axhline(8.0, color="#b03a2e", linestyle=":", linewidth=1)
+        ax.set_xlim(0, 72)
+        ax.set_xticks(range(0, 73, 12))
+        ax.set_xlabel("Durée de la panne (h)")
+        ax.set_ylabel("Température (°C)")
+        ax.spines[["top", "right"]].set_visible(False)
+    d.set_ylabel("Température des produits (°C)")
+    fig.tight_layout()
+    fig.savefig(IMAGES / "001_chambre_froide_panne_temperatures.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+    for h in (6, 12, 18, 24):
+        print(f"{h:2d} h : produits {prod[h]:.1f} °C, dalle {dalle[h]:.1f} °C ; ecart RC "
+              f"{max(abs(prod[h] - prod_rc[h]), abs(dalle[h] - dalle_rc[h])):.1e}")
+    print("depasse a", depasse, "h ; 72 h :", round(prod[72], 1), round(dalle[72], 1))
+    for nom, reseau, options, _, _ in variantes:
+        p = profil(reseau, **options)[0]
+        print(nom, next((h for h in heures if p[h] > 8.0), None), round(p[72], 1))
+
+
+def generate_segmented_tube_plots() -> None:
+    """Page 002-thermodynamic_cycles/echangeur_tubes_segmentes, section Variante
+    (SegmentedTubeCondenser, SegmentedTubeEvaporator) : condenseur de l'exemple
+    (R134a 40 degC, vapeur a 60 degC, 0,03 kg/s, 4 tubes 8/9,52 mm x 7 m, eau a
+    30 degC 0,3 kg/s, h_o 3000, N 40, cavallini) et evaporateur de la variante
+    (2 degC, titre 0,2, 4 m, eau a 12 degC, gungor_winterton). Profils par cellule
+    lus sur les objets : ``x_profile``, ``h_i_profile`` (etat moyen de la cellule,
+    centre de cellule) et ``T_ref_profile_degC`` (noeuds).
+    Seconde figure, section Pieges (SaturationProperties) : R134a sature de -10 a
+    60 degC, h_lv et P/P_crit lus sur ``SaturationProperties`` ; le point a 5 degC
+    redonne la sortie de la page (194,7 kJ/kg ; 0,086)."""
+    from CoolProp.CoolProp import PropsSI
+    from ThermodynamicCycles.HEX import SegmentedTubeCondenser, SegmentedTubeEvaporator
+
+    def remplir(port, fluide, P, h, debit):
+        port.fluid, port.P, port.h, port.F = fluide, P, h, debit
+
+    c = SegmentedTubeCondenser.Object()
+    c.d_i, c.d_o, c.L, c.n_tubes = 0.008, 0.00952, 7.0, 4
+    c.lambda_wall, c.h_o = 380.0, 3000.0
+    c.N, c.correlation = 40, "cavallini"
+    P = PropsSI("P", "T", 313.15, "Q", 1, "R134a")
+    remplir(c.Refrigerant_Inlet, "R134a", P, PropsSI("H", "P", P, "T", 333.15, "R134a"), 0.03)
+    remplir(c.Secondary_Inlet, "Water", 3e5, PropsSI("H", "P", 3e5, "T", 303.15, "Water"), 0.3)
+    c.calculate()
+
+    e = SegmentedTubeEvaporator.Object()
+    e.d_i, e.d_o, e.L, e.n_tubes = 0.008, 0.00952, 4.0, 4
+    e.lambda_wall, e.h_o, e.N, e.correlation = 380.0, 3000.0, 40, "gungor_winterton"
+    P = PropsSI("P", "T", 275.15, "Q", 1, "R134a")
+    remplir(e.Refrigerant_Inlet, "R134a", P, PropsSI("H", "P", P, "Q", 0.2, "R134a"), 0.03)
+    remplir(e.Secondary_Inlet, "Water", 3e5, PropsSI("H", "P", 3e5, "T", 285.15, "Water"), 0.3)
+    e.calculate()
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    for ax, obj, titre in ((g, c, "Condenseur, 7 m"), (d, e, "Évaporateur, 4 m")):
+        n = obj.N_used
+        z = [(i + 0.5) * obj.L / n for i in range(n)]
+        ax.plot(z, obj.h_i_profile, marker="o", markersize=3, color="#2a6f97",
+                label="échange intérieur h_i")
+        ax.set_ylim(0, 4000)
+        ax.set_xlim(0, obj.L)
+        ax.set_xlabel("Position depuis l'entrée du R134a (m)")
+        ax.set_ylabel("h_i (W/(m².K))", color="#2a6f97")
+        ax.set_title(titre, fontsize=10)
+        ax.spines[["top"]].set_visible(False)
+        ax2 = ax.twinx()
+        ax2.plot(z, obj.x_profile, color="#c9a26b", linewidth=1.8, label="titre x")
+        ax2.axhline(0, color="#888888", linewidth=0.8, linestyle=":")
+        ax2.axhline(1, color="#888888", linewidth=0.8, linestyle=":")
+        ax2.set_ylim(-0.2, 1.2)
+        ax2.set_ylabel("Titre de vapeur (-)", color="#c9a26b")
+        ax2.spines[["top"]].set_visible(False)
+        # zones monophasiques : cellules à x >= 1 ou x <= 0
+        for i, x in enumerate(obj.x_profile):
+            if x >= 1 or x <= 0:
+                ax.axvspan(i * obj.L / n, (i + 1) * obj.L / n, color="#b03a2e", alpha=0.10, linewidth=0)
+        t_out = obj.T_ref_profile_degC[-1]
+        ax.text(0.5, 0.04, f"sortie R134a {t_out:.1f} °C", transform=ax.transAxes,
+                ha="center", fontsize=8, color="#555555")
+    fig.tight_layout()
+    fig.savefig(IMAGES / "002_tubes_segmentes_profils.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+    # SaturationProperties : R134a saturé de -10 à 60 °C (section Pièges)
+    from HeatTransfer.FlowBoiling import SaturationProperties
+
+    temps = list(range(-10, 61, 5))
+    h_lv, p_red = [], []
+    for t in temps:
+        s = SaturationProperties("R134a", PropsSI("P", "T", 273.15 + t, "Q", 0, "R134a"))
+        h_lv.append(s.h_lv / 1000)
+        p_red.append(s.P / s.P_crit)
+    i5 = temps.index(5)
+
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    g.plot(temps, h_lv, marker="o", color="#2a6f97")
+    g.plot([5], [h_lv[i5]], marker="o", markersize=9, color="#b03a2e")
+    g.annotate(f"5 °C : {h_lv[i5]:.1f} kJ/kg", (5, h_lv[i5]), xytext=(12, 8),
+               textcoords="offset points", fontsize=8, color="#b03a2e")
+    g.set_ylabel("Chaleur latente h_lv (kJ/kg)")
+    d.plot(temps, p_red, marker="o", color="#c9a26b")
+    d.plot([5], [p_red[i5]], marker="o", markersize=9, color="#b03a2e")
+    d.annotate(f"5 °C : {p_red[i5]:.3f}", (5, p_red[i5]), xytext=(-20, 16),
+               textcoords="offset points", fontsize=8, color="#b03a2e")
+    d.axhline(0.69, color="#888888", linestyle="--", linewidth=1)
+    d.text(-10, 0.66, "limite de Kim & Mudawar : 0,69", fontsize=8, color="#888888", va="top")
+    d.set_ylim(0, 0.75)
+    d.set_ylabel("Pression réduite P/P_crit (-)")
+    for ax in (g, d):
+        ax.set_xlabel("Température de saturation du R134a (°C)")
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "002_r134a_proprietes_saturation.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+    print("sat:", [(t, round(a, 1), round(b, 3)) for t, a, b in zip(temps, h_lv, p_red)])
+
+    # contrôle : valeurs imprimées par la page
+    for i in (0, 10, 20, 30, 39):
+        print(f"cond cellule {i + 1:2d} : x {c.x_profile[i]:5.2f}, h_i {c.h_i_profile[i]:5.0f}")
+    print(f"cond Q {c.Q_W:.1f} W, sortie {c.T_ref_profile_degC[-1]:.2f} °C, N_used {c.N_used}")
+    print(f"evap Q {e.Q_W:.1f} W, sortie {e.T_ref_profile_degC[-1]:.2f} °C, N_used {e.N_used}, "
+          f"h_i max {max(e.h_i_profile):.0f}, x max cell {max(e.x_profile):.3f}")
+    print("evap x>=1 cells:", sum(1 for x in e.x_profile if x >= 1),
+          "first:", next((i for i, x in enumerate(e.x_profile) if x >= 1), None))
+    print("cond x>=1 cells:", sum(1 for x in c.x_profile if x >= 1),
+          "x<=0 cells:", sum(1 for x in c.x_profile if x <= 0),
+          "h_i max", max(c.h_i_profile))
+
+
+def generate_convection_vent_plot() -> None:
+    """Page 001-heat_transfer/convection_vent, deux figures.
+
+    1. Section « Exemple : tôle nue et bardage isolé » (ExteriorSurfaceConvection,
+       Resistance) : le montage ``paroi`` de la page (100 m², 18 °C dedans, 0 °C
+       dehors, mur vertical moyennement lisse, campagne plate, rayonnement 0,9),
+       vent météo de 0 à 10 m/s ; ``h`` lu sur ``ExteriorSurfaceConvection`` et
+       perte lue sur ``FixedTemperature.Q_W``, rapportée à la perte sans vent.
+    2. Section « Variante : exposition, puis une année complète » (ConvectionDOE2,
+       ParoiOrientee) : la fonction ``annee`` de la page (quatre murs de 60 m²,
+       isolant 1 et 10 cm, vent d'ouest constant, h_rad 5 W/m².K), vent de 0 à
+       8 m/s ; besoin annuel de ``BuildingRC.simuler_annee`` rapporté à celui
+       calculé avec le coefficient constant de 25 W/m².K.
+    """
+    import math
+
+    import numpy as np
+    from Building.BuildingRC import BuildingRC
+    from Building.convection_exterieure import ConvectionDOE2
+    from Building.enveloppe import ParoiOrientee
+    from HeatTransfer.CompositeWall import Object as CompositeWall
+    from HeatTransfer.ExteriorConvection import vitesse_locale
+    from HeatTransfer.ThermalNetwork import (Convection, ExteriorSurfaceConvection, FixedTemperature, Heat_connect,
+                                             Radiation, Resistance, ThermalNetwork)
+
+    # --- figure 1 : une paroi, réseau thermique -------------------------------
+    def paroi(vent_meteo, R=0.0001, surface=100.0):
+        vent = float(vitesse_locale(vent_meteo, 3.0, "campagne_plate"))
+        dehors, dedans = FixedTemperature(0), FixedTemperature(18)
+        air = ExteriorSurfaceConvection(surface, vent, "moyennement_lisse", 90, leeward=False)
+        rayonnement = Radiation(0.9, surface)
+        mur, interieur = Resistance(R / surface), Convection(7.7, surface)
+        Heat_connect(dehors.port, air.port_b)
+        Heat_connect(dehors.port, rayonnement.port_b)
+        Heat_connect(air.port_a, mur.port_a)
+        Heat_connect(rayonnement.port_a, mur.port_a)
+        Heat_connect(mur.port_b, interieur.port_a)
+        Heat_connect(interieur.port_b, dedans.port)
+        assert ThermalNetwork(dehors).solve().status == "converged"
+        return dedans.Q_W / surface, float(air.h)
+
+    vents = [0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    res = {"tôle nue": [paroi(v) for v in vents], "bardage isolé, R = 4": [paroi(v, R=4.0) for v in vents]}
+    for nom, lignes in res.items():
+        print(nom, [(v, round(q, 2), round(h, 1)) for v, (q, h) in zip(vents, lignes)])
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    for (nom, lignes), couleur, marque in zip(res.items(), ("#2a6f97", "#c9a26b"), ("o", "s")):
+        g.plot(vents, [h for _, h in lignes], marker=marque, color=couleur, label=nom)
+        q0 = lignes[0][0]
+        d.plot(vents, [100 * (q / q0 - 1) for q, _ in lignes], marker=marque, color=couleur, label=nom)
+    h4 = res["tôle nue"][vents.index(4)][1]
+    g.annotate(f"{h4:.1f} W/m².K à 4 m/s", (4, h4), xytext=(5, 6), fontsize=8, color="#b03a2e",
+               arrowprops=dict(arrowstyle="->", color="#b03a2e"))
+    g.set_ylabel("h vent seul (W/m².K)")
+    g.legend(frameon=False, fontsize=8)
+    d.set_ylabel("Perte en plus du calme (%)")
+    for ax in (g, d):
+        ax.set_xlabel("Vent météo, à 10 m (m/s)")
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "001_convection_vent_paroi.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+    # --- figure 2 : une année, bâtiment ---------------------------------------
+    T_ext = np.array([10 + 10 * math.sin(2 * math.pi * (h / 8760 - 0.25)) for h in range(8760)])
+
+    def annee(isolant_m, vent=None):
+        murs = []
+        for azimut in (0, 90, 180, 270):
+            mur = CompositeWall(he=25.0, hi=7.7, Ti=18, Te=0, A=60.0)
+            mur.add_layer(thickness=isolant_m, conductivity=0.04, capacite_volumique=5e4)
+            murs.append(ParoiOrientee(mur=mur, azimut_deg=azimut, inclinaison_deg=90.0, absorptance=0.0,
+                                      emissivite=0.0, rugosite="moyennement_lisse", hauteur_centre_m=3.0))
+        convection = None if vent is None else ConvectionDOE2(
+            vitesse_vent_m_s=np.full(8760, vent), direction_vent_deg=np.full(8760, 270.0), pluie=np.zeros(8760),
+            t_humide_C=T_ext - 2, terrain="campagne_plate", h_rad_ext_W_m2K=5.0)
+        zone = BuildingRC(volume_m3=1200, t_ext_C=0.0, debit_renouv_m3h=0.0, t_consigne_C=18.0, parois=murs,
+                          convection_exterieure=convection)
+        return zone.simuler_annee(t_ext_horaire_C=T_ext)
+
+    vents2 = [0, 1, 2, 3, 4, 6, 8]
+    plt.close("all")
+    fig, ax = plt.subplots(figsize=(6.5, 3.8))
+    for isolant, couleur, marque in ((0.01, "#2a6f97", "o"), (0.10, "#c9a26b", "s")):
+        constant = annee(isolant)
+        besoins = [annee(isolant, v) for v in vents2]
+        print(f"isolant {isolant}: constant {constant:.0f}", [(v, round(b)) for v, b in zip(vents2, besoins)])
+        ax.plot(vents2, [100 * (b / constant - 1) for b in besoins], marker=marque, color=couleur,
+                label=f"isolant {isolant * 100:.0f} cm (constant : {constant:.0f} kWh/an)")
+    ax.axhline(0, color="#888888", linestyle="--", linewidth=1)
+    ax.set_xlabel("Vent météo constant, à 10 m (m/s)")
+    ax.set_ylabel("Écart au coefficient constant (%)")
+    ax.legend(frameon=False, fontsize=8)
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "001_convection_vent_annee.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
+def generate_coolingcoil_sensible_plot() -> None:
+    """Page 003-ahu_modules/batteries, section CoolingCoil_Sensible :
+    air neuf de l'exemple (30 degC / 60 % HR, 5000 m3/h), consigne To_target
+    de 14 a 36 degC ; puissance Q_th et HR de sortie RH_out lues sur l'objet
+    ``CoolingCoil_Sensible.Object``. Le point 24 degC redonne l'exemple
+    (-9,8 kW, 85,3 %). La trace print de calculate() est masquee."""
+    import contextlib
+    import io
+
+    from AHU.Coil import CoolingCoil_Sensible
+    from AHU.Connect import Air_connect
+    from AHU.FreshAir import FreshAir
+
+    AN = FreshAir.Object()
+    AN.T = 30; AN.RH = 60; AN.F_m3h = 5000
+    AN.calculate()
+
+    consignes = [14, 16, 18, 20, 21, 22, 24, 26, 28, 30, 32, 34, 36]
+    q, hr = [], []
+    for t in consignes:
+        cs = CoolingCoil_Sensible.Object()
+        cs.To_target = t
+        Air_connect(cs.Inlet, AN.Outlet)
+        with contextlib.redirect_stdout(io.StringIO()):
+            cs.calculate()
+        q.append(cs.Q_th)
+        hr.append(cs.RH_out)
+        if t == 24:
+            print(f"To_target = 24 : Q_th = {cs.Q_th:.1f} kW, RH_out = {cs.RH_out:.1f} %")
+    for t, a, b in zip(consignes, q, hr):
+        print(f"{t:3d} °C  {a:7.1f} kW  {b:6.1f} %")
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    g.plot(consignes, q, marker="o", color="#2a6f97")
+    g.axhline(0, color="#888888", linewidth=1)
+    g.set_ylabel("Puissance Q_th (kW)")
+    d.plot(consignes, hr, marker="o", color="#c9a26b")
+    d.axhline(100, color="#b03a2e", linestyle="--", linewidth=1)
+    d.text(30.5, 103, "100 % HR", fontsize=8, color="#b03a2e")
+    d.set_ylabel("Humidité relative de sortie (%)")
+    for ax in (g, d):
+        ax.axvline(24, color="#888888", linestyle=":", linewidth=1)
+        ax.set_xlabel("Consigne To_target (°C)")
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "003_batterie_sensible_consigne.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
+def generate_heatingcoil_nut_plot() -> None:
+    """Page 003-ahu_modules/batteries, section HeatingCoilNUT :
+    montage de l'exemple (air 5 degC / 90 % HR, 5000 m3/h ; eau 80 degC, 3 bar ;
+    S = 10 m2, U = 50 W/m2.K, options crossflow_both_unmixed et liquid),
+    debit d'eau de 0,25 a 3 m3/h ; Q_th, temperature de sortie d'air
+    (Outlet.T) et d'eau (T_water_out) lues sur l'objet ``HeatingCoilNUT``.
+    Le point 1 m3/h redonne l'exemple (27,1 kW, 20,4 degC, 56,0 degC)."""
+    from AHU.Coil.HeatingCoilNUT import HeatingCoilNUT
+    from AHU.Connect import Air_connect
+    from AHU.FreshAir import FreshAir
+    from ThermodynamicCycles.Source import Source
+
+    AN = FreshAir.Object()
+    AN.T = 5; AN.RH = 90; AN.F_m3h = 5000
+    AN.calculate()
+
+    debits = [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0]
+    q, t_air, t_eau = [], [], []
+    for f in debits:
+        water = Source.Object()
+        water.fluid = "Water"; water.Ti_degC = 80; water.Pi_bar = 3; water.F_m3h = f
+        water.calculate()
+        hc = HeatingCoilNUT()
+        hc.S = 10; hc.U = 50; hc.To_target = 20
+        hc.arrangement = "crossflow_both_unmixed"
+        hc.cp_water_model = "liquid"
+        Air_connect(hc.Inlet, AN.Outlet)
+        hc.Water_Inlet = water.Outlet
+        hc.calculate()
+        q.append(hc.Q_th)
+        t_air.append(hc.Outlet.T)
+        t_eau.append(hc.T_water_out)
+    for f, a, b, c in zip(debits, q, t_air, t_eau):
+        print(f"{f:5.2f} m3/h  {a:6.1f} kW  air {b:5.1f} °C  eau {c:5.1f} °C")
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    g.plot(debits, q, marker="o", color="#2a6f97")
+    g.set_ylabel("Puissance Q_th (kW)")
+    d.plot(debits, t_air, marker="o", color="#2a6f97", label="air en sortie")
+    d.plot(debits, t_eau, marker="s", color="#c9a26b", label="eau en sortie")
+    d.axhline(20, color="#b03a2e", linestyle="--", linewidth=1, label="To_target = 20 °C")
+    d.set_ylabel("Température (°C)")
+    d.legend(frameon=False, fontsize=8, loc="center right")
+    for ax in (g, d):
+        ax.axvline(1.0, color="#888888", linestyle=":", linewidth=1)
+        ax.set_xlabel("Débit d'eau (m³/h)")
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "003_batterie_nut_debit_eau.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
+def generate_equilibrage_point_fonctionnement_plot() -> None:
+    """Page 004-hydraulic/equilibrage_reseau, section « Exemple : trois circuits
+    de chauffage » : même réseau (``PumpElement`` 50 Hz, chaudière Kv 40, trois
+    circuits ``PipeElement`` + Kv + ``TAValveElement`` STAD-DN40, cibles
+    ``ValveTarget``). Courbe de la pompe lue sur ``PumpElement.head`` ; courbe du
+    réseau obtenue en faisant varier la vitesse de la pompe (0,3 à 1,15 x 50 Hz)
+    avec les vannes à 4 tours, puis aux tours conseillés par ``TAValveOptim``.
+    Points de fonctionnement : ``rapport['current_result'].pumps`` et
+    ``rapport['result'].pumps``."""
+    import numpy as np
+    from ThermodynamicCycles.Hydraulic.network import (
+        HydraulicNetwork, KvElement, PipeElement, PumpElement, TAValveElement)
+    from ThermodynamicCycles.Hydraulic.TAValveOptim import TAValveOptim, ValveTarget
+
+    circuits = {"Bureaux": (30.0, 4.0, 10.0), "Atelier": (80.0, 6.0, 14.0),
+                "Vestiaires": (150.0, 3.0, 8.0)}
+    net = HydraulicNetwork(fluid="water", T_K=273.15 + 60, P_ref=2e5)
+    net.add_node("retour", fixed_pressure=2e5)
+    net.add_node("départ")
+    pompe = PumpElement([2, 13, 26], [14.0, 13.0, 10.0], Y_eta=[0.35, 0.70, 0.60],
+                        omega=50.0, omega_ref=50.0)
+    net.add_branch("tête", "retour", "départ", [pompe, KvElement(40.0, name="chaudière")])
+    cibles, vannes = [], {}
+    for nom, (distance, debit, kv) in circuits.items():
+        vanne = TAValveElement("STAD-DN40", 4.0)
+        vannes[nom] = vanne
+        net.add_branch(nom, "départ", "retour", [
+            PipeElement(2 * distance, 0.0418, 0.046e-3), KvElement(kv), vanne])
+        cibles.append(ValveTarget(nom, nom, vanne, debit / 3600 * net.rho))
+    rapport = TAValveOptim(net, cibles).optimize()
+    avant = rapport["current_result"].pumps[0]
+    apres = rapport["result"].pumps[0]
+    tours = {nom: v["turns"] for nom, v in rapport["valves"].items()}
+
+    def courbe_reseau(reglage):
+        for nom, t in reglage.items():
+            vannes[nom].set_turns(t)
+        q, h = [], []
+        for ratio in np.linspace(0.3, 1.15, 18):
+            pompe.set_speed_ratio(ratio)
+            p = net.solve().pumps[0]
+            q.append(p["Q_m3h"])
+            h.append(p["head_m"])
+        pompe.set_speed_ratio(1.0)
+        return q, h
+
+    q_av, h_av = courbe_reseau({nom: 4.0 for nom in vannes})
+    q_ap, h_ap = courbe_reseau(tours)
+    # contrôle : le réglage conseillé, recalculé à 50 Hz, redonne le point « après »
+    controle = net.solve().pumps[0]
+    assert abs(controle["Q_m3h"] - apres["Q_m3h"]) < 1e-6
+    for nom in vannes:
+        vannes[nom].set_turns(4.0)
+
+    q_pompe = np.linspace(0.0, 24.0, 100)
+    plt.close("all")
+    fig, ax = plt.subplots(figsize=(6.5, 3.8))
+    ax.plot(q_pompe, [pompe.head(q) for q in q_pompe], color="#888888",
+            label="pompe à 50 Hz")
+    ax.plot(q_av, h_av, color="#b03a2e", label="réseau, vannes à 4 tours")
+    ax.plot(q_ap, h_ap, color="#2a6f97", label="réseau, tours conseillés")
+    ax.plot(avant["Q_m3h"], avant["head_m"], "o", color="#b03a2e")
+    ax.plot(apres["Q_m3h"], apres["head_m"], "o", color="#2a6f97")
+    ax.annotate(f"avant : {avant['Q_m3h']:.2f} m³/h, {avant['head_m']:.2f} m\n"
+                f"arbre {avant['shaft_power_W']:.0f} W",
+                (avant["Q_m3h"], avant["head_m"]), xytext=(10, -40),
+                textcoords="offset points", fontsize=8, color="#b03a2e")
+    ax.annotate(f"après : {apres['Q_m3h']:.2f} m³/h, {apres['head_m']:.2f} m\n"
+                f"arbre {apres['shaft_power_W']:.0f} W",
+                (apres["Q_m3h"], apres["head_m"]), xytext=(-125, 12),
+                textcoords="offset points", fontsize=8, color="#2a6f97")
+    ax.set_xlim(0, 24)
+    ax.set_ylim(0, 16)
+    ax.set_xlabel("Débit total (m³/h)")
+    ax.set_ylabel("Hauteur de la pompe (m)")
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(frameon=False, fontsize=8, loc="lower left")
+    fig.tight_layout()
+    fig.savefig(IMAGES / "004_equilibrage_point_fonctionnement.svg", format="svg",
+                bbox_inches="tight")
+    plt.close("all")
+    print(f"avant {avant['Q_m3h']:.3f} m3/h {avant['head_m']:.3f} m {avant['shaft_power_W']:.1f} W")
+    print(f"après {apres['Q_m3h']:.3f} m3/h {apres['head_m']:.3f} m {apres['shaft_power_W']:.1f} W")
+    print("tours", tours, "excès", rapport["excess_head_Pa"])
+    print("réseau avant", [round(x, 2) for x in q_av], [round(x, 2) for x in h_av])
+    print("débits avant/après", {n: (v["current_flow"] / net.rho * 3600, v["flow"] / net.rho * 3600)
+                                 for n, v in rapport["valves"].items()})
+
+
+def generate_onoff_controller_plot() -> None:
+    """Page 002-thermodynamic_cycles/capteur_signaux, section OnOffController :
+    les deux exemples de la page rejoues pas a pas (pas de 60 s). A gauche le
+    thermostat 19 / 21 degC (action inverse) : mesure et sortie ``output`` lue sur
+    l'objet. A droite le compresseur 8 / 6 bar (action directe, marche a vide
+    180 s, fraction a vide 0,25) : pression et ``power_fraction`` lue sur l'objet."""
+    from ThermodynamicCycles.Signals import OnOffController as OO
+
+    # Thermostat de chauffage (premier exemple de la page)
+    c = OO.Object()
+    c.on_threshold, c.off_threshold = 19.0, 21.0
+    c.reverse_action = True
+    mes_c = [20.0, 19.5, 19.0, 18.6, 19.4, 20.2, 21.0, 21.4, 20.6, 19.8, 19.2, 18.8]
+    t_c, sortie_c = [], []
+    for k, m in enumerate(mes_c):
+        c.Timestamp = float(k * 60)
+        c.measurement = m
+        c.calculate()
+        t_c.append(c.Timestamp)
+        sortie_c.append(c.output)
+
+    # Compresseur avec marche a vide (second exemple de la page)
+    d = OO.Object()
+    d.on_threshold, d.off_threshold = 8.0, 6.0
+    d.reverse_action = False
+    d.idle_time_s = 180.0
+    d.idle_power_fraction = 0.25
+    d.full_load_power_W = 45e3
+    mes_d = [7.0, 8.5, 9.0, 8.2, 7.0, 5.5, 6.5, 8.5, 9.0, 8.0, 5.5, 7.5]
+    t_d, frac_d = [], []
+    for k, m in enumerate(mes_d):
+        d.Timestamp = float(k * 60)
+        d.measurement = m
+        d.calculate()
+        t_d.append(d.Timestamp)
+        frac_d.append(d.power_fraction)
+    print("thermostat : demarrages", c.starts, "sorties", sortie_c)
+    print("compresseur : moteur", d.motor_starts, "vide cumule", d.idle_time_total_s,
+          "s, energie", d.energy_J / 3.6e6, "kWh, fractions", frac_d)
+
+    plt.close("all")
+    fig, (g, dr) = plt.subplots(1, 2, figsize=(10, 3.6))
+
+    g.plot(t_c, mes_c, marker="o", color="#2a6f97", label="mesure (°C)")
+    g.axhspan(19.0, 21.0, color="#888888", alpha=0.12)
+    g.axhline(19.0, color="#888888", linestyle="--", linewidth=1)
+    g.axhline(21.0, color="#888888", linestyle="--", linewidth=1)
+    g.text(690, 19.0, "marche\n19 °C", fontsize=8, color="#888888", va="center")
+    g.text(690, 21.0, "arrêt\n21 °C", fontsize=8, color="#888888", va="center")
+    g.set_ylabel("Température mesurée (°C)")
+    g.set_ylim(18.0, 22.0)
+    g2 = g.twinx()
+    g2.step(t_c + [720.0], sortie_c + sortie_c[-1:], where="post", color="#c9a26b", linewidth=2, label="sortie output")
+    g2.set_ylim(-0.1, 3.0)
+    g2.set_yticks([0, 1])
+    g2.set_ylabel("Sortie (0 = arrêt, 1 = marche)")
+    g.set_title("Thermostat 19 / 21 °C (action inverse)", fontsize=9)
+    for x in (240, 540):
+        g.annotate("état conservé", xy=(x, mes_c[x // 60]), xytext=(x - 40, 21.6),
+                   fontsize=7, color="#b03a2e",
+                   arrowprops=dict(arrowstyle="->", color="#b03a2e", linewidth=0.8))
+
+    dr.plot(t_d, mes_d, marker="o", color="#2a6f97", label="pression (bar)")
+    dr.axhspan(6.0, 8.0, color="#888888", alpha=0.12)
+    dr.axhline(8.0, color="#888888", linestyle="--", linewidth=1)
+    dr.axhline(6.0, color="#888888", linestyle="--", linewidth=1)
+    dr.text(690, 8.0, "charge\n8 bar", fontsize=8, color="#888888", va="center")
+    dr.text(690, 6.0, "vide\n6 bar", fontsize=8, color="#888888", va="center")
+    dr.set_ylabel("Pression mesurée (bar)")
+    dr.set_ylim(4.0, 10.0)
+    d2 = dr.twinx()
+    d2.step(t_d + [720.0], frac_d + frac_d[-1:], where="post", color="#c9a26b", linewidth=2)
+    d2.set_ylim(-0.05, 1.6)
+    d2.set_yticks([0, 0.25, 1])
+    d2.set_ylabel("Fraction de puissance (-)")
+    dr.set_title("Compresseur 8 / 6 bar, marche à vide 180 s", fontsize=9)
+
+    for ax in (g, dr):
+        ax.set_xlabel("Temps (s)")
+        ax.set_xlim(-30, 790)
+        ax.spines[["top"]].set_visible(False)
+    for ax in (g2, d2):
+        ax.spines[["top"]].set_visible(False)
+    g.legend(handles=g.get_lines()[:1] + g2.get_lines(), frameon=False, fontsize=8,
+             loc="lower left")
+    fig.tight_layout()
+    fig.savefig(IMAGES / "002_tout_ou_rien_hysteresis.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
+def generate_groupe_froid_charge_partielle_plot() -> None:
+    """Page 002-thermodynamic_cycles/groupe_froid_charge_partielle, section
+    « Exemple : un groupe a vis de 1 000 kW » (GroupeFroidChargePartielle) :
+    meme courbe (9 points ASHRAE, coupure 0,10), EER nominal 5, auxiliaires
+    8 + 12 kW, capacite 1 000 kW ; demande de 110 a 1 000 kW. EER compresseur
+    (``eer_reel``), EER avec auxiliaires (q_froid / w_total) et puissance
+    electrique lus sur le resultat de ``calculer``. Les points 150, 250, 500,
+    750 et 1 000 kW redonnent le tableau de la page."""
+    from ThermodynamicCycles.ChillerPerf.part_load import CourbePLR, GroupeFroidChargePartielle
+
+    releve = [(15, 23.9), (25, 29.7), (35, 36.1), (45, 42.6), (55, 51.3),
+              (65, 60.7), (75, 71.4), (85, 82.3), (100, 100.0)]
+    courbe = CourbePLR([(q / 100, q / w) for q, w in releve], plr_coupure=0.10)
+    groupe = GroupeFroidChargePartielle(eer_nominal=5.0, courbe=courbe,
+                                        puissance_aux_fixe_kW=8.0, puissance_aux_variable_kW=12.0)
+    capacite = 1000.0
+    demandes = list(range(110, 1001, 10))
+    charge, eer_comp, eer_tot, w_comp, w_tot = [], [], [], [], []
+    for q in demandes:
+        r = groupe.calculer(float(q), capacite)
+        charge.append(100 * r["plr"])
+        eer_comp.append(r["eer_reel"])
+        eer_tot.append(r["q_froid_kW"] / r["w_total_kW"])
+        w_comp.append(r["w_comp_kW"])
+        w_tot.append(r["w_total_kW"])
+    page = [150, 250, 500, 750, 1000]
+    rp = [groupe.calculer(float(q), capacite) for q in page]
+    for q, r in zip(page, rp):
+        print(f"{q:5d} kW  EER comp {r['eer_reel']:.2f}  W {r['w_total_kW']:.1f}  EER tot {r['q_froid_kW'] / r['w_total_kW']:.2f}")
+    i = max(range(len(eer_comp)), key=eer_comp.__getitem__)
+    j = max(range(len(eer_tot)), key=eer_tot.__getitem__)
+    print(f"max EER comp {eer_comp[i]:.2f} a {charge[i]:.0f} % ; max EER tot {eer_tot[j]:.2f} a {charge[j]:.0f} %")
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    g.plot(charge, eer_comp, color="#2a6f97", label="EER compresseur")
+    g.plot(charge, eer_tot, color="#c9a26b", label="EER avec auxiliaires")
+    g.plot([q / 10 for q in page], [r["eer_reel"] for r in rp], "o", color="#2a6f97")
+    g.plot([q / 10 for q in page], [r["q_froid_kW"] / r["w_total_kW"] for r in rp], "s", color="#c9a26b")
+    g.axhline(5.0, color="#888888", linestyle="--", linewidth=1)
+    g.text(60, 5.06, "EER nominal 5", fontsize=8, color="#888888")
+    g.set_ylabel("EER (-)")
+    g.legend(frameon=False, fontsize=8, loc="lower right")
+    d.plot(charge, w_tot, color="#2a6f97", label="électricité totale")
+    d.plot(charge, w_comp, color="#c9a26b", label="compresseur seul")
+    d.plot([q / 10 for q in page], [r["w_total_kW"] for r in rp], "o", color="#2a6f97")
+    d.plot([0, 100], [0, capacite / 5.0], color="#888888", linestyle="--", linewidth=1,
+           label="à EER nominal constant")
+    d.set_ylabel("Puissance électrique (kW)")
+    d.legend(frameon=False, fontsize=8, loc="upper left")
+    for ax in (g, d):
+        ax.axvspan(10, 15, color="#b03a2e", alpha=0.12)
+        ax.set_xlim(0, 102)
+        ax.set_xlabel("Taux de charge (% de 1 000 kW)")
+        ax.spines[["top", "right"]].set_visible(False)
+    g.text(1, 2.3, "arrêt\n≤ 10 %", fontsize=8, color="#b03a2e")
+    d.axvspan(0, 10, color="#888888", alpha=0.08)
+    g.axvspan(0, 10, color="#888888", alpha=0.08)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "002_groupe_froid_eer_charge.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
+def generate_pertes_cycle_plot() -> None:
+    """Page 002-thermodynamic_cycles/pertes_cycle, section « Exemple — chaudiere
+    deux allures surdimensionnee » (CyclingLosses) : meme chaudiere (1 000 kW,
+    1re allure 60 %, rendement etabli 80 %), 2, 4 et 8 cycles/h imposes, charge
+    moyenne de 50 a 590 kW (sous la 1re allure). Rendement corrige et pertes
+    journalieres lues dans le ``df`` de ``CyclingLosses.Object``. A 300 kW, les
+    trois courbes redonnent 76,53 / 74,73 / 71,38 % de la page."""
+    from ThermodynamicCycles.Combustion.CyclingLosses import Object as Cycle
+
+    charges = list(range(50, 600, 10))
+
+    def bilan(n, kW):
+        c = Cycle()
+        c.puissance_nominale_kW, c.charge_moyenne_kW, c.rendement_etabli = 1000.0, float(kW), 0.80
+        c.type_bruteur, c.p_min_fraction = '2_allures', 0.60
+        c.cycles_par_heure, c.duree_cycle_s = n, 3600.0 / n
+        return c.calculate()["Pertes de cycle"]
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    for n, coul in ((2.0, "#2a6f97"), (4.0, "#c9a26b"), (8.0, "#b03a2e")):
+        eta = [bilan(n, kW)["rendement corrige (%)"] for kW in charges]
+        g.plot([k / 10 for k in charges], eta, color=coul, label=f"{n:.0f} cycles/h")
+        p = bilan(n, 300.0)["rendement corrige (%)"]
+        g.plot([30], [p], "o", color=coul)
+        print(f"{n} cycles/h : 5 % -> {eta[0]:.2f} ; 30 % -> {p:.2f} ; 59 % -> {eta[-1]:.2f}")
+    g.axhline(80.0, color="#888888", linestyle="--", linewidth=1)
+    g.text(1, 80.4, "rendement établi 80 %", fontsize=8, color="#888888")
+    g.set_ylabel("Rendement corrigé (%)")
+    g.legend(frameon=False, fontsize=8, loc="lower right")
+
+    r4 = [bilan(4.0, kW) for kW in charges]
+    bal = [r["perte balayages (kWh/j)"] for r in r4]
+    ref = [r["perte refroidissement (kWh/j)"] for r in r4]
+    d.stackplot([k / 10 for k in charges], bal, ref, colors=["#2a6f97", "#c9a26b"],
+                labels=["balayages", "refroidissement à l'arrêt"], alpha=0.85)
+    r30 = bilan(4.0, 300.0)
+    d.plot([30], [r30["perte totale cycle (kWh/j)"]], "o", color="#b03a2e")
+    print(f"4 cycles/h, 30 % : bal {r30['perte balayages (kWh/j)']:.1f} ref {r30['perte refroidissement (kWh/j)']:.1f}")
+    print(f"4 cycles/h, 5 % : bal {bal[0]:.1f} ref {ref[0]:.1f} ; 59 % : ref {ref[-1]:.1f}")
+    d.set_ylabel("Pertes de cycle à 4 cycles/h (kWh/j)")
+    d.legend(frameon=False, fontsize=8, loc="upper right")
+    for ax in (g, d):
+        ax.set_xlim(0, 62)
+        ax.set_xlabel("Charge moyenne (% du nominal)")
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "002_pertes_cycle_charge.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
+def generate_condenseur_calandre_plot() -> None:
+    """Page 002-thermodynamic_cycles/condenseur_calandre, section Exemple :
+    le condenseur de R-134a de l'exemple (40 tubes lisses de 19 mm, eau a 30 degC
+    et 3 kg/s, 0,40 kg/s condenses a 45 degC, Cavallini 2006), longueur de tube
+    de 1,2 a 3,6 m ; puissance, h_condensation et U_global lus sur l'objet
+    ``CondensationCalandreDesign``, UA disponible contre UA necessaire calcules
+    comme dans la fonction ``condenseur`` de la page."""
+    import math
+    from CoolProp.CoolProp import PropsSI
+    from ThermodynamicCycles.Connect import Fluid_connect
+    from ThermodynamicCycles.HEX.CondensationCalandre import CondensationCalandreDesign
+    from ThermodynamicCycles.HEX.ShellAndTubeDesignHEX import EchangeurCalandreDesignHEX
+    from ThermodynamicCycles.Source import Source
+
+    def eau(T_degC, debit):
+        s = Source.Object()
+        s.fluid, s.Ti_degC, s.Pi_bar, s.F = "water", T_degC, 3.0, debit
+        s.calculate()
+        return s.Outlet
+
+    longueurs = [1.2, 1.5, 1.8, 2.1, 2.4, 2.7, 3.0, 3.3, 3.6]
+    dispo, besoin, h_cond = [], [], []
+    P = PropsSI("P", "T", 45.0 + 273.15, "Q", 0, "R134a")
+    for L in longueurs:
+        geo = EchangeurCalandreDesignHEX(nb_tubes=40, d_ext=0.019, epaisseur_tube=0.001, L_tube=L,
+                                         materiau="cuivre", E_h=1.0)
+        Fluid_connect(geo.Tube_Inlet, eau(30.0, 3.0))
+        Fluid_connect(geo.Shell_Inlet, eau(30.0, 5.0))
+        geo.coefficients()
+        ecart = 5.0
+        for _ in range(30):
+            c = CondensationCalandreDesign(geo, "R134a", P, 0.40, x_entree=0.99, x_sortie=0.01,
+                                           correlation="cavallini_2006", delta_T=ecart).calculer()
+            ecart = c.puissance / geo.A_echange / c.h_condensation
+        T_eau = geo.Tube_Inlet.T - 273.15
+        T_sortie = T_eau + c.puissance / (geo.Tube_Inlet.F * 4180)
+        a, b = 45.0 - T_eau, 45.0 - T_sortie
+        besoin.append(c.puissance / ((a - b) / math.log(a / b)) / 1000)
+        dispo.append(geo.A_echange * c.U_global / 1000)
+        h_cond.append(c.h_condensation)
+        print(f"L {L:.1f} m  P {c.puissance/1000:.1f} kW  h {c.h_condensation:.0f}  "
+              f"UA {dispo[-1]:.2f} pour {besoin[-1]:.2f}")
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    g.plot(longueurs, dispo, marker="o", color="#2a6f97", label="UA disponible")
+    g.plot(longueurs, besoin, color="#b03a2e", linestyle="--", label="UA nécessaire")
+    g.set_ylabel("Conductance UA (kW/K)")
+    g.legend(frameon=False, fontsize=8, loc="upper left")
+    d.plot(longueurs, h_cond, marker="o", color="#c9a26b")
+    d.set_ylabel("h de condensation (W/m².K)")
+    for ax in (g, d):
+        ax.axvline(2.4, color="#888888", linestyle="--", linewidth=1)
+        ax.set_xlabel("Longueur des tubes (m)")
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "002_condenseur_calandre_longueur.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
+def generate_nh3_lino3_equilibre_plot() -> None:
+    """Page 002-thermodynamic_cycles/absorption_froid_negatif, section Exemple :
+    couple ``NH3LiNO3Pair`` (Infante Ferreira 1984, via ``get_pair``). A gauche,
+    pression d'equilibre de la solution en fonction de la temperature pour
+    plusieurs fractions massiques d'ammoniac : obtenue en inversant ``w_rich``
+    (brentq sur P), avec les pressions de l'exemple (evaporation a -10 degC,
+    condensation a 30 degC). A droite, fraction d'ammoniac a l'equilibre lue par
+    ``w_rich`` (meme equilibre que ``w_poor``) sous ces deux pressions : solution riche a 30 degC
+    (0,483) et source minimale (73 degC) de la page."""
+    from scipy.optimize import brentq
+    from ThermodynamicCycles.AbsorptionChiller.WorkingPairs import get_pair
+
+    couple = get_pair("NH3-LiNO3 (Infante Ferreira 1984)")
+    P_bas, P_haut = couple.P_evap(-10), couple.P_cond(30)
+
+    temperatures = list(range(20, 131, 5))
+    fractions = [0.35, 0.40, 0.45, 0.50, 0.55]
+    pressions = {}
+    grille = [10 ** (i / 50) for i in range(0, 226)]          # 1 kPa a 32 MPa
+
+    def pression(T, w):
+        """P telle que l'equilibre a T redonne la fraction w ; encadrement pris
+        sur les pressions que ``w_rich`` accepte (il refuse hors equilibre)."""
+        valides = []
+        for P in grille:
+            try:
+                valides.append((P, couple.w_rich(T, P) - w))
+            except ValueError:
+                pass
+        for (P1, f1), (P2, f2) in zip(valides, valides[1:]):
+            if f1 * f2 <= 0:
+                return brentq(lambda P: couple.w_rich(T, P) - w, P1, P2)
+        raise ValueError(f"pas d'equilibre a {T} degC pour w = {w}")
+
+    for w in fractions:
+        pressions[w] = [pression(T, w) for T in temperatures]
+
+    def equilibre(T, P):
+        """Fraction d'ammoniac a l'equilibre ; nan la ou ``w_rich`` refuse
+        (aucune solution : l'ammoniac pur se condenserait)."""
+        try:
+            return couple.w_rich(T, P)
+        except ValueError:
+            return float("nan")
+
+    T_fin = [20 + 0.5 * i for i in range(201)]
+    w_bas = [equilibre(T, P_bas) for T in T_fin]
+    w_haut = [equilibre(T, P_haut) for T in T_fin]
+    print("premiere temperature avec equilibre sous P_haut :",
+          next(T for T, w in zip(T_fin, w_haut) if w == w))
+    riche = couple.w_rich(30, P_bas)
+    T_min = brentq(lambda T: couple.w_poor(T, P_haut) - riche, 35, 130)
+    pauvre_100 = couple.w_poor(100, P_haut)
+    print(f"P_bas {P_bas:.1f} kPa  P_haut {P_haut:.1f} kPa  riche {riche:.3f}  "
+          f"source minimale {T_min:.1f} degC  pauvre a 100 degC {pauvre_100:.3f}  "
+          f"circulation {(1 - pauvre_100) / (riche - pauvre_100):.2f}  pauvre a 70 degC {couple.w_poor(70, P_haut):.3f}")
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    teintes = ["#c9a26b", "#b08a55", "#888888", "#4d7f9e", "#2a6f97"]
+    for w, teinte in zip(fractions, teintes):
+        g.plot(temperatures, pressions[w], color=teinte, label=f"{100 * w:.0f} % NH3")
+    g.axhline(P_bas, color="#b03a2e", linestyle="--", linewidth=1)
+    g.axhline(P_haut, color="#b03a2e", linestyle="--", linewidth=1)
+    g.text(122, P_bas * 1.12, "évap. −10 °C", fontsize=8, color="#b03a2e", ha="right")
+    g.text(122, P_haut * 1.12, "cond. 30 °C", fontsize=8, color="#b03a2e", ha="right")
+    g.set_yscale("log")
+    g.set_ylabel("Pression d'équilibre (kPa)")
+    g.legend(frameon=False, fontsize=7, loc="upper left")
+
+    d.plot(T_fin, [100 * w for w in w_bas], color="#2a6f97", label=f"sous {P_bas:.0f} kPa (évap. −10 °C)")
+    d.plot(T_fin, [100 * w for w in w_haut], color="#c9a26b", label=f"sous {P_haut:.0f} kPa (cond. 30 °C)")
+    d.axhline(100 * riche, color="#888888", linestyle="--", linewidth=1)
+    d.plot([30], [100 * riche], marker="o", color="#2a6f97")
+    d.plot([T_min], [100 * riche], marker="o", color="#b03a2e")
+    d.annotate(f"absorbeur 30 °C : {100 * riche:.1f} %", (30, 100 * riche), (36, 100 * riche + 6), fontsize=8)
+    d.annotate(f"source minimale {T_min:.0f} °C", (T_min, 100 * riche), (T_min + 5, 100 * riche + 3),
+               fontsize=8, color="#b03a2e")
+    d.set_ylim(20, 70)
+    d.set_ylabel("Fraction massique de NH3 (%)")
+    d.legend(frameon=False, fontsize=7, loc="lower left")
+    for ax in (g, d):
+        ax.set_xlabel("Température de la solution (°C)")
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "002_nh3_lino3_equilibre.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
+def generate_echangeur_givrant_plot() -> None:
+    """Page 002-thermodynamic_cycles/condenseur_evaporateur, section Frost,
+    sous-section FrostedFinnedTubeHEX : la batterie de l'exemple (air a 5 degC,
+    80 % HR, 0,60 kg/s ; Temper -55 a -25 degC, 0,5 kg/s ; pas de 60 s),
+    prolongee a 60 min. Epaisseur et masse de givre, puissances sensible,
+    latente et totale lues a chaque pas sur l'objet ``FrostedFinnedTubeHEX``."""
+    from ThermodynamicCycles.Frost.FrostedFinnedTubeHEX import Object as FrostedHEX
+
+    hx = FrostedHEX()
+    hx.T_in_air, hx.HR_in, hx.m_a = 278.15, 0.80, 0.60
+    hx.fluid_ref, hx.T_in_ref, hx.m_ref = "INCOMP::AS55", 248.15, 0.5
+    hx.t = 60.0
+
+    minutes, epaisseur, masse, q_tot, q_sens, q_lat = [], [], [], [], [], []
+    for i in range(60):
+        hx.calculate()
+        minutes.append(i + 1)
+        epaisseur.append(hx.delta_f * 1000)
+        masse.append(hx.Frost * 1000)
+        q_tot.append(hx.Q_total / 1000)
+        q_sens.append(hx.Q_sens / 1000)
+        q_lat.append(hx.Q_lat / 1000)
+    for m in (1, 30, 60):
+        k = m - 1
+        print(f"{m:2d} min  givre {epaisseur[k]:.3f} mm  {masse[k]:.0f} g  "
+              f"Q {q_tot[k]:.3f} kW (sens {q_sens[k]:.3f}, lat {q_lat[k]:.3f})")
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    g.plot(minutes, epaisseur, color="#2a6f97")
+    g.set_ylabel("Épaisseur de givre (mm)", color="#2a6f97")
+    g2 = g.twinx()
+    g2.plot(minutes, masse, color="#c9a26b", linestyle="--")
+    g2.set_ylabel("Masse de givre (g)", color="#c9a26b")
+    g2.spines[["top"]].set_visible(False)
+    d.plot(minutes, q_tot, color="#2a6f97", label="totale")
+    d.plot(minutes, q_sens, color="#c9a26b", label="sensible (air)")
+    d.plot(minutes, q_lat, color="#b03a2e", label="latente (givre)")
+    d.set_ylim(0, None)
+    d.set_ylabel("Puissance (kW)")
+    d.legend(frameon=False, fontsize=8, loc="center right")
+    for ax in (g, d):
+        ax.axvline(30, color="#888888", linestyle="--", linewidth=1)
+        ax.set_xlabel("Durée de givrage (min)")
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "002_echangeur_givrant_temps.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
+def generate_masse_interne_plot() -> None:
+    """Page 003-batiment/enveloppe_orientee, section « Variante : orientation, couleur,
+    inertie » (classe ``MasseInterne``) : l'atelier en bardage de l'exemple, vitrage au
+    sud, avec 0 a 300 m2 de murs interieurs en beton de 20 cm (``deux_faces=True``) ;
+    besoin de froid annuel (climatise) et temperature la plus haute de l'annee (sans
+    climatisation) lus sur l'objet ``BuildingRC``. A 0 et 150 m2, la page imprime
+    849 kWh / 29,2 degC et 480 kWh / 27,8 degC."""
+    import numpy as np
+    import pandas as pd
+    import pvlib
+    from Building.BuildingRC import BuildingRC, Fenetre
+    from Building.enveloppe import MasseInterne, ParoiOrientee
+    from Building.meteo import TemperatureExterieure
+    from HeatTransfer.CompositeWall import Object as CompositeWall
+
+    heures = pd.date_range("2025-01-01", periods=8760, freq="h", tz="Etc/GMT-1")
+    milieu = heures + pd.Timedelta(minutes=30)
+    t_ext = np.array(TemperatureExterieure(0.5, 7.0, 15.0, 27.0).t_horaire_C)
+    lieu = pvlib.location.Location(45.7, 4.9, "Etc/GMT-1", 200.0)
+    ghi = 0.6 * lieu.get_clearsky(milieu, model="haurwitz")["ghi"].to_numpy()
+    soleil = pvlib.irradiance.erbs(ghi, lieu.get_solarposition(milieu)["zenith"].to_numpy(), milieu.dayofyear)
+    meteo = pd.DataFrame({"temp_air": t_ext, "ghi": ghi, "dni": np.asarray(soleil["dni"]),
+                          "dhi": np.asarray(soleil["dhi"]),
+                          "ghi_infrared": 5.67e-8 * (t_ext + 273.15 - 12) ** 4}, index=heures)
+    TOLE, ISOLANT, BETON = (50.0, 7800 * 480), (0.035, 30 * 1000), (1.75, 2300 * 920)
+
+    def couches(surface, *liste, he=25.0):
+        mur = CompositeWall(he=he, hi=3.0, A=surface)
+        for epaisseur, (conductivite, capacite) in liste:
+            mur.add_layer(epaisseur, conductivity=conductivite, capacite_volumique=capacite)
+        return mur
+
+    def atelier(masses=None, climatise=True, vitrage=180, toit=0.8):
+        parois = [ParoiOrientee(couches(40 if azimut == vitrage else 60, (0.001, TOLE), (0.10, ISOLANT), (0.001, TOLE)),
+                                azimut_deg=azimut, inclinaison_deg=90, absorptance=0.6, emissivite=0.9)
+                  for azimut in (0, 90, 180, 270)]
+        parois.append(ParoiOrientee(couches(200, (0.001, TOLE), (0.12, ISOLANT), (0.001, TOLE)),
+                                    azimut_deg=0, inclinaison_deg=0, absorptance=toit, emissivite=0.9))
+        parois.append(ParoiOrientee(couches(200, (0.10, ISOLANT), (0.15, BETON), he=1000.0),
+                                    azimut_deg=0, inclinaison_deg=180, absorptance=0.0, temperature_imposee_C=12.0))
+        zone = BuildingRC(volume_m3=800, t_ext_C=0.0, parois=parois, masses_internes=masses,
+                          fenetres=[Fenetre(20.0, 1.6, azimut_deg=vitrage, inclinaison_deg=90, facteur_g=0.6)],
+                          debit_renouv_m3h=400, apports_internes_W=1000, t_consigne_C=19.0, t_consigne_froid_C=26.0,
+                          h_rad_int_W_m2K=5.0, fraction_convective_solaire=0.0)
+        zone.calculer_ensoleillement(meteo, 45.7, 4.9, 200.0, albedo=0.2, decalage_position_min=30, modele_ciel="perez")
+        zone.simuler_annee(jours_prechauffage=30, froid_actif=None if climatise else [False] * 8760)
+        return zone
+
+    surfaces = [0, 50, 100, 150, 200, 300]
+    froid, chauffage, t_max = [], [], []
+    for s in surfaces:
+        masses = [MasseInterne(couches(s, (0.20, BETON), he=3.0), deux_faces=True)] if s else None
+        z = atelier(masses=masses)
+        froid.append(z.besoin_annuel_froid_kWh)
+        chauffage.append(z.besoin_annuel_chauffage_kWh)
+        t_max.append(max(atelier(masses=masses, climatise=False).t_zone_horaire_C))
+        print(f"{s:4d} m2 : chauffage {chauffage[-1]:6.0f} kWh, froid {froid[-1]:4.0f} kWh, T max {t_max[-1]:.1f} degC")
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    g.plot(surfaces, froid, marker="o", color="#2a6f97")
+    g.set_ylabel("Besoin de froid annuel (kWh)")
+    g.set_ylim(0, max(froid) * 1.1)
+    d.plot(surfaces, t_max, marker="o", color="#c9a26b")
+    d.set_ylabel("Température max. sans climatisation (°C)")
+    for ax in (g, d):
+        ax.axvline(150, color="#888888", linestyle="--", linewidth=1)
+        ax.set_xlabel("Murs intérieurs en béton de 20 cm (m², une face)")
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "003_masse_interne_surface.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
+def generate_avant_projet_batiment_plot() -> None:
+    """Page 003-batiment/avant_projet, section « Exemple : une maison de 100 m2 »
+    (classe ``avant_projet.Batiment``) : la maison de l'exemple, meteo fabriquee ;
+    profil horaire ``zone.q_chauffage_horaire_W`` rendu par ``simuler`` : besoins
+    mensuels (gauche) et monotone des puissances horaires (droite). Les sommes et
+    les extremes redonnent la ligne de la page : 2 454 kWh / 1,3 kW de chauffage,
+    641 kWh / 1,0 kW de froid."""
+    import numpy as np
+    import pandas as pd
+    import pvlib
+    from Building.avant_projet import Batiment, resultats, simuler
+    from Building.meteo import TemperatureExterieure
+
+    site = {"latitude": 45.7, "longitude": 4.9, "altitude": 200.0}
+    heures = pd.date_range("2025-01-01", periods=8760, freq="h", tz="Etc/GMT-1")
+    milieu = heures + pd.Timedelta(minutes=30)
+    t_ext = np.array(TemperatureExterieure(0.5, 7.0, 15.0, 27.0).t_horaire_C)
+    lieu = pvlib.location.Location(45.7, 4.9, "Etc/GMT-1", 200.0)
+    zenith = lieu.get_solarposition(milieu)["zenith"].to_numpy()
+    ghi = 0.6 * lieu.get_clearsky(milieu, model="haurwitz")["ghi"].to_numpy()
+    soleil = pvlib.irradiance.erbs(ghi, zenith, milieu.dayofyear)
+    meteo = pd.DataFrame({"temp_air": t_ext, "ghi": ghi, "dni": np.asarray(soleil["dni"]),
+                          "dhi": np.asarray(soleil["dhi"]),
+                          "ghi_infrared": 5.67e-8 * (t_ext + 273.15 - 12) ** 4}, index=heures)
+    maison = Batiment(
+        volume_m3=250.0,
+        murs_m2={"N": 23.0, "E": 22.0, "S": 15.0, "O": 22.0},
+        fenetres_m2={"N": 2.0, "E": 3.0, "S": 10.0, "O": 3.0},
+        couches_mur="140|0.035|20|1030 ; 200|1.75|2300|920",
+        u_fenetre_W_m2K=1.3, g_fenetre=0.6, fraction_cadre=0.25,
+        toiture_m2=100.0, couches_toiture="300|0.035|20|1030 ; 13|0.25|825|1000",
+        plancher_m2=100.0, type_plancher="sur_sol",
+        couches_plancher="120|0.035|30|1450 ; 60|1.4|2000|1000", t_sous_plancher_C=12.0,
+        cloisons_m2=80.0, couches_cloisons="72|0.25|300|1000",
+        mitoyens_m2=0.0, couches_mitoyens="200|1.75|2300|920",
+        absorptance_ext=0.6, emissivite_ext=0.9, albedo_sol=0.2, absorptance_solaire_int=0.6,
+        h_conv_ext_W_m2K=20.0, h_conv_int_mur_W_m2K=2.7, h_conv_int_horizontal_W_m2K=1.7, h_rad_int_W_m2K=5.0,
+        debit_renouv_m3h=100.0, apports_internes_W=400.0, fraction_radiative_apports=0.5,
+        t_consigne_chaud_C=20.0, t_consigne_froid_C=26.0)
+
+    zone = simuler(maison, meteo, site)
+    r = resultats(zone)
+    q = np.array(zone.q_chauffage_horaire_W)
+    serie = pd.Series(q, index=heures)
+    chaud_mois = serie.clip(lower=0).groupby(heures.month).sum() / 1000
+    froid_mois = (-serie.clip(upper=0)).groupby(heures.month).sum() / 1000
+    print(f"{len(q)} heures ; chauffage {chaud_mois.sum():.0f} kWh (resultats {r['besoin_chauffage_kWh']:.0f}), "
+          f"froid {froid_mois.sum():.0f} kWh (resultats {r['besoin_froid_kWh']:.0f}), "
+          f"max {q.max() / 1000:.2f} kW, min {q.min() / 1000:.2f} kW ; "
+          f"heures de chauffage {(q > 0).sum()}, de froid {(q < 0).sum()}")
+    print("chauffage par mois", chaud_mois.round(0).tolist())
+    print("froid par mois", froid_mois.round(0).tolist())
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    mois = np.arange(1, 13)
+    g.bar(mois - 0.2, chaud_mois.to_numpy(), width=0.4, color="#b03a2e", label="chauffage")
+    g.bar(mois + 0.2, froid_mois.to_numpy(), width=0.4, color="#2a6f97", label="froid")
+    g.set_xticks(mois, ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"])
+    g.set_xlabel("Mois")
+    g.set_ylabel("Besoin mensuel (kWh)")
+    g.legend(frameon=False, fontsize=8)
+    monotone = np.sort(q)[::-1] / 1000
+    d.plot(np.arange(1, len(q) + 1), monotone, color="#2a6f97")
+    d.axhline(0, color="#888888", linewidth=1)
+    d.set_xlim(0, len(q))
+    d.set_xlabel("Heures de l'année, classées")
+    d.set_ylabel("Puissance horaire (kW, < 0 : froid)")
+    for ax in (g, d):
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "003_avant_projet_profil_besoins.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
+def generate_heat_exchange_element_plot() -> None:
+    """Page 004-hydraulic/temperatures_reseau, section « Variante : bypass, temperature
+    de depart, calorifuge » (classe ``network.HeatExchangeElement``) : le reseau de base
+    de l'exemple (deux emetteurs en consigne ``"ua"``, 2 030 W/K, local a 20 degC,
+    atelier au bout de 120 m), temperature de depart de 50 a 90 degC ; chaleur cedee
+    par ``heat_to_fluid_W`` et temperature de retour par ``propagate_enthalpy``.
+    La page imprime 99,9 / 93,4 kW et 57,5 degC a 80 degC, 66,7 / 62,3 kW et 45,1 degC
+    a 60 degC."""
+    from CoolProp.CoolProp import PropsSI
+    from ThermodynamicCycles.Hydraulic.network import HeatExchangeElement, HydraulicNetwork, PipeElement
+
+    def emetteur():
+        return HeatExchangeElement(8.0, "ua", 2030.0, T_ambient=20 + 273.15)
+
+    def chauffage(T_depart):
+        net = HydraulicNetwork(fluid="water", T_K=T_depart + 273.15)
+        net.add_node("départ", fixed_pressure=3.0e5)
+        net.add_node("retour", fixed_pressure=2.7e5)
+        net.add_node("entrée atelier")
+        net.add_branch("bureaux", "départ", "retour", [emetteur()])
+        net.add_branch("tuyau", "départ", "entrée atelier", [PipeElement(120, 0.0419)])
+        net.add_branch("atelier", "entrée atelier", "retour", [emetteur()])
+        return net
+
+    def bilan(net, T_depart):
+        r = net.solve()
+        impose = {"départ": PropsSI("H", "T", T_depart + 273.15, "P", r.pressures["départ"], "water")}
+        h = {n: impose["départ"] for n in net.nodes}
+        for _ in range(10):
+            chaleur = {}
+            for nom, b in net.branches.items():
+                for e in b.elements:
+                    if isinstance(e, HeatExchangeElement):
+                        chaleur[nom] = e.heat_to_fluid_W(r.flows[nom], h[b.from_node], r.pressures[b.from_node],
+                                                         "water", P_out=r.pressures[b.to_node])
+            h, _ = net.propagate_enthalpy(r, impose, chaleur)
+        T = {n: PropsSI("T", "H", h[n], "P", r.pressures[n], "water") - 273.15 for n in net.nodes}
+        return {n: -q / 1000 for n, q in chaleur.items()}, T
+
+    departs = [50, 55, 60, 65, 70, 75, 80, 85, 90]
+    bureaux, atelier, retour = [], [], []
+    for td in departs:
+        kW, T = bilan(chauffage(td), td)
+        bureaux.append(kW["bureaux"])
+        atelier.append(kW["atelier"])
+        retour.append(T["retour"])
+        print(f"{td} degC : bureaux {kW['bureaux']:.1f} kW, atelier {kW['atelier']:.1f} kW, retour {T['retour']:.1f} degC")
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    g.plot(departs, bureaux, marker="o", color="#2a6f97", label="bureaux")
+    g.plot(departs, atelier, marker="s", color="#c9a26b", label="atelier (120 m de tuyau)")
+    g.set_ylabel("Chaleur cédée (kW)")
+    g.legend(frameon=False, fontsize=8)
+    d.plot(departs, retour, marker="o", color="#b03a2e")
+    d.set_ylabel("Température de retour (°C)")
+    for ax in (g, d):
+        for x in (60, 80):
+            ax.axvline(x, color="#888888", linestyle="--", linewidth=1)
+        ax.set_xlabel("Température de départ (°C)")
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "004_reseau_emetteurs_temperature_depart.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
+def generate_branch_state_plot() -> None:
+    """Page 005-aeraulic/dimensionnement_gaines, section « Pieges et cas limites »
+    (classe ``Balancing.BranchState``) : les trois branches de l'exemple (B1 120 Pa,
+    B2 95 Pa, B3 70 Pa) ; perte de chaque branche lue sur ``BranchState.delta_p_pa``,
+    perte a ajouter par ``Balancing.required_register_losses`` apres conversion en
+    dictionnaire. La page imprime 0 / 25 / 50 Pa."""
+    from ThermodynamicCycles.Aeraulic import Balancing, BranchState
+
+    branches = [BranchState("B1", 120.0), BranchState("B2", 95.0), BranchState("B3", 70.0)]
+    a_ajouter = Balancing.required_register_losses({b.name: b.delta_p_pa for b in branches})
+    noms = [b.name for b in branches]
+    pertes = [b.delta_p_pa for b in branches]
+    ajouts = [a_ajouter[n] for n in noms]
+    print(dict(zip(noms, ajouts)))
+
+    plt.close("all")
+    fig, ax = plt.subplots(figsize=(6.5, 3.8))
+    ax.bar(noms, pertes, color="#2a6f97", label="perte de la branche (delta_p_pa)")
+    ax.bar(noms, ajouts, bottom=pertes, color="#c9a26b", label="perte à ajouter par le registre")
+    for i, (p, a) in enumerate(zip(pertes, ajouts)):
+        ax.text(i, p / 2, f"{p:.0f} Pa", ha="center", va="center", color="white", fontsize=9)
+        if a > 0:
+            ax.text(i, p + a / 2, f"+{a:.0f} Pa", ha="center", va="center", fontsize=9)
+    total = max(p + a for p, a in zip(pertes, ajouts))
+    ax.axhline(total, color="#888888", linestyle="--", linewidth=1)
+    ax.set_ylim(0, total * 1.3)
+    ax.set_xlabel("Branche (BranchState.name)")
+    ax.set_ylabel("Perte de charge (Pa)")
+    ax.legend(frameon=False, fontsize=8, loc="upper right", ncol=2)
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "005_registres_branches_equilibrage.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
+def generate_retards_mesure_plot() -> None:
+    """Page 013-simulation-temporelle/retards_mesure, section « Exemple : un départ qui
+    passe de 50 à 70 °C » : tuyau de 200 m en DN 50 (diamètre 52,5 mm), 5 m³/h, sonde de
+    40 s, pas de 1 s. Échelon au départ, température de l'eau en sortie de
+    ``PlugFlowDelay`` (hold="backward") et mesure de ``FirstOrderLag``. Le temps de
+    transport est lu sur ``delay_s`` ; les instants 312 s et 431 s de la page sont
+    recalculés et repérés."""
+    import math
+
+    from ThermodynamicCycles.Signals.dynamics import FirstOrderLag, PlugFlowDelay
+
+    debit_m3s = 5.0 / 3600
+    tuyau = PlugFlowDelay(volume_m3=math.pi / 4 * 0.0525 ** 2 * 200.0, hold="backward")
+    sonde = FirstOrderLag(tau_s=40.0)
+    tuyau.update(0, 50.0, debit_m3s)
+    sonde.update(0, 50.0)
+    temps, depart, eau, mesure = [0], [50.0], [50.0], [50.0]
+    for t in range(1, 901):
+        temps.append(t)
+        depart.append(70.0)
+        eau.append(tuyau.update(t, 70.0, debit_m3s))
+        mesure.append(sonde.update(t, eau[-1]))
+    transport = tuyau.delay_s
+    t_eau = next(t for t, v in zip(temps, eau) if v >= 69.9)
+    t_mes = next(t for t, v in zip(temps, mesure) if v >= 69.0)
+    print(f"transport {transport:.1f} s, eau à 70 °C {t_eau} s, mesure à 69 °C {t_mes} s")
+
+    plt.close("all")
+    fig, ax = plt.subplots(figsize=(6.5, 3.8))
+    ax.step([-60] + temps, [50.0] + depart, where="post", color="#888888", linestyle="--",
+            linewidth=1.2, label="départ (entrée du tuyau)")
+    ax.plot(temps, eau, color="#2a6f97", linewidth=1.8,
+            label="eau au bout du tuyau (PlugFlowDelay)")
+    ax.plot(temps, mesure, color="#c9a26b", linewidth=1.8,
+            label="mesure de la sonde (FirstOrderLag)")
+    ax.axhline(69.0, color="#b03a2e", linewidth=0.8, linestyle=":")
+    ax.plot([t_eau, t_mes], [70.0, 69.0], "o", color="#b03a2e", markersize=5)
+    ax.annotate(f"{t_eau} s : l'eau arrive", (t_eau, 70.0), xytext=(t_eau - 250, 66.0),
+                fontsize=8, color="#b03a2e", arrowprops=dict(arrowstyle="-", color="#b03a2e", lw=0.8))
+    ax.annotate(f"{t_mes} s : mesure à 69 °C", (t_mes, 69.0), xytext=(t_mes + 60, 64.0),
+                fontsize=8, color="#b03a2e", arrowprops=dict(arrowstyle="-", color="#b03a2e", lw=0.8))
+    ax.set_xlim(-60, 900)
+    ax.set_ylim(48, 72)
+    ax.set_xlabel("Temps après l'échelon (s)")
+    ax.set_ylabel("Température (°C)")
+    ax.legend(frameon=False, fontsize=8, loc="lower right")
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "013_retards_echelon_tuyau_sonde.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -1123,6 +2438,25 @@ def main() -> None:
     generate_ejector_plot()
     generate_exergy_plant_plot()
     generate_steam_line_plot()
+    generate_pompe_reseau_plot()
+    generate_vannes_regulation_plot()
+    generate_reseau_transitoire_plot()
+    generate_segmented_tube_plots()
+    generate_convection_vent_plot()
+    generate_coolingcoil_sensible_plot()
+    generate_heatingcoil_nut_plot()
+    generate_equilibrage_point_fonctionnement_plot()
+    generate_onoff_controller_plot()
+    generate_groupe_froid_charge_partielle_plot()
+    generate_pertes_cycle_plot()
+    generate_condenseur_calandre_plot()
+    generate_nh3_lino3_equilibre_plot()
+    generate_echangeur_givrant_plot()
+    generate_masse_interne_plot()
+    generate_avant_projet_batiment_plot()
+    generate_heat_exchange_element_plot()
+    generate_branch_state_plot()
+    generate_retards_mesure_plot()
     print("generated real model plots")
 
 

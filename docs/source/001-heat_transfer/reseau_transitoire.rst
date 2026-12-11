@@ -66,6 +66,18 @@ Sortie réelle :
 ``avancer`` rend les températures des nœuds **qui ont une masse**, dans l'ordre de leur création : ici les produits, puis
 la dalle. L'air n'y figure pas.
 
+.. figure:: ../images/001_chambre_froide_panne_temperatures.svg
+   :alt: Températures des produits et de la dalle pendant 72 h de panne, et des produits pour cinq variantes
+   :align: center
+   :width: 652px
+
+   À gauche, l'exemple prolongé à 72 h avec ``ReseauTransitoire`` : les produits passent 8 °C à la 21ᵉ heure
+   (8,1 °C) et atteignent 16,3 °C à 72 h, la dalle 15,5 °C ; les points à 6, 12, 18 et 24 h redonnent la sortie
+   ci-dessus. Les marqueurs refont le calcul avec ``ReseauRC`` et des capacités passées par
+   ``CapaciteThermique(...).capacite_J_K`` : écart nul. À droite, les produits pour les variantes de la section
+   suivante : 8 °C franchis à 12 h (moitié moins de produits), 16 h (éclairage), 42 h (isolation doublée) ; le groupe
+   de secours de 700 W tient les produits à 4,8 °C à 72 h.
+
 **Dans l'interface** : aucun nœud n'emploie directement cette classe.
 
 Paramètres à personnaliser

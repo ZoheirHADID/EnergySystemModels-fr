@@ -301,6 +301,16 @@ Sortie réelle (air 5 °C / 90 % HR, 5000 m³/h ; eau 80 °C, 1 m³/h ; S=10, U=
 L'air sort à 20,4 °C pour 27,1 kW, et l'eau à 56,0 °C. L'air dépasse la consigne de 20 °C : le modèle
 ne module pas le débit d'eau. Réduisez ``F_m3h`` de la source d'eau pour viser une température.
 
+.. figure:: ../images/003_batterie_nut_debit_eau.svg
+   :alt: Puissance de HeatingCoilNUT et températures de sortie d'air et d'eau selon le débit d'eau
+   :align: center
+   :width: 652px
+
+   Même montage, débit d'eau de 0,25 à 3 m³/h. À 1 m³/h on retrouve l'exemple : 27,1 kW, air à 20,4 °C,
+   eau à 56,0 °C. L'air n'atteint 20 °C qu'entre 0,85 et 0,9 m³/h (19,9 et 20,1 °C) ; à 0,25 m³/h il sort
+   à 14,5 °C. Au-delà de 1 m³/h la puissance gagne peu (30,7 kW à 3 m³/h, 32,6 kW à 100 m³/h) : c'est
+   alors le produit U·S qui limite l'échange, pas l'eau.
+
 Batterie froide avec déshumidification — ``CoolingCoil``
 --------------------------------------------------------
 
@@ -577,6 +587,16 @@ Sortie réelle :
    Outlet.w (g/kgdry)                16.042
    Q_th (kW)                         -9.800
    RH_out (%)                        85.300
+
+.. figure:: ../images/003_batterie_sensible_consigne.svg
+   :alt: Puissance et humidité relative de sortie de CoolingCoil_Sensible selon la consigne
+   :align: center
+   :width: 652px
+
+   Même air (30 °C / 60 % HR, 5000 m³/h), consigne ``To_target`` de 14 à 36 °C. À 24 °C on retrouve
+   l'exemple : −9,8 kW et 85,3 % HR. La puissance varie linéairement (3,3 kW par 2 K), nulle à 30 °C
+   et positive au-dessus (chauffage). Sous 22 °C la HR de sortie dépasse 100 % (102,4 % à 21 °C,
+   159,4 % à 14 °C) : le modèle ne condense pas, réservez-le aux consignes au-dessus du point de rosée.
 
 Batterie froide « Expert » — ``CoolingCoil_Expert``
 ---------------------------------------------------

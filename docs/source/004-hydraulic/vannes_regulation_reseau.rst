@@ -139,6 +139,18 @@ Sortie réelle :
   que réduire la pression.
 * **Fuite** : passer de 7 à 3 bar la réduit d'un tiers.
 
+.. figure:: ../images/004_vannes_pression_alimentation.svg
+   :alt: Pression de la rampe et débit des buses en fonction de la pression d'alimentation, sans vanne, avec réducteur, brise-charge et courbe de perte
+   :align: center
+   :width: 652px
+
+   La rampe de l'exemple (10 buses ``EmitterElement``), alimentation de 1 à 10 bar, sans vanne, avec
+   ``ControlledValveElement("PRV")`` à 3 bar, ``PressureBreakerElement`` de 2 bar et ``HeadLossCurveElement``. À 7 bar
+   (trait pointillé), on relit les sorties : rampe à 4,34 / 3,00 / 3,09 / 3,87 bar, débit 25,0 / 20,8 / 21,1 / 23,6 m³/h ;
+   à 2,5 bar, le réducteur grand ouvert donne 14,1 m³/h. Le réducteur ne règle qu'au-delà de 5,2 à 5,4 bar
+   d'alimentation, puis tient la rampe à 3 bar ; le brise-charge décale la courbe sans vanne de 2 bar et ne laisse rien
+   passer tant que l'alimentation ne dépasse pas 2 bar.
+
 Cas limites refusés
 -------------------
 

@@ -77,6 +77,16 @@ Sortie réelle :
 ne dépend pas de la surface. La fonction ``condenseur`` compare donc le ``UA`` disponible au ``UA`` nécessaire, calculé avec
 l'écart de température moyen.
 
+.. figure:: ../images/002_condenseur_calandre_longueur.svg
+   :alt: UA disponible et UA nécessaire, puis coefficient de condensation, selon la longueur des tubes du condenseur de R-134a
+   :align: center
+   :width: 652px
+
+   Le condenseur de l'exemple, tubes de 1,2 à 3,6 m. À 2,4 m (trait gris), on retrouve la sortie : h = 1 407 W/m².K et
+   UA de 5,8 kW/K pour 5,0 nécessaires ; à 1,2 m, 1 237 W/m².K et 2,6 kW/K, comme dans la variante. Le UA nécessaire ne
+   dépend pas de la longueur, car la puissance reste 61,8 kW. À 2,1 m, le faisceau donne 4,95 kW/K pour 4,99 : la marge
+   de l'exemple tient à environ 0,3 m de tube.
+
 **Dans l'interface** : aucun nœud n'emploie cette classe.
 
 Paramètres à personnaliser

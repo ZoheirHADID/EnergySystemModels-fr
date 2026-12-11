@@ -141,6 +141,16 @@ Sortie réelle :
 * **Départ à 60 °C** : les émetteurs en ``"ua"`` donnent un tiers de puissance en moins. La puissance imposée ne bouge pas.
 * **Calorifuge** : passer de 10 à 40 mm économise 2,5 kW sur 120 m.
 
+.. figure:: ../images/004_reseau_emetteurs_temperature_depart.svg
+   :alt: Chaleur cédée par les deux émetteurs et température de retour selon la température de départ
+   :align: center
+   :width: 652px
+
+   Réseau de base de l'exemple, départ de 50 à 90 °C, émetteurs ``HeatExchangeElement`` en ``"ua"``. La puissance des
+   bureaux passe de 50,1 à 116,4 kW, presque proportionnelle à l'écart entre le départ et le local ; l'atelier reste à
+   93-94 % des bureaux. Les pointillés redonnent la sortie : 99,9 et 93,4 kW, retour à 57,5 °C pour 80 °C ; 66,7 et
+   62,3 kW, retour à 45,1 °C pour 60 °C.
+
 Cas limites refusés
 -------------------
 

@@ -54,6 +54,16 @@ Sortie réelle :
 L'eau chaude arrive après 5 minutes. Il faut encore 2 minutes pour que la sonde soit à 1 K de la bonne valeur. Un relevé fait
 avant 7 minutes est faux.
 
+.. figure:: ../images/013_retards_echelon_tuyau_sonde.svg
+   :alt: Réponse à un échelon de 50 à 70 °C : départ, eau au bout du tuyau et mesure de la sonde
+   :align: center
+   :width: 520px
+
+   Même essai que ci-dessus, à 5 m³/h. Le départ passe à 70 °C à t = 0 ; l'eau au bout du tuyau (``PlugFlowDelay``)
+   reste à 50 °C pendant le temps de transport puis passe à 70 °C d'un coup, à 312 s. La sonde (``FirstOrderLag``,
+   40 s) ne part qu'à ce moment et atteint 69 °C à 431 s : les deux valeurs imprimées par l'exemple. Le retard de
+   transport décale la courbe, la constante de temps l'arrondit.
+
 **Dans l'interface** : le nœud tuyau droit et le nœud capteur emploient ces deux classes. En Python, ce sont les options
 ``transport_delay = True`` de ``StraightPipe`` et ``time_constant_s`` du capteur (:doc:`../002-thermodynamic_cycles/capteur_signaux`).
 La convention ``hold`` décrite plus bas s'y saisit dans ``transport_hold``.

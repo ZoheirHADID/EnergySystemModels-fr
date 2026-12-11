@@ -19,8 +19,11 @@
   "docs/source/001-heat_transfer/convection_vent.rst": {
    "blocs": 4,
    "empreinte": "095a126fc3fe52ac",
-   "mesure": "2026-12-10T06:52",
-   "figures": [],
+   "mesure": "2026-12-11T22:24",
+   "figures": [
+    "../images/001_convection_vent_paroi.svg",
+    "../images/001_convection_vent_annee.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -75,9 +78,12 @@
   "docs/source/001-heat_transfer/reseau_thermique.rst": {
    "blocs": 4,
    "empreinte": "686c52c86958880d",
-   "mesure": "2026-12-10T23:16",
+   "mesure": "2026-12-11T20:24",
    "figures": [
-    "../images/schema_reseau_thermique.svg"
+    "../images/schema_reseau_thermique.svg",
+    "../images/001_tuyau_calorifuge_epaisseur.svg",
+    "../images/001_rayonnement_emissivite.svg",
+    "../images/001_element_non_lineaire.svg"
    ],
    "blocage": null,
    "motif": "",
@@ -90,8 +96,10 @@
   "docs/source/001-heat_transfer/reseau_transitoire.rst": {
    "blocs": 6,
    "empreinte": "415a8f522c896eba",
-   "mesure": "2026-12-10T22:52",
-   "figures": [],
+   "mesure": "2026-12-11T22:23",
+   "figures": [
+    "../images/001_chambre_froide_panne_temperatures.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -103,8 +111,10 @@
   "docs/source/002-thermodynamic_cycles/absorption_froid_negatif.rst": {
    "blocs": 4,
    "empreinte": "3509288b4f6911c1",
-   "mesure": "2026-12-10T07:16",
-   "figures": [],
+   "mesure": "2026-12-11T22:36",
+   "figures": [
+    "../images/002_nh3_lino3_equilibre.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -148,8 +158,10 @@
   "docs/source/002-thermodynamic_cycles/capteur_signaux.rst": {
    "blocs": 7,
    "empreinte": "aa5c4a62dc66e953",
-   "mesure": "2026-12-08T22:13",
-   "figures": [],
+   "mesure": "2026-12-11T22:26",
+   "figures": [
+    "../images/002_tout_ou_rien_hysteresis.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -269,8 +281,10 @@
   "docs/source/002-thermodynamic_cycles/condenseur_calandre.rst": {
    "blocs": 4,
    "empreinte": "a8a6e8707871c504",
-   "mesure": "2026-12-10T06:30",
-   "figures": [],
+   "mesure": "2026-12-11T22:36",
+   "figures": [
+    "../images/002_condenseur_calandre_longueur.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -282,10 +296,11 @@
   "docs/source/002-thermodynamic_cycles/condenseur_evaporateur.rst": {
    "blocs": 11,
    "empreinte": "ec94fad315457a45",
-   "mesure": "2026-12-10T15:28",
+   "mesure": "2026-12-11T22:36",
    "figures": [
     "../images/schema_condenser.svg",
-    "../images/schema_evaporator.svg"
+    "../images/schema_evaporator.svg",
+    "../images/002_echangeur_givrant_temps.svg"
    ],
    "blocage": null,
    "motif": "",
@@ -317,9 +332,10 @@
   "docs/source/002-thermodynamic_cycles/detente_distributeurs.rst": {
    "blocs": 8,
    "empreinte": "77f6bf37fd6cd39b",
-   "mesure": "2026-12-10T11:12",
+   "mesure": "2026-12-11T21:22",
    "figures": [
-    "../images/schema_expansion_valve.svg"
+    "../images/schema_expansion_valve.svg",
+    "../images/schema_distributeurs_routage.svg"
    ],
    "blocage": null,
    "motif": "",
@@ -403,8 +419,11 @@
   "docs/source/002-thermodynamic_cycles/echangeur_tubes_segmentes.rst": {
    "blocs": 6,
    "empreinte": "8e82d536529a40e5",
-   "mesure": "2026-12-10T23:22",
-   "figures": [],
+   "mesure": "2026-12-11T22:23",
+   "figures": [
+    "../images/002_tubes_segmentes_profils.svg",
+    "../images/002_r134a_proprietes_saturation.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -433,8 +452,9 @@
   "docs/source/002-thermodynamic_cycles/ejecteur_tour_refroidissement.rst": {
    "blocs": 6,
    "empreinte": "d25e92efd74ab22e",
-   "mesure": "2026-12-10T10:05",
+   "mesure": "2026-12-11T20:54",
    "figures": [
+    "../images/002_ejecteur_entrainement.svg",
     "../images/scene_tour_de_refroidissement_ashrae_2008_ch_39_ex_1.svg"
    ],
    "blocage": null,
@@ -448,9 +468,10 @@
   "docs/source/002-thermodynamic_cycles/exergie.rst": {
    "blocs": 5,
    "empreinte": "801b274d11ce1ec6",
-   "mesure": "2026-12-09T06:46",
+   "mesure": "2026-12-11T21:38",
    "figures": [
-    "../images/schema_exergie.svg"
+    "../images/schema_exergie.svg",
+    "../images/002_exergie_grassmann.svg"
    ],
    "blocage": null,
    "motif": "",
@@ -525,8 +546,10 @@
   "docs/source/002-thermodynamic_cycles/groupe_froid_charge_partielle.rst": {
    "blocs": 4,
    "empreinte": "d3f2ce3467e66acb",
-   "mesure": "2026-12-10T08:38",
-   "figures": [],
+   "mesure": "2026-12-11T22:26",
+   "figures": [
+    "../images/002_groupe_froid_eer_charge.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -538,8 +561,13 @@
   "docs/source/002-thermodynamic_cycles/hydrogene_piles.rst": {
    "blocs": 10,
    "empreinte": "ee704f7d2d169038",
-   "mesure": "2026-12-10T15:51",
-   "figures": [],
+   "mesure": "2026-12-11T17:52",
+   "figures": [
+    "../images/002_electrolyseur_tension.svg",
+    "../images/002_pile_tension.svg",
+    "../images/002_reformeur_equilibre.svg",
+    "../images/002_gazeifieur_facteur_air.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -637,8 +665,10 @@
   "docs/source/002-thermodynamic_cycles/pertes_cycle.rst": {
    "blocs": 6,
    "empreinte": "3d14bb09cc105558",
-   "mesure": "2026-12-10T16:09",
-   "figures": [],
+   "mesure": "2026-12-11T22:26",
+   "figures": [
+    "../images/002_pertes_cycle_charge.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -764,10 +794,12 @@
   "docs/source/003-ahu_modules/batteries.rst": {
    "blocs": 11,
    "empreinte": "00be5a8426dbf58b",
-   "mesure": "2026-12-10T13:51",
+   "mesure": "2026-12-11T22:25",
    "figures": [
     "../images/schema_heatingcoil.svg",
+    "../images/003_batterie_nut_debit_eau.svg",
     "../images/schema_coolingcoil.svg",
+    "../images/003_batterie_sensible_consigne.svg",
     "../images/schema_coolingcoil_expert.svg"
    ],
    "blocage": null,
@@ -970,8 +1002,10 @@
   "docs/source/003-batiment/avant_projet.rst": {
    "blocs": 4,
    "empreinte": "9ebc4be97d2c3525",
-   "mesure": "2026-12-10T07:03",
-   "figures": [],
+   "mesure": "2026-12-11T22:37",
+   "figures": [
+    "../images/003_avant_projet_profil_besoins.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -998,8 +1032,10 @@
   "docs/source/003-batiment/enveloppe_orientee.rst": {
    "blocs": 6,
    "empreinte": "c1e61abe205d44bd",
-   "mesure": "2026-12-10T21:19",
-   "figures": [],
+   "mesure": "2026-12-11T22:37",
+   "figures": [
+    "../images/003_masse_interne_surface.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -1151,8 +1187,9 @@
   "docs/source/004-hydraulic/equilibrage_reseau.rst": {
    "blocs": 6,
    "empreinte": "a2c4f66e328df68b",
-   "mesure": "2026-12-10T09:30",
+   "mesure": "2026-12-11T22:26",
    "figures": [
+    "../images/004_equilibrage_point_fonctionnement.svg",
     "../images/004_equilibrage_reseau.svg"
    ],
    "blocage": null,
@@ -1255,11 +1292,12 @@
   "docs/source/004-hydraulic/perte_pression_lineaire.rst": {
    "blocs": 15,
    "empreinte": "5f9f47f04a4936ac",
-   "mesure": "2026-12-10T22:20",
+   "mesure": "2026-12-11T21:50",
    "figures": [
     "../images/schema_conduite_droite.svg",
     "../images/004_straightpipe_courbe_reseau.svg",
-    "../images/param_straightpipe.svg"
+    "../images/param_straightpipe.svg",
+    "../images/004_ligne_vapeur_isolant.svg"
    ],
    "blocage": null,
    "motif": "",
@@ -1272,8 +1310,10 @@
   "docs/source/004-hydraulic/pompe_reseau.rst": {
    "blocs": 5,
    "empreinte": "67bbac9def570ba4",
-   "mesure": "2026-12-10T05:49",
-   "figures": [],
+   "mesure": "2026-12-11T22:23",
+   "figures": [
+    "../images/004_pompe_reseau_quatre_courbes.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -1332,9 +1372,11 @@
   "docs/source/004-hydraulic/resolution_circuit.rst": {
    "blocs": 5,
    "empreinte": "3192717fe58c69ba",
-   "mesure": "2026-12-10T09:27",
+   "mesure": "2026-12-11T18:54",
    "figures": [
-    "../images/schema_circuit_serie.svg"
+    "../images/schema_circuit_serie.svg",
+    "../images/schema_solveur_nodal.svg",
+    "../images/004_solveur_nodal_equilibrage.svg"
    ],
    "blocage": null,
    "motif": "",
@@ -1395,8 +1437,10 @@
   "docs/source/004-hydraulic/temperatures_reseau.rst": {
    "blocs": 4,
    "empreinte": "05534ed830fd9ad8",
-   "mesure": "2026-12-10T06:39",
-   "figures": [],
+   "mesure": "2026-12-11T22:38",
+   "figures": [
+    "../images/004_reseau_emetteurs_temperature_depart.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -1500,8 +1544,10 @@
   "docs/source/004-hydraulic/vannes_regulation_reseau.rst": {
    "blocs": 4,
    "empreinte": "c017bd9b7996e40d",
-   "mesure": "2026-12-10T06:02",
-   "figures": [],
+   "mesure": "2026-12-11T22:23",
+   "figures": [
+    "../images/004_vannes_pression_alimentation.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -1528,8 +1574,10 @@
   "docs/source/005-aeraulic/dimensionnement_gaines.rst": {
    "blocs": 6,
    "empreinte": "76fe6aafb826b7c3",
-   "mesure": "2026-12-10T22:14",
-   "figures": [],
+   "mesure": "2026-12-11T22:38",
+   "figures": [
+    "../images/005_registres_branches_equilibrage.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -2307,8 +2355,10 @@
   "docs/source/013-simulation-temporelle/retards_mesure.rst": {
    "blocs": 4,
    "empreinte": "f0f35734da99ad76",
-   "mesure": "2026-12-10T16:58",
-   "figures": [],
+   "mesure": "2026-12-11T22:38",
+   "figures": [
+    "../images/013_retards_echelon_tuyau_sonde.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,

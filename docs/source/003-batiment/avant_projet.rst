@@ -79,6 +79,16 @@ format EPW est celui d'EnergyPlus.
 **Profil horaire** : ``simuler`` rend la zone calculée. ``zone.q_chauffage_horaire_W`` contient la puissance de
 chaque heure, négative pour le froid, et ``zone.t_zone_horaire_C`` la température.
 
+.. figure:: ../images/003_avant_projet_profil_besoins.svg
+   :alt: Besoins mensuels de chauffage et de froid de la maison, et monotone des puissances horaires
+   :align: center
+   :width: 652px
+
+   Profil horaire de la maison de l'exemple, lu dans ``zone.q_chauffage_horaire_W``. À gauche, les besoins
+   mensuels : chauffage d'octobre à avril, 683 kWh en janvier ; froid de mai à septembre, 246 kWh en juillet. À droite,
+   les 8 760 puissances classées : 3 499 heures de chauffage, 1 331 de froid, le reste sans besoin. Les sommes redonnent
+   les 2 454 et 641 kWh de la sortie, les extrémités ses 1,3 kW et 1,0 kW.
+
 **Dans l'interface** : nœud « Volume de bâtiment », mode « Avant-projet orienté (météo EPW) », avec le
 chemin du fichier.
 

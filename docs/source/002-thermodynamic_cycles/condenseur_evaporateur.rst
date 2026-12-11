@@ -967,6 +967,16 @@ Sortie réelle :
 
 La batterie reçoit 3,7 kW : 2,7 kW refroidissent l'air, 1,0 kW vient du givre qui se dépose. En 30 min, 640 g se déposent.
 
+.. figure:: ../images/002_echangeur_givrant_temps.svg
+   :alt: Épaisseur et masse de givre, puis puissances totale, sensible et latente, sur une heure de givrage de la batterie de l'exemple
+   :align: center
+   :width: 652px
+
+   La batterie de l'exemple, prolongée à 60 min par pas de 60 s. À 30 min (trait gris), on retrouve la sortie : 0,10 mm
+   de givre, 640 g et 3,67 kW. En une heure, le givre atteint 0,18 mm et 1 280 g. La puissance latente reste à 1,0 kW ;
+   la puissance totale baisse de 3,78 à 3,60 kW, par la seule part sensible. Le débit d'air est fixé : la baisse due au
+   ventilateur n'est pas comptée.
+
 .. _echangeur_givrant_reglages:
 
 Variante : frigoporteur, altitude, pas de temps

@@ -71,6 +71,17 @@ Sortie réelle :
 De 0 à 8 m/s, la tôle nue perd 58 % de plus. Le bardage isolé ne perd que 4 % de plus : c'est l'isolant qui limite la
 perte, pas l'air.
 
+.. figure:: ../images/001_convection_vent_paroi.svg
+   :alt: Coefficient d'échange du vent et hausse de la perte selon le vent météo, tôle nue et bardage isolé
+   :align: center
+   :width: 652px
+
+   Même montage que l'exemple (``ExteriorSurfaceConvection`` côté air, ``Resistance`` pour le mur), vent météo de 0 à
+   10 m/s. À gauche, le ``h`` du vent seul passe de 2,8 à 24,5 W/m².K ; à 4 m/s il vaut 10,9 W/m².K, valeur de l'exemple.
+   À droite, la perte de la tôle nue monte de 58 % à 8 m/s et de 64 % à 10 m/s ; celle du bardage isolé de 4 % au plus.
+   Dès 2 m/s, le ``h`` est presque le même pour les deux parois : c'est la résistance du mur qui décide de l'effet du
+   vent.
+
 **Dans l'interface** : aucun nœud n'emploie directement ces classes.
 
 Paramètres à personnaliser
@@ -154,6 +165,18 @@ Sortie réelle :
 * **Site** : en ville, le vent est freiné et la tôle perd 18 % de moins qu'en terrain plat.
 * **Année, mur peu isolé** : par vent faible, le coefficient constant surestime le besoin de 12 %.
 * **Année, mur isolé** : l'écart ne dépasse pas 2 %.
+
+.. figure:: ../images/001_convection_vent_annee.svg
+   :alt: Écart du besoin annuel de chauffage calculé avec ConvectionDOE2 au besoin calculé avec 25 W/m².K, selon le vent
+   :align: center
+   :width: 520px
+
+   Fonction ``annee`` de la variante 2 (``ConvectionDOE2``, quatre ``ParoiOrientee`` de 60 m²), vent d'ouest constant
+   de 0 à 8 m/s. Avec 1 cm d'isolant, le besoin passe de 33 258 kWh/an sans vent à 41 050 kWh/an à 8 m/s ; à 2 m/s,
+   36 876 kWh/an, soit 11 % sous les 41 416 kWh/an du coefficient constant (qui surestime donc de 12 %). Avec 10 cm,
+   l'écart reste entre −4,4 % (sans vent) et −0,1 % (8 m/s). Avec les 5 W/m².K de rayonnement, il faut environ 8 m/s
+   de vent (``h`` 20,0 dans l'exemple) pour atteindre 25 W/m².K : le coefficient constant majore le besoin dès que le
+   vent faiblit.
 
 Cas limites refusés
 -------------------

@@ -74,6 +74,19 @@ Sortie réelle :
 Les cinq descriptions donnent le même débit à 1 % près, car le réseau fonctionne près du point nominal. L'écart grandit
 quand on s'en éloigne.
 
+.. figure:: ../images/004_pompe_reseau_quatre_courbes.svg
+   :alt: Courbes hauteur-débit et puissance-débit des pompes par morceaux, loi de puissance à 3 et 1 point et puissance constante, avec la courbe du réseau de Kv 35
+   :align: center
+   :width: 652px
+
+   Gauche : hauteur des quatre modèles de ``PiecewisePumpElement``, ``PowerCurvePumpElement`` et
+   ``ConstantPowerPumpElement`` ; la courbe du réseau (Kv 35) les coupe toutes entre 30,6 et 30,8 m³/h, aux points de la
+   sortie ci-dessus (30,70 m³/h et 7,98 m pour la courbe par morceaux). Loin du point nominal, elles divergent : à débit
+   nul, 12 m pour les courbes à 5 et 3 points, 10,9 m pour la courbe à 1 point, hauteur sans limite pour la puissance
+   constante. Droite : puissance hydraulique le long de chaque courbe ; 650 W partout pour la puissance constante, ce
+   qui n'a de sens qu'au voisinage du point de fonctionnement. Zone grisée : au-delà de 40 m³/h, hors de la courbe
+   constructeur.
+
 **Dans l'interface** : champ « Mode » du nœud de pompe. Les modes autres que « Courbe (3 points) » et « Débit imposé »
 demandent le solveur nodal.
 

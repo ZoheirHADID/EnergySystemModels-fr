@@ -125,6 +125,17 @@ Lecture : sans cycle, la chaudière garde ses 80 %. À deux démarrages par heur
 elle perd déjà 3,5 points ; à huit, elle tombe à 71,4 %, soit **8,6 points de
 rendement** — pour la même chaleur utile. C'est le prix du surdimensionnement.
 
+.. figure:: ../images/002_pertes_cycle_charge.svg
+   :alt: Rendement corrigé et pertes de cycle de la chaudière de 1 000 kW selon la charge moyenne, à 2, 4 et 8 cycles par heure
+   :align: center
+   :width: 652px
+
+   La même chaudière, charge moyenne balayée de 5 à 59 % du nominal (sous la 1re allure), fréquence imposée. À
+   30 %, les points redonnent la sortie ci-dessus : 76,53, 74,73 et 71,38 %. À 5 % de charge et 4 cycles/h, le
+   rendement tombe à 52,5 %. À droite, à 4 cycles/h, les balayages restent fixes (383 kWh/j) : seul le
+   refroidissement à l'arrêt varie, de 402 kWh/j à 5 % à 22 kWh/j à 59 %, car l'arrêt raccourcit quand la charge
+   approche la 1re allure.
+
 Activer l'option sur une chaudière
 ----------------------------------
 

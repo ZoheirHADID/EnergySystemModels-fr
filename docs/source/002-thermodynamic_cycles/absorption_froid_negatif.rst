@@ -61,6 +61,17 @@ Le COP est le froid produit divisé par la chaleur fournie. La consommation de l
 ``get_pair`` rend ici la classe ``NH3LiNO3Pair`` du module ``ThermodynamicCycles.AbsorptionChiller.WorkingPairs_NH3LiNO3``,
 avec ``model="infante_ferreira_1984"``.
 
+.. figure:: ../images/002_nh3_lino3_equilibre.svg
+   :alt: Pression d'équilibre de la solution ammoniac-nitrate de lithium selon la température et la concentration, et fraction d'ammoniac à l'équilibre sous les pressions de l'exemple
+   :align: center
+   :width: 652px
+
+   À gauche, pression d'équilibre de la solution selon sa température, pour 35 à 55 % d'ammoniac en masse ; les tirets
+   rouges sont les pressions de l'exemple (291 kPa à −10 °C, 1 167 kPa à 30 °C). À droite, la fraction d'ammoniac à
+   l'équilibre sous ces deux pressions, lue par ``w_rich``. À 30 °C sous 291 kPa, la solution riche contient 48,3 %
+   d'ammoniac, la valeur 0,483 du cas « source à 70 °C ». La courbe haute pression la rejoint à 73 °C : c'est la source
+   minimale de la variante 2. Sous 1 167 kPa, la bibliothèque ne trouve aucun équilibre à 30 °C et en dessous : elle refuse le calcul.
+
 **Dans l'interface** : exemple « Absorption NH3-LiNO3 (Sun 1998 tab. 4 et 5) », menu **File > Exemples > 2 - Froid et
 cryogenie**, décrit dans :doc:`../interface/scenes/absorption_nh3_lino3_sun_1998_tab_4_et_5`. Cette scène surestime le COP : voir
 le premier piège.
