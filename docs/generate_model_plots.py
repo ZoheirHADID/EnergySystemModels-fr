@@ -882,6 +882,40 @@ def generate_insulated_pipe_plot() -> None:
     plt.close("all")
 
 
+def generate_radiation_exchange_plot() -> None:
+    """Page 001-heat_transfer/reseau_thermique, section rayonnement entre deux
+    surfaces finies : plaques paralleles a 800 K et 500 K (Cengel ex. 13-7),
+    emissivite de la plaque chaude de 0,05 a 1, plaque froide a 0,7 puis 0,2 ;
+    flux net lu sur ``RadiationExchange``."""
+    from HeatTransfer.ThermalNetwork import (
+        ThermalNetwork, FixedTemperature, Heat_connect, RadiationExchange)
+
+    emissivites = [0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+    plt.close("all")
+    fig, ax = plt.subplots(figsize=(6.5, 3.8))
+    for eps2, couleur in ((0.7, "#2a6f97"), (0.2, "#c9a26b")):
+        flux = []
+        for eps1 in emissivites:
+            chaude, froide = FixedTemperature(800 - 273.15), FixedTemperature(500 - 273.15)
+            plaques = RadiationExchange(eps1, 1.0, eps2, 1.0, view_factor=1.0)
+            Heat_connect(chaude.port, plaques.port_a)
+            Heat_connect(plaques.port_b, froide.port)
+            ThermalNetwork(chaude).solve()
+            flux.append(plaques.Q_W / 1000)
+        ax.plot(emissivites, flux, marker="o", color=couleur,
+                label=f"plaque froide ε = {eps2:.1f}".replace(".", ","))
+    ax.plot([0.2], [3.626], marker="o", markersize=10, fillstyle="none", color="#b03a2e")
+    ax.annotate("exemple : 3 626 W/m²", (0.2, 3.626), (0.3, 1.0), fontsize=8, color="#b03a2e",
+                arrowprops=dict(arrowstyle="-", color="#b03a2e"))
+    ax.set_xlabel("Émissivité de la plaque chaude")
+    ax.set_ylabel("Flux net (kW/m²)")
+    ax.legend(frameon=False, fontsize=8)
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "001_rayonnement_emissivite.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -902,6 +936,7 @@ def main() -> None:
     generate_gasifier_plot()
     generate_nodal_split_plot()
     generate_insulated_pipe_plot()
+    generate_radiation_exchange_plot()
     print("generated real model plots")
 
 

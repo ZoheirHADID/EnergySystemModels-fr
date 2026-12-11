@@ -3772,3 +3772,10 @@ expliqués dans la page.
 - **Fait.** `generate_insulated_pipe_plot` (appelée dans `main()`) : même réseau DN50, laine de 5 à 100 mm ; convection naturelle + rayonnement empilés et surface de l'isolant lus sur le réseau (30 mm → 587,8 W et 26,11 °C, identiques à la sortie de la page ; 60 mm → 392 W). Figure `001_tuyau_calorifuge_epaisseur.svg`. Légende : `CylindricalLayer` prend des **diamètres** (vérifié dans le code : `ln(d_out/d_in)`), piège pour qui saisirait des rayons.
 - **Mesuré.** F6 : ✅ 246 → 249. **Banc.** `reseau_thermique` cran 5, 302 pages. **Build.** 0 warning.
 - **Suivant.** `RadiationExchange`, `ThermalElement`, `HeatPort`… de la même page.
+
+## 2026-12-11 (229) — Figure `RadiationExchange` (`reseau_thermique`)
+
+- **Unité.** `ThermalNetwork.RadiationExchange`.
+- **Fait.** `generate_radiation_exchange_plot` (appelée dans `main()`) : plaques de Cengel ex. 13-7 (800/500 K), ε chaude 0,05 → 1, ε froide 0,7 puis 0,2 ; flux net lu sur l'objet (point 0,2 / 0,7 = 3 626 W/m², identique à la page). Figure `001_rayonnement_emissivite.svg` : avec ε froide 0,2 le flux plafonne à 3,9 kW/m² — la surface la moins émissive limite l'échange.
+- **Mesuré.** F6 : ✅ 249 → 250. **Banc.** `reseau_thermique` cran 5, 302 pages. **Build.** 0 warning.
+- **Suivant.** `ThermalElement` (section « un élément à sa propre loi »), puis classes restantes de la page.

@@ -194,6 +194,16 @@ Le livre publie 3 625 W/m² avec σ arrondi à 5,67·10⁻⁸ ; avec ``sigma=5.6
 on retrouve sa valeur. Quand la surface 2 devient très grande, ``RadiationExchange``
 rejoint ``Radiation`` (petit objet dans une grande enceinte).
 
+.. figure:: ../images/001_rayonnement_emissivite.svg
+   :alt: Flux radiatif net entre deux plaques parallèles selon l'émissivité de la plaque chaude
+   :align: center
+   :width: 520px
+
+   Mêmes plaques (800 K et 500 K), émissivité de la plaque chaude de 0,05 à 1. Avec une plaque
+   froide à 0,7, le flux suit presque l'émissivité chaude (3,6 kW/m² à 0,2 ; 13,8 kW/m² à 1).
+   Avec une plaque froide à 0,2, il plafonne vers 3,9 kW/m² : la surface la moins émissive
+   limite l'échange, et c'est elle qu'il faut regarder pour un écran ou un revêtement.
+
 Variante : un élément à sa propre loi, ``ThermalElement``
 ---------------------------------------------------------
 
