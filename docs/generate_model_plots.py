@@ -467,6 +467,42 @@ def generate_balancing_plot() -> None:
     plt.close("all")
 
 
+def generate_multi_effect_evaporator_plot() -> None:
+    """Page 002-thermodynamic_cycles/dessalement_evaporation : le cas du premier
+    exemple (1 kg/s, 12 -> 60 %), calculé par ``MultiEffectEvaporator`` pour 1 à
+    6 effets ; vapeur vive et ESC lus sur l'objet."""
+    from ThermodynamicCycles.MultiEffectEvaporator import MultiEffectEvaporator
+
+    effets = list(range(1, 7))
+    vapeur, esc = [], []
+    for n in effets:
+        evap = MultiEffectEvaporator.Object()
+        evap.mdot_feed, evap.x_in, evap.x_out, evap.n_effects = 1.0, 0.12, 0.60, n
+        evap.calculate()
+        vapeur.append(evap.mdot_steam)
+        esc.append(evap.ESC_kWh_per_t)
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    barres = g.bar(effets, vapeur, 0.6, color="#2a6f97")
+    g.bar_label(barres, fmt="%.2f", padding=2, fontsize=8)
+    g.set_xlabel("Nombre d'effets")
+    g.set_ylabel("Vapeur vive (kg/s)")
+    g.set_title("0,8 kg/s d'eau évaporée", fontsize=9)
+    d.plot(effets, esc, marker="o", color="#c9a26b")
+    for n, e in zip(effets, esc):
+        d.annotate(f"{e:.0f}", (n, e), textcoords="offset points", xytext=(0, 6), ha="center", fontsize=8)
+    d.set_xlabel("Nombre d'effets")
+    d.set_ylabel("ESC (kWh/t d'eau évaporée)")
+    d.set_ylim(0, max(esc) * 1.18)
+    for ax in (g, d):
+        ax.set_xticks(effets)
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "002_evaporateur_multi_effets.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -476,6 +512,7 @@ def main() -> None:
     generate_fuel_oil_boiler_plot()
     generate_solid_fuel_boiler_plot()
     generate_balancing_plot()
+    generate_multi_effect_evaporator_plot()
     print("generated real model plots")
 
 

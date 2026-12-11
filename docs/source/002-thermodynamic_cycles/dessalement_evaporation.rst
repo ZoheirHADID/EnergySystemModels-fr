@@ -162,6 +162,22 @@ Sortie réelle :
    Économie     : 2.58
    ESC          : 214.0 kWh/t
 
+.. figure:: ../images/002_evaporateur_multi_effets.svg
+   :alt: Vapeur vive et ESC de l'exemple pour 1 à 6 effets
+   :width: 100%
+   :align: center
+
+   Même cas (1 kg/s, 12 → 60 %) calculé par ``MultiEffectEvaporator`` pour 1 à 6 effets :
+   0,93 kg/s de vapeur vive et 643 kWh/t en simple effet, 0,31 kg/s et 214 kWh/t en triple effet
+   (``docs/generate_model_plots.py``).
+
+Lecture : le modèle divise la vapeur vive **exactement** par le nombre d'effets
+(économie = N × économie d'un effet). C'est une idéalisation : dans un vrai
+multi-effet, chaque effet bout plus bas, l'élévation ébullioscopique et les pertes
+réduisent le gain, et le coût de la surface d'échange croît avec N. Au-delà du
+triple effet, le chiffre du modèle est un plafond, pas une prévision (voir la
+limite de la validation ci-dessous).
+
 .. _validation_evaporateur_simple_effet:
 
 Validation chiffrée : évaporateur simple effet, Gicquel ch. 17

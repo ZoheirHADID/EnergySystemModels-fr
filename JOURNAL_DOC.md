@@ -3679,3 +3679,11 @@ expliqués dans la page.
 - **Fait.** `transfert_chaleur` : encadré « Validation : Çengel & Ghajar 2015, exemple 9-2 » au format commun (source → montage → table publié / modèle / écart → chiffres → conclusion), bâti sur la variante déjà exécutée.
 - **Mesuré.** Ra 7,649·10⁸ et 1,195·10⁷ retrouvés ; Q 114,6 / 128,4 / 64,2 W pour 115 / 128 / 64,2 publiés (± 0,3 %, arrondi de l'ouvrage) ; « legacy » 7 535,2 W en vertical (× 65,5) et 124,3 W face vers le bas (× 1,94). **Banc.** Page au cran 5, 302 pages, aucun recul. **Build.** 0 warning.
 - **Suivant.** Autres 🟡 manquant seulement l'encadré Validation (6 classes au relevé, dont `FluidPort.UnknownHumidGasSpeciesError`), puis les 84 sans illustration.
+
+## 2026-12-11 (216) — Figure de l'évaporateur multi-effets
+
+- **Unité.** `ThermodynamicCycles.MultiEffectEvaporator.Object` (🟡 partielle : illustration manquante ; G4).
+- **Fait.** `docs/generate_model_plots.py` : `generate_multi_effect_evaporator_plot()` calcule le cas du premier exemple de la page pour 1 à 6 effets (vapeur vive, ESC lus sur l'objet), figure `002_evaporateur_multi_effets.svg` insérée dans `dessalement_evaporation` avec une lecture : le modèle divise la vapeur par N exactement, idéalisation non validée au-delà du simple effet.
+- **Mesuré.** Vapeur vive 0,931 / 0,465 / 0,310 / 0,233 / 0,186 / 0,155 kg/s, ESC 643 / 322 / 214 / 161 / 129 / 107 kWh/t (3 effets = sortie publiée de l'exemple, 0,31 et 214). **Banc.** Page au cran 5, 302 pages, aucun recul. **Build.** 0 warning.
+- **⚠️ Mesure de l'outil F6.** Le verdict est par page : `MVR`, `ReverseOsmosis`, `MSF`, `SprayDryer` passent « complètes » grâce à cette seule figure, alors que leurs sections n'en ont pas. À traiter : une figure par section, puis rendre l'outil F6 sensible à la section.
+- **Suivant.** Figure `MVR` (même voie, COP/ESC selon l'écart de température), puis osmose inverse, MSF, sécheur ; scènes IHM de dessalement à demander à la loop bibliothèque (G4).
