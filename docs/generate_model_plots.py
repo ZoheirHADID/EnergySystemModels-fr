@@ -503,6 +503,37 @@ def generate_multi_effect_evaporator_plot() -> None:
     plt.close("all")
 
 
+def generate_mvr_plot() -> None:
+    """Page 002-thermodynamic_cycles/dessalement_evaporation, section MVR : le cas
+    de l'exemple (eau, 1 bar, eta_is 0,75) pour un relevement de 2 a 30 K ;
+    energie specifique et surchauffe au refoulement lues sur l'objet ``MVR``."""
+    from ThermodynamicCycles.MVR import MVR
+
+    releves = list(range(2, 31, 2))
+    w_spec, surchauffe = [], []
+    for dt in releves:
+        mvr = MVR.Object()
+        mvr.mdot_vapor, mvr.P_evap_bar, mvr.dT_lift_degC, mvr.eta_is = 0.5, 1.0, dt, 0.75
+        mvr.calculate()
+        w_spec.append(mvr.W_specific_kWh_per_t)
+        surchauffe.append(mvr.Overheat_discharge_K)
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    g.plot(releves, w_spec, marker="o", color="#2a6f97")
+    g.set_xlabel("Relèvement de saturation dT_lift (K)")
+    g.set_ylabel("Électricité (kWh/t de vapeur)")
+    d.plot(releves, surchauffe, marker="o", color="#c9a26b")
+    d.set_xlabel("Relèvement de saturation dT_lift (K)")
+    d.set_ylabel("Surchauffe au refoulement (K)")
+    for ax in (g, d):
+        ax.set_ylim(bottom=0)
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "002_mvr_releve.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -513,6 +544,7 @@ def main() -> None:
     generate_solid_fuel_boiler_plot()
     generate_balancing_plot()
     generate_multi_effect_evaporator_plot()
+    generate_mvr_plot()
     print("generated real model plots")
 
 

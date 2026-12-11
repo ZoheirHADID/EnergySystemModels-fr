@@ -3687,3 +3687,10 @@ expliqués dans la page.
 - **Mesuré.** Vapeur vive 0,931 / 0,465 / 0,310 / 0,233 / 0,186 / 0,155 kg/s, ESC 643 / 322 / 214 / 161 / 129 / 107 kWh/t (3 effets = sortie publiée de l'exemple, 0,31 et 214). **Banc.** Page au cran 5, 302 pages, aucun recul. **Build.** 0 warning.
 - **⚠️ Mesure de l'outil F6.** Le verdict est par page : `MVR`, `ReverseOsmosis`, `MSF`, `SprayDryer` passent « complètes » grâce à cette seule figure, alors que leurs sections n'en ont pas. À traiter : une figure par section, puis rendre l'outil F6 sensible à la section.
 - **Suivant.** Figure `MVR` (même voie, COP/ESC selon l'écart de température), puis osmose inverse, MSF, sécheur ; scènes IHM de dessalement à demander à la loop bibliothèque (G4).
+
+## 2026-12-11 (217) — Figure du MVR selon le relèvement
+
+- **Unité.** `ThermodynamicCycles.MVR.Object` (section sans figure propre, relevé de l'itération 216 ; G4).
+- **Fait.** `generate_mvr_plot()` dans `docs/generate_model_plots.py` : MVR de l'exemple (eau, 1 bar, `eta_is` 0,75) pour un relèvement de 2 à 30 K ; figure `002_mvr_releve.svg` (électricité spécifique, surchauffe au refoulement) et lecture : comparaison au simple effet en énergie primaire ou en euros, désurchauffe non modélisée.
+- **Mesuré.** 4,5 / 12,4 / 22,7 / 34,2 / 45,9 / 57,6 / 69,5 kWh/t à 2 / 5,5 / 10 / 15 / 20 / 25 / 30 K ; surchauffe 6,3 → 98,7 K ; refoulement 1,074 → 2,671 bar. **Banc.** Page au cran 5 (2 figures), 302 pages, aucun recul. **Build.** 0 warning.
+- **Suivant.** Figures osmose inverse, MSF, sécheur (même page) ; puis rendre F6 sensible à la section.

@@ -360,6 +360,23 @@ Sortie réelle :
    Chaleur cond.: 1139.5 kW
    Port sortie  : 1.213 bar, 122.58 degC
 
+.. figure:: ../images/002_mvr_releve.svg
+   :alt: Électricité spécifique et surchauffe au refoulement du MVR selon le relèvement
+   :width: 100%
+   :align: center
+
+   Même MVR (eau, 1 bar, ``eta_is`` 0,75) pour un relèvement de 2 à 30 K : 12,4 kWh/t à 5,5 K,
+   45,9 kWh/t à 20 K, 69,5 kWh/t à 30 K ; surchauffe au refoulement 17,5 K à 5,5 K, 98,7 K à 30 K
+   (``docs/generate_model_plots.py``).
+
+Lecture : l'électricité croît à peu près linéairement avec le relèvement, d'où
+l'intérêt de grandes surfaces d'échange (petit ``dT_lift``). À 5,5 K, 12,4 kWh
+d'électricité remplacent les 643 kWh de vapeur d'un simple effet (figure de
+l'évaporateur ci-dessus) : comparer en énergie primaire ou en euros, pas en kWh
+bruts. La surchauffe au refoulement grimpe vite ; au-delà de quelques dizaines de
+kelvins, une désurchauffe par injection d'eau est d'usage — elle n'est pas
+modélisée ici.
+
 Paramètres à personnaliser (MVR)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
