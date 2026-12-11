@@ -1911,3 +1911,19 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Traitement dans le guide.** Piège exécuté dans `noyau_calcul`.
 - **Demande.** `sprint/demande-loop-doc-fr-boundary-conditions-2026-12-10.md`.
 - **Statut.** ouvert.
+
+## `Hydraulic.CurvedBend` (et tout `TwoPortPressureMixin._propagate_pressure`) — sortie écrêtée à 1 bar en silence (2026-12-11)
+
+- **Constat.** Eau 20 °C, 1,02 bar, 40 m³/h, coude d_hyd 0,05 m, R_0 0,05 m, 90° : `delta_P` = 3 830 Pa publié, mais `Outlet.P` = 100 000 Pa alors que `Inlet.P - delta_P` = 98 170 Pa. `_propagate_pressure` applique `max(MIN_VALID_PRESSURE_PA, pin - dp)` (1e5 Pa) sans exception ni drapeau.
+- **Risque.** Ligne d'aspiration, circuit en dépression : loi des mailles rompue de 1 830 Pa sans avertissement (invariant n° 2 : « ne jamais retomber silencieusement sur une approximation »). Même plancher dans le sens amont (`max(floor, pout + dp)`).
+- **Contrôlé juste.** `GeneralValve` (même mixin, n'appelle pas `_propagate_pressure`) rend 20 088 Pa en sortie pour 1,2 bar − 0,999 bar : pas d'écrêtage.
+- **Traitement dans le guide.** Piège exécuté dans `004-hydraulic/propagation_pression`.
+- **Statut.** ouvert.
+
+## `Hydraulic.StraightPipe` — pression de sortie imposée réécrite (2026-12-11)
+
+- **Constat.** Eau 20 °C, 4 bar, 20 m³/h, d_hyd 0,08 m, L 200 m : après `calculate()`, `Outlet.P = 2.0e5` rend `Outlet.P` = 200 000,772 Pa, `Inlet.P` = 232 409,748 Pa. L'entrée est remontée (écriture **non silencieuse**), ce qui déclenche `on_inlet_pressure_change` en « mode vérification » : `Outlet.P = None` puis recalcul direct à la masse volumique de la nouvelle entrée.
+- **Risque.** Écart négligeable en eau (0,77 Pa), mais la sortie n'est plus une condition imposée (`_pp_outlet_value` = valeur calculée) : un recalcul suivant repart dans le sens direct. Sur un gaz, l'écart croît avec la variation de masse volumique.
+- **Attendu.** Écriture silencieuse de l'entrée remontée, comme `TwoPortPressureMixin._set_p_silent`.
+- **Traitement dans le guide.** Piège nommé dans `004-hydraulic/propagation_pression`.
+- **Statut.** ouvert.

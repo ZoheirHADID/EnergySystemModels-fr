@@ -3651,3 +3651,10 @@ expliqués dans la page.
 - **Fait.** Piège exécuté dans `echangeur_tubes_segmentes` : vérifier les propriétés lues par les formules d'ébullition.
 - **Mesuré.** R134a à 5 °C : h_lv 194,7 kJ/kg, ρ_l 1 278,1, ρ_v 17,13 kg/m³, Pr_l 3,77, P/P_crit 0,086. **Banc.** Page au cran 5 (6 blocs), 302 pages, aucun recul. Cliquet 0 nom faux. **Build.** 0 warning.
 - **Suivant.** Hors cœur, il ne reste que des classes privées (sans objet) et la Pinch verrouillée ; le cœur `energysystemmodels.*` attend la décision sur la garde `API_FICTIVE`.
+
+## 2026-12-11 (212) — Propagation de pression et ordonnanceur différé
+
+- **Unité.** `ThermodynamicCycles.FluidPort.propagation` : `PropagationScheduler`, `TwoPortPressureMixin`, `propagation_context` (absents de l'état par classe).
+- **Fait.** `004-hydraulic/propagation_pression` passe de la prose aux exemples : deux vannes en série, sens direct puis aval imposé ; bloc `propagation_context` (file, vidage, même résultat) ; table de personnalisation (`pressure_propagation`, `async_mode`, `max_steps`) ; variante `forward` ; pièges (source écrasée, coude écrêté à 1 bar, erreurs avalées par `solve()`, `max_steps` muet, tube droit).
+- **Mesuré.** Pertes 99 924 + 40 284 Pa ; aval 2 bar → entrée V2 2,4028, entrée V1 3,4021 bar (= 2 + 0,403 + 0,999) ; différé : 1 en file, 3 recalculs, pressions identiques au synchrone. Coude : ΔP 3 830 Pa, sortie 100 000 au lieu de 98 170 Pa. Deux défauts dans `BUGS_LIB.md` (écrêtage `MIN_VALID_PRESSURE_PA`, `StraightPipe` réécrit l'aval imposé : 200 000,77 Pa). **Banc.** Page cran 0 → 5 (4 blocs), 302 pages, aucun recul. **Build.** 0 warning (`-W --keep-going`).
+- **Suivant.** Le reste des classes absentes : privées (sans objet), Pinch verrouillée, cœur `energysystemmodels.*` (garde `API_FICTIVE`, décision de Zoheir). Banc lancé avec `py -3.13` (3.12 absent du lanceur).

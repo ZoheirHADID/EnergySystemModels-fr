@@ -1277,18 +1277,18 @@
    "recul": null
   },
   "docs/source/004-hydraulic/propagation_pression.rst": {
-   "blocs": 0,
-   "empreinte": "cdf530959b4dbf7f",
-   "mesure": "2026-12-08T14:07",
+   "blocs": 4,
+   "empreinte": "d63adaaadb8000c1",
+   "mesure": "2026-12-11T09:49",
    "figures": [
     "../images/param_fluid_connect.svg"
    ],
    "blocage": null,
-   "motif": "page de prose ou d'index",
+   "motif": "",
    "extraits": null,
-   "cran": 0,
-   "nom": "sans exemple",
-   "cran_max": 0,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
    "recul": null
   },
   "docs/source/004-hydraulic/reduction_section.rst": {
