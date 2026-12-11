@@ -298,11 +298,12 @@
   "docs/source/002-thermodynamic_cycles/dessalement_evaporation.rst": {
    "blocs": 13,
    "empreinte": "54a28985660a14af",
-   "mesure": "2026-12-11T14:39",
+   "mesure": "2026-12-11T15:04",
    "figures": [
     "../images/002_evaporateur_multi_effets.svg",
     "../images/002_mvr_releve.svg",
-    "../images/002_osmose_conversion.svg"
+    "../images/002_osmose_conversion.svg",
+    "../images/002_msf_etages_tete.svg"
    ],
    "blocage": null,
    "motif": "",

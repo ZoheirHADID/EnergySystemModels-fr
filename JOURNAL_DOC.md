@@ -3701,3 +3701,10 @@ expliqués dans la page.
 - **Fait.** `generate_reverse_osmosis_plot()` : montage du bloc « Choisir le taux de conversion » (35 g/L, 1 kg/s, 65 bar, pompe 85 %, turbine supposée 80 %), conversion 10 à 60 % ; figure `002_osmose_conversion.svg` (kWh/m³ sans et avec turbine ; pression osmotique de la saumure contre la pression de pompe) et lecture : limite physique vers 54 % à 65 bar.
 - **Mesuré.** Saumure 59,0 bar à 50 %, 64,0 à 54 %, 65,5 à 55 % ; consommations identiques au tableau publié de la page aux points communs. **Banc.** Page au cran 5 (3 figures), 302 pages, aucun recul. **Build.** 0 warning.
 - **Suivant.** Figures MSF et sécheur ; puis F6 sensible à la section.
+
+## 2026-12-11 (219) — Figure du MSF : étages et température de tête
+
+- **Unité.** `ThermodynamicCycles.MSF.Object` (section sans figure propre ; G4).
+- **Fait.** `generate_msf_plot()` : cas de l'exemple (1 kg/s, 90 → 40 °C) ; figure `002_msf_etages_tete.svg` (vapeur vive pour 1 à 24 étages, saumure recirculée pour une tête de 70 à 110 °C) et lecture : recirculation en 1/(T_top − T_bottom), GOR linéaire en n = idéalisation, majorant au-delà de quelques étages.
+- **Mesuré.** Vapeur vive 1,621 / 0,540 / 0,270 / 0,135 / 0,068 kg/s à 1 / 3 / 6 / 12 / 24 étages (GOR 14,81 à 24) ; saumure 19,02 / 11,41 / 8,15 kg/s à 70 / 90 / 110 °C. Plage d'exploitation de la tête non citée : renvoyée au constructeur. **Banc.** Page au cran 5 (4 figures), 302 pages, aucun recul. **Build.** 0 warning.
+- **Suivant.** Figure du sécheur par atomisation ; puis F6 sensible à la section.

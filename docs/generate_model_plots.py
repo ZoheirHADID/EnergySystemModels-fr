@@ -576,6 +576,44 @@ def generate_reverse_osmosis_plot() -> None:
     plt.close("all")
 
 
+def generate_msf_plot() -> None:
+    """Page 002-thermodynamic_cycles/dessalement_evaporation, section MSF : le
+    cas de l'exemple (1 kg/s de distillat, 90 -> 40 degC), vapeur vive selon le
+    nombre d'etages et saumure recirculee selon la temperature de tete, lues sur
+    l'objet ``MSF``."""
+    from ThermodynamicCycles.MSF import MSF
+
+    etages = [1, 2, 3, 4, 6, 8, 12, 16, 20, 24]
+    vapeur = []
+    for n in etages:
+        msf = MSF.Object()
+        msf.n_stages = n
+        msf.calculate()
+        vapeur.append(msf.mdot_steam)
+    tetes = [70, 75, 80, 85, 90, 95, 100, 105, 110]
+    recycle = []
+    for tt in tetes:
+        msf = MSF.Object()
+        msf.T_top_degC = tt
+        msf.calculate()
+        recycle.append(msf.mdot_brine_recycle)
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    g.plot(etages, vapeur, marker="o", color="#2a6f97")
+    g.set_xlabel("Nombre d'étages")
+    g.set_ylabel("Vapeur vive (kg/s pour 1 kg/s d'eau douce)")
+    d.plot(tetes, recycle, marker="o", color="#c9a26b")
+    d.set_xlabel("Température de tête T_top (°C), bas à 40 °C")
+    d.set_ylabel("Saumure recirculée (kg/s)")
+    for ax in (g, d):
+        ax.set_ylim(bottom=0)
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "002_msf_etages_tete.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -588,6 +626,7 @@ def main() -> None:
     generate_multi_effect_evaporator_plot()
     generate_mvr_plot()
     generate_reverse_osmosis_plot()
+    generate_msf_plot()
     print("generated real model plots")
 
 

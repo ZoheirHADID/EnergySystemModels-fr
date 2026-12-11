@@ -940,6 +940,23 @@ Sortie réelle :
    Saumure recirc. : 11.41 kg/s
    ESC             : 300.0 kWh/t
 
+.. figure:: ../images/002_msf_etages_tete.svg
+   :alt: Vapeur vive selon le nombre d'étages et saumure recirculée selon la température de tête
+   :width: 100%
+   :align: center
+
+   Même MSF (1 kg/s d'eau douce, 90 → 40 °C) : à gauche la vapeur vive pour 1 à 24 étages
+   (1,621 kg/s à 1 étage, 0,540 à 3, 0,068 à 24) ; à droite la saumure recirculée pour une tête de
+   70 à 110 °C (19,02 kg/s à 70 °C, 11,41 à 90 °C, 8,15 à 110 °C) (``docs/generate_model_plots.py``).
+
+Lecture : la saumure recirculée varie comme 1/(T_top − T_bottom) — monter la
+température de tête réduit le pompage, mais elle est plafonnée par l'entartrage de la saumure (limite à prendre chez le
+constructeur, le modèle ne la contrôle pas). À gauche, le modèle fait croître le GOR
+**linéairement** avec le nombre d'étages (GOR = n × 0,617, soit 14,8 à 24 étages).
+C'est une idéalisation : à plage de flash fixée (90 → 40 °C), chaque étage
+dispose d'un écart de température de plus en plus petit et le gain réel
+plafonne. Au-delà de quelques étages, lire le résultat comme un majorant.
+
 SprayDryer (séchage par atomisation)
 ------------------------------------
 
