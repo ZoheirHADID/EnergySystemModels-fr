@@ -946,6 +946,17 @@ Fonctions utilitaires du module : ``wgs_Kp(T_K)`` (constante d'équilibre WGS) e
 ``channiwala_HHV_MJkg(C, H, O, N, S, ash)`` (PCS d'un solide par analyse élémentaire
 massique, base sèche).
 
+.. figure:: ../images/002_gazeifieur_facteur_air.svg
+   :alt: Efficacité gaz froid, PCI et composition du gaz de synthèse en fonction du facteur d'air
+   :align: center
+   :width: 652px
+
+   Exemple ci-dessus (cellulose à 50 % d'humidité, 900 °C), facteur d'air de 0,2 à 0,5 ; tirets :
+   0,33, la valeur du livre. Plus d'air brûle plus de gaz : l'efficacité gaz froid passe de 89 %
+   à 54 % et le PCI du gaz sec de 7,2 à 3,3 MJ/Nm³, l'azote montant de 31 à 58 %. Le modèle impose
+   la température et n'a pas de bilan thermique : il ne dit pas si 900 °C sont tenus avec peu
+   d'air. Les λ bas sont donc à confronter au constructeur.
+
 Cinq installations chiffrées du chapitre 18
 -------------------------------------------
 

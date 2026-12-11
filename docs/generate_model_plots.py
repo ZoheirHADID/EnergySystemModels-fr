@@ -754,6 +754,43 @@ def generate_reformer_plot() -> None:
     plt.close("all")
 
 
+def generate_gasifier_plot() -> None:
+    """Page 002-thermodynamic_cycles/hydrogene_piles, section Gasifier : cellulose
+    a 50 % d'humidite, 900 degC, facteur d'air de 0,2 a 0,5 ; efficacite gaz
+    froid, PCI du gaz sec et composition lus sur l'objet ``Gasifier``."""
+    from ThermodynamicCycles.Gasifier import Gasifier
+
+    facteurs = [0.2, 0.25, 0.3, 0.33, 0.35, 0.4, 0.45, 0.5]
+    rendement, pci, comp = [], [], {e: [] for e in ("H2", "CO", "CO2", "N2")}
+    for er in facteurs:
+        gz = Gasifier.Object()
+        gz.moisture, gz.equivalence_ratio = 0.5, er
+        gz.calculate()
+        rendement.append(100 * gz.cold_gas_efficiency)
+        pci.append(gz.LHV_syngas_dry_MJNm3)
+        for e in comp:
+            comp[e].append(gz.syngas_vol_dry[e])
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    g.plot(facteurs, rendement, marker="o", color="#2a6f97", label="efficacité gaz froid (%)")
+    g.plot(facteurs, [10 * x for x in pci], marker="s", color="#c9a26b",
+           label="PCI du gaz sec (MJ/Nm³) × 10")
+    g.legend(frameon=False, fontsize=8)
+    couleurs = {"H2": "#2a6f97", "CO": "#c9a26b", "CO2": "#7a7a7a", "N2": "#b03a2e"}
+    for e, valeurs in comp.items():
+        d.plot(facteurs, valeurs, marker="o", color=couleurs[e], label=e)
+    d.set_ylabel("Gaz sec (% vol)")
+    d.legend(frameon=False, fontsize=8)
+    for ax in (g, d):
+        ax.axvline(0.33, color="#888888", linestyle="--", linewidth=1)
+        ax.set_xlabel("Facteur d'air λ")
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "002_gazeifieur_facteur_air.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -771,6 +808,7 @@ def main() -> None:
     generate_electrolyzer_plot()
     generate_fuel_cell_plot()
     generate_reformer_plot()
+    generate_gasifier_plot()
     print("generated real model plots")
 
 

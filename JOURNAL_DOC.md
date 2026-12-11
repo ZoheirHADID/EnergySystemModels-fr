@@ -3743,3 +3743,10 @@ expliqués dans la page.
 - **Fait.** `generate_reformer_plot` (appelée dans `main()`) : méthode de la variante (conversion à l'équilibre par `GibbsReactor`, puis `Reformer` en shift exact), 3 mol de vapeur, 600 à 1 000 °C, 1 et 20 bar. Figure `002_reformeur_equilibre.svg` sous la variante : à 1 bar > 97 % reformé dès 700 °C, à 20 bar 92 % à 900 °C ; H2 par CH4 maximal à 3,36 (750 °C, 1 bar). Points 800 °C/20 bar identiques à la variante (74 %, 2,54).
 - **Banc.** `hydrogene_piles` cran 5 (inchangé), 302 pages. **Build.** 0 warning.
 - **Suivant.** `Gasifier`, dernière classe sans figure de la page.
+
+## 2026-12-11 (225) — Figure `Gasifier` : `hydrogene_piles` illustrée classe par classe
+
+- **Unité.** `Gasifier.Object`, dernière classe sans figure de `hydrogene_piles`.
+- **Fait.** `generate_gasifier_plot` (appelée dans `main()`) : cellulose à 50 % d'humidité, 900 °C, λ de 0,2 à 0,5 ; efficacité gaz froid (89 → 54 %), PCI du gaz sec (7,2 → 3,3 MJ/Nm³) et composition sèche lus sur l'objet. Figure `002_gazeifieur_facteur_air.svg` en fin de section. Légende : température imposée, aucun bilan thermique dans le modèle (vérifié dans `Gasifier.py`) → les λ bas ne sont pas garantis autothermes.
+- **Banc.** `hydrogene_piles` cran 5 (inchangé), 302 pages. **Build.** 0 warning. **F6.** Les quatre classes de la page complètes.
+- **Suivant.** Autres 🟡 « illustration » de F6 : `resolution_circuit` (`network.*`), puis `reseau_thermique`.
