@@ -3779,3 +3779,10 @@ expliqués dans la page.
 - **Fait.** `generate_radiation_exchange_plot` (appelée dans `main()`) : plaques de Cengel ex. 13-7 (800/500 K), ε chaude 0,05 → 1, ε froide 0,7 puis 0,2 ; flux net lu sur l'objet (point 0,2 / 0,7 = 3 626 W/m², identique à la page). Figure `001_rayonnement_emissivite.svg` : avec ε froide 0,2 le flux plafonne à 3,9 kW/m² — la surface la moins émissive limite l'échange.
 - **Mesuré.** F6 : ✅ 249 → 250. **Banc.** `reseau_thermique` cran 5, 302 pages. **Build.** 0 warning.
 - **Suivant.** `ThermalElement` (section « un élément à sa propre loi »), puis classes restantes de la page.
+
+## 2026-12-11 (230) — Figure `ThermalElement` (`reseau_thermique`)
+
+- **Unité.** `ThermalNetwork.ThermalElement` (variante « un élément à sa propre loi »).
+- **Fait.** `generate_thermal_element_plot` (appelée dans `main()`) : contact Q = 2 ΔT^1,25 + film 10 W/K, source de 30 à 150 °C ; flux et résistance sécante (`R_K_W`) lus sur le réseau résolu (80 °C → 200,7 W, 0,1989 K/W, identiques à la page ; 30 °C → 0,302 ; 150 °C → 0,167 K/W). Figure `001_element_non_lineaire.svg`.
+- **Mesuré.** F6 : ✅ 250 → 251. **Banc.** `reseau_thermique` cran 5, 302 pages. **Build.** 0 warning.
+- **Suivant.** Classes restantes de `reseau_thermique` (`HeatPort`, `FixedHeatFlow`, `SurfaceResistance`, `ThermalNetworkError`), puis éjecteur / distributeurs.

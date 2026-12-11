@@ -251,6 +251,16 @@ Contrôle à la main : film 10 W/K × (40,07 − 20) = 200,7 W ; contact
 2 × 39,93^1,25 = 200,7 W. ``R_K_W`` rend, pour un élément non linéaire, la
 résistance sécante au point résolu.
 
+.. figure:: ../images/001_element_non_lineaire.svg
+   :alt: Flux et résistance sécante d'un contact non linéaire selon la température de la source
+   :align: center
+   :width: 652px
+
+   Même montage, source chaude de 30 à 150 °C. Tirets : 80 °C, l'exemple. La résistance
+   sécante du contact baisse de 0,302 K/W (30 °C, 24,9 W) à 0,167 K/W (150 °C, 487,7 W) :
+   une loi en écart à la puissance 1,25 conduit mieux quand l'écart grandit. Une résistance
+   fixe relevée à un seul point ne vaut que pour ce point.
+
 Pièges
 ------
 

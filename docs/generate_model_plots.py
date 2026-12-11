@@ -916,6 +916,52 @@ def generate_radiation_exchange_plot() -> None:
     plt.close("all")
 
 
+def generate_thermal_element_plot() -> None:
+    """Page 001-heat_transfer/reseau_thermique, variante ``ThermalElement`` :
+    contact Q = 2 (Ta - Tb)^1,25 en serie avec un film de 10 W/K vers 20 degC,
+    source chaude de 30 a 150 degC ; flux et resistance secante lus sur le
+    reseau resolu."""
+    from HeatTransfer.ThermalNetwork import (
+        FixedTemperature, Convection, Heat_connect, ThermalElement, ThermalNetwork)
+
+    class ContactNonLineaire(ThermalElement):
+        def __init__(self, C):
+            super().__init__()
+            self.C = C
+
+        def heat_flow(self, Ta, Tb):
+            dT = Ta - Tb
+            s = 1.0 if dT >= 0 else -1.0
+            dQ = 1.25 * self.C * abs(dT) ** 0.25
+            return s * self.C * abs(dT) ** 1.25, dQ, -dQ
+
+    t_chaud = [30, 40, 50, 60, 80, 100, 120, 150]
+    flux, r_sec = [], []
+    for T in t_chaud:
+        chaud, froid = FixedTemperature(T), FixedTemperature(20)
+        contact, film = ContactNonLineaire(C=2.0), Convection(10, 1.0)
+        Heat_connect(chaud.port, contact.port_a)
+        Heat_connect(contact.port_b, film.port_a)
+        Heat_connect(film.port_b, froid.port)
+        ThermalNetwork(chaud).solve()
+        flux.append(contact.Q_W)
+        r_sec.append(contact.R_K_W)
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    g.plot(t_chaud, flux, marker="o", color="#2a6f97")
+    g.set_ylabel("Flux (W)")
+    d.plot(t_chaud, r_sec, marker="o", color="#c9a26b")
+    d.set_ylabel("Résistance sécante du contact (K/W)")
+    for ax in (g, d):
+        ax.axvline(80, color="#888888", linestyle="--", linewidth=1)
+        ax.set_xlabel("Température de la source chaude (°C)")
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "001_element_non_lineaire.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -937,6 +983,7 @@ def main() -> None:
     generate_nodal_split_plot()
     generate_insulated_pipe_plot()
     generate_radiation_exchange_plot()
+    generate_thermal_element_plot()
     print("generated real model plots")
 
 
