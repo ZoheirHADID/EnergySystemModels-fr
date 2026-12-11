@@ -142,6 +142,19 @@ Sortie réelle :
 L'air aspiré est exactement à l'état mort (20 °C, 1 atm) : son exergie est
 nulle.
 
+.. figure:: ../images/002_exergie_etat_mort.svg
+   :alt: Rendement exergétique et irréversibilité du compresseur, de sa variante refroidie et de
+         l'installation selon la température de l'état mort, de -10 à 35 °C
+   :align: center
+   :width: 652px
+
+   Mêmes machines (air aspiré à 20 °C), seul ``Environment(T0=...)`` varie de -10 à 35 °C. À
+   20 °C (pointillé), on retrouve les valeurs de la page : ψ = 0,870 et I = 41,1 kW pour ce
+   compresseur, 0,567 et 136,6 kW pour la variante refroidie, 0,793 et 24,3 kW (vanne) pour
+   l'installation, plus bas. Le compresseur adiabatique bouge peu (ψ de 0,883 à 0,863) ; le
+   compresseur refroidi passe de 0,529 à 0,587, car la chaleur rejetée à l'ambiance porte moins
+   d'exergie quand :math:`T_0` monte : fixer :math:`T_0` avant de comparer deux bilans.
+
 Paramètres à personnaliser
 --------------------------
 

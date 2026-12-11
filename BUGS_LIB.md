@@ -1935,3 +1935,11 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Attendu.** Contrôle de `w_out` contre la saturation à la température de sortie avant `HAPropsSI('R')`, exception nommée (débit d'air minimal à fournir), sorties non écrites.
 - **Traitement dans le guide.** Piège exécuté et figure dans `002-thermodynamic_cycles/dessalement_evaporation`.
 - **Statut.** ouvert.
+
+## `Hydraulic.network` — deux exemples de docstring qui ne s'exécutent pas (2026-12-11)
+
+- **Constat.** (1) `AshraeFittingElement('EdgedBend', d=0.315, code='CD3-1', count=2)`, exemple de la docstring, lève `ValueError: parametre inconnu pour EdgedBend : 'code'` ; les paramètres acceptés sont `model='ashrae', ashrae_code='CD3-1'`. (2) `AshraeTeeElement('branch', 'ED5-1', d_common=0.30, d_branch=0.20, common='C', branch='B')` se construit mais lève au premier `dp()` : « ED5-1 est tabulé en As_over_Ac : renseigner `area_ratio_straight` ».
+- **Risque.** L'ingénieur qui copie l'exemple de l'aide en ligne tombe sur une erreur dès le premier essai.
+- **Attendu.** Exemples de docstring corrigés (`model='ashrae', ashrae_code=…` ; `area_ratio_straight=…` pour ED5-1), idéalement exécutés par un doctest.
+- **Traitement dans le guide.** Figure `004_elements_reseau_perte_debit.svg` de `004-hydraulic/resolution_circuit` construite avec les paramètres corrects (`area_ratio_straight=1.0`).
+- **Statut.** ouvert.

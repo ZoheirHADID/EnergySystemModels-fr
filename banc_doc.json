@@ -468,9 +468,10 @@
   "docs/source/002-thermodynamic_cycles/exergie.rst": {
    "blocs": 5,
    "empreinte": "801b274d11ce1ec6",
-   "mesure": "2026-12-11T21:38",
+   "mesure": "2026-12-11T22:54",
    "figures": [
     "../images/schema_exergie.svg",
+    "../images/002_exergie_etat_mort.svg",
     "../images/002_exergie_grassmann.svg"
    ],
    "blocage": null,
@@ -1292,10 +1293,11 @@
   "docs/source/004-hydraulic/perte_pression_lineaire.rst": {
    "blocs": 15,
    "empreinte": "5f9f47f04a4936ac",
-   "mesure": "2026-12-11T21:50",
+   "mesure": "2026-12-11T22:54",
    "figures": [
     "../images/schema_conduite_droite.svg",
     "../images/004_straightpipe_courbe_reseau.svg",
+    "../images/004_regime_eau_detect_regime.svg",
     "../images/param_straightpipe.svg",
     "../images/004_ligne_vapeur_isolant.svg"
    ],
@@ -1372,9 +1374,10 @@
   "docs/source/004-hydraulic/resolution_circuit.rst": {
    "blocs": 5,
    "empreinte": "3192717fe58c69ba",
-   "mesure": "2026-12-11T18:54",
+   "mesure": "2026-12-11T22:54",
    "figures": [
     "../images/schema_circuit_serie.svg",
+    "../images/004_elements_reseau_perte_debit.svg",
     "../images/schema_solveur_nodal.svg",
     "../images/004_solveur_nodal_equilibrage.svg"
    ],

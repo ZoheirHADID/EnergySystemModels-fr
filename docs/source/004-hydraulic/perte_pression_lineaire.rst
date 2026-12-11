@@ -340,6 +340,19 @@ Sortie réelle :
 La vapeur saturée sèche (titre 1) compte comme gaz, le liquide saturé (titre 0)
 comme liquide. Un état incomplet n'est pas refusé : il rend ``undetermined``.
 
+.. figure:: ../images/004_regime_eau_detect_regime.svg
+   :alt: Titre et régime rendus par detect_regime pour l'eau, à 10 bar selon l'enthalpie, et carte du régime dans le plan enthalpie-pression de 1 à 50 bar
+   :align: center
+   :width: 652px
+
+   Eau pure, ``detect_regime`` appelé point par point. À gauche, à 10 bar : ``liquid``
+   jusqu'à h' = 762,5 kJ/kg, ``two_phase`` avec le titre rendu jusqu'à h'' = 2 777,1 kJ/kg,
+   ``gas`` au-delà (``quality`` vaut ``None`` hors du dôme ; tracé à 0 et 1). Le point
+   cerclé (h = 2 575,6 kJ/kg) redonne ``two_phase titre=0.9`` de l'exemple. À droite,
+   le régime dans le plan (h, P) avec les trois états d'eau de l'exemple : le dôme
+   se resserre quand la pression monte, une même enthalpie peut donc changer de régime
+   avec la pression.
+
 Conduite qui monte ou qui descend
 ---------------------------------
 

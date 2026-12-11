@@ -2413,6 +2413,291 @@ def generate_retards_mesure_plot() -> None:
     plt.close("all")
 
 
+def generate_fluid_regime_plot() -> None:
+    """Page 004-hydraulic/perte_pression_lineaire, section « Quel régime le calcul
+    retient : detect_regime » (classe ``FluidRegime``) : eau pure, enthalpie de
+    0 à 3 500 kJ/kg. À gauche, titre et régime rendus par ``detect_regime`` à
+    10 bar (le cas « vapeur humide à 10 bar, titre 0,9 » de la page) ; à droite,
+    carte du régime dans le plan (h, P) de 1 à 50 bar, avec les trois états
+    d'eau de l'exemple. Régime et titre lus sur l'objet ``FluidRegime``."""
+    import numpy as np
+    from CoolProp.CoolProp import PropsSI
+    from ThermodynamicCycles.Hydraulic.fluid_regime import detect_regime
+
+    code = {"liquid": 0, "two_phase": 1, "gas": 2, "undetermined": 3}
+    couleurs = ["#2a6f97", "#c9a26b", "#b03a2e", "#888888"]
+
+    # Gauche : balayage en enthalpie à 10 bar
+    P10 = 10e5
+    h_g = np.linspace(100e3, 3500e3, 341)
+    reg_g, x_g = [], []
+    for h in h_g:
+        r = detect_regime("Water", P10, h)
+        reg_g.append(r.regime)
+        x_g.append(r.quality)
+    h09 = PropsSI("H", "P", P10, "Q", 0.9, "Water")
+    r09 = detect_regime("Water", P10, h09)
+    print("10 bar, titre 0,9 : h = %.1f kJ/kg -> %s, titre = %r"
+          % (h09 / 1e3, r09.regime, r09.quality))
+    hl = PropsSI("H", "P", P10, "Q", 0, "Water")
+    hv = PropsSI("H", "P", P10, "Q", 1, "Water")
+    print("10 bar : h' = %.1f kJ/kg, h'' = %.1f kJ/kg" % (hl / 1e3, hv / 1e3))
+    print("régimes rencontrés à 10 bar :", sorted(set(reg_g)))
+
+    # Droite : carte (h, P)
+    h_d = np.linspace(100e3, 3500e3, 171)
+    P_d = np.geomspace(1e5, 50e5, 80)
+    carte = np.empty((len(P_d), len(h_d)))
+    for i, P in enumerate(P_d):
+        for j, h in enumerate(h_d):
+            carte[i, j] = code[detect_regime("Water", P, h).regime]
+    print("codes rencontrés sur la carte :", sorted(set(carte.ravel().tolist())))
+
+    points = [
+        ("eau 3 bar, 60 °C", 3e5, PropsSI("H", "P", 3e5, "T", 333.15, "Water")),
+        ("vapeur 42 bar, 454 °C", 42e5, PropsSI("H", "P", 42e5, "T", 727.6, "Water")),
+        ("10 bar, titre 0,9", P10, h09),
+    ]
+    for nom, P, h in points:
+        r = detect_regime("Water", P, h)
+        print("%-24s h = %7.1f kJ/kg  %s  titre=%r" % (nom, h / 1e3, r.regime, r.quality))
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    hk = h_g / 1e3
+    titre = [1.0 if rg == "gas" else (0.0 if rg == "liquid" else x)
+             for rg, x in zip(reg_g, x_g)]
+    g.plot(hk, titre, color="#888888", linewidth=1)
+    for nom_reg, lib in (("liquid", "liquid (titre pris à 0)"),
+                         ("two_phase", "two_phase (titre rendu)"),
+                         ("gas", "gas (titre pris à 1)")):
+        sel = [k for k, rg in enumerate(reg_g) if rg == nom_reg]
+        g.scatter(hk[sel], [titre[k] for k in sel], s=6, color=couleurs[code[nom_reg]],
+                  label=lib, zorder=3)
+    g.plot([h09 / 1e3], [0.9], marker="o", markersize=8, markerfacecolor="none",
+           markeredgecolor="black", linestyle="none")
+    g.annotate("titre 0,9 (exemple)", (h09 / 1e3, 0.9), xytext=(1500, 0.95),
+               fontsize=8, arrowprops=dict(arrowstyle="-", color="#888888"))
+    g.set_xlabel("Enthalpie massique h (kJ/kg)")
+    g.set_ylabel("Titre de vapeur à 10 bar (-)")
+    g.set_ylim(-0.05, 1.1)
+    g.legend(frameon=False, fontsize=8, loc="lower right")
+
+    from matplotlib.colors import ListedColormap
+    d.pcolormesh(h_d / 1e3, P_d / 1e5, carte, cmap=ListedColormap(couleurs),
+                 vmin=-0.5, vmax=3.5, shading="nearest", alpha=0.35)
+    for nom, P, h in points:
+        d.plot(h / 1e3, P / 1e5, marker="o", color="black", markersize=5)
+        d.annotate(nom, (h / 1e3, P / 1e5), xytext=(5, 4), textcoords="offset points",
+                   fontsize=8)
+    d.set_yscale("log")
+    d.text(300, 1.4, "liquid", color="#2a6f97", fontsize=9)
+    d.text(1700, 1.4, "two_phase", color="#c9a26b", fontsize=9)
+    d.text(3100, 1.4, "gas", color="#b03a2e", fontsize=9)
+    d.set_xlabel("Enthalpie massique h (kJ/kg)")
+    d.set_ylabel("Pression P (bar)")
+    for ax in (g, d):
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "004_regime_eau_detect_regime.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
+def generate_exergy_environment_plot() -> None:
+    """Page 002-thermodynamic_cycles/exergie, section « Exemple : un compresseur
+    d'air » (classe ``Environment``) : le compresseur de la page (1 kg/s d'air
+    aspire a 20 degC, 1 -> 8 bar, eta_is 0,75), sa variante refroidie a 80 degC
+    et l'installation compresseur + vanne 8 -> 6 bar, recalcules avec un etat
+    mort ``Environment(T0)`` de 263,15 a 308,15 K (P0 = 1 atm). Les machines ne
+    changent pas : seul T0 bouge. psi et I lus sur ``ControlRegion`` et
+    ``PlantExergyAnalysis``."""
+    from ThermodynamicCycles.Source import Source
+    from ThermodynamicCycles.Compressor import Compressor
+    from ThermodynamicCycles.Connect import Fluid_connect
+    from ThermodynamicCycles.FluidPort.FluidPort import FluidPort
+    from ThermodynamicCycles.Exergy import Environment
+    from ThermodynamicCycles.Exergy.ExergyBalance import ControlRegion, PlantExergyAnalysis
+
+    SOURCE = Source.Object()
+    SOURCE.fluid, SOURCE.Pi_bar, SOURCE.Ti_degC, SOURCE.F = "air", 1.01325, 20, 1.0
+    SOURCE.calculate()
+
+    COMP = Compressor.Object()
+    Fluid_connect(COMP.Inlet, SOURCE.Outlet)
+    COMP.HP_bar, COMP.eta_is = 8, 0.75
+    COMP.calculate()
+
+    COMP_R = Compressor.Object()
+    Fluid_connect(COMP_R.Inlet, SOURCE.Outlet)
+    COMP_R.HP_bar, COMP_R.eta_is, COMP_R.Tdischarge_target = 8, 0.75, 80
+    COMP_R.calculate()
+
+    aval = FluidPort()
+    aval.fluid, aval.P, aval.h, aval.F = "air", 6e5, COMP.Outlet.h, COMP.Outlet.F
+
+    t0_degC = [-10, -5, 0, 5, 10, 15, 20, 25, 30, 35]
+    psi_c, psi_r, psi_u, i_c, i_r, i_v = [], [], [], [], [], []
+    for t in t0_degC:
+        env = Environment(T0=t + 273.15)
+        bilan = ControlRegion("compresseur", env)
+        bilan.add_inlet(COMP.Inlet, "in")
+        bilan.add_outlet(COMP.Outlet, "out")
+        bilan.add_work_input(COMP.Q_comp, "arbre")
+        bilan.set_product(["in", "out"])
+        bilan.calculate()
+
+        bilan_r = ControlRegion("compresseur refroidi", env)
+        bilan_r.add_inlet(COMP_R.Inlet, "in")
+        bilan_r.add_outlet(COMP_R.Outlet, "out")
+        bilan_r.add_work_input(COMP_R.Q_comp, "arbre")
+        bilan_r.add_heat(-COMP_R.Q_losses, None, "refroidissement")
+        bilan_r.set_product(["in", "out"])
+        bilan_r.calculate()
+
+        vanne = ControlRegion("vanne", env)
+        vanne.add_inlet(COMP.Outlet, "in")
+        vanne.add_outlet(aval, "out")
+        vanne.calculate()
+
+        usine = PlantExergyAnalysis("air comprimé", env)
+        usine.add_region(bilan).add_region(vanne)
+        usine.set_plant_fuel(COMP.Q_comp)
+        usine.calculate()
+
+        psi_c.append(bilan.psi)
+        psi_r.append(bilan_r.psi)
+        psi_u.append(usine.psi)
+        i_c.append(bilan.I / 1000)
+        i_r.append(bilan_r.I / 1000)
+        i_v.append(vanne.I / 1000)
+        print(f"T0 = {t:4d} degC  psi comp {bilan.psi:.3f}  psi refroidi {bilan_r.psi:.3f}  "
+              f"psi usine {usine.psi:.3f}  I comp {bilan.I/1e3:6.1f}  I refr {bilan_r.I/1e3:6.1f}  "
+              f"I vanne {vanne.I/1e3:5.1f} kW")
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    g.plot(t0_degC, psi_c, marker="o", color="#2a6f97", label="compresseur")
+    g.plot(t0_degC, psi_u, marker="s", color="#c9a26b", label="installation (compresseur + vanne)")
+    g.plot(t0_degC, psi_r, marker="^", color="#b03a2e", label="compresseur refroidi à 80 °C")
+    g.set_ylabel("Rendement exergétique ψ (–)")
+    g.set_ylim(0, 1)
+    g.legend(frameon=False, fontsize=8, loc="lower left")
+    d.plot(t0_degC, i_r, marker="^", color="#b03a2e", label="compresseur refroidi à 80 °C")
+    d.plot(t0_degC, i_c, marker="o", color="#2a6f97", label="compresseur")
+    d.plot(t0_degC, i_v, marker="s", color="#c9a26b", label="vanne 8 → 6 bar")
+    d.set_ylabel("Irréversibilité I (kW)")
+    d.set_ylim(bottom=0)
+    d.legend(frameon=False, fontsize=8, loc="upper left")
+    for ax in (g, d):
+        ax.axvline(20, color="#888888", linestyle="--", linewidth=1)
+        ax.set_xlabel("Température de l'état mort T0 (°C)")
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "002_exergie_etat_mort.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
+def generate_network_elements_plot() -> None:
+    """Page 004-hydraulic/resolution_circuit, section « Réseau maillé ou bouclé :
+    le solveur nodal » (liste des classes du module ``network``) : perte de charge
+    ``dp(m, ctx)`` de chaque élément en fonction du débit, propriétés prises sur
+    ``HydraulicNetwork``.
+    Gauche : eau à 20 °C (``HydraulicNetwork(fluid="water", T_K=293.15)``), tout sur
+    DN 50 (d = 0,05 m) ; le ``KvElement`` de Kv 1,5/√0,08 = 5,30 est le départ
+    proche de l'exemple de la page (8 kPa à 1,5 m³/h). Les tés lisent leur débit
+    combiné sur une branche ``C`` qui porte deux fois le débit tracé (q = 0,5).
+    Droite : air (``HydraulicNetwork(rho=1.2, mu=1.8e-5)``, propriétés indiquées
+    par la docstring de ``DuctElement``), gaine Ø 315 mm."""
+    from ThermodynamicCycles.Hydraulic.network import (
+        HydraulicNetwork, FlowContext, KvElement, CurvedBendElement,
+        EdgedBendElement, CoilElement, AreaChangeElement, TeeElement,
+        ModelLossElement, ControlValveElement, ThreeWayValveElement,
+        DuctElement, AshraeFittingElement, AshraeTeeElement)
+    from ThermodynamicCycles.Hydraulic import GateValve
+    from ThermodynamicCycles.Valve3Way import Valve3Way
+
+    # ---- eau, DN 50 ------------------------------------------------------
+    net = HydraulicNetwork(fluid="water", T_K=293.15)
+    rho, mu = net.rho, net.mu
+    d = 0.05
+    vanne = GateValve.Object()
+    vanne.d_hyd = d
+    v3v = Valve3Way.Object()
+    v3v.Kvs, v3v.alpha = 10.0, 0.5
+    eau = [
+        ("KvElement, Kv 5,30 (exemple)", KvElement(1.5 / 0.08 ** 0.5)),
+        ("ControlValveElement, Kvs 10, 70 %", ControlValveElement(10.0, opening=0.7)),
+        ("ThreeWayValveElement, Kvs 10, α 0,5", ThreeWayValveElement(v3v, "direct")),
+        ("ModelLossElement (GateValve)", ModelLossElement(vanne)),
+        ("TeeElement, dérivation (q 0,5)",
+         TeeElement("diverging_side", d, common="C", side="S")),
+        ("AreaChangeElement, 100 → 50 mm", AreaChangeElement(0.10, d)),
+        ("EdgedBendElement, 90°", EdgedBendElement(d)),
+        ("CurvedBendElement, R/D 1,5", CurvedBendElement(d)),
+        ("CoilElement, 1 spire R/D 5", CoilElement(d)),
+    ]
+    q_eau = [0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0, 8.0, 10.0, 12.0]   # m3/h
+    dp_eau = {nom: [] for nom, _ in eau}
+    for q in q_eau:
+        m = q * rho / 3600.0
+        ctx = FlowContext(rho, mu, {"C": 2.0 * m, "S": m})
+        for nom, el in eau:
+            dp_eau[nom].append(el.dp(m, ctx) / 1000.0)
+
+    # ---- air, gaine 315 mm ----------------------------------------------------
+    air = HydraulicNetwork(rho=1.2, mu=1.8e-5)
+    da = 0.315
+    elts_air = [
+        ("DuctElement, 10 m", DuctElement(10.0, d=da)),
+        ("AshraeFittingElement, coude CD3-1",
+         AshraeFittingElement("EdgedBend", d=da, model="ashrae", ashrae_code="CD3-1")),
+        ("AshraeTeeElement ED5-1, dérivation 200 mm (q 0,5)",
+         AshraeTeeElement("branch", "ED5-1", d_common=da, d_branch=0.2,
+                          common="C", branch="B", area_ratio_straight=1.0)),
+    ]
+    q_air = [500, 1000, 1500, 2000, 2500, 3000, 3500, 4000]          # m3/h
+    dp_air = {nom: [] for nom, _ in elts_air}
+    for q in q_air:
+        m = q * air.rho / 3600.0
+        ctx = FlowContext(air.rho, air.mu, {"C": 2.0 * m, "B": m})
+        for nom, el in elts_air:
+            dp_air[nom].append(el.dp(m, ctx))
+
+    for nom, v in dp_eau.items():
+        print(f"{nom:42s}", " ".join(f"{x:8.3f}" for x in v))
+    for nom, v in dp_air.items():
+        print(f"{nom:42s}", " ".join(f"{x:8.2f}" for x in v))
+
+    couleurs = ["#2a6f97", "#c9a26b", "#b03a2e", "#888888"]
+    styles = ["-", "--", ":"]
+    marques = ["o", "s", "^", "D", "v", "P", "X", "<", ">"]
+    plt.close("all")
+    fig, (g, dr) = plt.subplots(1, 2, figsize=(10, 3.6))
+    for i, (nom, v) in enumerate(dp_eau.items()):
+        g.plot(q_eau, v, marker=marques[i], markersize=4,
+               color=couleurs[i % 4], linestyle=styles[i // 4 % 3], label=nom)
+    g.plot([1.5], [dp_eau[eau[0][0]][2]], "o", markersize=9, mfc="none", color="#b03a2e")
+    g.set_xscale("log")
+    g.set_yscale("log")
+    g.set_xlabel("Débit d'eau (m³/h)")
+    g.set_ylabel("Perte de charge (kPa)")
+    g.set_title("Eau à 20 °C, DN 50", fontsize=9)
+    g.set_xticks([0.5, 1, 2, 5, 10], ["0,5", "1", "2", "5", "10"])
+    g.legend(frameon=False, fontsize=7, ncol=2, loc="upper center",
+             bbox_to_anchor=(0.5, -0.2))
+    for i, (nom, v) in enumerate(dp_air.items()):
+        dr.plot(q_air, v, marker=marques[i], markersize=4, color=couleurs[i], label=nom)
+    dr.set_xlabel("Débit d'air (m³/h)")
+    dr.set_ylabel("Perte de charge (Pa)")
+    dr.set_title("Air (ρ 1,2 kg/m³), gaine Ø 315 mm", fontsize=9)
+    dr.legend(frameon=False, fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.2))
+    for ax in (g, dr):
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "004_elements_reseau_perte_debit.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -2457,6 +2742,9 @@ def main() -> None:
     generate_heat_exchange_element_plot()
     generate_branch_state_plot()
     generate_retards_mesure_plot()
+    generate_fluid_regime_plot()
+    generate_exergy_environment_plot()
+    generate_network_elements_plot()
     print("generated real model plots")
 
 

@@ -83,6 +83,19 @@ Newton.
 * **Fonctions publiques** : ``kv_density_factor``.
 * **Classes** : ``AreaChangeElement``, ``AshraeFittingElement``, ``AshraeTeeElement``, ``Branch``, ``CheckValveElement``, ``CoilElement``, ``ControlValveElement``, ``CurvedBendElement``, ``DpRegulatorElement``, ``DuctElement``, ``EdgedBendElement``, ``Element``, ``FlowContext``, ``FunctionElement``, ``HazenWilliamsPipeElement``, ``HydraulicNetwork``, ``KvElement``, ``LocalLossElement``, ``ModelLossElement``, ``NetworkResult``, ``Node``, ``PipeElement``, ``PumpElement``, ``SimulationResult``, ``TAValveElement``, ``Tank``, ``TeeElement``, ``ThreeWayValveElement``.
 
+.. figure:: ../images/004_elements_reseau_perte_debit.svg
+   :alt: Perte de charge en fonction du débit pour les éléments du module network, en eau sur DN 50 et en air sur gaine de 315 mm
+   :align: center
+   :width: 652px
+
+   Perte ``dp(m, ctx)`` rendue par chaque élément, hors solveur. Gauche : eau à 20 °C, DN 50
+   (échelles log) ; les tés lisent un débit combiné double du débit tracé (q = 0,5). Le cercle
+   redonne le départ proche de l'exemple ci-dessous : ``KvElement`` de Kv 5,30, 8,000 kPa à
+   1,5 m³/h. À 12 m³/h, les éléments en Kv perdent 512 à 1 175 kPa, les singularités
+   d'Idel'chik de 0,48 kPa (coude courbe) à 6,19 kPa (dérivation de té) : sur un même diamètre,
+   une vanne coûte au moins 80 fois plus qu'un raccord. Droite : air, à 4 000 m³/h, 64,7 Pa pour 10 m de gaine,
+   13,4 Pa pour le coude CD3-1, 272,5 Pa pour la dérivation ED5-1 en 200 mm.
+
 Variante exécutée : deux départs en parallèle, avec le solveur nodal
 --------------------------------------------------------------------
 
