@@ -121,6 +121,22 @@ donne sa température (``T`` en K, ``T_degC`` en °C) ; avant, ``T`` vaut ``None
      - ambiance, sol / source de chaleur
      - ``T_degC`` / ``Q_W`` (positif = entre dans le réseau)
 
+.. figure:: ../images/001_reseau_thermique_ports_flux_impose.svg
+   :alt: À gauche, températures lues aux ports de chaleur le long de la paroi de
+         l'exemple ; à droite, température de la face intérieure en fonction d'un
+         flux imposé sur cette face, pour deux résistances superficielles
+   :align: center
+   :width: 652px
+
+   La paroi de l'exemple, films d'air écrits en ``SurfaceResistance`` (1/23 et
+   1/8 m².K/W sur 10 m²). À gauche, la température lue à chaque ``HeatPort`` :
+   on retrouve 91,50 W et -9,60 / -8,29 / 18,62 / 18,86 °C, comme avec ``Convection``.
+   À droite, un ``FixedHeatFlow`` relié à la face intérieure (radiateur adossé,
+   tache solaire) de 0 à 500 W : à 0 W la face est à 18,86 °C (l'exemple), à
+   500 W à 24,87 °C ; avec R_si = 0,25 m².K/W, 17,80 °C puis 29,38 °C. L'apport
+   repart presque tout vers la pièce : sur 500 W, la déperdition vers l'extérieur
+   ne passe que de 91,50 à 110,57 W (88,14 à 124,87 W avec R_si = 0,25).
+
 Variante : tuyau calorifugé
 ---------------------------
 

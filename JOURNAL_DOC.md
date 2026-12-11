@@ -3838,3 +3838,10 @@ expliqués dans la page.
 - **Fait.** `002_lien_signal_temperature.svg` : valeur reçue selon valeur émise (0 à 60 °C, écart ≤ 3,4e-10 °C, venant de la relecture de `Ti_degC` par `Source.calculate()`), enthalpie de la cible avec `recompute=True` (105,01 kJ/kg à 25 °C) contre `recompute=False` (reste à 42,215 kJ/kg) ; le point à 25 °C redonne les deux valeurs imprimées. `002_courbe_plr_facteur.svg` : facteur EER/EER nominal et puissance compresseur selon la charge, arrêt ≤ 10 %, plat 10–15 % ; 1,0642 à 50 % (EER 5,32 du tableau), 19,1 % à 12 % (38,2 kW de la page) et points ASHRAE de la section Contrôle retrouvés. 2 fonctions ajoutées à `generate_model_plots.py`.
 - **Banc.** 2 pages cran 5. **Build.** 0 warning. **F6.** écriture toujours en attente (mémoire).
 - **Suivant.** F6 à réécrire ; classes restantes sans figure : `reseau_thermique` (HeatPort, FixedHeatFlow, SurfaceResistance), `noyau_calcul` (décision Zoheir).
+
+## 2026-12-11 (238) — Figure `HeatPort` / `SurfaceResistance` / `FixedHeatFlow`
+
+- **Unité.** `reseau_thermique`, section « Paramètres à personnaliser » (les trois classes n'avaient que table et pièges).
+- **Fait.** `001_reseau_thermique_ports_flux_impose.svg` : à gauche, températures lues à chaque `HeatPort` à travers la paroi de l'exemple (films en `SurfaceResistance` 1/23 et 1/8) : 91,50 W et −10,00 / −9,60 / −8,29 / 18,62 / 18,86 / 20,00 °C, identiques à la page ; à droite, `FixedHeatFlow` de 0 à 500 W sur la face intérieure pour R_si 0,125 et 0,25 (face à 24,87 et 29,38 °C sous 500 W ; déperdition 91,50 → 110,57 W et 88,14 → 124,87 W). Fonction ajoutée à `generate_model_plots.py`.
+- **Banc.** page cran 5. **Build.** 0 warning. **F6.** écriture toujours en attente (mémoire basse, 1,6 Go libres).
+- **Suivant.** F6 à réécrire puis commit côté lib ; `noyau_calcul` (décision Zoheir).

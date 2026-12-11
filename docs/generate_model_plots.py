@@ -2849,6 +2849,94 @@ def generate_courbe_plr_plot() -> None:
         print(q, 100 * groupe.calculer(q * 10.0, capacite)["w_comp_kW"] / pw_nom)
 
 
+def generate_reseau_thermique_ports_plot() -> None:
+    """Page 001-heat_transfer/reseau_thermique, section « Paramètres à personnaliser »
+    (HeatPort, SurfaceResistance, FixedHeatFlow) : la paroi de l'exemple (10 m²,
+    -10 / 20 °C) avec ses deux films d'air écrits en ``SurfaceResistance``
+    (1/23 et 1/8 m².K/W). À gauche, les températures lues aux ``HeatPort`` le long
+    de la paroi (redonnent 91,50 W et -9,60 / -8,29 / 18,62 / 18,86 °C). À droite,
+    un ``FixedHeatFlow`` posé sur le port de la face intérieure (apport absorbé
+    par la surface : radiateur adossé, tache solaire), de 0 à 500 W, pour deux
+    résistances superficielles intérieures : température de la face et flux sortant
+    vers l'extérieur, lus sur le réseau résolu."""
+    from HeatTransfer.ThermalNetwork import (FixedTemperature, FixedHeatFlow, SurfaceResistance,
+                                             ConductionLayer, Heat_connect, ThermalNetwork)
+
+    def paroi(R_si, Q_apport=None):
+        ext, interieur = FixedTemperature(-10), FixedTemperature(20)
+        couches = [SurfaceResistance(1 / 23, 10),
+                   ConductionLayer(0.20, 10, material="Parpaings creux"),
+                   ConductionLayer(0.10, 10, material="Laine de verre"),
+                   ConductionLayer(0.013, 10, material="Plâtre"),
+                   SurfaceResistance(R_si, 10)]
+        Heat_connect(ext.port, couches[0].port_a)
+        for a, b in zip(couches, couches[1:]):
+            Heat_connect(a.port_b, b.port_a)
+        Heat_connect(couches[-1].port_b, interieur.port)
+        apport = None
+        if Q_apport is not None:
+            apport = FixedHeatFlow(Q_apport)
+            Heat_connect(apport.port, couches[-1].port_a)   # face intérieure
+        ThermalNetwork(ext).solve()
+        return ext, interieur, couches, apport
+
+    # Gauche : profil aux HeatPort
+    ext, interieur, couches, _ = paroi(1 / 8)
+    ports = [couches[0].port_a] + [c.port_b for c in couches]
+    T_ports = [p.T_degC for p in ports]
+    epaisseurs = [0.0, 0.20, 0.10, 0.013, 0.0]
+    x = [0.0]
+    for e in epaisseurs:
+        x.append(x[-1] + e)
+    # films d'air dessinés sur 2 cm pour être visibles
+    x_aff = [-0.02, 0.0, 0.20, 0.30, 0.313, 0.333]
+    print("Déperdition", interieur.Q_W, "W ; ports", [round(t, 2) for t in T_ports])
+
+    # Droite : FixedHeatFlow sur la face intérieure
+    apports = [0, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500]
+    cas = {}
+    for R_si in (1 / 8, 0.25):
+        ts, qe = [], []
+        for q in apports:
+            e, i, c, ap = paroi(R_si, q)
+            ts.append(ap.T_degC)
+            qe.append(-e.Q_W)   # flux reçu par l'extérieur
+        cas[R_si] = (ts, qe)
+        print("R_si", R_si, "T face", [round(t, 2) for t in ts], "Q ext", [round(v, 2) for v in qe])
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    for x0, x1, nom in ((0.0, 0.20, "parpaings"), (0.20, 0.30, "laine de verre"), (0.30, 0.313, "")):
+        g.axvspan(x0, x1, color="#888888", alpha=0.10 if nom != "laine de verre" else 0.22)
+        if nom:
+            g.text((x0 + x1) / 2, 21.5, nom, ha="center", fontsize=8, color="#555555")
+    g.plot(x_aff, T_ports, marker="o", color="#2a6f97")
+    decalages = [(-6, 8), (4, 8), (2, 8), (-30, -4), (-4, -14), (5, -3)]
+    for xi, t, dxy in zip(x_aff, T_ports, decalages):
+        g.annotate(f"{t:.2f}".replace(".", ","), (xi, t), textcoords="offset points", xytext=dxy,
+                   fontsize=7.5, color="#2a6f97")
+    g.set_ylim(-13, 24)
+    g.set_xlabel("Position dans la paroi (m), films d'air sur 2 cm")
+    g.set_ylabel("Température au HeatPort (°C)")
+    g.set_title(f"Paroi de l'exemple : {interieur.Q_W:.2f} W".replace(".", ","), fontsize=10)
+
+    couleurs = {1 / 8: "#2a6f97", 0.25: "#c9a26b"}
+    for R_si, (ts, qe) in cas.items():
+        d.plot(apports, ts, marker="o", color=couleurs[R_si],
+               label=f"R_si = {R_si:.3f} m².K/W".replace(".", ",", 1) + ("  (h = 8, exemple)" if R_si == 1 / 8 else ""))
+    d.axhline(20, color="#888888", lw=0.8, ls="--")
+    d.text(330, 19.3, "air intérieur 20 °C", fontsize=8, color="#888888")
+    d.annotate(f"{cas[1 / 8][0][0]:.2f} °C (exemple)".replace(".", ","), (0, cas[1 / 8][0][0]),
+               textcoords="offset points", xytext=(8, -14), fontsize=8, color="#2a6f97")
+    d.set_xlabel("Apport imposé FixedHeatFlow sur la face intérieure (W)")
+    d.set_ylabel("Température de la face intérieure (°C)")
+    d.legend(fontsize=8, frameon=False, loc="upper left")
+    for ax in (g, d):
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "001_reseau_thermique_ports_flux_impose.svg", format="svg", bbox_inches="tight")
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -2898,6 +2986,7 @@ def main() -> None:
     generate_network_elements_plot()
     generate_signal_link_plot()
     generate_courbe_plr_plot()
+    generate_reseau_thermique_ports_plot()
     print("generated real model plots")
 
 

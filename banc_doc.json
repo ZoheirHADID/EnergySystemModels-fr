@@ -78,9 +78,10 @@
   "docs/source/001-heat_transfer/reseau_thermique.rst": {
    "blocs": 4,
    "empreinte": "686c52c86958880d",
-   "mesure": "2026-12-11T20:24",
+   "mesure": "2026-12-11T23:14",
    "figures": [
     "../images/schema_reseau_thermique.svg",
+    "../images/001_reseau_thermique_ports_flux_impose.svg",
     "../images/001_tuyau_calorifuge_epaisseur.svg",
     "../images/001_rayonnement_emissivite.svg",
     "../images/001_element_non_lineaire.svg"
