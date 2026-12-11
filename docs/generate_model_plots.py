@@ -791,6 +791,50 @@ def generate_gasifier_plot() -> None:
     plt.close("all")
 
 
+def generate_nodal_split_plot() -> None:
+    """Page 004-hydraulic/resolution_circuit, variante du solveur nodal : deux
+    departs (8 et 25 kPa a 1,5 m3/h) sur un collecteur de 3 m3/h ; debits et
+    pression du collecteur lus sur ``HydraulicNetwork.solve()`` selon le Kv de
+    la vanne d'equilibrage du depart proche (20 a 2)."""
+    from ThermodynamicCycles.Hydraulic.network import HydraulicNetwork, KvElement
+
+    q_total = 3.0 / 3.6
+    kvs = [20, 15, 10, 8, 6, 5, 4.5, 4, 3.64, 3.3, 3, 2.5, 2]
+    proche, eloigne, dp = [], [], []
+    for kv in kvs:
+        net = HydraulicNetwork(fluid="water", T_K=293.15)
+        net.add_node("depart", demand=-q_total)
+        net.add_node("retour", fixed_pressure=3.0e5)
+        net.add_branch("proche", "depart", "retour",
+                       [KvElement(1.5 / 0.08 ** 0.5), KvElement(kv)])
+        net.add_branch("eloigne", "depart", "retour", [KvElement(1.5 / 0.25 ** 0.5)])
+        r = net.solve()
+        proche.append(r.flows["proche"] * 3.6)
+        eloigne.append(r.flows["eloigne"] * 3.6)
+        dp.append(r.branch_dp["eloigne"] / 1000)
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    g.plot(kvs, proche, marker="o", color="#2a6f97", label="départ proche")
+    g.plot(kvs, eloigne, marker="s", color="#c9a26b", label="départ éloigné")
+    g.axhline(1.5, color="#888888", linewidth=1)
+    g.set_ylabel("Débit (m³/h)")
+    g.legend(frameon=False, fontsize=8)
+    d.plot(kvs, dp, marker="o", color="#2a6f97")
+    d.set_ylabel("Pression du collecteur (kPa)")
+    for ax in (g, d):
+        ax.axvline(3.64, color="#888888", linestyle="--", linewidth=1)
+        ax.set_xscale("log")
+        ax.set_xticks([2, 3, 4, 6, 10, 20])
+        ax.set_xticklabels(["2", "3", "4", "6", "10", "20"])
+        ax.invert_xaxis()
+        ax.set_xlabel("Kv de la vanne du départ proche (vanne qui se ferme →)")
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "004_solveur_nodal_equilibrage.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -809,6 +853,7 @@ def main() -> None:
     generate_fuel_cell_plot()
     generate_reformer_plot()
     generate_gasifier_plot()
+    generate_nodal_split_plot()
     print("generated real model plots")
 
 

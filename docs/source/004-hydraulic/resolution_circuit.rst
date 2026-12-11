@@ -139,6 +139,16 @@ Lecture :
 * **À partir de trois départs**, laissez :doc:`equilibrage_reseau` chercher les
   réglages.
 
+.. figure:: ../images/004_solveur_nodal_equilibrage.svg
+   :alt: Débits des deux départs et pression du collecteur selon le Kv de la vanne d'équilibrage
+   :align: center
+   :width: 652px
+
+   Même réseau, vanne du départ proche de Kv 20 à Kv 2. Tirets : Kv 3,64, où les deux départs
+   reçoivent 1,5 m³/h. Une vanne trop ouverte (Kv 10 : 1,83 / 1,17 m³/h) n'équilibre presque rien ;
+   trop fermée (Kv 2 : 1,15 / 1,85 m³/h), elle renverse le déséquilibre et monte la pression du
+   collecteur à 38,1 kPa.
+
 Paramètres à personnaliser (solveur nodal)
 ------------------------------------------
 

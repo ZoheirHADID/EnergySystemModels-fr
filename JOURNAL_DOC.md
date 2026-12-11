@@ -3750,3 +3750,11 @@ expliqués dans la page.
 - **Fait.** `generate_gasifier_plot` (appelée dans `main()`) : cellulose à 50 % d'humidité, 900 °C, λ de 0,2 à 0,5 ; efficacité gaz froid (89 → 54 %), PCI du gaz sec (7,2 → 3,3 MJ/Nm³) et composition sèche lus sur l'objet. Figure `002_gazeifieur_facteur_air.svg` en fin de section. Légende : température imposée, aucun bilan thermique dans le modèle (vérifié dans `Gasifier.py`) → les λ bas ne sont pas garantis autothermes.
 - **Banc.** `hydrogene_piles` cran 5 (inchangé), 302 pages. **Build.** 0 warning. **F6.** Les quatre classes de la page complètes.
 - **Suivant.** Autres 🟡 « illustration » de F6 : `resolution_circuit` (`network.*`), puis `reseau_thermique`.
+
+## 2026-12-11 (226) — Figure du solveur nodal (`resolution_circuit`) ; F6 choisit la page par les figures de la classe
+
+- **Unité.** `network.HydraulicNetwork` / `KvElement`, variante « deux départs en parallèle » de `resolution_circuit`.
+- **Fait.** `generate_nodal_split_plot` (appelée dans `main()`) : même réseau, Kv de la vanne du départ proche de 20 à 2 ; débits des deux départs et pression du collecteur lus sur `solve()` (Kv 3,64 → 1,50 / 1,50 m³/h, 25,1 kPa, identiques à la sortie de la page ; Kv 2 → 1,15 / 1,85 m³/h, 38,1 kPa). Figure `004_solveur_nodal_equilibrage.svg` sous la lecture de la variante.
+- **F6 corrigé.** L'ajout de cette figure faisait **reculer** 4 classes (`CheckValveElement`, `FunctionElement`, `HazenWilliamsPipeElement`, `LocalLossElement`) : `_verdict` départageait les pages par le nombre total de figures, donc choisissait `resolution_circuit` au lieu de la page qui illustre la classe. Le départage se fait maintenant sur les figures qui comptent pour la classe. Résultat : ✅ 239 → 244, aucun recul.
+- **Banc.** `resolution_circuit` cran 5 (inchangé), 302 pages. **Build.** 0 warning.
+- **Suivant.** Classes `network.*` restantes sans figure de section (`Branch`, `Node`, `TeeElement`…) : schéma nœuds/branches de la section « solveur nodal » ; puis `reseau_thermique`.

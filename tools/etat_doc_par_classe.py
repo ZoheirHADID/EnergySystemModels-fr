@@ -174,8 +174,12 @@ def _verdict(classe: str, pages: dict, noeuds: dict) -> tuple[str, str]:
     citantes = [r for r, p in pages.items() if _cite(classe, p["texte"])]
     if not citantes:
         return "❌ Absente", "—"
+    # dernier critère : les figures qui comptent pour cette classe (section), pas
+    # celles de toute la page — sinon une figure ajoutée ailleurs dans une page
+    # peut la faire choisir à la place d'une page qui illustre la classe.
     r = max(citantes, key=lambda r: (pages[r]["principale"], pages[r]["cran"] or 0,
-                                     pages[r]["validation"], len(pages[r]["figures"])))
+                                     pages[r]["validation"],
+                                     len(_figures_de_la_classe(classe, pages[r]))))
     p = pages[r]
     figures = _figures_de_la_classe(classe, p)
     manque = []
