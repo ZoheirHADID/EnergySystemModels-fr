@@ -386,6 +386,15 @@ Le routage transmet ``fluid``, ``P``, ``h`` et ``F`` du port source au port
 destination ; le port non actif n'est pas alimenté. Le résultat est résumé dans
 ``df`` (dont la clé ``route`` donne le chemin actif).
 
+.. figure:: ../images/schema_distributeurs_routage.svg
+   :alt: Cases de position des distributeurs DCV 3/2, 4/2 et 4/3 centre fermé, avec leurs chemins
+   :align: center
+   :width: 652px
+
+   Les chemins actifs pour chaque valeur de ``u``, tels que ``route`` les rend après
+   ``calculate()`` (vérifiés par exécution des trois modèles). Une case par position, à la
+   manière d'un symbole de distributeur.
+
 .. _dcv_3_2:
 
 DCV 3/2 — 3 voies, 2 positions (``DCV_3_2``)

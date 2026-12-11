@@ -3793,3 +3793,10 @@ expliqués dans la page.
 - **Fait.** `generate_ejector_plot` (appelée dans `main()`) : chaîne de l'exemple (R134a, 10 → 3 bar), débit aspiré 0,005 à 0,08 kg/s ; taux de compression en fonction de l'entraînement lus sur les objets (0,02 → 0,48 / 1,059 et 0,04 → 0,96 / 1,027, identiques à la page ; de 1,158 à 1,010). Figure `002_ejecteur_entrainement.svg` ; légende renvoyant aux pièges (pas de choc, pas comparable à un supersonique).
 - **Mesuré.** F6 : ✅ 251 → 255. **Banc.** page cran 5, 302 pages. **Build.** 0 warning.
 - **Suivant.** `detente_distributeurs` (DCV_3_2, DCV_4_2, DCV_4_3_B), puis `exergie`.
+
+## 2026-12-11 (232) — Schéma de routage des distributeurs (`detente_distributeurs`)
+
+- **Unité.** `DCV_3_2`, `DCV_4_2`, `DCV_4_3_B`.
+- **Fait.** Ces modèles recopient un port sans calcul physique : une courbe n'aurait rien montré, d'où un schéma `schema_distributeurs_routage.svg` (une case par position, chemins actifs). Les sept routes ont été relevées par exécution (`df['route']` pour chaque `u`) avant de dessiner. Placé dans l'introduction de la section « Distributeurs directionnels ».
+- **Mesuré.** F6 : ✅ 255 → 258. **Banc.** page cran 5, 302 pages. **Build.** 0 warning.
+- **Suivant.** `exergie` (`Exergy.Environment`, `ExergyBalance.ExergyBalanceError`), puis `perte_pression_lineaire` (`SteamLine`, `FluidRegime`).
