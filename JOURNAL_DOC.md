@@ -3758,3 +3758,10 @@ expliqués dans la page.
 - **F6 corrigé.** L'ajout de cette figure faisait **reculer** 4 classes (`CheckValveElement`, `FunctionElement`, `HazenWilliamsPipeElement`, `LocalLossElement`) : `_verdict` départageait les pages par le nombre total de figures, donc choisissait `resolution_circuit` au lieu de la page qui illustre la classe. Le départage se fait maintenant sur les figures qui comptent pour la classe. Résultat : ✅ 239 → 244, aucun recul.
 - **Banc.** `resolution_circuit` cran 5 (inchangé), 302 pages. **Build.** 0 warning.
 - **Suivant.** Classes `network.*` restantes sans figure de section (`Branch`, `Node`, `TeeElement`…) : schéma nœuds/branches de la section « solveur nodal » ; puis `reseau_thermique`.
+
+## 2026-12-11 (227) — Schéma nœuds/branches du solveur nodal
+
+- **Unité.** `network.Node`, `network.Branch` (`resolution_circuit`, variante deux départs).
+- **Fait.** `schema_solveur_nodal.svg` (dessiné à la main comme les autres `schema_*`) avant le code de la variante : nœud « depart » (`demand` = −3 m³/h), nœud « retour » (`fixed_pressure` 3 bar), deux `Branch` de `KvElement` (Kv 5,30 et 3,00 = 8 et 25 kPa à 1,5 m³/h, calculés). Légende : `add_node` / `add_branch`, au moins un nœud à pression imposée — vérifié par exécution (`ValueError` « aucun noeud a pression imposee »).
+- **Mesuré.** F6 : ✅ 244 → 246 (`Branch`, `Node`). **Banc.** `resolution_circuit` cran 5, 302 pages. **Build.** 0 warning.
+- **Suivant.** `network.*` restants (`TeeElement`, `ThreeWayValveElement`, `Tank`…) : chacun n'a qu'une mention dans la liste des classes ; à illustrer là où un exemple les emploie, sinon passer à `reseau_thermique`.

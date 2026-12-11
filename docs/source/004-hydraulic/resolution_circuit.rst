@@ -92,6 +92,17 @@ est décrit par un ``KvElement`` (perte ``(Q/Kv)²`` bar) ; le collecteur est
 un nœud qui reçoit le débit de la pompe (``demand`` négatif = injection) et le
 retour un nœud à pression imposée.
 
+.. figure:: ../images/schema_solveur_nodal.svg
+   :alt: Deux nœuds reliés par deux branches de KvElement, l'une avec une vanne d'équilibrage
+   :align: center
+   :width: 652px
+
+   Ce que le code ci-dessous construit. ``add_node`` crée un ``Node`` : soit un débit
+   échangé (``demand``, négatif = injection), soit une pression imposée (``fixed_pressure``) ;
+   il en faut au moins un à pression imposée. ``add_branch`` crée une ``Branch`` entre deux
+   nœuds : une liste d'éléments en série (ici des ``KvElement``, Kv 5,30 et 3,00 pour 8 et
+   25 kPa à 1,5 m³/h). Le solveur trouve le débit de chaque branche et la pression du nœud libre.
+
 .. code-block:: python
 
     # variante : répartition entre deux départs, sans puis avec vanne d'équilibrage

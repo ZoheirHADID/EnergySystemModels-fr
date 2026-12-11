@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="330" viewBox="0 0 960 330" role="img" aria-label="Réseau nodal : deux nœuds, deux branches">
+<title>Réseau nodal : deux nœuds, deux branches</title>
+<defs><marker id="fleche_flux" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-end"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2670a8"/></marker></defs>
+<rect width="960" height="330" fill="#ffffff"/>
+<g font-family="sans-serif" font-size="14" fill="#1f2933">
+<!-- branche proche -->
+<path d="M 190 165 L 190 85 L 770 85 L 770 165" stroke="#2670a8" stroke-width="3" fill="none"/>
+<path d="M 400 85 L 440 85" stroke="#2670a8" stroke-width="3" marker-end="url(#fleche_flux)"/>
+<rect x="290" y="65" width="90" height="40" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+<text x="335" y="90" text-anchor="middle">Kv 5,30</text>
+<rect x="520" y="65" width="110" height="40" fill="#ffffff" stroke="#b46a00" stroke-width="2"/>
+<text x="575" y="90" text-anchor="middle">vanne Kv ?</text>
+<text x="480" y="50" text-anchor="middle" font-weight="bold">Branch « proche » : [KvElement, KvElement]</text>
+<!-- branche eloigne -->
+<path d="M 190 165 L 190 245 L 770 245 L 770 165" stroke="#2670a8" stroke-width="3" fill="none"/>
+<path d="M 400 245 L 440 245" stroke="#2670a8" stroke-width="3" marker-end="url(#fleche_flux)"/>
+<rect x="520" y="225" width="90" height="40" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+<text x="565" y="250" text-anchor="middle">Kv 3,00</text>
+<text x="480" y="295" text-anchor="middle" font-weight="bold">Branch « eloigne » : [KvElement]</text>
+<!-- noeuds -->
+<circle cx="190" cy="165" r="16" fill="#2670a8"/>
+<text x="165" y="160" text-anchor="end" font-weight="bold">Node « depart »</text>
+<text x="165" y="180" text-anchor="end">demand = −3 m³/h (injection)</text>
+<circle cx="770" cy="165" r="16" fill="#1f2933"/>
+<text x="795" y="160" font-weight="bold">Node « retour »</text>
+<text x="795" y="180">fixed_pressure = 3 bar</text>
+</g>
+</svg>
