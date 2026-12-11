@@ -3694,3 +3694,10 @@ expliqués dans la page.
 - **Fait.** `generate_mvr_plot()` dans `docs/generate_model_plots.py` : MVR de l'exemple (eau, 1 bar, `eta_is` 0,75) pour un relèvement de 2 à 30 K ; figure `002_mvr_releve.svg` (électricité spécifique, surchauffe au refoulement) et lecture : comparaison au simple effet en énergie primaire ou en euros, désurchauffe non modélisée.
 - **Mesuré.** 4,5 / 12,4 / 22,7 / 34,2 / 45,9 / 57,6 / 69,5 kWh/t à 2 / 5,5 / 10 / 15 / 20 / 25 / 30 K ; surchauffe 6,3 → 98,7 K ; refoulement 1,074 → 2,671 bar. **Banc.** Page au cran 5 (2 figures), 302 pages, aucun recul. **Build.** 0 warning.
 - **Suivant.** Figures osmose inverse, MSF, sécheur (même page) ; puis rendre F6 sensible à la section.
+
+## 2026-12-11 (218) — Figure de l'osmose inverse selon la conversion
+
+- **Unité.** `ThermodynamicCycles.ReverseOsmosis.Object` (section sans figure propre ; G4).
+- **Fait.** `generate_reverse_osmosis_plot()` : montage du bloc « Choisir le taux de conversion » (35 g/L, 1 kg/s, 65 bar, pompe 85 %, turbine supposée 80 %), conversion 10 à 60 % ; figure `002_osmose_conversion.svg` (kWh/m³ sans et avec turbine ; pression osmotique de la saumure contre la pression de pompe) et lecture : limite physique vers 54 % à 65 bar.
+- **Mesuré.** Saumure 59,0 bar à 50 %, 64,0 à 54 %, 65,5 à 55 % ; consommations identiques au tableau publié de la page aux points communs. **Banc.** Page au cran 5 (3 figures), 302 pages, aucun recul. **Build.** 0 warning.
+- **Suivant.** Figures MSF et sécheur ; puis F6 sensible à la section.

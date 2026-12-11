@@ -703,6 +703,21 @@ Sortie réelle :
   taux de conversion.
 * Le modèle ne calcule pas la turbine : le bloc l'ajoute, avec un rendement supposé de 80 %.
 
+.. figure:: ../images/002_osmose_conversion.svg
+   :alt: Consommation spécifique et pression osmotique de la saumure selon le taux de conversion
+   :width: 100%
+   :align: center
+
+   Même montage, conversion de 10 à 60 % par pas de 5 % : à gauche l'électricité par m³ d'eau douce,
+   sans et avec turbine ; à droite la pression osmotique de la saumure face aux 65 bar de la pompe
+   (``docs/generate_model_plots.py``).
+
+Lecture : la saumure atteint 64,0 bar à 54 % et 65,5 bar à 55 % de conversion ; à
+65 bar, la limite physique est donc vers **54 %**, et il faut en garder une marge
+(la pression doit dépasser celle de la saumure pour que la membrane produise encore
+en bout de module). Au-delà de 40 %, la courbe avec turbine est presque plate : on
+gagne peu à pousser la conversion.
+
 Variante : surface de membrane et pressions de sortie
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

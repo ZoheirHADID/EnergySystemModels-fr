@@ -534,6 +534,48 @@ def generate_mvr_plot() -> None:
     plt.close("all")
 
 
+def generate_reverse_osmosis_plot() -> None:
+    """Page 002-thermodynamic_cycles/dessalement_evaporation, section « Choisir
+    le taux de conversion » : meme montage que le bloc de la page (eau de mer
+    35 g/L, 1 kg/s de permeat, 65 bar, pompe 85 %, turbine supposee 80 %), pour
+    une conversion de 10 a 60 % ; consommation lue sur ``ReverseOsmosis``,
+    saumure par bilan de sel et ``osmotic_pressure``."""
+    from ThermodynamicCycles.ReverseOsmosis import ReverseOsmosis
+
+    conversions = [c / 100 for c in range(10, 61, 5)]
+    seule, turbine, pi_saumure = [], [], []
+    for c in conversions:
+        ro = ReverseOsmosis.Object()
+        ro.mdot_permeate, ro.recovery, ro.dP_bar, ro.eta_pump = 1.0, c, 65.0, 0.85
+        ro.calculate()
+        s = (ro.salinity_feed_g_L - c * ro.salinity_permeate_g_L) / (1 - c)
+        pi_saumure.append(ReverseOsmosis.osmotic_pressure(s, ro.T_degC, ro.i_vant_hoff) / 1e5)
+        recup_kW = 0.80 * ro.dP_bar * 1e5 * ro.mdot_brine / ro.rho / 1000
+        seule.append(ro.W_specific_kWh_per_m3)
+        turbine.append((ro.W_comp_kW - recup_kW) / 3.6)
+
+    x = [100 * c for c in conversions]
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    g.plot(x, seule, marker="o", color="#2a6f97", label="sans récupération")
+    g.plot(x, turbine, marker="s", color="#c9a26b", label="turbine sur la saumure (80 %)")
+    g.set_xlabel("Taux de conversion (%)")
+    g.set_ylabel("Électricité (kWh/m³ d'eau douce)")
+    g.set_ylim(bottom=0)
+    g.legend(frameon=False, fontsize=8)
+    d.plot(x, pi_saumure, marker="o", color="#2a6f97", label="pression osmotique de la saumure")
+    d.axhline(65.0, color="#b03a2e", lw=1.4, ls="--", label="pression de la pompe (65 bar)")
+    d.set_xlabel("Taux de conversion (%)")
+    d.set_ylabel("Pression (bar)")
+    d.set_ylim(bottom=0)
+    d.legend(frameon=False, fontsize=8, loc="upper left")
+    for ax in (g, d):
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "002_osmose_conversion.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -545,6 +587,7 @@ def main() -> None:
     generate_balancing_plot()
     generate_multi_effect_evaporator_plot()
     generate_mvr_plot()
+    generate_reverse_osmosis_plot()
     print("generated real model plots")
 
 
