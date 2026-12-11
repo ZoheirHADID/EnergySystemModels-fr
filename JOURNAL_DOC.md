@@ -3722,3 +3722,10 @@ expliqués dans la page.
 - **Fait.** Verdict d'illustration par section (titre souligné de `-`) : comptent les figures de l'introduction, celles des sections qui nomment la classe (nom seul, ou module pour `Object`), et celles des sections qui ne citent aucune autre classe de la page (scène IHM, synthèse). Page sans section : inchangé. Règle écrite dans la docstring.
 - **Mesuré.** Avant : ✅ 290 / 🟡 86 / ❌ 55. Après : ✅ 239 / 🟡 137 / ❌ 55, 52 verdicts passés à « manque : illustration » (surtout `network.*` de `resolution_circuit`, `ThermalNetwork.*` hors exemple principal, éjecteur, distributeurs, exergie). Les cinq classes de `dessalement_evaporation` restent complètes, chacune par sa figure. Cas discutable gardé : la figure de la variante d'`equilibrage_reseau` ne compte pas pour `PumpElement` (la section cite `TAValveOptim`). **Banc.** Inchangé (outil seul), 302 pages. **Build.** Non concerné.
 - **Suivant.** Reprendre les 🟡 « illustration » par page, en commençant par `hydrogene_piles` (4 classes), puis `resolution_circuit`.
+
+## 2026-12-11 (222) — Figure `Electrolyzer` dans `hydrogene_piles`
+
+- **Unité.** `Electrolyzer.Object`, première des quatre classes sans figure de `hydrogene_piles`.
+- **Fait.** `generate_electrolyzer_plot` (`docs/generate_model_plots.py`, appelée dans `main()`) : 1 MW, rendement faradique 0,98, tension de cellule 1,5 à 2,2 V ; énergie spécifique (40,7 → 59,7 kWh/kg) et chaleur fatale (32 → 340 kW) lues sur l'objet. Figure `002_electrolyseur_tension.svg` sous la variante, légende : énergie ∝ V, chaleur = 1 MW × (1 − 1,481 × 0,98 / V), pas de courbe de polarisation dans le modèle.
+- **Banc.** `hydrogene_piles` cran 5 (inchangé), 302 pages. **Build.** 0 warning.
+- **Suivant.** `FuelCell`, `Reformer`, `Gasifier` de la même page.

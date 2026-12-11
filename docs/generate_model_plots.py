@@ -653,6 +653,36 @@ def generate_spray_dryer_plot() -> None:
     plt.close("all")
 
 
+def generate_electrolyzer_plot() -> None:
+    """Page 002-thermodynamic_cycles/hydrogene_piles, section Electrolyzer :
+    1 MW electrique, rendement faradique 0,98, tension de cellule de 1,5 a 2,2 V ;
+    energie specifique et chaleur fatale lues sur l'objet ``Electrolyzer``."""
+    from ThermodynamicCycles.Electrolyzer import Electrolyzer
+
+    tensions = [1.5, 1.6, 1.7, 1.8, 1.85, 1.9, 2.0, 2.1, 2.2]
+    kwh, chaleur = [], []
+    for v in tensions:
+        ez = Electrolyzer.Object()
+        ez.P_el_W, ez.V_cell, ez.eta_faraday = 1.0e6, v, 0.98
+        ez.calculate()
+        kwh.append(ez.spec_energy_kWh_per_kg)
+        chaleur.append(ez.Q_waste / 1000)
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    g.plot(tensions, kwh, marker="o", color="#2a6f97")
+    g.set_ylabel("Énergie spécifique (kWh/kg H2)")
+    d.plot(tensions, chaleur, marker="o", color="#c9a26b")
+    d.set_ylabel("Chaleur fatale (kW pour 1 MW)")
+    for ax in (g, d):
+        ax.axvline(1.85, color="#888888", linestyle="--", linewidth=1)
+        ax.set_xlabel("Tension de cellule (V)")
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "002_electrolyseur_tension.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -667,6 +697,7 @@ def main() -> None:
     generate_reverse_osmosis_plot()
     generate_msf_plot()
     generate_spray_dryer_plot()
+    generate_electrolyzer_plot()
     print("generated real model plots")
 
 

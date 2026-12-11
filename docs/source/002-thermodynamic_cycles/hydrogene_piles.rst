@@ -233,6 +233,16 @@ Lecture : de 1,70 à 2,00 V, chaque 0,15 V de plus par cellule coûte environ
 34 % de la puissance électrique) sort au niveau de température de la pile :
 c'est elle qu'un projet cherche à valoriser (préchauffage, pompe à chaleur).
 
+.. figure:: ../images/002_electrolyseur_tension.svg
+   :alt: Énergie spécifique et chaleur fatale d'un électrolyseur de 1 MW en fonction de la tension de cellule
+   :align: center
+   :width: 652px
+
+   Même calcul, de 1,5 à 2,2 V par cellule (1 MW, rendement faradique 0,98). Tirets : la
+   tension de l'exemple, 1,85 V. L'énergie spécifique est proportionnelle à la tension ; la
+   chaleur vaut 1 MW × (1 − 1,481 × 0,98 / V). Le modèle ne contient pas de courbe de
+   polarisation : c'est l'exploitant (ou le constructeur) qui fournit la tension.
+
 Cas limites refusés (Electrolyzer)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
