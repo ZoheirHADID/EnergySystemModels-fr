@@ -8,7 +8,8 @@ ce dépôt :
 
 * **Documentation dans EnergySystemModels-fr** — verdict mesuré :
   ``✅ Complète`` = cran ≥ 4 au banc, au moins une figure et un encadré
-  ``.. admonition::`` dont le titre parle de validation ; ``🟡 Partielle (manque : …)`` sinon ;
+  ``.. admonition::`` dont le titre parle de validation ; la figure doit être
+  dans une **section** (titre souligné de ``-``) qui cite la classe ; ``🟡 Partielle (manque : …)`` sinon ;
   ``❌ Absente`` quand aucune page du guide ne cite la classe ;
 * **Illustration FR** — figures de la page retenue, par nature (schéma, courbe,
   capture IHM), et « capture IHM manquante » quand la classe a un nœud
@@ -76,8 +77,60 @@ def _pages() -> dict[str, dict]:
             "figures": e.get("figures") or [],
             "validation": re.search(r"^\.\. admonition::[^\n]*valid", texte, re.M | re.I) is not None,
             "principale": not any(rel == s or rel.startswith(s) or rel.endswith("/" + s) for s in SECONDAIRES),
+            "sections": _sections(texte),
         }
     return pages
+
+
+RE_FIGURE = re.compile(r"^\s*\.\. (?:figure|image)::\s*(\S+)", re.M)
+
+
+def _sections(texte: str) -> list[tuple[str, list[str]]]:
+    """Découpe la page en sections de niveau 2 (titre souligné de ``-``) ; rend,
+    pour chacune, son texte et les figures qu'elle contient. L'introduction (avant
+    la première section) forme la première entrée."""
+    lignes = texte.split("\n")
+    titres = [i - 1 for i in range(1, len(lignes))
+              if re.fullmatch(r"-{3,}", lignes[i]) and lignes[i - 1].strip()]
+    debuts = sorted(set([0] + titres))
+    sections = []
+    for k, d in enumerate(debuts):
+        f = debuts[k + 1] if k + 1 < len(debuts) else len(lignes)
+        bloc = "\n".join(lignes[d:f])
+        sections.append((bloc, RE_FIGURE.findall(bloc)))
+    return sections
+
+
+def _figures_de_la_classe(classe: str, page: dict) -> list[str]:
+    """Figures des sections qui citent la classe. Une figure posée dans la section
+    d'un autre modèle de la même page ne compte pas (relevé du 2026-12-11 : une
+    seule figure rendait « complètes » les cinq classes de ``dessalement_evaporation``).
+    Une section qui ne nomme aucune des classes citées par la page (scène IHM,
+    synthèse) vaut pour toutes.
+    Les figures de l'introduction (avant la première section : schéma d'en-tête
+    d'une page consacrée à un modèle) valent pour toute la page."""
+    sections = page["sections"]
+    if len(sections) == 1:
+        return list(page["figures"])
+    intro, autres = sections[0], sections[1:]
+    motif = _motif_section(classe)
+    voisins = [c for c in page.get("classes", ()) if c != classe]
+    figs = list(intro[1])
+    for bloc, fs in autres:
+        if motif.search(bloc):
+            figs += fs
+        elif not any(_cite(v, bloc) for v in voisins):
+            figs += fs      # section qui ne nomme aucun modèle de la page (scène IHM, synthèse)
+    return figs
+
+
+def _motif_section(classe: str) -> re.Pattern:
+    """La page cite déjà la classe : dans une section, son nom seul suffit (le
+    module est importé plus haut) ; pour ``Object``, le nom du module."""
+    nom = classe.rsplit(".", 1)[-1]
+    if nom == "Object" and "." in classe:
+        nom = classe.rsplit(".", 1)[0].rsplit(".", 1)[-1].split("/")[-1]
+    return re.compile(rf"(?<![\w]){re.escape(nom)}\b")
 
 
 def _noeuds() -> dict[str, bool]:
@@ -124,17 +177,18 @@ def _verdict(classe: str, pages: dict, noeuds: dict) -> tuple[str, str]:
     r = max(citantes, key=lambda r: (pages[r]["principale"], pages[r]["cran"] or 0,
                                      pages[r]["validation"], len(pages[r]["figures"])))
     p = pages[r]
+    figures = _figures_de_la_classe(classe, p)
     manque = []
     if (p["cran"] or 0) < 4:
         manque.append("exemple exécuté")
-    if not p["figures"]:
+    if not figures:
         manque.append("illustration")
     if not p["validation"]:
         manque.append("encadré Validation")
     tete = "✅ Complète" if not manque else f"🟡 Partielle (manque : {', '.join(manque)})"
     doc = f"{tete} — `{r}`, cran {p['cran']}"
-    if p["figures"]:
-        n = collections.Counter(_nature(f) for f in p["figures"])
+    if figures:
+        n = collections.Counter(_nature(f) for f in figures)
         illu = "✅ " + ", ".join(f"{v} {k}" for k, v in sorted(n.items()))
     else:
         illu = "❌ aucune figure"
@@ -151,6 +205,10 @@ def main(argv: list[str] | None = None) -> int:
 
     pages, noeuds = _pages(), _noeuds()
     lignes = RAPPORT.read_text(encoding="utf-8").split("\n")
+    toutes = [l.split("|")[1].strip().strip("`") for l in lignes
+              if l.startswith("| `") and len(l.split("|")) >= 8]
+    for p in pages.values():
+        p["classes"] = [c for c in toutes if not c.startswith("old/") and _cite(c, p["texte"])]
     bilan, changes = collections.Counter(), []
     for i, l in enumerate(lignes):
         if not l.startswith("| `"):

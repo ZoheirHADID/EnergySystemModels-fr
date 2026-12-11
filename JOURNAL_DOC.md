@@ -3715,3 +3715,10 @@ expliqués dans la page.
 - **Fait.** `generate_spray_dryer_plot()` : lait de l'exemple, air sec 1,45 à 4 kg/s ; figure `002_sechoir_debit_air.svg` (T et HR de sortie, consommation spécifique, zone de refus) ; piège exécuté (4 / 2,471 / 1,5 / 1,2 kg/s) et lecture du message CoolProp. Défaut dans `BUGS_LIB.md` : erreur CoolProp brute et sorties à moitié écrites sous 1,443 kg/s.
 - **Mesuré.** 115,4 °C / 2,3 % / 2 717 kJ/kg à 4 kg/s ; 89,1 / 8,3 / 2 667 à 2,471 ; 46,6 / 78,4 / 2 585 à 1,5 ; seuil de saturation 1,443 kg/s (42,5 °C, HR 100 %) ; 1,2 kg/s → HR 392 %, refus. **Banc.** Page au cran 5 (5 figures), 302 pages, aucun recul. **Build.** 0 warning.
 - **Suivant.** Les cinq sections de `dessalement_evaporation` ont leur figure. Ensuite : F6 sensible à la section (verdict par section), puis `hydrogene_piles` (4 classes sans figure).
+
+## 2026-12-11 (221) — Outil F6 : la figure doit être dans la section de la classe
+
+- **Unité.** `tools/etat_doc_par_classe.py` (relevé de l'itération 216 : une seule figure rendait « complètes » les cinq classes de `dessalement_evaporation`).
+- **Fait.** Verdict d'illustration par section (titre souligné de `-`) : comptent les figures de l'introduction, celles des sections qui nomment la classe (nom seul, ou module pour `Object`), et celles des sections qui ne citent aucune autre classe de la page (scène IHM, synthèse). Page sans section : inchangé. Règle écrite dans la docstring.
+- **Mesuré.** Avant : ✅ 290 / 🟡 86 / ❌ 55. Après : ✅ 239 / 🟡 137 / ❌ 55, 52 verdicts passés à « manque : illustration » (surtout `network.*` de `resolution_circuit`, `ThermalNetwork.*` hors exemple principal, éjecteur, distributeurs, exergie). Les cinq classes de `dessalement_evaporation` restent complètes, chacune par sa figure. Cas discutable gardé : la figure de la variante d'`equilibrage_reseau` ne compte pas pour `PumpElement` (la section cite `TAValveOptim`). **Banc.** Inchangé (outil seul), 302 pages. **Build.** Non concerné.
+- **Suivant.** Reprendre les 🟡 « illustration » par page, en commençant par `hydrogene_piles` (4 classes), puis `resolution_circuit`.
