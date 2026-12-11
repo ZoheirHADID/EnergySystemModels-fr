@@ -3800,3 +3800,11 @@ expliqués dans la page.
 - **Fait.** Ces modèles recopient un port sans calcul physique : une courbe n'aurait rien montré, d'où un schéma `schema_distributeurs_routage.svg` (une case par position, chemins actifs). Les sept routes ont été relevées par exécution (`df['route']` pour chaque `u`) avant de dessiner. Placé dans l'introduction de la section « Distributeurs directionnels ».
 - **Mesuré.** F6 : ✅ 255 → 258. **Banc.** page cran 5, 302 pages. **Build.** 0 warning.
 - **Suivant.** `exergie` (`Exergy.Environment`, `ExergyBalance.ExergyBalanceError`), puis `perte_pression_lineaire` (`SteamLine`, `FluidRegime`).
+
+## 2026-12-11 (233) — Barre de Grassmann de l'installation d'air comprimé (`exergie`)
+
+- **Unité.** `Exergy.Environment`, `ExergyBalance.ExergyBalanceError`, `PlantExergyAnalysis` (section « Installation »).
+- **Fait.** `generate_exergy_plant_plot` (appelée dans `main()`) rejoue l'installation de la page (compresseur 1 → 8 bar puis laminage à 6 bar, état mort 20 °C) et enregistre la sortie de `usine.plot_grassmann()` **sans retouche** : figure produite par la bibliothèque, pas redessinée. `002_exergie_grassmann.svg` : 79,3 % utiles, 13,0 % compresseur, 7,7 % vanne (identiques à la sortie de la page). Libellés de la lib sans accents, signalé dans la légende.
+- **Banc.** `exergie` cran 5, 302 pages. **Build.** 0 warning.
+- **Cadence.** À la demande de Zoheir (2026-12-11 soir) : délai entre itérations réduit à 60 s pour consommer le budget du jour avant le renouvellement de 01:07 ; l'arrêt à 90 % reste en place.
+- **Suivant.** `perte_pression_lineaire` (`SteamLine`, `FluidRegime`), puis `equilibrage_reseau` (`TAValveOptim.*`).

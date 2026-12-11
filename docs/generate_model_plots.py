@@ -1014,6 +1014,52 @@ def generate_ejector_plot() -> None:
     plt.close("all")
 
 
+def generate_exergy_plant_plot() -> None:
+    """Page 002-thermodynamic_cycles/exergie, section Installation : compresseur
+    d'air (1 -> 8 bar, eta_is 0,75) puis laminage a 6 bar, etat mort 20 degC.
+    Barre de Grassmann tracee par ``PlantExergyAnalysis.plot_grassmann`` (la
+    bibliotheque), pas redessinee."""
+    from ThermodynamicCycles.Source import Source
+    from ThermodynamicCycles.Compressor import Compressor
+    from ThermodynamicCycles.Connect import Fluid_connect
+    from ThermodynamicCycles.Exergy import Environment
+    from ThermodynamicCycles.Exergy.ExergyBalance import ControlRegion, PlantExergyAnalysis
+    from ThermodynamicCycles.FluidPort.FluidPort import FluidPort
+
+    source = Source.Object()
+    source.fluid, source.Pi_bar, source.Ti_degC, source.F = "air", 1.01325, 20, 1.0
+    source.calculate()
+    comp = Compressor.Object()
+    Fluid_connect(comp.Inlet, source.Outlet)
+    comp.HP_bar, comp.eta_is = 8, 0.75
+    comp.calculate()
+
+    env = Environment(T0=293.15)
+    bilan = ControlRegion("compresseur", env)
+    bilan.add_inlet(comp.Inlet, "in")
+    bilan.add_outlet(comp.Outlet, "out")
+    bilan.add_work_input(comp.Q_comp, "arbre")
+    bilan.set_product(["in", "out"])
+    bilan.calculate()
+
+    aval = FluidPort()
+    aval.fluid, aval.P, aval.h, aval.F = "air", 6e5, comp.Outlet.h, comp.Outlet.F
+    vanne = ControlRegion("vanne", env)
+    vanne.add_inlet(comp.Outlet, "in")
+    vanne.add_outlet(aval, "out")
+    vanne.calculate()
+
+    usine = PlantExergyAnalysis("air comprime", env)
+    usine.add_region(bilan).add_region(vanne)
+    usine.set_plant_fuel(comp.Q_comp)
+    usine.calculate()
+
+    plt.close("all")
+    usine.plot_grassmann()
+    plt.savefig(IMAGES / "002_exergie_grassmann.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -1037,6 +1083,7 @@ def main() -> None:
     generate_radiation_exchange_plot()
     generate_thermal_element_plot()
     generate_ejector_plot()
+    generate_exergy_plant_plot()
     print("generated real model plots")
 
 

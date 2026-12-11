@@ -282,7 +282,17 @@ La lecture qui hiérarchise les travaux est la **part du travail détruite**
 qu'à régler une pression, détruit à lui seul 7,7 % de l'électricité du
 compresseur. Produire directement à 6 bar la récupérerait.
 
-``usine.plot_grassmann()`` trace la même décomposition en barre (matplotlib).
+``usine.plot_grassmann()`` trace la même décomposition en barre (matplotlib) :
+
+.. figure:: ../images/002_exergie_grassmann.svg
+   :alt: Barre de Grassmann de l'installation d'air comprimé : part utile, compresseur, vanne
+   :align: center
+   :width: 652px
+
+   Sortie de ``usine.plot_grassmann()`` sur l'installation ci-dessus, sans retouche (libellés de
+   la bibliothèque, sans accents). Largeur de chaque segment = part du travail d'arbre :
+   79,3 % utiles, 13,0 % détruits dans le compresseur, 7,7 % dans la vanne. Ce tracé suppose
+   ``set_plant_fuel`` ; sans lui, la barre montre les parts de la destruction (62,9 / 37,1 %).
 
 Pièges
 ------
