@@ -167,6 +167,18 @@ Sortie réelle :
    1300 kW demandés : 1300 kW rendus, 260.0 kW au compresseur
        PLR = 1.300 > 1 : la demande depasse la capacite, le groupe ne peut la fournir seul (appoint ou seconde machine requis)
 
+.. figure:: ../images/002_courbe_plr_facteur.svg
+   :alt: Facteur EER sur EER nominal de la CourbePLR de l'exemple et puissance relative du compresseur selon le taux de charge
+   :align: center
+   :width: 652px
+
+   La ``CourbePLR`` de l'exemple, taux de charge balayé de 0 à 100 %. À gauche, le facteur interpolé passe par
+   les 9 points saisis, culmine à 1,072 vers 55 % et vaut 1,064 à 50 % (EER 5,32 à 500 kW dans le tableau). Entre 10
+   et 15 % (bande beige), il reste à 0,628, la valeur du premier point ; à 10 % et moins (bande rouge), il vaut 0 :
+   groupe arrêté. À droite, la puissance du compresseur en % de sa valeur nominale : 19,1 % à 12 % de charge,
+   soit les 38,2 kW au compresseur pour 120 kW ci-dessus. Les 14 points de contrôle (croix) sont ceux de la
+   section « Contrôle » plus bas.
+
 .. warning::
 
    **Au-delà de la capacité, le résultat est faux.** Pour 1 300 kW demandés à un groupe de 1 000 kW, le modèle

@@ -3831,3 +3831,10 @@ expliqués dans la page.
 - **Défauts lib.** Deux exemples de docstring de `network` qui ne s'exécutent pas (`AshraeFittingElement`, `AshraeTeeElement`) → BUGS_LIB.
 - **Banc.** les 3 pages cran 5. **Build.** 0 warning. **F6.** écriture de l'état par classe toujours en attente (arrêtée par mémoire basse en 235, non relancée).
 - **Suivant.** F6 à réécrire ; `SignalLink`, `part_load.CourbePLR`.
+
+## 2026-12-11 (237) — Figures `Signals.SignalLink` et `part_load.CourbePLR`
+
+- **Unité.** `capteur_signaux` (section `SignalLink`), `groupe_froid_charge_partielle` (section « Cas limites », `CourbePLR`).
+- **Fait.** `002_lien_signal_temperature.svg` : valeur reçue selon valeur émise (0 à 60 °C, écart ≤ 3,4e-10 °C, venant de la relecture de `Ti_degC` par `Source.calculate()`), enthalpie de la cible avec `recompute=True` (105,01 kJ/kg à 25 °C) contre `recompute=False` (reste à 42,215 kJ/kg) ; le point à 25 °C redonne les deux valeurs imprimées. `002_courbe_plr_facteur.svg` : facteur EER/EER nominal et puissance compresseur selon la charge, arrêt ≤ 10 %, plat 10–15 % ; 1,0642 à 50 % (EER 5,32 du tableau), 19,1 % à 12 % (38,2 kW de la page) et points ASHRAE de la section Contrôle retrouvés. 2 fonctions ajoutées à `generate_model_plots.py`.
+- **Banc.** 2 pages cran 5. **Build.** 0 warning. **F6.** écriture toujours en attente (mémoire).
+- **Suivant.** F6 à réécrire ; classes restantes sans figure : `reseau_thermique` (HeatPort, FixedHeatFlow, SurfaceResistance), `noyau_calcul` (décision Zoheir).

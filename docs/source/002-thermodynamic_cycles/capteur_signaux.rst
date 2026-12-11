@@ -277,6 +277,19 @@ Sortie réelle :
    24.999999999984084
    Ti_degC reçu par CIBLE : 24.99999999995913
 
+.. figure:: ../images/002_lien_signal_temperature.svg
+   :alt: Température reçue par CIBLE selon la température émise par le capteur, et enthalpie de sortie de CIBLE avec et sans recalcul
+   :align: center
+   :width: 652px
+
+   Montage de l'exemple, température de SOURCE de 0 à 60 °C. À gauche, la
+   valeur reçue par ``CIBLE.Ti_degC`` suit la valeur émise à 1e-9 °C près ;
+   à 25 °C on retrouve 24.999999999984084 émis et 24.99999999995913 reçu (le
+   recalcul de la source eau relit ``Ti_degC`` depuis l'enthalpie de sortie).
+   À droite, avec ``recompute=True`` l'enthalpie de sortie de CIBLE suit la
+   consigne (105,0 kJ/kg à 25 °C) ; avec ``recompute=False`` sur une CIBLE déjà
+   calculée à 10 °C, elle reste à 42,2 kJ/kg : seul l'attribut est recopié.
+
 PIDController
 -------------
 

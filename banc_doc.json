@@ -158,8 +158,9 @@
   "docs/source/002-thermodynamic_cycles/capteur_signaux.rst": {
    "blocs": 7,
    "empreinte": "aa5c4a62dc66e953",
-   "mesure": "2026-12-11T22:26",
+   "mesure": "2026-12-11T23:03",
    "figures": [
+    "../images/002_lien_signal_temperature.svg",
     "../images/002_tout_ou_rien_hysteresis.svg"
    ],
    "blocage": null,
@@ -547,9 +548,10 @@
   "docs/source/002-thermodynamic_cycles/groupe_froid_charge_partielle.rst": {
    "blocs": 4,
    "empreinte": "d3f2ce3467e66acb",
-   "mesure": "2026-12-11T22:26",
+   "mesure": "2026-12-11T23:03",
    "figures": [
-    "../images/002_groupe_froid_eer_charge.svg"
+    "../images/002_groupe_froid_eer_charge.svg",
+    "../images/002_courbe_plr_facteur.svg"
    ],
    "blocage": null,
    "motif": "",

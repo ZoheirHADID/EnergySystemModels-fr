@@ -2698,6 +2698,157 @@ def generate_network_elements_plot() -> None:
     plt.close("all")
 
 
+def generate_signal_link_plot() -> None:
+    """Page 002-thermodynamic_cycles/capteur_signaux, section Signals / Classe
+    SignalLink : montage de l'exemple (SOURCE d'air 1,01325 bar, 1 kg/s ->
+    SENSOR en 'Température' -> SignalLink vers Ti_degC de CIBLE, eau 2 bar,
+    1 kg/s, 10 degC), temperature de SOURCE de 0 a 60 degC. A gauche : valeur
+    recue par CIBLE selon la valeur emise par le capteur. A droite : enthalpie
+    du port de sortie de CIBLE, avec propagate(recompute=True) et avec
+    propagate(recompute=False) sur une CIBLE deja calculee a 10 degC."""
+    from ThermodynamicCycles.Source import Source
+    from ThermodynamicCycles.Sensor import Sensor
+    from ThermodynamicCycles.Signals import Signals
+
+    def cible(calculee):
+        c = Source.Object()
+        c.fluid, c.Pi_bar, c.F, c.Ti_degC = "water", 2, 1, 10
+        if calculee:
+            c.calculate()
+        return c
+
+    temperatures = [0, 10, 20, 25, 30, 40, 50, 60]
+    emis, recu, h_avec, h_sans = [], [], [], []
+    for t in temperatures:
+        source = Source.Object()
+        source.Pi_bar, source.Ti_degC, source.fluid, source.F = 1.01325, t, "air", 1
+        source.calculate()
+        capteur = Sensor.Object()
+        capteur.Inlet = source.Outlet
+        capteur.measurement_type = "Température"
+        capteur.calculate()
+
+        c1 = cible(False)
+        Signals.SignalLink(source=capteur, src_attr="temperature_degC",
+                           target=c1, tgt_attr="Ti_degC").propagate(recompute=True)
+        c2 = cible(True)
+        Signals.SignalLink(source=capteur, src_attr="temperature_degC",
+                           target=c2, tgt_attr="Ti_degC").propagate(recompute=False)
+        emis.append(capteur.temperature_degC)
+        recu.append(c1.Ti_degC)
+        h_avec.append(c1.Outlet.h / 1000)
+        h_sans.append(c2.Outlet.h / 1000)
+        if t == 25:
+            print("25 degC : emis", capteur.temperature_degC, "recu", c1.Ti_degC,
+                  "h avec", c1.Outlet.h, "h sans", c2.Outlet.h, "Ti sans", c2.Ti_degC)
+
+    print("emis", emis)
+    print("recu", recu)
+    print("h avec", h_avec)
+    print("h sans", h_sans)
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    g.plot([0, 60], [0, 60], color="#888888", linestyle="--", linewidth=1,
+           label="première bissectrice")
+    g.plot(emis, recu, marker="o", linestyle="none", color="#2a6f97",
+           label="Ti_degC reçu par CIBLE")
+    g.annotate("exemple : 25 °C", (emis[3], recu[3]), xytext=(32, 12),
+               fontsize=8, color="#b03a2e",
+               arrowprops=dict(arrowstyle="->", color="#b03a2e"))
+    g.set_xlabel("Température émise par le capteur (°C)")
+    g.set_ylabel("Ti_degC reçu par CIBLE (°C)")
+    g.legend(frameon=False, fontsize=8, loc="upper left")
+    d.plot(recu, h_avec, marker="o", color="#2a6f97",
+           label="propagate(recompute=True)")
+    d.plot(emis, h_sans, marker="s", color="#c9a26b",
+           label="propagate(recompute=False),\nCIBLE calculée avant à 10 °C")
+    d.set_xlabel("Température transmise (°C)")
+    d.set_ylabel("Enthalpie de sortie de CIBLE (kJ/kg)")
+    d.legend(frameon=False, fontsize=8, loc="upper left")
+    for ax in (g, d):
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "002_lien_signal_temperature.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
+def generate_courbe_plr_plot() -> None:
+    """Page 002-thermodynamic_cycles/groupe_froid_charge_partielle, section Cas limites
+    (``CourbePLR``) : la courbe de l'exemple (groupe a vis, 9 points ASHRAE 2024
+    ch. 43 fig. 13, plr_coupure = 0,10), taux de charge balaye de 0 a 1.
+    A gauche, ``CourbePLR.facteur`` (EER / EER nominal) ; a droite, la puissance
+    du compresseur en % de sa puissance nominale, lue sur
+    ``GroupeFroidChargePartielle.calculer`` (EER nominal 5, 1 000 kW), avec les
+    14 points de controle de la page. Zones : arret (PLR <= 0,10), facteur
+    extrapole a plat (0,10 < PLR < 0,15)."""
+    from ThermodynamicCycles.ChillerPerf.part_load import CourbePLR, GroupeFroidChargePartielle
+
+    releve = [(15, 23.9), (25, 29.7), (35, 36.1), (45, 42.6), (55, 51.3),
+              (65, 60.7), (75, 71.4), (85, 82.3), (100, 100.0)]
+    courbe = CourbePLR([(q / 100, q / w) for q, w in releve], plr_coupure=0.10)
+    groupe = GroupeFroidChargePartielle(eer_nominal=5.0, courbe=courbe,
+                                        puissance_aux_fixe_kW=8.0, puissance_aux_variable_kW=12.0)
+    capacite = 1000.0
+    controle = {18: 25.6, 22: 27.8, 28: 31.7, 32: 34.1, 42: 40.8, 48: 45.4, 52: 48.9, 58: 53.8,
+                62: 57.7, 68: 63.8, 72: 68.1, 78: 74.7, 82: 78.9, 88: 85.7}
+
+    coupure = courbe.plr_coupure
+    plr_min, _ = courbe.points_mesures
+    plrs = [k / 1000 for k in range(0, 1001)]
+    facteurs = [courbe.facteur(p) for p in plrs]
+    pw_nom = capacite / groupe.eer_nominal
+    puissance = [100 * groupe.calculer(p * capacite, capacite)["w_comp_kW"] / pw_nom for p in plrs]
+
+    plr_pts = [q / 100 for q, _ in releve]
+    fac_pts = [courbe.facteur(p) for p in plr_pts]
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    # coupure : tracer le saut sans relier 0 et la valeur extrapolée
+    x_arret = [p * 100 for p in plrs if p <= coupure]
+    x_marche = [p * 100 for p in plrs if p > coupure]
+    g.plot(x_arret, [facteurs[i] for i, p in enumerate(plrs) if p <= coupure], color="#2a6f97")
+    g.plot(x_marche, [facteurs[i] for i, p in enumerate(plrs) if p > coupure], color="#2a6f97",
+           label="facteur interpolé")
+    g.plot([p * 100 for p in plr_pts], fac_pts, "o", color="#c9a26b", label="9 points saisis")
+    g.axhline(1.0, color="#888888", lw=0.8, ls="--")
+    g.set_ylabel("Facteur EER / EER nominal (–)")
+    g.set_ylim(0, 1.2)
+    g.legend(frameon=False, fontsize=8, loc="lower right")
+
+    d.plot(x_arret, [puissance[i] for i, p in enumerate(plrs) if p <= coupure], color="#2a6f97")
+    d.plot(x_marche, [puissance[i] for i, p in enumerate(plrs) if p > coupure], color="#2a6f97",
+           label="modèle")
+    d.plot([q for q, _ in releve], [w for _, w in releve], "o", color="#c9a26b", label="points saisis")
+    d.plot(list(controle), list(controle.values()), "x", color="#b03a2e", label="points de contrôle")
+    d.plot([0, 100], [0, 100], color="#888888", lw=0.8, ls="--", label="EER constant")
+    d.set_ylabel("Puissance compresseur (% nominale)")
+    d.set_ylim(0, 105)
+    d.legend(frameon=False, fontsize=8, loc="upper left")
+
+    for ax in (g, d):
+        ax.axvspan(0, coupure * 100, color="#b03a2e", alpha=0.12)
+        ax.axvspan(coupure * 100, plr_min * 100, color="#c9a26b", alpha=0.18)
+        ax.set_xlim(0, 100)
+        ax.set_xlabel("Taux de charge (%)")
+        ax.spines[["top", "right"]].set_visible(False)
+    g.text(1, 1.1, "arrêt", fontsize=8, color="#b03a2e")
+    fig.tight_layout()
+    fig.savefig(IMAGES / "002_courbe_plr_facteur.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+    # contrôles imprimés
+    print("f(0.10)", courbe.facteur(0.10), "f(0.12)", courbe.facteur(0.12), "f(0.15)", courbe.facteur(0.15))
+    print("f(0.5)", courbe.facteur(0.5), "EER", 5 * courbe.facteur(0.5))
+    i_max = max(range(len(plrs)), key=lambda i: facteurs[i])
+    print("max facteur", facteurs[i_max], "à", plrs[i_max])
+    r = groupe.calculer(120, capacite)
+    print("120 kW w_comp", r["w_comp_kW"])
+    for q in (12, 22, 52, 72, 88):
+        print(q, 100 * groupe.calculer(q * 10.0, capacite)["w_comp_kW"] / pw_nom)
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -2745,6 +2896,8 @@ def main() -> None:
     generate_fluid_regime_plot()
     generate_exergy_environment_plot()
     generate_network_elements_plot()
+    generate_signal_link_plot()
+    generate_courbe_plr_plot()
     print("generated real model plots")
 
 
