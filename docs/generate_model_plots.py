@@ -1060,6 +1060,44 @@ def generate_exergy_plant_plot() -> None:
     plt.close("all")
 
 
+def generate_steam_line_plot() -> None:
+    """Page 004-hydraulic/perte_pression_lineaire, section SteamLine : 100 m de
+    DN80, vapeur saturee 10 bar, 0,5 kg/s, ambiance 10 degC, laine lambda 0,04
+    de 0 a 100 mm ; energie perdue sur 8 760 h et condensat lus sur
+    ``SteamLine.Object``."""
+    from CoolProp.CoolProp import PropsSI
+    from ThermodynamicCycles.Hydraulic import SteamLine as SL
+
+    epaisseurs = [0, 10, 20, 25, 30, 40, 50, 60, 80, 100]
+    mwh, condensat = [], []
+    for e in epaisseurs:
+        ligne = SL.Object()
+        ligne.Inlet.fluid, ligne.Inlet.P, ligne.Inlet.F = "Water", 10e5, 0.5
+        ligne.Inlet.h = PropsSI("H", "P", 10e5, "Q", 1, "Water")
+        ligne.d_i, ligne.d_o, ligne.L, ligne.k_pipe = 0.0779, 0.0889, 100.0, 50.0
+        ligne.insulation_thickness, ligne.k_insulation = e / 1000, 0.04
+        ligne.T_amb_C, ligne.drain = 10.0, True
+        ligne.calculate()
+        mwh.append(ligne.Q_loss_W * 8760 / 1e6)
+        condensat.append(ligne.condensate_flow * 3600)
+
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.6))
+    g.plot(epaisseurs, mwh, marker="o", color="#2a6f97")
+    g.set_yscale("log")
+    g.set_ylabel("Énergie perdue sur 8 760 h (MWh, échelle log)")
+    d.plot(epaisseurs, condensat, marker="o", color="#c9a26b")
+    d.set_yscale("log")
+    d.set_ylabel("Condensat aux purgeurs (kg/h, échelle log)")
+    for ax in (g, d):
+        ax.axvline(50, color="#888888", linestyle="--", linewidth=1)
+        ax.set_xlabel("Épaisseur de laine (mm)")
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "004_ligne_vapeur_isolant.svg", format="svg", bbox_inches="tight")
+    plt.close("all")
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -1084,6 +1122,7 @@ def main() -> None:
     generate_thermal_element_plot()
     generate_ejector_plot()
     generate_exergy_plant_plot()
+    generate_steam_line_plot()
     print("generated real model plots")
 
 

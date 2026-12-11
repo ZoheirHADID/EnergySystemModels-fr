@@ -938,6 +938,15 @@ Sortie réelle :
 isolant cylindrique. Le coût de l'isolant et le prix de la vapeur décident de
 l'épaisseur ; le modèle donne les MWh, pas la décision.
 
+.. figure:: ../images/004_ligne_vapeur_isolant.svg
+   :alt: Énergie perdue sur l'année et condensat d'une ligne vapeur DN80 selon l'épaisseur de laine
+   :align: center
+   :width: 652px
+
+   Même ligne, épaisseur de 0 à 100 mm (échelles logarithmiques). Tirets : 50 mm, l'exemple.
+   Les 10 premiers millimètres divisent déjà la perte par cinq (712 → 139 MWh/an, 144 → 27 kg/h
+   de condensat) ; de 60 à 100 mm, il ne reste que 11 MWh/an à gagner.
+
 Cas limites refusés
 ~~~~~~~~~~~~~~~~~~~
 

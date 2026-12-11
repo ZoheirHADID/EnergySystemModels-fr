@@ -3808,3 +3808,11 @@ expliqués dans la page.
 - **Banc.** `exergie` cran 5, 302 pages. **Build.** 0 warning.
 - **Cadence.** À la demande de Zoheir (2026-12-11 soir) : délai entre itérations réduit à 60 s pour consommer le budget du jour avant le renouvellement de 01:07 ; l'arrêt à 90 % reste en place.
 - **Suivant.** `perte_pression_lineaire` (`SteamLine`, `FluidRegime`), puis `equilibrage_reseau` (`TAValveOptim.*`).
+
+## 2026-12-11 (234) — Figure `SteamLine` : épaisseur d'isolant d'une ligne vapeur
+
+- **Unité.** `SteamLine.Object` (`perte_pression_lineaire`, variante « ce que rapporte l'isolant »).
+- **Fait.** `generate_steam_line_plot` (appelée dans `main()`) : 100 m de DN80, vapeur saturée 10 bar, 0,5 kg/s, laine 0 à 100 mm ; énergie perdue sur 8 760 h et condensat lus sur l'objet (0 / 25 / 50 / 100 mm identiques à la page : 711,9 / 73,6 / 46,4 / 30,7 MWh/an). Figure `004_ligne_vapeur_isolant.svg` en échelles log.
+- **Mesuré.** F6 : ✅ 259 → 260. **Banc.** page cran 5, 302 pages. **Build.** 0 warning.
+- **Quota.** Consigne de Zoheir (2026-12-11, jour 7) : pas d'arrêt à 90 % aujourd'hui, consommer le quota de la semaine avant le renouvellement ; cadence 60 s.
+- **Suivant.** `fluid_regime.FluidRegime` (section `detect_regime`), puis `equilibrage_reseau` (`TAValveOptim.*`).
