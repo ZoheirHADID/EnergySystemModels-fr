@@ -3999,3 +3999,13 @@ expliqués dans la page.
 - **Banc.** `noyau_calcul` cran 5. **Build.** 0 warning. **F6.** ✅ 403 ; 🟡 3 ; ❌ 4 ; 75 sans objet ; aucun recul. Les 7 restantes (🟡 3 + ❌ 4) sont toutes pinch : laissées (consigne du 2026-12-01).
 - **ROADMAP.** K8 `fait`.
 - **Suivant.** Plus d'item ouvert hors pinch et hors G4/F10 (bloqués côté bibliothèque) : relire la feuille de route pour le prochain chantier ; banc complet à relancer avec l'accord de Zoheir.
+
+## 2026-12-12 (260) — Cliquet : un nom faux de `api.rst` remplacé par le comportement réel du registre
+
+- **Unité.** `docs/source/api.rst`, piège « une ``Source`` ne se modifie pas » (section du registre des sources).
+- **Constat.** `tools/cliquet_noms.py` (lancé en début d'itération) : **1 nom faux** — `api.rst:236` citait `FrozenInstanceError`, absent du code de la bibliothèque ; la page écrivait aussi `get_source(...).year = 2022`, une méthode inventée. Exit 1.
+- **Vérifié avant d'écrire.** `ThermodynamicCycles/References/registry.py` : `@dataclass(frozen=True)` sur `Source` (l. 104) et `Citation` (l. 121) ; `UnknownSourceError(KeyError)` (l. 100). Geste exécuté (PYTHONPATH vers `src`) : `Source.year = 2022` → `dataclasses.FrozenInstanceError: cannot assign to field 'year'` ; `get_source("aucune_source")` → `ThermodynamicCycles.References.registry.UnknownSourceError` (hérite de `KeyError`), message listant les sources connues.
+- **Fait.** Piège réécrit : exemple copiable (format de `quickstart.rst` : à quoi ça sert → exemple → sortie réelle), sortie collée telle quelle, et refus d'une clé inconnue documenté (il ne l'était pas). Aucun nom inventé : `FrozenInstanceError` reste cité, mais comme **sortie réelle** d'un `except`.
+- **Banc.** `api.rst` cran 5 (15 blocs, inchangé). **Cliquet.** 0 nom faux, 18 absences dites, exit 0. **Build.** `sphinx -W` rc 0. **F6.** ✅ 403 ; 🟡 3 ; ❌ 4 ; 75 sans objet ; 0 verdict changé.
+- **Banc complet.** Relancé (`--all`, tâche de fond, `PYTHONIOENCODING=utf-8`) : voir l'entrée suivante pour son issue ; l'état `banc_doc.json` de cette itération est celui du `--page api.rst`.
+- **Suivant.** Banc complet (`--all`) à conduire jusqu'au bout machine peu chargée : aucun recul de cran toléré ; puis reprendre les « comportements à dire au lecteur » de la feuille de route, section par section.

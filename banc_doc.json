@@ -2437,9 +2437,9 @@
    "recul": null
   },
   "docs/source/api.rst": {
-   "blocs": 14,
-   "empreinte": "58fc05b5c0f52efa",
-   "mesure": "2026-12-12T03:40",
+   "blocs": 15,
+   "empreinte": "c2d5ed825e215a1d",
+   "mesure": "2026-12-12T09:49",
    "figures": [
     "images/api_registre_sources.svg"
    ],

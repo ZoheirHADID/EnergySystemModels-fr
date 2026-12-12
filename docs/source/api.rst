@@ -232,9 +232,34 @@ Pièges :
   filtrer sur ``as_dict()["available"]``.
 * **``chapter`` et ``page`` deviennent du texte** (``'21'``, ``'609'``) : comparer
   à ``"609"``, pas à ``609``.
-* **Une ``Source`` ne se modifie pas** (classe figée) : ``get_source(...).year = 2022``
-  lève ``FrozenInstanceError``. Le registre se complète dans la bibliothèque, pas
-  depuis un script.
+* **Une ``Source`` ne se modifie pas** : le registre se complète dans la
+  bibliothèque, pas depuis un script. Les sources sont des ``dataclass`` figées, et
+  une clé inconnue est refusée en listant les sources connues :
+
+  .. code-block:: python
+
+     from ThermodynamicCycles.References.registry import get_source
+
+     source = get_source("moran_2003")
+     print(source.key, "|", source.author, "|", source.year, "|", source.available)
+
+     try:
+         source.year = 2022
+     except Exception as erreur:
+         print(type(erreur).__module__, "|", type(erreur).__name__, "|", erreur)
+
+     try:
+         get_source("aucune_source")
+     except KeyError as erreur:
+         print(type(erreur).__module__, "|", type(erreur).__name__, "|", str(erreur)[:60], "...")
+
+  Sortie réelle :
+
+  .. code-block:: text
+
+     moran_2003 | M. J. Moran, H. N. Shapiro, B. R. Munson, D. P. DeWitt | 2003 | True
+     dataclasses | FrozenInstanceError | cannot assign to field 'year'
+     ThermodynamicCycles.References.registry | UnknownSourceError | "source inconnue : 'aucune_source'. Sources connues : abrams ...
 
 Paramètres à personnaliser : deux conventions d'appel
 -----------------------------------------------------
