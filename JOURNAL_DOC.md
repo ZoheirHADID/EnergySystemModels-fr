@@ -3983,3 +3983,11 @@ expliqués dans la page.
 - **Fait.** Section « Batteries — dossier `AHU/Coil/old` » dans `003-ahu_modules/composant_anciennes_versions` (renvoi à `batteries`). Les 5 passent « sans objet » par la règle de l'it. 256.
 - **Banc.** page cran 0 (prose, inchangé). **Build.** 0 warning. **F6.** ✅ 370 ; 🟡 3 ; ❌ 50 ; 62 sans objet ; aucun recul ; fichier écrit côté bibliothèque.
 - **Suivant.** K8 : infrastructure interne d'`energysystemmodels` (tri).
+
+## 2026-12-12 (258) — K8 : classes internes du noyau décrites
+
+- **Unité.** 32 classes ❌ d'`energysystemmodels` (`results`, `compiler`, `planning`, `execution`, `solver`, `runtime`, `nodal_network`, `legacy_pyqt`, `branch_equivalent`, `base`).
+- **Fait.** Section « Sous le service : les classes du noyau » dans `noyau_calcul` : exemple exécuté `results.SolveRequest.create(modele)` → `adapters.NodalNetworkSolver().solve` → `SolveResult converged 0.0`, 10 `ComponentResult` ; table des rôles relevés dans les sources (docstrings et code : `ValidationSolver` compile et parcourt le plan sans calculer ; `SolveStatus` dont `failed` ; `BranchEquivalent` : Kv et puissance des éléments passifs).
+- **Écueil.** Première écriture `from energysystemmodels.results import …` : banc au cran 1, `API_FICTIVE` contient `"energysystemmodels."` (règle du 2026-07-08, antérieure au paquet). Réécrit avec les noms publics (`from energysystemmodels import adapters, results`, `NodalNetworkSolver` dans `adapters.__all__`) ; banc non assoupli.
+- **Banc.** page cran 5. **Build.** 0 warning. **F6.** ✅ 402 ; 🟡 3 ; ❌ 18 ; 62 sans objet ; aucun recul.
+- **Suivant.** K8 : 18 restantes (classes privées `_…`, `SingularLossBase`, `SingularityKernel`, auxiliaires HEN/pinch laissées).

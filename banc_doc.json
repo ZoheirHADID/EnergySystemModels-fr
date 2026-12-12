@@ -4363,9 +4363,9 @@
    "recul": null
   },
   "docs/source/noyau_calcul.rst": {
-   "blocs": 6,
-   "empreinte": "da7dc88d6d23cc65",
-   "mesure": "2026-12-12T02:30",
+   "blocs": 7,
+   "empreinte": "dadc02240105f144",
+   "mesure": "2026-12-12T04:45",
    "figures": [
     "images/noyau_calcul_lot_vanne_ta.svg"
    ],

@@ -156,6 +156,84 @@ source est ici à **pression imposée** : son débit ``f`` n'est qu'un point de
 départ, le débit réel résulte de la courbe de pompe croisée avec la résistance
 du réseau.
 
+Sous le service : les classes du noyau
+--------------------------------------
+
+``service.solve`` enchaîne trois objets que l'on peut aussi appeler un par un :
+la scène devient un ``SystemModel``, enveloppé dans une requête ``SolveRequest``,
+que le solveur nodal transforme en ``SolveResult``. Le dictionnaire que rend
+``service.solve`` est ce ``SolveResult`` mis en JSON.
+
+.. code-block:: python
+
+   from energysystemmodels import adapters, results
+
+   requete = results.SolveRequest.create(modele)    # modèle de la section précédente
+   res = adapters.NodalNetworkSolver().solve(requete)
+   print(type(res).__name__, res.status.value, res.residual_norm)
+   print(type(res.component_results[0]).__name__, len(res.component_results))
+
+Sortie réelle :
+
+.. code-block:: text
+
+   SolveResult converged 0.0
+   ComponentResult 10
+
+Les autres classes du paquet ``energysystemmodels`` servent à l'interface et aux
+intégrations ; un script de calcul n'a pas à les instancier. Leur rôle, relevé
+dans les sources :
+
+.. list-table::
+   :header-rows: 1
+   :widths: 36 64
+
+   * - Classe
+     - Rôle
+   * - ``results.SolveRequest``, ``results.SolveResult``,
+       ``results.ComponentResult``, ``results.SolveStatus``
+     - Requête (modèle, options, état précédent) et résultat (statut, résidu,
+       un ``ComponentResult`` par composant). ``SolveStatus`` : ``converged``,
+       ``not_converged``, ``invalid_model``, ``cancelled``, ``failed``.
+   * - ``compiler.CompiledSystem``
+     - Modèle compilé : index des composants et ordre d'exécution.
+   * - ``planning.CalculationPlan``, ``planning.CalculationStage``,
+       ``planning.CalculationBlock``, ``planning.OrderConstraint``,
+       ``planning.TearConnection``
+     - Plan de calcul : des étapes, dont les blocs ne dépendent pas les uns des
+       autres ; un bloc est un groupe traité d'un seul tenant ; une contrainte
+       d'ordre impose « tel composant avant tel autre » ; une liaison coupée
+       ouvre un recyclage.
+   * - ``execution.PlanExecutor``, ``execution.ExecutionReport``,
+       ``execution.ExecutionStatus``, ``execution.BlockExecutionResult``,
+       ``execution.ExecutionProgress``, ``execution.CancellationToken``,
+       ``execution.ExecutionCancelled``
+     - Exécution du plan dans l'ordre des dépendances, avec progression,
+       compte rendu par bloc et annulation coopérative (le jeton d'annulation
+       est partagé entre fils d'exécution).
+   * - ``solver.Solver``, ``solver.ValidationSolver``,
+       ``solver.HydraulicSteadyStateSolver``
+     - Interface commune des solveurs ; ``ValidationSolver`` compile le modèle
+       et parcourt le plan **sans rien calculer** (contrôle qu'un modèle est
+       calculable) ; ``HydraulicSteadyStateSolver`` résout le débit entre deux
+       pressions limites.
+   * - ``runtime.Backend``, ``runtime.InProcessBackend``,
+       ``runtime.ProcessBackend``
+     - Où tourne le solveur : dans le processus appelant, ou dans un processus
+       séparé (l'interface reste réactive).
+   * - ``nodal_network.NodalNetworkSolver``, ``nodal_network.NetworkTranslation``,
+       ``nodal_network.PidLoop``
+     - Solveur nodal (celui de ``service.solve``), traduction composant/port →
+       branche/nœud, boucle de régulation capteur → PID → vanne.
+   * - ``legacy_pyqt.LegacyScene``, ``branch_equivalent.BranchEquivalent``
+     - Scène de l'interface chargée (modèle et disposition) ; grandeurs d'une
+       branche résolue réduite à un équivalent (Kv, puissance).
+   * - ``base.ComponentKernel``, ``base.KernelRegistry``,
+       ``base.KernelEvaluation``, ``base.HydraulicState``
+     - Noyau d'un type de composant, registre des noyaux par type, résultat
+       d'une évaluation, état hydraulique d'un port (fluide, débit, pression,
+       enthalpie, température).
+
 ----
 
 Paramètres à personnaliser
