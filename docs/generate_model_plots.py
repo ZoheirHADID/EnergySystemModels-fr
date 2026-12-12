@@ -2937,6 +2937,92 @@ def generate_reseau_thermique_ports_plot() -> None:
     fig.savefig(IMAGES / "001_reseau_thermique_ports_flux_impose.svg", format="svg", bbox_inches="tight")
 
 
+def generate_ipmvp_reference_suivi_plot() -> None:
+    """Exemple de 007-ipmvp/exemples : relevés, modèle de référence prolongé sur le suivi, économie."""
+    import contextlib
+    import io
+    from datetime import datetime
+
+    import numpy as np
+    import pandas as pd
+    from IPMVP.IPMVP import Mathematical_Models
+
+    rng = np.random.default_rng(2024)
+    mois = pd.date_range("2017-01-01", "2022-12-01", freq="MS")
+    dju_normal = {1: 430, 2: 360, 3: 300, 4: 190, 5: 90, 6: 20,
+                  7: 0, 8: 0, 9: 40, 10: 160, 11: 300, 12: 400}
+    dju = np.array([dju_normal[m.month] for m in mois]) * rng.normal(1, 0.10, len(mois))
+    dju = dju.clip(min=0)
+    conso = 8000 + 52 * dju + rng.normal(0, 900, len(mois))
+    conso[mois >= datetime(2021, 1, 1)] *= 0.85
+    conso[mois == datetime(2018, 3, 1)] *= 2.5
+    df = pd.DataFrame({"DJU": dju.round(1), "Consommation_kWh": conso.round(0)}, index=mois)
+    X, y = df[["DJU"]], df["Consommation_kWh"]
+    with contextlib.redirect_stdout(io.StringIO()):
+        (y_pred, df_bl, _, _, y_pred_report, _, _, _, df_savings) = Mathematical_Models(
+            y, X,
+            datetime(2017, 1, 1), datetime(2020, 12, 1),
+            datetime(2021, 1, 1), datetime(2022, 12, 1),
+            degree=1, seuil_z_scores=3, site="exemple_site",
+            imposed_intercept=None, niveau_confiance=0.8, print_report=False,
+        )
+    b0, b1 = float(df_bl.loc["coef_const", "ANTE-POST"]), float(df_bl.loc["coef_DJU", "ANTE-POST"])
+    suivi = df.loc["2021-01-01":"2022-12-01"]
+    ref = df.loc["2017-01-01":"2020-12-01"]
+    exclu = ref.index.difference(y_pred.index)
+    gardes = ref.drop(exclu)
+    pred_suivi = b0 + b1 * suivi["DJU"]
+    releve = float(df_savings.loc["Relevé de consommation", "ANTE-POST"])
+    prediction = float(df_savings.loc["Prédiction", "ANTE-POST"])
+    pct = float(df_savings.loc["pourcentage d'économie>0", "ANTE-POST"])
+    assert abs(suivi["Consommation_kWh"].sum() - releve) < 1
+    assert abs(pred_suivi.sum() - prediction) < 1, (pred_suivi.sum(), prediction)
+    print(f"référence {len(gardes)} mois, exclus {list(exclu.strftime('%Y-%m'))}")
+    print(f"modèle {b0:.1f} + {b1:.3f} DJU ; suivi relevé {releve:.0f} prédit {prediction:.2f} -> {pct:.2f} %")
+
+    bleu, orange, gris, rouge = "#2b6cb0", "#dd6b20", "#4a5568", "#c53030"
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 4.4), gridspec_kw={"width_ratios": [1.6, 1]})
+    g.axvspan(datetime(2017, 1, 1), datetime(2020, 12, 31), color="#ebf4ff", zorder=0)
+    g.axvspan(datetime(2021, 1, 1), datetime(2022, 12, 31), color="#fffaf0", zorder=0)
+    g.plot(ref.index, ref["Consommation_kWh"] / 1000, "o-", color=gris, ms=3, lw=0.8,
+           label="relevés, référence")
+    g.plot(exclu, [39.3] * len(exclu), "x", color=rouge, ms=8, mew=2,
+           label="relevé exclu (z-score)")
+    g.plot(y_pred.index, y_pred.iloc[:, 0] / 1000, color=bleu, lw=1.2, label="modèle sur la référence")
+    g.plot(suivi.index, pred_suivi / 1000, "--", color=bleu, lw=1.2,
+           label="modèle appliqué aux DJU du suivi")
+    g.plot(suivi.index, suivi["Consommation_kWh"] / 1000, "o-", color=orange, ms=3, lw=0.8,
+           label="relevés, suivi")
+    g.fill_between(suivi.index, suivi["Consommation_kWh"] / 1000, pred_suivi / 1000,
+                   where=pred_suivi >= suivi["Consommation_kWh"], color=orange, alpha=0.25,
+                   label=f"économie : {pct:.2f} %".replace(".", ","))
+    g.set_ylim(0, 40)
+    g.text(datetime(2018, 12, 15), 1.0, "période de référence", ha="center", va="bottom", fontsize=8, color=bleu)
+    g.text(datetime(2021, 12, 31), 1.0, "période de suivi", ha="center", va="bottom", fontsize=8, color=orange)
+    g.annotate("57,97 MWh\n(hors échelle)", xy=(exclu[0], 39.5), xytext=(datetime(2018, 8, 1), 34),
+               fontsize=7, color=rouge, arrowprops=dict(arrowstyle="->", color=rouge, lw=0.8))
+    g.set_ylabel("consommation (MWh/mois)")
+    g.legend(fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=3, frameon=False)
+
+    xs = np.linspace(0, 520, 50)
+    d.plot(gardes["DJU"], gardes["Consommation_kWh"] / 1000, "o", color=gris, ms=3.5, label="référence")
+    d.plot(suivi["DJU"], suivi["Consommation_kWh"] / 1000, "o", color=orange, ms=3.5, label="suivi")
+    d.plot(xs, (b0 + b1 * xs) / 1000, color=bleu, lw=1.2,
+           label=f"référence : {b0:.0f} + {b1:.2f} × DJU".replace(".", ","))
+    d.set_xlabel("DJU du mois (base 18 °C)")
+    d.set_ylabel("consommation (MWh/mois)")
+    d.set_ylim(0, 40)
+    d.legend(fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=1, frameon=False)
+    for a in (g, d):
+        a.spines["top"].set_visible(False)
+        a.spines["right"].set_visible(False)
+        a.grid(alpha=0.3, lw=0.5)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "007_ipmvp_reference_suivi.svg", format="svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -2987,6 +3073,7 @@ def main() -> None:
     generate_signal_link_plot()
     generate_courbe_plr_plot()
     generate_reseau_thermique_ports_plot()
+    generate_ipmvp_reference_suivi_plot()
     print("generated real model plots")
 
 

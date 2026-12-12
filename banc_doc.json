@@ -1803,8 +1803,10 @@
   "docs/source/007-ipmvp/exemples.rst": {
    "blocs": 5,
    "empreinte": "0568ba562e21be68",
-   "mesure": "2026-12-10T01:04",
-   "figures": [],
+   "mesure": "2026-12-12T01:15",
+   "figures": [
+    "../images/007_ipmvp_reference_suivi.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,

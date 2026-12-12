@@ -3845,3 +3845,11 @@ expliqués dans la page.
 - **Fait.** `001_reseau_thermique_ports_flux_impose.svg` : à gauche, températures lues à chaque `HeatPort` à travers la paroi de l'exemple (films en `SurfaceResistance` 1/23 et 1/8) : 91,50 W et −10,00 / −9,60 / −8,29 / 18,62 / 18,86 / 20,00 °C, identiques à la page ; à droite, `FixedHeatFlow` de 0 à 500 W sur la face intérieure pour R_si 0,125 et 0,25 (face à 24,87 et 29,38 °C sous 500 W ; déperdition 91,50 → 110,57 W et 88,14 → 124,87 W). Fonction ajoutée à `generate_model_plots.py`.
 - **Banc.** page cran 5. **Build.** 0 warning. **F6.** écriture toujours en attente (mémoire basse, 1,6 Go libres).
 - **Suivant.** F6 à réécrire puis commit côté lib ; `noyau_calcul` (décision Zoheir).
+
+## 2026-12-12 (239) — K5 : figure période de référence / période de suivi (IPMVP)
+
+- **Unité.** `007-ipmvp/exemples` (option C), item K5 repris : le chantier « une figure par classe » est terminé hors `noyau_calcul`.
+- **Fait.** `007_ipmvp_reference_suivi.svg` (fonction `generate_ipmvp_reference_suivi_plot`) : relevés mensuels de l'exemple, modèle de référence ajusté sur 47 mois (mars 2018 exclu, 57 970 kWh), prolongé sur les DJU du suivi ; zone d'économie ; nuage consommation / DJU avec la droite `7 751 + 53,36 × DJU`. Sommes contrôlées par `assert` contre `df_savings` : 355 534 kWh relevés, 423 204,74 kWh prédits, 15,99 % (valeurs de la page). Rendu relu sur aperçu PNG (légende sortie du graphe, étiquettes de période en bas).
+- **Banc.** page cran 5. **Build.** 0 warning.
+- **Quota.** Semaine renouvelée le 2026-12-12 à 01:00, jour 1 : règle normale (arrêt à 90 % du budget du jour).
+- **Suivant.** K5 : `008-meteo/degres_jours` (pas de figure), puis achat d'énergie, CEE.

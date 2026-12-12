@@ -122,6 +122,16 @@ Lecture des résultats
   **15,99 %**, (423 205 − 355 534) / 423 205, rapportée à la consommation de
   référence ajustée ; POST-ANTE à **16,04 %**. Voir :doc:`mesure_economies`.
 
+.. figure:: ../images/007_ipmvp_reference_suivi.svg
+   :alt: Relevés mensuels, modèle de référence prolongé sur la période de suivi et économie mesurée
+   :align: center
+   :width: 652px
+
+   Même exemple. À gauche : le modèle ``7 751 + 53,36 × DJU`` est ajusté sur les 47 mois de référence
+   (2017-2020, mars 2018 exclu : 57 970 kWh, hors échelle), puis appliqué aux DJU de 2021-2022 (tirets).
+   L'écart entre ces tirets et les relevés du suivi est l'économie : 423 205 kWh prédits pour 355 534 kWh
+   relevés, soit 15,99 %. À droite : les points du suivi passent sous la droite de référence, à DJU égaux.
+
 Paramètres à personnaliser
 --------------------------
 

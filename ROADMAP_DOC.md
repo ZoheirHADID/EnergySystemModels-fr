@@ -588,7 +588,7 @@ aucune valeur calculée sauf mesurée. Un chapitre par tour :
   les 7 pages au cran 5)
   **K4 — aéraulique** (`005-aeraulic`) : gaine droite, coude, té,
   registres.
-- `reporté en dernier` (consigne utilisateur 2026-09-28 : « priorité au contenu,
+- `en cours` (2026-12-12 : IPMVP référence/suivi posé dans `007-ipmvp/exemples`, figure calculée par `Mathematical_Models` ; restent météo, achat d'énergie, CEE) (consigne utilisateur 2026-09-28 : « priorité au contenu,
   les images en dernier » ; pincement : schéma de principe déjà présent, page au
   cran 5) **K5 — pincement, IPMVP, météo, achat d'énergie, CEE** : schémas de
   principe (flux chauds/froids ; baseline et période de suivi ; composantes d'une
