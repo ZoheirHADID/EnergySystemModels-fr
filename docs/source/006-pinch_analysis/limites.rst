@@ -1,7 +1,7 @@
 .. _pinch_limites:
 
-Cas limites, refus et relevé automatique
-========================================
+8. Cas limites, refus et relevé automatique
+===========================================
 
 À quoi ça sert
 --------------
@@ -358,7 +358,7 @@ Pour aller plus loin
 --------------------
 
 - La méthode et ses règles : :doc:`methode`.
-- Les deux réseaux et leurs coûts : :doc:`reseau_echangeurs`.
+- Les méthodes de réseau : :doc:`graphique` à :doc:`implantation` ; leurs validations : :doc:`validations`.
 - L'exemple complet : :doc:`index`.
 - Les tests de la bibliothèque : ``test/PinchAnalysis/test_stream_inventory.py``
   (compresseur écarté, échangeur à deux flux, mCp qui restitue l'enthalpie,

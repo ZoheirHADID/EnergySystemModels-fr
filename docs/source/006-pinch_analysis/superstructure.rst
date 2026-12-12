@@ -1,111 +1,65 @@
-.. _pinch_reseau:
+.. _pinch_superstructure:
 
-Réseaux d'échangeurs : deux méthodes, deux questions
-====================================================
+4. Méthode de Yee & Grossmann : superstructure étagée
+=====================================================
 
 À quoi ça sert
 --------------
 
-Savoir qu'il existe 602,5 kW à récupérer ne dit pas **comment** les récupérer.
-Le module propose deux réseaux d'échangeurs, et c'est ici qu'il faut choisir :
+La superstructure étagée cherche le réseau de **coût total annualisé (TAC)
+minimal** : utilités + coûts fixes des unités + surface. Elle peut consommer
+plus que la cible MER (page 1) si l'économie de surface le justifie, et placer
+un échangeur à travers le pincement : Yee & Grossmann montrent (p. 1183) que
+les réseaux optimaux en coût le font parfois.
 
 .. list-table::
    :header-rows: 1
-   :widths: 22 26 26 26
+   :widths: 30 70
 
-   * - Méthode
-     - Question à laquelle elle répond
-     - Ce qu'elle optimise
-     - Référence
-   * - ``graphical_hen_design()``
-     - « Quelle est la consommation d'utilité minimale, et où est le goulot ? »
-     - l'énergie (utilités)
-     - Kemp 2007
-   * - ``optimal_hen_design(modele)``
-     - « Quel réseau coûte le moins cher ? »
-     - le coût total annualisé (utilités + surface)
-     - Yee & Grossmann 1990
-
-Trois autres méthodes (transbordement de Papoulias & Grossmann 1983,
-algorithme hybride de Yang et al. 2025, implantation) sont décrites avec leurs
-validations dans :doc:`methodes_hen`.
-
-Les deux réponses **divergent légitimement** : Yee & Grossmann montrent
-(p. 1183) que les réseaux optimaux en coût placent parfois un échangeur *à
-travers* le pincement, ce que la règle heuristique interdit. Payer un peu plus
-d'utilité pour économiser beaucoup de surface peut être optimal — et c'est
-invisible pour une méthode qui ne regarde que l'utilité.
+   * - Appel
+     - ``etude.optimal_hen_design(modele)`` ou
+       ``etude.hen_design(method="stagewise", model=modele)``
+   * - Optimise
+     - le TAC, appariements, charges et utilités simultanément
+   * - Résultat
+     - ``OptimalHENResult`` (``etude.optimal_hen``)
+   * - Solveur
+     - SLSQP (scipy), relaxation lisse sans variables binaires
+   * - Source
+     - Yee & Grossmann (1990)
 
 .. warning::
 
-   Ne cherchez pas à « corriger » l'une par l'autre : aligner l'une sur l'autre
-   détruirait la validité de celle qu'on aligne. Le choix appartient à
-   l'ingénieur, selon la question posée.
+   Ne pas « corriger » la méthode graphique par celle-ci, ni l'inverse :
+   aligner l'une sur l'autre détruirait la validité de celle qu'on aligne. Le
+   choix appartient à l'ingénieur, selon la question posée.
 
-Méthode graphique — le réseau à utilité minimale
-------------------------------------------------
+Principe
+--------
+
+La superstructure place ``n_stages`` étages ; dans chaque étage, chaque flux
+chaud peut se diviser pour échanger avec chaque flux froid, puis les branches se
+remélangent (mélange isotherme). Les utilités sont aux extrémités. Le NLP
+optimise simultanément les appariements, leurs charges et les utilités ; l'aire
+utilise la LMTD approchée de Chen (éq. 9). Le modèle de coût est **fourni** —
+aucun coefficient n'est deviné : soit la Table 1 publiée, soit vos propres
+coûts.
+
+Exemple : les quatre flux de la page 1
+--------------------------------------
 
 .. code-block:: python
 
    import pandas as pd
    from PinchAnalysis import PinchAnalysis
+   from PinchAnalysis.functions.calculation_optimal_HEN import HenCostModel
 
    df = pd.DataFrame({
-       'id': [1, 2, 3, 4],
-       'name': ['H1', 'H2', 'C1', 'C2'],
-       'Ti': [200, 125, 50, 45],
-       'To': [50, 45, 250, 195],
-       'mCp': [3.0, 2.5, 2.0, 4.0],
-       'dTmin2': [5, 5, 5, 5],
-       'integration': [True, True, True, True],
+       'id': [1, 2, 3, 4], 'name': ['H1', 'H2', 'C1', 'C2'],
+       'Ti': [200, 125, 50, 45], 'To': [50, 45, 250, 195],
+       'mCp': [3.0, 2.5, 2.0, 4.0], 'dTmin2': [5, 5, 5, 5],
    })
-   pinch = PinchAnalysis.Object(df)          # U = 1000 W/m²·K par défaut
-
-   reseau = pinch.graphical_hen_design()     # plot=True pour dessiner
-   print(reseau[['HS_name', 'CS_name', 'HeatExchanged', 'delta_tlm', 'ExchangeArea']].round(2))
-   print(f"récupéré : {pinch.total_heat_recovered} kW "
-         f"({pinch.percent_recovered:.1f} % de la cible)")
-
-Sortie réelle :
-
-.. code-block:: text
-
-     HS_name CS_name  HeatExchanged  delta_tlm  ExchangeArea
-   0      H1      C2         420.00      23.27         18.05
-   1      H2      C1         130.00      15.61          8.33
-   2      H1      C2          15.00      10.61          1.41
-   3      H2      C2           3.12      10.23          0.31
-   récupéré : 568.125 kW (94.3 % de la cible)
-
-L'échangeur principal **H1 → C2** récupère 420 kW au-dessus du pincement,
-**H2 → C1** en récupère 130 kW, et deux petits appariements complètent la
-récupération en dessous. Chaque ligne fournit le ``ΔT`` logarithmique, l'aire
-``ExchangeArea`` et le produit ``UA`` (avec ``U`` = 1000 W/m²·K par défaut,
-modifiable par l'argument ``U`` de ``Object`` ou de ``graphical_hen_design``).
-
-Le réseau ne récupère que **94,3 %** de la cible : les 5,7 % restants
-(34,4 kW) sont l'écart assumé de la construction graphique, qui n'apparie que
-les combinaisons permises par les règles du pincement.
-
-.. figure:: ../images/006_pinch_plot_hen.svg
-   :alt: Réseau d'échangeurs de chaleur (sortie réelle)
-   :align: center
-
-   Sortie réelle de ``graphical_hen_design(plot=True)``. Chaque flux chaud (H1,
-   H2) chemine à travers ses échangeurs vers les flux froids (C1, C2), avec les
-   températures d'entrée/sortie à chaque nœud et la puissance échangée.
-
-Superstructure étagée — le réseau au coût le plus faible
---------------------------------------------------------
-
-La superstructure de Yee & Grossmann (1990) place ``n_stages`` étages de
-mélange entre les courants et optimise simultanément les appariements, leurs
-charges et les utilités. Le modèle de coût est **fourni** — aucun coefficient
-n'est deviné : soit la Table 1 publiée, soit vos propres coûts.
-
-.. code-block:: python
-
-   from PinchAnalysis.functions.calculation_optimal_HEN import HenCostModel
+   pinch = PinchAnalysis.Object(df)
 
    modele = HenCostModel.yee_grossmann_1990_table1(dTmin=10.0)
    resultat = pinch.optimal_hen_design(modele)
@@ -232,7 +186,8 @@ Le réseau graphique coûte **174 146 $/an**, l'optimum de la superstructure
 **100 213 $/an** : **−42,5 %**. Le TAC publié par Yee & Grossmann (MINLP
 DICOPT, p. 1177) est de **80 274 $/an** : l'écart de **+25 %** est le prix
 d'une relaxation lisse sans variables binaires, et il est **documenté** plutôt
-que masqué (voir :doc:`limites`).
+que masqué. Le réseau publié de la Fig. 6, lui, est rechiffré à −0,02 %
+(page 5).
 
 Pièges
 ------
@@ -257,8 +212,9 @@ Pièges
 Pour aller plus loin
 --------------------
 
-- La méthode énergétique (cascade, pincement) : :doc:`methode`.
-- Les limites assumées de l'optimisation : :doc:`limites`.
+- La même superstructure résolue par algorithme génétique + IPOPT, avec
+  utilités multiples : :doc:`yang2025`.
+- Les cas limites : :doc:`limites`.
 - Les tests de référence de la bibliothèque :
   ``test/PinchAnalysis/test_calculation_optimal_HEN.py`` (bilans, ``ΔTmin``,
   déterminisme, cas Yee & Grossmann).
@@ -268,6 +224,11 @@ Pour aller plus loin
 .. admonition:: Validation : l'exemple publié
    :class: validation
 
-   **Yee & Grossmann (1990) : superstructure et MINLP**, et l'écart publié de l'optimisation par superstructure assumé par la documentation.
+   **Yee & Grossmann (1990), Exemple 1, Table 1 p. 1171** : sur le cas publié,
+   la superstructure bat le réseau graphique de 42,5 % (100 213 contre
+   174 146 $/an) ; l'optimum MINLP publié (80 274 $/an, p. 1177) reste à
+   +25 %, écart de la relaxation sans binaires, déclaré. Bilans, ``ΔTmin`` et
+   déterminisme contrôlés. Test : ``test/PinchAnalysis/test_calculation_optimal_HEN.py``
+   et ``test_pinch_yee_grossmann.py``.
 
    Source : **T. F. Yee & I. E. Grossmann, *Simultaneous optimization models for heat integration - II*, Comput. Chem. Eng. 14 (1990) 1165-1184**.

@@ -1,0 +1,225 @@
+.. _pinch_yang2025:
+
+5. Méthode de Yang et al. (2025) : algorithme génétique + IPOPT, utilités multiples
+===================================================================================
+
+À quoi ça sert
+--------------
+
+La méthode de Yang et al. (2025) cherche, comme la page 4, le réseau de TAC
+minimal, mais sur une superstructure **étendue** : plusieurs utilités chaudes
+et froides, placées **au meilleur endroit** du réseau (en bout de courant ou
+entre deux étages), et non seulement aux extrémités. Elle sépare le problème
+en deux niveaux :
+
+- un **algorithme génétique** (pymoo) choisit la topologie : quels
+  appariements, à quel étage, quelle utilité en bout de courant ;
+- **IPOPT** (gekko) optimise, pour chaque topologie, les débits des branches,
+  les températures et les charges (NLP continu).
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Appel
+     - ``etude.hen_design(method="yang2025", model=modele)`` ou
+       ``HEN.solve_yang2025(cas, n_stages)``
+   * - Optimise
+     - le TAC, topologie (GA) et variables continues (NLP)
+   * - Résultat
+     - ``HEN.HenResult`` (``etude.hen_yang2025``)
+   * - Installation
+     - ``pip install energysystemmodels[hen]`` (ajoute pymoo ; gekko est déjà
+       requis). Sans pymoo : ``MissingOptionalDependencyError``, pas de repli
+   * - Source
+     - Yang et al. (2025) ; bornes des branches de Huang et al. (2012)
+
+Principe
+--------
+
+1. **Codage** : chaque individu du GA porte la liste des appariements
+   ``(chaud, froid, étage)`` et, en option (``extreme_utility_gene=True``),
+   l'utilité placée en bout de chaque courant.
+2. **Évaluation** : IPOPT résout le NLP de la topologie ; le TAC de l'individu
+   est l'optimum trouvé. Un point « solved » dont un courant ne ferme pas son
+   bilan ``F·(T_in − T_out)`` est refusé (``failed: bilan non fermé``).
+3. **Coefficients d'échange** : ``U = 1/(1/h1 + 1/h2)``, avec ``h`` par
+   courant (colonne ``h`` du tableau, kW/(m²·K)). Depuis un ``HenCostModel``,
+   ``h = 2·u_process`` pour les courants, et ``h`` des utilités déduit de
+   ``u_utility``. Aucune valeur n'est devinée.
+4. **Deux TAC** : ``tac`` avec la LMTD de Chen (celle du NLP), ``tac_exact``
+   avec la vraie LMTD.
+
+Exemple 1 : depuis une étude de pincement, topologie imposée
+------------------------------------------------------------
+
+Imposer la topologie supprime le GA : le calcul est déterministe.
+
+.. code-block:: python
+
+   import pandas as pd
+   from PinchAnalysis import PinchAnalysis
+   from PinchAnalysis.functions.calculation_optimal_HEN import HenCostModel
+
+   flux = pd.DataFrame([
+       {"id": 1, "name": "C1", "mCp": 2.0, "Ti": 20.0,  "To": 135.0, "dTmin2": 5.0},
+       {"id": 2, "name": "H1", "mCp": 3.0, "Ti": 170.0, "To": 60.0,  "dTmin2": 5.0},
+       {"id": 3, "name": "C2", "mCp": 4.0, "Ti": 80.0,  "To": 140.0, "dTmin2": 5.0},
+       {"id": 4, "name": "H2", "mCp": 1.5, "Ti": 150.0, "To": 30.0,  "dTmin2": 5.0},
+   ])
+   etude = PinchAnalysis.Object(flux)
+   modele = HenCostModel.yee_grossmann_1990_table1(dTmin=10.0)
+
+   topo = [("H1", "C1", 1), ("H1", "C2", 2), ("H2", "C1", 2)]
+   r = etude.hen_design(method="yang2025", model=modele, n_stages=2, topology=topo)
+   print(f"TAC {r.tac:.0f} (exact {r.tac_exact:.0f}) ; {r.n_units} unités")
+   print(r.df_exchangers[['HS_name', 'CS_name', 'HeatExchanged', 'ExchangeArea']].round(2))
+
+Sortie réelle :
+
+.. code-block:: text
+
+   TAC 11933 (exact 11932) ; 6 unités
+     HS_name CS_name  HeatExchanged  ExchangeArea
+   0      H1      C2          160.0         12.72
+   1      H2      C1          150.0          4.55
+   2      H1      C1           80.0          2.42
+
+Trois échangeurs de procédé et trois utilités : **6 unités**, le minimum
+calculé par le transbordement (page 3). ``r.df_exchangers`` a les colonnes de
+la méthode graphique (``draw_hen_from_df`` le dessine) ; chauffeurs et
+refroidisseurs sont dans ``r.df_utilities``.
+
+Sans ``topology=``, le GA cherche la topologie (``pop_size``, ``max_gen``,
+``seed``).
+
+Exemple 2 : le cas publié Ex2 de l'article (Fig. 6)
+---------------------------------------------------
+
+.. code-block:: python
+
+   # variante : cas publié Ex2 de Yang et al. (2025)
+   from PinchAnalysis import HEN
+
+   cas = HEN.load_case("yang2025_ex2")                  # yang2025_ex1 … ex4
+   r = HEN.solve_yang2025(cas, 3,
+                          topology=[("H2", "C1", 1), ("H1", "C2", 1), ("H1", "C3", 1)],
+                          extreme_utility={"H1": "CW"})
+   print(f"exact {r.tac_exact:.1f} ; Chen {r.tac:.0f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   exact 1116853.1 ; Chen 1119899
+
+Publié (Yang et al. 2025, Table 5) : **1 116 852 $/an**. L'écart de 1 $/an
+est l'arrondi de l'article ; la LMTD de Chen surestime le TAC de 0,27 %.
+
+Exemple 3 : rechiffrer un réseau publié
+---------------------------------------
+
+Les réseaux publiés d'autres articles sont embarqués et rechiffrés par le même
+modèle, ce qui contrôle le modèle de coût indépendamment de l'optimiseur.
+
+.. code-block:: python
+
+   from PinchAnalysis import HEN
+
+   y = HEN.published_network_tac("yee_grossmann1990_ex1")   # Yee & Grossmann, Fig. 6
+   print(round(y.tac), y.utility_loads)
+   ys = HEN.solve_published("yee_grossmann1990_ex1")        # même topologie, réoptimisée
+   print(ys.status, round(ys.tac_exact))
+   h = HEN.solve_published("huang2012_ex1")                 # Huang 2012, Fig. 3
+   print(h.status, round(h.tac_exact))
+   ex, kw, pub = HEN.published_network("toffolo2009_4sp")   # Toffolo 2009, Fig. 7
+   print(round(HEN.network_tac(ex, **kw).tac), pub["tac_usd_per_year"])
+
+Sortie réelle :
+
+.. code-block:: text
+
+   80259 {'W1': 400.0}
+   solved 80479
+   solved 76358
+   82359 82363
+
+Publié : **80 274** (Yee & Grossmann, p. 1177), **76 327** (Huang 2012,
+Fig. 3 p. 36), **82 363 $/an** (Toffolo 2009, Fig. 7).
+
+Ce qu'on personnalise
+---------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 32 48 20
+
+   * - Paramètre
+     - Effet
+     - Défaut
+   * - ``n_stages``
+     - Nombre d'étages de la superstructure
+     - ``max(N_chauds, N_froids)``
+   * - ``topology=[(chaud, froid, étage), …]``
+     - Impose les appariements ; seul le NLP tourne
+     - ``None`` (GA)
+   * - ``pop_size``, ``max_gen``, ``seed``
+     - Taille, durée et graine du GA
+     - 20, 200, 7
+   * - ``workers=N``
+     - Évaluation parallèle ; résultat identique à la série (testé)
+     - 1
+   * - ``extreme_utility={"H1": "CW"}``, ``extreme_utility_gene=True``
+     - Utilité en bout de courant, imposée ou laissée au GA
+     - —
+   * - ``n_split``, ``n_split_heat``, ``n_split_cool``
+     - Budgets de branches ``Scr``, ``Scu``, ``Shu`` de la Table 1 de Yang
+       et al. (division des courants procédé, refroidisseurs, chauffeurs)
+     - 1
+   * - ``substream_bounds="parent"`` / ``"huang2012"``
+     - Bornes des branches : température d'une branche bornée par celle du
+       courant parent, ou relâchées (Huang 2012)
+     - ``"parent"``
+   * - ``seed_topologies=[…]``
+     - Amorces du GA venant d'un autre solveur (page 6)
+     - ``None``
+   * - Colonne ``h`` [kW/(m²·K)]
+     - Coefficient de film par courant
+     - ``2·u_process``
+
+Pièges
+------
+
+- **L'optimum est local** : le GA ne garantit pas l'optimum global. Fixer
+  ``seed`` pour reproduire un résultat ; en comparer plusieurs pour juger.
+- **Le GA est long** : Ex1 de Yang (Ns = 8, population 6, 3 générations,
+  graine 1) prend ~1,5 min pour 96 466 $/an au lieu de 96 041 publiés
+  (+0,44 %). Plus de générations rapprochent de l'optimum publié.
+- **Ne pas comparer ``tac`` et ``tac_exact``** de deux méthodes différentes.
+- **Sans les bornes relâchées**, le réseau publié de l'Ex3 de Huang est hors
+  d'atteinte (283 135 $/an) : utiliser ``substream_bounds="huang2012"``.
+- **Implantation fournie** : ``method="yang2025"`` refuse ``positions=`` ;
+  utiliser ``method="layout"`` (page 6).
+
+.. admonition:: Validation : les exemples publiés
+   :class: validation
+
+   - **Yang et al. (2025), Table 5, Fig. 6** : Ex2 1 116 853 pour 1 116 852 $/an ;
+     Ex1 par le GA 96 466 pour 96 041 (+0,44 %).
+     Test : ``test_hen_yang2025_layout.py``.
+   - **Huang, Al-mutairi & Karimi (2012), Table 1, Fig. 3-5 p. 36** :
+     Ex1 76 358 / 76 327 ; Ex2 95 665 / 95 643 ; Ex3 128 224 / 128 169 $/an
+     (< 0,05 %). Test : ``test_huang_karimi_2012.py``.
+   - **Toffolo (2009), Fig. 7-8** : 4SP 82 359 / 82 363 $/an, 5 unités ;
+     6SP 573,1 / 573,2 k$/an, 8 unités, ``ΔTmin`` actif. Seul le chiffrage est
+     reproduit, pas l'algorithme de Toffolo. Test : ``test_toffolo_2009.py``.
+   - **Yee & Grossmann (1990), Fig. 6** : 80 259 / 80 274 $/an (−0,02 %), aires
+     à 0,2 m² ; topologie réoptimisée 80 479 (+0,25 %).
+     Test : ``test_yee_grossmann_1990.py``.
+
+   Source : **L. Yang, Z. Yang, N. Akram, C. Chang, W. Mo, W. Shen, N. Zhang,
+   R. Smith, *A hybrid algorithm framework for heat exchanger networks synthesis
+   considering the optimal locations of multiple utilities*, Chem. Eng. Sci.
+   301 (2025) 120732, doi:10.1016/j.ces.2024.120732** ; **K. F. Huang et al.,
+   Chem. Eng. Sci. 73 (2012) 30-43** ; **A. Toffolo, Appl. Therm. Eng. 29
+   (2009) 3518**.

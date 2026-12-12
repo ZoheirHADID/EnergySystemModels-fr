@@ -1,21 +1,34 @@
 .. _pinch_methode:
 
-La méthode de pincement, pas à pas
-==================================
+1. Cibles énergétiques : courbes composites, pincement et MER
+=============================================================
 
 À quoi ça sert
 --------------
 
-Cette page explique **comment** le module calcule ses quatre chiffres — utilité
-chaude minimale, utilité froide minimale, récupération, température de
-pincement — et **comment les interpréter** pour décider des appariements. Chaque
-sortie est reprise de l'exécution réelle : les valeurs viennent de la
-bibliothèque, jamais d'un calcul à la main.
+Avant de dessiner un seul échangeur, on calcule les **cibles** :
 
-La référence méthode est I. C. Kemp, *Pinch Analysis and Process Integration*,
-2e éd. (2007), citée par module. Le problème résolu est l'exemple de formation du
-guide, décrit dans :doc:`index` (quatre flux, ``ΔTmin = 10 °C``, soit
-``dTmin2 = 5 K``).
+- l'**utilité chaude minimale** ``Heating_duty`` (vapeur, four, résistances) ;
+- l'**utilité froide minimale** ``Cooling_duty`` (eau, aéroréfrigérant) ;
+- la **récupération de chaleur maximale** ``heat_recovery`` entre les flux
+  (cible MER, *maximum energy recovery*) ;
+- la **température de pincement** ``Pinch_Temperature``.
+
+Ces quatre chiffres sont calculés à la construction de
+``PinchAnalysis.Object`` (cascade de Linnhoff & Hindmarsh 1983, présentation de
+Kemp 2007). Aucun réseau n'est encore choisi : les méthodes 2 à 6 partent de
+ces cibles. Chaque sortie est reprise de l'exécution réelle.
+
+.. figure:: ../images/schema_pinch_base.svg
+   :alt: Schéma d'une analyse Pinch de base
+   :align: center
+   :width: 100%
+
+   Deux flux chauds à refroidir et deux flux froids à chauffer. L'analyse
+   détermine combien de chaleur ils peuvent s'échanger, donc les utilités
+   réellement nécessaires.
+
+Exemple de formation : quatre flux, ``ΔTmin = 10 °C`` (soit ``dTmin2 = 5 K``).
 
 .. list-table::
    :widths: 12 12 12 12 12 40
@@ -154,10 +167,39 @@ Sortie réelle :
 
    Qh,min : 397.5 kW   Qc,min : 47.5 kW   récupération : 602.5 kW
 
+Récupération de chaleur maximale (MER)
+--------------------------------------
+
 La récupération se déduit par bilan : besoin total des flux froids
 (``400 + 600 = 1000 kW``) moins l'utilité chaude (``1000 − 397,5 = 602,5 kW``)
 — ou, ce qui revient au même, offre totale des chauds (``650 kW``) moins
 l'utilité froide (``650 − 47,5 = 602,5 kW``).
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 20 20 20
+
+   * - Grandeur
+     - Sans intégration
+     - Cible MER
+     - Gain
+   * - Utilité chaude
+     - 1 000 kW
+     - 397,5 kW
+     - −60 %
+   * - Utilité froide
+     - 650 kW
+     - 47,5 kW
+     - −93 %
+   * - Chaleur échangée entre flux
+     - 0
+     - 602,5 kW
+     - —
+
+La cible MER est une **borne** : aucun réseau ne fait mieux au même ``ΔTmin``.
+Un réseau réel l'approche (méthode graphique, :doc:`graphique`) ou s'en écarte
+volontairement pour économiser de la surface (méthodes de coût,
+:doc:`superstructure`).
 
 Étape 4 — lire les courbes composites
 -------------------------------------
@@ -191,7 +233,7 @@ utilités à plusieurs niveaux (vapeur HP/MP/BP, économiseur).
 
 Le pincement coupe le procédé en deux zones indépendantes — ici 55 °C en
 températures décalées, soit **60 °C côté chaud** et **50 °C côté froid**. Il
-impose trois règles, respectées par le réseau de :doc:`reseau_echangeurs` :
+impose trois règles, respectées par la méthode graphique (:doc:`graphique`) :
 
 1. ne jamais transférer de chaleur **à travers** le pincement ;
 2. **au-dessus** du pincement : aucune utilité froide ;
@@ -265,7 +307,7 @@ de surface.
    **Choix du ΔTmin** : 10–20 °C pour un procédé standard, 3–5 °C en cryogénie,
    20–40 °C en haute température (Kemp 2007). L'optimum ne se trouve pas sur la
    seule énergie : il se trouve sur le **coût total annualisé** (utilités +
-   surface), que chiffre :doc:`reseau_echangeurs`.
+   surface), que chiffrent les méthodes 4 à 6 (:doc:`superstructure`).
 
 Pièges
 ------
@@ -291,8 +333,8 @@ Pièges
 Pour aller plus loin
 --------------------
 
-- L'exemple complet, avec la figure du réseau : :doc:`index`.
-- Les deux méthodes de réseau et leurs coûts : :doc:`reseau_echangeurs`.
+- Le premier réseau, à partir de ces cibles : :doc:`graphique`.
+- Les validations de toutes les méthodes : :doc:`validations`.
 - Les cas limites mesurés : :doc:`limites`.
 - La validation contre la littérature : l'exemple TC3 de Linnhoff & Hindmarsh
   (1983, tables 1 et 2, p. 746-747) est vérifié par
