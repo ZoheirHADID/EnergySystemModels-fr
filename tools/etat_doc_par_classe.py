@@ -225,6 +225,20 @@ def main(argv: list[str] | None = None) -> int:
         if ancien.startswith("—") or ancien.startswith("Sans objet"):
             bilan["sans objet"] += 1
             continue
+        if classe.startswith("old/"):
+            # ancienne version remplacée, absente du paquet PyPI (dossier Old sans
+            # __init__.py) : la documenter comme utilisable serait faux. Sans objet
+            # si une page la signale comme telle ; sinon, verdict ordinaire.
+            citantes = sorted(r for r, p in pages.items() if _cite(classe, p["texte"]))
+            if citantes:
+                doc, illu = (f"Sans objet — ancienne version remplacée, absente du paquet PyPI ; "
+                             f"signalée comme telle dans `{citantes[0]}`", "—")
+                bilan["sans objet"] += 1
+                if doc != ancien or illu != cells[5].strip():
+                    changes.append(f"{classe}: {ancien.split(' —')[0]}  ->  {doc}")
+                    cells[4], cells[5] = f" {doc} ", f" {illu} "
+                    lignes[i] = "|".join(cells).replace("\x00", "\\|")
+                continue
         doc, illu = _verdict(classe, pages, noeuds)
         bilan[doc.split(" ")[0]] += 1
         if doc != ancien or illu != cells[5].strip():

@@ -3966,3 +3966,12 @@ expliqués dans la page.
 
 - **Fait.** `banc_doc.py --all` lancé (1,9 Go libres) pour chercher d'autres reculs du type de la page `api` ; arrêté par le système (mémoire basse) après 28 pages, **aucun recul** parmi elles ; `banc_doc.json` inchangé. Non relancé (accord de Zoheir requis).
 - **Suivant.** K7 : `old/*` des CTA ; banc complet quand Zoheir le relance.
+
+## 2026-12-12 (256) — K7 clos : anciennes versions des CTA « sans objet »
+
+- **Unité.** `old/AirMix.Object`, `old/FreshAir.Object`, `old/Humidifier.Object` (`003-ahu_modules/composant_anciennes_versions`).
+- **Décision.** Pas d'exemple ni de figure : ces modules sont remplacés et absents du paquet PyPI (dossiers `Old` sans `__init__.py`, revérifié) ; la page le dit et renvoie aux modules actuels. Les documenter comme utilisables serait faux.
+- **Fait.** Règle ajoutée à `tools/etat_doc_par_classe.py` : une classe `old/*` citée par une page → « Sans objet — ancienne version remplacée, absente du paquet PyPI ; signalée comme telle dans `<page>` » (verdict ordinaire si aucune page ne la cite). Fichier d'état réécrit côté bibliothèque.
+- **Mesuré.** ✅ 370 ; 🟡 3 (pinch, laissées) ; ❌ 55 ; 57 sans objet ; aucun recul.
+- **ROADMAP.** K7 `fait`.
+- **Suivant.** ❌ 55 classes absentes : les relever et les trier (documentables / sans objet), une page à la fois.
