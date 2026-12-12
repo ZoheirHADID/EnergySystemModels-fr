@@ -3853,3 +3853,10 @@ expliqués dans la page.
 - **Banc.** page cran 5. **Build.** 0 warning.
 - **Quota.** Semaine renouvelée le 2026-12-12 à 01:00, jour 1 : règle normale (arrêt à 90 % du budget du jour).
 - **Suivant.** K5 : `008-meteo/degres_jours` (pas de figure), puis achat d'énergie, CEE.
+
+## 2026-12-12 (240) — K5 : DJU COSTIC selon l'amplitude du jour
+
+- **Unité.** `008-meteo/degres_jours` (aucune figure jusqu'ici), section « Exemple : trois journées types ».
+- **Fait.** `008_dju_costic_amplitude.svg` (fonction `generate_dju_costic_plot`) : DJU de chauffage (base 18 °C) et de rafraîchissement (base 23 °C) rendus par `DJU_costic` selon Tm, pour des amplitudes de 4, 10 et 20 K, contre la moyenne simple ; les trois journées de l'exemple redonnent 12,000 / 4,589 + 0,0244 / 4,0000. Rendu relu sur aperçu PNG.
+- **Banc.** page cran 5. **Build.** 0 warning.
+- **Suivant.** K5 : achat d'énergie (composantes d'une facture), puis CEE.

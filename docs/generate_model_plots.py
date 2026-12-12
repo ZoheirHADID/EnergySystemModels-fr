@@ -3023,6 +3023,53 @@ def generate_ipmvp_reference_suivi_plot() -> None:
     plt.close(fig)
 
 
+def generate_dju_costic_plot() -> None:
+    """DJU_costic selon la température moyenne du jour, pour trois amplitudes (008-meteo/degres_jours)."""
+    import numpy as np
+    from MeteoCiel.DJU_costic import DJU_costic
+
+    tm = np.linspace(0, 32, 321)
+    couleurs = {4: "#2b6cb0", 10: "#dd6b20", 20: "#38a169"}
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.8))
+    for amp, c in couleurs.items():
+        ch = [DJU_costic(t - amp / 2, t + amp / 2)[0] for t in tm]
+        rf = [DJU_costic(t - amp / 2, t + amp / 2)[1] for t in tm]
+        g.plot(tm, ch, color=c, lw=1.4, label=f"amplitude {amp} K")
+        d.plot(tm, rf, color=c, lw=1.4, label=f"amplitude {amp} K")
+    g.plot(tm, np.clip(18 - tm, 0, None), "k--", lw=0.9, label="moyenne simple : 18 − Tm")
+    d.plot(tm, np.clip(tm - 23, 0, None), "k--", lw=0.9, label="moyenne simple : Tm − 23")
+    jours = [(2, 10), (5, 25), (24, 30)]
+    for tmin, tmax in jours:
+        c_, r_ = DJU_costic(tmin, tmax)
+        t = (tmin + tmax) / 2
+        print(f"{tmin}/{tmax} : Tm {t} chauffage {c_:.3f} raf {r_:.4f}")
+        g.plot(t, c_, "o", color="#c53030", ms=5, zorder=5)
+        d.plot(t, r_, "o", color="#c53030", ms=5, zorder=5)
+    g.annotate("2 / 10 °C : 12,000", xy=(6, 12), xytext=(8, 14.5), fontsize=7, color="#c53030",
+               arrowprops=dict(arrowstyle="->", color="#c53030", lw=0.7))
+    g.annotate("5 / 25 °C : 4,589", xy=(15, DJU_costic(5, 25)[0]), xytext=(19, 7), fontsize=7, color="#c53030",
+               arrowprops=dict(arrowstyle="->", color="#c53030", lw=0.7))
+    d.annotate("24 / 30 °C : 4,000", xy=(27, 4), xytext=(14, 6), fontsize=7, color="#c53030",
+               arrowprops=dict(arrowstyle="->", color="#c53030", lw=0.7))
+    d.annotate("5 / 25 °C : 0,0244", xy=(15, DJU_costic(5, 25)[1]), xytext=(4, 2.5), fontsize=7, color="#c53030",
+               arrowprops=dict(arrowstyle="->", color="#c53030", lw=0.7))
+    g.set_title("chauffage, base 18 °C", fontsize=9)
+    d.set_title("rafraîchissement, base 23 °C", fontsize=9)
+    for a in (g, d):
+        a.set_xlabel("température moyenne du jour Tm (°C)")
+        a.set_ylabel("DJU du jour")
+        a.set_xlim(0, 32)
+        a.set_ylim(0, 18 if a is g else 9)
+        a.spines["top"].set_visible(False)
+        a.spines["right"].set_visible(False)
+        a.grid(alpha=0.3, lw=0.5)
+        a.legend(fontsize=7, frameon=False, loc="upper right" if a is g else "upper left")
+    fig.tight_layout()
+    fig.savefig(IMAGES / "008_dju_costic_amplitude.svg", format="svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -3074,6 +3121,7 @@ def main() -> None:
     generate_courbe_plr_plot()
     generate_reseau_thermique_ports_plot()
     generate_ipmvp_reference_suivi_plot()
+    generate_dju_costic_plot()
     print("generated real model plots")
 
 

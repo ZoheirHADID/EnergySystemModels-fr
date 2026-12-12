@@ -76,6 +76,16 @@ de rafraîchissement (cas 5 / 25 °C), ce qu'une formule en moyenne simple ne
 restitue pas : avec :math:`T_m` = 15 °C, elle aurait donné 3 DJU de chauffage et
 aucun de rafraîchissement.
 
+.. figure:: ../images/008_dju_costic_amplitude.svg
+   :alt: DJU de chauffage et de rafraîchissement calculés par DJU_costic selon la température moyenne, pour trois amplitudes journalières
+   :align: center
+   :width: 652px
+
+   ``DJU_costic`` pour des journées d'amplitude 4, 10 et 20 K, selon leur température moyenne ; en tirets, la
+   moyenne simple. Loin des bases, les courbes se confondent avec elle (2 / 10 °C : 12,000). Près d'une base,
+   l'écart grandit avec l'amplitude : la journée 5 / 25 °C (20 K) compte 4,589 DJU de chauffage au lieu de 3 et
+   0,0244 de rafraîchissement au lieu de 0. Les points rouges sont les trois journées de l'exemple.
+
 Paramètres à personnaliser
 --------------------------
 
