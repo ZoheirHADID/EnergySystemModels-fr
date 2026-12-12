@@ -171,6 +171,12 @@ Personnaliser
    * - ``training_years``
      - 3 par défaut
      - années passées dont le modèle apprend
+   * - ``distribution``
+     - ``'median'`` par défaut, ou ``'quantiles'``
+     - ``'quantiles'`` élargit l'écart entre heures chères et bon marché (voir plus bas)
+   * - ``quantile_months``
+     - 6 par défaut
+     - mois appris, de prix moyen le plus proche, utilisés par ``'quantiles'``
    * - ``window_days`` (``DayAheadPrice``)
      - 364 par défaut
      - jours passés utilisés pour prévoir demain
@@ -243,6 +249,43 @@ Sortie réelle :
   prix par mois, il annonce 54 kEUR par MW au lieu de 87 sous 40 EUR/MWh, et 14 au lieu de 31
   sous 20 EUR/MWh. Même constat sur 2024 : 40 au lieu de 79, et 5 au lieu de 30.
 * Ces prix moyens étaient les vrais. Dans une étude, l'erreur du marché à terme s'ajoute.
+
+Variante : ``distribution='quantiles'``. L'ordre des heures reste celui du modèle ; leurs écarts
+au prix moyen sont repris des mois appris de niveau le plus proche. Même test, un prix par mois :
+
+.. code-block:: python
+
+   for distribution in ("median", "quantiles"):
+       a = SpotPriceFR.AnnualHourlyPrice()
+       a.scenario = SpotPriceFR.weather_year_scenario(donnees, 2024, 2025)
+       a.price_level_EUR_MWh = par_mois
+       a.distribution = distribution              # 'median' : défaut
+       a.calculate()
+       p, e = a.price_EUR_MWh, a.evaluate(reel)
+       print(f"{distribution} : erreur horaire {e['MAE_EUR_MWh']:.1f} EUR/MWh")
+       for seuil in (20, 40):
+           gain = lambda prix: (seuil - prix).clip(lower=0).sum() / 1000
+           print(f"   sous {seuil} EUR/MWh : {(p < seuil).sum()} h prévues, {(reel < seuil).sum()} h réelles ; "
+                 f"gain par MW {gain(p):.0f} kEUR prévu, {gain(reel):.0f} kEUR réel")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   median : erreur horaire 25.9 EUR/MWh
+      sous 20 EUR/MWh : 1147 h prévues, 2116 h réelles ; gain par MW 14 kEUR prévu, 31 kEUR réel
+      sous 40 EUR/MWh : 2647 h prévues, 3402 h réelles ; gain par MW 54 kEUR prévu, 87 kEUR réel
+   quantiles : erreur horaire 27.3 EUR/MWh
+      sous 20 EUR/MWh : 1843 h prévues, 2116 h réelles ; gain par MW 28 kEUR prévu, 31 kEUR réel
+      sous 40 EUR/MWh : 3039 h prévues, 3402 h réelles ; gain par MW 77 kEUR prévu, 87 kEUR réel
+
+* Le gain prévu sous 40 EUR/MWh passe de 54 à 77 kEUR par MW, pour 87 réels ; sous 20 EUR/MWh,
+  de 14 à 28 pour 31.
+* L'erreur horaire augmente un peu, de 25,9 à 27,3 EUR/MWh : chaque heure est moins bien prévue,
+  mais la répartition des prix est plus proche de la réalité.
+* Ce n'est pas un gain assuré. La documentation de la classe chiffre le cas inverse sur les huit
+  premiers mois de 2026 (scénario réel) : 38,9 kEUR prévus avec ``'quantiles'``, 46,5 avec le
+  défaut, pour 65,6 réels sous 40 EUR/MWh. Calculez les deux et présentez l'écart.
 
 Pour décider d'un investissement, calculez aussi le gain sur les prix réels des dernières
 années (``donnees["spot_EUR_MWh"]``) et présentez les deux résultats.

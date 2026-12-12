@@ -3874,3 +3874,10 @@ expliqués dans la page.
 - **Fait.** `010_prix_spot_prevision_jour.svg` (fonction `generate_prix_spot_jour_plot`) : prévision `DayAheadPrice` du 10/06/2026 contre le prix réel, six heures choisies en vert ; moyenne prévue 43,45, réelle 33,49, heures choisies −0,04 EUR/MWh (valeurs de la page, `assert`). Le banc avait **reculé au cran 1** : la lib (VB78, 2026-12-11) refuse maintenant un facteur négatif, le bloc « signe faux : accepté » levait `SpotPriceError`. Bloc réécrit en refus exécuté + `out_of_range_share` pour 1,5 et 2,0 (20 % et 83 %). Piège « série modifiée sur place » retiré : la série doublée est relue (86,91 EUR/MWh), vérifié par exécution. BUGS_LIB : entrée `SpotPriceFR` passée à « partiellement corrigé » (constats 2 et 3 corrigés, constat 1 atténué par l'option `distribution='quantiles'`).
 - **Banc.** page revenue au cran 5. **Build.** 0 warning.
 - **Suivant.** Décrire l'option `distribution='quantiles'` de VB78 dans la page (gain sous 40 EUR/MWh) ; K5 : CEE.
+
+## 2026-12-12 (243) — `AnnualHourlyPrice(distribution='quantiles')` décrit (VB78)
+
+- **Unité.** `010-achat-energie/prix_spot_prevision`, section « Peut-on s'y fier pour un investissement ? » et table « Personnaliser ».
+- **Fait.** Variante exécutée : même test (2025 prévue avec la météo de 2024, prix par mois réels), `'median'` contre `'quantiles'` : erreur horaire 25,9 → 27,3 EUR/MWh ; gain par MW sous 40 EUR/MWh 54 → 77 kEUR (87 réels), sous 20 EUR/MWh 14 → 28 (31 réels). Cas inverse de 2026 cité depuis la docstring de la classe (38,9 contre 46,5 pour 65,6 réels), sans recommandation tranchée. `distribution` et `quantile_months` ajoutés à la table des réglages.
+- **Banc.** page cran 5. **Build.** 0 warning.
+- **Suivant.** K5 : CEE.
