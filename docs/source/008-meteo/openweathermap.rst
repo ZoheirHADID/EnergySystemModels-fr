@@ -124,6 +124,16 @@ La bibliothèque convertit les **kelvins en °C** et les **hPa en Pa** ; le
 ``Timestamp`` est l'heure de l'appel sur votre machine, pas l'heure de la mesure
 fournie par l'API.
 
+.. figure:: ../images/schema_openweathermap_appel.svg
+   :alt: Chaîne d'un appel OpenWeatherMap : clé, requête, réponse, conversion, tableau
+   :align: center
+   :width: 700px
+
+   Ce que fait ``API_call_location``, relevé dans le code (``get_weather.py``,
+   ``OpenWeatherMap_call_location.py``) : la clé est cherchée dans la variable d'environnement, puis dans
+   ``config.ini``, sinon ``MissingApiKeyError`` ; la réponse donne la température en K et la pression en
+   hPa, converties en °C et en Pa.
+
 Paramètres à personnaliser
 --------------------------
 
@@ -207,6 +217,9 @@ Pièges
   clé, ``MissingApiKeyError``.
 - ``Town`` n'est pas utilisé : l'appel se fait **toujours** par coordonnées, il
   n'existe pas d'appel par nom de ville.
+- **La clé circule en clair** : la requête est envoyée en ``http://``, non chiffré,
+  clé comprise dans l'adresse. Sur un réseau partagé, elle peut être lue en chemin.
+  Défaut signalé (``BUGS_LIB.md``).
 - En cas de coupure, ``get_weather`` lève l'exception de ``requests`` (délai de
   5 s) sans réessayer : c'est à l'appelant de réessayer plus tard.
 - ``OpenWeatherMap.SQlite_OpenWeatherMap`` s'importe depuis le 28/09/2026 (il

@@ -3938,3 +3938,10 @@ expliqués dans la page.
 - **Fait.** `011_cee_fiches_applicables.svg` (fonction `generate_cee_fiches_applicables_plot`) : `fiches_applicables` au 1er de chaque mois, 2015-2026, total et industrie ; `assert` sur 199 / 214 / 32 de la page. Lu : maximum 232 au 01/01/2025 ; le 29/10/2026, 27 fiches cessent de s'appliquer (214 → 187, jour exact recherché jour par jour) ; 185 au 01/12/2026, dont 26 en industrie.
 - **Banc.** page cran 5. **Build.** 0 warning. **F6 à sec.** ✅ 366 ; 🟡 10 ; aucun recul.
 - **Suivant.** K7 : `openweathermap` (`MissingApiKeyError`).
+
+## 2026-12-12 (252) — K7 : schéma d'appel OpenWeatherMap ; clé envoyée en http
+
+- **Unité.** `008-meteo/openweathermap` (`MissingApiKeyError` ; page sans figure).
+- **Fait.** `schema_openweathermap_appel.svg` (fonction `generate_openweathermap_schema`) : clé (variable d'environnement → `config.ini` → `MissingApiKeyError`), requête, réponse K/hPa, conversion (−273,15 ; ×100), tableau ; relevé dans `get_weather.py` et `OpenWeatherMap_call_location.py`, `assert` sur `ENV_API_KEY` et la classe d'erreur. Pas de courbe : l'exemple de la page fonctionne sur une réponse construite, une courbe montrerait des données inventées. Défaut trouvé en lisant le code : requête en `http://`, clé en clair → BUGS_LIB (ouvert) et piège ajouté à la page.
+- **Banc.** page cran 5. **Build.** 0 warning. **F6 à sec.** ✅ 367 ; 🟡 9 ; aucun recul.
+- **Suivant.** K7 : pinch (`HenCostModel`, `UtilitySpec`, `IsothermalStreamError` — pages de doc seulement, module non modifié), `UnknownHumidGasSpeciesError`, `registry`, `old/*`.

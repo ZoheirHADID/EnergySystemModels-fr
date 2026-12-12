@@ -3396,6 +3396,40 @@ def generate_cee_fiches_applicables_plot() -> None:
     plt.close(fig)
 
 
+def generate_openweathermap_schema() -> None:
+    """Chaîne d'un appel OpenWeatherMap (008-meteo/openweathermap) : clé, requête, conversion, tableau."""
+    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+    from OpenWeatherMap.get_weather import ENV_API_KEY, MissingApiKeyError
+
+    assert ENV_API_KEY == "OPENWEATHERMAP_API_KEY" and issubclass(MissingApiKeyError, RuntimeError)
+    boites = [
+        ("1. clé d'API", "variable d'environnement\nOPENWEATHERMAP_\nAPI_KEY ; sinon\nconfig.ini ; sinon\nMissingApiKeyError", "#ebf4ff"),
+        ("2. requête", "GET en http (non\nchiffré) vers\napi.openweathermap.org\nlat, lon, clé\ndélai 5 s", "#ebf4ff"),
+        ("3. réponse JSON", "main.temp en K\nmain.humidity en %\nmain.pressure en hPa", "#fffaf0"),
+        ("4. conversion", "T = temp − 273,15\nP = pressure × 100", "#fffaf0"),
+        ("5. tableau", "T(°C), RH(%), P(Pa)\nTimestamp = heure\nde l'appel (machine)", "#f0fff4"),
+    ]
+    plt.close("all")
+    fig, ax = plt.subplots(figsize=(11, 3.0))
+    ax.set_xlim(0, 10)
+    ax.set_ylim(0, 2.6)
+    ax.axis("off")
+    largeur = 1.78
+    for k, (titre, texte, couleur) in enumerate(boites):
+        x = 0.05 + k * 2.0
+        ax.add_patch(FancyBboxPatch((x, 0.45), largeur, 1.55, boxstyle="round,pad=0.02",
+                                    fc=couleur, ec="#4a5568", lw=0.9))
+        ax.text(x + largeur / 2, 1.78, titre, ha="center", va="center", fontsize=8.5, weight="bold")
+        ax.text(x + largeur / 2, 1.0, texte, ha="center", va="center", fontsize=7.3, linespacing=1.4)
+        if k:
+            ax.add_patch(FancyArrowPatch((x - 0.18, 1.22), (x - 0.01, 1.22),
+                                         arrowstyle="-|>", mutation_scale=10, color="#4a5568"))
+    ax.text(5, 0.18, "API_call_location(lat, lon) — lat et lon en chaînes de caractères",
+            ha="center", va="center", fontsize=7.5, style="italic", color="#4a5568")
+    fig.savefig(IMAGES / "schema_openweathermap_appel.svg", format="svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -3455,6 +3489,7 @@ def main() -> None:
     generate_noyau_calcul_lot_plot()
     generate_control_valve_dpmax_plot()
     generate_cee_fiches_applicables_plot()
+    generate_openweathermap_schema()
     print("generated real model plots")
 
 

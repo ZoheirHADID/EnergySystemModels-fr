@@ -1943,3 +1943,10 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Attendu.** Exemples de docstring corrigés (`model='ashrae', ashrae_code=…` ; `area_ratio_straight=…` pour ED5-1), idéalement exécutés par un doctest.
 - **Traitement dans le guide.** Figure `004_elements_reseau_perte_debit.svg` de `004-hydraulic/resolution_circuit` construite avec les paramètres corrects (`area_ratio_straight=1.0`).
 - **Statut.** ouvert.
+
+## `OpenWeatherMap.get_weather` — clé d'API envoyée en http non chiffré (2026-12-12)
+
+- **Page concernée** : `docs/source/008-meteo/openweathermap.rst`.
+- **Constat** : `get_weather()` construit `http://api.openweathermap.org/data/2.5/weather?lat=…&lon=…&appid=<clé>` (lignes 68 et 73) ; la clé part en clair dans l'adresse.
+- **Proposition** : passer l'adresse en `https://`, après vérification que l'API y répond.
+- **Statut** : ouvert. Signalé dans les pièges de la page.

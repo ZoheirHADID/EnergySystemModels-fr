@@ -1904,8 +1904,10 @@
   "docs/source/008-meteo/openweathermap.rst": {
    "blocs": 3,
    "empreinte": "e675b4985eaa424d",
-   "mesure": "2026-12-10T01:17",
-   "figures": [],
+   "mesure": "2026-12-12T03:19",
+   "figures": [
+    "../images/schema_openweathermap_appel.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": 1,
