@@ -3484,6 +3484,45 @@ def generate_fumees_point_rosee_plot() -> None:
     plt.close(fig)
 
 
+def generate_registre_sources_plot() -> None:
+    """Sources du registre bibliographique (api) par décennie, détenues ou non (list_sources, get_source)."""
+    from ThermodynamicCycles.References import get_source, list_sources
+
+    sources = [get_source(k) for k in list_sources()]
+    sans_annee = [s for s in sources if not s.year]
+    datees = [s for s in sources if s.year]
+    decennies = list(range(min(s.year for s in datees) // 10 * 10, max(s.year for s in datees) // 10 * 10 + 1, 10))
+    detenues = [sum(1 for s in datees if s.year // 10 * 10 == d and s.available) for d in decennies]
+    absentes = [sum(1 for s in datees if s.year // 10 * 10 == d and not s.available) for d in decennies]
+    chemins = [s for s in sources if s.path]
+    trouves = [s for s in chemins if Path(s.path).exists()]
+    print(f"{len(sources)} sources ; {sum(not s.available for s in sources)} non détenues ; "
+          f"{len(sans_annee)} sans année ; chemins {len(trouves)}/{len(chemins)} ; "
+          f"depuis 2020 : {sum(1 for s in datees if s.year >= 2020)}")
+
+    plt.close("all")
+    fig, ax = plt.subplots(figsize=(8, 3.6))
+    x = list(range(len(decennies)))
+    ax.bar(x, detenues, color="#2b6cb0", width=0.7, label="détenue (available = True)")
+    ax.bar(x, absentes, bottom=detenues, color="#dd6b20", width=0.7, label="non détenue")
+    for i, (a, b) in enumerate(zip(detenues, absentes)):
+        if a + b:
+            ax.text(i, a + b + 0.8, str(a + b), ha="center", fontsize=8)
+    ax.set_xticks(x, [str(d) for d in decennies], fontsize=8)
+    ax.set_ylabel("sources du registre")
+    ax.set_xlabel("décennie de publication (année de début)")
+    ax.text(0.02, 0.95, f"{len(sources)} sources, dont {len(sans_annee)} sans année (non tracées)\n"
+            f"{len(trouves)} chemins de fichier sur {len(chemins)} trouvés sur le disque",
+            transform=ax.transAxes, va="top", fontsize=8, color="#4a5568")
+    ax.legend(fontsize=8, frameon=False, loc="center left")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.grid(axis="y", alpha=0.3, lw=0.5)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "api_registre_sources.svg", format="svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -3545,6 +3584,7 @@ def main() -> None:
     generate_cee_fiches_applicables_plot()
     generate_openweathermap_schema()
     generate_fumees_point_rosee_plot()
+    generate_registre_sources_plot()
     print("generated real model plots")
 
 

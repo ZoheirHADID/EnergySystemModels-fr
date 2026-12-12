@@ -2438,9 +2438,11 @@
   },
   "docs/source/api.rst": {
    "blocs": 14,
-   "empreinte": "b5b085bedb01596e",
-   "mesure": "2026-12-11T10:39",
-   "figures": [],
+   "empreinte": "58fc05b5c0f52efa",
+   "mesure": "2026-12-12T03:40",
+   "figures": [
+    "images/api_registre_sources.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": 1,

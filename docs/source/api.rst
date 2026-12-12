@@ -202,9 +202,27 @@ Sortie réelle :
 
 .. code-block:: text
 
-   141 sources, 5 non détenues : ashrae_dfdb_2016, imi_ta_fiches, iso_9906, miller_ifs, nf_en_1506
+   146 sources, 5 non détenues : ashrae_dfdb_2016, imi_ta_fiches, iso_9906, miller_ifs, nf_en_1506
    {'source': 'ashrae_fundamentals_2021', 'title': 'ASHRAE Handbook-Fundamentals', 'edition': '2021 SI', 'chapter': '21', 'section': '3.1 Friction Losses', 'table': '', 'page': '609', 'note': '', 'available': True}
    ASHRAE Duct Fitting Database (2016), p.1 | détenu : False
+
+.. figure:: images/api_registre_sources.svg
+   :alt: Sources du registre bibliographique par décennie de publication, détenues ou non
+   :align: center
+   :width: 640px
+
+   Les 146 sources du registre (``list_sources``, ``get_source``) par décennie de publication. Cinq
+   n'ont pas d'année (``year = 0`` : formation interne, fiches IMI TA, IPMVP, ISO 9906, NF EN 1506) et
+   ne sont pas tracées. Les cinq non détenues sont en orange.
+
+.. admonition:: Validation
+   :class: important
+
+   Le registre ne calcule rien : ce qui se vérifie, c'est que chaque ouvrage
+   cité existe là où il est déclaré. ``test/Core/test_registre_chemins_sources.py``
+   (14 tests, relancés le 12/12/2026, tous verts) contrôle que les chemins
+   résolvent depuis la racine ``ESM_BIBLIO_ROOT`` ; au tracé de la figure,
+   les 132 chemins renseignés sur 146 sources sont trouvés sur le disque.
 
 Pièges :
 

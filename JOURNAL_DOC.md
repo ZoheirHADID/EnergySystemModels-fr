@@ -3952,3 +3952,12 @@ expliqués dans la page.
 - **Fait.** `ports_fumees_point_rosee.svg` (fonction `generate_fumees_point_rosee_plot`) dans la section « Éprouver le modèle » : `T_condensation` du port (formule de type Tetens, `FluidPort.py` l. 829-838) contre Tsat CoolProp à p_H2O, 0,2 à 30 % de vapeur ; écart au plus 0,026 K au-dessus de 611 Pa ; `assert` sur 52,84 °C de l'exemple. Encadré Validation (comparaison CoolProp, cp/λ/μ non confrontés, dit). Défaut trouvé : gaz sec ou p_H2O ≤ 610,78 Pa → `T_condensation = 0.0` (0,4 % : CoolProp −5,52 °C) → BUGS_LIB (ouvert), texte de la page.
 - **Banc.** page cran 5. **Build.** 0 warning. **F6 à sec.** ✅ 368 ; 🟡 8 ; aucun recul.
 - **Suivant.** K7 : `registry.Citation`/`Source` (page `api`), puis `old/*` des CTA.
+
+## 2026-12-12 (254) — K7 : registre des sources ; recul de la page api rattrapé
+
+- **Unité.** `api` (`registry.Citation`, `registry.Source`).
+- **Constat.** Banc de la page au cran 2 (recul) : le registre de la bibliothèque compte 146 sources (141 publiées). Sortie recalée par exécution.
+- **Fait.** `api_registre_sources.svg` (fonction `generate_registre_sources_plot`) : sources par décennie, détenues ou non ; 5 sans année (`year = 0`) non tracées, nommées dans la légende. Encadré Validation : `test_registre_chemins_sources.py` (14 verts) et 132/132 chemins trouvés sur le disque au tracé.
+- **Banc.** page cran 5 (était 2). **Build.** 0 warning. **F6 à sec.** ✅ 370 ; 🟡 6 ; aucun recul.
+- **Risque noté.** D'autres pages peuvent avoir reculé de la même façon (bibliothèque modifiée par une autre session) : banc complet à relancer quand la mémoire le permet.
+- **Suivant.** K7 : `old/*` des CTA (sans exemple exécuté) ; puis banc complet.
