@@ -1950,3 +1950,11 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Constat** : `get_weather()` construit `http://api.openweathermap.org/data/2.5/weather?lat=…&lon=…&appid=<clé>` (lignes 68 et 73) ; la clé part en clair dans l'adresse.
 - **Proposition** : passer l'adresse en `https://`, après vérification que l'API y répond.
 - **Statut** : ouvert. Signalé dans les pièges de la page.
+
+## `FluidPort.set_humid_gas_mixture` — point de rosée 0,0 °C pour un gaz sec ou très peu humide (2026-12-12)
+
+- **Page concernée** : `docs/source/ports_connexions.rst`.
+- **Constat** : `FluidPort.py` l. 829-838 : si la pression partielle de vapeur est ≤ 610,78 Pa, ou s'il n'y a pas de H2O, `T_condensation = 0.0`. Exécuté : air sec (N2 79, O2 21) → 0,0 ; 0,4 % de vapeur sous 1 atm → 0,0, alors que CoolProp donne −5,52 °C.
+- **Risque** : 0,0 °C se lit comme un point de rosée mesuré ; un gaz sec n'en a pas, et un gaz froid peu humide condense (ou givre) sous 0 °C.
+- **Attendu** : `None` pour un gaz sans vapeur (comme le statut « non mesuré » de la bibliothèque) ; sous 611 Pa, le point de rosée réel (ou de givre), ou un refus explicite.
+- **Statut** : ouvert. Signalé dans la page (figure et texte).

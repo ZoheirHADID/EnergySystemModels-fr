@@ -4378,10 +4378,11 @@
   "docs/source/ports_connexions.rst": {
    "blocs": 10,
    "empreinte": "bced44ab34c08704",
-   "mesure": "2026-12-09T21:53",
+   "mesure": "2026-12-12T03:29",
    "figures": [
     "images/param_fluid_connect.svg",
-    "images/param_ports_unites.svg"
+    "images/param_ports_unites.svg",
+    "images/ports_fumees_point_rosee.svg"
    ],
    "blocage": null,
    "motif": "",

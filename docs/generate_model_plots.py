@@ -3430,6 +3430,60 @@ def generate_openweathermap_schema() -> None:
     plt.close(fig)
 
 
+def generate_fumees_point_rosee_plot() -> None:
+    """Point de rosée des fumées (ports_connexions) : T_condensation du port contre Tsat CoolProp à p_H2O."""
+    import numpy as np
+    from CoolProp.CoolProp import PropsSI
+    from ThermodynamicCycles.FluidPort.FluidPort import FluidPort
+
+    P = 101325.0
+    teneurs = np.round(np.arange(0.2, 30.01, 0.2), 2)
+    port_t, ref_t = [], []
+    for h in teneurs:
+        fumees = {"N2": 85.0 - h, "H2O": h, "CO2": 9.0, "O2": 3.0, "Ar": 3.0}
+        port = FluidPort()
+        port.set_humid_gas_mixture(fumees, P=P, T=120 + 273.15, F_Nm3h=5000.0)
+        port_t.append(port.T_condensation)
+        ref_t.append(PropsSI("T", "P", h / 100 * P, "Q", 1, "water") - 273.15)
+    port_t, ref_t = np.array(port_t), np.array(ref_t)
+    hors = teneurs * P / 100 <= 610.78
+    ecart = port_t - ref_t
+    assert abs(port_t[list(teneurs).index(14.0)] - 52.84) < 0.005
+    assert np.all(port_t[hors] == 0.0)
+    e_max = np.max(np.abs(ecart[~hors]))
+    print(f"écart max {e_max:.3f} K au-dessus de 611 Pa ; {hors.sum()} teneurs <= 0,6 % rendues 0,0 °C ; "
+          f"CoolProp à 0,4 % : {ref_t[list(teneurs).index(0.4)]:.2f} °C")
+
+    bleu, orange, rouge = "#2b6cb0", "#dd6b20", "#c53030"
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.8))
+    g.plot(teneurs, ref_t, color=orange, lw=2.2, alpha=0.6, label="CoolProp : Tsat de l'eau à p_H2O")
+    g.plot(teneurs, port_t, color=bleu, lw=1.2, label="port : T_condensation")
+    g.plot([14.0], [52.84], "o", color=bleu, ms=4)
+    g.annotate("14 % : 52,84 °C (exemple)", xy=(14, 52.84), xytext=(15.5, 35), fontsize=8, color=bleu,
+               arrowprops=dict(arrowstyle="->", color=bleu, lw=0.8))
+    g.annotate("≤ 0,6 % : 0,0 °C rendu\n(CoolProp : −5,5 °C à 0,4 %)", xy=(0.4, 0), xytext=(4, -12),
+               fontsize=8, color=rouge, arrowprops=dict(arrowstyle="->", color=rouge, lw=0.8))
+    g.set_xlabel("vapeur d'eau dans les fumées (% vol.)")
+    g.set_ylabel("point de rosée (°C)")
+    g.set_ylim(-20, 75)
+    g.legend(fontsize=8, frameon=False, loc="upper left")
+
+    d.plot(teneurs[~hors], ecart[~hors], color=bleu, lw=1.2)
+    d.axhline(0, color="black", lw=0.7)
+    d.set_xlabel("vapeur d'eau dans les fumées (% vol.)")
+    d.set_ylabel("T_condensation − CoolProp (K)")
+    d.set_ylim(-0.1, 0.1)
+    d.text(15, 0.075, f"écart au plus {e_max:.3f} K".replace(".", ","), ha="center", fontsize=8, color=bleu)
+    for a in (g, d):
+        a.spines["top"].set_visible(False)
+        a.spines["right"].set_visible(False)
+        a.grid(alpha=0.3, lw=0.5)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "ports_fumees_point_rosee.svg", format="svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -3490,6 +3544,7 @@ def main() -> None:
     generate_control_valve_dpmax_plot()
     generate_cee_fiches_applicables_plot()
     generate_openweathermap_schema()
+    generate_fumees_point_rosee_plot()
     print("generated real model plots")
 
 

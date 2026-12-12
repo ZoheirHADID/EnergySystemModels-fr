@@ -3945,3 +3945,10 @@ expliqués dans la page.
 - **Fait.** `schema_openweathermap_appel.svg` (fonction `generate_openweathermap_schema`) : clé (variable d'environnement → `config.ini` → `MissingApiKeyError`), requête, réponse K/hPa, conversion (−273,15 ; ×100), tableau ; relevé dans `get_weather.py` et `OpenWeatherMap_call_location.py`, `assert` sur `ENV_API_KEY` et la classe d'erreur. Pas de courbe : l'exemple de la page fonctionne sur une réponse construite, une courbe montrerait des données inventées. Défaut trouvé en lisant le code : requête en `http://`, clé en clair → BUGS_LIB (ouvert) et piège ajouté à la page.
 - **Banc.** page cran 5. **Build.** 0 warning. **F6 à sec.** ✅ 367 ; 🟡 9 ; aucun recul.
 - **Suivant.** K7 : pinch (`HenCostModel`, `UtilitySpec`, `IsothermalStreamError` — pages de doc seulement, module non modifié), `UnknownHumidGasSpeciesError`, `registry`, `old/*`.
+
+## 2026-12-12 (253) — K7 : point de rosée des fumées ; 0,0 °C pour un gaz sec
+
+- **Unité.** `ports_connexions` (`UnknownHumidGasSpeciesError` : manquaient figure et encadré Validation). Pinch (`HenCostModel`, `UtilitySpec`, `IsothermalStreamError`) laissé : consigne de Zoheir (PinchAnalysis validé, passer à autre chose).
+- **Fait.** `ports_fumees_point_rosee.svg` (fonction `generate_fumees_point_rosee_plot`) dans la section « Éprouver le modèle » : `T_condensation` du port (formule de type Tetens, `FluidPort.py` l. 829-838) contre Tsat CoolProp à p_H2O, 0,2 à 30 % de vapeur ; écart au plus 0,026 K au-dessus de 611 Pa ; `assert` sur 52,84 °C de l'exemple. Encadré Validation (comparaison CoolProp, cp/λ/μ non confrontés, dit). Défaut trouvé : gaz sec ou p_H2O ≤ 610,78 Pa → `T_condensation = 0.0` (0,4 % : CoolProp −5,52 °C) → BUGS_LIB (ouvert), texte de la page.
+- **Banc.** page cran 5. **Build.** 0 warning. **F6 à sec.** ✅ 368 ; 🟡 8 ; aucun recul.
+- **Suivant.** K7 : `registry.Citation`/`Source` (page `api`), puis `old/*` des CTA.

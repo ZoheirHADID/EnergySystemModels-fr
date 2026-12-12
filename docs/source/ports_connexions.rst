@@ -354,6 +354,33 @@ Un gaz pauvre ou un syngas, riches en CO et en H₂, sortent donc du domaine de 
 modèle : passez par ``set_mixture`` (Peng-Robinson) ou par ``set_composition``
 si vous ne voulez transporter que la composition.
 
+Le point de rosée ``T_condensation`` est calculé par une formule de type Tetens
+à partir de la pression partielle de vapeur. Confronté à CoolProp (température
+de saturation de l'eau à cette pression partielle), il s'en écarte au plus de
+0,026 K entre 0,8 et 30 % de vapeur. En dessous de 611 Pa de pression partielle
+(0,6 % de vapeur sous 1 atm), et pour un gaz sec, il vaut **0,0 °C** : ce n'est
+pas un point de rosée mesuré.
+
+.. figure:: images/ports_fumees_point_rosee.svg
+   :alt: Point de rosée des fumées selon la teneur en vapeur, port contre CoolProp, et écart
+   :align: center
+   :width: 652px
+
+   Fumées de l'exemple (9 % CO₂, 3 % O₂, 3 % Ar, vapeur de 0,2 à 30 %, complément N₂) sous 1 atm. À
+   gauche : ``T_condensation`` du port et température de saturation CoolProp à la pression partielle ;
+   14 % donne 52,84 °C, la valeur de l'exemple. À droite : l'écart, 0,026 K au plus. Jusqu'à 0,6 %, le
+   port rend 0,0 °C, alors que CoolProp donne −5,5 °C à 0,4 %.
+
+.. admonition:: Validation
+   :class: important
+
+   Point de rosée des fumées (``set_humid_gas_mixture``) comparé à CoolProp
+   (formulation IAPWS de l'eau), température de saturation à la pression
+   partielle de vapeur : écart au plus 0,026 K pour une pression partielle
+   supérieure à 611 Pa (calcul de la figure, refait à chaque génération).
+   ``cp``, ``lambda`` et ``mu`` du gaz humide ne sont pas confrontés ici : ce
+   sont des moyennes constantes (voir la note plus haut).
+
 Mélange réel — Peng-Robinson
 ----------------------------
 
