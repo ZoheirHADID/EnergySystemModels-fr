@@ -1146,8 +1146,10 @@
   "docs/source/004-hydraulic/dimensionnement_vannes.rst": {
    "blocs": 5,
    "empreinte": "dd8768fa9dab131c",
-   "mesure": "2026-12-08T15:52",
-   "figures": [],
+   "mesure": "2026-12-12T02:58",
+   "figures": [
+    "../images/004_vanne_dp_max_temperature.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,

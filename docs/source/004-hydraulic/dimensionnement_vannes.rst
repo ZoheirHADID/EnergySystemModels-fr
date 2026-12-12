@@ -56,6 +56,15 @@ La perte de charge demandée (3 bar) dépasse la perte maximale admissible avant
 blocage (2,83 bar) : même une vanne à soupape cavite. Le Kv calculé par la
 définition suppose un écoulement non bloqué : il n'est plus exact dans ce cas.
 
+.. figure:: ../images/004_vanne_dp_max_temperature.svg
+   :alt: Perte de charge maximale avant blocage selon la température de l'eau, vanne à soupape et vanne papillon
+   :align: center
+   :width: 600px
+
+   ``dp_max_liquid`` sous 6 bar absolus, de 20 à 150 °C, pression de vapeur par CoolProp. La vanne à
+   soupape (FL 0,90) admet 4,84 bar à 20 °C, mais passe sous les 3 bar demandés dès 128 °C (2,83 bar à
+   130 °C). La vanne papillon (FL 0,55) reste sous 1,81 bar à toute température : elle bloque partout.
+
 Contenu du module
 -----------------
 

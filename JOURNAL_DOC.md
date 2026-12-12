@@ -3924,3 +3924,10 @@ expliqués dans la page.
 - **Fait.** État par classe réécrit côté bibliothèque (7a7d8238 : ✅ 359). Encadré Validation : mécanisme sans référence publiée, dit tel quel ; contrôles cités après relance (tous verts) : `test_pressure_propagation.py` (13), `test_backend_series_propagation.py` (3 ; aspiration à 1 Pa, HMT à 0,1 bar), `test_etat_global_par_thread.py` (7 ; `test_l_ordonnanceur_est_propre_au_thread`).
 - **Banc.** page cran 5. **Build.** 0 warning. **F6 à sec.** ✅ 362 ; 🟡 14 ; aucun recul.
 - **Suivant.** K7 : 14 partielles (voir ROADMAP).
+
+## 2026-12-12 (250) — K7 : figure de la page dimensionnement des vannes
+
+- **Unité.** `004-hydraulic/dimensionnement_vannes` (`OutOfRangeError`, `UnknownConstantError` ; page sans figure).
+- **Fait.** `004_vanne_dp_max_temperature.svg` (fonction `generate_control_valve_dpmax_plot`) : `dp_max_liquid` sous 6 bar de 20 à 150 °C (pv CoolProp), FL 0,90 et 0,55 de la page, ligne des 3 bar demandés ; `assert` sur 2,83 et 1,06 bar à 130 °C (sortie réelle de la page). Lu : soupape 4,84 bar à 20 °C, sous 3 bar dès 128 °C ; papillon au plus 1,81 bar.
+- **Banc.** page cran 5. **Build.** 0 warning. **F6 à sec.** ✅ 364 ; 🟡 12 ; aucun recul.
+- **Suivant.** K7 : `date_validite` (CEE) et `openweathermap`, pages sans figure.

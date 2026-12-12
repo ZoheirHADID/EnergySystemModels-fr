@@ -3314,6 +3314,51 @@ def generate_noyau_calcul_lot_plot() -> None:
     plt.close(fig)
 
 
+def generate_control_valve_dpmax_plot() -> None:
+    """dp_max avant blocage selon la température d'eau (004-hydraulic/dimensionnement_vannes), p1 = 6 bar."""
+    import numpy as np
+    from CoolProp.CoolProp import PropsSI
+    from ThermodynamicCycles.Hydraulic import control_valve as cv
+
+    p1, dp = 6.0, 3.0
+    pc = PropsSI("Pcrit", "water") / 1e5
+    temps = np.arange(20, 151, 2.0)
+    vannes = [("soupape FL 0,90", 0.90, "#2b6cb0"), ("papillon FL 0,55", 0.55, "#dd6b20")]
+    courbes = {}
+    for nom, fl, _ in vannes:
+        courbes[nom] = [cv.dp_max_liquid(p1, PropsSI("P", "T", t + 273.15, "Q", 0, "water") / 1e5, pc, fl=fl)
+                        for t in temps]
+    pv130 = PropsSI("P", "T", 403.15, "Q", 0, "water") / 1e5
+    assert round(cv.dp_max_liquid(p1, pv130, pc, fl=0.90), 2) == 2.83
+    assert round(cv.dp_max_liquid(p1, pv130, pc, fl=0.55), 2) == 1.06
+    seuil = next(t for t, d in zip(temps, courbes["soupape FL 0,90"]) if d < dp)
+    print(f"20 °C : {courbes['soupape FL 0,90'][0]:.2f} / {courbes['papillon FL 0,55'][0]:.2f} bar ; "
+          f"soupape sous 3 bar dès {seuil:.0f} °C")
+
+    plt.close("all")
+    fig, ax = plt.subplots(figsize=(7.2, 3.9))
+    for nom, _, couleur in vannes:
+        ax.plot(temps, courbes[nom], color=couleur, lw=1.5, label=nom)
+    ax.axhline(dp, color="#c53030", ls="--", lw=1, label="perte demandée : 6 → 3 bar")
+    ax.axvline(130, color="#718096", ls=":", lw=0.9)
+    ax.plot([130, 130], [2.83, 1.06], "o", color="#4a5568", ms=4)
+    ax.annotate("130 °C : 2,83 bar", xy=(130, 2.83), xytext=(96, 3.6), fontsize=8, color="#2b6cb0",
+                arrowprops=dict(arrowstyle="->", color="#2b6cb0", lw=0.8))
+    ax.annotate("130 °C : 1,06 bar", xy=(130, 1.06), xytext=(96, 0.45), fontsize=8, color="#dd6b20",
+                arrowprops=dict(arrowstyle="->", color="#dd6b20", lw=0.8))
+    ax.set_xlabel("température de l'eau à l'entrée (°C)")
+    ax.set_ylabel("dp_max avant blocage (bar)")
+    ax.set_xlim(20, 150)
+    ax.set_ylim(0, 5.2)
+    ax.legend(fontsize=8, frameon=False, loc="lower left")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.grid(alpha=0.3, lw=0.5)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "004_vanne_dp_max_temperature.svg", format="svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -3371,6 +3416,7 @@ def main() -> None:
     generate_rentabilite_projet_plot()
     generate_cee_principe_schema()
     generate_noyau_calcul_lot_plot()
+    generate_control_valve_dpmax_plot()
     print("generated real model plots")
 
 
