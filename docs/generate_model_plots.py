@@ -3070,6 +3070,40 @@ def generate_dju_costic_plot() -> None:
     plt.close(fig)
 
 
+def generate_facture_gaz_plot() -> None:
+    """Facture T4 de 010-achat-energie/contrat_gaz : donut tracé par ATR_calculation.plot(), sans retouche."""
+    import contextlib
+    import io
+
+    from Facture.ATR_Transport_Distribution import (
+        ATR_calculation, input_Contrat, input_Facture, input_Tarif,
+    )
+
+    contrat = input_Contrat(
+        type_tarif_acheminement="T4", CAR_MWh=15466.800, profil="P016",
+        station_meteo="PARIS-MONTSOURIS", reseau_transport="naTran",
+        niv_tarif_region=2, CJA_MWh_j=109,
+    )
+    facture = input_Facture(start="2026-02-01", end="2026-02-28", kWh_total=2043755)
+    tarif = input_Tarif(prix_kWh=0.04580)
+    atr = ATR_calculation(contrat, facture, tarif)
+    with contextlib.redirect_stdout(io.StringIO()):
+        atr.calculate()
+    acheminement = atr.euro_ATRD_total + atr.euro_total_ATRT
+    print(f"acheminement {acheminement:.2f}  molécule {atr.euro_molecule_gaz:.2f}  "
+          f"taxes {atr.taxes_contributions:.2f}  total HT {atr.euro_total_HTVA:.2f}")
+    assert abs(atr.euro_total_HTVA - 140246.81) < 0.01
+    import warnings
+
+    plt.close("all")
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", UserWarning)   # plt.show() sous Agg
+        atr.plot()
+    fig = plt.gcf()
+    fig.savefig(IMAGES / "010_facture_gaz_composantes.svg", format="svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -3122,6 +3156,7 @@ def main() -> None:
     generate_reseau_thermique_ports_plot()
     generate_ipmvp_reference_suivi_plot()
     generate_dju_costic_plot()
+    generate_facture_gaz_plot()
     print("generated real model plots")
 
 

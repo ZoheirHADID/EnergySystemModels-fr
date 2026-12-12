@@ -1373,6 +1373,16 @@ ne portait que la molécule, le terme variable de distribution et l'accise
 (129 512,75 EUR HT) ; le total HT du modèle ajoute l'abonnement transport,
 l'abonnement distribution et la CTA, qui peuvent être facturés à part.
 
+.. figure:: ../images/010_facture_gaz_composantes.svg
+   :alt: Répartition de la facture T4 en acheminement, molécule et taxes, tracée par ATR_calculation.plot()
+   :align: center
+   :width: 520px
+
+   Sortie de ``atr.plot()`` pour cette facture, enregistrée sans retouche : sur 140 246,81 EUR HT, la
+   molécule pèse 93 603,98 EUR (66,7 %), les taxes et contributions 34 590,92 EUR (24,7 %), l'acheminement
+   transport et distribution 12 051,91 EUR (8,6 %). La bibliothèque écrit les montants au format anglais
+   (virgule des milliers, point décimal).
+
 Sans ``atrt_mensuel_facture``, la modulation hivernale est **estimée**
 (66,6 MWh/j, approximation haute) et l'abonnement transport calculé
 (5 215,47 EUR) dépasse de 1 038,80 EUR celui de la facture (4 176,67 EUR) :

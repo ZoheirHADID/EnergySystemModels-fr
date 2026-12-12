@@ -1963,8 +1963,10 @@
   "docs/source/010-achat-energie/contrat_gaz.rst": {
    "blocs": 7,
    "empreinte": "9081d6e1bc1d83ff",
-   "mesure": "2026-12-10T17:57",
-   "figures": [],
+   "mesure": "2026-12-12T01:25",
+   "figures": [
+    "../images/010_facture_gaz_composantes.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,

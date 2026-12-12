@@ -3860,3 +3860,10 @@ expliqués dans la page.
 - **Fait.** `008_dju_costic_amplitude.svg` (fonction `generate_dju_costic_plot`) : DJU de chauffage (base 18 °C) et de rafraîchissement (base 23 °C) rendus par `DJU_costic` selon Tm, pour des amplitudes de 4, 10 et 20 K, contre la moyenne simple ; les trois journées de l'exemple redonnent 12,000 / 4,589 + 0,0244 / 4,0000. Rendu relu sur aperçu PNG.
 - **Banc.** page cran 5. **Build.** 0 warning.
 - **Suivant.** K5 : achat d'énergie (composantes d'une facture), puis CEE.
+
+## 2026-12-12 (241) — K5 : composantes de la facture gaz T4
+
+- **Unité.** `010-achat-energie/contrat_gaz` (aucune figure), section 4.1.
+- **Fait.** `010_facture_gaz_composantes.svg` (fonction `generate_facture_gaz_plot`) : sortie de `ATR_calculation.plot()` enregistrée **sans retouche** pour la facture de l'exemple ; 93 603,98 / 34 590,92 / 12 051,91 EUR, total 140 246,81 EUR HT contrôlé par `assert` (valeur de la page). Format anglais des montants de la lib signalé dans la légende. Avertissement `plt.show()` sous Agg masqué dans la fonction.
+- **Banc.** page cran 5. **Build.** 0 warning.
+- **Suivant.** K5 : `prix_spot_prevision` (aucune figure), puis CEE.
