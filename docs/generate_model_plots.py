@@ -3104,6 +3104,51 @@ def generate_facture_gaz_plot() -> None:
     plt.close(fig)
 
 
+def generate_prix_spot_jour_plot() -> None:
+    """Prévision DayAheadPrice du 10/06/2026 contre le prix réel, six heures choisies (010-achat-energie/prix_spot_prevision)."""
+    import contextlib
+    import io
+
+    from Facture import SpotPriceFR
+
+    donnees = SpotPriceFR.load_public_data()
+    m = SpotPriceFR.DayAheadPrice()
+    m.spot_EUR_MWh = donnees["spot_EUR_MWh"]
+    m.load_forecast_MW = donnees["load_forecast_MW"]
+    m.renewable_forecast_MW = donnees["renewable_forecast_MW"]
+    m.day = "2026-06-10"
+    with contextlib.redirect_stdout(io.StringIO()):
+        m.calculate()
+    prevu = m.price_EUR_MWh
+    reel = donnees["spot_EUR_MWh"].loc["2026-06-10"]
+    choix = prevu.nsmallest(6).index.sort_values()
+    print("prévu moyen", round(prevu.mean(), 2), "min", round(prevu.min(), 2), "à", prevu.idxmin().hour,
+          "max", round(prevu.max(), 2), "à", prevu.idxmax().hour)
+    print("heures", list(choix.hour), "réel choisi", round(reel[choix].mean(), 2), "réel jour", round(reel.mean(), 2))
+    assert round(prevu.mean(), 2) == 43.45 and round(reel.mean(), 2) == 33.49
+
+    plt.close("all")
+    fig, ax = plt.subplots(figsize=(7.2, 3.6))
+    h_prevu, h_reel = prevu.index.hour, reel.index.hour
+    for h in choix.hour:
+        ax.axvspan(h - 0.5, h + 0.5, color="#c6f6d5", zorder=0)
+    ax.step(h_reel, reel.values, where="mid", color="#4a5568", lw=1.4, label="prix réel (EPEX Spot)")
+    ax.step(h_prevu, prevu.values, where="mid", color="#2b6cb0", lw=1.4, ls="--", label="prévision DayAheadPrice")
+    ax.axhline(0, color="black", lw=0.6)
+    ax.plot([], [], "s", color="#c6f6d5", ms=9, label="six heures choisies sur la prévision")
+    ax.set_xlim(-0.5, 23.5)
+    ax.set_xticks(range(0, 24, 2))
+    ax.set_xlabel("heure du 10 juin 2026")
+    ax.set_ylabel("prix (EUR/MWh)")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.grid(alpha=0.3, lw=0.5)
+    ax.legend(fontsize=8, frameon=False, loc="upper left")
+    fig.tight_layout()
+    fig.savefig(IMAGES / "010_prix_spot_prevision_jour.svg", format="svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -3157,6 +3202,7 @@ def main() -> None:
     generate_ipmvp_reference_suivi_plot()
     generate_dju_costic_plot()
     generate_facture_gaz_plot()
+    generate_prix_spot_jour_plot()
     print("generated real model plots")
 
 

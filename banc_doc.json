@@ -2127,9 +2127,11 @@
   },
   "docs/source/010-achat-energie/prix_spot_prevision.rst": {
    "blocs": 6,
-   "empreinte": "b0a407c7455d2936",
-   "mesure": "2026-12-10T21:07",
-   "figures": [],
+   "empreinte": "e871e72f85df17c4",
+   "mesure": "2026-12-12T01:32",
+   "figures": [
+    "../images/010_prix_spot_prevision_jour.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,

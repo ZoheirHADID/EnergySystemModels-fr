@@ -3867,3 +3867,10 @@ expliqués dans la page.
 - **Fait.** `010_facture_gaz_composantes.svg` (fonction `generate_facture_gaz_plot`) : sortie de `ATR_calculation.plot()` enregistrée **sans retouche** pour la facture de l'exemple ; 93 603,98 / 34 590,92 / 12 051,91 EUR, total 140 246,81 EUR HT contrôlé par `assert` (valeur de la page). Format anglais des montants de la lib signalé dans la légende. Avertissement `plt.show()` sous Agg masqué dans la fonction.
 - **Banc.** page cran 5. **Build.** 0 warning.
 - **Suivant.** K5 : `prix_spot_prevision` (aucune figure), puis CEE.
+
+## 2026-12-12 (242) — K5 : prix spot prévu contre réel ; page réalignée sur VB78
+
+- **Unité.** `010-achat-energie/prix_spot_prevision`.
+- **Fait.** `010_prix_spot_prevision_jour.svg` (fonction `generate_prix_spot_jour_plot`) : prévision `DayAheadPrice` du 10/06/2026 contre le prix réel, six heures choisies en vert ; moyenne prévue 43,45, réelle 33,49, heures choisies −0,04 EUR/MWh (valeurs de la page, `assert`). Le banc avait **reculé au cran 1** : la lib (VB78, 2026-12-11) refuse maintenant un facteur négatif, le bloc « signe faux : accepté » levait `SpotPriceError`. Bloc réécrit en refus exécuté + `out_of_range_share` pour 1,5 et 2,0 (20 % et 83 %). Piège « série modifiée sur place » retiré : la série doublée est relue (86,91 EUR/MWh), vérifié par exécution. BUGS_LIB : entrée `SpotPriceFR` passée à « partiellement corrigé » (constats 2 et 3 corrigés, constat 1 atténué par l'option `distribution='quantiles'`).
+- **Banc.** page revenue au cran 5. **Build.** 0 warning.
+- **Suivant.** Décrire l'option `distribution='quantiles'` de VB78 dans la page (gain sous 40 EUR/MWh) ; K5 : CEE.

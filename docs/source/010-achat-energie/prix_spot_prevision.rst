@@ -74,6 +74,16 @@ Sortie réelle :
   sur la moyenne du jour.
 * Pour choisir des heures, l'**ordre** des prix compte plus que leur valeur.
 
+.. figure:: ../images/010_prix_spot_prevision_jour.svg
+   :alt: Prix prévu par DayAheadPrice et prix réel heure par heure le 10 juin 2026, six heures choisies en vert
+   :align: center
+   :width: 560px
+
+   Même journée. De 10 h à 17 h, le prix réel reste entre −0,11 et 0,00 EUR/MWh ; la prévision y voit 7 à
+   24 EUR/MWh, mais range ces heures parmi les moins chères. Les six heures retenues (10 h, 12 h à 16 h, en vert)
+   coûtent en moyenne −0,04 EUR/MWh, contre 33,49 EUR/MWh pour la journée. 11 h et 17 h, aussi à prix nul,
+   ne sont pas retenues : la prévision les place un peu plus haut.
+
 Une seule journée ne prouve rien. Le même choix de six heures, répété sur 30 jours pris tous
 les huit jours de janvier à août 2026, donne :
 
@@ -276,24 +286,29 @@ Sortie réelle :
 * **Données à jour.** Pour un jour après août 2026, complétez avec
   ``SpotPriceFR.download_public_data(debut, fin)``. Il faut Internet. Cette fonction n'a pas
   été exécutée pour cette page.
-* **Série modifiée sur place.** ``DayAheadPrice`` garde en mémoire la série déjà lue. Après une
-  correction de valeurs, redonnez une copie : ``m.spot_EUR_MWh = serie.copy()``.
 * **Le prix spot n'est pas votre prix.** Ajoutez le réseau, l'accise et la marge du
   fournisseur : :doc:`contrat_electricite`.
 
-Les facteurs du scénario ne sont pas contrôlés. Lisez toujours ``out_of_range_share``, la part
-des heures hors de ce que le modèle a appris :
+Un facteur négatif est refusé. Un facteur positif mais éloigné de 1 passe : lisez alors
+``out_of_range_share``, la part des heures hors de ce que le modèle a appris :
 
 .. code-block:: python
 
-   a = annee(60.0, load_factor=-1.0)          # signe faux : accepté
-   print(f"consommation négative : {100 * a.out_of_range_share:.0f} % des heures hors domaine")
+   try:
+       annee(60.0, load_factor=-1.0)          # signe faux
+   except SpotPriceFR.SpotPriceError as e:
+       print(f"signe faux : {e}")
+   for f in (1.5, 2.0):
+       a = annee(60.0, load_factor=f)
+       print(f"consommation x {f} : {100 * a.out_of_range_share:.0f} % des heures hors domaine")
 
 Sortie réelle :
 
 .. code-block:: text
 
-   consommation négative : 100 % des heures hors domaine
+   signe faux : load_factor = -1.0 : facteur positif ou nul requis (1 = inchangé)
+   consommation x 1.5 : 20 % des heures hors domaine
+   consommation x 2.0 : 83 % des heures hors domaine
 
 Au-delà de quelques pour cent, ne gardez pas le résultat.
 

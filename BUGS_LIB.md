@@ -1878,7 +1878,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Contrôlé juste.** Table 7 p. 25 de Koechlin 2025 relue ; 30 jours de 2026 : erreur 17,09 EUR/MWh, naïve 23,26.
 - **Traitement dans le guide.** `010-achat-energie/prix_spot_prevision`.
 - **Demande.** `sprint/demande-loop-doc-fr-prix-spot-2026-12-10.md`.
-- **Statut.** ouvert.
+- **Statut.** partiellement corrigé (VB78, 2026-12-11, vérifié par exécution le 2026-12-12) : constat 2 corrigé (`load_factor = -1.0 : facteur positif ou nul requis`) ; constat 3 corrigé (série doublée sur place relue : 86,91 EUR/MWh ; backtest inversé : `SpotPriceError … fin avant le début ?`) ; constat 1 atténué par l'option `distribution='quantiles'` (défaut `'median'` inchangé), pas encore décrite dans la page.
 
 ## `Building.emetteur.RadiateurEauChaude` — retour plus chaud que le départ accepté (2026-12-10)
 
