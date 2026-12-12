@@ -3961,3 +3961,8 @@ expliqués dans la page.
 - **Banc.** page cran 5 (était 2). **Build.** 0 warning. **F6 à sec.** ✅ 370 ; 🟡 6 ; aucun recul.
 - **Risque noté.** D'autres pages peuvent avoir reculé de la même façon (bibliothèque modifiée par une autre session) : banc complet à relancer quand la mémoire le permet.
 - **Suivant.** K7 : `old/*` des CTA (sans exemple exécuté) ; puis banc complet.
+
+## 2026-12-12 (255) — Banc complet arrêté par mémoire basse
+
+- **Fait.** `banc_doc.py --all` lancé (1,9 Go libres) pour chercher d'autres reculs du type de la page `api` ; arrêté par le système (mémoire basse) après 28 pages, **aucun recul** parmi elles ; `banc_doc.json` inchangé. Non relancé (accord de Zoheir requis).
+- **Suivant.** K7 : `old/*` des CTA ; banc complet quand Zoheir le relance.
