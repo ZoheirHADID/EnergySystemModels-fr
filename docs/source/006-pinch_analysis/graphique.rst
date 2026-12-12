@@ -1,13 +1,13 @@
 .. _pinch_graphique:
 
-2. Méthode graphique : le réseau à utilité minimale
-===================================================
+2. Méthode graphique
+====================
 
 À quoi ça sert
 --------------
 
 La méthode graphique (*pinch design method*) construit un réseau qui approche la
-cible MER de la page 1 en respectant les trois règles du pincement : aucun
+cible EMR du chapitre 1 en respectant les trois règles du pincement : aucun
 échange à travers le pincement, aucune utilité froide au-dessus, aucune utilité
 chaude en dessous. Elle répond à la question « quel réseau consomme le moins
 d'utilités, et où est le goulot ? ». Elle ne regarde ni la surface ni le coût.
@@ -39,8 +39,8 @@ Principe
    d'unités.
 4. Compléter avec les utilités : chaude au-dessus, froide en dessous.
 
-Exemple : les quatre flux de la page 1
---------------------------------------
+Exemple : les quatre flux du chapitre 1
+---------------------------------------
 
 .. code-block:: python
 
@@ -109,7 +109,7 @@ Ce qu'on personnalise
      - Dessine le réseau (``plt.show()``)
      - ``False`` par défaut
    * - ``dTmin2`` (colonne)
-     - Fixe la cible et donc le réseau (voir page 1)
+     - Fixe la cible et donc le réseau (voir chapitre 1)
      - K
 
 Variante : un coefficient d'échange de 500 W/m²·K
@@ -137,7 +137,7 @@ Sortie réelle :
 Les appariements et les charges ne changent pas : la méthode graphique ne
 dépend que des températures et des ``mCp``. Seule l'aire double (28,1 →
 56,2 m²). Pour que ``U`` change le réseau lui-même, il faut une méthode de
-coût (pages 4 à 6).
+coût (chapitres 4 à 6).
 
 Pièges
 ------
@@ -147,7 +147,7 @@ Pièges
 - **Utilité minimale n'est pas coût minimal** : le réseau graphique peut coûter
   beaucoup plus qu'un réseau qui consomme un peu plus de vapeur avec moins de
   surface. Sur le cas publié de Yee & Grossmann, il coûte 174 146 $/an contre
-  100 213 $/an pour la superstructure (page 4).
+  100 213 $/an pour la superstructure (chapitre 4).
 - **Ne pas « corriger » une méthode par une autre** : elles répondent à des
   questions différentes.
 

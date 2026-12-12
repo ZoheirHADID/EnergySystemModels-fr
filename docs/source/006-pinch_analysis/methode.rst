@@ -1,7 +1,7 @@
 .. _pinch_methode:
 
-1. Cibles énergétiques : courbes composites, pincement et MER
-=============================================================
+1. Calcul des courbes composites, du pincement et de l'EMR — récupération de chaleur optimale
+=============================================================================================
 
 À quoi ça sert
 --------------
@@ -11,7 +11,7 @@ Avant de dessiner un seul échangeur, on calcule les **cibles** :
 - l'**utilité chaude minimale** ``Heating_duty`` (vapeur, four, résistances) ;
 - l'**utilité froide minimale** ``Cooling_duty`` (eau, aéroréfrigérant) ;
 - la **récupération de chaleur maximale** ``heat_recovery`` entre les flux
-  (cible MER, *maximum energy recovery*) ;
+  (cible EMR, énergie maximale récupérable ; *MER* en anglais) ;
 - la **température de pincement** ``Pinch_Temperature``.
 
 Ces quatre chiffres sont calculés à la construction de
@@ -167,7 +167,7 @@ Sortie réelle :
 
    Qh,min : 397.5 kW   Qc,min : 47.5 kW   récupération : 602.5 kW
 
-Récupération de chaleur maximale (MER)
+Récupération de chaleur optimale (EMR)
 --------------------------------------
 
 La récupération se déduit par bilan : besoin total des flux froids
@@ -181,7 +181,7 @@ l'utilité froide (``650 − 47,5 = 602,5 kW``).
 
    * - Grandeur
      - Sans intégration
-     - Cible MER
+     - Cible EMR
      - Gain
    * - Utilité chaude
      - 1 000 kW
@@ -196,7 +196,7 @@ l'utilité froide (``650 − 47,5 = 602,5 kW``).
      - 602,5 kW
      - —
 
-La cible MER est une **borne** : aucun réseau ne fait mieux au même ``ΔTmin``.
+La cible EMR est une **borne** : aucun réseau ne fait mieux au même ``ΔTmin``.
 Un réseau réel l'approche (méthode graphique, :doc:`graphique`) ou s'en écarte
 volontairement pour économiser de la surface (méthodes de coût,
 :doc:`superstructure`).

@@ -1,7 +1,7 @@
 .. _pinch_implantation:
 
-6. Méthode de Hadid & Bouyahiaoui : réseau et implantation (distance de Manhattan)
-==================================================================================
+6. Méthode de Hadid & Bouyahiaoui (2026) — implantation des échangeurs
+======================================================================
 
 À quoi ça sert
 --------------
@@ -46,13 +46,13 @@ Principe
    imposé), diamètre déduit du débit à 1 m/s, coût ``200 $/m × (DN/100)^0,6``,
    pompage à η = 0,70, déperditions à 1,5 W/(m·K) — valeurs par défaut de
    l'article, à remplacer par celles du site.
-3. **Recherche** : le GA de la page 5 classe chaque individu sur
+3. **Recherche** : le GA du chapitre 5 classe chaque individu sur
    ``tac + layout_annual``. ``λ = 0`` (implantation nulle) redonne exactement
    l'optimum de Yang : c'est le contrôle de réduction.
 
 Deux solveurs complémentaires :
 
-- ``HEN.solve_sequential`` : transbordement (page 3) dont le MILP (P2) pondère
+- ``HEN.solve_sequential`` : transbordement (chapitre 3) dont le MILP (P2) pondère
   chaque appariement par son coût de ligne, puis NLP par étages, essayé pour
   plusieurs ``ΔTmin`` (``hrat``). Indépendant du GA : il sert à contrôler le
   réseau trouvé.
@@ -60,8 +60,8 @@ Deux solveurs complémentaires :
   implantation) amorcent le GA avec implantation ; le meilleur des trois est
   retenu (``résultat.search``).
 
-Exemple 1 : le réseau de la page 5, implantation comprise
----------------------------------------------------------
+Exemple 1 : le réseau du chapitre 5, implantation comprise
+----------------------------------------------------------
 
 .. code-block:: python
 

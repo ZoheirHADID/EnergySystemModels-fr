@@ -1,7 +1,7 @@
 .. _pinch_transbordement:
 
-3. Méthode de Papoulias & Grossmann : transbordement LP + MILP
-==============================================================
+3. Méthode de Papoulias & Grossmann (1983) — transbordement
+===========================================================
 
 À quoi ça sert
 --------------
@@ -51,7 +51,7 @@ froides la prélèvent, le surplus d'un intervalle descend au suivant.
    possible, minimiser leur nombre sous les bilans de la cascade. On obtient la
    liste des appariements et leurs charges.
 
-Le séquentiel avec implantation (page 6) réutilise (P2) en remplaçant le
+Le séquentiel avec implantation (chapitre 6) réutilise (P2) en remplaçant le
 nombre d'unités par le coût de ligne de chaque appariement (``weights=``).
 
 Exemple 1 : depuis une étude de pincement
@@ -93,7 +93,7 @@ Sortie réelle :
    4  H2   C1           1   30.0
    5  H2   CU           1   60.0
 
-Les utilités sont celles de la cascade (page 1). Le problème se découpe au
+Les utilités sont celles de la cascade (chapitre 1). Le problème se découpe au
 pincement (85 °C décalé) en deux sous-réseaux : 3 unités au-dessus, 3 en
 dessous, soit **6 unités** au minimum, utilités comprises.
 
@@ -134,7 +134,7 @@ Publié (Papoulias & Grossmann 1983, Tables 1-2 p. 715-716) : **128 / 250 kW,
 5 unités** ; avec H2-C1 interdit, **260 / 382 kW, 5 unités**. Les écarts
 (< 0,5 kW) viennent des charges arrondies au kW dans les tables de l'article,
 les FCp étant exacts. Interdire H2-C1 coûte 132 kW de vapeur **et** 132 kW
-d'eau : c'est la règle du pincement de la page 1, chiffrée.
+d'eau : c'est la règle du pincement du chapitre 1, chiffrée.
 
 Ce qu'on personnalise
 ---------------------

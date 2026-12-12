@@ -1,7 +1,7 @@
 .. _pinch_validations:
 
-7. Validations et références bibliographiques
-=============================================
+Annexe A — Validations et références bibliographiques
+=====================================================
 
 À quoi ça sert
 --------------

@@ -1,12 +1,12 @@
 .. _pinch_yang2025:
 
-5. Méthode de Yang et al. (2025) : algorithme génétique + IPOPT, utilités multiples
-===================================================================================
+5. Méthode de Yang et al. (2025) — algorithme génétique et utilités multiples
+=============================================================================
 
 À quoi ça sert
 --------------
 
-La méthode de Yang et al. (2025) cherche, comme la page 4, le réseau de TAC
+La méthode de Yang et al. (2025) cherche, comme le chapitre 4, le réseau de TAC
 minimal, mais sur une superstructure **étendue** : plusieurs utilités chaudes
 et froides, placées **au meilleur endroit** du réseau (en bout de courant ou
 entre deux étages), et non seulement aux extrémités. Elle sépare le problème
@@ -86,7 +86,7 @@ Sortie réelle :
    2      H1      C1           80.0          2.42
 
 Trois échangeurs de procédé et trois utilités : **6 unités**, le minimum
-calculé par le transbordement (page 3). ``r.df_exchangers`` a les colonnes de
+calculé par le transbordement (chapitre 3). ``r.df_exchangers`` a les colonnes de
 la méthode graphique (``draw_hen_from_df`` le dessine) ; chauffeurs et
 refroidisseurs sont dans ``r.df_utilities``.
 
@@ -181,7 +181,7 @@ Ce qu'on personnalise
        courant parent, ou relâchées (Huang 2012)
      - ``"parent"``
    * - ``seed_topologies=[…]``
-     - Amorces du GA venant d'un autre solveur (page 6)
+     - Amorces du GA venant d'un autre solveur (chapitre 6)
      - ``None``
    * - Colonne ``h`` [kW/(m²·K)]
      - Coefficient de film par courant
@@ -199,7 +199,7 @@ Pièges
 - **Sans les bornes relâchées**, le réseau publié de l'Ex3 de Huang est hors
   d'atteinte (283 135 $/an) : utiliser ``substream_bounds="huang2012"``.
 - **Implantation fournie** : ``method="yang2025"`` refuse ``positions=`` ;
-  utiliser ``method="layout"`` (page 6).
+  utiliser ``method="layout"`` (chapitre 6).
 
 .. admonition:: Validation : les exemples publiés
    :class: validation

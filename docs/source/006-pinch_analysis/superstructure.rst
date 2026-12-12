@@ -1,14 +1,14 @@
 .. _pinch_superstructure:
 
-4. Méthode de Yee & Grossmann : superstructure étagée
-=====================================================
+4. Méthode de Yee & Grossmann (1990) — superstructure étagée
+============================================================
 
 À quoi ça sert
 --------------
 
 La superstructure étagée cherche le réseau de **coût total annualisé (TAC)
 minimal** : utilités + coûts fixes des unités + surface. Elle peut consommer
-plus que la cible MER (page 1) si l'économie de surface le justifie, et placer
+plus que la cible EMR (chapitre 1) si l'économie de surface le justifie, et placer
 un échangeur à travers le pincement : Yee & Grossmann montrent (p. 1183) que
 les réseaux optimaux en coût le font parfois.
 
@@ -45,8 +45,8 @@ utilise la LMTD approchée de Chen (éq. 9). Le modèle de coût est **fourni** 
 aucun coefficient n'est deviné : soit la Table 1 publiée, soit vos propres
 coûts.
 
-Exemple : les quatre flux de la page 1
---------------------------------------
+Exemple : les quatre flux du chapitre 1
+---------------------------------------
 
 .. code-block:: python
 
@@ -187,7 +187,7 @@ Le réseau graphique coûte **174 146 $/an**, l'optimum de la superstructure
 DICOPT, p. 1177) est de **80 274 $/an** : l'écart de **+25 %** est le prix
 d'une relaxation lisse sans variables binaires, et il est **documenté** plutôt
 que masqué. Le réseau publié de la Fig. 6, lui, est rechiffré à −0,02 %
-(page 5).
+(chapitre 5).
 
 Pièges
 ------

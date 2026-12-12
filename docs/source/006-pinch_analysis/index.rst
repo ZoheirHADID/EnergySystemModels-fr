@@ -82,13 +82,13 @@ Toutes les méthodes de réseau partent de la même étude et s'appellent par
      - Et en comptant tuyauterie, pompage, déperditions ?
      - Rathjens & Fieg 2019 −0,10 % ; Souza 2016 +0,09 %
 
-La page 7 réunit toutes les validations et les références ; la page 8, les cas
+La annexe A réunit toutes les validations et les références ; la annexe B, les cas
 limites et les refus.
 
 .. warning::
 
    Les méthodes ne répondent pas à la même question et leurs réseaux diffèrent
-   légitimement. Pour la cible énergétique, lire ``Heating_duty`` (page 1) :
+   légitimement. Pour la cible énergétique, lire ``Heating_duty`` (chapitre 1) :
    une méthode de coût peut placer un échangeur à travers le pincement si
    l'économie de surface le justifie (Yee & Grossmann 1990, p. 1183).
 
@@ -110,14 +110,14 @@ Démarrage rapide
        'integration': [True, True, True, True],
    })
 
-   # Les cibles sont calculées à la construction de l'objet (page 1).
+   # Les cibles sont calculées à la construction de l'objet (chapitre 1).
    pinch = PinchAnalysis.Object(df)
    print(f"Température de pincement (décalée) : {pinch.Pinch_Temperature} °C")
    print(f"Utilité chaude minimale  Qh,min    : {pinch.Heating_duty} kW")
    print(f"Utilité froide minimale  Qc,min    : {pinch.Cooling_duty} kW")
    print(f"Chaleur récupérable                : {pinch.heat_recovery} kW")
 
-   # Un réseau : ici la méthode graphique (page 2).
+   # Un réseau : ici la méthode graphique (chapitre 2).
    reseau = pinch.hen_design(method="graphical")
    print(f"{len(reseau)} échangeurs, {pinch.percent_recovered:.1f} % de la cible récupérés")
 
@@ -151,16 +151,16 @@ Ce qu'on personnalise
      - Effet
      - Valeur / plage
    * - ``dTmin2`` (colonne, par flux)
-     - Moitié de l'écart minimal d'approche ; fixe les cibles (page 1)
+     - Moitié de l'écart minimal d'approche ; fixe les cibles (chapitre 1)
      - K ; ``ΔTmin = 2 × dTmin2``
    * - ``integration`` (colonne)
      - ``False`` exclut le flux de l'étude
      - ``True`` par défaut
    * - ``U`` (argument de ``Object``)
-     - Coefficient d'échange des aires de la méthode graphique (page 2)
+     - Coefficient d'échange des aires de la méthode graphique (chapitre 2)
      - W/m²·K, défaut ``1000.0``
    * - ``method=`` (``hen_design``)
-     - Méthode de réseau, pages 2 à 6
+     - Méthode de réseau, chapitres 2 à 6
      - ``"graphical"`` par défaut
 
 Variante : ``ΔTmin`` porté de 10 à 20 °C.
@@ -182,7 +182,7 @@ Sortie réelle :
 
 Doubler le ``ΔTmin`` coûte 55 kW sur chaque utilité : c'est le prix, en
 énergie, d'échangeurs plus petits. L'arbitrage se chiffre avec les méthodes de
-coût (pages 4 à 6).
+coût (chapitres 4 à 6).
 
 .. figure:: ../images/006_pinch_plot_composites.svg
    :alt: Courbes composites chaude et froide (sortie réelle)

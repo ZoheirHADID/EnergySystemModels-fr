@@ -1,7 +1,7 @@
 .. _pinch_limites:
 
-8. Cas limites, refus et relevé automatique
-===========================================
+Annexe B — Cas limites, refus et relevé automatique
+===================================================
 
 À quoi ça sert
 --------------
