@@ -3917,3 +3917,10 @@ expliqués dans la page.
 - **Banc.** page cran 5. **Build.** 0 warning. **F6 à sec.** ✅ 359 ; 🟡 17 ; ❌ 55 ; 54 sans objet ; aucun recul.
 - **ROADMAP.** K6 `fait`.
 - **Suivant.** Réécrire le fichier d'état par classe côté bibliothèque, puis les 17 partielles restantes.
+
+## 2026-12-12 (249) — K7 : encadré Validation de la propagation de pression
+
+- **Unité.** `004-hydraulic/propagation_pression` (`PropagationScheduler`, `TwoPortPressureMixin`, `propagation_context`).
+- **Fait.** État par classe réécrit côté bibliothèque (7a7d8238 : ✅ 359). Encadré Validation : mécanisme sans référence publiée, dit tel quel ; contrôles cités après relance (tous verts) : `test_pressure_propagation.py` (13), `test_backend_series_propagation.py` (3 ; aspiration à 1 Pa, HMT à 0,1 bar), `test_etat_global_par_thread.py` (7 ; `test_l_ordonnanceur_est_propre_au_thread`).
+- **Banc.** page cran 5. **Build.** 0 warning. **F6 à sec.** ✅ 362 ; 🟡 14 ; aucun recul.
+- **Suivant.** K7 : 14 partielles (voir ROADMAP).

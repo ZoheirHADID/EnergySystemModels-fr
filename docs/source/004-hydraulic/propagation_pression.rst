@@ -240,6 +240,27 @@ Pièges
   eau, mais la sortie n'est plus considérée comme imposée au calcul suivant.
   Défaut signalé (``BUGS_LIB.md``).
 
+.. admonition:: Validation
+   :class: important
+
+   La propagation est un mécanisme de calcul (sens de passage, ordre des
+   recalculs), pas un modèle physique : il n'y a pas de référence publiée à
+   confronter. Les pertes de charge propagées sont celles des composants,
+   validés dans leurs pages. Ce que la bibliothèque contrôle (tests relancés le
+   12/12/2026, tous verts) :
+
+   * ``test/Hydraulic/test_pressure_propagation.py`` (13 tests) : pour les
+     coudes courbe et vif, la contraction et l'expansion brusques, une sortie
+     imposée remonte la pression d'entrée, l'écriture de ``Outlet.P`` déclenche
+     seule le recalcul, et l'expansion fait remonter la pression statique ;
+   * ``test/Hydraulic/test_backend_series_propagation.py`` (3 tests) : sur une
+     série pompe + réseau, la pression d'aspiration propagée égale la pression
+     de source moins la perte du réseau à 1 Pa près, et la HMT couvre la perte
+     totale à 0,1 bar près ;
+   * ``test/Hydraulic/test_etat_global_par_thread.py`` (7 tests) : un
+     ``propagation_context`` ouvert dans un thread ne capte pas les écritures
+     d'un autre thread.
+
 Composants supportés
 --------------------
 
