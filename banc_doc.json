@@ -2195,8 +2195,10 @@
   "docs/source/011-cee/principe.rst": {
    "blocs": 6,
    "empreinte": "c36044d5f7ddbfe2",
-   "mesure": "2026-12-10T12:33",
-   "figures": [],
+   "mesure": "2026-12-12T02:12",
+   "figures": [
+    "../images/schema_cee_principe.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,

@@ -3894,3 +3894,11 @@ expliqués dans la page.
 - **Fait.** `011_rentabilite_flux_van.svg` (fonction `generate_rentabilite_projet_plot`) : cumul brut et actualisé à 8 % (calculé par `npv` sur les flux tronqués), VAN selon le taux demandé de 0 à 25 % ; `assert` sur les valeurs de la page (VAN 46 952 €, TRI 15,8 %, retour brut 5,6 ans). Lu sur la courbe : cumul actualisé positif à la 8e année. Rendu relu sur aperçu PNG.
 - **Banc.** page cran 5. **Build.** 0 warning.
 - **Suivant.** K5 : pages de fiches CEE (principe : schéma du calcul de la prime ?) ; puis `noyau_calcul`.
+
+## 2026-12-12 (246) — K5 clos : schéma de principe du calcul CEE
+
+- **Unité.** `011-cee/principe`.
+- **Fait.** `schema_cee_principe.svg` (fonction `generate_cee_principe_schema`) : fiche et date → version en vigueur (A14-1) → forfait × paramètres (1 930,0 MWh cumac) → bonification art. 4 (× 2, 3 860,0) → prix interne 5 €/MWh cumac (9 650 €), nombres recalculés par `calcul_CEE` et contrôlés par `assert`. Avertissement `DebutNonEtabliWarning` de la bonification 4, absent de la page, ajouté au texte avec son message exact. Rendu relu sur aperçu PNG (texte recadré dans les boîtes).
+- **Banc.** page cran 5. **Build.** 0 warning.
+- **ROADMAP.** K5 `fait`.
+- **Suivant.** Figures des classes de `noyau_calcul` (décision de Zoheir du 2026-12-12).

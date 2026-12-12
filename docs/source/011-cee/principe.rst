@@ -29,6 +29,16 @@ Sortie réelle :
 
    1 930.0 MWh cumac
 
+.. figure:: ../images/schema_cee_principe.svg
+   :alt: Chaîne du calcul CEE : fiche et date, version en vigueur, forfait, bonification, prix
+   :align: center
+   :width: 700px
+
+   Chaîne du calcul pour ce compresseur. La date choisit la version de la fiche (A14-1) ; le forfait,
+   multiplié par les paramètres, donne 1 930,0 MWh cumac ; une bonification facultative le modifie
+   (article 4 : × 2, soit 3 860,0) ; le prix interne de 5 €/MWh cumac donne 9 650 € sans bonification.
+   Les nombres sont recalculés par ``calcul_CEE`` au tracé.
+
 Ce que rend le calcul
 ---------------------
 
@@ -78,6 +88,8 @@ Sortie réelle :
 
    ['4', '6.annexes_2_3']
    1 930.0 MWh cumac -> 3 860.0 MWh cumac | article arrêté du 29/12/2014, art. 4
+
+Cet appel affiche aussi un avertissement ``DebutNonEtabliWarning`` : « le texte consolidé au 01/04/2026 ne date pas son début ; valeur du texte consolidé, qu'une version antérieure de l'article a pu fixer autrement ». Pour une opération ancienne, vérifiez la version de l'article en vigueur à sa date.
 
 Les conditions d'une bonification (charte signée, catégorie de ménage, zone…) ne sont pas vérifiées : c'est à l'appelant de les affirmer, et ses paramètres passent par ``parametres_bonification={...}``. La source est l'arrêté consolidé au 01/04/2026, complété par les arrêtés de novembre 2026 pour le résidentiel (section suivante). Pour les autres fiches dont la bonification a changé depuis (IND-UT-141, TRA-EQ-114, 117, 128, 133…), une bonification lève ``SourcePerimeeError`` plutôt que d'appliquer un coefficient périmé. Le calcul sans bonification reste possible.
 

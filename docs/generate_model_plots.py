@@ -3201,6 +3201,55 @@ def generate_rentabilite_projet_plot() -> None:
     plt.close(fig)
 
 
+def generate_cee_principe_schema() -> None:
+    """Chaîne du calcul CEE de 011-cee/principe, valeurs recalculées par calcul_CEE (IND-UT-120, 100 kW)."""
+    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+    from CEE.CEE import calcul_CEE
+
+    import warnings
+
+    base = calcul_CEE("IND-UT-120", return_details=True, date_engagement="2026-09-28",
+                      puissance_nominale=100)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")   # DebutNonEtabliWarning : début de l'art. 4 non daté
+        bonif = calcul_CEE("IND-UT-120", return_details=True, date_engagement="2026-09-28",
+                           puissance_nominale=100, bonification="4")
+    assert base["MWh_cumac"] == 1930.0 and base["euro"] == 9650.0
+    assert bonif["kWh_cumac"] == 2 * bonif["kWh_cumac_base"] == 3_860_000
+    prix = base["euro"] / base["MWh_cumac"]
+    print(base["version_en_vigueur"], base["MWh_cumac"], base["euro"], bonif["kWh_cumac"], prix)
+
+    def fr(x, d=1):
+        return f"{x:,.{d}f}".replace(",", " ").replace(".", ",")
+
+    boites = [
+        ("fiche et date", "IND-UT-120\nengagée le\n28/09/2026", "#ebf4ff"),
+        ("version en vigueur", base["version_en_vigueur"], "#ebf4ff"),
+        ("forfait × paramètres", f"puissance_nominale\n= 100 kW\n→ {fr(base['MWh_cumac'])} MWh cumac", "#fffaf0"),
+        ("bonification (option)", f"art. 4, zone non\ninterconnectée : × 2\n→ {fr(bonif['kWh_cumac'] / 1000)} MWh cumac", "#fffaf0"),
+        ("× prix interne", f"{fr(prix, 0)} €/MWh cumac\n(à renseigner)\n→ {fr(base['euro'], 0)} € sans\nbonification", "#f0fff4"),
+    ]
+    plt.close("all")
+    fig, ax = plt.subplots(figsize=(11, 3.0))
+    ax.set_xlim(0, 10)
+    ax.set_ylim(0, 2.6)
+    ax.axis("off")
+    largeur, x0 = 1.78, 0.05
+    for k, (titre, texte, couleur) in enumerate(boites):
+        x = x0 + k * 2.0
+        ax.add_patch(FancyBboxPatch((x, 0.45), largeur, 1.55, boxstyle="round,pad=0.02",
+                                    fc=couleur, ec="#4a5568", lw=0.9))
+        ax.text(x + largeur / 2, 1.78, titre, ha="center", va="center", fontsize=8.5, weight="bold")
+        ax.text(x + largeur / 2, 1.0, texte, ha="center", va="center", fontsize=7.5, linespacing=1.4)
+        if k:
+            ax.add_patch(FancyArrowPatch((x - 0.2 + 0.02, 1.22), (x - 0.01, 1.22),
+                                         arrowstyle="-|>", mutation_scale=10, color="#4a5568"))
+    ax.text(5, 0.18, "calcul_CEE(fiche, date_engagement=..., **paramètres) — le calcul ne vérifie pas l'éligibilité",
+            ha="center", va="center", fontsize=7.5, style="italic", color="#4a5568")
+    fig.savefig(IMAGES / "schema_cee_principe.svg", format="svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -3256,6 +3305,7 @@ def main() -> None:
     generate_facture_gaz_plot()
     generate_prix_spot_jour_plot()
     generate_rentabilite_projet_plot()
+    generate_cee_principe_schema()
     print("generated real model plots")
 
 
