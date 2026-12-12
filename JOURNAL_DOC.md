@@ -3991,3 +3991,11 @@ expliqués dans la page.
 - **Écueil.** Première écriture `from energysystemmodels.results import …` : banc au cran 1, `API_FICTIVE` contient `"energysystemmodels."` (règle du 2026-07-08, antérieure au paquet). Réécrit avec les noms publics (`from energysystemmodels import adapters, results`, `NodalNetworkSolver` dans `adapters.__all__`) ; banc non assoupli.
 - **Banc.** page cran 5. **Build.** 0 warning. **F6.** ✅ 402 ; 🟡 3 ; ❌ 18 ; 62 sans objet ; aucun recul.
 - **Suivant.** K8 : 18 restantes (classes privées `_…`, `SingularLossBase`, `SingularityKernel`, auxiliaires HEN/pinch laissées).
+
+## 2026-12-12 (259) — K8 clos : classes internes « sans objet », SingularityKernel décrit
+
+- **Unité.** 18 classes ❌ restantes.
+- **Fait.** Règle ajoutée à `tools/etat_doc_par_classe.py` : une classe ❌ dont le nom ou le module commence par « _ » (convention Python : interne) → « Sans objet — classe interne… » ; jamais appliquée à une classe qu'une page cite. 13 classes concernées (dont `_singular_base.SingularLossBase`, que `005-aeraulic/effet_systeme` présente déjà comme base interne, et `calculation_optimal_HEN._StagewiseModel`, sans toucher au pinch). `hydraulic.SingularityKernel` (base de 7 noyaux de singularités, vitesse de référence publiée sous `velocity`, lu dans `kernels/hydraulic.py`) ajouté au tableau de `noyau_calcul`.
+- **Banc.** `noyau_calcul` cran 5. **Build.** 0 warning. **F6.** ✅ 403 ; 🟡 3 ; ❌ 4 ; 75 sans objet ; aucun recul. Les 7 restantes (🟡 3 + ❌ 4) sont toutes pinch : laissées (consigne du 2026-12-01).
+- **ROADMAP.** K8 `fait`.
+- **Suivant.** Plus d'item ouvert hors pinch et hors G4/F10 (bloqués côté bibliothèque) : relire la feuille de route pour le prochain chantier ; banc complet à relancer avec l'accord de Zoheir.

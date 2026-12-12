@@ -233,6 +233,11 @@ dans les sources :
      - Noyau d'un type de composant, registre des noyaux par type, résultat
        d'une évaluation, état hydraulique d'un port (fluide, débit, pression,
        enthalpie, température).
+   * - ``hydraulic.SingularityKernel``
+     - Noyau générique des singularités à une entrée et une sortie, dont
+       dérivent sept noyaux (entrée en puits, lit d'Ergun, décharge libre,
+       clapet mobile, papillon rectangulaire, grille, plaque perforée épaisse) ;
+       il publie la vitesse de référence du ζ sous ``velocity``.
 
 ----
 

@@ -240,6 +240,20 @@ def main(argv: list[str] | None = None) -> int:
                     lignes[i] = "|".join(cells).replace("\x00", "\\|")
                 continue
         doc, illu = _verdict(classe, pages, noeuds)
+        module_court, _, nom_court = classe.rpartition(".")
+        if doc.startswith("❌") and (nom_court.startswith("_") or
+                                     (module_court.startswith("_") and module_court != "__init__")):
+            # convention Python : nom (ou module) préfixé par « _ » = interne, non
+            # destiné à l'appelant. Seulement si aucune page ne la cite : une classe
+            # interne documentée garde son verdict ordinaire.
+            doc, illu = ("Sans objet — classe interne (nom ou module préfixé par « _ »), "
+                         "non destinée à l'appelant", "—")
+            bilan["sans objet"] += 1
+            if doc != ancien or illu != cells[5].strip():
+                changes.append(f"{classe}: {ancien.split(' —')[0]}  ->  {doc}")
+                cells[4], cells[5] = f" {doc} ", f" {illu} "
+                lignes[i] = "|".join(cells).replace("\x00", "\\|")
+            continue
         bilan[doc.split(" ")[0]] += 1
         if doc != ancien or illu != cells[5].strip():
             if doc.split(" —")[0] != ancien.split(" —")[0]:
