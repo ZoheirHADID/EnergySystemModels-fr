@@ -39,6 +39,13 @@ Principe
    d'unités.
 4. Compléter avec les utilités : chaude au-dessus, froide en dessous.
 
+.. figure:: ../images/006_hen_schema_regles_pincement.svg
+   :alt: Les deux zones du pincement
+   :align: center
+   :width: 100%
+
+   Les deux sous-problèmes de la méthode graphique : au-dessus du pincement (utilité chaude seule), en dessous (utilité froide seule). Schéma de principe tracé par ``docs/figures_pinch_hen.py`` à partir des résultats de la librairie.
+
 Exemple : les quatre flux du chapitre 1
 ---------------------------------------
 

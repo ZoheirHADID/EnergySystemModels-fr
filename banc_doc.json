@@ -1729,9 +1729,10 @@
   },
   "docs/source/006-pinch_analysis/graphique.rst": {
    "blocs": 2,
-   "empreinte": "a6eff4be1dd40b52",
-   "mesure": "2026-12-12T14:50",
+   "empreinte": "e6282bbcdb796787",
+   "mesure": "2026-12-12T15:23",
    "figures": [
+    "../images/006_hen_schema_regles_pincement.svg",
     "../images/006_pinch_plot_hen.svg"
    ],
    "blocage": null,
@@ -1743,10 +1744,13 @@
    "recul": null
   },
   "docs/source/006-pinch_analysis/implantation.rst": {
-   "blocs": 3,
-   "empreinte": "d404eba103425748",
-   "mesure": "2026-12-12T14:57",
-   "figures": [],
+   "blocs": 4,
+   "empreinte": "a8b5ad1725884348",
+   "mesure": "2026-12-12T15:24",
+   "figures": [
+    "../images/006_hen_schema_implantation.svg",
+    "../images/006_hen_plot_rathjens2019.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -1784,13 +1788,16 @@
    "recul": null
   },
   "docs/source/006-pinch_analysis/methode.rst": {
-   "blocs": 5,
-   "empreinte": "c04cf82a12fac69e",
-   "mesure": "2026-12-12T14:50",
+   "blocs": 6,
+   "empreinte": "85fb4775ce60cee1",
+   "mesure": "2026-12-12T15:23",
    "figures": [
     "../images/schema_pinch_base.svg",
+    "../images/006_hen_plot_intervalles.svg",
+    "../images/006_hen_schema_cascade.svg",
     "../images/006_pinch_plot_composites.svg",
-    "../images/006_pinch_plot_gcc.svg"
+    "../images/006_pinch_plot_gcc.svg",
+    "../images/006_hen_schema_regles_pincement.svg"
    ],
    "blocage": null,
    "motif": "",
@@ -1803,8 +1810,11 @@
   "docs/source/006-pinch_analysis/superstructure.rst": {
    "blocs": 2,
    "empreinte": "f441e88ef99fc87d",
-   "mesure": "2026-12-12T14:51",
-   "figures": [],
+   "mesure": "2026-12-12T15:24",
+   "figures": [
+    "../images/006_hen_schema_superstructure.svg",
+    "../images/006_hen_plot_superstructure.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -1816,8 +1826,11 @@
   "docs/source/006-pinch_analysis/transbordement.rst": {
    "blocs": 2,
    "empreinte": "e6b936bf5e7ee681",
-   "mesure": "2026-12-12T14:56",
-   "figures": [],
+   "mesure": "2026-12-12T15:23",
+   "figures": [
+    "../images/006_hen_schema_cascade.svg",
+    "../images/006_hen_schema_transbordement.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -1840,10 +1853,14 @@
    "recul": null
   },
   "docs/source/006-pinch_analysis/yang2025.rst": {
-   "blocs": 3,
-   "empreinte": "aaa7e6b477879b56",
-   "mesure": "2026-12-12T14:52",
-   "figures": [],
+   "blocs": 5,
+   "empreinte": "2d3fc7780bf056bf",
+   "mesure": "2026-12-12T15:27",
+   "figures": [
+    "../images/006_hen_schema_yang2025.svg",
+    "../images/006_hen_plot_yang2025_quatre_flux.svg",
+    "../images/006_hen_plot_yang2025_ex2.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,

@@ -50,6 +50,14 @@ Principe
 4. **Deux TAC** : ``tac`` avec la LMTD de Chen (celle du NLP), ``tac_exact``
    avec la vraie LMTD.
 
+
+.. figure:: ../images/006_hen_schema_yang2025.svg
+   :alt: Méthode hybride à deux niveaux
+   :align: center
+   :width: 100%
+
+   Les deux niveaux de la méthode : le génétique propose une topologie, IPOPT l'optimise, le TAC sert de note. Schéma de principe tracé par ``docs/figures_pinch_hen.py`` à partir des résultats de la librairie.
+
 Exemple 1 : depuis une étude de pincement, topologie imposée
 ------------------------------------------------------------
 
@@ -93,6 +101,21 @@ refroidisseurs sont dans ``r.df_utilities``.
 Sans ``topology=``, le GA cherche la topologie (``pop_size``, ``max_gen``,
 ``seed``).
 
+.. code-block:: python
+
+   from PinchAnalysis import HEN
+   from PinchAnalysis.functions.calculation_hen_methods import hen_case_from_object
+
+   fig = HEN.plot_network(r, hen_case_from_object(etude, modele))
+   fig.savefig("reseau_yang.svg")
+
+.. figure:: ../images/006_hen_plot_yang2025_quatre_flux.svg
+   :alt: Réseau Yang 2025, quatre flux
+   :align: center
+   :width: 100%
+
+   Sortie réelle de ``HEN.plot_network`` : les trois échangeurs de la topologie imposée et les utilités en bout de courant.
+
 Exemple 2 : le cas publié Ex2 de l'article (Fig. 6)
 ---------------------------------------------------
 
@@ -115,6 +138,17 @@ Sortie réelle :
 
 Publié (Yang et al. 2025, Table 5) : **1 116 852 $/an**. L'écart de 1 $/an
 est l'arrondi de l'article ; la LMTD de Chen surestime le TAC de 0,27 %.
+
+.. code-block:: python
+
+   fig = HEN.plot_network(r, cas, show_area=True)
+
+.. figure:: ../images/006_hen_plot_yang2025_ex2.svg
+   :alt: Réseau Ex2 de Yang et al. 2025
+   :align: center
+   :width: 100%
+
+   Sortie réelle de ``HEN.plot_network`` sur Ex2 (réseau de la Fig. 6 de l'article) : trois échangeurs, utilités chaudes à plusieurs niveaux (HPS, MPS) placées par le NLP, aires en m².
 
 Exemple 3 : rechiffrer un réseau publié
 ---------------------------------------

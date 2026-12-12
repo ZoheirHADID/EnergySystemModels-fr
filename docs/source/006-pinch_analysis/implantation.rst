@@ -91,6 +91,14 @@ Sortie réelle :
 
    TAC 11933 + implantation 40277 = 52209
 
+
+.. figure:: ../images/006_hen_schema_implantation.svg
+   :alt: Implantation en plan
+   :align: center
+   :width: 100%
+
+   Vue en plan de l'exemple : équipements aux positions données, lignes tracées en distance de Manhattan, longueur et charge de chaque ligne. Schéma de principe tracé par ``docs/figures_pinch_hen.py`` à partir des résultats de la librairie.
+
 Avec ces distances, la tuyauterie coûte **3,4 fois** le réseau lui-même. Sans
 ``topology=``, le GA cherche alors un réseau à moins d'appariements longs : sur
 Ex1 de Yang à λ = 1, 7 unités au lieu de 13, TAC thermodynamique 98 760 $/an
@@ -115,6 +123,17 @@ Sortie réelle :
 
    44264 24146 68410 11
    468677 {'CU': 2620.0, 'HU': 2700.0}
+
+.. code-block:: python
+
+   fig = HEN.plot_network(ra)
+
+.. figure:: ../images/006_hen_plot_rathjens2019.svg
+   :alt: Réseau publié de Rathjens & Fieg 2019
+   :align: center
+   :width: 100%
+
+   Sortie réelle de ``HEN.plot_network`` sur le réseau publié de Rathjens & Fieg (2019, Fig. 3a) : 11 unités, 4 divisions, eau de refroidissement seule.
 
 Publié : **68 476 $/an** (Rathjens & Fieg 2019, Ex1b ; la tuyauterie y pèse
 35 %) et **468 249 $/an** (Souza 2016, Table 7). Chaque article a son modèle de

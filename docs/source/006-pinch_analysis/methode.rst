@@ -123,6 +123,17 @@ Sortie réelle :
 
    [255, 200, 195, 120, 55, 50, 45, 40]
 
+.. code-block:: python
+
+   pinch.plot_streams_and_temperature_intervals()   # flux et intervalles
+
+.. figure:: ../images/006_hen_plot_intervalles.svg
+   :alt: Flux et intervalles de température
+   :align: center
+   :width: 100%
+
+   Sortie réelle de ``plot_streams_and_temperature_intervals()`` : chaque flux en températures décalées, les frontières découpent les intervalles de la cascade.
+
 Étape 3 — cascader la chaleur, intervalle par intervalle
 --------------------------------------------------------
 
@@ -201,6 +212,14 @@ Un réseau réel l'approche (méthode graphique, :doc:`graphique`) ou s'en écar
 volontairement pour économiser de la surface (méthodes de coût,
 :doc:`superstructure`).
 
+
+.. figure:: ../images/006_hen_schema_cascade.svg
+   :alt: Cascade d'intervalles
+   :align: center
+   :width: 100%
+
+   Cascade de l'exemple : en injectant 397,5 kW en haut, le résidu R reste positif partout et s'annule au pincement (55 °C décalée) ; il reste 47,5 kW à évacuer en bas. Schéma de principe tracé par ``docs/figures_pinch_hen.py`` à partir des résultats de la librairie.
+
 Étape 4 — lire les courbes composites
 -------------------------------------
 
@@ -238,6 +257,13 @@ impose trois règles, respectées par la méthode graphique (:doc:`graphique`) :
 1. ne jamais transférer de chaleur **à travers** le pincement ;
 2. **au-dessus** du pincement : aucune utilité froide ;
 3. **en dessous** du pincement : aucune utilité chaude.
+
+.. figure:: ../images/006_hen_schema_regles_pincement.svg
+   :alt: Les trois règles du pincement
+   :align: center
+   :width: 100%
+
+   Flux de l'exemple sur l'échelle des températures décalées, coupés au pincement : au-dessus un puits de chaleur, en dessous une source. Schéma de principe tracé par ``docs/figures_pinch_hen.py`` à partir des résultats de la librairie.
 
 Violer une seule de ces règles augmente *simultanément* ``Qh`` et ``Qc`` de la
 même quantité : chaque kW qui traverse le pincement est un kW de vapeur en plus

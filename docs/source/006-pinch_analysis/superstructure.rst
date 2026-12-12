@@ -45,6 +45,14 @@ utilise la LMTD approchée de Chen (éq. 9). Le modèle de coût est **fourni** 
 aucun coefficient n'est deviné : soit la Table 1 publiée, soit vos propres
 coûts.
 
+
+.. figure:: ../images/006_hen_schema_superstructure.svg
+   :alt: Superstructure étagée
+   :align: center
+   :width: 100%
+
+   Superstructure à deux étages pour deux courants chauds et deux froids, d'après Yee & Grossmann (1990, Fig. 2). Schéma de principe tracé par ``docs/figures_pinch_hen.py`` à partir des résultats de la librairie.
+
 Exemple : les quatre flux du chapitre 1
 ---------------------------------------
 
@@ -92,6 +100,14 @@ davantage d'utilité : ``Qh`` passe de 417,5 à 507,5 kW et ``Qc`` de 87,5 à
 30 $/m²·an) est largement couvert. C'est exactement l'arbitrage que la méthode
 graphique ignore, et il est chiffré ici avec **le même modèle de coût** pour les
 deux réseaux.
+
+
+.. figure:: ../images/006_hen_plot_superstructure.svg
+   :alt: Réseau optimal de la superstructure
+   :align: center
+   :width: 100%
+
+   Réseau rendu par ``optimal_hen_design`` sur l'exemple de formation, dessiné par ``HEN.plot_network`` : 5 échangeurs sur 2 étages, deux chauffeurs, deux refroidisseurs, aires indiquées. Script : ``docs/figures_pinch_hen.py``.
 
 Ce que l'on obtient d'autre
 ---------------------------

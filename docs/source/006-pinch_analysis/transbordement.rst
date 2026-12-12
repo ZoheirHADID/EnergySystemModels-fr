@@ -51,6 +51,14 @@ froides la prélèvent, le surplus d'un intervalle descend au suivant.
    possible, minimiser leur nombre sous les bilans de la cascade. On obtient la
    liste des appariements et leurs charges.
 
+
+.. figure:: ../images/006_hen_schema_cascade.svg
+   :alt: Cascade d'intervalles du transbordement
+   :align: center
+   :width: 100%
+
+   Le modèle de transbordement sur l'exemple de formation : chaque intervalle est un entrepôt, le résidu R descend d'un intervalle au suivant ; R = 0 marque le pincement. Schéma de principe tracé par ``docs/figures_pinch_hen.py`` à partir des résultats de la librairie.
+
 Le séquentiel avec implantation (chapitre 6) réutilise (P2) en remplaçant le
 nombre d'unités par le coût de ligne de chaque appariement (``weights=``).
 
@@ -129,6 +137,14 @@ Sortie réelle :
    3  H4   C1           1  423.2
    4  H4   C3           1  747.8
    P2 optimal {'S': 259.8, 'W': 382.2} 5
+
+
+.. figure:: ../images/006_hen_schema_transbordement.svg
+   :alt: Appariements du MILP par sous-réseau
+   :align: center
+   :width: 100%
+
+   Appariements et charges du MILP (P2) sur le problème 4SP1, par sous-réseau : 1 unité au-dessus du pincement, 4 en dessous. Schéma de principe tracé par ``docs/figures_pinch_hen.py`` à partir des résultats de la librairie.
 
 Publié (Papoulias & Grossmann 1983, Tables 1-2 p. 715-716) : **128 / 250 kW,
 5 unités** ; avec H2-C1 interdit, **260 / 382 kW, 5 unités**. Les écarts
