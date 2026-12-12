@@ -3902,3 +3902,10 @@ expliqués dans la page.
 - **Banc.** page cran 5. **Build.** 0 warning.
 - **ROADMAP.** K5 `fait`.
 - **Suivant.** Figures des classes de `noyau_calcul` (décision de Zoheir du 2026-12-12).
+
+## 2026-12-12 (247) — K6 : figure du noyau de calcul (rejeu en lot)
+
+- **Unité.** `noyau_calcul` (38 classes `energysystemmodels.*`, une seule page).
+- **Fait.** `noyau_calcul_lot_vanne_ta.svg` (fonction `generate_noyau_calcul_lot_plot`), dans l'introduction : la scène livrée « Pompe et vanne d'équilibrage » recalculée par `service.solve` pour 0,5 à 4 tours de la vanne TA STAD-DN50 ; 8 calculs `converged` (`assert`) ; débit 3,36 → 20,18 m³/h, Δp vanne 164,9 → 39,0 kPa, HMT 43,23 → 30,38 m ; points de fonctionnement face aux 3 points de courbe saisis (2/15/30 m³/h). Valeurs à 4 tours = sortie réelle de la page (`assert`).
+- **Banc.** page cran 5. **Build.** 0 warning. **F6 à sec.** ✅ 321 ; les 38 classes du noyau perdent « illustration » de leur manque (reste « encadré Validation »).
+- **Suivant.** K6 : encadré Validation de `noyau_calcul`.

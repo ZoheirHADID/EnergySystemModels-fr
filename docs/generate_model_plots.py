@@ -3250,6 +3250,70 @@ def generate_cee_principe_schema() -> None:
     plt.close(fig)
 
 
+def generate_noyau_calcul_lot_plot() -> None:
+    """Scène « Pompe et vanne d'équilibrage » de noyau_calcul rejouée en lot par service.solve (tours de la vanne TA)."""
+    import copy
+    import json
+
+    import PyqtSimulator
+    from energysystemmodels import service
+
+    fichier = Path(PyqtSimulator.__file__).parent / "json" / "3 - Hydraulique" / "Pompe et vanne d equilibrage.json"
+    scene = json.loads(fichier.read_text(encoding="utf-8"))
+    pompe = next(n for n in scene["nodes"] if n["title"] == "Pompe")
+    vanne = next(n for n in scene["nodes"] if n["title"] == "Vanne TA")
+    tours = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4]
+    debit, hmt, dp = [], [], []
+    for t in tours:
+        variante = copy.deepcopy(scene)
+        for n in variante["nodes"]:
+            if n["id"] == vanne["id"]:
+                n["content"]["turns"] = str(t)
+        r = service.solve(variante)
+        assert r["status"] == "converged", (t, r["message"])
+        v = {c["component_id"]: c["values"] for c in r["component_results"]}
+        debit.append(v[str(vanne["id"])]["ta_flow_m3h"])
+        dp.append(v[str(vanne["id"])]["delta_p"] / 1000)
+        hmt.append(v[str(pompe["id"])]["head"])
+    assert round(debit[-1], 2) == 20.18 and round(hmt[-1], 2) == 30.38 and round(dp[-1], 1) == 39.0
+    xf = [float(x) for x in pompe["content"]["xf"].split(",")]
+    yh = [float(y) for y in pompe["content"]["yhmt"].split(",")]
+    print([round(x, 2) for x in debit], [round(h, 2) for h in hmt])
+
+    bleu, orange, gris = "#2b6cb0", "#dd6b20", "#4a5568"
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.8))
+    g.plot(tours, debit, "o-", color=bleu, ms=4, lw=1.4)
+    g.set_xlabel("ouverture de la vanne TA STAD-DN50 (tours)")
+    g.set_ylabel("débit (m³/h)", color=bleu)
+    g2 = g.twinx()
+    g2.plot(tours, dp, "s--", color=orange, ms=4, lw=1.2)
+    g2.set_ylabel("perte de charge de la vanne (kPa)", color=orange)
+    g.annotate("4 tours : 20,18 m³/h, 39,0 kPa", xy=(4, debit[-1]), xytext=(1.6, 21.5), fontsize=8, color=gris,
+               arrowprops=dict(arrowstyle="->", color=gris, lw=0.8))
+    g.set_ylim(0, 24)
+    g2.set_ylim(0, 180)
+
+    d.plot(xf, yh, "D", color=gris, ms=5, label="points de courbe saisis (pompe)")
+    d.plot(debit, hmt, "o-", color=bleu, ms=4, lw=1.2, label="points de fonctionnement calculés")
+    for t, q, h in zip(tours, debit, hmt):
+        if t in (0.5, 2, 4):
+            d.annotate(f"{t:g} t".replace(".", ","), xy=(q, h), xytext=(q + 0.6, h + 1.2), fontsize=7.5, color=bleu)
+    d.set_xlabel("débit (m³/h)")
+    d.set_ylabel("HMT de la pompe (m)")
+    d.set_xlim(0, 32)
+    d.set_ylim(15, 48)
+    d.legend(fontsize=8, frameon=False, loc="lower left")
+    for a in (g, g2, d):
+        a.spines["top"].set_visible(False)
+    for a in (g, d):
+        a.grid(alpha=0.3, lw=0.5)
+    d.spines["right"].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "noyau_calcul_lot_vanne_ta.svg", format="svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -3306,6 +3370,7 @@ def main() -> None:
     generate_prix_spot_jour_plot()
     generate_rentabilite_projet_plot()
     generate_cee_principe_schema()
+    generate_noyau_calcul_lot_plot()
     print("generated real model plots")
 
 

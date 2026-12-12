@@ -21,6 +21,17 @@ pressions de nœud, résolus ensemble par Newton).
 - vérifier, dans un test, qu'un réseau dessiné dans l'interface donne toujours
   le même point de fonctionnement.
 
+.. figure:: images/noyau_calcul_lot_vanne_ta.svg
+   :alt: Débit, perte de charge de vanne et HMT de pompe pour huit ouvertures de vanne, calculés par service.solve
+   :align: center
+   :width: 652px
+
+   Rejeu en lot : la scène de l'exemple ci-dessous, « Pompe et vanne d'équilibrage », recalculée par
+   ``service.solve`` pour huit ouvertures de la vanne TA (0,5 à 4 tours ; seul ``turns`` change dans le
+   JSON). Les huit calculs convergent. À gauche : de 0,5 à 4 tours, le débit passe de 3,36 à 20,18 m³/h et
+   la perte de charge de la vanne de 164,9 à 39,0 kPa. À droite : les points de fonctionnement calculés
+   suivent les trois points de courbe saisis dans la pompe (2, 15, 30 m³/h).
+
 ----
 
 Fiche de lecture du module

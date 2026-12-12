@@ -4357,8 +4357,10 @@
   "docs/source/noyau_calcul.rst": {
    "blocs": 6,
    "empreinte": "da7dc88d6d23cc65",
-   "mesure": "2026-12-10T22:39",
-   "figures": [],
+   "mesure": "2026-12-12T02:18",
+   "figures": [
+    "images/noyau_calcul_lot_vanne_ta.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
