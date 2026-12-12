@@ -450,6 +450,37 @@ Signalé à la bibliothèque.
 ``valid = False`` et un message « Non relié », pendant que le reste du réseau se
 calcule. Filtrer sur ``valid`` avant d'agréger.
 
+.. admonition:: Validation
+   :class: important
+
+   ``service.solve`` traduit la description en réseau ``HydraulicNetwork``
+   (``adapters/nodal_network.py``) et le résout par Newton : les tests ci-dessous
+   portent soit sur la façade, soit sur ce solveur. Tous passent (relancés le
+   12/12/2026).
+
+   * **EPANET 2** (US EPA), réseaux de référence Net1, Net2 et Net3 :
+     ``test/Reference/test_epanet_net1_net2_net3.py``. Écarts relevés : débits à
+     0,01 / 0,06 / 0,064 % du plus grand débit, charges à 7 / 3,5 / 15 mm ;
+     tolérances du test 0,2 % et 5 cm. Sauté si ``wntr`` n'est pas installé.
+   * **Menon 2010**, *Piping Calculations Manual*, éq. 2.38 (répartition entre
+     deux conduites en parallèle) : ``test/Hydraulic/test_hazen_williams_menon.py``,
+     rapport de débits retrouvé à 2e-3 près sur trois couples de conduites.
+   * **Façade** : ``test/Core/test_service_facade.py`` vérifie que le résultat
+     est exactement celui de l'appel direct du solveur nodal (la façade
+     n'ajoute aucun calcul), que scène et modèle donnent le même résultat, et
+     qu'une non-convergence est un résultat et non une erreur.
+   * **Scènes livrées** : ``test/Hydraulic/test_examples_hydrauliques_valides.py``
+     exige que chaque exemple de « 3 - Hydraulique », dont « Pompe et vanne
+     d'équilibrage », se traduise, converge et reste physiquement cohérent (pas
+     de pression sous la pression de vapeur, pas de pompe à contre-sens).
+
+   * **Noyaux de singularités** (``*Kernel``) :
+     ``test/Core/test_singularity_backend_kernels.py`` et
+     ``test/Core/test_hydraulic_kernels.py`` vérifient que chaque noyau rend
+     exactement ce que rend le composant appelé directement. Les coefficients
+     sont donc ceux des composants, validés dans leurs propres pages
+     (Idel'chik, Crane, ASHRAE) : voir :doc:`004-hydraulic/index`.
+
 ----
 
 Pour aller plus loin

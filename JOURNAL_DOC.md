@@ -3909,3 +3909,11 @@ expliqués dans la page.
 - **Fait.** `noyau_calcul_lot_vanne_ta.svg` (fonction `generate_noyau_calcul_lot_plot`), dans l'introduction : la scène livrée « Pompe et vanne d'équilibrage » recalculée par `service.solve` pour 0,5 à 4 tours de la vanne TA STAD-DN50 ; 8 calculs `converged` (`assert`) ; débit 3,36 → 20,18 m³/h, Δp vanne 164,9 → 39,0 kPa, HMT 43,23 → 30,38 m ; points de fonctionnement face aux 3 points de courbe saisis (2/15/30 m³/h). Valeurs à 4 tours = sortie réelle de la page (`assert`).
 - **Banc.** page cran 5. **Build.** 0 warning. **F6 à sec.** ✅ 321 ; les 38 classes du noyau perdent « illustration » de leur manque (reste « encadré Validation »).
 - **Suivant.** K6 : encadré Validation de `noyau_calcul`.
+
+## 2026-12-12 (248) — K6 clos : encadré Validation du noyau de calcul
+
+- **Unité.** `noyau_calcul`.
+- **Fait.** `.. admonition:: Validation`, avec les tests relancés (tous verts) : EPANET 2 Net1/Net2/Net3 (`test/Reference/test_epanet_net1_net2_net3.py`, 5 passés ; écarts 0,01/0,06/0,064 % et 7/3,5/15 mm), Menon 2010 éq. 2.38 (`test_hazen_williams_menon.py`, 9 passés, 2e-3), façade = appel direct (`test_service_facade.py`, 33 passés), scènes de « 3 - Hydraulique » (`test_examples_hydrauliques_valides.py`, 32 passés), noyaux = composants (`test_singularity_backend_kernels.py` + `test_hydraulic_kernels.py`, 47 passés). Vérifié avant d'écrire : EPANET et Menon exercent `HydraulicNetwork`, que `adapters/nodal_network.py` construit et résout — dit tel quel dans l'encadré.
+- **Banc.** page cran 5. **Build.** 0 warning. **F6 à sec.** ✅ 359 ; 🟡 17 ; ❌ 55 ; 54 sans objet ; aucun recul.
+- **ROADMAP.** K6 `fait`.
+- **Suivant.** Réécrire le fichier d'état par classe côté bibliothèque, puis les 17 partielles restantes.
