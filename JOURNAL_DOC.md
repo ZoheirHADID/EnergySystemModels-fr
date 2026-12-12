@@ -3881,3 +3881,9 @@ expliqués dans la page.
 - **Fait.** Variante exécutée : même test (2025 prévue avec la météo de 2024, prix par mois réels), `'median'` contre `'quantiles'` : erreur horaire 25,9 → 27,3 EUR/MWh ; gain par MW sous 40 EUR/MWh 54 → 77 kEUR (87 réels), sous 20 EUR/MWh 14 → 28 (31 réels). Cas inverse de 2026 cité depuis la docstring de la classe (38,9 contre 46,5 pour 65,6 réels), sans recommandation tranchée. `distribution` et `quantile_months` ajoutés à la table des réglages.
 - **Banc.** page cran 5. **Build.** 0 warning.
 - **Suivant.** K5 : CEE.
+
+## 2026-12-12 (244) — État par classe réécrit (F6)
+
+- **Fait.** Réécriture de l'état par classe demandée par Zoheir (« oui », 2026-12-12), arrêtée par mémoire basse en 235 : ✅ 320 complète ; 🟡 56 partielle ; ❌ 55 absente ; 54 sans objet (✅ 260 à l'itération 234). Aucun recul. Fichier commité côté bibliothèque (`sprint/`).
+- **Décision.** Zoheir accepte d'illustrer les classes de `noyau_calcul` (`energysystemmodels.*`) : ajoutées à la file, après K5 (CEE).
+- **Suivant.** K5 : CEE ; puis `noyau_calcul`.
