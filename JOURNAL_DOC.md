@@ -3975,3 +3975,11 @@ expliqués dans la page.
 - **Mesuré.** ✅ 370 ; 🟡 3 (pinch, laissées) ; ❌ 55 ; 57 sans objet ; aucun recul.
 - **ROADMAP.** K7 `fait`.
 - **Suivant.** ❌ 55 classes absentes : les relever et les trier (documentables / sans objet), une page à la fois.
+
+## 2026-12-12 (257) — K8 ouvert : anciennes batteries `AHU/Coil/old`
+
+- **Unité.** `old/CoolingCoil`, `old/CoolingCoil_Expert`, `old/CoolingCoil_Sensible`, `old/CoolingCoil_Tc`, `old/HeatingCoil` (❌, aucune page ne les citait).
+- **Vérifié avant d'écrire.** `AHU/Coil/old` sans `__init__.py` ; `find_packages(where="src")` ne rend que `AHU.Coil` ; aucun module de `src/` ni de `test/` ne l'importe ; fichiers différents des modules actuels de même nom.
+- **Fait.** Section « Batteries — dossier `AHU/Coil/old` » dans `003-ahu_modules/composant_anciennes_versions` (renvoi à `batteries`). Les 5 passent « sans objet » par la règle de l'it. 256.
+- **Banc.** page cran 0 (prose, inchangé). **Build.** 0 warning. **F6.** ✅ 370 ; 🟡 3 ; ❌ 50 ; 62 sans objet ; aucun recul ; fichier écrit côté bibliothèque.
+- **Suivant.** K8 : infrastructure interne d'`energysystemmodels` (tri).

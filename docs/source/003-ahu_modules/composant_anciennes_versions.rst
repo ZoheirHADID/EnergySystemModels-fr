@@ -41,3 +41,18 @@ les sources : les deux mélangeurs rendent désormais 12,03 °C.
    ``20260924003``) ne les contient pas, et ``from AHU.FreshAir.Old import
    AirMix`` échoue après ``pip install energysystemmodels``. Aucun nœud de
    l'interface ne les emploie. Utilisez les modules décrits plus haut.
+
+Batteries — dossier ``AHU/Coil/old``
+------------------------------------
+
+Le même dossier ``AHU/Coil/old`` garde cinq versions antérieures des batteries :
+``AHU.Coil.old.CoolingCoil``, ``AHU.Coil.old.CoolingCoil_Expert``,
+``AHU.Coil.old.CoolingCoil_Sensible``, ``AHU.Coil.old.CoolingCoil_Tc`` et
+``AHU.Coil.old.HeatingCoil``. Chacune porte le nom d'un module actuel de
+``AHU.Coil``, dont le fichier a évolué depuis. Les modules actuels sont décrits
+dans :doc:`batteries`.
+
+Comme pour les dossiers ``Old`` ci-dessus, ``AHU/Coil/old`` n'a pas de
+``__init__.py`` : ``find_packages`` (``setup.py``) ne l'inclut pas dans le paquet
+publié, et aucun module de la bibliothèque ni de ses tests ne l'importe
+(vérifié le 12/12/2026). Utilisez ``AHU.Coil``.
