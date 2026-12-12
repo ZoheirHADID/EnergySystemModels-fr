@@ -18,7 +18,7 @@ modèle Python décrit dans ce guide.
    interface/creer_un_noeud
 
 * :doc:`interface/scenes` : les 117 exemples livrés, ce que chacun montre et calcule.
-* :doc:`interface/noeuds` : les 185 éléments de la palette, avec leur modèle.
+* :doc:`interface/noeuds` : les 194 éléments de la palette, avec leur modèle.
 * :doc:`interface/creer_un_noeud` : ajouter son propre modèle à la palette.
 
 .. figure:: images/schema_ihm_architecture.svg
@@ -164,7 +164,7 @@ Sortie :
 
 .. code-block:: text
 
-   185 éléments dans la palette
+   194 éléments dans la palette
    statut converged ; sortie 31.96 °C
    à la main : 31.96 °C
 

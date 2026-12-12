@@ -407,7 +407,7 @@ sans page**, traités un par tour dans cet ordre :
 - `fait` (2026-12-12, it. 260 : le cliquet a trouvé `FrozenInstanceError` dans `api.rst`, nom absent du code ; piège réécrit avec l'exception réelle, 0 nom faux) **F3 — cliquet** : `tools/cliquet_noms.py` vérifie que chaque import, chemin
   pointé ou nom composé cité dans `docs/source/` existe dans la bibliothèque. À lancer à chaque
   itération, avec le banc ; code de sortie 1 s'il reste un nom faux.
-- `fait` (2026-12-10 : relevés de scène contrôlés par `tools/releves_scenes.py`, 27 sur 27 ;
+- `fait` (2026-12-12, it. 261 : **banc complet mené à son terme**, 302/302 pages, aucun arrêt mémoire ; deux reculs trouvés — `api.rst`, `gui_tools.rst` — dus à des compteurs périmés après les livraisons de la bibliothèque, corrigés et remesurés au cran 5 ; cliquet et build verts) - `fait` (2026-12-10 : relevés de scène contrôlés par `tools/releves_scenes.py`, 27 sur 27 ;
   sorties Python des pages à exemples comparées sans tolérance, six pages corrigées) **F4 — mesure complète** : un tour dédié à `--all` (54 pages non
   mesurées, ~1 min par page).
 

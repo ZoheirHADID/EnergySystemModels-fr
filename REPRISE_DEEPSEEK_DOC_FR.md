@@ -10,7 +10,7 @@ Les règles sont dans **`ROADMAP_DOC.md`** (source de vérité, statut de chaque
 - **Feuille de route** : K5 à K8 `fait`. Items encore ouverts, tous bloqués hors de ce dépôt :
   - **G4** (schémas d'assemblage depuis l'IHM) : manquent les scènes PyqtSimulator de `hydrogene_piles`, `dessalement_evaporation`, `echangeur_tubes_segmentes` et des éléments de réseau. À reprendre seulement quand ces scènes existent dans `EnergySystemModels/src/PyqtSimulator/json`.
   - **F10** (une scène validée par article) : travail côté bibliothèque.
-- **Banc complet** (`tools/banc_doc.py --all`, 302 pages) : tué par manque de mémoire le 12/12 après 28 pages (aucun recul parmi elles). À relancer machine peu chargée : la bibliothèque a changé (ex. registre des sources 141 → 146, qui avait fait reculer `api.rst`), d'autres pages ont pu reculer.
+- **Banc complet** : **fait le 12/12/2026 (it. 261)**, 302/302 pages, aucun arrêt mémoire. Deux reculs (cran 5 → 2, compteurs périmés : registre 146 → 151 sources, palette 185 → 194 éléments) sur `api.rst` et `gui_tools.rst`, corrigés et remesurés au cran 5 ; cliquet 0 nom faux ; build 0 warning. La bibliothèque bouge encore sans commit (autre session) : rejouer le banc complet avant de déclarer l'état vert.
 - **BUGS_LIB.md** : défauts de la bibliothèque signalés, non corrigés ici (la loop doc ne code pas la lib).
 
 ## 2. Une itération

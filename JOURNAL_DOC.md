@@ -4009,3 +4009,14 @@ expliqués dans la page.
 - **Banc.** `api.rst` cran 5 (15 blocs, inchangé). **Cliquet.** 0 nom faux, 18 absences dites, exit 0. **Build.** `sphinx -W` rc 0. **F6.** ✅ 403 ; 🟡 3 ; ❌ 4 ; 75 sans objet ; 0 verdict changé.
 - **Banc complet.** Relancé (`--all`, tâche de fond, `PYTHONIOENCODING=utf-8`) : voir l'entrée suivante pour son issue ; l'état `banc_doc.json` de cette itération est celui du `--page api.rst`.
 - **Suivant.** Banc complet (`--all`) à conduire jusqu'au bout machine peu chargée : aucun recul de cran toléré ; puis reprendre les « comportements à dire au lecteur » de la feuille de route, section par section.
+
+## 2026-12-12 (261) — Banc complet : 302 pages mesurées, deux reculs expliqués et résorbés (compteurs périmés)
+
+- **Unité.** Banc complet (`tools/banc_doc.py --all`), relancé en début de session comme le demandait la fiche de reprise.
+- **Mesuré.** Les 302 pages passent, sans arrêt mémoire. **Deux reculs** : `api.rst` et `gui_tools.rst`, cran 5 → 2, motif « ligne publiée absente de la sortie réelle ». Ce ne sont pas des erreurs de code : des compteurs que la bibliothèque a fait bouger (registre 146 → 151 sources, 5 non détenues, 135 chemins tous trouvés ; palette 185 → 194 éléments, 194 opcodes).
+- **Fait.**
+  - `api.rst` : sortie réelle `151 sources, 5 non détenues : …` ; légende et encadré Validation `135 chemins renseignés sur 151 sources` ; figure `api_registre_sources.svg` **régénérée** par `generate_registre_sources_plot()` (elle portait 146/132 en dur et contredisait la page).
+  - `gui_tools.rst` : sortie réelle `194 éléments dans la palette` et renvoi `interface/noeuds` aligné.
+- **Banc.** `--page api.rst --page gui_tools.rst` : **cran 5** pour les deux, exit 0. **Cliquet.** 0 nom faux. **Build.** `sphinx -W` rc 0. **F6.** ✅ 403 ; 🟡 3 ; ❌ 4 ; 75 sans objet.
+- **Note d'état.** Pendant ce banc, une autre session modifie la bibliothèque sans commit (`src/ThermodynamicCycles/References/registry.py`, `calc_conf.py`, `calc_drag_listbox.py`, nœuds et scènes de cristalliseur) : elle est en lecture seule pour cette boucle, mais ses changements font bouger les compteurs des pages — d'où ces deux reculs, et pourquoi la règle « au banc, la bibliothèque a raison » reste la bonne.
+- **Suivant.** Banc complet vert (à reconfirmer après la prochaine livraison de la bibliothèque) ; puis section « Comportements à dire au lecteur » de la feuille de route, un comportement par itération.
