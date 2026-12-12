@@ -17,10 +17,38 @@ module ``PinchAnalysis`` répond à cette question en quatre chiffres :
 - la **température de pincement**, le goulot thermique qui coupe le procédé en
   deux zones où les règles d'intégration ne sont pas les mêmes.
 
-Il propose ensuite deux réseaux d'échangeurs : celui de la **méthode
-graphique** (utilité minimale) et celui de la **superstructure étagée**
-(coût total le plus faible). Les deux répondent à des questions différentes et
-leurs résultats divergent légitimement — voir :doc:`reseau_echangeurs`.
+Il propose ensuite cinq méthodes de réseau d'échangeurs, choisies par
+``etude.hen_design(method=...)`` :
+
+.. list-table::
+   :header-rows: 1
+   :widths: 18 42 40
+
+   * - ``method=``
+     - Question
+     - Validation (cas publié retrouvé)
+   * - ``"graphical"``
+     - Utilité minimale, pincement
+     - Linnhoff & Hindmarsh 1983, TC3 : 107,5 / 40 kW exacts
+   * - ``"transshipment"``
+     - Utilités minimales et nombre minimal d'unités (LP + MILP)
+     - Papoulias & Grossmann 1983, Tables 1-3 : 4 problèmes, unités exactes
+   * - ``"stagewise"``
+     - Réseau de coût total minimal (superstructure étagée)
+     - Yee & Grossmann 1990 : Fig. 6 chiffrée à −0,02 %
+   * - ``"yang2025"``
+     - Coût minimal avec utilités multiples (GA + IPOPT)
+     - Yang et al. 2025, Table 5 : 1 116 853 pour 1 116 852 $/an ; Huang 2012,
+       Toffolo 2009 à < 0,05 %
+   * - ``"layout"``
+     - Coût minimal tuyauterie et pompage compris
+     - Rathjens & Fieg 2019 (−0,10 %), Souza 2016 (+0,09 %), Hadid &
+       Bouyahiaoui 2026
+
+Les méthodes répondent à des questions différentes et leurs résultats
+divergent légitimement. Les deux historiques sont détaillées dans
+:doc:`reseau_echangeurs` ; toutes les méthodes, leurs paramètres et le tableau
+complet des validations avec références sont dans :doc:`methodes_hen`.
 
 Cette page est une **annexe vérifiable** : elle rejoue l'exemple à quatre flux
 du guide de formation, avec ses sorties réelles et ses figures, pour contrôler
@@ -31,6 +59,7 @@ une installation de la bibliothèque. Le contenu méthodique est réparti ainsi 
 
    methode
    reseau_echangeurs
+   methodes_hen
    limites
 
 .. note::
@@ -377,6 +406,8 @@ Pour aller plus loin
   trois règles d'or) : :doc:`methode`.
 - **Les réseaux d'échangeurs** (méthode graphique et superstructure étagée,
   coût total annualisé) : :doc:`reseau_echangeurs`.
+- **Toutes les méthodes HEN et leurs validations** (transbordement, Yang 2025,
+  implantation, cas publiés embarqués) : :doc:`methodes_hen`.
 - **Les cas limites et les refus** (problème à seuil, pincement multiple,
   flux isotherme, étude impossible) : :doc:`limites`.
 - **Les logiciels** : l'IHM ``PyqtSimulator`` porte le même calcul en deux

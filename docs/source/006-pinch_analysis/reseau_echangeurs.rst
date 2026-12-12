@@ -26,6 +26,10 @@ Le module propose deux réseaux d'échangeurs, et c'est ici qu'il faut choisir :
      - le coût total annualisé (utilités + surface)
      - Yee & Grossmann 1990
 
+Trois autres méthodes (transbordement de Papoulias & Grossmann 1983,
+algorithme hybride de Yang et al. 2025, implantation) sont décrites avec leurs
+validations dans :doc:`methodes_hen`.
+
 Les deux réponses **divergent légitimement** : Yee & Grossmann montrent
 (p. 1183) que les réseaux optimaux en coût placent parfois un échangeur *à
 travers* le pincement, ce que la règle heuristique interdit. Payer un peu plus
