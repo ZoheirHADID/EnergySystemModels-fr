@@ -3359,6 +3359,43 @@ def generate_control_valve_dpmax_plot() -> None:
     plt.close(fig)
 
 
+def generate_cee_fiches_applicables_plot() -> None:
+    """Nombre de fiches CEE applicables mois par mois (011-cee/date_validite), par fiches_applicables."""
+    import datetime as dt
+    from CEE.validite import fiches_applicables
+
+    mois = [dt.date(a, m, 1) for a in range(2015, 2027) for m in range(1, 13)
+            if dt.date(a, m, 1) <= dt.date(2026, 12, 1)]
+    total = [len(fiches_applicables(d.isoformat())) for d in mois]
+    industrie = [len(fiches_applicables(d.isoformat(), secteur="Industrie")) for d in mois]
+    assert len(fiches_applicables("2020-01-01")) == 199 and len(fiches_applicables("2026-09-28")) == 214
+    assert len(fiches_applicables("2026-09-28", secteur="Industrie")) == 32
+    k = max(range(len(mois)), key=lambda i: total[i])
+    print(f"max {total[k]} au {mois[k]} ; 01/12/2026 : {total[-1]} dont {industrie[-1]} en industrie")
+
+    plt.close("all")
+    fig, ax = plt.subplots(figsize=(8, 3.6))
+    ax.step(mois, total, where="post", color="#2b6cb0", lw=1.4, label="toutes les fiches")
+    ax.step(mois, industrie, where="post", color="#dd6b20", lw=1.4, label="industrie")
+    for d, n, txt in [(dt.date(2020, 1, 1), 199, "199"), (dt.date(2026, 9, 28), 214, "214 au 28/09/2026")]:
+        ax.plot([d], [n], "o", color="#2b6cb0", ms=4)
+        ax.annotate(txt, xy=(d, n), xytext=(0, 8), textcoords="offset points", ha="center", fontsize=8,
+                    color="#2b6cb0")
+    ax.annotate("32 au 28/09/2026", xy=(dt.date(2026, 9, 28), 32), xytext=(-30, 10), textcoords="offset points",
+                ha="right", fontsize=8, color="#dd6b20",
+                arrowprops=dict(arrowstyle="->", color="#dd6b20", lw=0.8))
+    ax.set_ylabel("fiches applicables")
+    ax.set_xlabel("date d'engagement (1er de chaque mois)")
+    ax.set_ylim(0, 260)
+    ax.legend(fontsize=8, frameon=False, loc="center right")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.grid(alpha=0.3, lw=0.5)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "011_cee_fiches_applicables.svg", format="svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -3417,6 +3454,7 @@ def main() -> None:
     generate_cee_principe_schema()
     generate_noyau_calcul_lot_plot()
     generate_control_valve_dpmax_plot()
+    generate_cee_fiches_applicables_plot()
     print("generated real model plots")
 
 

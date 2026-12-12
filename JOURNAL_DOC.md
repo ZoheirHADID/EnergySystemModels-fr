@@ -3931,3 +3931,10 @@ expliqués dans la page.
 - **Fait.** `004_vanne_dp_max_temperature.svg` (fonction `generate_control_valve_dpmax_plot`) : `dp_max_liquid` sous 6 bar de 20 à 150 °C (pv CoolProp), FL 0,90 et 0,55 de la page, ligne des 3 bar demandés ; `assert` sur 2,83 et 1,06 bar à 130 °C (sortie réelle de la page). Lu : soupape 4,84 bar à 20 °C, sous 3 bar dès 128 °C ; papillon au plus 1,81 bar.
 - **Banc.** page cran 5. **Build.** 0 warning. **F6 à sec.** ✅ 364 ; 🟡 12 ; aucun recul.
 - **Suivant.** K7 : `date_validite` (CEE) et `openweathermap`, pages sans figure.
+
+## 2026-12-12 (251) — K7 : fiches CEE applicables dans le temps
+
+- **Unité.** `011-cee/date_validite` (`FicheNonApplicableWarning`, `VersionFicheWarning` ; page sans figure).
+- **Fait.** `011_cee_fiches_applicables.svg` (fonction `generate_cee_fiches_applicables_plot`) : `fiches_applicables` au 1er de chaque mois, 2015-2026, total et industrie ; `assert` sur 199 / 214 / 32 de la page. Lu : maximum 232 au 01/01/2025 ; le 29/10/2026, 27 fiches cessent de s'appliquer (214 → 187, jour exact recherché jour par jour) ; 185 au 01/12/2026, dont 26 en industrie.
+- **Banc.** page cran 5. **Build.** 0 warning. **F6 à sec.** ✅ 366 ; 🟡 10 ; aucun recul.
+- **Suivant.** K7 : `openweathermap` (`MissingApiKeyError`).

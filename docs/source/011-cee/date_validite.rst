@@ -102,6 +102,15 @@ Sortie réelle :
    2026-09-28 214 fiches
    32 en industrie au 28/09/2026
 
+.. figure:: ../images/011_cee_fiches_applicables.svg
+   :alt: Nombre de fiches CEE applicables chaque mois de 2015 à 2026, total et industrie
+   :align: center
+   :width: 640px
+
+   ``fiches_applicables`` au 1er de chaque mois, de janvier 2015 à décembre 2026. Le total culmine à
+   232 fiches au 01/01/2025. Le 29/10/2026, 27 fiches cessent de s'appliquer (214 → 187) : il en reste
+   185 au 01/12/2026, dont 26 en industrie.
+
 Paramètres à personnaliser
 --------------------------
 

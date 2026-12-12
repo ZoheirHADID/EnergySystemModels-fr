@@ -2158,8 +2158,10 @@
   "docs/source/011-cee/date_validite.rst": {
    "blocs": 8,
    "empreinte": "10c305658ab49b29",
-   "mesure": "2026-12-10T12:14",
-   "figures": [],
+   "mesure": "2026-12-12T03:08",
+   "figures": [
+    "../images/011_cee_fiches_applicables.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
