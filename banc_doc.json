@@ -2208,8 +2208,10 @@
   "docs/source/011-cee/rentabilite_projet.rst": {
    "blocs": 6,
    "empreinte": "6f9c6fb06942e459",
-   "mesure": "2026-12-10T19:43",
-   "figures": [],
+   "mesure": "2026-12-12T02:06",
+   "figures": [
+    "../images/011_rentabilite_flux_van.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,

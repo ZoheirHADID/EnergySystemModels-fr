@@ -63,6 +63,15 @@ Sortie réelle :
 Le projet est remboursé en 5,6 ans. Sur 15 ans, il rapporte 46 952 € **de plus** qu'un placement
 à 8 %. Il resterait intéressant jusqu'à un taux demandé de 15,8 %.
 
+.. figure:: ../images/011_rentabilite_flux_van.svg
+   :alt: Flux cumulés brut et actualisé du projet, et VAN selon le taux demandé
+   :align: center
+   :width: 652px
+
+   Même projet. À gauche : le cumul brut repasse au-dessus de zéro au bout de 5,6 ans ; actualisé à 8 %,
+   il ne devient positif qu'à la 8e année, et finit à 47,0 k€, la VAN. À droite : la VAN baisse quand le
+   taux demandé monte, et s'annule à 15,8 %, le TRI.
+
 Paramètres à personnaliser
 ==========================
 

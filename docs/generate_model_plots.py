@@ -3149,6 +3149,58 @@ def generate_prix_spot_jour_plot() -> None:
     plt.close(fig)
 
 
+def generate_rentabilite_projet_plot() -> None:
+    """Récupération de chaleur de 011-cee/rentabilite_projet : cumul des flux et VAN selon le taux."""
+    import numpy as np
+    from Facture.ProjectEconomics import irr, npv, simple_payback
+
+    investissement, gain_annuel, duree, taux = 90_000, 350 * 50 - 1_500, 15, 0.08
+    flux = [-investissement] + [gain_annuel] * duree
+    van, tri, retour = npv(flux, taux), irr(flux), simple_payback(investissement, gain_annuel)
+    assert round(van) == 46952 and round(100 * tri, 1) == 15.8 and round(retour, 1) == 5.6
+    annees = list(range(duree + 1))
+    cumul_brut = np.cumsum(flux) / 1000
+    cumul_actu = [npv(flux[: n + 1], taux) / 1000 for n in annees]
+    retour_actu = next(n for n in annees if cumul_actu[n] >= 0)
+    taux_axe = np.linspace(0, 0.25, 101)
+    van_axe = [npv(flux, t) / 1000 for t in taux_axe]
+    print(f"VAN {van:.0f}, TRI {100 * tri:.2f} %, retour brut {retour:.2f} ans, "
+          f"cumul actualisé positif à l'année {retour_actu} ({cumul_actu[retour_actu]:.1f} k€)")
+
+    bleu, orange = "#2b6cb0", "#dd6b20"
+    plt.close("all")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.8))
+    g.step(annees, cumul_brut, where="post", color=orange, lw=1.4, label="cumul brut")
+    g.step(annees, cumul_actu, where="post", color=bleu, lw=1.4, label="cumul actualisé à 8 %")
+    g.axhline(0, color="black", lw=0.7)
+    g.axvline(retour, color=orange, ls=":", lw=1)
+    g.annotate(f"retour brut {retour:.1f} ans".replace(".", ","), xy=(retour, 0), xytext=(6.3, -55),
+               fontsize=8, color=orange)
+    g.annotate(f"VAN {van / 1000:.1f} k€".replace(".", ","), xy=(duree, van / 1000), xytext=(11, 5),
+               fontsize=8, color=bleu, arrowprops=dict(arrowstyle="->", color=bleu, lw=0.8))
+    g.set_xlabel("année")
+    g.set_ylabel("flux cumulés (k€)")
+    g.legend(fontsize=8, frameon=False, loc="upper left")
+
+    d.plot(100 * taux_axe, van_axe, color=bleu, lw=1.4)
+    d.axhline(0, color="black", lw=0.7)
+    d.plot([100 * taux], [van / 1000], "o", color=bleu, ms=5)
+    d.plot([100 * tri], [0], "o", color="#c53030", ms=5)
+    d.annotate(f"8 % : {van / 1000:.1f} k€".replace(".", ","), xy=(8, van / 1000), xytext=(10, 75),
+               fontsize=8, color=bleu, arrowprops=dict(arrowstyle="->", color=bleu, lw=0.8))
+    d.annotate(f"TRI {100 * tri:.1f} %".replace(".", ","), xy=(100 * tri, 0), xytext=(17, 30),
+               fontsize=8, color="#c53030", arrowprops=dict(arrowstyle="->", color="#c53030", lw=0.8))
+    d.set_xlabel("taux demandé (%)")
+    d.set_ylabel("VAN sur 15 ans (k€)")
+    for a in (g, d):
+        a.spines["top"].set_visible(False)
+        a.spines["right"].set_visible(False)
+        a.grid(alpha=0.3, lw=0.5)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "011_rentabilite_flux_van.svg", format="svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -3203,6 +3255,7 @@ def main() -> None:
     generate_dju_costic_plot()
     generate_facture_gaz_plot()
     generate_prix_spot_jour_plot()
+    generate_rentabilite_projet_plot()
     print("generated real model plots")
 
 

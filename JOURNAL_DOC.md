@@ -3887,3 +3887,10 @@ expliqués dans la page.
 - **Fait.** Réécriture de l'état par classe demandée par Zoheir (« oui », 2026-12-12), arrêtée par mémoire basse en 235 : ✅ 320 complète ; 🟡 56 partielle ; ❌ 55 absente ; 54 sans objet (✅ 260 à l'itération 234). Aucun recul. Fichier commité côté bibliothèque (`sprint/`).
 - **Décision.** Zoheir accepte d'illustrer les classes de `noyau_calcul` (`energysystemmodels.*`) : ajoutées à la file, après K5 (CEE).
 - **Suivant.** K5 : CEE ; puis `noyau_calcul`.
+
+## 2026-12-12 (245) — K5 : rentabilité d'un projet (flux cumulés, VAN, TRI)
+
+- **Unité.** `011-cee/rentabilite_projet` (aucune figure).
+- **Fait.** `011_rentabilite_flux_van.svg` (fonction `generate_rentabilite_projet_plot`) : cumul brut et actualisé à 8 % (calculé par `npv` sur les flux tronqués), VAN selon le taux demandé de 0 à 25 % ; `assert` sur les valeurs de la page (VAN 46 952 €, TRI 15,8 %, retour brut 5,6 ans). Lu sur la courbe : cumul actualisé positif à la 8e année. Rendu relu sur aperçu PNG.
+- **Banc.** page cran 5. **Build.** 0 warning.
+- **Suivant.** K5 : pages de fiches CEE (principe : schéma du calcul de la prime ?) ; puis `noyau_calcul`.
