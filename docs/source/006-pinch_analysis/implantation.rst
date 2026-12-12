@@ -215,22 +215,72 @@ Pièges
 - **Unités fantômes** : le TAC publié ne compte pas le coût fixe des utilités
   candidates mises à zéro (Souza 2016 : +68 400 $/an évités).
 
-.. admonition:: Validation : les exemples publiés
+Ce qui est vérifié, validé, et ce qui ne l'est pas
+--------------------------------------------------
+
+Le modèle d'implantation (Hadid & Bouyahiaoui, 2026) est **nouveau** : aucun
+article n'a publié de résultat avec ce coût de tuyauterie dans cette
+superstructure. Il n'existe donc pas de valeur publiée à laquelle comparer le
+modèle entier. On procède en trois temps.
+
+**1. Vérification : la librairie calcule bien le modèle de l'article.**
+
+- Les 80 réseaux du balayage d'origine (code de recherche de l'article) sont
+  rechiffrés par ``PinchAnalysis.HEN`` avec un écart relatif de **0**. Cela
+  prouve la fidélité du portage, pas la justesse du modèle.
+- **λ = 0 redonne l'optimum de Yang et al. au bit près** sur les 5 graines :
+  sans distances, le modèle se réduit exactement à la méthode du chapitre 5.
+
+Tests : ``test_layout_manhattan_article.py``, ``test_hen_sequentiel_implantation.py``.
+
+**2. Validation : chaque brique du modèle contre une source publiée.**
+
+.. list-table::
+   :header-rows: 1
+   :widths: 28 34 26 12
+
+   * - Brique
+     - Source
+     - Publié → ESM
+     - Écart
+   * - Synthèse sans implantation (λ = 0)
+     - Yang et al. 2025, Ex2, Table 5 et Fig. 6
+     - 1 116 852 → 1 116 853 $/an
+     - 0,0001 %
+   * - Tuyauterie par appariement, éq. 22-23
+     - Rathjens & Fieg 2019, 10SP1 Ex1b, Fig. 3a
+     - 68 476 → 68 410 $/an (tuyauterie 35 %)
+     - −0,10 %
+   * - Distances de Manhattan, tuyauterie par courant, Δp de ligne
+     - Souza, Khanam & Mohanty 2016, Tables 7, 9, 14
+     - 8 distances sur 8 ; configuration A 468 249 → 468 677 $/an
+     - +0,09 %
+   * - Frottement de Colebrook-White
+     - bibliothèque ``fluids`` (``friction.Colebrook``)
+     - Re 5·10³ à 10⁶
+     - < 10⁻⁸
+
+Tests : ``test_hen_yang2025_layout.py``, ``test_rathjens_fieg_2019.py``,
+``test_souza_2016.py``.
+
+**3. Non validé : le gain de la méthode.**
+
+Le gain au point de base (Ex1, λ = 1, 200 $/m, 5 graines, ``physics="esm"``)
+vaut **27,77 %** en moyenne : c'est un **résultat** du modèle, sans référence
+externe. On le borne seulement :
+
+- **optimum local** : le GA ne garantit pas l'optimum global. Comparé au
+  meilleur réseau connu (tous les réseaux trouvés, rechiffrés sur la même
+  implantation), l'écart des 5 graines vaut 7,25 / 6,36 / 5,57 / 0 / 7,27 % ;
+- **paramètres de tuyauterie** (prix, exposant, vitesse, isolant) : ordres de
+  grandeur, testés en sensibilité, à remplacer par les données du site.
+
+.. admonition:: Sources
    :class: validation
 
-   - **Rathjens & Fieg (2019), 10SP1 Ex1b, éq. 22-23, Fig. 3a** : réseau publié
-     68 410 pour 68 476 $/an (−0,10 %), 11 unités, 4 divisions, tuyauterie 35 %
-     du total. Test : ``test_rathjens_fieg_2019.py``.
-   - **Souza, Khanam & Mohanty (2016), Tables 7, 9, 14** : 8 distances de
-     Manhattan sur 8, pertes de charge de ligne, configuration A 468 677 pour
-     468 249 $/an (+0,09 %) ; deux coûts de la Table 7 intervertis par la
-     source, écrit dans le test. Test : ``test_souza_2016.py``.
-   - **Hadid & Bouyahiaoui (2026)** : 80 réseaux du balayage d'origine
-     rechiffrés à l'identique (écart 0) ; λ = 0 redonne Yang au bit près.
-     Tests : ``test_layout_manhattan_article.py``,
-     ``test_hen_yang2025_layout.py``, ``test_hen_sequentiel_implantation.py``.
-
-   Source : **M. Rathjens & G. Fieg, Energies 12(5) (2019) 784,
+   Source : **L. Yang et al., Chem. Eng. Sci. 301 (2025) 120732,
+   doi:10.1016/j.ces.2024.120732** ;
+   **M. Rathjens & G. Fieg, Energies 12(5) (2019) 784,
    doi:10.3390/en12050784** ; **R. D. Souza, S. Khanam & B. Mohanty, Energy 101
    (2016) 484-495, doi:10.1016/j.energy.2016.02.040** ; **Z. Hadid &
    Z. Bouyahiaoui, *Synthèse de réseaux d'échangeurs de chaleur tenant compte de

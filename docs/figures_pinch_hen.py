@@ -316,7 +316,34 @@ def ch6_rathjens():
     _sauver(HEN.plot_network(r), "006_hen_plot_rathjens2019.svg")
 
 
+def ch6_avant_apres():
+    """Point de base de l'article (Ex1, λ = 1, 200 $/m, physics="esm", graine 1) : optimum
+    aveugle et optimum avec implantation, tracés par plot_hen (plusieurs minutes)."""
+    cas = HEN.load_case("yang2025_ex1")
+    plan = HEN.synthetic_layout(cas, 1.0, pipe_cost_per_m=200.0, physics="esm", insulation_thickness=0.04)
+    aveugle = HEN.solve_yang2025(cas, n_stages=8, pop_size=10, max_gen=4, seed=1)
+    avec = HEN.solve_layout_aware(cas, plan, n_stages=8, pop_size=10, max_gen=4, seed=1)
+    lay_aveugle = HEN.network_layout_cost(aveugle.exchangers, plan).total_annual
+    etude = PinchAnalysis.Object(HEN.case_to_dataframe(cas))
+    t_a = aveugle.tac + lay_aveugle
+    t_b = avec.tac_with_layout
+    print("aveugle", round(aveugle.tac), round(lay_aveugle), round(t_a), aveugle.n_units)
+    print("avec", round(avec.tac), round(avec.layout_annual), round(t_b), avec.n_units,
+          f"gain {100 * (1 - t_b / t_a):.2f} %")
+    _sauver(etude.plot_hen(aveugle, title=(
+        f"Optimum aveugle (Yang 2025) : TAC {aveugle.tac:,.0f} + lignes {lay_aveugle:,.0f} = "
+        f"{t_a:,.0f} $/an, {aveugle.n_units} unités").replace(",", " ")),
+        "006_hen_plot_implantation_aveugle.svg")
+    _sauver(etude.plot_hen(avec, title=(
+        f"Optimum avec implantation : TAC {avec.tac:,.0f} + lignes {avec.layout_annual:,.0f} = "
+        f"{t_b:,.0f} $/an, {avec.n_units} unités").replace(",", " ")),
+        "006_hen_plot_implantation_avec.svg")
+
+
 if __name__ == "__main__":
-    for f in (ch1_intervalles, ch2_regles, ch3_transbordement, ch3_cascade, ch4_schema_superstructure,
-              ch4_plot_superstructure, ch5_schema_yang, ch5_plots, ch6_plan, ch6_rathjens):
-        f()
+    TOUTES = (ch1_intervalles, ch2_regles, ch3_transbordement, ch3_cascade, ch4_schema_superstructure,
+              ch4_plot_superstructure, ch5_schema_yang, ch5_plots, ch6_plan, ch6_rathjens, ch6_avant_apres)
+    choix = sys.argv[1:]
+    for f in TOUTES:
+        if not choix or f.__name__ in choix:
+            f()
