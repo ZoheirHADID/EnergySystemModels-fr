@@ -404,7 +404,7 @@ sans page**, traités un par tour dans cet ordre :
   construction des scènes de validation appartient à `/loop-energysystemmodels`
   (`validation_publications.py`) ; le guide reprend chaque nouvelle scène par F9.
 - `fait` **F5 — `docs/generate_scene_figures.py`** (cf. D2 : livré sous le nom `generate_scene_exports.py`).
-- `fait` (2026-12-12, it. 260 : le cliquet a trouvé `FrozenInstanceError` dans `api.rst`, nom absent du code ; piège réécrit avec l'exception réelle, 0 nom faux) **F3 — cliquet** : `tools/cliquet_noms.py` vérifie que chaque import, chemin
+- `fait` (2026-12-15, it. 262 : le cliquet a trouvé `PinchAnalysis.Object` dans `006-pinch_analysis/validations.rst:28`, chemin faux — le module est `PinchAnalysis.PinchAnalysis.Object` (lu par `from PinchAnalysis import PinchAnalysis`) ; corrigé, 0 nom faux, 18 absences dites, exit 0) **F3 — cliquet** : `tools/cliquet_noms.py` vérifie que chaque import, chemin
   pointé ou nom composé cité dans `docs/source/` existe dans la bibliothèque. À lancer à chaque
   itération, avec le banc ; code de sortie 1 s'il reste un nom faux.
 - `fait` (2026-12-12, it. 261 : **banc complet mené à son terme**, 302/302 pages, aucun arrêt mémoire ; deux reculs trouvés — `api.rst`, `gui_tools.rst` — dus à des compteurs périmés après les livraisons de la bibliothèque, corrigés et remesurés au cran 5 ; cliquet et build verts) - `fait` (2026-12-10 : relevés de scène contrôlés par `tools/releves_scenes.py`, 27 sur 27 ;

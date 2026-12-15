@@ -25,7 +25,7 @@ Tableau des cas publiés
      - Écart
      - Test
    * - Linnhoff & Hindmarsh 1983, Tables 1-2 p. 746-747
-     - ``PinchAnalysis.Object`` (cascade)
+     - ``PinchAnalysis.PinchAnalysis.Object`` (cascade)
      - TC3 : utilités minimales 107,5 / 40 kW → 107,5 / 40 kW
      - 0
      - ``test_linnhoff_hindmarsh_1983.py``
