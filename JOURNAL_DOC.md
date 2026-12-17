@@ -4108,3 +4108,10 @@ expliqués dans la page.
 - **Fait.** Figure `011_cee_residentiel_fiches.svg` (`generate_cee_residentiel_plot`) : rejoue les **56 appels `calcul_CEE`** de la page, barres sur échelle log, colorées par famille (BAR-EN/EQ/SE/TH). `assert` sur 4 valeurs publiées (153 / 520 / 1 426,7 / 0,2 MWh cumac). Légende : le plus gros montant est **BAR-TH-170 (82 300 MWh cumac)**, plus de 400 000 fois le plus petit (BAR-SE-106, 0,2) — deux rédactions fausses corrigées avant commit (BAR-TH-178 puis « 7 000 fois »).
 - **Banc.** `--page …/residentiel.rst` : cran 5, 6 blocs, 0 recul (339/339). **Cliquet.** 3 862 citations, **0 nom faux**. **Build.** rc 0.
 - **Suivant.** `011-cee/agriculture` (cran 5 sans figure), puis `reseaux_transport`.
+
+## 2026-12-17 (274) — Figure : les 25 fiches CEE du secteur agriculture, colorées par famille
+
+- **Unité.** `011-cee/agriculture` (cran 5, aucune figure).
+- **Fait.** Figure `011_cee_agriculture_fiches.svg` (`generate_cee_agriculture_plot`) : rejoue les **25 appels `calcul_CEE`** de la page, barres sur échelle log, colorées par famille (AGRI-EQ, AGRI-SE, AGRI-TH, AGRI-UT). `assert` sur 4 valeurs publiées (415 / 1 450 / 5 300 / 20 MWh cumac). Légende : AGRI-EQ-109 (5 300) est 265 fois AGRI-EQ-106 (20).
+- **Banc.** `--page …/agriculture.rst` : cran 5, 6 blocs, 0 recul (339/339). **Cliquet.** 3 862 citations, **0 nom faux**. **Build.** rc 0.
+- **Suivant.** `011-cee/reseaux_transport` (cran 5 sans figure) — dernière page CEE de fiches.

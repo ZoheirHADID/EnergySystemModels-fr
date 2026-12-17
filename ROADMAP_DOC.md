@@ -606,6 +606,7 @@ aucune valeur calculée sauf mesurée. Un chapitre par tour :
 - `fait` (2026-12-17, it. 271 : cran 5, figure détectée, 0 recul) **K16 — `011-cee/industrie`** (cran 5 sans figure) : figure `011_cee_industrie_fiches.svg` (`generate_cee_industrie_plot`) — les 31 fiches en MWh cumac (échelle log), écart 0,5 → 43 000 ; `assert` sur 4 valeurs publiées.
 - `fait` (2026-12-17, it. 272 : cran 5, figure détectée, 0 recul) **K17 — `011-cee/tertiaire`** (cran 5 sans figure) : figure `011_cee_tertiaire_fiches.svg` (`generate_cee_tertiaire_plot`) — les 54 fiches en MWh cumac, colorées par famille BAT-EN/EQ/SE/TH ; `assert` sur 4 valeurs publiées.
 - `fait` (2026-12-17, it. 273 : cran 5, figure détectée, 0 recul) **K18 — `011-cee/residentiel`** (cran 5 sans figure) : figure `011_cee_residentiel_fiches.svg` (`generate_cee_residentiel_plot`) — les 56 fiches en MWh cumac, colorées par famille BAR-EN/EQ/SE/TH ; `assert` sur 4 valeurs publiées.
+- `fait` (2026-12-17, it. 274 : cran 5, figure détectée, 0 recul) **K19 — `011-cee/agriculture`** (cran 5 sans figure) : figure `011_cee_agriculture_fiches.svg` (`generate_cee_agriculture_plot`) — les 25 fiches en MWh cumac, colorées par famille AGRI-EQ/SE/TH/UT ; `assert` sur 4 valeurs publiées.
   les images en dernier » ; pincement : schéma de principe déjà présent, page au
   cran 5) **K5 — pincement, IPMVP, météo, achat d'énergie, CEE** : schémas de
   principe (flux chauds/froids ; baseline et période de suivi ; composantes d'une

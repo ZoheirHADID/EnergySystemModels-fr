@@ -4234,6 +4234,78 @@ def generate_cee_residentiel_plot() -> None:
     plt.close(fig)
 
 
+def generate_cee_agriculture_plot() -> None:
+    """MWh cumac par fiche CEE du secteur agriculture (25 fiches de la page).
+
+    Rejoue les 25 appels de ``011-cee/agriculture.rst`` (engagement au
+    2026-09-28) et trace les montants en MWh cumac, colors par famille
+    (AGRI-EQ, AGRI-SE, AGRI-TH). Quatre valeurs publiees (415 / 1 450 /
+    5 300 / 20 MWh cumac) sont verifiees par ``assert``.
+    """
+    from CEE.CEE import calcul_CEE
+
+    appels = [
+        ("AGRI-EQ-101", dict(type_serre='maraichere', surface=5000)),
+        ("AGRI-EQ-102", dict(type_serre='maraichere', surface=5000)),
+        ("AGRI-EQ-104", dict(type_serre='maraichere', surface=5000)),
+        ("AGRI-EQ-105", dict(nombre_vehicules=3)),
+        ("AGRI-EQ-106", dict(type_regulation='capteurs_thermiques', volume_cereales=2000)),
+        ("AGRI-EQ-107", dict(type_serre='maraichere', surface=5000)),
+        ("AGRI-EQ-108", dict(surface=5000)),
+        ("AGRI-EQ-109", dict(type_paroi='double_paroi_etfe', type_serre='maraichere', surface=5000)),
+        ("AGRI-EQ-111", dict(type_serre='maraichere', surface=5000)),
+        ("AGRI-EQ-112", dict(type_serre='maraichere', surface=5000)),
+        ("AGRI-SE-101", dict(puissance_moteur_ch=150)),
+        ("AGRI-TH-101", dict(surface=5000)),
+        ("AGRI-TH-102", dict(surface=5000)),
+        ("AGRI-TH-103", dict(production_laitiere=500000)),
+        ("AGRI-TH-104", dict(duree_besoins_ponderee=3000, duree_fonctionnement_compresseurs=2000, puissance_systeme_recuperation=50, puissance_a_couvrir=100, puissance_compresseurs=150, puissance_deja_recuperee=0)),
+        ("AGRI-TH-105", dict(production_laitiere=500000)),
+        ("AGRI-TH-108", dict(type_serre='maraichere', surface=5000, puissance_thermique_nominale=200, efficacite_saisonniere=130, type_pac='basse')),
+        ("AGRI-TH-109", dict(type_serre='maraichere', surface=5000)),
+        ("AGRI-TH-110", dict(type_serre='maraichere', surface=5000, puissance_thermique_nominale=500)),
+        ("AGRI-TH-113", dict(surface=5000)),
+        ("AGRI-TH-118", dict(surface=5000)),
+        ("AGRI-UT-101", dict(application='pompage_irrigation', puissance_nominale=150)),
+        ("AGRI-UT-102", dict(application='pompe_irrigation', puissance_nominale=150)),
+        ("AGRI-UT-103", dict(puissance_electrique_nominale=150)),
+        ("AGRI-UT-104", dict(type_condensation='atmosphere', puissance_electrique_nominale=150, zone='H1')),
+    ]
+    fiches = [(f, calcul_CEE(f, date_engagement="2026-09-28", **kw) / 1000.0)
+              for f, kw in appels]
+
+    m = dict(fiches)
+    assert abs(m["AGRI-EQ-101"] - 415.0) < 0.1 and abs(m["AGRI-EQ-102"] - 1450.0) < 0.1
+    assert abs(m["AGRI-EQ-109"] - 5300.0) < 0.1 and abs(m["AGRI-EQ-106"] - 20.0) < 0.05
+
+    fiches.sort(key=lambda t: t[1])
+    noms = [f for f, _ in fiches]
+    vals = [v for _, v in fiches]
+    couleurs = {"AGRI-EQ": "#2f855a", "AGRI-SE": "#b7791f", "AGRI-TH": "#c53030", "AGRI-UT": "#2b6cb0"}
+    cols = [couleurs.get(n[:7], "#718096") for n in noms]
+
+    fig, ax = plt.subplots(figsize=(7.4, 5.6))
+    y = list(range(len(noms)))
+    ax.barh(y, vals, color=cols, height=0.7)
+    ax.set_yticks(y)
+    ax.set_yticklabels(noms, fontsize=7)
+    ax.set_xscale("log")
+    ax.set_xlabel("MWh cumac (echelle log)")
+    ax.set_title("CEE secteur agriculture — 25 fiches, engagement au 2026-09-28")
+    ax.grid(axis="x", alpha=0.3, lw=0.5)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    for yi, v in zip(y, vals):
+        ax.text(v * 1.08, yi, f"{v:,.1f}".replace(",", " "), va="center", fontsize=6.5)
+    ax.set_xlim(min(vals) * 0.6, max(vals) * 3.0)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color=c, label=p) for p, c in couleurs.items()],
+              fontsize=7.5, frameon=False, loc="lower right")
+    fig.tight_layout()
+    fig.savefig(IMAGES / "011_cee_agriculture_fiches.svg", format="svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -4306,6 +4378,7 @@ def main() -> None:
     generate_cee_industrie_plot()
     generate_cee_tertiaire_plot()
     generate_cee_residentiel_plot()
+    generate_cee_agriculture_plot()
     print("generated real model plots")
 
 

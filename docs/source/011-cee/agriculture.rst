@@ -91,6 +91,16 @@ Sortie réelle :
    AGRI-UT-103 : 124.5 MWh cumac
    AGRI-UT-104 : 1 590.0 MWh cumac
 
+.. figure:: ../images/011_cee_agriculture_fiches.svg
+   :alt: MWh cumac des 25 fiches CEE du secteur agriculture, colorées par famille, du plus petit au plus grand
+
+   Les 25 montants ci-dessus en barres (échelle log), colorés par famille :
+   ``AGRI-EQ`` (équipements, vert), ``AGRI-SE`` (systèmes énergétiques, orange),
+   ``AGRI-TH`` (thermique, rouge), ``AGRI-UT`` (utilités, bleu). Le plus gros
+   montant (``AGRI-EQ-109``, 5 300 MWh cumac) est 265 fois le plus petit
+   (``AGRI-EQ-106``, 20 MWh cumac). Les montants dépendent des paramètres
+   saisis par la page pour chaque fiche (valeurs de référence).
+
 .. list-table::
    :header-rows: 1
    :widths: 12 22 16 37 13
