@@ -108,6 +108,16 @@ Sortie réelle :
    IND-UT-140 : 0.5 MWh cumac
    IND-UT-141 : 43 000.0 MWh cumac
 
+.. figure:: ../images/011_cee_industrie_fiches.svg
+   :alt: MWh cumac des 31 fiches CEE du secteur industrie, du plus petit au plus grand
+
+   Les 31 montants ci-dessus en barres, sur une échelle logarithmique (ils
+   s'étalent de 0,5 à 43 000 MWh cumac). Le grand écart est l'essentiel : la
+   plus grosse fiche, ``IND-UT-141`` (43 000 MWh cumac avec 6 MW thermiques),
+   vaut à elle seule **33 fois** la somme des dix plus petites (1 287 MWh cumac).
+   Les montants dépendent des paramètres saisis — la page les rejoue à chaque
+   construction sur des valeurs de référence, pas sur un cas réel.
+
 .. list-table::
    :header-rows: 1
    :widths: 12 22 16 37 13

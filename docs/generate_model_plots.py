@@ -3955,6 +3955,81 @@ def generate_facture_reelle_decomposition_plot() -> None:
     plt.close(fig)
 
 
+def generate_cee_industrie_plot() -> None:
+    """MWh cumac par fiche CEE du secteur industrie (31 fiches de la page).
+
+    Rejoue les 31 appels de ``011-cee/industrie.rst`` (engagement au 2026-09-28)
+    et trace les montants en MWh cumac, du plus petit au plus grand. Les
+    valeurs publiées (3 600 / 8 550 / 43 000 / 0,5 MWh cumac) sont vérifiées
+    par ``assert``.
+    """
+    from CEE.CEE import calcul_CEE
+
+    appels = [
+        ("IND-BA-110", dict(type_chauffage='convectif', fonctionnement='3*8h_ArrWE', hauteur=12, puissance_nominale=500, zone='H1')),
+        ("IND-BA-113", dict(surface=500, zone='H1')),
+        ("IND-BA-114", dict(surface=500)),
+        ("IND-BA-117", dict(type_appareil='radiant', fonctionnement='3*8h_ArrWE', puissance_nominale=50, zone='H1')),
+        ("IND-EN-101", dict(type_construction='existant', surface=200)),
+        ("IND-EN-102", dict(type_construction='existant', surface=200)),
+        ("IND-UT-102", dict(application='pompage', puissance_nominale=75)),
+        ("IND-UT-103", dict(fonctionnement='3*8h_ArrWE', Department=75, Heat_Use='chauffage de locaux', puissance_nominale=100)),
+        ("IND-UT-104", dict(fonctionnement='3*8h_ArrWE', puissance_nominale=5000)),
+        ("IND-UT-105", dict(fonctionnement='3*8h_ArrWE', puissance_nominale=5000)),
+        ("IND-UT-113", dict(type_condensation='air_sec', delta_T=10, fonctionnement='3*8h_ArrWE', puissance_nominale=500)),
+        ("IND-UT-114", dict(application='pompage', puissance_nominale=75)),
+        ("IND-UT-115", dict(puissance_nominale=500)),
+        ("IND-UT-116", dict(type_condensation='eau', puissance_nominale=500, zone='H1')),
+        ("IND-UT-118", dict(nature='recuperateur_fumees', fonctionnement='3*8h_ArrWE', puissance_nominale=5000, temperature_fumees=400)),
+        ("IND-UT-120", dict(puissance_nominale=100)),
+        ("IND-UT-122", dict(fonctionnement='3*8h_ArrWE', puissance_nominale=100)),
+        ("IND-UT-124", dict(nb_compresseurs=3, type_sequenceur='avec', puissance_nominale=100)),
+        ("IND-UT-125", dict(fonctionnement='3*8h_ArrWE', puissance_nominale=5000, zone='A')),
+        ("IND-UT-127", dict(type_transmission='poulie_courroie_synchrone', puissance_nominale=75)),
+        ("IND-UT-129", dict(nature='electrique_neuve', fonctionnement='3*8h_ArrWE', puissance_nominale=500)),
+        ("IND-UT-130", dict(fonctionnement='3*8h_ArrWE', puissance_nominale=5000)),
+        ("IND-UT-131", dict(fonctionnement='3*8h_ArrWE', Temperature=75, Geometry='plan', S=100)),
+        ("IND-UT-132", dict(puissance_utile=75)),
+        ("IND-UT-133", dict(heures_fonctionnement=2000, taux_freinage=0.30, puissance_utile=75)),
+        ("IND-UT-134", dict(fonctionnement='3*8h_ArrWE', duree_contrat=3, puissance_nominale=500, prix_mwh_cumac=5)),
+        ("IND-UT-135", dict(fonctionnement='3*8h_ArrWE', Department=75, Supply_Temperature=12, puissance_nominale=500)),
+        ("IND-UT-137", dict(Q=1000, Eelec=300)),
+        ("IND-UT-138", dict(D=5000, Precup=300, rendement=0.4, Pconso=50)),
+        ("IND-UT-139", dict(rendement=0.9, capacite_stockage=100, nb_cycles=200)),
+        ("IND-UT-140", dict(fonctionnement='3*8h_ArrWE', debit_air=10)),
+        ("IND-UT-141", dict(puissance_thermique_nominale=6, puissance_remplacee=5)),
+    ]
+    fiches = [(f, calcul_CEE(f, date_engagement="2026-09-28", **kw) / 1000.0)
+              for f, kw in appels]
+
+    # Valeurs publiées de la page (4 reprises — contrôle).
+    m = dict(fiches)
+    assert abs(m["IND-BA-110"] - 3600.0) < 0.1 and abs(m["IND-BA-114"] - 8550.0) < 0.1
+    assert abs(m["IND-UT-141"] - 43000.0) < 0.1 and abs(m["IND-UT-140"] - 0.5) < 0.05
+
+    fiches.sort(key=lambda t: t[1])
+    noms = [f for f, _ in fiches]
+    vals = [v for _, v in fiches]
+
+    fig, ax = plt.subplots(figsize=(7.4, 7.0))
+    y = list(range(len(noms)))
+    ax.barh(y, vals, color="#2b6cb0", height=0.7)
+    ax.set_yticks(y)
+    ax.set_yticklabels(noms, fontsize=7)
+    ax.set_xscale("log")
+    ax.set_xlabel("MWh cumac (échelle log)")
+    ax.set_title("CEE secteur industrie — 31 fiches, engagement au 2026-09-28")
+    ax.grid(axis="x", alpha=0.3, lw=0.5)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    for yi, v in zip(y, vals):
+        ax.text(v * 1.08, yi, f"{v:,.1f}".replace(",", " "), va="center", fontsize=6.5)
+    ax.set_xlim(min(vals) * 0.6, max(vals) * 3.0)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "011_cee_industrie_fiches.svg", format="svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -4024,6 +4099,7 @@ def main() -> None:
     generate_air_humide_plot()
     generate_grilles_turpe_plot()
     generate_facture_reelle_decomposition_plot()
+    generate_cee_industrie_plot()
     print("generated real model plots")
 
 

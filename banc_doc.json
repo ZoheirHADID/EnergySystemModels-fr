@@ -2282,8 +2282,10 @@
   "docs/source/011-cee/industrie.rst": {
    "blocs": 4,
    "empreinte": "ea3f2b34bb440d3d",
-   "mesure": "2026-12-17T08:28",
-   "figures": [],
+   "mesure": "2026-12-17T08:34",
+   "figures": [
+    "../images/011_cee_industrie_fiches.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,

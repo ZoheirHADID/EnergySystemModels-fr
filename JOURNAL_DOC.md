@@ -4087,3 +4087,10 @@ expliqués dans la page.
 - **Fait.** Figure `010_facture_reelle_decomposition.svg` (`generate_facture_reelle_decomposition_plot`) : rejoue l'exemple (contrat unique BT > 36 kVA CU, 140 kVA ×4, 9 337 kWh HPH + 1 405 kWh HCH, `facturation_fixe="mois"`, 32 jours). Deux panneaux : barres des quatre postes du TTC (fourniture 1 100,65 €, acheminement 951,55 €, taxes 331,25 €, TVA 476,69 € = 2 860,14 €) et barre empilée du détail acheminement+t taxes (CG 18, CC 24, CS fixe 205, CS variable 704, CTA 54, accise 277). `assert` sur les **5 montants publiés**. Légende : CS variable + CS fixe = 96 % de l'acheminement.
 - **Banc.** `--page …/exemple_bt_p36_cu_facture_reelle.rst` : cran 5, 2 blocs, 0 recul (339/339). **Cliquet.** 3 862 citations, **0 nom faux**. **Build.** rc 0.
 - **Suivant.** Pages CEE (barèmes, pas de modèle à tracer) ou `006-pinch_analysis/limites` — fin des pages de modèle sans figure.
+
+## 2026-12-17 (271) — Figure : les 31 fiches CEE du secteur industrie en barres
+
+- **Unité.** `011-cee/industrie` (cran 5, aucune figure).
+- **Fait.** Figure `011_cee_industrie_fiches.svg` (`generate_cee_industrie_plot`) : rejoue les **31 appels `calcul_CEE`** de la page (engagement 2026-09-28, paramètres extraits mécaniquement du code de la page) et trace les montants en MWh cumac sur échelle log, du plus petit (IND-UT-140, 0,5) au plus grand (IND-UT-141, 43 000). `assert` sur 4 valeurs publiées. Légende : IND-UT-141 vaut 33 × la somme des dix plus petites (1 287 MWh cumac) — chiffre vérifié avant d'écrire (première affirmation « autant que les dix plus petites » était fausse, corrigée).
+- **Banc.** `--page …/industrie.rst` : cran 5, 4 blocs, 0 recul (339/339). **Cliquet.** 3 862 citations, **0 nom faux**. **Build.** rc 0.
+- **Suivant.** `011-cee/tertiaire` (cran 5 sans figure), puis `residentiel`, `agriculture`, `reseaux_transport`.
