@@ -4458,6 +4458,62 @@ def generate_quickstart_mur_plot() -> None:
     plt.close(fig)
 
 
+def generate_pinch_limites_plot() -> None:
+    """Grande courbe composite des deux cas limites de ``limites.rst``.
+
+    Gauche : le probleme a SEUIL (``pinch_case == 'seuil'``) -- la GCC ne
+    touche zero qu'a une extremite, Qh,min = 0. Droite : le pincement UNIQUE
+    (``pinch_case == 'unique'``), qui passe par zero a 110 C, Qh,min = 170 kW.
+    Les valeurs publiees de la page sont verifiees par ``assert``.
+    """
+    import pandas as pd
+    from PinchAnalysis import PinchAnalysis
+
+    def gcc(df):
+        obj = PinchAnalysis.Object(df)
+        return obj, obj.GCC
+
+    seuil_df = pd.DataFrame({
+        "id": [1, 2, 3], "name": ["H1", "H2", "C1"],
+        "Ti": [250, 200, 20], "To": [60, 40, 200],
+        "mCp": [1.0, 1.0, 1.0], "dTmin2": [10] * 3,
+    })
+    unique_df = pd.DataFrame({
+        "id": [1, 2, 3, 4], "name": ["H1", "H2", "C1", "C2"],
+        "Ti": [200, 120, 60, 100], "To": [100, 40, 150, 300],
+        "mCp": [1.0, 1.0, 1.0, 1.0], "dTmin2": [10] * 4,
+    })
+
+    s_obj, s_gcc = gcc(seuil_df)
+    u_obj, u_gcc = gcc(unique_df)
+
+    assert s_obj.pinch_case == "seuil" and s_obj.Heating_duty == 0
+    assert abs(s_obj.Cooling_duty - 170.0) < 0.01
+    assert u_obj.pinch_case == "unique"
+    assert abs(u_obj.Heating_duty - 170.0) < 0.01 and abs(u_obj.Cooling_duty - 60.0) < 0.01
+    assert [float(t) for t in u_obj.Pinch_Temperatures] == [110.0]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.2, 4.0), sharey=True)
+    for ax, obj, g, titre in ((ax1, s_obj, s_gcc, "seuil — aucun pincement interne"),
+                              (ax2, u_obj, u_gcc, "unique — un pincement a 110 C")):
+        ax.step(g["cumulative_delta_H"], g["T_shifted"], where="post", color="#2b6cb0", lw=1.8)
+        ax.axvline(0, color="#718096", lw=0.8, ls=":")
+        ax.set_xlabel("enthalpie cumulee Q (kW)")
+        ax.set_title(titre, fontsize=9)
+        ax.grid(alpha=0.3, lw=0.5)
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+    ax1.set_ylabel("temperature decalee (C)")
+    ax1.text(0.04, 0.08, f"Qh,min = {s_obj.Heating_duty:.0f} kW\nQc,min = {s_obj.Cooling_duty:.0f} kW",
+             transform=ax1.transAxes, fontsize=7.5, color="#4a5568")
+    ax2.text(0.04, 0.08, f"Qh,min = {u_obj.Heating_duty:.0f} kW\nQc,min = {u_obj.Cooling_duty:.0f} kW",
+             transform=ax2.transAxes, fontsize=7.5, color="#4a5568")
+    fig.suptitle("GCC des cas limites — seuil contre pincement unique (PinchAnalysis)", fontsize=10)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "006_pinch_limites_gcc.svg", format="svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -4533,6 +4589,7 @@ def main() -> None:
     generate_cee_agriculture_plot()
     generate_cee_reseaux_transport_plot()
     generate_quickstart_mur_plot()
+    generate_pinch_limites_plot()
     print("generated real model plots")
 
 

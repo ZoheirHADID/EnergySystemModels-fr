@@ -4129,3 +4129,10 @@ expliqués dans la page.
 - **Fait.** Figure `quickstart_profil_mur.svg` (`generate_quickstart_mur_plot`) : rejoue le premier exemple de la page (mur 10 m², he=23, hi=8, Ti=20, Te=−10, parpaings 20 cm + polystyrène 5 cm + plâtre 2 cm) et sa variante à 12 cm. Trace la température à travers les couches (points du `df`) pour les deux murs, avec la ligne du point de rosée. `assert` sur R 2,018 → 4,351 m².K/W, flux 148,66 → 68,94 W et −53,6 %. Légende corrigée avant commit : le passage au-dessus de 0 °C se fait **dans l'isolant** (entre −7,2 et 17,5 °C), pas à la sortie des parpaings.
 - **Banc.** `--page …/quickstart.rst` : cran 5, 5 blocs, 0 recul (339/339). **Cliquet.** 3 862 citations, **0 nom faux**. **Build.** rc 0.
 - **Suivant.** Les 2 pages restantes sans figure (`006-pinch_analysis/limites` annexe, `usage/section-6-autres` renvois) — pas de modèle à tracer ; F6 et G4 inchangés.
+
+## 2026-12-17 (277) — Figure : GCC des cas limites (seuil contre pincement unique)
+
+- **Unité.** `006-pinch_analysis/limites` (annexe pinch, cran 5, aucune figure).
+- **Fait.** Figure `006_pinch_limites_gcc.svg` (`generate_pinch_limites_plot`) : les **deux cas limites publiés** de la page, en deux panneaux : le problème à **seuil** (GCC qui s'arrête à l'extrémité, Qh,min = 0, Qc,min = 170 kW) et le **pincement unique** (zéro à 110 °C, Qh,min = 170, Qc,min = 60 kW). Lue depuis `PinchAnalysis.Object.GCC` (T_shifted, cumulative_delta_H). `assert` sur `pinch_case`, Qh,min, Qc,min et Pinch_Temperatures — toutes valeurs publiées de la page. Le cas « multiple » n'a **pas** été tracé : la page ne publie pas de jeu de flux qui le produise (le fragment donné rend « unique »).
+- **Banc.** `--page …/limites.rst` : cran 5, 8 blocs, 0 recul (339/339). **Cliquet.** 3 862 citations, **0 nom faux**. **Build.** rc 0.
+- **Suivant.** `usage/section-6-autres` (renvois, dernière page sans figure) ou retour au programme (F6/F10/G4).

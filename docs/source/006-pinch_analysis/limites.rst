@@ -49,6 +49,15 @@ contraint par les températures, pas par un pincement. ``Pinch_Temperature``
 reste renseignée (240 °C) pour que les méthodes aval fonctionnent, mais
 ``has_pinch`` dit qu'elle n'a pas le sens d'un pincement.
 
+.. figure:: ../images/006_pinch_limites_gcc.svg
+   :alt: GCC du problème à seuil et du pincement unique
+
+   Les deux cas limites en courbe. À gauche le **seuil** : la GCC ne revient
+   pas à zéro, elle s'arrête à l'extrémité (Qh,min = 0, tout le chaud suffit) ;
+   à droite le **pincement unique**, qui passe par zéro à 110 °C (décalé),
+   d'où Qh,min = 170 kW et Qc,min = 60 kW. C'est la forme de la courbe qui
+   dit à quel cas on a affaire — ``pinch_case`` et ``has_pinch`` le nomment.
+
 Pincement multiple — plusieurs points à zéro
 --------------------------------------------
 

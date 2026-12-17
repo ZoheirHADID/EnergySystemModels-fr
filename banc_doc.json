@@ -1787,8 +1787,10 @@
   "docs/source/006-pinch_analysis/limites.rst": {
    "blocs": 8,
    "empreinte": "a3573a3ce4531df7",
-   "mesure": "2026-12-17T08:28",
-   "figures": [],
+   "mesure": "2026-12-17T21:32",
+   "figures": [
+    "../images/006_pinch_limites_gcc.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
