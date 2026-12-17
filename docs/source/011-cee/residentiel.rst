@@ -151,6 +151,17 @@ Sortie réelle :
    BAR-TH-179 : 1 426.7 MWh cumac
    BAR-TH-180 : 1 426.7 MWh cumac
 
+.. figure:: ../images/011_cee_residentiel_fiches.svg
+   :alt: MWh cumac des 56 fiches CEE du secteur résidentiel, colorées par famille, du plus petit au plus grand
+
+   Les 56 montants ci-dessus en barres (échelle log), colorés par famille :
+   ``BAR-EN`` (enveloppe, bleu), ``BAR-EQ`` (équipements, vert), ``BAR-SE``
+   (systèmes énergétiques, orange), ``BAR-TH`` (thermique, rouge). Le plus gros
+   montant (``BAR-TH-170``, 82 300 MWh cumac) est dû à un cas de référence à
+   grande échelle ; le plus petit (``BAR-SE-106``, 0,2 MWh cumac) en est
+   **plus de 400 000 fois** moins. Les montants dépendent des paramètres saisis
+   par la page pour chaque fiche (valeurs de référence).
+
 .. list-table::
    :header-rows: 1
    :widths: 12 22 16 37 13

@@ -2340,8 +2340,10 @@
   "docs/source/011-cee/residentiel.rst": {
    "blocs": 6,
    "empreinte": "4c26f0c9a1589383",
-   "mesure": "2026-12-17T08:28",
-   "figures": [],
+   "mesure": "2026-12-17T08:38",
+   "figures": [
+    "../images/011_cee_residentiel_fiches.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,

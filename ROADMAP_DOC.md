@@ -605,6 +605,7 @@ aucune valeur calculée sauf mesurée. Un chapitre par tour :
 - `fait` (2026-12-17, it. 270 : cran 5, figure détectée, 0 recul) **K15 — `010-achat-energie/exemples/exemple_bt_p36_cu_facture_reelle`** (cran 5 sans figure) : figure `010_facture_reelle_decomposition.svg` (`generate_facture_reelle_decomposition_plot`) — décomposition du TTC (fourniture, acheminement, taxes, TVA) et détail CG/CC/CS/CTA/accise ; `assert` sur les 5 montants publiés.
 - `fait` (2026-12-17, it. 271 : cran 5, figure détectée, 0 recul) **K16 — `011-cee/industrie`** (cran 5 sans figure) : figure `011_cee_industrie_fiches.svg` (`generate_cee_industrie_plot`) — les 31 fiches en MWh cumac (échelle log), écart 0,5 → 43 000 ; `assert` sur 4 valeurs publiées.
 - `fait` (2026-12-17, it. 272 : cran 5, figure détectée, 0 recul) **K17 — `011-cee/tertiaire`** (cran 5 sans figure) : figure `011_cee_tertiaire_fiches.svg` (`generate_cee_tertiaire_plot`) — les 54 fiches en MWh cumac, colorées par famille BAT-EN/EQ/SE/TH ; `assert` sur 4 valeurs publiées.
+- `fait` (2026-12-17, it. 273 : cran 5, figure détectée, 0 recul) **K18 — `011-cee/residentiel`** (cran 5 sans figure) : figure `011_cee_residentiel_fiches.svg` (`generate_cee_residentiel_plot`) — les 56 fiches en MWh cumac, colorées par famille BAR-EN/EQ/SE/TH ; `assert` sur 4 valeurs publiées.
   les images en dernier » ; pincement : schéma de principe déjà présent, page au
   cran 5) **K5 — pincement, IPMVP, météo, achat d'énergie, CEE** : schémas de
   principe (flux chauds/froids ; baseline et période de suivi ; composantes d'une

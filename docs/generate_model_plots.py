@@ -4131,6 +4131,109 @@ def generate_cee_tertiaire_plot() -> None:
     plt.close(fig)
 
 
+def generate_cee_residentiel_plot() -> None:
+    """MWh cumac par fiche CEE du secteur residentiel (56 fiches de la page).
+
+    Rejoue les 56 appels de ``011-cee/residentiel.rst`` (engagement au 2026-09-28)
+    et trace les montants en MWh cumac, colours par famille (BAR-EN, BAR-EQ,
+    BAR-SE, BAR-TH), du plus petit au plus grand. Quatre valeurs publiees
+    (153 / 520 / 1 426,7 / 0,2 MWh cumac) sont verifiees par ``assert``.
+    """
+    from CEE.CEE import calcul_CEE
+
+    appels = [
+        ("BAR-EN-101", dict(surface=90, departement=69)),
+        ("BAR-EN-102", dict(surface=90, departement=69)),
+        ("BAR-EN-103", dict(surface=90, departement=69)),
+        ("BAR-EN-104", dict(surface=2, departement=69)),
+        ("BAR-EN-105", dict(surface=90, departement=69)),
+        ("BAR-EN-106", dict(surface=90, type_logement='maison', etat_logement='existant')),
+        ("BAR-EN-107", dict(surface=90, type_logement='maison', etat_logement='existant', resistance_thermique=4)),
+        ("BAR-EN-108", dict(surface=90, departement=69, nombre_fermetures=2)),
+        ("BAR-EN-109", dict(surface=90, type_logement='maison')),
+        ("BAR-EN-110", dict(nombre_fenetres=8, departement=69)),
+        ("BAR-EQ-115", dict(type_logement='maison', surface_habitable=100, suivi_confort=False, departement=69, nombre_appartements=1)),
+        ("BAR-SE-104", dict(nombre_appartements=40, departement=69)),
+        ("BAR-SE-105", dict(duree_garantie=2, nombre_appartements=40, departement=69)),
+        ("BAR-SE-106", dict(type_logement='appartement', usages=['chauffage_electrique', 'electricite_specifique'], departement=69)),
+        ("BAR-SE-107", dict(nombre_logements=40, departement=69)),
+        ("BAR-SE-108", dict(type_logement='appartement', departement=69)),
+        ("BAR-TH-101", dict(zone='H1')),
+        ("BAR-TH-102", dict(besoin_annuel=10000, taux_couverture=50, production_solaire_utile=5000)),
+        ("BAR-TH-110", dict(nombre_radiateurs=10, type_logement='maison', departement=69)),
+        ("BAR-TH-111", dict(surface_habitable=100, energie_chauffage='combustible', departement=69)),
+        ("BAR-TH-112", dict(etas=130, departement=69)),
+        ("BAR-TH-113", dict(zone='H1')),
+        ("BAR-TH-116", dict(surface=100, type_logement='maison', departement=69)),
+        ("BAR-TH-117", dict(nombre_robinets=10, type_logement='maison', departement=69)),
+        ("BAR-TH-122", dict(nombre_appartements=40, puissance_chaudieres_equipees=200, puissance_chaufferie=300, avec_bar_th_150=False, departement=69)),
+        ("BAR-TH-123", dict(nombre_appartements=40, departement=69)),
+        ("BAR-TH-124", dict(surface=90, etat_logement='existant', territoire='reunion', departement=974)),
+        ("BAR-TH-125", dict(type_installation='collectif', type_ventilation='autoreglable', nombre_logements=10, surface_habitable=700, departement=69)),
+        ("BAR-TH-127", dict(type_installation='collectif', type_systeme='A', caisson='standard', nombre_logements=10, surface_habitable=700, departement=69)),
+        ("BAR-TH-129", dict(type_logement='maison', scop=4.5, surface_chauffee=100, departement=69)),
+        ("BAR-TH-130", dict(cef=15, sref=100, cep_max=50, mode_chauffage='electrique', mode_ecs='electrique')),
+        ("BAR-TH-135", dict(besoin_annuel=10000, taux_couverture=60, type_appoint='individualise', etat_logement='existant', territoire='reunion', departement=974)),
+        ("BAR-TH-137", dict(type_logement='appartement', nombre_appartements=40, surface_habitable=2800, departement=69)),
+        ("BAR-TH-139", dict(puissance_nominale=5)),
+        ("BAR-TH-141", dict(puissance_btu=9000, seer=7, classe='A++', nombre_climatiseurs=2)),
+        ("BAR-TH-143", dict(zone='H1')),
+        ("BAR-TH-148", dict(type_logement='maison')),
+        ("BAR-TH-155", dict(nombre_appartements=40, type_systeme='A', extracteur='standard', departement=69)),
+        ("BAR-TH-158", dict(nombre_emetteurs=10, type_logement='maison', departement=69)),
+        ("BAR-TH-159", dict(type_logement='maison', etas=145, surface_chauffee=110, departement=69)),
+        ("BAR-TH-161", dict(nombre_housses=50, diametre_nominal=32, temperature_fluide=100, departement=69, type_point='housse')),
+        ("BAR-TH-162", dict()),
+        ("BAR-TH-165", dict(chaleur_nette_utile=50000, puissance_nominale=20)),
+        ("BAR-TH-168", dict(surface=4, usage='ecs', departement=69)),
+        ("BAR-TH-169", dict(nombre_appartements=40, pacs=[(4.0, 0.6)], departement=69)),
+        ("BAR-TH-170", dict(puissance_electrique=1000)),
+        ("BAR-TH-171", dict(type_logement='maison', etas=145, surface_chauffee=110, zone='H2')),
+        ("BAR-TH-172", dict(etas=145, surface_chauffee=110, departement=69, usage='chauffage')),
+        ("BAR-TH-173", dict(nombre_emetteurs=8, type_logement='maison', departement=69)),
+        ("BAR-TH-174", dict(sauts_classe=3, surface_habitable=100)),
+        ("BAR-TH-175", dict(sauts_classe=3, surface_habitable=100)),
+        ("BAR-TH-176", dict(type_logement='maison', volume_chauffe_eau=200, departement=69)),
+        ("BAR-TH-177", dict(surface_habitable=100)),
+        ("BAR-TH-178", dict(nombre_appartements=40, pacs=[{'puissance': 100, 'etas': 130}], puissance_chaufferie=300, usage='chauffage', departement=69)),
+        ("BAR-TH-179", dict(nombre_appartements=40, pacs=[{'puissance': 100, 'etas': 130}], puissance_chaufferie=300, usage='chauffage', departement=69)),
+        ("BAR-TH-180", dict(nombre_appartements=40, pacs=[{'puissance': 100, 'etas': 130}], puissance_chaufferie=300, usage='chauffage', departement=69)),
+    ]
+    fiches = [(f, calcul_CEE(f, date_engagement="2026-09-28", **kw) / 1000.0)
+              for f, kw in appels]
+
+    m = dict(fiches)
+    assert abs(m["BAR-EN-101"] - 153.0) < 0.1 and abs(m["BAR-SE-107"] - 520.0) < 0.1
+    assert abs(m["BAR-TH-180"] - 1426.7) < 0.1 and abs(m["BAR-SE-106"] - 0.2) < 0.05
+
+    fiches.sort(key=lambda t: t[1])
+    noms = [f for f, _ in fiches]
+    vals = [v for _, v in fiches]
+    couleurs = {"BAR-EN": "#2b6cb0", "BAR-EQ": "#2f855a", "BAR-SE": "#b7791f", "BAR-TH": "#c53030"}
+    cols = [couleurs.get(n[:6], "#718096") for n in noms]
+
+    fig, ax = plt.subplots(figsize=(7.4, 11.0))
+    y = list(range(len(noms)))
+    ax.barh(y, vals, color=cols, height=0.7)
+    ax.set_yticks(y)
+    ax.set_yticklabels(noms, fontsize=6.5)
+    ax.set_xscale("log")
+    ax.set_xlabel("MWh cumac (echelle log)")
+    ax.set_title("CEE secteur residentiel — 56 fiches, engagement au 2026-09-28")
+    ax.grid(axis="x", alpha=0.3, lw=0.5)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    for yi, v in zip(y, vals):
+        ax.text(v * 1.08, yi, f"{v:,.1f}".replace(",", " "), va="center", fontsize=5.8)
+    ax.set_xlim(min(vals) * 0.6, max(vals) * 3.0)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color=c, label=p) for p, c in couleurs.items()],
+              fontsize=7.5, frameon=False, loc="lower right")
+    fig.tight_layout()
+    fig.savefig(IMAGES / "011_cee_residentiel_fiches.svg", format="svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -4202,6 +4305,7 @@ def main() -> None:
     generate_facture_reelle_decomposition_plot()
     generate_cee_industrie_plot()
     generate_cee_tertiaire_plot()
+    generate_cee_residentiel_plot()
     print("generated real model plots")
 
 
