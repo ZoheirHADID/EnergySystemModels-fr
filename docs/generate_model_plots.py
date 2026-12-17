@@ -3869,6 +3869,92 @@ def generate_grilles_turpe_plot() -> None:
     plt.close(fig)
 
 
+def generate_facture_reelle_decomposition_plot() -> None:
+    """Décomposition d'une facture réelle BT > 36 kVA CU (32 jours).
+
+    Rejoue l'exemple de ``010-achat-energie/exemples/exemple_bt_p36_cu_facture_reelle.rst``
+    (contrat unique BT > 36 kVA, CU, 140 kVA ×4, 9 337 kWh HPH + 1 405 kWh HCH,
+    facturation fixe au mois) et trace les postes qui composent le TTC de
+    2 860,14 EUR. Les montants publiés sont vérifiés par ``assert``.
+    """
+    from Facture.TURPE import input_Contrat, TurpeCalculator, input_Facture, input_Tarif
+
+    contrat = input_Contrat(
+        domaine_tension="BT > 36 kVA", version_utilisation="CU",
+        cadre_contractuel="contrat unique",
+        PS_HPH=140, PS_HCH=140, PS_HPB=140, PS_HCB=140,
+        pourcentage_ENR=0, abonnement_annuel=0)
+    tarif = input_Tarif(c_euro_kWh_HPH=0.102462, c_euro_kWh_HCH=0.102462,
+                        c_euro_kwh_CSPE_TICFE=0.02579)
+    calc = TurpeCalculator(contrat, tarif, input_Facture(
+        start="2025-12-09", end="2026-01-09",
+        kWh_HPH=9337, kWh_HCH=1405, facturation_fixe="mois"))
+    calc.calculate_turpe()
+
+    tot = calc.df_totaux.set_index("Ligne")["Résultat"]
+    ach = calc.df_acheminement.set_index("Ligne")["Résultat"]
+    tax = calc.df_taxes.set_index("Ligne")["Résultat"]
+
+    fourniture = float(tot["Fourniture"])
+    acheminement = float(tot["Acheminement (TURPE)"])
+    taxes = float(tot["Taxes et contributions"])
+    tva = float(tot["TVA 20%"])
+    ttc = float(tot["= Total TTC"])
+    assert abs(fourniture - 1100.65) < 0.02 and abs(acheminement - 951.55) < 0.02
+    assert abs(taxes - 331.25) < 0.02 and abs(tva - 476.69) < 0.02
+    assert abs(ttc - 2860.14) < 0.02
+
+    cg = float(ach["Composante de Gestion (CG)"])
+    cc = float(ach["Composante de Comptage (CC)"])
+    cs_fixe = float(ach["= CS Fixe (proratisé)"])
+    cs_var = float(ach["= CS Variable total"])
+    cta = float(tax["CTA (Contribution Tarifaire d'Acheminement)"])
+    accise = float(tax["TICFE / CSPE (accise électricité)"])
+
+    postes = ["Fourniture", "Acheminement (TURPE)", "Taxes et contributions", "TVA 20 %"]
+    montants = [fourniture, acheminement, taxes, tva]
+    couleurs = ["#2b6cb0", "#2f855a", "#c53030", "#718096"]
+
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(9.0, 4.2),
+                                  gridspec_kw={"width_ratios": [1.35, 1]})
+    y = list(range(len(postes)))[::-1]
+    ax.barh(y, montants, color=couleurs, height=0.6)
+    for yi, m in zip(y, montants):
+        ax.text(m + 25, yi, f"{m:,.2f} EUR".replace(",", " "), va="center", fontsize=8)
+    ax.set_yticks(y)
+    ax.set_yticklabels(postes, fontsize=8)
+    ax.set_xlim(0, max(montants) * 1.32)
+    ax.set_xlabel("EUR (HTVA sauf TVA)")
+    ax.set_title(f"Facture réelle : TTC {ttc:,.2f} EUR".replace(",", " "), fontsize=10)
+    ax.grid(axis="x", alpha=0.3, lw=0.5)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+
+    # Détail acheminement + taxes (parts empilées)
+    detail = [cg, cc, cs_fixe, cs_var, cta, accise]
+    noms = ["CG", "CC", "CS fixe", "CS variable", "CTA", "Accise"]
+    cols2 = ["#2f855a", "#38a169", "#68d391", "#9ae6b4", "#c53030", "#fc8181"]
+    yb = [0]
+    left = 0.0
+    for m, c in zip(detail, cols2):
+        ax2.barh(yb, m, left=left, color=c, height=0.55)
+        left += m
+    for i, (m, n) in enumerate(zip(detail, noms)):
+        ax2.text(sum(detail[:i]) + m / 2, 0.34, n, ha="center", fontsize=7.5)
+        ax2.text(sum(detail[:i]) + m / 2, -0.34, f"{m:.0f}", ha="center", fontsize=7.5)
+    ax2.set_xlim(0, left * 1.05)
+    ax2.set_yticks([])
+    ax2.set_xlabel("EUR")
+    ax2.set_title("Acheminement (vert) + taxes (rouge)", fontsize=10)
+    ax2.grid(axis="x", alpha=0.3, lw=0.5)
+    ax2.spines["top"].set_visible(False)
+    ax2.spines["right"].set_visible(False)
+
+    fig.tight_layout()
+    fig.savefig(IMAGES / "010_facture_reelle_decomposition.svg", format="svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -3937,6 +4023,7 @@ def main() -> None:
     generate_refrigeration_bangbang_plot()
     generate_air_humide_plot()
     generate_grilles_turpe_plot()
+    generate_facture_reelle_decomposition_plot()
     print("generated real model plots")
 
 

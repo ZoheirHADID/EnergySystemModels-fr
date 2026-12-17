@@ -2104,8 +2104,10 @@
   "docs/source/010-achat-energie/exemples/exemple_bt_p36_cu_facture_reelle.rst": {
    "blocs": 2,
    "empreinte": "2d658096dfb3010d",
-   "mesure": "2026-12-17T08:28",
-   "figures": [],
+   "mesure": "2026-12-17T08:32",
+   "figures": [
+    "../../images/010_facture_reelle_decomposition.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,

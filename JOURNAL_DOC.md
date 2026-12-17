@@ -4080,3 +4080,10 @@ expliqués dans la page.
 - **Fait.** Figure `010_grilles_turpe_mudt.svg` (`generate_grilles_turpe_plot`) : lit `Facture/coefficients_elec.json` (comme la page), trace les **neuf grilles MUDT publiées** (BT < 36 kVA, contrat unique) : prix HP et HC en c€/kWh (axe gauche) et part puissance ``b`` en €/kVA/an (axe droit). `assert` sur les **9 dates et les 27 valeurs** de la table de la variante (3,88 → 5,09 c€/kWh HP ; 7,2 → 13,9 €/kVA/an). Légende : +31 % sur HP, +93 % sur ``b`` en sept ans.
 - **Banc.** `--page …/grilles_turpe.rst` : cran 5, 3 blocs, 0 recul (339/339, 154 cran 5). **Cliquet.** 3 862 citations, **0 nom faux**. **Build.** `sphinx -W --keep-going -q` rc 0.
 - **Suivant.** `010-achat-energie/exemples/exemple_bt_p36_cu_facture_reelle` (cran 5 sans figure) ou pages CEE (barèmes, pas de modèle à tracer).
+
+## 2026-12-17 (270) — Figure : décomposition d'une facture réelle BT > 36 kVA CU
+
+- **Unité.** `010-achat-energie/exemples/exemple_bt_p36_cu_facture_reelle` (cran 5, aucune figure).
+- **Fait.** Figure `010_facture_reelle_decomposition.svg` (`generate_facture_reelle_decomposition_plot`) : rejoue l'exemple (contrat unique BT > 36 kVA CU, 140 kVA ×4, 9 337 kWh HPH + 1 405 kWh HCH, `facturation_fixe="mois"`, 32 jours). Deux panneaux : barres des quatre postes du TTC (fourniture 1 100,65 €, acheminement 951,55 €, taxes 331,25 €, TVA 476,69 € = 2 860,14 €) et barre empilée du détail acheminement+t taxes (CG 18, CC 24, CS fixe 205, CS variable 704, CTA 54, accise 277). `assert` sur les **5 montants publiés**. Légende : CS variable + CS fixe = 96 % de l'acheminement.
+- **Banc.** `--page …/exemple_bt_p36_cu_facture_reelle.rst` : cran 5, 2 blocs, 0 recul (339/339). **Cliquet.** 3 862 citations, **0 nom faux**. **Build.** rc 0.
+- **Suivant.** Pages CEE (barèmes, pas de modèle à tracer) ou `006-pinch_analysis/limites` — fin des pages de modèle sans figure.

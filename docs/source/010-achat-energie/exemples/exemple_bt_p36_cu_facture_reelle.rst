@@ -148,6 +148,17 @@ Confrontation à la facture
      - **2 860,14**
      - **0**
 
+.. figure:: ../../images/010_facture_reelle_decomposition.svg
+   :alt: Décomposition de la facture réelle BT > 36 kVA : fourniture, acheminement, taxes, TVA
+
+   La facture en barres. À gauche, les quatre postes du TTC : fourniture
+   1 100,65 €, acheminement TURPE 951,55 €, taxes et contributions 331,25 € et
+   TVA 476,69 €. À droite, le détail de l'acheminement (vert : CG 18 €, CC
+   24 €, CS fixe 205 €, CS variable 704 €) et des taxes (rouge : CTA 54 €,
+   accise 277 €). Le **soutirage variable** (704 €, consommation) et le
+   **soutirage fixe** (205 €, 140 kVA souscrits) portent à eux seuls 96 % de
+   l'acheminement : c'est là que se joue une renégociation de puissance.
+
 Lecture des montants :
 
 - **Soutirage fixe** : 17,61 EUR/kVA/an × 140 kVA = 2 465,40 EUR/an, dont un
