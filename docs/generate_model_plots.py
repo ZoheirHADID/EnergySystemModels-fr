@@ -3523,6 +3523,77 @@ def generate_registre_sources_plot() -> None:
     plt.close(fig)
 
 
+def generate_double_tube_plot() -> None:
+    """UA d'un double tube selon le débit du fluide froid (côté annulaire).
+
+    Rejoue l'exemple de ``002-thermodynamic_cycles/echangeur_double_tube.rst``
+    (tube inox 16/20 mm dans un tube de 32 mm, 6 m, eau à 80 °C / 0,3 kg/s
+    contre eau à 15 °C) et fait varier le débit froid. La zone d'écoulement
+    annulaire 2 300 < Re < 10^4 n'est couverte ni par la forme laminaire ni par
+    la forme turbulente du VDI L1.2 : le modèle lève ``VDIRangeError``. Elle
+    est dessinée comme une bande interdite, pas interprétée.
+    """
+    from HeatTransfer.DoublePipe import DoublePipe
+    from ThermodynamicCycles.Connect import Fluid_connect
+    from ThermodynamicCycles.HEX.TwoStreamSteadyHEX import TwoStreamSteadyHEX
+    from ThermodynamicCycles.Source import Source
+
+    def eau(T_degC, debit_kgs):
+        s = Source.Object()
+        s.fluid, s.Ti_degC, s.Pi_bar, s.F = "water", T_degC, 3.0, debit_kgs
+        s.calculate()
+        return s.Outlet
+
+    def ua(tube, debit_froid):
+        ech = TwoStreamSteadyHEX(mode="ntu")
+        Fluid_connect(ech.Inlet1, eau(80, 0.3))
+        Fluid_connect(ech.Inlet2, eau(15, debit_froid))
+        ech.geometry = tube
+        ech.geometry_side1 = "tube"
+        ech.geometry_pressure_drop = True
+        ech.calculate()
+        return ech.UA
+
+    tube = DoublePipe(d_i=0.016, d_o=0.020, D=0.032, L=6.0, lambda_wall=15.0)
+
+    # Valeur de la page (6 m, propre) : UA 704 W/K à 0,4 kg/s.
+    assert abs(ua(tube, 0.4) - 703.8) < 1.0
+
+    lam = [0.03, 0.04, 0.05, 0.06, 0.07, 0.08]
+    turb = [0.5, 0.55, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2]
+    ua_lam = [ua(tube, f) for f in lam]
+    ua_turb = [ua(tube, f) for f in turb]
+
+    # Bornes du domaine refusé, mesurées : le modèle lève entre les deux.
+    for f in (0.10, 0.30):
+        try:
+            ua(tube, f)
+        except Exception as exc:
+            assert type(exc).__name__ == "VDIRangeError", type(exc).__name__
+        else:
+            raise AssertionError("VDIRangeError attendu à %.2f kg/s" % f)
+
+    fig, ax = plt.subplots(figsize=(7.2, 4.2))
+    ax.plot(lam, ua_lam, "o-", color="#2b6cb0", lw=1.8, ms=5, label="laminaire (Re* <= 2 300)")
+    ax.plot(turb, ua_turb, "s-", color="#c53030", lw=1.8, ms=5, label="turbulent (Re* >= 10 000)")
+    ax.axvspan(0.107, 0.464, color="#a0aec0", alpha=0.25, lw=0)
+    ax.text(0.285, min(ua_lam) + 0.55 * (max(ua_turb) - min(ua_lam)),
+            "VDIRangeError\n(2 300 < Re* < 10 000)", ha="center", va="center",
+            fontsize=8, color="#4a5568")
+    ax.plot([0.4], [ua(tube, 0.4)], "D", color="#2d3748", ms=8,
+            label="exemple de la page : 0,4 kg/s, UA 704 W/K")
+    ax.set_xlabel("débit d'eau froide (kg/s)")
+    ax.set_ylabel("UA (W/K)")
+    ax.set_title("Double tube 16/20 mm dans 32 mm, 6 m — UA selon le débit annulaire")
+    ax.legend(fontsize=8, frameon=False, loc="lower right")
+    ax.grid(alpha=0.3, lw=0.5)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "002_double_tube_ua_debit.svg", format="svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -3585,6 +3656,7 @@ def main() -> None:
     generate_openweathermap_schema()
     generate_fumees_point_rosee_plot()
     generate_registre_sources_plot()
+    generate_double_tube_plot()
     print("generated real model plots")
 
 

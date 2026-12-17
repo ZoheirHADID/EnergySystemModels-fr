@@ -64,6 +64,19 @@ alors ``"converged"``.
 **Dans l'interface** : nœud de l'échangeur ε-NUT, champ « Origine de UA », choix « Double tube (géométrie,
 VDI) ». Les diamètres s'y saisissent en millimètres.
 
+UA selon le débit du fluide froid
+---------------------------------
+
+.. figure:: ../images/002_double_tube_ua_debit.svg
+   :alt: UA du double tube selon le débit d'eau froide, avec la bande refusée du VDI
+
+   Le même montage (16/20 mm dans 32 mm, 6 m, eau à 80 °C / 0,3 kg/s contre eau à 15 °C) dont on fait varier
+   le débit froid. En bas à gauche le régime annulaire laminaire (``Re*`` ≤ 2 300), à droite le turbulent
+   (``Re*`` ≥ 10 000) ; entre 0,107 et 0,464 kg/s (mesuré), le modèle **lève ``VDIRangeError``** : la bande
+   2 300 < ``Re*`` < 10 000 n'est couverte ni par la forme laminaire (64/``Re*``) ni par la forme turbulente
+   du VDI L1.2. Un débit froid qui tombe dans cette bande n'est pas une erreur de saisie : c'est le modèle
+   qui refuse de répondre. Le diamant marque l'exemple de la page (0,4 kg/s, UA 704 W/K).
+
 Paramètres à personnaliser
 --------------------------
 
