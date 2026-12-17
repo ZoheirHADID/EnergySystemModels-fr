@@ -60,6 +60,19 @@ Sortie réelle :
 
 **Dans l'interface** : nœud « Évapocondenseur ».
 
+Ce que coûte un pincement plus petit
+------------------------------------
+
+.. figure:: ../images/002_pinch_balance_pincement.svg
+   :alt: Puissance récupérée et surface selon le pincement, ammoniac 110 °C contre eau 15 °C
+
+   Même montage, débit d'eau porté à 0,8 kg/s, pincement variable de 0,5 à 20 K. La puissance récupérée
+   (bleu, axe gauche) diminue quand le pincement augmente ; la surface avec U = 800 W/m².K (rouge, axe droit)
+   suit la même pente. Le trait pointillé marque la bascule mesurée de la position du pincement : entre 18
+   et 20 K il quitte l'intérieur (``internal``) et passe en sortie chaude (``hot_outlet``) — l'ammoniac sort
+   entièrement condensé. Passer de 20 à 1 K multiplie la chaleur récupérée par 4 (20,9 → 84,7 kW), mais la
+   surface passe de 0,6 à 14,5 m² : c'est ce compromis que règle le pincement.
+
 Paramètres à personnaliser
 --------------------------
 

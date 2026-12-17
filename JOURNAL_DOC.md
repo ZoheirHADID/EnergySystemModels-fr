@@ -4037,3 +4037,10 @@ expliqués dans la page.
 - **Fait.** Figure `002_double_tube_ua_debit.svg` (fonction `generate_double_tube_plot`, `docs/generate_model_plots.py`) : rejoue l'exemple de la page (tube inox 16/20 mm dans 32 mm, 6 m, eau 80 °C / 0,3 kg/s contre eau 15 °C) et fait varier le débit froid. Laminaire annulaire sous 0,107 kg/s, turbulent au-dessus de 0,464 kg/s ; **entre les deux, `VDIRangeError`** (2 300 < Re* < 10 000 non couvert par le VDI L1.2). `assert` sur UA = 703,8 W/K à 0,4 kg/s (valeur de la page) et sur le refus (`VDIRangeError`) à 0,10 et 0,30 kg/s. Le modèle refuse, il ne faut pas le contourner : dit dans la légende.
 - **Banc.** `--page docs/source/002-thermodynamic_cycles/echangeur_double_tube.rst` : cran 5, figure détectée, 4 blocs, aucun recul (307/307 pages, 154 cran 5). **Cliquet.** 3861 citations, **0 nom faux**, 18 absences dites. **Build.** `sphinx -W --keep-going -q` rc 0.
 - **Suivant.** Les 14 pages cran 5 restantes sans figure (pages CEE : pas de composant à tracer ; `quickstart`, `nomenclature` : pages transverses) — ou G4 si la bibliothèque livre les scènes manquantes.
+
+## 2026-12-17 (264) — Figure : chaleur récupérable et surface selon le pincement
+
+- **Unité.** `002-thermodynamic_cycles/echangeur_pincement` (cran 5, aucune figure).
+- **Fait.** Figure `002_pinch_balance_pincement.svg` (`generate_pinch_balance_plot`) : gaz chauds d'une installation à l'ammoniac (110 °C, condensation 35 °C, 0,1 kg/s) contre eau 15 °C / 0,8 kg/s, U = 800 W/m².K, pincement de 0,5 à 20 K. Double axe : puissance récupérée (gauche) et surface (droite) ; puissance décroissante vérifiée par `assert` ; bascule de la position du pincement `internal` → `hot_outlet` entre 18 et 20 K, mesurée puis vérifiée par `assert` sur les extrémités. Légende : 20 → 1 K multiplie la puissance par 4 (20,9 → 84,7 kW), la surface passe de 0,6 à 14,5 m².
+- **Banc.** `--page docs/source/002-thermodynamic_cycles/echangeur_pincement.rst` : cran 5, 4 blocs, 0 recul (307/307, 154 cran 5). **Cliquet.** 3861 citations, **0 nom faux**. **Build.** `sphinx -W --keep-going -q` rc 0.
+- **Suivant.** `002-thermodynamic_cycles/refrigerant_transcritique` (cran 5 sans figure).

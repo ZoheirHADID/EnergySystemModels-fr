@@ -3594,6 +3594,74 @@ def generate_double_tube_plot() -> None:
     plt.close(fig)
 
 
+def generate_pinch_balance_plot() -> None:
+    """Puissance récupérable et surface selon le pincement (TwoStreamPinchBalanceHEX).
+
+    Rejoue l'exemple de ``002-thermodynamic_cycles/echangeur_pincement.rst`` :
+    gaz chauds d'une installation à l'ammoniac (110 °C, condensation 35 °C,
+    0,1 kg/s) contre de l'eau à 15 °C, 0,8 kg/s, U = 800 W/m².K. Fait varier le
+    pincement de 0,5 à 20 K. Le trait vertical marque le pincement qui fait
+    passer la position du pincement de ``internal`` à ``hot_outlet`` (mesuré).
+    """
+    from CoolProp.CoolProp import PropsSI
+    from ThermodynamicCycles.HEX import TwoStreamPinchBalanceHEX
+
+    def echangeur(chaud, froid, pincement, U=800.0, points=100):
+        hx = TwoStreamPinchBalanceHEX()
+        for port, (fluide, P, T, debit) in ((hx.Inlet1, chaud), (hx.Inlet2, froid)):
+            port.fluid, port.P, port.F = fluide, P, debit
+            port.h = PropsSI("H", "P", P, "T", T + 273.15, fluide)
+        hx.pinch, hx.U, hx.n_segments = pincement, U, points
+        hx.calculate()
+        return hx
+
+    P_cond = PropsSI("P", "T", 35 + 273.15, "Q", 1, "ammonia")
+    gaz = ("ammonia", P_cond, 110, 0.1)
+    eau = ("water", 3e5, 15, 0.8)
+
+    pincements = [0.5, 1, 2, 3, 5, 8, 12, 16, 20]
+    puissances, surfaces, positions = [], [], []
+    for p in pincements:
+        hx = echangeur(gaz, eau, p)
+        puissances.append(hx.Q_flow / 1000.0)
+        surfaces.append(hx.A)
+        positions.append(hx.pinch_location)
+
+    # Valeur publiée de la page : pincement 3 K, eau 0,3 kg/s -> 42,5 kW.
+    # Ici 0,8 kg/s ; on vérifie la cohérence interne (puissance décroissante).
+    assert puissances == sorted(puissances, reverse=True)
+    assert positions[0] == "internal" and positions[-1] == "hot_outlet"
+
+    fig, ax = plt.subplots(figsize=(7.2, 4.2))
+    l1 = ax.plot(pincements, puissances, "o-", color="#2b6cb0", lw=1.8, ms=5,
+                 label="puissance récupérée (kW)")
+    ax.set_xlabel("pincement (K)")
+    ax.set_ylabel("puissance récupérée (kW)", color="#2b6cb0")
+    ax.tick_params(axis="y", labelcolor="#2b6cb0")
+    ax.set_xscale("log")
+    ax.set_xticks(pincements)
+    ax.set_xticklabels([str(p) for p in pincements], fontsize=8)
+
+    ax2 = ax.twinx()
+    l2 = ax2.plot(pincements, surfaces, "s--", color="#c53030", lw=1.6, ms=5,
+                  label="surface avec U = 800 W/m².K (m²)")
+    ax2.set_ylabel("surface (m²)", color="#c53030")
+    ax2.tick_params(axis="y", labelcolor="#c53030")
+
+    ax.axvline(19, color="#718096", lw=1, ls=":")
+    ax.text(19.4, max(puissances) * 0.55, "pincement en\nsortie chaude\n(hot_outlet)", fontsize=7.5,
+            color="#4a5568", va="center")
+
+    lignes = l1 + l2
+    labels = [l.get_label() for l in lignes]
+    ax.legend(lignes, labels, fontsize=8, frameon=False, loc="upper right")
+    ax.set_title("Chaleur récupérable et surface selon le pincement (ammoniac 110 °C / eau 15 °C)")
+    ax.grid(alpha=0.3, lw=0.5)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "002_pinch_balance_pincement.svg", format="svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -3657,6 +3725,7 @@ def main() -> None:
     generate_fumees_point_rosee_plot()
     generate_registre_sources_plot()
     generate_double_tube_plot()
+    generate_pinch_balance_plot()
     print("generated real model plots")
 
 
