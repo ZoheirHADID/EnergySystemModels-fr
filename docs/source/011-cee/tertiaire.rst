@@ -151,6 +151,17 @@ Sortie réelle :
    BAT-TH-163 : 192.0 MWh cumac
    BAT-TH-164 : 192.0 MWh cumac
 
+.. figure:: ../images/011_cee_tertiaire_fiches.svg
+   :alt: MWh cumac des 54 fiches CEE du secteur tertiaire, colorées par famille, du plus petit au plus grand
+
+   Les 54 montants ci-dessus en barres (échelle log), colorés par famille de
+   fiche : ``BAT-EN`` (enveloppe, bleu), ``BAT-EQ`` (équipements, vert),
+   ``BAT-SE`` (systèmes énergétiques, orange), ``BAT-TH`` (thermique, rouge).
+   Le plus gros montant (``BAT-EQ-131``, 8 550 MWh cumac) est du même ordre que
+   les plus grosses fiches industrielles ; le plus petit (``BAT-TH-115``,
+   2,6 MWh cumac) est **plus de 3 000 fois** moins. Les montants dépendent des paramètres
+   saisis par la page pour chaque fiche (valeurs de référence).
+
 .. list-table::
    :header-rows: 1
    :widths: 12 22 16 37 13

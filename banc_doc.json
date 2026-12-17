@@ -2353,8 +2353,10 @@
   "docs/source/011-cee/tertiaire.rst": {
    "blocs": 7,
    "empreinte": "d7b1ae29bd603729",
-   "mesure": "2026-12-17T08:28",
-   "figures": [],
+   "mesure": "2026-12-17T08:36",
+   "figures": [
+    "../images/011_cee_tertiaire_fiches.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,

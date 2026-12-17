@@ -4094,3 +4094,10 @@ expliqués dans la page.
 - **Fait.** Figure `011_cee_industrie_fiches.svg` (`generate_cee_industrie_plot`) : rejoue les **31 appels `calcul_CEE`** de la page (engagement 2026-09-28, paramètres extraits mécaniquement du code de la page) et trace les montants en MWh cumac sur échelle log, du plus petit (IND-UT-140, 0,5) au plus grand (IND-UT-141, 43 000). `assert` sur 4 valeurs publiées. Légende : IND-UT-141 vaut 33 × la somme des dix plus petites (1 287 MWh cumac) — chiffre vérifié avant d'écrire (première affirmation « autant que les dix plus petites » était fausse, corrigée).
 - **Banc.** `--page …/industrie.rst` : cran 5, 4 blocs, 0 recul (339/339). **Cliquet.** 3 862 citations, **0 nom faux**. **Build.** rc 0.
 - **Suivant.** `011-cee/tertiaire` (cran 5 sans figure), puis `residentiel`, `agriculture`, `reseaux_transport`.
+
+## 2026-12-17 (272) — Figure : les 54 fiches CEE du secteur tertiaire, colorées par famille
+
+- **Unité.** `011-cee/tertiaire` (cran 5, aucune figure).
+- **Fait.** Figure `011_cee_tertiaire_fiches.svg` (`generate_cee_tertiaire_plot`) : rejoue les **54 appels `calcul_CEE`** de la page, barres sur échelle log, **colorées par famille** (BAT-EN bleu, BAT-EQ vert, BAT-SE orange, BAT-TH rouge). `assert` sur 4 valeurs publiées (1 248 / 1 152 / 8 550 / 2,6 MWh cumac). Légende : BAT-EQ-131 (8 550) est plus de 3 000 fois BAT-TH-115 (2,6) — chiffre corrigé avant commit (première rédaction « mille fois » fausse).
+- **Banc.** `--page …/tertiaire.rst` : cran 5, 7 blocs, 0 recul (339/339). **Cliquet.** 3 862 citations, **0 nom faux**. **Build.** rc 0.
+- **Suivant.** `011-cee/residentiel` (cran 5 sans figure), puis `agriculture`, `reseaux_transport`.

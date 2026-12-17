@@ -4030,6 +4030,107 @@ def generate_cee_industrie_plot() -> None:
     plt.close(fig)
 
 
+def generate_cee_tertiaire_plot() -> None:
+    """MWh cumac par fiche CEE du secteur tertiaire (54 fiches de la page).
+
+    Rejoue les 54 appels de ``011-cee/tertiaire.rst`` (engagement au 2026-09-28)
+    et trace les montants en MWh cumac, colorés par famille (BAT-EN, BAT-EQ,
+    BAT-SE, BAT-TH), du plus petit au plus grand. Quatre valeurs publiées
+    (1 248 / 1 152 / 8 550 / 2,6 MWh cumac) sont vérifiées par ``assert``.
+    """
+    from CEE.CEE import calcul_CEE
+
+    appels = [
+        ("BAT-EN-101", dict(surface=400, zone='H1', secteur_activite='sante')),
+        ("BAT-EN-102", dict(surface=400, zone='H1', energie_chauffage='combustible', secteur_activite='bureaux')),
+        ("BAT-EN-103", dict(surface=400, zone='H1', secteur_activite='bureaux')),
+        ("BAT-EN-104", dict(surface=400, zone='H1', secteur_activite='bureaux', energie_chauffage='combustible')),
+        ("BAT-EN-106", dict(surface=400, secteur_activite='bureaux', batiment='existant')),
+        ("BAT-EN-107", dict(surface=400, zone='H1', energie_chauffage='combustible', secteur_activite='bureaux')),
+        ("BAT-EN-108", dict(surface=400, secteur_activite='bureaux', batiment='existant')),
+        ("BAT-EN-109", dict(surface=400, secteur_activite='bureaux', batiment='existant', territoire='reunion')),
+        ("BAT-EN-110", dict(surface=400, facteur_solaire=0.3, batiment='existant', secteur_activite='bureaux', territoire='reunion')),
+        ("BAT-EN-111", dict(surface=400, zone='H1', secteur_activite='bureaux')),
+        ("BAT-EN-112", dict(surface=400, zone='H1')),
+        ("BAT-EN-113", dict(surface=400, zone='H1', secteur_activite='bureaux')),
+        ("BAT-EQ-117", dict(cas=1, puissance_positive=100)),
+        ("BAT-EQ-123", dict(puissance_nominale=100, application='chauffage_pompage')),
+        ("BAT-EQ-124", dict(longueur=20)),
+        ("BAT-EQ-125", dict(longueur=20, type_meuble='simple')),
+        ("BAT-EQ-129", dict(surface=400, zone='H1', secteur_activite='commerces')),
+        ("BAT-EQ-130", dict(puissance_nominale=100, systeme='eau', delta_t=8, application='climatisation_confort')),
+        ("BAT-EQ-131", dict(surface=400, secteur_activite='bureaux', localisation='metropole')),
+        ("BAT-EQ-134", dict(longueur=20, classe_energetique='A', type_meuble='armoire_verticale')),
+        ("BAT-EQ-135", dict(puissance_nominale=150)),
+        ("BAT-SE-103", dict(surface=400, zone='H1')),
+        ("BAT-SE-104", dict(surface=400, duree_garantie=3, zone='H1', postes='climatisation', secteur_activite='bureaux')),
+        ("BAT-SE-105", dict(surface=400, zone='H1', secteur_activite='bureaux')),
+        ("BAT-TH-103", dict(surface=400, zone='H1', secteur_activite='bureaux')),
+        ("BAT-TH-105", dict(surface=400, zone='H1', secteur_activite='bureaux')),
+        ("BAT-TH-108", dict(surface=400, zone='H1', secteur_activite='bureaux', energie_chauffage='combustible')),
+        ("BAT-TH-109", dict(surface=400, zone='H1', secteur_activite='bureaux')),
+        ("BAT-TH-110", dict(surface=400, usage='chauffage', zone='H1', secteur_activite='bureaux', coefficient_r=0.8, puissance_equipee=None, puissance_chaufferie=None)),
+        ("BAT-TH-111", dict(besoin_annuel=100000, taux_couverture=50, production_solaire_utile=None)),
+        ("BAT-TH-112", dict(puissance_nominale=100, application='climatisation')),
+        ("BAT-TH-115", dict(secteur_activite='bureaux', classe_energetique='A', puissance_frigorifique=8.21, puissance_btu=None)),
+        ("BAT-TH-116", dict(surfaces={'chauffage': 400}, classe='A', zone='H1', secteur_activite='bureaux')),
+        ("BAT-TH-121", dict(besoin_annuel=100000, taux_couverture=60, type_chauffe_eau='collectif_centralise')),
+        ("BAT-TH-122", dict(surface=400, secteur_activite='bureaux')),
+        ("BAT-TH-125", dict(surface=400, type_ventilation='debit_constant', zone='H1', secteur_activite='bureaux')),
+        ("BAT-TH-126", dict(surface=400, type_ventilation='debit_constant', zone='H1', secteur_activite='bureaux')),
+        ("BAT-TH-127", dict(surface=400, puissance_souscrite=100, zone='H1', secteur_activite='bureaux', usage='chauffage')),
+        ("BAT-TH-134", dict(puissance_nominale=100, application='climatisation_confort', condensation='atmosphere', departement=69)),
+        ("BAT-TH-135", dict(puissance_nominale=100, application='climatisation_confort')),
+        ("BAT-TH-139", dict(duree_annuelle=2000, puissance_recuperee=100, puissance_compresseurs=300, puissance_deja_recuperee=0)),
+        ("BAT-TH-142", dict(zone='H2', puissance_convectif=120, puissance_radiatif=40)),
+        ("BAT-TH-143", dict(zone='H1', secteur_activite='bureaux_restauration_commerces', surface_chauffee=400, surface_rafraichie=400)),
+        ("BAT-TH-145", dict(puissance_nominale=100, application='climatisation_confort')),
+        ("BAT-TH-153", dict(delta_t=10, puissance_nominale=100)),
+        ("BAT-TH-154", dict(nombre_unites=10, efficacite=0.8, debits='egaux', usage='hotellerie', departement=69)),
+        ("BAT-TH-156", dict(puissance_compresseurs=300, temperature_consigne=16, departement=69, secteur='hors_datacenter')),
+        ("BAT-TH-157", dict(chaleur_utile=100000, puissance_chaudiere=500)),
+        ("BAT-TH-158", dict(surface=400, zone='H1', secteur_activite='bureaux', puissance_calorifique=100, rooftop=False)),
+        ("BAT-TH-159", dict(puissance_thermique=100, zone='H1', secteur_activite='bureaux')),
+        ("BAT-TH-161", dict(puissance_nominale=900, nombre_groupes=2)),
+        ("BAT-TH-162", dict(surface=400, puissance_thermique=100, usage='chauffage', zone='H1', secteur_activite='bureaux', etas=130, cop=None, puissance_chaufferie=300, coefficient_r=None)),
+        ("BAT-TH-163", dict(surface=400, puissance_thermique=100, zone='H1', secteur_activite='bureaux', etas=130, cop=None, puissance_chaufferie=300, coefficient_r=None)),
+        ("BAT-TH-164", dict(surface=400, puissance_thermique=100, zone='H1', secteur_activite='bureaux', etas=130, cop=None, puissance_chaufferie=300, coefficient_r=None)),
+    ]
+    fiches = [(f, calcul_CEE(f, date_engagement="2026-09-28", **kw) / 1000.0)
+              for f, kw in appels]
+
+    m = dict(fiches)
+    assert abs(m["BAT-EN-101"] - 1248.0) < 0.1 and abs(m["BAT-EN-102"] - 1152.0) < 0.1
+    assert abs(m["BAT-EQ-131"] - 8550.0) < 0.1 and abs(m["BAT-TH-115"] - 2.6) < 0.05
+
+    fiches.sort(key=lambda t: t[1])
+    noms = [f for f, _ in fiches]
+    vals = [v for _, v in fiches]
+    couleurs = {"BAT-EN": "#2b6cb0", "BAT-EQ": "#2f855a", "BAT-SE": "#b7791f", "BAT-TH": "#c53030"}
+    cols = [couleurs.get(n[:6], "#718096") for n in noms]
+
+    fig, ax = plt.subplots(figsize=(7.4, 11.0))
+    y = list(range(len(noms)))
+    ax.barh(y, vals, color=cols, height=0.7)
+    ax.set_yticks(y)
+    ax.set_yticklabels(noms, fontsize=6.5)
+    ax.set_xscale("log")
+    ax.set_xlabel("MWh cumac (échelle log)")
+    ax.set_title("CEE secteur tertiaire — 54 fiches, engagement au 2026-09-28")
+    ax.grid(axis="x", alpha=0.3, lw=0.5)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    for yi, v in zip(y, vals):
+        ax.text(v * 1.08, yi, f"{v:,.1f}".replace(",", " "), va="center", fontsize=5.8)
+    ax.set_xlim(min(vals) * 0.6, max(vals) * 3.0)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color=c, label=p) for p, c in couleurs.items()],
+              fontsize=7.5, frameon=False, loc="lower right")
+    fig.tight_layout()
+    fig.savefig(IMAGES / "011_cee_tertiaire_fiches.svg", format="svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -4100,6 +4201,7 @@ def main() -> None:
     generate_grilles_turpe_plot()
     generate_facture_reelle_decomposition_plot()
     generate_cee_industrie_plot()
+    generate_cee_tertiaire_plot()
     print("generated real model plots")
 
 
