@@ -45,7 +45,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Temp. effective (°C) = 15.000 ; Pression effective (bar) = 1.013
    * - Heater_Cooler
      - Heater_Cooler
-     - Qth(kW) = 119.106 ; Temp. sortie (°C) = 40.66
+     - Qth(kW) = 119.106 ; Temp. sortie (°C) = 40.66 ; Débit (kg/h) = 3996.410
    * - Capteur
      - Capteur
      - 80.0 °C

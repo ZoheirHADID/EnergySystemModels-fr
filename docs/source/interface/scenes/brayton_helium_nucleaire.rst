@@ -42,7 +42,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Puissance (kW) = 226016.804 ; Efficacité ε (-) = 0.900 ; Efficacité sur les enthalpies (-) = 0.900
    * - Reacteur 900C
      - Heater_Cooler
-     - Qth(kW) = 280512.276 ; Temp. sortie (°C) = 900.00
+     - Qth(kW) = 280512.276 ; Temp. sortie (°C) = 900.00 ; Débit (kg/h) = 504000.000
    * - Turbine
      - Turbine
      - Q_turb(kW) = 257389.355 ; Temp. isentrop. (°C) = 516.06
@@ -51,7 +51,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Résidu relatif (-) = 0.00e+00 ; Itérations = 2 ; Statut = convergé
    * - Precooler -> 28C
      - Heater_Cooler
-     - Qth(kW) = -152125.737 ; Temp. sortie (°C) = 28.00
+     - Qth(kW) = -152125.737 ; Temp. sortie (°C) = 28.00 ; Débit (kg/h) = 504000.000
    * - Retour etat initial
      - Sortie
      - Température (°C) = 28.0 °C ; Pression (bar) = 25.000 bar ; Débit (kg/h) = 504000.000 kg/h

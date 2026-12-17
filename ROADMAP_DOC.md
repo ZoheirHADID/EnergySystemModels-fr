@@ -398,6 +398,10 @@ sans page**, traités un par tour dans cet ordre :
   source, énoncé, table publié / scène / écart / tolérance, écart déclaré,
   conclusion — 59/59 dans la tolérance le 2026-12-08 ; pour les 58 autres, la page
   dit qu'aucun article n'est rejoué. Régénérer après tout ajout de scène.
+  **Relancé le 2026-12-17 (it. 268)** : la bibliothèque a livré **32 scènes** depuis le 10/12 →
+  **150 pages** (118 → 150), **90 scènes validées sur 150** (59 → 90) ; 32 SVG ajoutés ;
+  `interface/scenes.rst` régénéré ; banc `--static` 339/339 (154 cran 5, 0 recul) ;
+  cliquet 0 nom faux ; build rc 0.
 - `ouvert, côté bibliothèque` **F10 — une scène validée par article pour chaque
   configuration** (demande de l'utilisateur, 2026-12-08) : 58 scènes de démonstration
   sans cas publié, dont **les 19 scènes hydrauliques** (aucune validée). La

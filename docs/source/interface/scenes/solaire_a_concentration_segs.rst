@@ -39,7 +39,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Débit de fonctionnement (m³/h) = 3.630 ; Puissance à l'arbre (kW) = 14.362 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
    * - Chaudiere solaire 371C
      - Heater_Cooler
-     - Qth(kW) = 2816.329 ; Temp. sortie (°C) = 371.00
+     - Qth(kW) = 2816.329 ; Temp. sortie (°C) = 371.00 ; Débit (kg/h) = 3600.000
    * - Turbine
      - Turbine
      - Q_turb(kW) = 937.165 ; Temp. isentrop. (°C) = 41.98

@@ -4065,3 +4065,11 @@ expliqués dans la page.
 - **Fait.** Figure `003_air_humide_psychrometrie.svg` (`generate_air_humide_plot`) : `w` contre `T_db` pour RH 100 / 50 / 20 %, calculées par `Air_w` ; rond rouge 25 °C / 50 % à 101 325 Pa (9,88 g/kg), losange vert à 84 560 Pa (11,88 g/kg). `assert` sur les deux valeurs publiées.
 - **Banc.** `--page …/air_humide.rst` : cran 5, 5 blocs, 0 recul. **Cliquet.** 0 nom faux. **Build.** rc 0.
 - **Suivant.** Les 10 pages restantes sans figure : pages CEE (pas de composant), `quickstart`, `usage/section-6-autres`, `006-pinch_analysis/limites` — à trier.
+
+## 2026-12-17 (268) — F9 : les 32 scènes livrées depuis le 10/12 reçoivent leur page
+
+- **Unité.** `tools/scenes_exemple.py` (F9) relancé : la bibliothèque a livré **32 nouvelles scènes** `PyqtSimulator` dans `4 - Composants et utilites` (Haydary 2019, Turton 2018, Al-Malah 2017, Foo 2023, Aspen HYSYS/Plus, Kremser, cristalliseurs, réacteurs piston, décanteurs, distillation courte…) depuis la dernière génération du 10/12.
+- **Fait.** 118 → **150 pages de scène** (`docs/source/interface/scenes/`), 32 SVG `scene_*.svg` ajoutés, `interface/scenes.rst` régénéré : **59 → 90 scènes validées par un exemple publié** sur 150. Les 71 pages existantes dont la mesure a changé sont rejouées : ajout du champ « Débit (kg/h) » dans les observations (contenu de la mesure) et date de relevé au 2026-12-17.
+- **Banc.** `--static` : **339/339 pages** mesurées (307 + 32 pages de scène, cran 0 comme les 118 autres), **154 cran 5**, 0 recul. **Cliquet.** 3 862 citations, **0 nom faux**, 18 absences dites, 339 pages. **Build.** `sphinx -W --keep-going -q` rc 0.
+- **Note.** 3 SVG `scene_*.svg` orphelins antérieurs (`scene_machine_frigorifique_arrange`, `scene_regulation_debit_pid`, `scene_bache_niveau`) — hors du périmètre de cette itération.
+- **Suivant.** G4 toujours bloqué côté bibliothèque ; reste 10 pages sans figure (prose/annexes/CEE) ; F6 inchangé (1 🟡 pinch laissée, 3 ❌ pinch laissées).

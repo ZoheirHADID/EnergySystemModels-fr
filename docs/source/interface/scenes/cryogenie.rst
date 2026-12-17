@@ -39,19 +39,19 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Q_comp(kW) = 281.478 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 127.62
    * - Refroid. 280K (1)
      - Heater_Cooler
-     - Qth(kW) = -285.861 ; Temp. sortie (°C) = 6.85
+     - Qth(kW) = -285.861 ; Temp. sortie (°C) = 6.85 ; Débit (kg/h) = 3600.000
    * - Compression 25 bar
      - Compresseur
      - Q_comp(kW) = 279.569 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 129.49
    * - Refroid. 280K (2)
      - Heater_Cooler
-     - Qth(kW) = -302.051 ; Temp. sortie (°C) = 6.85
+     - Qth(kW) = -302.051 ; Temp. sortie (°C) = 6.85 ; Débit (kg/h) = 3600.000
    * - Compression 100 bar
      - Compresseur
      - Q_comp(kW) = 227.248 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 116.70
    * - Refroid. 210K
      - Heater_Cooler
-     - Qth(kW) = -653.531 ; Temp. sortie (°C) = -63.15
+     - Qth(kW) = -653.531 ; Temp. sortie (°C) = -63.15 ; Débit (kg/h) = 3600.000
    * - Detente JT 1 bar
      - Détendeur
      - Q_exp (kW) = 0.000 ; Tcond(°C) = -161.64

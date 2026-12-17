@@ -48,7 +48,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Vitesse (m/s) = 0.2787 ; Reynolds (-) = 13889 ; Perte de charge (Pa) = 233.91
    * - Usage (Kv 4)
      - Vanne générique (Kv)
-     - Perte de charge (Pa) = 24238.76 ; Pression sortie (bar) = 1.0132
+     - Perte de charge (Pa) = 24238.76 ; Pression sortie (bar) = 1.0132 ; Débit (m³/h) = 1.970
    * - Q remplissage
      - Capteur
      - 8.2 m³/h

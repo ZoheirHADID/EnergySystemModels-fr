@@ -42,7 +42,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Q_comp(kW) = 14237.927 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 451.47
    * - Combustion 1318C
      - Heater_Cooler
-     - Qth(kW) = 28024.125 ; Temp. sortie (°C) = 1318.34
+     - Qth(kW) = 28024.125 ; Temp. sortie (°C) = 1318.34 ; Débit (kg/h) = 100080.000
    * - Turbine (gen. gaz)
      - Turbine
      - Q_turb(kW) = 14238.133 ; Temp. isentrop. (°C) = 813.34

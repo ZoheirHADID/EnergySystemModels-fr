@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="59.9722mm" height="49.0361mm"
+ viewBox="0 0 170 139"
+ xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"  version="1.2" baseProfile="tiny">
+<title>Filtre de cristaux CuSO4, split fractions (Aspen Plus, Haydary 2019 ex. 7.3)</title>
+<desc>Scène PyqtSimulator : Filtre de cristaux CuSO4, split fractions (Aspen Plus, Haydary 2019 ex. 7.3)</desc>
+<defs>
+</defs>
+<g fill="none" stroke="black" stroke-width="1" fill-rule="evenodd" stroke-linecap="square" stroke-linejoin="bevel" >
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,49,24)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,49,24)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+<image x="0" y="0" width="72" height="72" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAACXBIWXMAAA9hAAAPYQGoP6dpAAADTElEQVR4nO3bPagdRRjG8d/VqzFKLIyaJolXLUQrG0GQQCAavI3fiApWgp0QEDSNogSMnVVIQAvxAyQEJJVBLZTY+YFgYbAQPxGMpSjEyLWYPWS4ZM+ZPWfO7qzMH5Y93PvOu3OenX323Z05VCqVSqVSqVQqlUqlb1Yy5jqONZzLmHMedmALdudIllOgjWZ/MmPOrmzF/uZzzu+WhQ0cGPD4q/gMf7pwshbmklyJCuAQ7sI7OZOu5kw2IOs4iMP4PWfi/8MI2om3hcvrxdzJxy7QKt4TPOdxnO/Qdg/O4ilTDH3sAk1850n80rHt1ziNN/ABdl0saMweFPvOqejvk9GwlpDjWXyCl3EGv+IoXsvVyZg+b/M78YcwAjaf5Debvsy7/YsrJ8mGHEG3CGfwPN7C3bgCn+KjKe1m+c63zf7BxH6s4RnchH9wAn8ltu1E1xG0F480+8dwLLHd4eZY97b8/4C0QvFS4a53Dj9gnyV7cleBrsMRXI1rpAm03hznlSkxqQLtb+KOYltC/MLM40H78Hzz+XW8ijtbYqf5TkyqQCu4YVbQkB50Pb7D7bhDMMeDLbGL1DttbODHWUFDCnQbrsWXuHlG7KTeWde93lmIIQvF3wQfeFQwyZ9a4trqndGxjDoo1XdiUj0oiZIfNZbhO3N1olQG852YUkdQMb5TokBLfb/Tlc0C7cbDwjPREBThOzGxB12Gr7BdKKDOzJFv0amWInwnpqRLrBjfmcYuPGS+S2yROmieeqeNrHXQ5s783Gx9UpzvxJRQBxXnOzFDe1DxvjOkQEXVO20MJVDRvhMzlAcV7TsxQ4yg4n0npm+BRuE7MX0KVJrvJL2071OgRebRl8E9wqveIqZ9UuazctFl4vAFMyYO+7iL9e07W5r9Awmx3+A5Yer5Y+GyPyFYQHYuNoIm6wbPCkL1wbtGtHhhiHrnCzyBGxNiV3AfXsLlLix/6WXxQp++E5PqQdvwfhN7SssCqpzEAuV8v9OVVIGSluAto/Ol1TttnBZWmExlGQKN5jkrhdwC3YqnjeQ5q282hJ8BDOE7MVnfSS/jxywf4u+Mebtyf7PP8t1ynunvhbL9qmYbis+FR4dKpVKpVCqVSqVSqYyU/wCPSuU8F2t2IgAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#3c3c3c" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,49,24)"
+font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+>
+<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="-7.5" y="73" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+ >Filtre, 98 % des cristaux vers</text>
+<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="22" y="87" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+ >CRYSTAL</text>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,49,24)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,49,24)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,85,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#dbe220" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,85,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+<circle cx="0" cy="0" r="4"/>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,85,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+</g>
+</svg>

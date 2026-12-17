@@ -45,7 +45,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Température (°C) = 413.2 °C ; Pression (bar) = 16.000 bar ; Débit (kg/h) = 3600.000 kg/h
    * - Heater_Cooler
      - Heater_Cooler
-     - Qth(kW) = 801.744 ; Temp. sortie (°C) = 1065.00
+     - Qth(kW) = 801.744 ; Temp. sortie (°C) = 1065.00 ; Débit (kg/h) = 3780.000
    * - Source
      - Source
      - Temp. effective (°C) = 15.000 ; Pression effective (bar) = 20.000

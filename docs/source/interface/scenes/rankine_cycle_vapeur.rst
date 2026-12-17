@@ -39,7 +39,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Débit de fonctionnement (m³/h) = 3.606 ; Puissance à l'arbre (kW) = 19.369 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
    * - Chaudiere 560C
      - Heater_Cooler
-     - Qth(kW) = 3362.943 ; Temp. sortie (°C) = 560.00
+     - Qth(kW) = 3362.943 ; Temp. sortie (°C) = 560.00 ; Débit (kg/h) = 3600.000
    * - Turbine 0.023 bar
      - Turbine
      - Q_turb(kW) = 1327.739 ; Temp. isentrop. (°C) = 19.73

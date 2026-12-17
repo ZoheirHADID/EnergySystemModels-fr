@@ -39,13 +39,13 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Q_comp(kW) = 424.772 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 435.45
    * - Combustion 1065C
      - Heater_Cooler
-     - Qth(kW) = 719.761 ; Temp. sortie (°C) = 1065.00
+     - Qth(kW) = 719.761 ; Temp. sortie (°C) = 1065.00 ; Débit (kg/h) = 3600.000
    * - Turbine 1 bar
      - Turbine
      - Q_turb(kW) = 655.134 ; Temp. isentrop. (°C) = 388.09
    * - Refroidisseur -> 25C
      - Heater_Cooler
-     - Qth(kW) = -489.399 ; Temp. sortie (°C) = 25.00
+     - Qth(kW) = -489.399 ; Temp. sortie (°C) = 25.00 ; Débit (kg/h) = 3600.000
    * - Retour etat initial
      - Sortie
      - Température (°C) = 25.0 °C ; Pression (bar) = 1.000 bar ; Débit (kg/h) = 3600.000 kg/h

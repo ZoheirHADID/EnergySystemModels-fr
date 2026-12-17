@@ -73,7 +73,7 @@ Validation : ch. 1, Example 5 p. 1.15
 
 **Écart connu du modèle, déclaré.** La classe fige h_vap à 100 °C (2683,4 kJ/kg) au lieu de 110 °C (2691,07) : t2 +0,07 °C, vapeur +0,9 % (story 8-x).
 
-**Conclusion.** Relevé du 2026-12-10 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-17 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

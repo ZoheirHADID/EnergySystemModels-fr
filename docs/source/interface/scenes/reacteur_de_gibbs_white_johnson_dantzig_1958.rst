@@ -67,7 +67,7 @@ Validation : exemple p. 753-755, Table III
 
 **Écart connu du modèle, déclaré.** Le nœud utilise les données NASA de gri30.yaml (Cantera), pas les F0/RT de la Table I (tables NBS 1947) : H2O et N2 à 0,6 %, espèces mineures jusqu'à 8 % (O), N atomique 3e-5 au lieu de 1,4e-3 mol -- écart de DONNÉES. Avec la Table I, la classe retrouve les 10 espèces à 1e-4 mol (test_reacteur_gibbs.py).
 
-**Conclusion.** Relevé du 2026-12-10 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-17 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

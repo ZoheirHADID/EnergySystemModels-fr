@@ -65,7 +65,7 @@ Validation : Ex. 5.1 p. 150-151
 
 **Écart connu du modèle, déclaré.** ILS à E1 complète contre l'approximation logarithmique du livre : fluide 1,2006 °C pour 1,21 (-0,009 K), soit 100,07 m pour 100.
 
-**Conclusion.** Relevé du 2026-12-10 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-17 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

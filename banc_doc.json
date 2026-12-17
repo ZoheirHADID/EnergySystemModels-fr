@@ -4,7 +4,7 @@
   "docs/source/001-heat_transfer/composite_wall_heat_transfer.rst": {
    "blocs": 11,
    "empreinte": "dc43849f915b9d4c",
-   "mesure": "2026-12-12T09:39",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_mur_composite.svg"
    ],
@@ -19,7 +19,7 @@
   "docs/source/001-heat_transfer/convection_vent.rst": {
    "blocs": 4,
    "empreinte": "095a126fc3fe52ac",
-   "mesure": "2026-12-12T09:39",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/001_convection_vent_paroi.svg",
     "../images/001_convection_vent_annee.svg"
@@ -35,7 +35,7 @@
   "docs/source/001-heat_transfer/corps_parallelepipedique.rst": {
    "blocs": 2,
    "empreinte": "f42cd7acad921199",
-   "mesure": "2026-12-12T09:40",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_corps_parallelepipede.svg"
    ],
@@ -50,7 +50,7 @@
   "docs/source/001-heat_transfer/index.rst": {
    "blocs": 0,
    "empreinte": "da39a3ee5e6b4b0d",
-   "mesure": "2026-12-12T09:41",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -63,7 +63,7 @@
   "docs/source/001-heat_transfer/pipe_insulation_analysis.rst": {
    "blocs": 3,
    "empreinte": "19640533fb0287ca",
-   "mesure": "2026-12-12T09:41",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_tuyauterie_isolee.svg"
    ],
@@ -78,7 +78,7 @@
   "docs/source/001-heat_transfer/reseau_thermique.rst": {
    "blocs": 4,
    "empreinte": "686c52c86958880d",
-   "mesure": "2026-12-12T09:41",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_reseau_thermique.svg",
     "../images/001_reseau_thermique_ports_flux_impose.svg",
@@ -97,7 +97,7 @@
   "docs/source/001-heat_transfer/reseau_transitoire.rst": {
    "blocs": 6,
    "empreinte": "415a8f522c896eba",
-   "mesure": "2026-12-12T09:41",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/001_chambre_froide_panne_temperatures.svg"
    ],
@@ -112,7 +112,7 @@
   "docs/source/002-thermodynamic_cycles/absorption_froid_negatif.rst": {
    "blocs": 4,
    "empreinte": "3509288b4f6911c1",
-   "mesure": "2026-12-12T09:41",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/002_nh3_lino3_equilibre.svg"
    ],
@@ -127,7 +127,7 @@
   "docs/source/002-thermodynamic_cycles/aerorefrigerant.rst": {
    "blocs": 8,
    "empreinte": "6cc8d9fe398efb1d",
-   "mesure": "2026-12-12T09:41",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_aerorefrigerant_geometrie.svg",
     "../images/schema_aerorefrigerant_connexions.svg",
@@ -144,7 +144,7 @@
   "docs/source/002-thermodynamic_cycles/ballon_stratifie.rst": {
    "blocs": 3,
    "empreinte": "616cd1b6eaf9f55f",
-   "mesure": "2026-12-12T09:42",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_ballon_stratifie.svg"
    ],
@@ -159,7 +159,7 @@
   "docs/source/002-thermodynamic_cycles/capteur_signaux.rst": {
    "blocs": 7,
    "empreinte": "aa5c4a62dc66e953",
-   "mesure": "2026-12-12T09:42",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/002_lien_signal_temperature.svg",
     "../images/002_tout_ou_rien_hysteresis.svg"
@@ -175,7 +175,7 @@
   "docs/source/002-thermodynamic_cycles/chaudiere_biomasse.rst": {
    "blocs": 3,
    "empreinte": "7bdeddc72e85a7a1",
-   "mesure": "2026-12-12T09:42",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/002_chaudiere_biomasse_bilan.svg"
    ],
@@ -190,7 +190,7 @@
   "docs/source/002-thermodynamic_cycles/chaudiere_electrique.rst": {
    "blocs": 3,
    "empreinte": "270b83de22ad6ce0",
-   "mesure": "2026-12-12T09:42",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/scene_appoint_electrique_d_une_chaufferie_gaz_spot_et_afrr.svg"
    ],
@@ -205,7 +205,7 @@
   "docs/source/002-thermodynamic_cycles/chaudiere_fioul.rst": {
    "blocs": 4,
    "empreinte": "6f277c63d47c00dc",
-   "mesure": "2026-12-12T09:42",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/002_chaudiere_fioul_bilan.svg"
    ],
@@ -220,7 +220,7 @@
   "docs/source/002-thermodynamic_cycles/chiller.rst": {
    "blocs": 12,
    "empreinte": "c2e35c89056fdc65",
-   "mesure": "2026-12-12T09:42",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_cycle_chiller.svg",
     "../images/scene_machine_frigorifique.svg",
@@ -238,7 +238,7 @@
   "docs/source/002-thermodynamic_cycles/collecteur_distributeur.rst": {
    "blocs": 4,
    "empreinte": "eac7dc9976a68c46",
-   "mesure": "2026-12-12T09:51",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/002_collecteur_repartition.svg"
    ],
@@ -253,7 +253,7 @@
   "docs/source/002-thermodynamic_cycles/combustion_moteurs.rst": {
    "blocs": 10,
    "empreinte": "9fc40088d0ce7691",
-   "mesure": "2026-12-12T09:51",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_combustion_moteurs.svg"
    ],
@@ -268,7 +268,7 @@
   "docs/source/002-thermodynamic_cycles/compressor.rst": {
    "blocs": 18,
    "empreinte": "9338d162f6087ca1",
-   "mesure": "2026-12-12T09:51",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_compressor.svg"
    ],
@@ -283,7 +283,7 @@
   "docs/source/002-thermodynamic_cycles/condenseur_calandre.rst": {
    "blocs": 4,
    "empreinte": "a8a6e8707871c504",
-   "mesure": "2026-12-12T09:52",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/002_condenseur_calandre_longueur.svg"
    ],
@@ -298,7 +298,7 @@
   "docs/source/002-thermodynamic_cycles/condenseur_evaporateur.rst": {
    "blocs": 11,
    "empreinte": "ec94fad315457a45",
-   "mesure": "2026-12-12T09:52",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_condenser.svg",
     "../images/schema_evaporator.svg",
@@ -315,7 +315,7 @@
   "docs/source/002-thermodynamic_cycles/dessalement_evaporation.rst": {
    "blocs": 14,
    "empreinte": "6e7e269879f549da",
-   "mesure": "2026-12-12T09:52",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/002_evaporateur_multi_effets.svg",
     "../images/002_mvr_releve.svg",
@@ -334,7 +334,7 @@
   "docs/source/002-thermodynamic_cycles/detente_distributeurs.rst": {
    "blocs": 8,
    "empreinte": "77f6bf37fd6cd39b",
-   "mesure": "2026-12-12T09:53",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_expansion_valve.svg",
     "../images/schema_distributeurs_routage.svg"
@@ -350,7 +350,7 @@
   "docs/source/002-thermodynamic_cycles/distillation.rst": {
    "blocs": 6,
    "empreinte": "311efef7155ece53",
-   "mesure": "2026-12-12T09:53",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_distillation.svg"
    ],
@@ -365,7 +365,7 @@
   "docs/source/002-thermodynamic_cycles/echangeur_calandre.rst": {
    "blocs": 3,
    "empreinte": "53abc741ad3278f3",
-   "mesure": "2026-12-12T09:53",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_echangeur_calandre.svg"
    ],
@@ -380,7 +380,7 @@
   "docs/source/002-thermodynamic_cycles/echangeur_double_tube.rst": {
    "blocs": 4,
    "empreinte": "7cd77a82af4bf2e6",
-   "mesure": "2026-12-17T08:07",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/002_double_tube_ua_debit.svg"
    ],
@@ -395,7 +395,7 @@
   "docs/source/002-thermodynamic_cycles/echangeur_pincement.rst": {
    "blocs": 4,
    "empreinte": "1ab9ed19b1a74850",
-   "mesure": "2026-12-17T08:11",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/002_pinch_balance_pincement.svg"
    ],
@@ -410,7 +410,7 @@
   "docs/source/002-thermodynamic_cycles/echangeur_plaques.rst": {
    "blocs": 6,
    "empreinte": "833548262f404a31",
-   "mesure": "2026-12-12T09:56",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/param_plategeometry.svg"
    ],
@@ -425,7 +425,7 @@
   "docs/source/002-thermodynamic_cycles/echangeur_tubes_segmentes.rst": {
    "blocs": 6,
    "empreinte": "8e82d536529a40e5",
-   "mesure": "2026-12-12T09:56",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/002_tubes_segmentes_profils.svg",
     "../images/002_r134a_proprietes_saturation.svg"
@@ -441,7 +441,7 @@
   "docs/source/002-thermodynamic_cycles/echangeurs.rst": {
    "blocs": 14,
    "empreinte": "b76e9224d717c4a0",
-   "mesure": "2026-12-12T09:57",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_echangeurs_familles.svg",
     "../images/schema_echangeurs_connexions.svg",
@@ -458,7 +458,7 @@
   "docs/source/002-thermodynamic_cycles/ejecteur_tour_refroidissement.rst": {
    "blocs": 6,
    "empreinte": "d25e92efd74ab22e",
-   "mesure": "2026-12-12T09:57",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/002_ejecteur_entrainement.svg",
     "../images/scene_tour_de_refroidissement_ashrae_2008_ch_39_ex_1.svg"
@@ -474,7 +474,7 @@
   "docs/source/002-thermodynamic_cycles/exergie.rst": {
    "blocs": 5,
    "empreinte": "801b274d11ce1ec6",
-   "mesure": "2026-12-12T09:57",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_exergie.svg",
     "../images/002_exergie_etat_mort.svg",
@@ -491,7 +491,7 @@
   "docs/source/002-thermodynamic_cycles/fluid_source.rst": {
    "blocs": 5,
    "empreinte": "6df4055b0e1c9874",
-   "mesure": "2026-12-12T09:58",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_source.svg"
    ],
@@ -506,7 +506,7 @@
   "docs/source/002-thermodynamic_cycles/froid_absorption.rst": {
    "blocs": 9,
    "empreinte": "d3f4463cd26e9452",
-   "mesure": "2026-12-12T09:58",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_absorption.svg"
    ],
@@ -521,7 +521,7 @@
   "docs/source/002-thermodynamic_cycles/geothermie_solaire.rst": {
    "blocs": 8,
    "empreinte": "bf90d0ffd352065b",
-   "mesure": "2026-12-12T09:58",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/scene_sonde_geothermique_chiasson_2016_ex_5_1.svg",
     "../images/scene_capteur_solaire_plan_kalogirou_2014_ex_4_2.svg"
@@ -537,7 +537,7 @@
   "docs/source/002-thermodynamic_cycles/givrage.rst": {
    "blocs": 4,
    "empreinte": "7061fba94684b972",
-   "mesure": "2026-12-12T09:58",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_givrage_couplage.svg",
     "../images/givrage_croissance.svg"
@@ -553,7 +553,7 @@
   "docs/source/002-thermodynamic_cycles/groupe_froid_charge_partielle.rst": {
    "blocs": 4,
    "empreinte": "d3f2ce3467e66acb",
-   "mesure": "2026-12-12T09:59",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/002_groupe_froid_eer_charge.svg",
     "../images/002_courbe_plr_facteur.svg"
@@ -569,7 +569,7 @@
   "docs/source/002-thermodynamic_cycles/hydrogene_piles.rst": {
    "blocs": 10,
    "empreinte": "ee704f7d2d169038",
-   "mesure": "2026-12-12T09:59",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/002_electrolyseur_tension.svg",
     "../images/002_pile_tension.svg",
@@ -587,7 +587,7 @@
   "docs/source/002-thermodynamic_cycles/index.rst": {
    "blocs": 0,
    "empreinte": "da39a3ee5e6b4b0d",
-   "mesure": "2026-12-12T09:59",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -600,7 +600,7 @@
   "docs/source/002-thermodynamic_cycles/melangeur_flash_stockage.rst": {
    "blocs": 15,
    "empreinte": "6fb5d677d52d3ca9",
-   "mesure": "2026-12-12T09:59",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_flowsheet_primitives.svg"
    ],
@@ -615,7 +615,7 @@
   "docs/source/002-thermodynamic_cycles/ng_boiler_efficiency.rst": {
    "blocs": 11,
    "empreinte": "0c44754a07eb1b13",
-   "mesure": "2026-12-12T10:00",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_ng_boiler_efficiency.svg"
    ],
@@ -630,7 +630,7 @@
   "docs/source/002-thermodynamic_cycles/ng_heating_value.rst": {
    "blocs": 4,
    "empreinte": "af7e9379e77d0ceb",
-   "mesure": "2026-12-12T10:00",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_ng_heating_value.svg"
    ],
@@ -645,7 +645,7 @@
   "docs/source/002-thermodynamic_cycles/nomenclature.rst": {
    "blocs": 0,
    "empreinte": "784f7f623100a836",
-   "mesure": "2026-12-12T10:00",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -658,7 +658,7 @@
   "docs/source/002-thermodynamic_cycles/outils_diagrammes.rst": {
    "blocs": 8,
    "empreinte": "0d90051b95d494a1",
-   "mesure": "2026-12-12T10:00",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_outils_diagrammes.svg"
    ],
@@ -673,7 +673,7 @@
   "docs/source/002-thermodynamic_cycles/pertes_cycle.rst": {
    "blocs": 6,
    "empreinte": "3d14bb09cc105558",
-   "mesure": "2026-12-12T10:00",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/002_pertes_cycle_charge.svg"
    ],
@@ -688,7 +688,7 @@
   "docs/source/002-thermodynamic_cycles/pompe.rst": {
    "blocs": 12,
    "empreinte": "aa90a8aa63ed079a",
-   "mesure": "2026-12-12T10:00",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_pump.svg"
    ],
@@ -703,7 +703,7 @@
   "docs/source/002-thermodynamic_cycles/raccords_fittings.rst": {
    "blocs": 6,
    "empreinte": "22d6a73b0ea179a8",
-   "mesure": "2026-12-12T10:01",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_raccords.svg"
    ],
@@ -718,7 +718,7 @@
   "docs/source/002-thermodynamic_cycles/refrigerant_transcritique.rst": {
    "blocs": 3,
    "empreinte": "7e01a93554c15d42",
-   "mesure": "2026-12-17T08:13",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/002_transcritical_co2_popt.svg"
    ],
@@ -733,7 +733,7 @@
   "docs/source/002-thermodynamic_cycles/refrigeration.rst": {
    "blocs": 6,
    "empreinte": "2f47baf45f5e42f1",
-   "mesure": "2026-12-17T08:14",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/002_refrigeration_bangbang.svg"
    ],
@@ -748,7 +748,7 @@
   "docs/source/002-thermodynamic_cycles/separation.rst": {
    "blocs": 11,
    "empreinte": "383f2eae3a89dab6",
-   "mesure": "2026-12-12T10:01",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_separation.svg"
    ],
@@ -763,7 +763,7 @@
   "docs/source/002-thermodynamic_cycles/sink.rst": {
    "blocs": 5,
    "empreinte": "381789ac9346a3ba",
-   "mesure": "2026-12-12T10:01",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_sink.svg"
    ],
@@ -778,7 +778,7 @@
   "docs/source/002-thermodynamic_cycles/turbine.rst": {
    "blocs": 7,
    "empreinte": "ed1557a89f08ea58",
-   "mesure": "2026-12-12T10:02",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_turbine.svg"
    ],
@@ -793,7 +793,7 @@
   "docs/source/003-ahu_modules/air_humide.rst": {
    "blocs": 5,
    "empreinte": "aa7d93969c4eb970",
-   "mesure": "2026-12-17T08:16",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/003_air_humide_psychrometrie.svg"
    ],
@@ -808,7 +808,7 @@
   "docs/source/003-ahu_modules/batteries.rst": {
    "blocs": 11,
    "empreinte": "00be5a8426dbf58b",
-   "mesure": "2026-12-12T10:02",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_heatingcoil.svg",
     "../images/003_batterie_nut_debit_eau.svg",
@@ -827,7 +827,7 @@
   "docs/source/003-ahu_modules/composant_air_neuf.rst": {
    "blocs": 3,
    "empreinte": "53b5ae6a412a35af",
-   "mesure": "2026-12-12T10:02",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_freshair.svg"
    ],
@@ -842,7 +842,7 @@
   "docs/source/003-ahu_modules/composant_airport.rst": {
    "blocs": 0,
    "empreinte": "714eff28623da453",
-   "mesure": "2026-12-12T10:02",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -855,7 +855,7 @@
   "docs/source/003-ahu_modules/composant_anciennes_versions.rst": {
    "blocs": 0,
    "empreinte": "150a5698829671a1",
-   "mesure": "2026-12-12T10:02",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -868,7 +868,7 @@
   "docs/source/003-ahu_modules/composant_capteur_air.rst": {
    "blocs": 3,
    "empreinte": "903d4f618bcb8609",
-   "mesure": "2026-12-12T10:02",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/scene_air_humide_melange_adiabatique_ashrae_2021_ex_4.svg"
    ],
@@ -883,7 +883,7 @@
   "docs/source/003-ahu_modules/composant_humidificateur.rst": {
    "blocs": 4,
    "empreinte": "6ac0c035255dde57",
-   "mesure": "2026-12-12T10:02",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_humidifier.svg"
    ],
@@ -898,7 +898,7 @@
   "docs/source/003-ahu_modules/composant_melange.rst": {
    "blocs": 3,
    "empreinte": "1f5fb6ea7be4c76e",
-   "mesure": "2026-12-12T10:02",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_airmix.svg"
    ],
@@ -913,7 +913,7 @@
   "docs/source/003-ahu_modules/composant_recuperateur_plaques.rst": {
    "blocs": 3,
    "empreinte": "bf28146380fbaae9",
-   "mesure": "2026-12-12T10:03",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_heatplateexchanger.svg"
    ],
@@ -928,7 +928,7 @@
   "docs/source/003-ahu_modules/composant_recuperateur_roue.rst": {
    "blocs": 3,
    "empreinte": "74ab3397fdc0032a",
-   "mesure": "2026-12-12T10:03",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_thermalwheelexchanger.svg"
    ],
@@ -943,7 +943,7 @@
   "docs/source/003-ahu_modules/cta_air_neuf.rst": {
    "blocs": 4,
    "empreinte": "3812d88c95931f7c",
-   "mesure": "2026-12-12T10:03",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_cta_air_neuf.svg",
     "../images/003_cta_air_neuf_psychrometrique.svg"
@@ -959,7 +959,7 @@
   "docs/source/003-ahu_modules/generic_ahu.rst": {
    "blocs": 5,
    "empreinte": "ad8cb88688f8d050",
-   "mesure": "2026-12-12T10:03",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/scene_cta_recyclage_ashrae_fundamentals_2021_ch_1_ex_4.svg",
     "../images/scene_cta_recuperation_ashrae_hvac_2008_ch_25_ex_9.svg"
@@ -975,7 +975,7 @@
   "docs/source/003-ahu_modules/index.rst": {
    "blocs": 0,
    "empreinte": "da39a3ee5e6b4b0d",
-   "mesure": "2026-12-12T10:03",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -988,7 +988,7 @@
   "docs/source/003-ahu_modules/nomenclature.rst": {
    "blocs": 0,
    "empreinte": "48aae2556706e557",
-   "mesure": "2026-12-12T10:03",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -1001,7 +1001,7 @@
   "docs/source/003-ahu_modules/refroidisseur_evaporatif.rst": {
    "blocs": 3,
    "empreinte": "69b1f420ba9281c2",
-   "mesure": "2026-12-12T10:03",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/scene_refroidisseur_evaporatif_indirect_ashrae_2008_ch_40_fig_5.svg"
    ],
@@ -1016,7 +1016,7 @@
   "docs/source/003-batiment/avant_projet.rst": {
    "blocs": 4,
    "empreinte": "9ebc4be97d2c3525",
-   "mesure": "2026-12-12T10:03",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/003_avant_projet_profil_besoins.svg"
    ],
@@ -1031,7 +1031,7 @@
   "docs/source/003-batiment/buildingrc.rst": {
    "blocs": 10,
    "empreinte": "eca90ac1828cd943",
-   "mesure": "2026-12-12T10:04",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_buildingrc_rc.svg"
    ],
@@ -1046,7 +1046,7 @@
   "docs/source/003-batiment/enveloppe_orientee.rst": {
    "blocs": 6,
    "empreinte": "c1e61abe205d44bd",
-   "mesure": "2026-12-12T10:04",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/003_masse_interne_surface.svg"
    ],
@@ -1061,7 +1061,7 @@
   "docs/source/003-batiment/index.rst": {
    "blocs": 0,
    "empreinte": "da39a3ee5e6b4b0d",
-   "mesure": "2026-12-12T10:04",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -1074,7 +1074,7 @@
   "docs/source/004-hydraulic/TA_valve.rst": {
    "blocs": 5,
    "empreinte": "58743ae37680c877",
-   "mesure": "2026-12-12T10:08",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_ta_valve.svg",
     "../images/004_ta_valve_courbe_reseau.svg"
@@ -1090,7 +1090,7 @@
   "docs/source/004-hydraulic/clapet_anti_retour.rst": {
    "blocs": 4,
    "empreinte": "344c71dc472475ba",
-   "mesure": "2026-12-12T10:04",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_checkvalve.svg"
    ],
@@ -1105,7 +1105,7 @@
   "docs/source/004-hydraulic/clapet_volet.rst": {
    "blocs": 5,
    "empreinte": "dc42c2435b5d72eb",
-   "mesure": "2026-12-12T10:05",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_movableflap.svg"
    ],
@@ -1120,7 +1120,7 @@
   "docs/source/004-hydraulic/coudes_tes_singularites.rst": {
    "blocs": 7,
    "empreinte": "e08876155e739a1d",
-   "mesure": "2026-12-12T10:05",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/param_angle_coude.svg",
     "../images/param_edgedbend.svg",
@@ -1141,7 +1141,7 @@
   "docs/source/004-hydraulic/coups_de_belier.rst": {
    "blocs": 5,
    "empreinte": "e07084247e8e4bd4",
-   "mesure": "2026-12-12T10:05",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_coup_de_belier.svg"
    ],
@@ -1156,7 +1156,7 @@
   "docs/source/004-hydraulic/dimensionnement_vannes.rst": {
    "blocs": 5,
    "empreinte": "dd8768fa9dab131c",
-   "mesure": "2026-12-12T10:05",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/004_vanne_dp_max_temperature.svg"
    ],
@@ -1171,7 +1171,7 @@
   "docs/source/004-hydraulic/elargissement_section.rst": {
    "blocs": 7,
    "empreinte": "63904d62cc8d5bba",
-   "mesure": "2026-12-12T10:05",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/assemblage_suddenexpansion.svg",
     "../images/schema_gradualexpansion.svg",
@@ -1188,7 +1188,7 @@
   "docs/source/004-hydraulic/entree_conduite.rst": {
    "blocs": 5,
    "empreinte": "27426b107ab4116c",
-   "mesure": "2026-12-12T10:05",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_entranceshaft.svg"
    ],
@@ -1203,7 +1203,7 @@
   "docs/source/004-hydraulic/equilibrage_reseau.rst": {
    "blocs": 6,
    "empreinte": "a2c4f66e328df68b",
-   "mesure": "2026-12-12T10:06",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/004_equilibrage_point_fonctionnement.svg",
     "../images/004_equilibrage_reseau.svg"
@@ -1219,7 +1219,7 @@
   "docs/source/004-hydraulic/grille_plaque.rst": {
    "blocs": 7,
    "empreinte": "0eec95c3412d196e",
-   "mesure": "2026-12-12T10:06",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_screengrid.svg",
     "../images/schema_thickgridplate.svg"
@@ -1235,7 +1235,7 @@
   "docs/source/004-hydraulic/index.rst": {
    "blocs": 0,
    "empreinte": "e8fc90c0a6e281fe",
-   "mesure": "2026-12-12T10:06",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -1248,7 +1248,7 @@
   "docs/source/004-hydraulic/lit_grains.rst": {
    "blocs": 5,
    "empreinte": "d3f89923c7c8edd8",
-   "mesure": "2026-12-12T10:06",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_ergunpackedbed.svg"
    ],
@@ -1263,7 +1263,7 @@
   "docs/source/004-hydraulic/loi_des_noeuds.rst": {
    "blocs": 0,
    "empreinte": "324bf5c11748d728",
-   "mesure": "2026-12-12T10:06",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_loi_des_noeuds.svg"
    ],
@@ -1278,7 +1278,7 @@
   "docs/source/004-hydraulic/methodes_2k_3k.rst": {
    "blocs": 9,
    "empreinte": "7eafe9090cfc52e7",
-   "mesure": "2026-12-12T10:06",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_methodes_k.svg"
    ],
@@ -1293,7 +1293,7 @@
   "docs/source/004-hydraulic/orifice.rst": {
    "blocs": 4,
    "empreinte": "e768f502cb8ccf7d",
-   "mesure": "2026-12-12T10:06",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_orifice.svg"
    ],
@@ -1308,7 +1308,7 @@
   "docs/source/004-hydraulic/perte_pression_lineaire.rst": {
    "blocs": 15,
    "empreinte": "5f9f47f04a4936ac",
-   "mesure": "2026-12-12T10:06",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_conduite_droite.svg",
     "../images/004_straightpipe_courbe_reseau.svg",
@@ -1327,7 +1327,7 @@
   "docs/source/004-hydraulic/pompe_reseau.rst": {
    "blocs": 5,
    "empreinte": "67bbac9def570ba4",
-   "mesure": "2026-12-12T10:07",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/004_pompe_reseau_quatre_courbes.svg"
    ],
@@ -1342,7 +1342,7 @@
   "docs/source/004-hydraulic/propagation_pression.rst": {
    "blocs": 4,
    "empreinte": "d63adaaadb8000c1",
-   "mesure": "2026-12-12T10:07",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/param_fluid_connect.svg"
    ],
@@ -1357,7 +1357,7 @@
   "docs/source/004-hydraulic/reduction_section.rst": {
    "blocs": 8,
    "empreinte": "51769a65b7ea8f3c",
-   "mesure": "2026-12-12T10:07",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/assemblage_suddencontraction.svg",
     "../images/schema_gradualcontraction.svg",
@@ -1374,7 +1374,7 @@
   "docs/source/004-hydraulic/regulateur_dp.rst": {
    "blocs": 3,
    "empreinte": "27eb79e92de0c073",
-   "mesure": "2026-12-12T10:07",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_dpregulator.svg"
    ],
@@ -1389,7 +1389,7 @@
   "docs/source/004-hydraulic/resolution_circuit.rst": {
    "blocs": 5,
    "empreinte": "3192717fe58c69ba",
-   "mesure": "2026-12-12T10:07",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_circuit_serie.svg",
     "../images/004_elements_reseau_perte_debit.svg",
@@ -1407,7 +1407,7 @@
   "docs/source/004-hydraulic/serpentin.rst": {
    "blocs": 5,
    "empreinte": "062f355c509f4bd3",
-   "mesure": "2026-12-12T10:07",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_coil.svg"
    ],
@@ -1422,7 +1422,7 @@
   "docs/source/004-hydraulic/sortie_libre.rst": {
    "blocs": 5,
    "empreinte": "52922a56bbb41327",
-   "mesure": "2026-12-12T10:08",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_freedischarge.svg"
    ],
@@ -1437,7 +1437,7 @@
   "docs/source/004-hydraulic/te_jonction.rst": {
    "blocs": 7,
    "empreinte": "19958dbb04bcdacc",
-   "mesure": "2026-12-12T10:08",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/assemblage_convergingtee.svg",
     "../images/assemblage_divergingtee.svg",
@@ -1455,7 +1455,7 @@
   "docs/source/004-hydraulic/temperatures_reseau.rst": {
    "blocs": 4,
    "empreinte": "05534ed830fd9ad8",
-   "mesure": "2026-12-12T10:08",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/004_reseau_emetteurs_temperature_depart.svg"
    ],
@@ -1470,7 +1470,7 @@
   "docs/source/004-hydraulic/valve_3_voies.rst": {
    "blocs": 8,
    "empreinte": "f4bfef742daa59fc",
-   "mesure": "2026-12-12T10:08",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_valve_3_voies.svg"
    ],
@@ -1485,7 +1485,7 @@
   "docs/source/004-hydraulic/vanne_boule.rst": {
    "blocs": 5,
    "empreinte": "aedc3509e5f43494",
-   "mesure": "2026-12-12T10:08",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_ballvalve.svg"
    ],
@@ -1500,7 +1500,7 @@
   "docs/source/004-hydraulic/vanne_generique.rst": {
    "blocs": 5,
    "empreinte": "373b15f56cfd02a5",
-   "mesure": "2026-12-12T10:08",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_generalvalve.svg",
     "../images/004_generalvalve_courbe.svg"
@@ -1516,7 +1516,7 @@
   "docs/source/004-hydraulic/vanne_isolement.rst": {
    "blocs": 4,
    "empreinte": "a325dc1dc38c5463",
-   "mesure": "2026-12-12T10:09",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_gatevalve.svg"
    ],
@@ -1531,7 +1531,7 @@
   "docs/source/004-hydraulic/vanne_papillon.rst": {
    "blocs": 6,
    "empreinte": "723ead05b2164d38",
-   "mesure": "2026-12-12T10:09",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_butterflyvalve.svg",
     "../images/schema_rectangularbutterflyvalve.svg"
@@ -1547,7 +1547,7 @@
   "docs/source/004-hydraulic/vanne_soupape.rst": {
    "blocs": 5,
    "empreinte": "40d7a4aaa953e211",
-   "mesure": "2026-12-12T10:09",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_globevalve.svg"
    ],
@@ -1562,7 +1562,7 @@
   "docs/source/004-hydraulic/vannes_regulation_reseau.rst": {
    "blocs": 4,
    "empreinte": "c017bd9b7996e40d",
-   "mesure": "2026-12-12T10:09",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/004_vannes_pression_alimentation.svg"
    ],
@@ -1577,7 +1577,7 @@
   "docs/source/005-aeraulic/coude_aeraulique.rst": {
    "blocs": 6,
    "empreinte": "06f7b8a0f70a99e6",
-   "mesure": "2026-12-12T10:09",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_edgedbend_air.svg"
    ],
@@ -1592,7 +1592,7 @@
   "docs/source/005-aeraulic/dimensionnement_gaines.rst": {
    "blocs": 6,
    "empreinte": "76fe6aafb826b7c3",
-   "mesure": "2026-12-12T10:09",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/005_registres_branches_equilibrage.svg"
    ],
@@ -1607,7 +1607,7 @@
   "docs/source/005-aeraulic/effet_systeme.rst": {
    "blocs": 4,
    "empreinte": "590a9f291fb96e4c",
-   "mesure": "2026-12-12T10:09",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_fansystemeffect_air.svg"
    ],
@@ -1622,7 +1622,7 @@
   "docs/source/005-aeraulic/filtre.rst": {
    "blocs": 6,
    "empreinte": "7bab4fdb8ec26345",
-   "mesure": "2026-12-12T10:09",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_filter_air.svg"
    ],
@@ -1637,7 +1637,7 @@
   "docs/source/005-aeraulic/index.rst": {
    "blocs": 0,
    "empreinte": "da39a3ee5e6b4b0d",
-   "mesure": "2026-12-12T10:10",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -1650,7 +1650,7 @@
   "docs/source/005-aeraulic/obstruction.rst": {
    "blocs": 4,
    "empreinte": "f6ea83a4d5986427",
-   "mesure": "2026-12-12T10:10",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_obstruction_air.svg"
    ],
@@ -1665,7 +1665,7 @@
   "docs/source/005-aeraulic/perte_pression_lineaire.rst": {
    "blocs": 5,
    "empreinte": "b074247214af3f49",
-   "mesure": "2026-12-12T10:10",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_straightpipe_air.svg"
    ],
@@ -1680,7 +1680,7 @@
   "docs/source/005-aeraulic/registre_iris.rst": {
    "blocs": 4,
    "empreinte": "e710ddbff6258221",
-   "mesure": "2026-12-12T10:10",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_irisdamper_air.svg"
    ],
@@ -1695,7 +1695,7 @@
   "docs/source/005-aeraulic/registre_lames.rst": {
    "blocs": 4,
    "empreinte": "28ea753e7de864ef",
-   "mesure": "2026-12-12T10:10",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_bladedamper_air.svg"
    ],
@@ -1710,7 +1710,7 @@
   "docs/source/005-aeraulic/te_aeraulique.rst": {
    "blocs": 4,
    "empreinte": "8d27d5cd11e4017b",
-   "mesure": "2026-12-12T10:11",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_teejunction_air.svg"
    ],
@@ -1725,7 +1725,7 @@
   "docs/source/005-aeraulic/ventilateur.rst": {
    "blocs": 8,
    "empreinte": "dfc111827b838142",
-   "mesure": "2026-12-12T10:11",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_fanpower.svg"
    ],
@@ -1740,7 +1740,7 @@
   "docs/source/006-pinch_analysis/graphique.rst": {
    "blocs": 2,
    "empreinte": "e6282bbcdb796787",
-   "mesure": "2026-12-12T15:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/006_hen_schema_regles_pincement.svg",
     "../images/006_pinch_plot_hen.svg"
@@ -1755,8 +1755,8 @@
   },
   "docs/source/006-pinch_analysis/implantation.rst": {
    "blocs": 4,
-   "empreinte": "a8b5ad1725884348",
-   "mesure": "2026-12-12T15:24",
+   "empreinte": "455be1c9dd1aadf7",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/006_hen_schema_implantation.svg",
     "../images/006_hen_plot_rathjens2019.svg"
@@ -1771,8 +1771,8 @@
   },
   "docs/source/006-pinch_analysis/index.rst": {
    "blocs": 2,
-   "empreinte": "2af9fcb7dc4c18e4",
-   "mesure": "2026-12-12T14:54",
+   "empreinte": "2facb963459f6b50",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/006_pinch_plot_composites.svg"
    ],
@@ -1787,7 +1787,7 @@
   "docs/source/006-pinch_analysis/limites.rst": {
    "blocs": 8,
    "empreinte": "a3573a3ce4531df7",
-   "mesure": "2026-12-12T14:53",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -1800,7 +1800,7 @@
   "docs/source/006-pinch_analysis/methode.rst": {
    "blocs": 6,
    "empreinte": "85fb4775ce60cee1",
-   "mesure": "2026-12-12T15:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_pinch_base.svg",
     "../images/006_hen_plot_intervalles.svg",
@@ -1820,7 +1820,7 @@
   "docs/source/006-pinch_analysis/superstructure.rst": {
    "blocs": 2,
    "empreinte": "f441e88ef99fc87d",
-   "mesure": "2026-12-12T15:24",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/006_hen_schema_superstructure.svg",
     "../images/006_hen_plot_superstructure.svg"
@@ -1836,7 +1836,7 @@
   "docs/source/006-pinch_analysis/transbordement.rst": {
    "blocs": 2,
    "empreinte": "e6b936bf5e7ee681",
-   "mesure": "2026-12-12T15:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/006_hen_schema_cascade.svg",
     "../images/006_hen_schema_transbordement.svg"
@@ -1852,7 +1852,7 @@
   "docs/source/006-pinch_analysis/validations.rst": {
    "blocs": 0,
    "empreinte": "f38d2390c2fd0e47",
-   "mesure": "2026-12-15T18:36",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -1865,7 +1865,7 @@
   "docs/source/006-pinch_analysis/yang2025.rst": {
    "blocs": 5,
    "empreinte": "2d3fc7780bf056bf",
-   "mesure": "2026-12-12T15:27",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/006_hen_schema_yang2025.svg",
     "../images/006_hen_plot_yang2025_quatre_flux.svg",
@@ -1882,7 +1882,7 @@
   "docs/source/007-ipmvp/contexte.rst": {
    "blocs": 0,
    "empreinte": "da39a3ee5e6b4b0d",
-   "mesure": "2026-12-12T10:12",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -1895,7 +1895,7 @@
   "docs/source/007-ipmvp/exemples.rst": {
    "blocs": 5,
    "empreinte": "0568ba562e21be68",
-   "mesure": "2026-12-12T10:12",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/007_ipmvp_reference_suivi.svg"
    ],
@@ -1910,7 +1910,7 @@
   "docs/source/007-ipmvp/index.rst": {
    "blocs": 0,
    "empreinte": "da39a3ee5e6b4b0d",
-   "mesure": "2026-12-12T10:12",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -1923,7 +1923,7 @@
   "docs/source/007-ipmvp/mesure_economies.rst": {
    "blocs": 3,
    "empreinte": "c7c682e30136aab3",
-   "mesure": "2026-12-12T10:12",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/007_ipmvp_savings.png"
    ],
@@ -1938,7 +1938,7 @@
   "docs/source/007-ipmvp/modeles_mathematiques.rst": {
    "blocs": 4,
    "empreinte": "ae60f334cb2562e4",
-   "mesure": "2026-12-12T10:12",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "page de développement : 4 extraits, imports vérifiés",
@@ -1951,7 +1951,7 @@
   "docs/source/008-meteo/degres_jours.rst": {
    "blocs": 4,
    "empreinte": "22617a1cbfc8bdfa",
-   "mesure": "2026-12-12T10:12",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/008_dju_costic_amplitude.svg"
    ],
@@ -1966,7 +1966,7 @@
   "docs/source/008-meteo/index.rst": {
    "blocs": 0,
    "empreinte": "da39a3ee5e6b4b0d",
-   "mesure": "2026-12-12T10:12",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -1979,7 +1979,7 @@
   "docs/source/008-meteo/meteociel.rst": {
    "blocs": 3,
    "empreinte": "0ef52694d94359ac",
-   "mesure": "2026-12-12T10:12",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_meteociel.svg"
    ],
@@ -1994,7 +1994,7 @@
   "docs/source/008-meteo/openweathermap.rst": {
    "blocs": 3,
    "empreinte": "e675b4985eaa424d",
-   "mesure": "2026-12-12T10:13",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_openweathermap_appel.svg"
    ],
@@ -2009,7 +2009,7 @@
   "docs/source/009-pv-solaire/index.rst": {
    "blocs": 19,
    "empreinte": "34f4aaf1895777c6",
-   "mesure": "2026-12-12T10:13",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "/images/schema_pv_installation.svg",
     "/009-pv-solaire/figures/009_pv_plot_production.png",
@@ -2027,7 +2027,7 @@
   "docs/source/010-achat-energie/appoint_electrique_spot.rst": {
    "blocs": 5,
    "empreinte": "2e948e458664baec",
-   "mesure": "2026-12-12T10:13",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_appoint_spot.svg"
    ],
@@ -2042,7 +2042,7 @@
   "docs/source/010-achat-energie/contrat_electricite.rst": {
    "blocs": 14,
    "empreinte": "7e9733dc608403dc",
-   "mesure": "2026-12-12T10:13",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_turpe.svg"
    ],
@@ -2057,7 +2057,7 @@
   "docs/source/010-achat-energie/contrat_gaz.rst": {
    "blocs": 7,
    "empreinte": "9081d6e1bc1d83ff",
-   "mesure": "2026-12-12T10:13",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/010_facture_gaz_composantes.svg"
    ],
@@ -2072,7 +2072,7 @@
   "docs/source/010-achat-energie/exemples/exemple_bt_m36_cu4.rst": {
    "blocs": 3,
    "empreinte": "a46b57a79ba9c64f",
-   "mesure": "2026-12-12T10:13",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/010_turpe_bt_m36_cu4_plot.svg",
     "../../images/010_turpe_bt_m36_cu4_plot_detail.svg"
@@ -2088,7 +2088,7 @@
   "docs/source/010-achat-energie/exemples/exemple_bt_p36_cu.rst": {
    "blocs": 3,
    "empreinte": "52d9192586ff692d",
-   "mesure": "2026-12-12T10:14",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/010_turpe_bt_p36_cu_plot.svg",
     "../../images/010_turpe_bt_p36_cu_plot_detail.svg"
@@ -2104,7 +2104,7 @@
   "docs/source/010-achat-energie/exemples/exemple_bt_p36_cu_facture_reelle.rst": {
    "blocs": 2,
    "empreinte": "2d658096dfb3010d",
-   "mesure": "2026-12-12T10:14",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -2117,7 +2117,7 @@
   "docs/source/010-achat-energie/exemples/exemple_hta_cu_pf.rst": {
    "blocs": 3,
    "empreinte": "add683eedf465f9c",
-   "mesure": "2026-12-12T10:14",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/010_turpe_hta_cu_pf_plot.svg",
     "../../images/010_turpe_hta_cu_pf_plot_detail.svg"
@@ -2133,7 +2133,7 @@
   "docs/source/010-achat-energie/exemples/exemple_hta_cu_pm.rst": {
    "blocs": 3,
    "empreinte": "0c5c580bb9e7cbe8",
-   "mesure": "2026-12-12T10:14",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/010_turpe_hta_cu_pm_plot.svg",
     "../../images/010_turpe_hta_cu_pm_plot_detail.svg"
@@ -2149,7 +2149,7 @@
   "docs/source/010-achat-energie/exemples/exemple_hta_lu_pf.rst": {
    "blocs": 3,
    "empreinte": "ed99614db677058d",
-   "mesure": "2026-12-12T10:14",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/010_turpe_hta_lu_pf_plot.svg",
     "../../images/010_turpe_hta_lu_pf_plot_detail.svg"
@@ -2165,7 +2165,7 @@
   "docs/source/010-achat-energie/exemples/exemple_hta_lu_pm.rst": {
    "blocs": 3,
    "empreinte": "062c7543b6c57daa",
-   "mesure": "2026-12-12T10:14",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/010_turpe_hta_lu_pm_plot.svg",
     "../../images/010_turpe_hta_lu_pm_plot_detail.svg"
@@ -2181,7 +2181,7 @@
   "docs/source/010-achat-energie/grilles_turpe.rst": {
    "blocs": 3,
    "empreinte": "3c16a1491dc53d12",
-   "mesure": "2026-12-12T10:14",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -2194,7 +2194,7 @@
   "docs/source/010-achat-energie/guide_audit_facture.rst": {
    "blocs": 12,
    "empreinte": "e6f132aaed20be53",
-   "mesure": "2026-12-12T10:14",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_audit_facture.svg"
    ],
@@ -2209,7 +2209,7 @@
   "docs/source/010-achat-energie/index.rst": {
    "blocs": 0,
    "empreinte": "a173cf88dc2484be",
-   "mesure": "2026-12-12T10:14",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -2222,7 +2222,7 @@
   "docs/source/010-achat-energie/prix_spot_prevision.rst": {
    "blocs": 7,
    "empreinte": "485ebc07b84515fc",
-   "mesure": "2026-12-12T10:14",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/010_prix_spot_prevision_jour.svg"
    ],
@@ -2237,7 +2237,7 @@
   "docs/source/011-cee/agriculture.rst": {
    "blocs": 6,
    "empreinte": "4f65c1f6b1a30826",
-   "mesure": "2026-12-12T10:15",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -2250,7 +2250,7 @@
   "docs/source/011-cee/date_validite.rst": {
    "blocs": 8,
    "empreinte": "10c305658ab49b29",
-   "mesure": "2026-12-12T10:15",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/011_cee_fiches_applicables.svg"
    ],
@@ -2265,7 +2265,7 @@
   "docs/source/011-cee/index.rst": {
    "blocs": 0,
    "empreinte": "31cc7e78cc6798b6",
-   "mesure": "2026-12-12T10:15",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -2278,7 +2278,7 @@
   "docs/source/011-cee/industrie.rst": {
    "blocs": 4,
    "empreinte": "ea3f2b34bb440d3d",
-   "mesure": "2026-12-12T10:15",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -2291,7 +2291,7 @@
   "docs/source/011-cee/principe.rst": {
    "blocs": 6,
    "empreinte": "c36044d5f7ddbfe2",
-   "mesure": "2026-12-12T10:15",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_cee_principe.svg"
    ],
@@ -2306,7 +2306,7 @@
   "docs/source/011-cee/rentabilite_projet.rst": {
    "blocs": 6,
    "empreinte": "6f9c6fb06942e459",
-   "mesure": "2026-12-12T10:15",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/011_rentabilite_flux_van.svg"
    ],
@@ -2321,7 +2321,7 @@
   "docs/source/011-cee/reseaux_transport.rst": {
    "blocs": 6,
    "empreinte": "6643d0b2a7dab903",
-   "mesure": "2026-12-12T10:16",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -2334,7 +2334,7 @@
   "docs/source/011-cee/residentiel.rst": {
    "blocs": 6,
    "empreinte": "4c26f0c9a1589383",
-   "mesure": "2026-12-12T10:16",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -2347,7 +2347,7 @@
   "docs/source/011-cee/tertiaire.rst": {
    "blocs": 7,
    "empreinte": "d7b1ae29bd603729",
-   "mesure": "2026-12-12T10:16",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -2360,7 +2360,7 @@
   "docs/source/012-electrical/index.rst": {
    "blocs": 7,
    "empreinte": "6783aa030968bfa5",
-   "mesure": "2026-12-12T10:16",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "/images/schema_electrique_compensation.svg",
     "/images/schema_electrique_transfo.svg"
@@ -2376,7 +2376,7 @@
   "docs/source/013-simulation-temporelle/bache_niveau.rst": {
    "blocs": 3,
    "empreinte": "f58bd0406372a65b",
-   "mesure": "2026-12-12T10:16",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/scene_bache_niveau.svg",
     "../images/sim_bache_niveau.png"
@@ -2392,7 +2392,7 @@
   "docs/source/013-simulation-temporelle/ballon_stratifie_temps.rst": {
    "blocs": 4,
    "empreinte": "ae3b002d4be90adc",
-   "mesure": "2026-12-12T10:16",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/sim_ballon_profils.png",
     "../images/scene_ballon_stratifie.svg"
@@ -2408,7 +2408,7 @@
   "docs/source/013-simulation-temporelle/chambre_froide.rst": {
    "blocs": 3,
    "empreinte": "b1da464738540db5",
-   "mesure": "2026-12-12T10:17",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/sim_chambre_froide.png"
    ],
@@ -2423,7 +2423,7 @@
   "docs/source/013-simulation-temporelle/coup_de_belier.rst": {
    "blocs": 3,
    "empreinte": "aeb19a75da59cd78",
-   "mesure": "2026-12-12T10:19",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_coup_de_belier.svg",
     "../images/sim_belier.png"
@@ -2439,7 +2439,7 @@
   "docs/source/013-simulation-temporelle/index.rst": {
    "blocs": 0,
    "empreinte": "da39a3ee5e6b4b0d",
-   "mesure": "2026-12-12T10:19",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -2452,7 +2452,7 @@
   "docs/source/013-simulation-temporelle/regulation_pid.rst": {
    "blocs": 7,
    "empreinte": "62ef2676676ee03c",
-   "mesure": "2026-12-12T10:19",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_boucle_pid.svg",
     "../images/scene_regulation_debit_pid.svg",
@@ -2469,7 +2469,7 @@
   "docs/source/013-simulation-temporelle/retards_mesure.rst": {
    "blocs": 4,
    "empreinte": "f0f35734da99ad76",
-   "mesure": "2026-12-12T10:20",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/013_retards_echelon_tuyau_sonde.svg"
    ],
@@ -2484,7 +2484,7 @@
   "docs/source/013-simulation-temporelle/series_chronologiques.rst": {
    "blocs": 9,
    "empreinte": "c652d1b807a0f737",
-   "mesure": "2026-12-12T10:20",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_timeseries_table.svg"
    ],
@@ -2499,7 +2499,7 @@
   "docs/source/013-simulation-temporelle/signaux_operations.rst": {
    "blocs": 5,
    "empreinte": "4caa420d338cbc34",
-   "mesure": "2026-12-12T10:20",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/sim_signaux.png"
    ],
@@ -2514,7 +2514,7 @@
   "docs/source/013-simulation-temporelle/simulation_temporelle.rst": {
    "blocs": 4,
    "empreinte": "fc56861f53c5d43d",
-   "mesure": "2026-12-12T10:20",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_simulation_temporelle.svg"
    ],
@@ -2529,7 +2529,7 @@
   "docs/source/api.rst": {
    "blocs": 15,
    "empreinte": "58f5defd67a60524",
-   "mesure": "2026-12-12T10:36",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "images/api_registre_sources.svg"
    ],
@@ -2544,7 +2544,7 @@
   "docs/source/contributing.rst": {
    "blocs": 0,
    "empreinte": "a6d16a5b07a45198",
-   "mesure": "2026-12-12T10:22",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -2557,7 +2557,7 @@
   "docs/source/diagrams/README.rst": {
    "blocs": 0,
    "empreinte": "64c7f07a497c668f",
-   "mesure": "2026-12-12T10:22",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -2570,7 +2570,7 @@
   "docs/source/gui_tools.rst": {
    "blocs": 2,
    "empreinte": "4e7f8e46571aec8b",
-   "mesure": "2026-12-12T10:36",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "images/schema_ihm_architecture.svg",
     "images/schema_ihm_rechauffeur.svg",
@@ -2588,7 +2588,7 @@
   "docs/source/index.rst": {
    "blocs": 0,
    "empreinte": "da39a3ee5e6b4b0d",
-   "mesure": "2026-12-12T10:22",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -2601,7 +2601,7 @@
   "docs/source/interface/creer_un_noeud.rst": {
    "blocs": 3,
    "empreinte": "f75570de3d05e489",
-   "mesure": "2026-12-12T10:22",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_ihm_evaluation.svg"
    ],
@@ -2616,7 +2616,7 @@
   "docs/source/interface/noeud_paroi_composite.rst": {
    "blocs": 0,
    "empreinte": "3651fc552a886bd2",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/param_compositewall.svg"
    ],
@@ -2631,7 +2631,7 @@
   "docs/source/interface/noeud_series_chronologiques.rst": {
    "blocs": 0,
    "empreinte": "4f8bfab8275a0015",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_noeud_series.svg"
    ],
@@ -2646,7 +2646,7 @@
   "docs/source/interface/noeuds.rst": {
    "blocs": 0,
    "empreinte": "181f4c3e979ea90c",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -2658,8 +2658,8 @@
   },
   "docs/source/interface/scenes.rst": {
    "blocs": 0,
-   "empreinte": "b4f9c0f7cae59d4f",
-   "mesure": "2026-12-12T10:23",
+   "empreinte": "d7a93a11d94a0fff",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -2672,7 +2672,7 @@
   "docs/source/interface/scenes/1_cycle_mono_etage.rst": {
    "blocs": 0,
    "empreinte": "9d16980b4427678d",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_1_cycle_mono_etage.svg"
    ],
@@ -2687,7 +2687,7 @@
   "docs/source/interface/scenes/2_bi_etage_inj_partielle_desurchauffe_par_detendeur.rst": {
    "blocs": 0,
    "empreinte": "f3da60ea0e99d63f",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_2_bi_etage_inj_partielle_desurchauffe_par_detendeur.svg"
    ],
@@ -2702,7 +2702,7 @@
   "docs/source/interface/scenes/3_bi_etage_inj_partielle_sous_refroid_et_desurchauffe.rst": {
    "blocs": 0,
    "empreinte": "106594a90c52893e",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_3_bi_etage_inj_partielle_sous_refroid_et_desurchauffe.svg"
    ],
@@ -2717,7 +2717,7 @@
   "docs/source/interface/scenes/4_bi_etage_inj_partielle_sous_refroidissement.rst": {
    "blocs": 0,
    "empreinte": "3246595b4f70b287",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_4_bi_etage_inj_partielle_sous_refroidissement.svg"
    ],
@@ -2732,7 +2732,7 @@
   "docs/source/interface/scenes/5_bi_etage_injection_totale.rst": {
    "blocs": 0,
    "empreinte": "a0b50e1249416b91",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_5_bi_etage_injection_totale.svg"
    ],
@@ -2747,7 +2747,7 @@
   "docs/source/interface/scenes/6_economiseur_a_injection_partielle.rst": {
    "blocs": 0,
    "empreinte": "0c72ed63fd3b3782",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_6_economiseur_a_injection_partielle.svg"
    ],
@@ -2762,7 +2762,7 @@
   "docs/source/interface/scenes/7_economiseur_a_injection_totale.rst": {
    "blocs": 0,
    "empreinte": "fe1d9eeaadfd71d3",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_7_economiseur_a_injection_totale.svg"
    ],
@@ -2777,9 +2777,24 @@
   "docs/source/interface/scenes/8_cascade_r744_r507a_evapocondenseur.rst": {
    "blocs": 0,
    "empreinte": "c86ab679903a9ded",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_8_cascade_r744_r507a_evapocondenseur.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/absorbeur_a_l_huile_methode_de_kremser_aspen_hysys_haydary_2019_ex_6_8.rst": {
+   "blocs": 0,
+   "empreinte": "16faf762c96603d0",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_absorbeur_a_l_huile_methode_de_kremser_aspen_hysys_haydary_2019_ex_6_8.svg"
    ],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -2792,7 +2807,7 @@
   "docs/source/interface/scenes/absorption_a_simple_effet.rst": {
    "blocs": 0,
    "empreinte": "696f71b788b7f1ab",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_absorption_a_simple_effet.svg"
    ],
@@ -2807,7 +2822,7 @@
   "docs/source/interface/scenes/absorption_nh3_h2o_tillner_roth_1998_tab_4.rst": {
    "blocs": 0,
    "empreinte": "d8439cfe2a47a728",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_absorption_nh3_h2o_tillner_roth_1998_tab_4.svg"
    ],
@@ -2822,7 +2837,7 @@
   "docs/source/interface/scenes/absorption_nh3_lino3_sun_1998_tab_4_et_5.rst": {
    "blocs": 0,
    "empreinte": "badede4709c8fcc0",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_absorption_nh3_lino3_sun_1998_tab_4_et_5.svg"
    ],
@@ -2837,7 +2852,7 @@
   "docs/source/interface/scenes/aerorefrigerant_feidt_2010_be_8940.rst": {
    "blocs": 0,
    "empreinte": "efcccb93868fd1e4",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_aerorefrigerant_feidt_2010_be_8940.svg"
    ],
@@ -2852,7 +2867,7 @@
   "docs/source/interface/scenes/air_comprime_compresseur_a_vitesse_variable_ballon_et_purge.rst": {
    "blocs": 0,
    "empreinte": "1fb19a9d8038d539",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_air_comprime_compresseur_a_vitesse_variable_ballon_et_purge.svg"
    ],
@@ -2867,7 +2882,7 @@
   "docs/source/interface/scenes/air_comprime_compresseur_tout_ou_rien_ballon_dimensionne_et_purge.rst": {
    "blocs": 0,
    "empreinte": "1c8c4bcfaa5df1b8",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_air_comprime_compresseur_tout_ou_rien_ballon_dimensionne_et_purge.svg"
    ],
@@ -2882,7 +2897,7 @@
   "docs/source/interface/scenes/air_humide_humidification_vapeur_ashrae_2021_ex_5.rst": {
    "blocs": 0,
    "empreinte": "f0fd2b579ed89948",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_air_humide_humidification_vapeur_ashrae_2021_ex_5.svg"
    ],
@@ -2897,7 +2912,7 @@
   "docs/source/interface/scenes/air_humide_melange_adiabatique_ashrae_2021_ex_4.rst": {
    "blocs": 0,
    "empreinte": "ed80c2583f9fe83f",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_air_humide_melange_adiabatique_ashrae_2021_ex_4.svg"
    ],
@@ -2912,7 +2927,7 @@
   "docs/source/interface/scenes/air_neuf_ashrae_fundamentals_2021_ch_1_ex_2_et_3.rst": {
    "blocs": 0,
    "empreinte": "cafa9730e03ba0e3",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_air_neuf_ashrae_fundamentals_2021_ch_1_ex_2_et_3.svg"
    ],
@@ -2927,7 +2942,7 @@
   "docs/source/interface/scenes/appoint_electrique_d_une_chaufferie_gaz_spot_et_afrr.rst": {
    "blocs": 0,
    "empreinte": "39fcbe5c344f15de",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_appoint_electrique_d_une_chaufferie_gaz_spot_et_afrr.svg"
    ],
@@ -2942,7 +2957,7 @@
   "docs/source/interface/scenes/ballon_de_flash_r134a_gicquel_2021_fig_11_5.rst": {
    "blocs": 0,
    "empreinte": "fb03937d6d0a9de4",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_ballon_de_flash_r134a_gicquel_2021_fig_11_5.svg"
    ],
@@ -2957,7 +2972,7 @@
   "docs/source/interface/scenes/ballon_melange_kalogirou_2014_ex_5_2.rst": {
    "blocs": 0,
    "empreinte": "a16cdf3d461a0b78",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_ballon_melange_kalogirou_2014_ex_5_2.svg"
    ],
@@ -2972,7 +2987,7 @@
   "docs/source/interface/scenes/ballon_stratifie.rst": {
    "blocs": 0,
    "empreinte": "b630e8963b7ada56",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_ballon_stratifie.svg"
    ],
@@ -2987,7 +3002,7 @@
   "docs/source/interface/scenes/batiment_cta_double_flux_et_radiateurs.rst": {
    "blocs": 0,
    "empreinte": "d18d6213b3733232",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_batiment_cta_double_flux_et_radiateurs.svg"
    ],
@@ -3002,7 +3017,7 @@
   "docs/source/interface/scenes/batterie_chaude_nut_cengel_2015_ex_11_6.rst": {
    "blocs": 0,
    "empreinte": "7ff79682c5fa04c9",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_batterie_chaude_nut_cengel_2015_ex_11_6.svg"
    ],
@@ -3017,7 +3032,7 @@
   "docs/source/interface/scenes/batterie_froide_a_sortie_imposee_trott_2000_ex_24_8_ashrae_2008_ch_22_ex_2.rst": {
    "blocs": 0,
    "empreinte": "7ce7e115905a5dbb",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_batterie_froide_a_sortie_imposee_trott_2000_ex_24_8_ashrae_2008_ch_22_ex_2.svg"
    ],
@@ -3032,7 +3047,7 @@
   "docs/source/interface/scenes/batterie_froide_expert_ashrae_hvac_2008_ch_22_ex_3.rst": {
    "blocs": 0,
    "empreinte": "2b9ec6c75d6e4539",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_batterie_froide_expert_ashrae_hvac_2008_ch_22_ex_3.svg"
    ],
@@ -3047,7 +3062,7 @@
   "docs/source/interface/scenes/batterie_froide_seche_ashrae_2008_ch_22_ex_1.rst": {
    "blocs": 0,
    "empreinte": "f6dff040a32d98e6",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_batterie_froide_seche_ashrae_2008_ch_22_ex_1.svg"
    ],
@@ -3061,8 +3076,8 @@
   },
   "docs/source/interface/scenes/brayton_helium_nucleaire.rst": {
    "blocs": 0,
-   "empreinte": "44dafe4d0b0c5aa0",
-   "mesure": "2026-12-12T10:23",
+   "empreinte": "3beb80c562ff38c3",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_brayton_helium_nucleaire.svg"
    ],
@@ -3076,8 +3091,8 @@
   },
   "docs/source/interface/scenes/brayton_turbine_a_gaz.rst": {
    "blocs": 0,
-   "empreinte": "e1ec7fa7a66921d4",
-   "mesure": "2026-12-12T10:23",
+   "empreinte": "cb263159b3acab83",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_brayton_turbine_a_gaz.svg"
    ],
@@ -3092,7 +3107,7 @@
   "docs/source/interface/scenes/capteur_solaire_plan_kalogirou_2014_ex_4_2.rst": {
    "blocs": 0,
    "empreinte": "e59c86b83dd0bfad",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_capteur_solaire_plan_kalogirou_2014_ex_4_2.svg"
    ],
@@ -3106,8 +3121,8 @@
   },
   "docs/source/interface/scenes/chaine_de_valeur_energetique.rst": {
    "blocs": 0,
-   "empreinte": "387e85d216194578",
-   "mesure": "2026-12-12T10:23",
+   "empreinte": "4bd66f13bf311d16",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_chaine_de_valeur_energetique.svg"
    ],
@@ -3122,7 +3137,7 @@
   "docs/source/interface/scenes/chambre_de_combustion_colannino_2006_ex_2_3.rst": {
    "blocs": 0,
    "empreinte": "fef86718f82d9f2c",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_chambre_de_combustion_colannino_2006_ex_2_3.svg"
    ],
@@ -3137,7 +3152,7 @@
   "docs/source/interface/scenes/chaudiere.rst": {
    "blocs": 0,
    "empreinte": "4e4952bc6df03ed7",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_chaudiere.svg"
    ],
@@ -3149,12 +3164,57 @@
    "cran_max": 0,
    "recul": null
   },
+  "docs/source/interface/scenes/chaudiere_biomasse_haydary_2019_ex_14_2.rst": {
+   "blocs": 0,
+   "empreinte": "0797eb41bcd9586d",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_chaudiere_biomasse_haydary_2019_ex_14_2.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
   "docs/source/interface/scenes/co2_supercritique.rst": {
    "blocs": 0,
-   "empreinte": "9c499e0723b0af8a",
-   "mesure": "2026-12-12T10:23",
+   "empreinte": "b715575ab94cff92",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_co2_supercritique.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/colonne_ipa_eau_dmso_recuperation_du_solvant_aspen_radfrac_nrtl_luyben_2010.rst": {
+   "blocs": 0,
+   "empreinte": "5301217ea8f7f0e7",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_colonne_ipa_eau_dmso_recuperation_du_solvant_aspen_radfrac_nrtl_luyben_2010.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/combustion_d_un_effluent_haydary_2019_ex_11_3.rst": {
+   "blocs": 0,
+   "empreinte": "a64f5769df1e0101",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_combustion_d_un_effluent_haydary_2019_ex_11_3.svg"
    ],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -3167,7 +3227,7 @@
   "docs/source/interface/scenes/compensation_de_l_energie_reactive_hofmann_2012.rst": {
    "blocs": 0,
    "empreinte": "30bf339945318709",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_compensation_de_l_energie_reactive_hofmann_2012.svg"
    ],
@@ -3181,8 +3241,8 @@
   },
   "docs/source/interface/scenes/compresseur.rst": {
    "blocs": 0,
-   "empreinte": "b29b2984cf908b53",
-   "mesure": "2026-12-12T10:23",
+   "empreinte": "347455c6c6611cc6",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_compresseur.svg"
    ],
@@ -3197,9 +3257,54 @@
   "docs/source/interface/scenes/compresseur_a_piston_ouvert_winandy_2002_r12.rst": {
    "blocs": 0,
    "empreinte": "0c1b149f54323b01",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_compresseur_a_piston_ouvert_winandy_2002_r12.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/compresseur_de_gaz_naturel_peng_robinson_aspen_hysys_haydary_2019_ex_4_2.rst": {
+   "blocs": 0,
+   "empreinte": "22f039a5a0b3c943",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_compresseur_de_gaz_naturel_peng_robinson_aspen_hysys_haydary_2019_ex_4_2.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/compresseur_de_recyclage_n_octane_peng_robinson_aspen_hysys_foo_2023_ch_13.rst": {
+   "blocs": 0,
+   "empreinte": "f226787f3f71cc86",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_compresseur_de_recyclage_n_octane_peng_robinson_aspen_hysys_foo_2023_ch_13.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/conduite_d_eau_1_5_in_sch_40_turton_2018_ex_19_4.rst": {
+   "blocs": 0,
+   "empreinte": "3e027c81f401d2fe",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_conduite_d_eau_1_5_in_sch_40_turton_2018_ex_19_4.svg"
    ],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -3212,7 +3317,7 @@
   "docs/source/interface/scenes/conduite_vapeur_surchauffee_crane_2009_ex_7_10.rst": {
    "blocs": 0,
    "empreinte": "3aa6970454ed514e",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_conduite_vapeur_surchauffee_crane_2009_ex_7_10.svg"
    ],
@@ -3227,7 +3332,7 @@
   "docs/source/interface/scenes/coudes_90_influence_du_rayon_r_d_sur_le_debit.rst": {
    "blocs": 0,
    "empreinte": "89d9976a017abd9a",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_coudes_90_influence_du_rayon_r_d_sur_le_debit.svg"
    ],
@@ -3239,10 +3344,40 @@
    "cran_max": 0,
    "recul": null
   },
+  "docs/source/interface/scenes/cristalliseur_cuso4_pentahydrate_aspen_plus_haydary_2019_ex_7_2.rst": {
+   "blocs": 0,
+   "empreinte": "017b32a054e5f735",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_cristalliseur_cuso4_pentahydrate_aspen_plus_haydary_2019_ex_7_2.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/cristalliseur_evaporatif_mgso4_monohydrate_seader_2011_ex_4_17.rst": {
+   "blocs": 0,
+   "empreinte": "90a0baa51916dff0",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_cristalliseur_evaporatif_mgso4_monohydrate_seader_2011_ex_4_17.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
   "docs/source/interface/scenes/cryogenie.rst": {
    "blocs": 0,
-   "empreinte": "7025cdf088209b9e",
-   "mesure": "2026-12-12T10:23",
+   "empreinte": "088a5b793acdcf9c",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_cryogenie.svg"
    ],
@@ -3257,7 +3392,7 @@
   "docs/source/interface/scenes/cta_recuperation_ashrae_hvac_2008_ch_25_ex_9.rst": {
    "blocs": 0,
    "empreinte": "8ff8698e078a8bec",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_cta_recuperation_ashrae_hvac_2008_ch_25_ex_9.svg"
    ],
@@ -3272,7 +3407,7 @@
   "docs/source/interface/scenes/cta_recyclage_ashrae_fundamentals_2021_ch_1_ex_4.rst": {
    "blocs": 0,
    "empreinte": "583cceb7e3afd20b",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_cta_recyclage_ashrae_fundamentals_2021_ch_1_ex_4.svg"
    ],
@@ -3286,8 +3421,8 @@
   },
   "docs/source/interface/scenes/cycle_de_brayton_ideal_moran_2003_ex_9_3.rst": {
    "blocs": 0,
-   "empreinte": "92773701d02bcb07",
-   "mesure": "2026-12-12T10:23",
+   "empreinte": "8582ed66b973b8d9",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_cycle_de_brayton_ideal_moran_2003_ex_9_3.svg"
    ],
@@ -3301,8 +3436,8 @@
   },
   "docs/source/interface/scenes/cycle_de_brayton_reel_moran_2003_ex_9_4.rst": {
    "blocs": 0,
-   "empreinte": "117d0859b98c2899",
-   "mesure": "2026-12-12T10:23",
+   "empreinte": "b8295511ab15b61f",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_cycle_de_brayton_reel_moran_2003_ex_9_4.svg"
    ],
@@ -3317,7 +3452,7 @@
   "docs/source/interface/scenes/cycle_de_rankine_ideal_moran_2003_ex_8_1.rst": {
    "blocs": 0,
    "empreinte": "c892dc7d0f69b8d9",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_cycle_de_rankine_ideal_moran_2003_ex_8_1.svg"
    ],
@@ -3332,9 +3467,54 @@
   "docs/source/interface/scenes/cycle_de_rankine_reel_moran_2003_ex_8_2.rst": {
    "blocs": 0,
    "empreinte": "5af1aedad0224069",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_cycle_de_rankine_reel_moran_2003_ex_8_2.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/decanteur_acetate_d_ethyle_aspen_plus_haydary_2019_ch_8.rst": {
+   "blocs": 0,
+   "empreinte": "90d4548d4606cc43",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_decanteur_acetate_d_ethyle_aspen_plus_haydary_2019_ch_8.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/decanteur_acetone_eau_mibk_1er_etage_aspen_plus_al_malah_2017_ch_3.rst": {
+   "blocs": 0,
+   "empreinte": "8a9bf0a7e7659f44",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_decanteur_acetone_eau_mibk_1er_etage_aspen_plus_al_malah_2017_ch_3.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/decanteur_acetone_eau_mibk_aspen_plus_al_malah_2017_ch_4.rst": {
+   "blocs": 0,
+   "empreinte": "e921accb5f51df1b",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_decanteur_acetone_eau_mibk_aspen_plus_al_malah_2017_ch_4.svg"
    ],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -3347,7 +3527,7 @@
   "docs/source/interface/scenes/depart_chauffage_pi_adaptatif.rst": {
    "blocs": 0,
    "empreinte": "c7a8c7a6533709eb",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_depart_chauffage_pi_adaptatif.svg"
    ],
@@ -3362,7 +3542,7 @@
   "docs/source/interface/scenes/desurchauffeur_r134a_gicquel_2021_fig_11_1_et_11_5.rst": {
    "blocs": 0,
    "empreinte": "51e2fd8ce6992bee",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_desurchauffeur_r134a_gicquel_2021_fig_11_1_et_11_5.svg"
    ],
@@ -3377,9 +3557,24 @@
   "docs/source/interface/scenes/detendeur_spiro_lemort_2009_fig_11.rst": {
    "blocs": 0,
    "empreinte": "2418bea3a03fdc3f",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_detendeur_spiro_lemort_2009_fig_11.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/diametre_economique_de_conduite_aspen_plus_al_malah_2017_ch_9.rst": {
+   "blocs": 0,
+   "empreinte": "acde82b5a01669f2",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_diametre_economique_de_conduite_aspen_plus_al_malah_2017_ch_9.svg"
    ],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -3392,9 +3587,39 @@
   "docs/source/interface/scenes/diffuseur_de_turboreacteur_moran_2003_ex_9_6.rst": {
    "blocs": 0,
    "empreinte": "e7f9fdb88b4f1e3c",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_diffuseur_de_turboreacteur_moran_2003_ex_9_6.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/distillation_debutaniseur_methode_courte_unisim_foo_2023_ch_6.rst": {
+   "blocs": 0,
+   "empreinte": "1c2efa7aafb99655",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_distillation_debutaniseur_methode_courte_unisim_foo_2023_ch_6.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/distillation_methode_courte_c3_c6_haydary_2019_ex_6_3.rst": {
+   "blocs": 0,
+   "empreinte": "730c12bc6520a72b",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_distillation_methode_courte_c3_c6_haydary_2019_ex_6_3.svg"
    ],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -3407,7 +3632,7 @@
   "docs/source/interface/scenes/distillation_methode_courte_gilliland_1940_cas_v.rst": {
    "blocs": 0,
    "empreinte": "f335dac7597bb31f",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_distillation_methode_courte_gilliland_1940_cas_v.svg"
    ],
@@ -3422,7 +3647,7 @@
   "docs/source/interface/scenes/distributeur_servovalve_guillon_1991_ti_b_6071.rst": {
    "blocs": 0,
    "empreinte": "4e49dee55083abb2",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_distributeur_servovalve_guillon_1991_ti_b_6071.svg"
    ],
@@ -3436,10 +3661,70 @@
   },
   "docs/source/interface/scenes/eau_glacee_glycolee_meg_30.rst": {
    "blocs": 0,
-   "empreinte": "e09429797ed5fb81",
-   "mesure": "2026-12-12T10:23",
+   "empreinte": "e34c99ed314e6837",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_eau_glacee_glycolee_meg_30.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/filtre_de_cristaux_cuso4_split_fractions_aspen_plus_haydary_2019_ex_7_3.rst": {
+   "blocs": 0,
+   "empreinte": "74818aaf6bbd953e",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_filtre_de_cristaux_cuso4_split_fractions_aspen_plus_haydary_2019_ex_7_3.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/flash_c3_c6_a_v_f_impose_peng_robinson_aspen_hysys_haydary_2019_ex_6_1.rst": {
+   "blocs": 0,
+   "empreinte": "fdb72875086047b0",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_flash_c3_c6_a_v_f_impose_peng_robinson_aspen_hysys_haydary_2019_ex_6_1.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/flash_du_reacteur_n_octane_peng_robinson_aspen_hysys_foo_2023_ch_13.rst": {
+   "blocs": 0,
+   "empreinte": "4b68374cf946717e",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_flash_du_reacteur_n_octane_peng_robinson_aspen_hysys_foo_2023_ch_13.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/four_a_methane_haydary_2019_ex_11_1.rst": {
+   "blocs": 0,
+   "empreinte": "21ce77a510a5c793",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_four_a_methane_haydary_2019_ex_11_1.svg"
    ],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -3452,7 +3737,7 @@
   "docs/source/interface/scenes/froid_r_134a_9_bar_moran_2003_ex_8_6.rst": {
    "blocs": 0,
    "empreinte": "fe94edd5e00b9b6d",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_froid_r_134a_9_bar_moran_2003_ex_8_6.svg"
    ],
@@ -3467,7 +3752,7 @@
   "docs/source/interface/scenes/froid_r_134a_ideal_moran_2003_ex_8_5.rst": {
    "blocs": 0,
    "empreinte": "4bd1acba7da96a87",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_froid_r_134a_ideal_moran_2003_ex_8_5.svg"
    ],
@@ -3482,9 +3767,24 @@
   "docs/source/interface/scenes/froid_r_134a_reel_moran_2003_ex_8_7.rst": {
    "blocs": 0,
    "empreinte": "ccecaa917349f9b7",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_froid_r_134a_reel_moran_2003_ex_8_7.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/froid_r_152a_a_5_degc_turton_2018_ex_8_5.rst": {
+   "blocs": 0,
+   "empreinte": "7683d3c146f4f1ca",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_froid_r_152a_a_5_degc_turton_2018_ex_8_5.svg"
    ],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -3497,9 +3797,24 @@
   "docs/source/interface/scenes/gaine_spiralee_ashrae_2021_ch_21_ex_6.rst": {
    "blocs": 0,
    "empreinte": "8b26803a9bb89b5d",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_gaine_spiralee_ashrae_2021_ch_21_ex_6.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/gazeification_rdf_oxygene_vapeur_haydary_2019_ex_14_3.rst": {
+   "blocs": 0,
+   "empreinte": "83cded91b6b68a5f",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_gazeification_rdf_oxygene_vapeur_haydary_2019_ex_14_3.svg"
    ],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -3512,7 +3827,7 @@
   "docs/source/interface/scenes/geothermie.rst": {
    "blocs": 0,
    "empreinte": "36408b10d11e3297",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_geothermie.svg"
    ],
@@ -3527,7 +3842,7 @@
   "docs/source/interface/scenes/givrage_d_une_plaque_froide_sahin_1994_fig_3.rst": {
    "blocs": 0,
    "empreinte": "5a4b6ca905004168",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_givrage_d_une_plaque_froide_sahin_1994_fig_3.svg"
    ],
@@ -3542,7 +3857,7 @@
   "docs/source/interface/scenes/groupe_frigorifique_assemble_moran_2003_ex_8_5_a_8_7.rst": {
    "blocs": 0,
    "empreinte": "73ba2da255d2e70c",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_groupe_frigorifique_assemble_moran_2003_ex_8_5_a_8_7.svg"
    ],
@@ -3557,7 +3872,7 @@
   "docs/source/interface/scenes/groupe_froid_a_charge_partielle_ashrae_2024_ch_43_fig_13.rst": {
    "blocs": 0,
    "empreinte": "63d0c163ce1b79fe",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_groupe_froid_a_charge_partielle_ashrae_2024_ch_43_fig_13.svg"
    ],
@@ -3572,7 +3887,7 @@
   "docs/source/interface/scenes/groupe_froid_raccorde_eau_glacee_et_condenseur_a_eau.rst": {
    "blocs": 0,
    "empreinte": "006a5b9fb030a648",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_groupe_froid_raccorde_eau_glacee_et_condenseur_a_eau.svg"
    ],
@@ -3587,7 +3902,7 @@
   "docs/source/interface/scenes/ligne_vapeur_calorifugee_cengel_2015_ex_3_8.rst": {
    "blocs": 0,
    "empreinte": "05a52d669fdcafe1",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_ligne_vapeur_calorifugee_cengel_2015_ex_3_8.svg"
    ],
@@ -3602,7 +3917,7 @@
   "docs/source/interface/scenes/liquefaction_simple.rst": {
    "blocs": 0,
    "empreinte": "da39a3ee5e6b4b0d",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_liquefaction_simple.svg"
    ],
@@ -3617,7 +3932,7 @@
   "docs/source/interface/scenes/lit_de_grains_ergun_towler_2022_ex_15_4.rst": {
    "blocs": 0,
    "empreinte": "e9888ec22f6b139e",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_lit_de_grains_ergun_towler_2022_ex_15_4.svg"
    ],
@@ -3632,7 +3947,7 @@
   "docs/source/interface/scenes/machine_frigorifique.rst": {
    "blocs": 0,
    "empreinte": "18ec89021e271f34",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_machine_frigorifique.svg"
    ],
@@ -3647,7 +3962,7 @@
   "docs/source/interface/scenes/machine_frigorifique_bi_etagee.rst": {
    "blocs": 0,
    "empreinte": "4f3078af5a781048",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_machine_frigorifique_bi_etagee.svg"
    ],
@@ -3662,9 +3977,24 @@
   "docs/source/interface/scenes/mise_en_froid_d_une_saumure_ashrae_refrigeration_2018_ch_13.rst": {
    "blocs": 0,
    "empreinte": "50d46f0498d40902",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_mise_en_froid_d_une_saumure_ashrae_refrigeration_2018_ch_13.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/module_frigorifique_r290_de_vehicule_electrique.rst": {
+   "blocs": 0,
+   "empreinte": "2643d8bd4effd3c9",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_module_frigorifique_r290_de_vehicule_electrique.svg"
    ],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -3677,7 +4007,7 @@
   "docs/source/interface/scenes/montage_en_injection.rst": {
    "blocs": 0,
    "empreinte": "f9abd7247470533e",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_montage_en_injection.svg"
    ],
@@ -3692,7 +4022,7 @@
   "docs/source/interface/scenes/montage_en_melange.rst": {
    "blocs": 0,
    "empreinte": "1fa4dbf4e3c06aa4",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_montage_en_melange.svg"
    ],
@@ -3707,7 +4037,7 @@
   "docs/source/interface/scenes/montage_en_repartition_decharge.rst": {
    "blocs": 0,
    "empreinte": "884cae6259c4ff53",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_montage_en_repartition_decharge.svg"
    ],
@@ -3722,7 +4052,7 @@
   "docs/source/interface/scenes/moteurs_otto_et_diesel_moran_2003_ex_9_1_et_9_2.rst": {
    "blocs": 0,
    "empreinte": "d895ad861a5a31f3",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_moteurs_otto_et_diesel_moran_2003_ex_9_1_et_9_2.svg"
    ],
@@ -3737,7 +4067,7 @@
   "docs/source/interface/scenes/orifice_mince_crane_ex_7_12.rst": {
    "blocs": 0,
    "empreinte": "a8768e84066c2408",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_orifice_mince_crane_ex_7_12.svg"
    ],
@@ -3752,7 +4082,7 @@
   "docs/source/interface/scenes/papillon_rectangulaire_idelchik_diagramme_9_18.rst": {
    "blocs": 0,
    "empreinte": "ef687e6c6333032b",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_papillon_rectangulaire_idelchik_diagramme_9_18.svg"
    ],
@@ -3767,9 +4097,24 @@
   "docs/source/interface/scenes/paroi_composite_en_reseau_thermique.rst": {
    "blocs": 0,
    "empreinte": "5b074c625bf30cb1",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_paroi_composite_en_reseau_thermique.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/pompe_d_eau_1_a_6_bar_haydary_2019_ex_4_1_a.rst": {
+   "blocs": 0,
+   "empreinte": "10e298ca2850d949",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_pompe_d_eau_1_a_6_bar_haydary_2019_ex_4_1_a.svg"
    ],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -3782,7 +4127,7 @@
   "docs/source/interface/scenes/pompe_deux_branches_en_pression.rst": {
    "blocs": 0,
    "empreinte": "812f1223b31bb3b6",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_pompe_deux_branches_en_pression.svg"
    ],
@@ -3797,7 +4142,7 @@
   "docs/source/interface/scenes/pompe_et_vanne_d_equilibrage.rst": {
    "blocs": 0,
    "empreinte": "9492ba20f70b4078",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_pompe_et_vanne_d_equilibrage.svg"
    ],
@@ -3812,7 +4157,7 @@
   "docs/source/interface/scenes/pompes_en_parallele_avec_clapets.rst": {
    "blocs": 0,
    "empreinte": "1dec78c8fde7893d",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_pompes_en_parallele_avec_clapets.svg"
    ],
@@ -3827,9 +4172,24 @@
   "docs/source/interface/scenes/pompes_en_serie_surpression.rst": {
    "blocs": 0,
    "empreinte": "1671df6864d429fc",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_pompes_en_serie_surpression.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/pouvoir_calorifique_d_un_gaz_de_four_haydary_2019_ex_10_6.rst": {
+   "blocs": 0,
+   "empreinte": "6933dff0a7c07b28",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_pouvoir_calorifique_d_un_gaz_de_four_haydary_2019_ex_10_6.svg"
    ],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -3842,7 +4202,7 @@
   "docs/source/interface/scenes/pouvoir_calorifique_du_gaz_naturel_dewerdt_1984_ti_a_1755.rst": {
    "blocs": 0,
    "empreinte": "9003fb8545bece1a",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_pouvoir_calorifique_du_gaz_naturel_dewerdt_1984_ti_a_1755.svg"
    ],
@@ -3857,7 +4217,7 @@
   "docs/source/interface/scenes/prix_spot_france_prevu_appoint_electrique_d_une_chaufferie_gaz.rst": {
    "blocs": 0,
    "empreinte": "b13085708cdfa9ba",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_prix_spot_france_prevu_appoint_electrique_d_une_chaufferie_gaz.svg"
    ],
@@ -3872,7 +4232,7 @@
   "docs/source/interface/scenes/purgeur_vapeur_defaillant_ouvert_taplin_2014_tab_14_1.rst": {
    "blocs": 0,
    "empreinte": "ae33130b8b16dff4",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_purgeur_vapeur_defaillant_ouvert_taplin_2014_tab_14_1.svg"
    ],
@@ -3887,7 +4247,7 @@
   "docs/source/interface/scenes/rankine_centrale_a_vapeur.rst": {
    "blocs": 0,
    "empreinte": "61b80614c28361e5",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_rankine_centrale_a_vapeur.svg"
    ],
@@ -3901,10 +4261,25 @@
   },
   "docs/source/interface/scenes/rankine_cycle_vapeur.rst": {
    "blocs": 0,
-   "empreinte": "db71c1df681a4b00",
-   "mesure": "2026-12-12T10:23",
+   "empreinte": "7a94d8d4a8f15688",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_rankine_cycle_vapeur.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/reacteur_agite_ethylbenzene_al_malah_2017_ch_15.rst": {
+   "blocs": 0,
+   "empreinte": "c7c4ffb9a86b64a8",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_reacteur_agite_ethylbenzene_al_malah_2017_ch_15.svg"
    ],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -3917,9 +4292,39 @@
   "docs/source/interface/scenes/reacteur_de_gibbs_white_johnson_dantzig_1958.rst": {
    "blocs": 0,
    "empreinte": "026214da9ec77171",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_reacteur_de_gibbs_white_johnson_dantzig_1958.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/reacteur_piston_craquage_de_l_acetone_aspen_plus_al_malah_2017_ch_6.rst": {
+   "blocs": 0,
+   "empreinte": "6c6ed29ec5d51ecf",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_reacteur_piston_craquage_de_l_acetone_aspen_plus_al_malah_2017_ch_6.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/reacteur_piston_lhhw_synthese_du_methanol_aspen_plus_al_malah_2017_ch_7.rst": {
+   "blocs": 0,
+   "empreinte": "a8dd9187697ec430",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_reacteur_piston_lhhw_synthese_du_methanol_aspen_plus_al_malah_2017_ch_7.svg"
    ],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -3932,7 +4337,7 @@
   "docs/source/interface/scenes/rechauffeur_a_paroi_chaude_vdi_g2_table_2.rst": {
    "blocs": 0,
    "empreinte": "3101e85a9187859d",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_rechauffeur_a_paroi_chaude_vdi_g2_table_2.svg"
    ],
@@ -3947,7 +4352,7 @@
   "docs/source/interface/scenes/rechauffeur_ouvert_moran_2003_ex_8_4.rst": {
    "blocs": 0,
    "empreinte": "8cb96736f41abfd1",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_rechauffeur_ouvert_moran_2003_ex_8_4.svg"
    ],
@@ -3962,7 +4367,7 @@
   "docs/source/interface/scenes/recuperateur_a_plaques_ashrae_hvac_2008_ch_25_ex_4.rst": {
    "blocs": 0,
    "empreinte": "3941222243e14bc5",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_recuperateur_a_plaques_ashrae_hvac_2008_ch_25_ex_4.svg"
    ],
@@ -3977,9 +4382,39 @@
   "docs/source/interface/scenes/reducteur_de_pression_et_buses.rst": {
    "blocs": 0,
    "empreinte": "cd41f1269d3490a0",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_reducteur_de_pression_et_buses.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/reformage_du_methane_a_l_equilibre_haydary_2019_ex_5_2.rst": {
+   "blocs": 0,
+   "empreinte": "386e14a758c4bfcb",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_reformage_du_methane_a_l_equilibre_haydary_2019_ex_5_2.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/refroidisseur_benzene_toluene_peng_robinson_aspen_hysys_haydary_2019_ex_3_2.rst": {
+   "blocs": 0,
+   "empreinte": "0e14aec06fd8a05d",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_refroidisseur_benzene_toluene_peng_robinson_aspen_hysys_haydary_2019_ex_3_2.svg"
    ],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -3992,7 +4427,7 @@
   "docs/source/interface/scenes/refroidisseur_evaporatif_indirect_ashrae_2008_ch_40_fig_5.rst": {
    "blocs": 0,
    "empreinte": "9106d181259da4a4",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_refroidisseur_evaporatif_indirect_ashrae_2008_ch_40_fig_5.svg"
    ],
@@ -4007,7 +4442,7 @@
   "docs/source/interface/scenes/registre_iris_pithoud_2019_iris_080.rst": {
    "blocs": 0,
    "empreinte": "64ff9a3e67132c23",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_registre_iris_pithoud_2019_iris_080.svg"
    ],
@@ -4022,7 +4457,7 @@
   "docs/source/interface/scenes/regulateur_de_pression_differentielle_stap.rst": {
    "blocs": 0,
    "empreinte": "273c32b1f970aa5b",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_regulateur_de_pression_differentielle_stap.svg"
    ],
@@ -4037,7 +4472,7 @@
   "docs/source/interface/scenes/regulation_de_debit_par_pid.rst": {
    "blocs": 0,
    "empreinte": "01f1854b3b5997dd",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_regulation_de_debit_par_pid.svg"
    ],
@@ -4051,8 +4486,8 @@
   },
   "docs/source/interface/scenes/remplissage_regule_par_niveau.rst": {
    "blocs": 0,
-   "empreinte": "c8878f26cd26a639",
-   "mesure": "2026-12-12T10:23",
+   "empreinte": "1a54743910fee6da",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_remplissage_regule_par_niveau.svg"
    ],
@@ -4067,7 +4502,7 @@
   "docs/source/interface/scenes/reseau_de_distribution.rst": {
    "blocs": 0,
    "empreinte": "5226eaaad294c69b",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_reseau_de_distribution.svg"
    ],
@@ -4082,7 +4517,7 @@
   "docs/source/interface/scenes/reseau_synthetique_164_noeuds.rst": {
    "blocs": 0,
    "empreinte": "618bf006b83176eb",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_reseau_synthetique_164_noeuds.svg"
    ],
@@ -4097,7 +4532,7 @@
   "docs/source/interface/scenes/reseau_vapeur_ligne_calorifugee_et_antenne_nue.rst": {
    "blocs": 0,
    "empreinte": "ebcd37e26821e639",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_reseau_vapeur_ligne_calorifugee_et_antenne_nue.svg"
    ],
@@ -4112,7 +4547,7 @@
   "docs/source/interface/scenes/roue_de_recuperation_ashrae_2008_ch_25_ex_1.rst": {
    "blocs": 0,
    "empreinte": "e0aa0bbd7c47e9b0",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_roue_de_recuperation_ashrae_2008_ch_25_ex_1.svg"
    ],
@@ -4127,7 +4562,7 @@
   "docs/source/interface/scenes/separateur_r134a_gicquel_2021_fig_11_5.rst": {
    "blocs": 0,
    "empreinte": "a51f808b21c73e8f",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_separateur_r134a_gicquel_2021_fig_11_5.svg"
    ],
@@ -4142,7 +4577,7 @@
   "docs/source/interface/scenes/series_chronologiques_autoconsommation_pv_avec_batterie.rst": {
    "blocs": 0,
    "empreinte": "b2ac6a02544d4ed4",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_series_chronologiques_autoconsommation_pv_avec_batterie.svg"
    ],
@@ -4157,7 +4592,7 @@
   "docs/source/interface/scenes/series_chronologiques_ballon_pilote_par_fichier.rst": {
    "blocs": 0,
    "empreinte": "b2450569d576b667",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_series_chronologiques_ballon_pilote_par_fichier.svg"
    ],
@@ -4172,7 +4607,7 @@
   "docs/source/interface/scenes/series_chronologiques_chaudiere_gaz_pilotee_par_une_serie.rst": {
    "blocs": 0,
    "empreinte": "a0836405b37261d9",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_series_chronologiques_chaudiere_gaz_pilotee_par_une_serie.svg"
    ],
@@ -4186,8 +4621,8 @@
   },
   "docs/source/interface/scenes/solaire_a_concentration_segs.rst": {
    "blocs": 0,
-   "empreinte": "58409fa3c475169e",
-   "mesure": "2026-12-12T10:23",
+   "empreinte": "530fc47c7d80fee3",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_solaire_a_concentration_segs.svg"
    ],
@@ -4202,9 +4637,24 @@
   "docs/source/interface/scenes/sonde_geothermique_chiasson_2016_ex_5_1.rst": {
    "blocs": 0,
    "empreinte": "37b2755043fbcd3f",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_sonde_geothermique_chiasson_2016_ex_5_1.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/station_de_detente_et_desurchauffe_turton_2018_ex_8_6.rst": {
+   "blocs": 0,
+   "empreinte": "17407291bab9d964",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_station_de_detente_et_desurchauffe_turton_2018_ex_8_6.svg"
    ],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -4217,9 +4667,24 @@
   "docs/source/interface/scenes/tour_de_refroidissement_ashrae_2008_ch_39_ex_1.rst": {
    "blocs": 0,
    "empreinte": "39b6f55f8e01e04e",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_tour_de_refroidissement_ashrae_2008_ch_39_ex_1.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/transfert_d_eau_entre_deux_bacs_aspen_plus_al_malah_2017_ch_8.rst": {
+   "blocs": 0,
+   "empreinte": "fbb1be6a8df6274e",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_transfert_d_eau_entre_deux_bacs_aspen_plus_al_malah_2017_ch_8.svg"
    ],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -4232,7 +4697,7 @@
   "docs/source/interface/scenes/turbine_a_gaz_air_standard_moran_2003_ex_9_3_et_9_4.rst": {
    "blocs": 0,
    "empreinte": "b43e70bd568321e6",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_turbine_a_gaz_air_standard_moran_2003_ex_9_3_et_9_4.svg"
    ],
@@ -4246,10 +4711,25 @@
   },
   "docs/source/interface/scenes/turbine_a_gaz_modele_detaille.rst": {
    "blocs": 0,
-   "empreinte": "12e6b7f5ca5c099b",
-   "mesure": "2026-12-12T10:23",
+   "empreinte": "2e07f4846bab2657",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_turbine_a_gaz_modele_detaille.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/turbine_vapeur_hp_vers_mp_et_lp_turton_2018_ex_8_6.rst": {
+   "blocs": 0,
+   "empreinte": "ecb467b2691fd948",
+   "mesure": "2026-12-17T08:28",
+   "figures": [
+    "../../images/scene_turbine_vapeur_hp_vers_mp_et_lp_turton_2018_ex_8_6.svg"
    ],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -4262,7 +4742,7 @@
   "docs/source/interface/scenes/turbines_vapeur_de_willans_varbanov_2004.rst": {
    "blocs": 0,
    "empreinte": "ef36c491ac4125df",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_turbines_vapeur_de_willans_varbanov_2004.svg"
    ],
@@ -4276,8 +4756,8 @@
   },
   "docs/source/interface/scenes/turboreacteur.rst": {
    "blocs": 0,
-   "empreinte": "929076d51227d3ab",
-   "mesure": "2026-12-12T10:23",
+   "empreinte": "1da0eba66e0f2e70",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_turboreacteur.svg"
    ],
@@ -4292,7 +4772,7 @@
   "docs/source/interface/scenes/tuyau_calorifuge_et_reseau_thermique.rst": {
    "blocs": 0,
    "empreinte": "640b981e9ba492df",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_tuyau_calorifuge_et_reseau_thermique.svg"
    ],
@@ -4307,7 +4787,7 @@
   "docs/source/interface/scenes/tuyere_de_turboreacteur_moran_2003_ex_9_6.rst": {
    "blocs": 0,
    "empreinte": "9ef3a1dfe80c3c83",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_tuyere_de_turboreacteur_moran_2003_ex_9_6.svg"
    ],
@@ -4322,7 +4802,7 @@
   "docs/source/interface/scenes/usine_reseau_industriel_maille.rst": {
    "blocs": 0,
    "empreinte": "7cea13cf2a78ec71",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_usine_reseau_industriel_maille.svg"
    ],
@@ -4337,7 +4817,7 @@
   "docs/source/interface/scenes/vanne_3_voies_kv_ashrae_hvac_2024_ch_46.rst": {
    "blocs": 0,
    "empreinte": "2aee38cb459fb40b",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_vanne_3_voies_kv_ashrae_hvac_2024_ch_46.svg"
    ],
@@ -4352,7 +4832,7 @@
   "docs/source/interface/scenes/vanne_d_isolement_fermee.rst": {
    "blocs": 0,
    "empreinte": "b6a8e70a5c8be1f2",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_vanne_d_isolement_fermee.svg"
    ],
@@ -4367,7 +4847,7 @@
   "docs/source/interface/scenes/vanne_grande_ouverte.rst": {
    "blocs": 0,
    "empreinte": "dc8a3decf6c3aa1e",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_vanne_grande_ouverte.svg"
    ],
@@ -4382,7 +4862,7 @@
   "docs/source/interface/scenes/vannes_2_voies_debit_variable.rst": {
    "blocs": 0,
    "empreinte": "10f7d2ea59c54233",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_vannes_2_voies_debit_variable.svg"
    ],
@@ -4397,7 +4877,7 @@
   "docs/source/interface/scenes/ventilateur_a_courbe_merigoux_1999_bm_4500.rst": {
    "blocs": 0,
    "empreinte": "3a433fafde00402f",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_ventilateur_a_courbe_merigoux_1999_bm_4500.svg"
    ],
@@ -4412,7 +4892,7 @@
   "docs/source/interface/scenes/ventilateur_puissance_sfp_merigoux_1999_bm_4500.rst": {
    "blocs": 0,
    "empreinte": "aed0ac2a69dce5dd",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_ventilateur_puissance_sfp_merigoux_1999_bm_4500.svg"
    ],
@@ -4427,7 +4907,7 @@
   "docs/source/interface/scenes/volume_de_batiment_cta_et_echangeur_ec.rst": {
    "blocs": 0,
    "empreinte": "3d29c94d974bd6f0",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_volume_de_batiment_cta_et_echangeur_ec.svg"
    ],
@@ -4442,7 +4922,7 @@
   "docs/source/nomenclature.rst": {
    "blocs": 0,
    "empreinte": "e81db40f31c6d807",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -4455,7 +4935,7 @@
   "docs/source/noyau_calcul.rst": {
    "blocs": 7,
    "empreinte": "14728eada0307a7f",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "images/noyau_calcul_lot_vanne_ta.svg"
    ],
@@ -4470,7 +4950,7 @@
   "docs/source/ports_connexions.rst": {
    "blocs": 10,
    "empreinte": "bced44ab34c08704",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "images/param_fluid_connect.svg",
     "images/param_ports_unites.svg",
@@ -4487,7 +4967,7 @@
   "docs/source/quickstart.rst": {
    "blocs": 5,
    "empreinte": "0b7f8ee877216590",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -4500,7 +4980,7 @@
   "docs/source/transfert_chaleur.rst": {
    "blocs": 4,
    "empreinte": "3457a67600887794",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "images/schema_plaques_boite.svg"
    ],
@@ -4515,7 +4995,7 @@
   "docs/source/usage.rst": {
    "blocs": 0,
    "empreinte": "58687f15a358e4cd",
-   "mesure": "2026-12-12T10:24",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -4528,7 +5008,7 @@
   "docs/source/usage/section-1-achat-facturation.rst": {
    "blocs": 0,
    "empreinte": "ce03f86d16a3572d",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_aiguillage_section-1-achat-facturation.svg"
    ],
@@ -4543,7 +5023,7 @@
   "docs/source/usage/section-2-donnees-production.rst": {
    "blocs": 0,
    "empreinte": "0599df78e714043e",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_aiguillage_section-2-donnees-production.svg"
    ],
@@ -4558,7 +5038,7 @@
   "docs/source/usage/section-3-transformation.rst": {
    "blocs": 0,
    "empreinte": "6d3a116f3c7fc715",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_aiguillage_section-3-transformation.svg"
    ],
@@ -4573,7 +5053,7 @@
   "docs/source/usage/section-4-distribution.rst": {
    "blocs": 0,
    "empreinte": "39aeb27134f2de30",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -4586,7 +5066,7 @@
   "docs/source/usage/section-5-usages-finaux.rst": {
    "blocs": 0,
    "empreinte": "578e649cf20af122",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_aiguillage_section-5-usages-finaux.svg"
    ],
@@ -4601,7 +5081,7 @@
   "docs/source/usage/section-6-autres.rst": {
    "blocs": 2,
    "empreinte": "39bd1140cb10fbc8",
-   "mesure": "2026-12-12T10:23",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -4614,7 +5094,7 @@
   "docs/source/usage/section-6-financement-subvention.rst": {
    "blocs": 0,
    "empreinte": "4ca0b06588da0d7b",
-   "mesure": "2026-12-12T10:24",
+   "mesure": "2026-12-17T08:28",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",

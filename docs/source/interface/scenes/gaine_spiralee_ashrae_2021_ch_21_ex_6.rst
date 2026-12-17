@@ -70,7 +70,7 @@ Validation : ch. 21, Example 6 p. 21.6, Table 2
 
 **Écart connu du modèle, déclaré.** Résistance 1,2 % sous la valeur publiée : le livre arrondit la vitesse à 9,6 m/s et n'énonce pas la viscosité (test/Reference/test_ashrae2021_duct_examples.py).
 
-**Conclusion.** Relevé du 2026-12-10 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-17 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

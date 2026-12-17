@@ -42,7 +42,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Puissance (kW) = 1395639.997 ; T sortie canal 1 (C) = 361.42 ; T sortie canal 2 (C) = 124.61
    * - Reacteur 650C
      - Heater_Cooler
-     - Qth(kW) = 1070514.050 ; Temp. sortie (°C) = 650.00
+     - Qth(kW) = 1070514.050 ; Temp. sortie (°C) = 650.00 ; Débit (kg/h) = 10800000.000
    * - Turbine 77 bar
      - Turbine
      - Q_turb(kW) = 425145.695 ; Temp. isentrop. (°C) = 514.69
@@ -51,7 +51,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Résidu relatif (-) = 0.00e+00 ; Itérations = 2 ; Statut = convergé
    * - Refroidisseur -> 32.5C
      - Heater_Cooler
-     - Qth(kW) = -709645.197 ; Temp. sortie (°C) = 32.50
+     - Qth(kW) = -709645.197 ; Temp. sortie (°C) = 32.50 ; Débit (kg/h) = 10800000.000
    * - Retour etat initial
      - Sortie
      - Température (°C) = 32.5 °C ; Pression (bar) = 77.000 bar ; Débit (kg/h) = 10800000.000 kg/h

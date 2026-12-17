@@ -33,7 +33,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Valeurs affichées
    * - Évaporateur (Kv 60)
      - Vanne générique (Kv)
-     - Perte de charge (Pa) = 6017.11 ; Pression sortie (bar) = 2.4398
+     - Perte de charge (Pa) = 6017.11 ; Pression sortie (bar) = 2.4398 ; Débit (m³/h) = 14.406
    * - Pompe eau glacée
      - Pompe
      - P refoulement (bar) = 5.5037 ; Puissance à l'arbre (kW) = 1.850 ; Puissance électrique absorbée (kW) = - (rendement moteur ou variateur non renseigné)
@@ -45,7 +45,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Vitesse (m/s) = 2.2213 ; Reynolds (-) = 27977 ; Perte de charge (Pa) = 51701.10
    * - V2V batterie 1 (80 %)
      - Vanne générique (Kv)
-     - Perte de charge (Pa) = 166956.41 ; Pression sortie (bar) = 3.2838
+     - Perte de charge (Pa) = 166956.41 ; Pression sortie (bar) = 3.2838 ; Débit (m³/h) = 10.049
    * - Équilibrage batterie 1
      - Vanne TA
      - Perte de charge (Pa) = 64329.60 ; Pression sortie (bar) = 2.6405 ; Kv (-) = 12.800
@@ -54,7 +54,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Vitesse (m/s) = 0.9632 ; Reynolds (-) = 12131 ; Perte de charge (Pa) = 19042.34
    * - V2V batterie 2 (50 %)
      - Vanne générique (Kv)
-     - Perte de charge (Pa) = 256338.08 ; Pression sortie (bar) = 2.7484
+     - Perte de charge (Pa) = 256338.08 ; Pression sortie (bar) = 2.7484 ; Débit (m³/h) = 4.357
    * - Équilibrage batterie 2
      - Vanne TA
      - Perte de charge (Pa) = 12094.91 ; Pression sortie (bar) = 2.6274 ; Kv (-) = 12.800

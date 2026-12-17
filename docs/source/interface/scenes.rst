@@ -5,18 +5,18 @@ Scènes d'exemple
 
 .. Page GÉNÉRÉE par tools/scenes_exemple.py — ne pas éditer à la main.
 
-La bibliothèque livre **118 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
+La bibliothèque livre **150 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
 des cycles, des machines frigorifiques, des réseaux hydrauliques et des chaînes
 de composants. Elles sont installées avec ``pip install energysystemmodels`` et
 se trouvent dans le menu **File > Exemples**, rangées en quatre dossiers. Chaque
 scène a **sa page** ci-dessous.
 
-**59 scènes sur 118 rejouent un exemple publié** (article, ouvrage ou norme) : leur
+**90 scènes sur 150 rejouent un exemple publié** (article, ouvrage ou norme) : leur
 page compare les valeurs publiées à celles que la scène affiche, avec l'écart.
 Les autres sont des scènes de démonstration, **sans validation par un cas
 publié** ; leur page le dit.
 
-Chaque page a été produite le 2026-12-10 en ouvrant la scène **comme le fait
+Chaque page a été produite le 2026-12-17 en ouvrant la scène **comme le fait
 l'IHM**, puis en cliquant sur **Simuler** : l'export de la scène, les nœuds
 qu'elle emploie et les valeurs que ses nœuds affichent sont relevés, pas
 recopiés. Quand une scène ne calcule pas ce qu'elle annonce, sa page le dit.
@@ -133,7 +133,7 @@ Cycles thermodynamiques
 Froid et cryogénie
 ------------------
 
-26 scènes, dont **12** validées par un exemple publié.
+27 scènes, dont **12** validées par un exemple publié.
 
 .. list-table::
    :header-rows: 1
@@ -191,6 +191,8 @@ Froid et cryogénie
      - aucune (scène de démonstration)
    * - :doc:`scenes/mise_en_froid_d_une_saumure_ashrae_refrigeration_2018_ch_13`
      - ch. 13, Example 1 Pulldown Time, p. 13.4 — 1/1 grandeurs retrouvées
+   * - :doc:`scenes/module_frigorifique_r290_de_vehicule_electrique`
+     - aucune (scène de démonstration)
    * - :doc:`scenes/separateur_r134a_gicquel_2021_fig_11_5`
      - ch. 11, Fig. 11.5 p. 291 — 2/2 grandeurs retrouvées
 
@@ -222,6 +224,7 @@ Froid et cryogénie
    scenes/machine_frigorifique_bi_etagee
    scenes/machine_frigorifique
    scenes/mise_en_froid_d_une_saumure_ashrae_refrigeration_2018_ch_13
+   scenes/module_frigorifique_r290_de_vehicule_electrique
    scenes/separateur_r134a_gicquel_2021_fig_11_5
 
 Hydraulique
@@ -300,7 +303,7 @@ Hydraulique
 Composants et utilités
 ----------------------
 
-55 scènes, dont **38** validées par un exemple publié.
+86 scènes, dont **69** validées par un exemple publié.
 
 .. list-table::
    :header-rows: 1
@@ -308,6 +311,8 @@ Composants et utilités
 
    * - Scène
      - Validation
+   * - :doc:`scenes/absorbeur_a_l_huile_methode_de_kremser_aspen_hysys_haydary_2019_ex_6_8`
+     - Example 6.8 p. 145-148, Tables 6.7 et 6.8 — 4/4 grandeurs retrouvées
    * - :doc:`scenes/aerorefrigerant_feidt_2010_be_8940`
      - § 3.3.10, tableaux 7 et 8, p. BE 8 940-16/-17 — 7/7 grandeurs retrouvées
    * - :doc:`scenes/air_comprime_compresseur_a_vitesse_variable_ballon_et_purge`
@@ -346,26 +351,66 @@ Composants et utilités
      - aucune (scène de démonstration)
    * - :doc:`scenes/chambre_de_combustion_colannino_2006_ex_2_3`
      - ch. 2, Example 2.3 p. 136 — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/chaudiere_biomasse_haydary_2019_ex_14_2`
+     - Example 14.2, Table 14.5 p. 330-331 (Table 14.3 p. 322) — 3/3 grandeurs retrouvées
    * - :doc:`scenes/chaudiere`
      - aucune (scène de démonstration)
+   * - :doc:`scenes/colonne_ipa_eau_dmso_recuperation_du_solvant_aspen_radfrac_nrtl_luyben_2010`
+     - ch. 10, Tables 10.1-10.2 p. 302, Fig. 10.14 p. 312 — 7/7 grandeurs retrouvées
+   * - :doc:`scenes/combustion_d_un_effluent_haydary_2019_ex_11_3`
+     - ch. 11, Example 11.3 p. 250, Table 11.6 — 1/1 grandeurs retrouvées
    * - :doc:`scenes/compensation_de_l_energie_reactive_hofmann_2012`
      - éq. (8.4) p. 77 ; § 10.3 p. 118-119 ; ch. 8 Example 1 p. 83 — 6/6 grandeurs retrouvées
    * - :doc:`scenes/compresseur_a_piston_ouvert_winandy_2002_r12`
      - Table 1 p. 187 (essais mesurés B2 et A6) — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/compresseur_de_gaz_naturel_peng_robinson_aspen_hysys_haydary_2019_ex_4_2`
+     - ch. 4, Example 4.2 p. 89-92, Table 4.2, Fig. 4.10 — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/compresseur_de_recyclage_n_octane_peng_robinson_aspen_hysys_foo_2023_ch_13`
+     - ch. 13, Table 13.4 p. 290, Table 13.2 p. 281 — 2/2 grandeurs retrouvées
    * - :doc:`scenes/compresseur`
      - aucune (scène de démonstration)
+   * - :doc:`scenes/conduite_d_eau_1_5_in_sch_40_turton_2018_ex_19_4`
+     - ch. 19, Example 19.4, p. 712-714 — 2/2 grandeurs retrouvées
    * - :doc:`scenes/conduite_vapeur_surchauffee_crane_2009_ex_7_10`
      - ch. 7, Example 7-10 p. 7-6 ; table A-18 p. A-18 — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/cristalliseur_cuso4_pentahydrate_aspen_plus_haydary_2019_ex_7_2`
+     - ch. 7, Example 7.2 p. 160-162, Tables 7.3-7.4 — 1/1 grandeurs retrouvées
+   * - :doc:`scenes/cristalliseur_evaporatif_mgso4_monohydrate_seader_2011_ex_4_17`
+     - ch. 4 §4.10.1, exemple 4.17 p. 166 — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/decanteur_acetate_d_ethyle_aspen_plus_haydary_2019_ch_8`
+     - ch. 8 Table 8.7 p. 192 ; NRTL Fig. 2.27 p. 34 ; MW Table 8.1 p. 183 — 4/4 grandeurs retrouvées
+   * - :doc:`scenes/decanteur_acetone_eau_mibk_aspen_plus_al_malah_2017_ch_4`
+     - ch. 4, Fig. 4.2 p. 100 ; NRTL Fig. 3.2 p. 73 — 4/4 grandeurs retrouvées
+   * - :doc:`scenes/decanteur_acetone_eau_mibk_1er_etage_aspen_plus_al_malah_2017_ch_3`
+     - ch. 3 p. 90 ; résultats Fig. 4.2 p. 100 ; NRTL Fig. 3.2 p. 73 — 3/3 grandeurs retrouvées
    * - :doc:`scenes/depart_chauffage_pi_adaptatif`
      - aucune (scène de démonstration)
    * - :doc:`scenes/detendeur_spiro_lemort_2009_fig_11`
      - Fig. 11 p. 3101, Table 3 p. 3100 — 5/5 grandeurs retrouvées
+   * - :doc:`scenes/diametre_economique_de_conduite_aspen_plus_al_malah_2017_ch_9`
+     - ch. 9, éq. 9.1-9.5 p. 251-252, Fig. 9.15-9.16 p. 260 — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/distillation_debutaniseur_methode_courte_unisim_foo_2023_ch_6`
+     - ch. 6, Table 6.1 p. 128, Fig. 6.6 p. 133, Table 6.2 p. 135 — 4/4 grandeurs retrouvées
    * - :doc:`scenes/distillation_methode_courte_gilliland_1940_cas_v`
      - Tableau I, cas V — 1/1 grandeurs retrouvées
+   * - :doc:`scenes/distillation_methode_courte_c3_c6_haydary_2019_ex_6_3`
+     - ch. 6, éq. 6.13 et Example 6.3 p. 129-131, Fig. 6.8 — 6/6 grandeurs retrouvées
    * - :doc:`scenes/distributeur_servovalve_guillon_1991_ti_b_6071`
      - § 3.4 p. 20 (exemple de choix de servovalve) — 3/3 grandeurs retrouvées
+   * - :doc:`scenes/filtre_de_cristaux_cuso4_split_fractions_aspen_plus_haydary_2019_ex_7_3`
+     - ch. 7, Example 7.3 p. 162-163, Table 7.5 — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/flash_c3_c6_a_v_f_impose_peng_robinson_aspen_hysys_haydary_2019_ex_6_1`
+     - Example 6.1 p. 126-127, Table 6.1 — 9/9 grandeurs retrouvées
+   * - :doc:`scenes/flash_du_reacteur_n_octane_peng_robinson_aspen_hysys_foo_2023_ch_13`
+     - ch. 13, Table 13.4 p. 290 (courants 2 et 3) — 7/7 grandeurs retrouvées
+   * - :doc:`scenes/four_a_methane_haydary_2019_ex_11_1`
+     - ch. 11, Example 11.1 p. 241-242, Table 11.2 — 1/1 grandeurs retrouvées
+   * - :doc:`scenes/froid_r_152a_a_5_degc_turton_2018_ex_8_5`
+     - ch. 8, Example 8.5, p. 227-228, Table E8.5 — 3/3 grandeurs retrouvées
    * - :doc:`scenes/gaine_spiralee_ashrae_2021_ch_21_ex_6`
      - ch. 21, Example 6 p. 21.6, Table 2 — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/gazeification_rdf_oxygene_vapeur_haydary_2019_ex_14_3`
+     - Example 14.3, Table 14.10 p. 338-339 — 4/4 grandeurs retrouvées
    * - :doc:`scenes/ligne_vapeur_calorifugee_cengel_2015_ex_3_8`
      - Example 3-8 p. 166-167 — 1/1 grandeurs retrouvées
    * - :doc:`scenes/lit_de_grains_ergun_towler_2022_ex_15_4`
@@ -376,16 +421,30 @@ Composants et utilités
      - Diagram 9.18 p. 647, tableau des zeta_quad — 1/1 grandeurs retrouvées
    * - :doc:`scenes/paroi_composite_en_reseau_thermique`
      - aucune (scène de démonstration)
+   * - :doc:`scenes/pompe_d_eau_1_a_6_bar_haydary_2019_ex_4_1_a`
+     - ch. 4, Example 4.1 a, p. 86, Fig. 4.4 — 1/1 grandeurs retrouvées
+   * - :doc:`scenes/pouvoir_calorifique_d_un_gaz_de_four_haydary_2019_ex_10_6`
+     - ch. 10, Example 10.6 p. 235 — 1/1 grandeurs retrouvées
    * - :doc:`scenes/pouvoir_calorifique_du_gaz_naturel_dewerdt_1984_ti_a_1755`
      - tableau 2 p. 3, exemple p. 6, tableau 1 p. 3 — 3/3 grandeurs retrouvées
    * - :doc:`scenes/prix_spot_france_prevu_appoint_electrique_d_une_chaufferie_gaz`
      - aucune (scène de démonstration)
    * - :doc:`scenes/purgeur_vapeur_defaillant_ouvert_taplin_2014_tab_14_1`
      - ch. 14, Tableau 14.1 p. 265 — 5/5 grandeurs retrouvées
+   * - :doc:`scenes/reacteur_agite_ethylbenzene_al_malah_2017_ch_15`
+     - ch. 15, Fig. 15.11 p. 416 et Fig. 15.19 p. 420 — 3/3 grandeurs retrouvées
    * - :doc:`scenes/reacteur_de_gibbs_white_johnson_dantzig_1958`
      - exemple p. 753-755, Table III — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/reacteur_piston_lhhw_synthese_du_methanol_aspen_plus_al_malah_2017_ch_7`
+     - ch. 7 p. 197-214, Fig. 7.3-7.5 et 7.16-7.17 — 5/5 grandeurs retrouvées
+   * - :doc:`scenes/reacteur_piston_craquage_de_l_acetone_aspen_plus_al_malah_2017_ch_6`
+     - ch. 6 p. 155-167, Fig. 6.16 (Fogler ex. 8.5) — 2/2 grandeurs retrouvées
    * - :doc:`scenes/rechauffeur_a_paroi_chaude_vdi_g2_table_2`
      - G2 § 7, Table 2 p. 706 — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/reformage_du_methane_a_l_equilibre_haydary_2019_ex_5_2`
+     - ch. 5, Example 5.2 p. 108-109, Fig. 5.15 p. 111 — 5/5 grandeurs retrouvées
+   * - :doc:`scenes/refroidisseur_benzene_toluene_peng_robinson_aspen_hysys_haydary_2019_ex_3_2`
+     - ch. 3, Example 3.2 p. 67-69, Fig. 3.8 — 2/2 grandeurs retrouvées
    * - :doc:`scenes/refroidisseur_evaporatif_indirect_ashrae_2008_ch_40_fig_5`
      - ch. 40, Fig. 5 p. 40.3-40.4 — 2/2 grandeurs retrouvées
    * - :doc:`scenes/registre_iris_pithoud_2019_iris_080`
@@ -404,8 +463,14 @@ Composants et utilités
      - aucune (scène de démonstration)
    * - :doc:`scenes/sonde_geothermique_chiasson_2016_ex_5_1`
      - Ex. 5.1 p. 150-151 — 1/1 grandeurs retrouvées
+   * - :doc:`scenes/station_de_detente_et_desurchauffe_turton_2018_ex_8_6`
+     - ch. 8, Example 8.6, p. 230, Fig. E8.6 — 1/1 grandeurs retrouvées
    * - :doc:`scenes/tour_de_refroidissement_ashrae_2008_ch_39_ex_1`
      - ch. 39, p. 39.16, Example 1, Table 2 — 3/3 grandeurs retrouvées
+   * - :doc:`scenes/transfert_d_eau_entre_deux_bacs_aspen_plus_al_malah_2017_ch_8`
+     - ch. 8, Fig. 8.13-8.17 p. 237-240 — 9/9 grandeurs retrouvées
+   * - :doc:`scenes/turbine_vapeur_hp_vers_mp_et_lp_turton_2018_ex_8_6`
+     - ch. 8, Example 8.6, p. 231-233 — 5/5 grandeurs retrouvées
    * - :doc:`scenes/turbines_vapeur_de_willans_varbanov_2004`
      - étude de cas, Table 9 p. 574, Fig. 24 et 25 — 4/4 grandeurs retrouvées
    * - :doc:`scenes/tuyau_calorifuge_et_reseau_thermique`
@@ -422,6 +487,7 @@ Composants et utilités
 .. toctree::
    :hidden:
 
+   scenes/absorbeur_a_l_huile_methode_de_kremser_aspen_hysys_haydary_2019_ex_6_8
    scenes/aerorefrigerant_feidt_2010_be_8940
    scenes/air_comprime_compresseur_a_vitesse_variable_ballon_et_purge
    scenes/air_comprime_compresseur_tout_ou_rien_ballon_dimensionne_et_purge
@@ -441,26 +507,53 @@ Composants et utilités
    scenes/capteur_solaire_plan_kalogirou_2014_ex_4_2
    scenes/chaine_de_valeur_energetique
    scenes/chambre_de_combustion_colannino_2006_ex_2_3
+   scenes/chaudiere_biomasse_haydary_2019_ex_14_2
    scenes/chaudiere
+   scenes/colonne_ipa_eau_dmso_recuperation_du_solvant_aspen_radfrac_nrtl_luyben_2010
+   scenes/combustion_d_un_effluent_haydary_2019_ex_11_3
    scenes/compensation_de_l_energie_reactive_hofmann_2012
    scenes/compresseur_a_piston_ouvert_winandy_2002_r12
+   scenes/compresseur_de_gaz_naturel_peng_robinson_aspen_hysys_haydary_2019_ex_4_2
+   scenes/compresseur_de_recyclage_n_octane_peng_robinson_aspen_hysys_foo_2023_ch_13
    scenes/compresseur
+   scenes/conduite_d_eau_1_5_in_sch_40_turton_2018_ex_19_4
    scenes/conduite_vapeur_surchauffee_crane_2009_ex_7_10
+   scenes/cristalliseur_cuso4_pentahydrate_aspen_plus_haydary_2019_ex_7_2
+   scenes/cristalliseur_evaporatif_mgso4_monohydrate_seader_2011_ex_4_17
+   scenes/decanteur_acetate_d_ethyle_aspen_plus_haydary_2019_ch_8
+   scenes/decanteur_acetone_eau_mibk_aspen_plus_al_malah_2017_ch_4
+   scenes/decanteur_acetone_eau_mibk_1er_etage_aspen_plus_al_malah_2017_ch_3
    scenes/depart_chauffage_pi_adaptatif
    scenes/detendeur_spiro_lemort_2009_fig_11
+   scenes/diametre_economique_de_conduite_aspen_plus_al_malah_2017_ch_9
+   scenes/distillation_debutaniseur_methode_courte_unisim_foo_2023_ch_6
    scenes/distillation_methode_courte_gilliland_1940_cas_v
+   scenes/distillation_methode_courte_c3_c6_haydary_2019_ex_6_3
    scenes/distributeur_servovalve_guillon_1991_ti_b_6071
+   scenes/filtre_de_cristaux_cuso4_split_fractions_aspen_plus_haydary_2019_ex_7_3
+   scenes/flash_c3_c6_a_v_f_impose_peng_robinson_aspen_hysys_haydary_2019_ex_6_1
+   scenes/flash_du_reacteur_n_octane_peng_robinson_aspen_hysys_foo_2023_ch_13
+   scenes/four_a_methane_haydary_2019_ex_11_1
+   scenes/froid_r_152a_a_5_degc_turton_2018_ex_8_5
    scenes/gaine_spiralee_ashrae_2021_ch_21_ex_6
+   scenes/gazeification_rdf_oxygene_vapeur_haydary_2019_ex_14_3
    scenes/ligne_vapeur_calorifugee_cengel_2015_ex_3_8
    scenes/lit_de_grains_ergun_towler_2022_ex_15_4
    scenes/orifice_mince_crane_ex_7_12
    scenes/papillon_rectangulaire_idelchik_diagramme_9_18
    scenes/paroi_composite_en_reseau_thermique
+   scenes/pompe_d_eau_1_a_6_bar_haydary_2019_ex_4_1_a
+   scenes/pouvoir_calorifique_d_un_gaz_de_four_haydary_2019_ex_10_6
    scenes/pouvoir_calorifique_du_gaz_naturel_dewerdt_1984_ti_a_1755
    scenes/prix_spot_france_prevu_appoint_electrique_d_une_chaufferie_gaz
    scenes/purgeur_vapeur_defaillant_ouvert_taplin_2014_tab_14_1
+   scenes/reacteur_agite_ethylbenzene_al_malah_2017_ch_15
    scenes/reacteur_de_gibbs_white_johnson_dantzig_1958
+   scenes/reacteur_piston_lhhw_synthese_du_methanol_aspen_plus_al_malah_2017_ch_7
+   scenes/reacteur_piston_craquage_de_l_acetone_aspen_plus_al_malah_2017_ch_6
    scenes/rechauffeur_a_paroi_chaude_vdi_g2_table_2
+   scenes/reformage_du_methane_a_l_equilibre_haydary_2019_ex_5_2
+   scenes/refroidisseur_benzene_toluene_peng_robinson_aspen_hysys_haydary_2019_ex_3_2
    scenes/refroidisseur_evaporatif_indirect_ashrae_2008_ch_40_fig_5
    scenes/registre_iris_pithoud_2019_iris_080
    scenes/reseau_vapeur_ligne_calorifugee_et_antenne_nue
@@ -470,7 +563,10 @@ Composants et utilités
    scenes/series_chronologiques_ballon_pilote_par_fichier
    scenes/series_chronologiques_chaudiere_gaz_pilotee_par_une_serie
    scenes/sonde_geothermique_chiasson_2016_ex_5_1
+   scenes/station_de_detente_et_desurchauffe_turton_2018_ex_8_6
    scenes/tour_de_refroidissement_ashrae_2008_ch_39_ex_1
+   scenes/transfert_d_eau_entre_deux_bacs_aspen_plus_al_malah_2017_ch_8
+   scenes/turbine_vapeur_hp_vers_mp_et_lp_turton_2018_ex_8_6
    scenes/turbines_vapeur_de_willans_varbanov_2004
    scenes/tuyau_calorifuge_et_reseau_thermique
    scenes/vanne_3_voies_kv_ashrae_hvac_2024_ch_46

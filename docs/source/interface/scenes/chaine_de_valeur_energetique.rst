@@ -51,7 +51,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - 70.1 kW ; Source = Tuyau droit.heat_loss_W / / 1000
    * - Heater_Cooler
      - Heater_Cooler
-     - Qth(kW) = -830.369 ; Temp. sortie (°C) = 60.00
+     - Qth(kW) = -830.369 ; Temp. sortie (°C) = 60.00 ; Débit (kg/h) = 30926.992
    * - Sortie
      - Sortie
      - Température (°C) = 60.0 °C ; Pression (bar) = 4.557 bar ; Débit (kg/h) = 30926.992 kg/h

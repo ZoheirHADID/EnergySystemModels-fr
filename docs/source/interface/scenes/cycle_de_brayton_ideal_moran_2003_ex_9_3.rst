@@ -39,7 +39,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Q_comp(kW) = 1626.835 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 301.30
    * - Chambre
      - Heater_Cooler
-     - Qth(kW) = 5435.845 ; Temp. sortie (°C) = 1126.85
+     - Qth(kW) = 5435.845 ; Temp. sortie (°C) = 1126.85 ; Débit (kg/h) = 20905.200
    * - Turbine
      - Turbine
      - Q_turb(kW) = 4109.147 ; Temp. isentrop. (°C) = 514.56
@@ -81,7 +81,7 @@ Validation : ch. 9, Example 9.3 p. 238-240
 
 **Écart connu du modèle, déclaré.** Table A-22 du livre (air, cp variable) contre CoolProp.
 
-**Conclusion.** Relevé du 2026-12-10 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-17 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------
