@@ -115,6 +115,18 @@ passe de 80 à 126 bar avec un compresseur à rendement constant, et de 78 à
 120 bar, la fonction ajoute un avertissement : le point sort du domaine simulé
 par les auteurs (71 à 120 bar).
 
+.. figure:: ../images/002_transcritical_co2_popt.svg
+   :alt: Pression de refoulement optimale du CO2 transcritique selon la température en sortie du refroidisseur de gaz
+
+   La même variante en courbe : te = -5 °C, tc porté de 32 à 48 °C. La courbe
+   bleue est le compresseur à rendement constant (kc nul), la rouge celui dont
+   le rendement baisse avec la pression (kc = 0,2 K/C). Le trait vertical
+   marque le point critique à 31 °C — en dessous, ce n'est plus un cycle
+   transcritique, le CO2 condense. Le trait horizontal marque la borne haute
+   du domaine publié (120 bar) : au-delà, la fonction ajoute un avertissement.
+   À droite, l'écart entre les deux courbes s'élargit — plus le refroidisseur
+   de gaz est chaud, plus le rendement du compresseur compte.
+
 Pièges
 ------
 

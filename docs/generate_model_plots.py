@@ -3662,6 +3662,44 @@ def generate_pinch_balance_plot() -> None:
     plt.close(fig)
 
 
+def generate_transcritical_co2_plot() -> None:
+    """Pression de refoulement optimale du CO2 transcritique selon tc.
+
+    Rejoue la variante de ``002-thermodynamic_cycles/refrigerant_transcritique.rst`` :
+    te = -5 °C, tc de 32 à 48 °C, kc nul (rendement isentropique indépendant de la
+    pression) ou kc = 0,2. Les valeurs de la page (80,16 / 125,87 bar et 78,33 /
+    109,59 bar) sont vérifiées par ``assert``.
+    """
+    from ThermodynamicCycles.Refrigeration.TranscriticalCO2 import pression_optimale
+
+    tcs = list(range(32, 49))
+    p0 = [pression_optimale(-5.0, tc)["p_opt_bar"] for tc in tcs]
+    p2 = [pression_optimale(-5.0, tc, 0.2)["p_opt_bar"] for tc in tcs]
+
+    # Deux valeurs publiées de la page (table de la variante exécutée).
+    assert abs(p0[0] - 80.16) < 0.05 and abs(p0[-1] - 125.87) < 0.05
+    assert abs(p2[0] - 78.33) < 0.05 and abs(p2[-1] - 109.59) < 0.05
+
+    fig, ax = plt.subplots(figsize=(7.2, 4.2))
+    ax.plot(tcs, p0, "o-", color="#2b6cb0", lw=1.8, ms=4, label="kc nul (rendement constant)")
+    ax.plot(tcs, p2, "s--", color="#c53030", lw=1.6, ms=4, label="kc = 0,2 K/C (rendement en baisse)")
+    ax.axhline(120, color="#718096", lw=1, ls=":")
+    ax.text(32.2, 121.5, "au-delà de 120 bar : avertissement (domaine Liao 2000 : 71-120 bar)",
+            fontsize=7.5, color="#4a5568")
+    ax.axvline(31.0, color="#a0aec0", lw=1, ls=":")
+    ax.text(31.4, 80, "point critique\n31 °C", fontsize=7.5, color="#4a5568")
+    ax.set_xlabel("température de sortie du refroidisseur de gaz, tc (°C)")
+    ax.set_ylabel("pression de refoulement optimale (bar)")
+    ax.set_title("CO2 transcritique, te = -5 °C — pression optimale selon tc")
+    ax.legend(fontsize=8, frameon=False, loc="upper left")
+    ax.grid(alpha=0.3, lw=0.5)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "002_transcritical_co2_popt.svg", format="svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -3726,6 +3764,7 @@ def main() -> None:
     generate_registre_sources_plot()
     generate_double_tube_plot()
     generate_pinch_balance_plot()
+    generate_transcritical_co2_plot()
     print("generated real model plots")
 
 

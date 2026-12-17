@@ -4044,3 +4044,10 @@ expliqués dans la page.
 - **Fait.** Figure `002_pinch_balance_pincement.svg` (`generate_pinch_balance_plot`) : gaz chauds d'une installation à l'ammoniac (110 °C, condensation 35 °C, 0,1 kg/s) contre eau 15 °C / 0,8 kg/s, U = 800 W/m².K, pincement de 0,5 à 20 K. Double axe : puissance récupérée (gauche) et surface (droite) ; puissance décroissante vérifiée par `assert` ; bascule de la position du pincement `internal` → `hot_outlet` entre 18 et 20 K, mesurée puis vérifiée par `assert` sur les extrémités. Légende : 20 → 1 K multiplie la puissance par 4 (20,9 → 84,7 kW), la surface passe de 0,6 à 14,5 m².
 - **Banc.** `--page docs/source/002-thermodynamic_cycles/echangeur_pincement.rst` : cran 5, 4 blocs, 0 recul (307/307, 154 cran 5). **Cliquet.** 3861 citations, **0 nom faux**. **Build.** `sphinx -W --keep-going -q` rc 0.
 - **Suivant.** `002-thermodynamic_cycles/refrigerant_transcritique` (cran 5 sans figure).
+
+## 2026-12-17 (265) — Figure : pression optimale du CO2 transcritique selon tc
+
+- **Unité.** `002-thermodynamic_cycles/refrigerant_transcritique` (cran 5, aucune figure).
+- **Fait.** Figure `002_transcritical_co2_popt.svg` (`generate_transcritical_co2_plot`) : variante de la page (te = -5 °C, tc 32 → 48 °C) tracée en courbe, kc nul (rendement constant) contre kc = 0,2 K/C ; traits au point critique (31 °C) et à 120 bar (borne haute du domaine Liao 2000). `assert` sur les quatre valeurs publiées : 80,16 / 125,87 bar (kc nul) et 78,33 / 109,59 bar (kc 0,2).
+- **Banc.** `--page …/refrigerant_transcritique.rst` : cran 5, 3 blocs, 0 recul. **Cliquet.** 0 nom faux. **Build.** rc 0.
+- **Suivant.** `002-thermodynamic_cycles/refrigeration` (cran 5, 6 blocs, sans figure).

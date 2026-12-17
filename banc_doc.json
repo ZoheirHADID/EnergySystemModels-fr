@@ -718,8 +718,10 @@
   "docs/source/002-thermodynamic_cycles/refrigerant_transcritique.rst": {
    "blocs": 3,
    "empreinte": "7e01a93554c15d42",
-   "mesure": "2026-12-12T10:01",
-   "figures": [],
+   "mesure": "2026-12-17T08:13",
+   "figures": [
+    "../images/002_transcritical_co2_popt.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
