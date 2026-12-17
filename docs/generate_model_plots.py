@@ -3700,6 +3700,72 @@ def generate_transcritical_co2_plot() -> None:
     plt.close(fig)
 
 
+def generate_refrigeration_bangbang_plot() -> None:
+    """Chambre froide régulée en tout-ou-rien : T(t) et commande ON/OFF.
+
+    Rejoue la simulation de couplage de ``002-thermodynamic_cycles/refrigeration.rst`` :
+    tank 60 L, apports 2 000 W, groupe 3 000 W, seuils -39 / -40 °C, pas 30 s,
+    départ -25 °C sur 6 h. La température finale (--39,95 °C) est vérifiée par
+    ``assert``.
+    """
+    from ThermodynamicCycles.Refrigeration.ColdStorageTank import Object as Tank
+    from ThermodynamicCycles.Refrigeration.RefrigerationBangBang import Object as Refr
+
+    tank = Tank()
+    tank.V = 60e-3
+    tank.rho = 1060.0
+    tank.Cp = 3060.0
+    tank.Q_air = 2000.0
+    tank.t = 30.0
+    tank.T = 273.15 - 25.0
+
+    refr = Refr()
+    refr.T_opening = 273.15 - 39.0
+    refr.T_closing = 273.15 - 40.0
+    refr.P_f_opening = 3000.0
+    refr.is_on = True
+
+    heures, t, temps, temperatures, commandes = [], 0.0, [], [], []
+    t_end = 6 * 3600.0
+    while t <= t_end:
+        refr.T_measured = tank.T
+        refr.calculate()
+        tank.Q_f_in = refr.P_f_out
+        tank.calculate()
+        heures.append(t / 3600.0)
+        temperatures.append(tank.T - 273.15)
+        commandes.append(1 if refr.is_on else 0)
+        t += tank.t
+
+    # Valeur publiée de la page : T finale = -39,95 °C.
+    assert abs(temperatures[-1] - (-39.95)) < 0.05, temperatures[-1]
+
+    fig, (ax, ax2) = plt.subplots(2, 1, figsize=(7.2, 4.8), sharex=True,
+                                  gridspec_kw={"height_ratios": [3, 1]})
+    ax.plot(heures, temperatures, color="#2b6cb0", lw=1.2)
+    ax.axhline(-39.0, color="#c53030", lw=0.9, ls="--", label="T_opening (-39 °C)")
+    ax.axhline(-40.0, color="#2f855a", lw=0.9, ls="--", label="T_closing (-40 °C)")
+    ax.set_ylabel("température (°C)")
+    ax.set_title("Chambre froide tout-ou-rien : 2 kW d'apports, groupe de 3 kW")
+    ax.legend(fontsize=8, frameon=False, loc="upper right")
+    ax.grid(alpha=0.3, lw=0.5)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+
+    ax2.step(heures, commandes, where="post", color="#2d3748", lw=1.0)
+    ax2.set_ylabel("groupe")
+    ax2.set_yticks([0, 1])
+    ax2.set_yticklabels(["arrêt", "marche"], fontsize=8)
+    ax2.set_xlabel("temps (heures)")
+    ax2.grid(alpha=0.3, lw=0.5)
+    ax2.spines["top"].set_visible(False)
+    ax2.spines["right"].set_visible(False)
+
+    fig.tight_layout()
+    fig.savefig(IMAGES / "002_refrigeration_bangbang.svg", format="svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -3765,6 +3831,7 @@ def main() -> None:
     generate_double_tube_plot()
     generate_pinch_balance_plot()
     generate_transcritical_co2_plot()
+    generate_refrigeration_bangbang_plot()
     print("generated real model plots")
 
 

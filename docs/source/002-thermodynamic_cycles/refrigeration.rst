@@ -289,6 +289,17 @@ Sortie réelle :
 
    T finale : -39.95 degC
 
+.. figure:: ../images/002_refrigeration_bangbang.svg
+   :alt: Température de la chambre froide et commande tout-ou-rien sur six heures
+
+   La simulation ci-dessus en courbe, sur six heures. En haut, la température
+   part de −25 °C, descend jusqu'à la consigne d'arrêt (−40 °C, trait vert) et
+   se met à osciller entre −40 et −39 °C (trait rouge, seuil de redémarrage).
+   En bas, la commande du groupe : la marche démarre à −39 °C et s'arrête à
+   −40 °C — l'hystérésis de 1 K qui fait l'oscillation. Avec 2 kW d'apports et
+   un groupe de 3 kW, le groupe tourne environ deux tiers du temps en régime
+   établi (taux de marche ``Q_air / P_f_opening``).
+
 Paramètres à personnaliser
 --------------------------
 

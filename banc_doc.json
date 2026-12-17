@@ -733,8 +733,10 @@
   "docs/source/002-thermodynamic_cycles/refrigeration.rst": {
    "blocs": 6,
    "empreinte": "2f47baf45f5e42f1",
-   "mesure": "2026-12-12T10:01",
-   "figures": [],
+   "mesure": "2026-12-17T08:14",
+   "figures": [
+    "../images/002_refrigeration_bangbang.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,

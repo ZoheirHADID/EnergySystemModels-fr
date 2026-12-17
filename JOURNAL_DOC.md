@@ -4051,3 +4051,10 @@ expliqués dans la page.
 - **Fait.** Figure `002_transcritical_co2_popt.svg` (`generate_transcritical_co2_plot`) : variante de la page (te = -5 °C, tc 32 → 48 °C) tracée en courbe, kc nul (rendement constant) contre kc = 0,2 K/C ; traits au point critique (31 °C) et à 120 bar (borne haute du domaine Liao 2000). `assert` sur les quatre valeurs publiées : 80,16 / 125,87 bar (kc nul) et 78,33 / 109,59 bar (kc 0,2).
 - **Banc.** `--page …/refrigerant_transcritique.rst` : cran 5, 3 blocs, 0 recul. **Cliquet.** 0 nom faux. **Build.** rc 0.
 - **Suivant.** `002-thermodynamic_cycles/refrigeration` (cran 5, 6 blocs, sans figure).
+
+## 2026-12-17 (266) — Figure : chambre froide tout-ou-rien, T(t) et commande sur 6 h
+
+- **Unité.** `002-thermodynamic_cycles/refrigeration` (cran 5, aucune figure).
+- **Fait.** Figure `002_refrigeration_bangbang.svg` (`generate_refrigeration_bangbang_plot`) : simulation de couplage de la page rejouée (tank 60 L, 2 000 W d'apports, groupe 3 000 W, seuils −39 / −40 °C, pas 30 s, départ −25 °C sur 6 h). Deux panneaux : T(t) avec les deux seuils en pointillé, et l'état du groupe (arrêt/marche). `assert` sur la température finale −39,95 °C (valeur publiée).
+- **Banc.** `--page …/refrigeration.rst` : cran 5, 6 blocs, 0 recul. **Cliquet.** 0 nom faux. **Build.** rc 0.
+- **Suivant.** `003-ahu_modules/air_humide` (cran 5 sans figure, 5 blocs).
