@@ -2329,8 +2329,10 @@
   "docs/source/011-cee/reseaux_transport.rst": {
    "blocs": 6,
    "empreinte": "6643d0b2a7dab903",
-   "mesure": "2026-12-17T08:28",
-   "figures": [],
+   "mesure": "2026-12-17T08:41",
+   "figures": [
+    "../images/011_cee_reseaux_transport_fiches.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,

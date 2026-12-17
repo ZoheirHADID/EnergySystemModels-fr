@@ -134,6 +134,16 @@ Sortie réelle :
    TRA-SE-116 : 380.0 MWh cumac
    TRA-SE-117 : 278.2 MWh cumac
 
+.. figure:: ../images/011_cee_reseaux_transport_fiches.svg
+   :alt: MWh cumac des 47 fiches CEE des réseaux de chaleur et transports, colorées par famille
+
+   Les 47 montants ci-dessus en barres (échelle log), colorés par famille :
+   ``RES-CH`` (réseaux de chaleur, rouge), ``RES-EC`` (economiseurs, bleu),
+   ``TRA-EQ`` (équipements de transport, vert), ``TRA-SE`` (systèmes, orange).
+   Le plus gros montant (``TRA-EQ-101``, 18 600 MWh cumac) est plus de
+   14 000 fois le plus petit (``TRA-SE-111``, 1,3 MWh cumac). Les montants
+   dépendent des paramètres saisis par la page pour chaque fiche.
+
 .. list-table::
    :header-rows: 1
    :widths: 12 22 16 37 13

@@ -4115,3 +4115,10 @@ expliqués dans la page.
 - **Fait.** Figure `011_cee_agriculture_fiches.svg` (`generate_cee_agriculture_plot`) : rejoue les **25 appels `calcul_CEE`** de la page, barres sur échelle log, colorées par famille (AGRI-EQ, AGRI-SE, AGRI-TH, AGRI-UT). `assert` sur 4 valeurs publiées (415 / 1 450 / 5 300 / 20 MWh cumac). Légende : AGRI-EQ-109 (5 300) est 265 fois AGRI-EQ-106 (20).
 - **Banc.** `--page …/agriculture.rst` : cran 5, 6 blocs, 0 recul (339/339). **Cliquet.** 3 862 citations, **0 nom faux**. **Build.** rc 0.
 - **Suivant.** `011-cee/reseaux_transport` (cran 5 sans figure) — dernière page CEE de fiches.
+
+## 2026-12-17 (275) — Figure : les 47 fiches CEE réseaux & transports, colorées par famille
+
+- **Unité.** `011-cee/reseaux_transport` (cran 5, aucune figure).
+- **Fait.** Figure `011_cee_reseaux_transport_fiches.svg` (`generate_cee_reseaux_transport_plot`) : rejoue les **47 appels `calcul_CEE`** de la page, barres sur échelle log, colorées par famille (RES-CH, RES-EC, TRA-EQ, TRA-SE). `assert` sur 4 valeurs publiées (1 155 / 7 067 / 18 600 / 1,3 MWh cumac). Légende : TRA-EQ-101 (18 600) est plus de 14 000 fois TRA-SE-111 (1,3).
+- **Banc.** `--page …/reseaux_transport.rst` : cran 5, 6 blocs, 0 recul (339/339). **Cliquet.** 3 862 citations, **0 nom faux**. **Build.** rc 0.
+- **Suivant.** Les 5 pages sans figure restantes : `quickstart`, `006-pinch_analysis/limites` (annexe), `usage/section-6-autres` (renvois) — pages transverses, pas de modèle à tracer ; F6 et G4 inchangés.

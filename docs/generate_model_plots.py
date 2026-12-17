@@ -4306,6 +4306,101 @@ def generate_cee_agriculture_plot() -> None:
     plt.close(fig)
 
 
+def generate_cee_reseaux_transport_plot() -> None:
+    """MWh cumac par fiche CEE des reseaux de chaleur et transports (47 fiches).
+
+    Rejoue les 47 appels de ``011-cee/reseaux_transport.rst`` (engagement au
+    2026-09-28) et trace les montants en MWh cumac, colors par famille
+    (RES-CH, RES-EC, TRA-EQ, TRA-SE). Quatre valeurs publiees
+    (1 155 / 7 067 / 18 600 / 1,3 MWh cumac) sont verifiees par ``assert``.
+    """
+    from CEE.CEE import calcul_CEE
+
+    appels = [
+        ("RES-CH-103", dict(secteur_activite='bureaux', surface_chauffee=5000, zone='H1')),
+        ("RES-CH-104", dict(nb_appartements=40, departement=59)),
+        ("RES-CH-105", dict(dn=100, longueur=500, duree_utilisation_mois=12)),
+        ("RES-CH-106", dict(norme_isolation='classe_4', fluide='eau_chaude', dn=100, longueur=500, duree_utilisation_mois=12)),
+        ("RES-CH-108", dict(chaleur_nette_kwh_an=500000)),
+        ("RES-EC-104", dict(nb_luminaires_gradation=100, nb_luminaires_gradation_detection=50)),
+        ("TRA-EQ-101", dict(longueur_uti='UTIinf9', nb_voyage_an=200, nb_uti=10)),
+        ("TRA-EQ-103", dict(categorie_vehicule='M1', nb_vehicules=3)),
+        ("TRA-EQ-104", dict(volume_diesel_l=10000, fuel_economy_diesel_pct=1.5)),
+        ("TRA-EQ-106", dict(kilometrage_annuel_moyen=50000, nb_pneus_classe_a=4, nb_pneus_classe_b=0, nb_pneus_classe_c=0)),
+        ("TRA-EQ-107", dict(type_bateau='Bateau DEK (1 000 t)', bassin_navigation='Seine', nb_voyage_uti=100)),
+        ("TRA-EQ-108", dict(type_ligne='Calais_Folkstone', nb_voyage_ligne=200)),
+        ("TRA-EQ-109", dict(bassin_navigation='seine', tkm_releve=1000000)),
+        ("TRA-EQ-110", dict(type_automoteur='dek', bassin_navigation='seine', tkm_releve=1000000)),
+        ("TRA-EQ-111", dict(rg_pondere=2.5)),
+        ("TRA-EQ-113", dict(volume_lubrifiant_m3=10, y1_pct=-0.5, y2_pct=1)),
+        ("TRA-EQ-114", dict(origine='neuf', categorie_vehicule='M1', nb_vehicules=3)),
+        ("TRA-EQ-115", dict(nb_vehicules=3)),
+        ("TRA-EQ-117", dict(origine='neuf', categorie_vehicule='M1', nb_vehicules=3)),
+        ("TRA-EQ-118", dict(navires=[{'facade': 'manche', 'art': 'trainants', 'longueur': 20, 'volume_m3': 10}], gain_pct=1.5)),
+        ("TRA-EQ-119", dict(type_acquisition='auxiliaire', gain=0.03, volume_auxiliaire_m3=1, concentration=0.001)),
+        ("TRA-EQ-120", dict(type_unite='automoteur', bassin_navigation='seine', port_en_lourd_t=400, tkm_releve=1000000)),
+        ("TRA-EQ-121", dict(mode_acquisition='location', nb_cycles=100)),
+        ("TRA-EQ-122", dict(nb_engins=3)),
+        ("TRA-EQ-123", dict(categorie_vehicule='M1', nb_simulateurs=2)),
+        ("TRA-EQ-124", dict(type_port='maritime', consommation_kwh=1000000)),
+        ("TRA-EQ-125", dict(type_vehicule='fret', nb_heures_moteur=500)),
+        ("TRA-EQ-126", dict(motorisation_initiale='thermique', type_bateau='plaisance', heures_relevees=200, puissance_initiale_kw=150)),
+        ("TRA-EQ-127", dict(motorisation='electrique', type_bateau='plaisance', heures_relevees=200, puissance_kw=50)),
+        ("TRA-EQ-128", dict(categorie_vehicule='autocar_standard', nb_vehicules=3)),
+        ("TRA-EQ-129", dict(operation='neuf', type_vehicule='porteur', nb_vehicules=3, ptac_t=19)),
+        ("TRA-EQ-130", dict(acquereur='autre_personne_morale', categorie_vehicule='L7e-C', nb_vehicules=3)),
+        ("TRA-EQ-132", dict(type_navire='art_trainant', longueur=20, nb_jours_mer=200)),
+        ("TRA-EQ-133", dict(nb_vehicules=3)),
+        ("TRA-SE-101", dict(categorie_vehicule='N2', nb_personnes_formees=10)),
+        ("TRA-SE-102", dict(categorie_vehicule='M1', nb_personnes_formees=10)),
+        ("TRA-SE-105", dict(nb_pneumatiques=100)),
+        ("TRA-SE-106", dict(type_unite='automoteur', bassin_navigation='seine', equipement='debitmetre', port_en_lourd_t=400, tkm_releve=1000000)),
+        ("TRA-SE-107", dict(type_unite='automoteur', bassin_navigation='seine', port_en_lourd_t=400, tkm_releve=1000000)),
+        ("TRA-SE-108", dict(nb_ensembles_articules=3, nb_porteurs=3)),
+        ("TRA-SE-109", dict(nb_vehicules=3)),
+        ("TRA-SE-110", dict(nb_ensembles_articules=3, nb_porteurs=3)),
+        ("TRA-SE-111", dict(nb_vehicules=3)),
+        ("TRA-SE-112", dict(nb_abonnements=100)),
+        ("TRA-SE-113", dict(nb_cartes=100)),
+        ("TRA-SE-116", dict(type_flux='existant', tkm=1000000, duree_contrat_mois=12)),
+        ("TRA-SE-117", dict(type_flux='existant', trajets=[{'type_bateau': 'automoteur', 'port_en_lourd_t': 500, 'voie': 'seine', 'tkm': 1000000}], duree_contrat_mois=12)),
+    ]
+    fiches = [(f, calcul_CEE(f, date_engagement="2026-09-28", **kw) / 1000.0)
+              for f, kw in appels]
+
+    m = dict(fiches)
+    assert abs(m["RES-CH-103"] - 1155.0) < 0.1 and abs(m["RES-CH-108"] - 7067.0) < 0.1
+    assert abs(m["TRA-EQ-101"] - 18600.0) < 0.1 and abs(m["TRA-SE-111"] - 1.3) < 0.1
+
+    fiches.sort(key=lambda t: t[1])
+    noms = [f for f, _ in fiches]
+    vals = [v for _, v in fiches]
+    couleurs = {"RES-CH": "#c53030", "RES-EC": "#2b6cb0",
+                "TRA-EQ": "#2f855a", "TRA-SE": "#b7791f"}
+    cols = [couleurs.get(n[:6], "#718096") for n in noms]
+
+    fig, ax = plt.subplots(figsize=(7.4, 9.6))
+    y = list(range(len(noms)))
+    ax.barh(y, vals, color=cols, height=0.7)
+    ax.set_yticks(y)
+    ax.set_yticklabels(noms, fontsize=6.5)
+    ax.set_xscale("log")
+    ax.set_xlabel("MWh cumac (echelle log)")
+    ax.set_title("CEE reseaux et transports — 47 fiches, engagement au 2026-09-28")
+    ax.grid(axis="x", alpha=0.3, lw=0.5)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    for yi, v in zip(y, vals):
+        ax.text(v * 1.12, yi, f"{v:,.1f}".replace(",", " "), va="center", fontsize=5.8)
+    ax.set_xlim(min(vals) * 0.6, max(vals) * 3.0)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color=c, label=p) for p, c in couleurs.items()],
+              fontsize=7.5, frameon=False, loc="lower right")
+    fig.tight_layout()
+    fig.savefig(IMAGES / "011_cee_reseaux_transport_fiches.svg", format="svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -4379,6 +4474,7 @@ def main() -> None:
     generate_cee_tertiaire_plot()
     generate_cee_residentiel_plot()
     generate_cee_agriculture_plot()
+    generate_cee_reseaux_transport_plot()
     print("generated real model plots")
 
 
