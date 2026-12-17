@@ -69,6 +69,17 @@ et volumes spécifiques de l'air humide et de l'air sec.
    L'enthalpie de cet état est **50,324 kJ/kg** : une ancienne version de cette
    page publiait 50,132, valeur qui ne correspond plus à la bibliothèque.
 
+.. figure:: ../images/003_air_humide_psychrometrie.svg
+   :alt: Diagramme psychrométrique tracé par AHU.air_humide, avec les points à niveau de la mer et à 1 500 m
+
+   Le diagramme psychrométrique tracé par ``Air_w`` : humidité absolue ``w``
+   contre température sèche ``T_db``, pour les humidités relatives 100 %, 50 %
+   et 20 %. Le ronde rouge est l'état de l'exemple (25 °C, 50 %, niveau de la
+   mer : 9,88 g/kg) ; le losange vert le même air à 1 500 m de pression
+   (84 560 Pa : 11,88 g/kg) — à humidité relative égale, l'air plus bas en
+   pression contient **20 % d'eau en plus** par kg d'air sec. Toutes les
+   courbes viennent du modèle, aucune n'est relevée à la main.
+
 Paramètres à personnaliser
 --------------------------
 

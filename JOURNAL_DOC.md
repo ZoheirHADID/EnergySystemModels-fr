@@ -4058,3 +4058,10 @@ expliqués dans la page.
 - **Fait.** Figure `002_refrigeration_bangbang.svg` (`generate_refrigeration_bangbang_plot`) : simulation de couplage de la page rejouée (tank 60 L, 2 000 W d'apports, groupe 3 000 W, seuils −39 / −40 °C, pas 30 s, départ −25 °C sur 6 h). Deux panneaux : T(t) avec les deux seuils en pointillé, et l'état du groupe (arrêt/marche). `assert` sur la température finale −39,95 °C (valeur publiée).
 - **Banc.** `--page …/refrigeration.rst` : cran 5, 6 blocs, 0 recul. **Cliquet.** 0 nom faux. **Build.** rc 0.
 - **Suivant.** `003-ahu_modules/air_humide` (cran 5 sans figure, 5 blocs).
+
+## 2026-12-17 (267) — Figure : diagramme psychrométrique tracé par AHU.air_humide
+
+- **Unité.** `003-ahu_modules/air_humide` (cran 5, aucune figure).
+- **Fait.** Figure `003_air_humide_psychrometrie.svg` (`generate_air_humide_plot`) : `w` contre `T_db` pour RH 100 / 50 / 20 %, calculées par `Air_w` ; rond rouge 25 °C / 50 % à 101 325 Pa (9,88 g/kg), losange vert à 84 560 Pa (11,88 g/kg). `assert` sur les deux valeurs publiées.
+- **Banc.** `--page …/air_humide.rst` : cran 5, 5 blocs, 0 recul. **Cliquet.** 0 nom faux. **Build.** rc 0.
+- **Suivant.** Les 10 pages restantes sans figure : pages CEE (pas de composant), `quickstart`, `usage/section-6-autres`, `006-pinch_analysis/limites` — à trier.

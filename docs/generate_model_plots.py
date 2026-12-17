@@ -3766,6 +3766,41 @@ def generate_refrigeration_bangbang_plot() -> None:
     plt.close(fig)
 
 
+def generate_air_humide_plot() -> None:
+    """Diagramme psychrométrique de l'air humide (AHU.air_humide).
+
+    Trace ``w`` (humidité absolue) contre ``T_db`` pour des humidités relatives
+    de 20 à 100 %, calculées par ``Air_w``. Les deux points de la page
+    (25 °C, RH 50 %) sont marqués à 101 325 Pa (niveau de la mer) et à 84 560 Pa
+    (≈ 1 500 m) ; les valeurs publiées (9,882 et 11,878 g/kg) sont vérifiées par
+    ``assert``.
+    """
+    from AHU.air_humide import air_humide as ah
+
+    w_mer = ah.Air_w(RH=50, T_db=25)
+    w_alt = ah.Air_w(RH=50, T_db=25, P=84560)
+    assert abs(w_mer - 9.882) < 0.01 and abs(w_alt - 11.878) < 0.01
+
+    temps = [t for t in range(-10, 46, 2)]
+    fig, ax = plt.subplots(figsize=(7.2, 4.2))
+    for rh, style in ((100, "-"), (50, "--"), (20, ":")):
+        ax.plot(temps, [ah.Air_w(RH=rh, T_db=t) for t in temps], style,
+                color="#2b6cb0" if rh == 100 else "#4a5568", lw=1.4 if rh == 100 else 1.0,
+                label=f"RH {rh} %")
+    ax.plot([25], [w_mer], "o", color="#c53030", ms=7, label="25 °C / 50 %, mer (9,88 g/kg)")
+    ax.plot([25], [w_alt], "D", color="#2f855a", ms=7, label="25 °C / 50 %, 1 500 m (11,88 g/kg)")
+    ax.set_xlabel("température sèche T_db (°C)")
+    ax.set_ylabel("humidité absolue w (g/kg d'air sec)")
+    ax.set_title("Diagramme psychrométrique — AHU.air_humide (Air_w)")
+    ax.legend(fontsize=8, frameon=False, loc="upper left")
+    ax.grid(alpha=0.3, lw=0.5)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "003_air_humide_psychrometrie.svg", format="svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -3832,6 +3867,7 @@ def main() -> None:
     generate_pinch_balance_plot()
     generate_transcritical_co2_plot()
     generate_refrigeration_bangbang_plot()
+    generate_air_humide_plot()
     print("generated real model plots")
 
 

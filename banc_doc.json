@@ -793,8 +793,10 @@
   "docs/source/003-ahu_modules/air_humide.rst": {
    "blocs": 5,
    "empreinte": "aa7d93969c4eb970",
-   "mesure": "2026-12-12T10:02",
-   "figures": [],
+   "mesure": "2026-12-17T08:16",
+   "figures": [
+    "../images/003_air_humide_psychrometrie.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,
