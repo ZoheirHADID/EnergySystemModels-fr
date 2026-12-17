@@ -127,6 +127,16 @@ Sortie réelle :
    TURPE 7 2025-08-01 HP 0.0494 HC 0.035 EUR/kWh ; b 13.49 EUR/kVA/an
    TURPE 7 2026-08-01 HP 0.0509 HC 0.0361 EUR/kWh ; b 13.9 EUR/kVA/an
 
+.. figure:: ../images/010_grilles_turpe_mudt.svg
+   :alt: Évolution des prix HP, HC et de la part puissance de la grille TURPE MUDT, 2018 à 2026
+
+   Les neuf grilles ci-dessus en courbe. À gauche l'axe des prix de l'énergie
+   (HP en bleu, HC en vert, c€/kWh) ; à droite la part puissance ``b``
+   (rouge, €/kVA/an). En sept ans, le prix HP passe de 3,88 à 5,09 c€/kWh
+   (+31 %) et la part puissance de 7,2 à 13,9 €/kVA/an (+93 %). Les trois
+   courbes montent ensemble — le raccordement et la puissance souscrite
+   pèsent plus lourd qu'avant dans la facture du particulier.
+
 Contrôle : la grille en vigueur contre la brochure Enedis
 ---------------------------------------------------------
 

@@ -4073,3 +4073,10 @@ expliqués dans la page.
 - **Banc.** `--static` : **339/339 pages** mesurées (307 + 32 pages de scène, cran 0 comme les 118 autres), **154 cran 5**, 0 recul. **Cliquet.** 3 862 citations, **0 nom faux**, 18 absences dites, 339 pages. **Build.** `sphinx -W --keep-going -q` rc 0.
 - **Note.** 3 SVG `scene_*.svg` orphelins antérieurs (`scene_machine_frigorifique_arrange`, `scene_regulation_debit_pid`, `scene_bache_niveau`) — hors du périmètre de cette itération.
 - **Suivant.** G4 toujours bloqué côté bibliothèque ; reste 10 pages sans figure (prose/annexes/CEE) ; F6 inchangé (1 🟡 pinch laissée, 3 ❌ pinch laissées).
+
+## 2026-12-17 (269) — Figure : les grilles TURPE MUDT en courbe (2018 à 2026)
+
+- **Unité.** `010-achat-energie/grilles_turpe` (cran 5, aucune figure ; 254 grilles TURPE listées, 237 ko).
+- **Fait.** Figure `010_grilles_turpe_mudt.svg` (`generate_grilles_turpe_plot`) : lit `Facture/coefficients_elec.json` (comme la page), trace les **neuf grilles MUDT publiées** (BT < 36 kVA, contrat unique) : prix HP et HC en c€/kWh (axe gauche) et part puissance ``b`` en €/kVA/an (axe droit). `assert` sur les **9 dates et les 27 valeurs** de la table de la variante (3,88 → 5,09 c€/kWh HP ; 7,2 → 13,9 €/kVA/an). Légende : +31 % sur HP, +93 % sur ``b`` en sept ans.
+- **Banc.** `--page …/grilles_turpe.rst` : cran 5, 3 blocs, 0 recul (339/339, 154 cran 5). **Cliquet.** 3 862 citations, **0 nom faux**. **Build.** `sphinx -W --keep-going -q` rc 0.
+- **Suivant.** `010-achat-energie/exemples/exemple_bt_p36_cu_facture_reelle` (cran 5 sans figure) ou pages CEE (barèmes, pas de modèle à tracer).

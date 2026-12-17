@@ -2181,8 +2181,10 @@
   "docs/source/010-achat-energie/grilles_turpe.rst": {
    "blocs": 3,
    "empreinte": "3c16a1491dc53d12",
-   "mesure": "2026-12-17T08:28",
-   "figures": [],
+   "mesure": "2026-12-17T08:30",
+   "figures": [
+    "../images/010_grilles_turpe_mudt.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,

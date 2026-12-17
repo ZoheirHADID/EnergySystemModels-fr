@@ -3801,6 +3801,74 @@ def generate_air_humide_plot() -> None:
     plt.close(fig)
 
 
+def generate_grilles_turpe_plot() -> None:
+    """Évolution de la grille MUDT (BT < 36 kVA, contrat unique) sur l'historique.
+
+    Lit ``Facture/coefficients_elec.json`` (comme la page
+    ``010-achat-energie/grilles_turpe.rst``) et trace les neuf grilles publiées :
+    prix de l'énergie HP et HC (c€/kWh) et part puissance ``b`` (€/kVA/an) de
+    TURPE 5 (2018) à TURPE 7 (2026). Les neuf lignes de la page sont vérifiées
+    par ``assert``.
+    """
+    import json
+    from pathlib import Path
+
+    import Facture
+
+    fichier = Path(Facture.__file__).parent / "coefficients_elec.json"
+    grilles = json.loads(fichier.read_text(encoding="utf-8"))["coefficients"]
+    mudt = [g for g in grilles
+            if g.get("domaine_tension") == "BT < 36 kVA"
+            and g.get("version_utilisation") == "MUDT"
+            and g.get("cadre_contractuel") == "contrat unique"]
+    mudt.sort(key=lambda g: g["start_date"])
+
+    # Les neuf grilles publiées dans la variante de la page (HP, HC, b).
+    attendus = [
+        ("2018-08-01", 0.0388, 0.0238, 7.2),
+        ("2019-08-01", 0.0400, 0.0245, 7.92),
+        ("2020-08-01", 0.0411, 0.0251, 8.52),
+        ("2022-08-01", 0.0402, 0.0284, 11.04),
+        ("2023-08-01", 0.0447, 0.0316, 12.24),
+        ("2024-11-01", 0.0468, 0.0331, 12.72),
+        ("2025-02-01", 0.0504, 0.0357, 13.80),
+        ("2025-08-01", 0.0494, 0.0350, 13.49),
+        ("2026-08-01", 0.0509, 0.0361, 13.90),
+    ]
+    assert len(mudt) == len(attendus), (len(mudt), len(attendus))
+    for g, (date, hp, hc, b) in zip(mudt, attendus):
+        assert g["start_date"] == date, (g["start_date"], date)
+        assert abs(g["c"][0] - hp) < 1e-4 and abs(g["c"][1] - hc) < 1e-4, date
+        assert abs(g["b"][0] - b) < 1e-2, date
+
+    dates = [g["start_date"] for g in mudt]
+    xs = list(range(len(dates)))
+    hp = [g["c"][0] * 100.0 for g in mudt]   # c en €/kWh dans le JSON -> c€/kWh
+    hc = [g["c"][1] * 100.0 for g in mudt]
+    b = [g["b"][0] for g in mudt]
+
+    fig, ax = plt.subplots(figsize=(7.4, 4.2))
+    l1 = ax.plot(xs, hp, "o-", color="#2b6cb0", lw=1.8, ms=5, label="énergie HP (c€/kWh)")
+    l2 = ax.plot(xs, hc, "s-", color="#2f855a", lw=1.6, ms=5, label="énergie HC (c€/kWh)")
+    ax.set_ylabel("prix de l'énergie (c€/kWh)")
+    ax.set_xticks(xs)
+    ax.set_xticklabels(dates, rotation=35, fontsize=7.5, ha="right")
+
+    ax2 = ax.twinx()
+    l3 = ax2.plot(xs, b, "D--", color="#c53030", lw=1.6, ms=5, label="part puissance b (€/kVA/an)")
+    ax2.set_ylabel("part puissance b (€/kVA/an)", color="#c53030")
+    ax2.tick_params(axis="y", labelcolor="#c53030")
+
+    lignes = l1 + l2 + l3
+    ax.legend(lignes, [l.get_label() for l in lignes], fontsize=8, frameon=False, loc="upper left")
+    ax.set_title("Grille TURPE MUDT (BT < 36 kVA, contrat unique) — 9 grilles, 2018 à 2026")
+    ax.grid(alpha=0.3, lw=0.5)
+    ax.spines["top"].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "010_grilles_turpe_mudt.svg", format="svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -3868,6 +3936,7 @@ def main() -> None:
     generate_transcritical_co2_plot()
     generate_refrigeration_bangbang_plot()
     generate_air_humide_plot()
+    generate_grilles_turpe_plot()
     print("generated real model plots")
 
 
