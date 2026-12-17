@@ -4981,8 +4981,10 @@
   "docs/source/quickstart.rst": {
    "blocs": 5,
    "empreinte": "0b7f8ee877216590",
-   "mesure": "2026-12-17T08:28",
-   "figures": [],
+   "mesure": "2026-12-17T21:26",
+   "figures": [
+    "images/quickstart_profil_mur.svg"
+   ],
    "blocage": null,
    "motif": "",
    "extraits": null,

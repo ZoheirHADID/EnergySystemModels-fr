@@ -4401,6 +4401,63 @@ def generate_cee_reseaux_transport_plot() -> None:
     plt.close(fig)
 
 
+def generate_quickstart_mur_plot() -> None:
+    """Profil de température dans un mur composite (quickstart.rst).
+
+    Rejoue l'exemple de ``quickstart.rst`` : mur de 10 m², he=23, hi=8,
+    Ti=20 °C, Te=-10 °C, parpaings 20 cm + polystyrène 5 cm + plâtre 2 cm, puis
+    la variante à 12 cm d'isolant. Trace la température à travers les couches
+    (points du ``df``) pour les deux murs. Les valeurs publiées (R 2,018 →
+    4,351 ; flux 148,66 → 68,94 W ; −53,6 %) sont vérifiées par ``assert``.
+    """
+    from HeatTransfer import CompositeWall
+
+    def mur(iso):
+        m = CompositeWall.Object(he=23, hi=8, Ti=20, Te=-10, A=10)
+        m.add_layer(thickness=0.20, material="Parpaings creux")
+        m.add_layer(thickness=iso, material="Polystyrène")
+        m.add_layer(thickness=0.02, material="Plâtre")
+        m.calculate()
+        return m
+
+    m5, m12 = mur(0.05), mur(0.12)
+    assert abs(m5.R_total - 2.018) < 0.002 and abs(m12.R_total - 4.351) < 0.002
+    assert abs(m5.Q - 148.66) < 0.05 and abs(m12.Q - 68.94) < 0.05
+    assert abs(100 * (m5.Q - m12.Q) / m5.Q - 53.6) < 0.1
+
+    def points(m):
+        """Un point par ligne du df : position de SORTIE de la couche, en m."""
+        df = m.df
+        x, T = [], []
+        pos = 0.0
+        for _, r in df.iterrows():
+            nom = str(r["Matériau"])
+            if not nom.startswith("Air"):
+                pos += float(r["Épaisseur (m)"])
+            x.append(pos)
+            T.append(float(r["Température sortie (°C)"]))
+        return x, T
+
+    x5, T5 = points(m5)
+    x12, T12 = points(m12)
+
+    fig, ax = plt.subplots(figsize=(7.4, 4.2))
+    ax.plot(x5, T5, "o-", color="#2b6cb0", lw=1.8, ms=5, label="isolant 5 cm (Q = 148,7 W)")
+    ax.plot(x12, T12, "s--", color="#c53030", lw=1.6, ms=5, label="isolant 12 cm (Q = 68,9 W)")
+    ax.axhline(0, color="#718096", lw=0.8, ls=":")
+    ax.text(0.22, 1.5, "point de rosée (0 °C)", fontsize=7.5, color="#4a5568")
+    ax.set_xlabel("position dans la paroi, de l'extérieur (0) à l'intérieur (m)")
+    ax.set_ylabel("température (°C)")
+    ax.set_title("Profil de température dans le mur composite — quickstart")
+    ax.legend(fontsize=8, frameon=False, loc="lower right")
+    ax.grid(alpha=0.3, lw=0.5)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(IMAGES / "quickstart_profil_mur.svg", format="svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     IMAGES.mkdir(parents=True, exist_ok=True)
     generate_chiller_plots()
@@ -4475,6 +4532,7 @@ def main() -> None:
     generate_cee_residentiel_plot()
     generate_cee_agriculture_plot()
     generate_cee_reseaux_transport_plot()
+    generate_quickstart_mur_plot()
     print("generated real model plots")
 
 

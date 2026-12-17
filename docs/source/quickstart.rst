@@ -156,6 +156,17 @@ Le tableau se lit de l'extérieur vers l'intérieur : la colonne
 situe le **point de rosée** potentiel dans la paroi. Ici l'isolant porte à lui
 seul 1,667 des 2,018 m².K/W, soit 83 % de la résistance.
 
+.. figure:: images/quickstart_profil_mur.svg
+   :alt: Profil de température à travers le mur composite, isolant 5 cm contre 12 cm
+
+   Le même tableau en courbe : la température à travers la paroi, de l'air
+   extérieur (0) à l'air intérieur (0,27 m), pour l'isolant de 5 cm (bleu) et
+   la variante de 12 cm (rouge). La chute est entière dans l'isolant : les
+   parpaings ne prennent que 0,14 des 2,018 m².K/W. Dans les deux cas, la
+   paroi passe au-dessus de 0 °C (pointillé) **à l'intérieur de l'isolant** —
+   entre la sortie des parpaings (−7,2 °C) et la sortie du polystyrène
+   (17,5 °C). Avec 12 cm, le flux chute de 53,6 % (148,7 → 68,9 W).
+
 ----
 
 Ce qu'on personnalise
