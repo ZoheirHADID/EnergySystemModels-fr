@@ -275,6 +275,54 @@ externe. On le borne seulement :
 - **paramètres de tuyauterie** (prix, exposant, vitesse, isolant) : ordres de
   grandeur, testés en sensibilité, à remplacer par les données du site.
 
+Les deux réseaux d'une graine, tracés par ``plot_hen`` (GA réduit 10 × 4 pour
+que l'exemple s'exécute en quelques minutes ; ce n'est pas le budget de
+l'article) :
+
+.. code-block:: python
+
+   from PinchAnalysis import HEN
+   import PinchAnalysis
+
+   cas = HEN.load_case("yang2025_ex1")
+   plan = HEN.synthetic_layout(cas, 1.0, pipe_cost_per_m=200.0, physics="esm",
+                               insulation_thickness=0.04)
+   aveugle = HEN.solve_yang2025(cas, n_stages=8, pop_size=10, max_gen=4, seed=1)
+   avec = HEN.solve_layout_aware(cas, plan, n_stages=8, pop_size=10, max_gen=4, seed=1)
+   lay_aveugle = HEN.network_layout_cost(aveugle.exchangers, plan).total_annual
+   print("aveugle", round(aveugle.tac), round(lay_aveugle), round(aveugle.tac + lay_aveugle), aveugle.n_units)
+   print("avec", round(avec.tac), round(avec.layout_annual), round(avec.tac_with_layout), avec.n_units)
+   etude = PinchAnalysis.Object(HEN.case_to_dataframe(cas))
+   fig_a = etude.plot_hen(aveugle)
+   fig_b = etude.plot_hen(avec)
+
+Sortie réelle (energysystemmodels 202612181713, 18/12/2026) :
+
+.. code-block:: text
+
+   aveugle 96466 364800 461266 14
+   avec 100979 234891 335871 9
+
+Le réseau avec implantation paie 4 513 $/an de plus en échangeurs et en
+utilités, et 129 909 $/an de moins en lignes : 335 871 contre 461 266 $/an
+(−27,19 % sur cette graine), avec 9 unités au lieu de 14.
+
+.. figure:: ../images/006_hen_plot_implantation_aveugle.svg
+   :alt: Optimum aveugle de Yang 2025 Ex1
+   :align: center
+   :width: 100%
+
+   Optimum aveugle (Yang 2025 Ex1, graine 1) : TAC 96 466 + lignes 364 800 =
+   461 266 $/an, 14 unités. Sortie réelle de ``plot_hen``.
+
+.. figure:: ../images/006_hen_plot_implantation_avec.svg
+   :alt: Optimum avec implantation, Yang 2025 Ex1
+   :align: center
+   :width: 100%
+
+   Optimum avec implantation (même graine) : TAC 100 979 + lignes 234 891 =
+   335 871 $/an, 9 unités. Sortie réelle de ``plot_hen``.
+
 .. admonition:: Sources
    :class: validation
 
