@@ -340,9 +340,23 @@ def ch6_avant_apres():
         "006_hen_plot_implantation_avec.svg")
 
 
+
+def annexe_publies():
+    """Annexe A : réseaux publiés rejoués par solve_published (topologie de la figure,
+    départ d'IPOPT aux charges publiées), tracés par plot_hen."""
+    for nom, fichier in (("yee_grossmann1990_ex1", "006_hen_plot_publie_yee1990.svg"),
+                         ("huang2012_ex1", "006_hen_plot_publie_huang2012_ex1.svg")):
+        cas = HEN.load_case(nom)
+        r = HEN.solve_published(cas)
+        print(nom, r.status, round(r.tac_exact), r.n_units)
+        etude = PinchAnalysis.Object(HEN.case_to_dataframe(cas))
+        _sauver(etude.plot_hen(r, title=(
+            f"{nom} : réseau publié rejoué, TAC exact {r.tac_exact:,.0f} $/an, {r.n_units} unités").replace(",", " ")),
+            fichier)
+
 if __name__ == "__main__":
     TOUTES = (ch1_intervalles, ch2_regles, ch3_transbordement, ch3_cascade, ch4_schema_superstructure,
-              ch4_plot_superstructure, ch5_schema_yang, ch5_plots, ch6_plan, ch6_rathjens, ch6_avant_apres)
+              ch4_plot_superstructure, ch5_schema_yang, ch5_plots, ch6_plan, ch6_rathjens, ch6_avant_apres, annexe_publies)
     choix = sys.argv[1:]
     for f in TOUTES:
         if not choix or f.__name__ in choix:

@@ -92,6 +92,49 @@ Ce que montrent ces validations :
   GA retrouve Ex2 de Yang au dollar près, Ex1 à +0,44 % ; la superstructure
   SLSQP reste à +25 % de l'optimum MINLP de Yee & Grossmann.
 
+Réseaux publiés rejoués
+-----------------------
+
+``HEN.solve_published`` impose la topologie de la figure publiée et part des
+charges publiées ; ``plot_hen`` trace le réseau obtenu.
+
+.. code-block:: python
+
+   from PinchAnalysis import HEN
+   import PinchAnalysis
+
+   for nom in ("yee_grossmann1990_ex1", "huang2012_ex1"):
+       cas = HEN.load_case(nom)
+       r = HEN.solve_published(cas)
+       print(nom, r.status, round(r.tac_exact), r.n_units)
+       fig = PinchAnalysis.Object(HEN.case_to_dataframe(cas)).plot_hen(r)
+
+Sortie réelle (energysystemmodels 202612181713, 18/12/2026) :
+
+.. code-block:: text
+
+   yee_grossmann1990_ex1 solved 80479 5
+   huang2012_ex1 solved 76358 3
+
+``tac_exact`` recalcule les surfaces avec la moyenne logarithmique exacte ;
+``tac``, l'objectif du NLP (approximation de Chen), vaut 81 000 et 76 445 $/an.
+
+.. figure:: ../images/006_hen_plot_publie_yee1990.svg
+   :alt: Réseau publié de Yee & Grossmann 1990 rejoué
+   :align: center
+   :width: 100%
+
+   Yee & Grossmann 1990, Fig. 6 : topologie publiée réoptimisée, 80 479 $/an
+   pour 80 274 publiés (+0,25 %), 5 unités. Sortie réelle de ``plot_hen``.
+
+.. figure:: ../images/006_hen_plot_publie_huang2012_ex1.svg
+   :alt: Réseau publié de Huang et al. 2012 Ex1 rejoué
+   :align: center
+   :width: 100%
+
+   Huang, Al-mutairi & Karimi 2012, Ex1 : 76 358 $/an pour 76 327 publiés
+   (+0,04 %), 3 unités. Sortie réelle de ``plot_hen``.
+
 Limites déclarées
 -----------------
 
