@@ -982,7 +982,71 @@ sur un réseau réglé à 6 bar.
      ``F_upstream_kgs`` du ``df``).
    - ``Rv <= 0`` lève ``ValueError`` ; quand l'équation d'état ne sait pas
      s'inverser en (s, v) (mélanges), ``P_i`` est estimée par l'exposant
+     isentropique local et ``regime`` le signale.
 
+.. admonition:: Validation : PAC Carrier 61XWH-ZE 1501 (R1234ze, vis), Carrier 2016
+   :class: validation
+
+   **Source.** Carrier, *Pompes à chaleur haute température*, présentation pour Veolia, 2016
+   (registre ``carrier_2016_61xwh``) : p. 36, table de puissance calorifique du modèle 1501
+   (40 points, LWT évaporateur 5 à 35 °C, LWT condenseur 55 à 85 °C) ; p. 40, projet à un
+   groupe, COP 3,8.
+
+   **Montage.** Mode par défaut (``Rv = None``), approches 2 K, surchauffe et
+   sous-refroidissement 5 K. Le débit balayé (0,5055 m³/s) et l'espace mort
+   (:math:`\varepsilon_v = 1 - 0{,}0189\,(P_c/P_e - 1)`) sont ajustés sur la table p. 36 ;
+   ``epsilon_s`` = 0,543 est calé sur le COP de la p. 40. La puissance seule ne suffit pas à
+   fixer le rendement : laissé libre, l'ajustement part en butée.
+
+   .. code-block:: python
+
+      from CoolProp.CoolProp import PropsSI
+      from ThermodynamicCycles.Compressor import VolumetricCompressor
+      from ThermodynamicCycles.FluidPort.FluidPort import FluidPort
+      from ThermodynamicCycles.Connect import Fluid_connect
+
+      FL = "R1234ze(E)"
+
+      def pac_61xwh(lwt_evap, lwt_cond):
+          """Puissance calorifique et puissance arbre (kW) d'une 61XWH-ZE 1501."""
+          Pe = PropsSI("P", "T", 273.15 + lwt_evap - 2, "Q", 1, FL)     # approche 2 K
+          Pc = PropsSI("P", "T", 273.15 + lwt_cond + 2, "Q", 0, FL)
+          asp = FluidPort()
+          asp.fluid, asp.P, asp.F = FL, Pe, 1.0
+          asp.h = PropsSI("H", "P", Pe, "T", PropsSI("T", "P", Pe, "Q", 1, FL) + 5, FL)
+          V = VolumetricCompressor.Object()
+          Fluid_connect(V.Inlet, asp)
+          V.Outlet.P = Pc
+          V.V_s, V.f_rotor = 0.5055, 1.0                       # débit balayé, m3/s
+          V.epsilon_v = 1 - 0.0189 * (Pc / Pe - 1)             # espace mort
+          V.epsilon_s = 0.543
+          V.calculate()
+          h_liq = PropsSI("H", "P", Pc, "T", PropsSI("T", "P", Pc, "Q", 0, FL) - 5, FL)
+          return V.m_flow * (V.Outlet.h - h_liq) / 1e3, V.P_ext / 1e3
+
+      for te, tc, publie in [(5, 55, 1069), (20, 70, 1514), (35, 75, 2267), (35, 85, 1992)]:
+          q, w = pac_61xwh(te, tc)
+          print(f"évap {te:2d} / cond {tc} °C : {q:6.0f} kW (Carrier {publie}, {100*(q/publie-1):+.1f} %)")
+      q, w = pac_61xwh(40, 80)
+      print(f"projet p. 40, évap 40 / cond 80 °C : COP = {q/w:.2f} (Carrier 3,8)")
+
+   Sortie réelle :
+
+   .. code-block:: text
+
+      évap  5 / cond 55 °C :   1037 kW (Carrier 1069, -3.0 %)
+      évap 20 / cond 70 °C :   1531 kW (Carrier 1514, +1.1 %)
+      évap 35 / cond 75 °C :   2286 kW (Carrier 2267, +0.8 %)
+      évap 35 / cond 85 °C :   2101 kW (Carrier 1992, +5.5 %)
+      projet p. 40, évap 40 / cond 80 °C : COP = 3.80 (Carrier 3,8)
+
+   **Résultat.** Sur les 40 points de la table : **2,7 % d'écart quadratique moyen, 5,8 % au
+   pire** (évaporateur 35 °C, condenseur 85 °C). Verrouillé par
+   ``test/ThermodynamicCycles/ChillerPerf/test_carrier_2016_61xwh_ze.py``.
+
+   **Écarts déclarés.** L'économiseur à injection de liquide de la machine (p. 34) n'est pas
+   modélisé ; ``epsilon_s`` = 0,543 absorbe aussi les pertes moteur. Le projet p. 38 (six
+   groupes, deux cascades de trois en série) n'est pas rejoué.
 
 Compresseur frigorigène à cartes constructeur — AHRI 540
 --------------------------------------------------------

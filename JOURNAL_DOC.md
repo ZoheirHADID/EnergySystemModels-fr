@@ -4143,3 +4143,10 @@ expliqués dans la page.
 - **Fait.** Côté bibliothèque (loop ESM, `7ac0482c`, PyPI 202612190512) : les deux scènes inscrites à `validation_publications.CAS`, écarts déclarés. Ici : fiches et fonctions `obs_arras_echangeur`, `obs_arras_pac` dans `tools/scenes_exemple.py` (« À essayer » mesurés : EU à 60 m³/h → 105,4 kW, 13,99 °C ; approches 1/1 K et η_is 0,6256 → COP 4,47) ; pages et SVG générés par `scenes_exemple.py Energido` ; section Validation lue dans le catalogue (2/2 grandeurs dans la tolérance pour chacune ; COP 4,45 contre 3,84, +16 %, déclaré). La génération complète a été **tuée faute de mémoire** (1,1 Go libres) et n'est pas relancée : l'index `interface/scenes.rst` est complété à la main au format exact du générateur (152 scènes, 92 validées ; familles 2 et 4 : 28/13 et 87/70).
 - **Banc.** 3 pages mesurées, 341/341, 0 recul. **Build.** rc 0 (`-W`).
 - **Suivant.** Régénération complète des scènes quand la mémoire le permet (date de l'index inchangée au 17/12) ; G4 et F10 inchangés.
+
+## 2026-12-19 (279) — Validation du compresseur volumétrique : PAC Carrier 61XWH-ZE 1501
+
+- **Unité.** `002-thermodynamic_cycles/compressor` § `VolumetricCompressor` (F8, encadré Validation absent).
+- **Fait.** Encadré Validation sur la table de puissance du 61XWH-ZE 1501 (Carrier 2016, p. 36, R1234ze, vis) et le COP du projet p. 40 : code exécuté (`PYTHONPATH=../EnergySystemModels/src`), sortie réelle (4 points : −3,0 / +1,1 / +0,8 / +5,5 % ; COP 3,80 pour 3,8), 2,7 % rms et 5,8 % au pire sur les 40 points, écarts déclarés (économiseur non modélisé, projet p. 38 non rejoué) ; renvoi au test de la bibliothèque (VB91, `f23a9469`). Au passage : phrase coupée par `bf3b518` rétablie dans l'avertissement (« …par l'exposant isentropique local et ``regime`` le signale. »).
+- **Banc.** `--page …/compressor.rst` : cran 5, 19 blocs, 0 recul (341/341). **Build.** rc 0 (`-W`).
+- **Suivant.** Encadrés Validation des cas du jour côté froid : `chiller` (groupe froid raccordé : PAC Energido Arras ; bi-étagé : Wojtan 2016) ; régénération complète des scènes quand la mémoire le permet.

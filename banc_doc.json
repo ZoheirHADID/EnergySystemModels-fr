@@ -266,9 +266,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/compressor.rst": {
-   "blocs": 18,
-   "empreinte": "9338d162f6087ca1",
-   "mesure": "2026-12-17T08:28",
+   "blocs": 19,
+   "empreinte": "3883709f2d6790b9",
+   "mesure": "2026-12-19T09:52",
    "figures": [
     "../images/schema_compressor.svg"
    ],
