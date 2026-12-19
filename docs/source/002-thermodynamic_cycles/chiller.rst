@@ -764,6 +764,71 @@ CoolProp ne donnent pas la même différence d'enthalpie : 162,6 kJ/kg à
 l'évaporateur avec CoolProp contre 161,5 dans la table. Le COP, rapport de deux
 différences, n'est pas touché (−0,04 %).
 
+.. _validation_chiller_meunier:
+
+Validation chiffrée : cinq fluides de Meunier, tableau 3.19
+-----------------------------------------------------------
+
+**Résultat.** COP à 0,015 près et refoulement à 0,7 K près, pour cinq fluides
+dont l'eau (R-718).
+
+**Source** (relue) : F. Meunier, P. Rivet *et al.*, *Froid industriel*, 2e éd.,
+Dunod, 2010, **tableau 3.19, p. 114-115** : évaporation 2 °C, condensation
+40 °C, surchauffe 10 K, sous-refroidissement 5 K, compression isentropique.
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Chiller import Object as Chiller
+
+    # Meunier, Rivet et al., Froid industriel, 2e éd. (Dunod 2010), tableau 3.19 p. 114-115 :
+    # évaporation 2 °C, condensation 40 °C, surchauffe 10 K, sous-refroidissement 5 K,
+    # compression isentropique. Publié : COP et température de refoulement (°C).
+    PUBLIE = {"R134a": (6.21, 53.0), "R22": (6.12, 67.3), "Isobutane": (6.39, 45.5),
+              "Ammonia": (6.20, 102.0), "Water": (5.69, 231.5)}
+
+    for fluide, (cop_pub, t2_pub) in PUBLIE.items():
+        ch = Chiller(
+            fluid=fluide,
+            evap_params={"Ti_degC": 2, "surchauff": 10, "F": 1.0},
+            comp_params={"Tcond_degC": 40, "eta_is": 1.0, "Tdischarge_target": 300},
+            cond_params={"subcooling": 5},
+        )
+        ch.calculate_cycle()
+        cop = ch.EVAP.Q_evap / ch.COMP.Q_comp
+        t2 = ch.COMP.Outlet.T - 273.15
+        print(f"{fluide:9s} COP publié {cop_pub:4.2f} / modèle {cop:5.3f}   "
+              f"refoulement publié {t2_pub:5.1f} / modèle {t2:5.1f} °C")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    R134a     COP publié 6.21 / modèle 6.212   refoulement publié  53.0 / modèle  53.7 °C
+    R22       COP publié 6.12 / modèle 6.125   refoulement publié  67.3 / modèle  67.0 °C
+    Isobutane COP publié 6.39 / modèle 6.375   refoulement publié  45.5 / modèle  45.8 °C
+    Ammonia   COP publié 6.20 / modèle 6.184   refoulement publié 102.0 / modèle 102.6 °C
+    Water     COP publié 5.69 / modèle 5.695   refoulement publié 231.5 / modèle 231.2 °C
+
+**Ce que montre le tableau.** À COP presque égal, le refoulement va de 46 °C
+(isobutane) à 231 °C (eau) : c'est lui, pas le COP, qui départage les fluides
+(huile, matériaux, compression bi-étagée).
+
+**Pourquoi ``Tdischarge_target = 300``.** La valeur est relevée pour que le
+compresseur ne soit pas refroidi : le livre suppose une compression adiabatique.
+Laissée au défaut, elle plafonnerait le refoulement de l'ammoniac et de l'eau.
+
+**Écarts.** Propriétés du livre contre CoolProp, valeurs publiées arrondies ;
+le plus grand écart de COP est celui de l'isobutane (−0,2 %).
+
+**Le même livre dans PyqtSimulator.** Les tableaux 3.19 (cinq fluides), 4.1
+(cycle de référence −25 / +40 °C : R-134a, R-404A, R-717) et 4.6 (échangeur
+liquide-vapeur, R-134a et R-717) sont livrés en scènes d'exemple, famille
+« 2 - Froid et cryogenie » : « Froid - cinq fluides … », « Froid - cycle de
+reference … », « Froid - echangeur liquide-vapeur … ». Le tableau 4.6 montre
+qu'un échangeur interne idéal **améliore** le COP du R-134a (4,03 → 4,25) mais
+**dégrade** celui de l'ammoniac (4,29 → 3,90) : ``Chiller`` n'a pas d'échangeur
+interne, ce cas passe par la scène.
+
 Pièges
 ------
 
@@ -993,3 +1058,8 @@ Méthodes
 
    **Conclusion.** Cycle validé ; écart des puissances dû aux tables de propriétés
    (détail : :ref:`validation_chiller`).
+
+   **Second cas** : Meunier, Rivet et al., *Froid industriel*, 2010, tableau 3.19
+   p. 114-115, cinq fluides (R-134a, R-22, R-600a, R-717, R-718) à 2 / 40 °C :
+   COP à 0,015 près, refoulement à 0,7 K près (détail :
+   :ref:`validation_chiller_meunier`).

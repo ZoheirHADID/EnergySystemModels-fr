@@ -4150,3 +4150,10 @@ expliqués dans la page.
 - **Fait.** Encadré Validation sur la table de puissance du 61XWH-ZE 1501 (Carrier 2016, p. 36, R1234ze, vis) et le COP du projet p. 40 : code exécuté (`PYTHONPATH=../EnergySystemModels/src`), sortie réelle (4 points : −3,0 / +1,1 / +0,8 / +5,5 % ; COP 3,80 pour 3,8), 2,7 % rms et 5,8 % au pire sur les 40 points, écarts déclarés (économiseur non modélisé, projet p. 38 non rejoué) ; renvoi au test de la bibliothèque (VB91, `f23a9469`). Au passage : phrase coupée par `bf3b518` rétablie dans l'avertissement (« …par l'exposant isentropique local et ``regime`` le signale. »).
 - **Banc.** `--page …/compressor.rst` : cran 5, 19 blocs, 0 recul (341/341). **Build.** rc 0 (`-W`).
 - **Suivant.** Encadrés Validation des cas du jour côté froid : `chiller` (groupe froid raccordé : PAC Energido Arras ; bi-étagé : Wojtan 2016) ; régénération complète des scènes quand la mémoire le permet.
+
+## 2026-12-19 (280) — Validation du groupe froid : cinq fluides de Meunier 2010, tableau 3.19
+
+- **Unité.** `002-thermodynamic_cycles/chiller` (F8, second cas de validation).
+- **Fait.** Section « Validation chiffrée : cinq fluides de Meunier, tableau 3.19 » (`validation_chiller_meunier`) : code exécuté (`PYTHONPATH=../EnergySystemModels/src`, `py -3.13`), sortie réelle pour R-134a, R-22, R-600a, R-717 et R-718 (COP 6,212 / 6,125 / 6,375 / 6,184 / 5,695 pour 6,21 / 6,12 / 6,39 / 6,20 / 5,69 ; refoulement à 0,7 K au plus) ; rôle de `Tdischarge_target` expliqué ; renvoi aux scènes livrées le jour même par la bibliothèque (Meunier tab. 3.19, 4.1, 4.6 ; VB92, PyPI 202612191156 / 202612191309) et au résultat du 4.6 (échangeur interne : +5,5 % pour le R-134a, −9 % pour l'ammoniac), que `Chiller` ne sait pas faire. Ligne ajoutée à l'encadré Validation.
+- **Banc.** `--page …/chiller.rst` : cran 5, 13 blocs, 341/341 mesurées. **Build.** rc 0 (`-W --keep-going`).
+- **Suivant.** Pages des scènes Meunier (10 scènes) à générer par `scenes_exemple.py` quand la mémoire le permet (1,2 Go libres, REV8 en cours) ; `chiller` : PAC Energido Arras, bi-étagé Wojtan 2016.
