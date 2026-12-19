@@ -1254,6 +1254,109 @@ Pour un compresseur adiabatique, le relever au-dessus du refoulement attendu.
    **Conclusion.** Validé (détail : :ref:`validation_compresseur`). L'ancien encadré
    citait Çengel & Boles, ouvrage non détenu.
 
+Rendements d'un compresseur ouvert : Bitzer W2NA (Meunier et al. 2010)
+-----------------------------------------------------------------------
+
+**À quoi ça sert.** Un catalogue de compresseur ouvert donne la puissance
+frigorifique, le volume balayé et la puissance sur l'arbre. On en tire les deux
+rendements qui servent ensuite à dimensionner : le **rendement volumétrique**
+(volume aspiré / volume balayé) et le **rendement effectif** (travail
+isentropique / travail sur l'arbre). ``Compressor`` à η = 1 donne la compression
+isentropique de référence.
+
+**Source** (relue) : F. Meunier, P. Rivet *et al.*, *Froid industriel*, 2e éd.,
+Dunod, 2010, § 6.2.1-6.2.2, **exemple du Bitzer W2NA p. 169** : ammoniac,
+évaporation 0 °C, surchauffe 10 K, condensation 50 °C sans sous-refroidissement,
+22,2 kW, 28 m³/h balayés, 6,50 kW sur l'arbre.
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Source import Source
+    from ThermodynamicCycles.Compressor import Compressor
+    from ThermodynamicCycles.Connect import Fluid_connect
+    from CoolProp.CoolProp import PropsSI
+
+    # Meunier et al. (2010), p. 169 : Bitzer W2NA ouvert, NH3, 0 / 50 °C, surchauffe 10 K,
+    # 22,2 kW frigorifiques, 28 m3/h balayés, 6,50 kW sur l'arbre (données constructeur).
+    pe = PropsSI("P", "T", 273.15, "Q", 1, "Ammonia") / 1e5
+    pc = PropsSI("P", "T", 323.15, "Q", 1, "Ammonia") / 1e5
+    h_liq = PropsSI("H", "T", 323.15, "Q", 0, "Ammonia") / 1e3      # pas de sous-refroidissement
+
+    SOURCE = Source.Object()
+    SOURCE.fluid, SOURCE.Pi_bar, SOURCE.Ti_degC = "Ammonia", pe, 10.0
+    SOURCE.F = 1.0
+    SOURCE.calculate()
+    h1 = SOURCE.Outlet.h / 1e3
+    m = 22.2 / (h1 - h_liq)                                        # débit aspiré (kg/s)
+    v1 = 1 / PropsSI("D", "P", pe * 1e5, "T", 283.15, "Ammonia")
+
+    C = Compressor.Object()
+    Fluid_connect(C.Inlet, SOURCE.Outlet)
+    C.HP_bar, C.eta_is, C.Tdischarge_target = pc, 1.0, 200        # compression isentropique
+    C.calculate()
+    w_is = C.Outlet.h / 1e3 - h1
+
+    print(f"débit aspiré        : {m:.5f} kg/s (publié 0,02109)")
+    print(f"débit volumique     : {m * v1 * 3600:.1f} m3/h (publié 23)")
+    print(f"rendement volum.    : {m * v1 * 3600 / 28:.3f} (publié 0,82)")
+    print(f"travail isentropique: {w_is:.2f} kJ/kg (publié 241,63)")
+    print(f"refoulement isentr. : {C.Outlet.T - 273.15:.2f} °C (publié 129,07)")
+    print(f"rendement effectif  : {m * w_is / 6.50:.3f} (publié 0,784)")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    débit aspiré        : 0.02119 kg/s (publié 0,02109)
+    débit volumique     : 23.1 m3/h (publié 23)
+    rendement volum.    : 0.826 (publié 0,82)
+    travail isentropique: 241.59 kJ/kg (publié 241,63)
+    refoulement isentr. : 129.69 °C (publié 129,07)
+    rendement effectif  : 0.788 (publié 0,784)
+
+**Pourquoi les écarts.** L'effet frigorifique massique sort à 1 047,6 kJ/kg
+contre 1 052,44 dans le livre (−0,46 %, enthalpie du liquide à 50 °C) : le débit
+aspiré gagne 0,5 %, et les deux rendements avec lui. Le refoulement (0,6 K) vient
+du logiciel de propriétés du livre (REFPROP).
+
+**Piège.** Le rendement effectif d'un compresseur **hermétique** ne se calcule pas
+ainsi : le constructeur ne donne que la puissance électrique, qui inclut le
+moteur.
+
+La même démarche, avec le cycle « constructeur » d'un compresseur R-134a
+(tableaux 6.1 à 6.4), est rejouée par la scène
+:doc:`../interface/scenes/froid_rendements_compresseur_cycle_constructeur_et_bitzer_w2na_meunier_2010_p_166_169`
+(18 grandeurs contrôlées).
+
+.. admonition:: Validation : Meunier et al. 2010, p. 166-169, relu
+   :class: validation
+
+   **Source** : Meunier, Rivet *et al.*, *Froid industriel*, 2e éd., 2010.
+   **Montage** : NH3 0 / 50 °C, surchauffe 10 K, 22,2 kW, compression isentropique
+   par ``Compressor`` (η = 1).
+
+   .. list-table::
+      :header-rows: 1
+
+      * - Grandeur
+        - Publié
+        - Modèle
+        - Écart
+      * - Rendement volumétrique
+        - 0,82
+        - 0,826
+        - +0,7 %
+      * - Travail isentropique (kJ/kg)
+        - 241,63
+        - 241,59
+        - −0,02 %
+      * - Rendement effectif
+        - 0,784
+        - 0,788
+        - +0,5 %
+
+   **Conclusion.** Validé ; écart dû à l'enthalpie du liquide du livre.
+
 .. _compresseur_scene:
 
 La scène livrée : compresseur 15 bar, et sa chaleur récupérée
