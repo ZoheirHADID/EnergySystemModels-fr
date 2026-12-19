@@ -5,18 +5,18 @@ Scènes d'exemple
 
 .. Page GÉNÉRÉE par tools/scenes_exemple.py — ne pas éditer à la main.
 
-La bibliothèque livre **152 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
+La bibliothèque livre **178 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
 des cycles, des machines frigorifiques, des réseaux hydrauliques et des chaînes
 de composants. Elles sont installées avec ``pip install energysystemmodels`` et
 se trouvent dans le menu **File > Exemples**, rangées en quatre dossiers. Chaque
 scène a **sa page** ci-dessous.
 
-**92 scènes sur 152 rejouent un exemple publié** (article, ouvrage ou norme) : leur
+**118 scènes sur 178 rejouent un exemple publié** (article, ouvrage ou norme) : leur
 page compare les valeurs publiées à celles que la scène affiche, avec l'écart.
 Les autres sont des scènes de démonstration, **sans validation par un cas
 publié** ; leur page le dit.
 
-Chaque page a été produite le 2026-12-17 en ouvrant la scène **comme le fait
+Chaque page a été produite le 2026-12-19 en ouvrant la scène **comme le fait
 l'IHM**, puis en cliquant sur **Simuler** : l'export de la scène, les nœuds
 qu'elle emploie et les valeurs que ses nœuds affichent sont relevés, pas
 recopiés. Quand une scène ne calcule pas ce qu'elle annonce, sa page le dit.
@@ -133,7 +133,7 @@ Cycles thermodynamiques
 Froid et cryogénie
 ------------------
 
-28 scènes, dont **13** validées par un exemple publié.
+53 scènes, dont **38** validées par un exemple publié.
 
 .. list-table::
    :header-rows: 1
@@ -141,6 +141,8 @@ Froid et cryogénie
 
    * - Scène
      - Validation
+   * - :doc:`scenes/absorption_libr_h2o_simple_effet_100_kw_meunier_2010_tab_9_2`
+     - ch. 9, § 9.1, tableau 9.2 p. 251-252 — 6/6 grandeurs retrouvées
    * - :doc:`scenes/absorption_nh3_h2o_tillner_roth_1998_tab_4`
      - Table 4 p. 79 et 82 (propriétés : Pátek & Klomfar 1995 éq. 6, 9, 10) — 2/2 grandeurs retrouvées
    * - :doc:`scenes/absorption_nh3_lino3_sun_1998_tab_4_et_5`
@@ -169,6 +171,54 @@ Froid et cryogénie
      - aucune (scène de démonstration)
    * - :doc:`scenes/desurchauffeur_r134a_gicquel_2021_fig_11_1_et_11_5`
      - ch. 11, Fig. 11.1 p. 288, Fig. 11.5 p. 291 — 3/3 grandeurs retrouvées
+   * - :doc:`scenes/froid_co2_transcritique_echangeur_interne_meunier_2010_tab_2_1`
+     - ch. 2, tableau 2.1 p. 44-46 — 5/5 grandeurs retrouvées
+   * - :doc:`scenes/froid_bi_etage_injection_totale_nh3_isentropique_meunier_2010_p_188`
+     - ch. 7, § 7.1.2, exemple p. 188-189 — 4/4 grandeurs retrouvées
+   * - :doc:`scenes/froid_bi_etage_injection_totale_nh3_rendement_0_83_meunier_2010_p_188`
+     - ch. 7, § 7.1.2, exemple p. 188-189 — 3/3 grandeurs retrouvées
+   * - :doc:`scenes/froid_cascade_r_404a_r_23_isentropique_meunier_2010_p_210`
+     - ch. 7, cascade fig. 7.45-7.47 p. 208-210 — 3/3 grandeurs retrouvées
+   * - :doc:`scenes/froid_cascade_r_404a_r_23_rendement_0_5_meunier_2010_p_210`
+     - ch. 7, cascade fig. 7.45-7.47 p. 208-210 — 3/3 grandeurs retrouvées
+   * - :doc:`scenes/froid_cinq_fluides_r_134a_meunier_2010_tab_3_19`
+     - ch. 3, tableau 3.19 p. 114-115 — 5/5 grandeurs retrouvées
+   * - :doc:`scenes/froid_cinq_fluides_r_22_meunier_2010_tab_3_19`
+     - ch. 3, tableau 3.19 p. 114-115 — 5/5 grandeurs retrouvées
+   * - :doc:`scenes/froid_cinq_fluides_r_600a_meunier_2010_tab_3_19`
+     - ch. 3, tableau 3.19 p. 114-115 — 5/5 grandeurs retrouvées
+   * - :doc:`scenes/froid_cinq_fluides_r_717_meunier_2010_tab_3_19`
+     - ch. 3, tableau 3.19 p. 114-115 — 5/5 grandeurs retrouvées
+   * - :doc:`scenes/froid_cinq_fluides_r_718_meunier_2010_tab_3_19`
+     - ch. 3, tableau 3.19 p. 114-115 — 5/5 grandeurs retrouvées
+   * - :doc:`scenes/froid_cycle_de_reference_r_134a_meunier_2010_tab_4_1`
+     - ch. 4, tableau 4.1 p. 125-126 — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/froid_cycle_de_reference_r_404a_meunier_2010_tab_4_1`
+     - ch. 4, tableau 4.1 p. 125-126 — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/froid_cycle_de_reference_r_717_meunier_2010_tab_4_1`
+     - ch. 4, tableau 4.1 p. 125-126 — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/froid_echangeur_liquide_vapeur_r_134a_meunier_2010_tab_4_6`
+     - ch. 4, tableau 4.6 p. 138-140 — 5/5 grandeurs retrouvées
+   * - :doc:`scenes/froid_echangeur_liquide_vapeur_r_717_meunier_2010_tab_4_6`
+     - ch. 4, tableau 4.6 p. 138-140 — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/froid_mono_etage_nh3_30_30_isentropique_meunier_2010_p_188`
+     - ch. 7, exemple p. 188-189 — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/froid_mono_etage_nh3_30_30_rendement_0_6_meunier_2010_p_188`
+     - ch. 7, exemple p. 188-189 — 1/1 grandeurs retrouvées
+   * - :doc:`scenes/froid_rendements_compresseur_cycle_constructeur_et_bitzer_w2na_meunier_2010_p_166_169`
+     - ch. 6, § 6.2.1-6.2.2, tableaux 6.1-6.4 p. 166-169 — 18/18 grandeurs retrouvées
+   * - :doc:`scenes/froid_six_fluides_r_134a_10_kw_meunier_2010_tab_7_1`
+     - ch. 7, tableau 7.1 p. 183-184 — 14/14 grandeurs retrouvées
+   * - :doc:`scenes/froid_six_fluides_r_22_10_kw_meunier_2010_tab_7_1`
+     - ch. 7, tableau 7.1 p. 183-184 — 15/15 grandeurs retrouvées
+   * - :doc:`scenes/froid_six_fluides_r_404a_10_kw_meunier_2010_tab_7_1`
+     - ch. 7, tableau 7.1 p. 183-184 — 15/15 grandeurs retrouvées
+   * - :doc:`scenes/froid_six_fluides_r_407c_10_kw_meunier_2010_tab_7_1`
+     - ch. 7, tableau 7.1 p. 183-184 — 8/8 grandeurs retrouvées
+   * - :doc:`scenes/froid_six_fluides_r_410a_10_kw_meunier_2010_tab_7_1`
+     - ch. 7, tableau 7.1 p. 183-184 — 15/15 grandeurs retrouvées
+   * - :doc:`scenes/froid_six_fluides_r_717_10_kw_meunier_2010_tab_7_1`
+     - ch. 7, tableau 7.1 p. 183-184 — 15/15 grandeurs retrouvées
    * - :doc:`scenes/froid_r_134a_9_bar_moran_2003_ex_8_6`
      - ch. 8, Example 8.6 p. 214-215 — 3/3 grandeurs retrouvées
    * - :doc:`scenes/froid_r_134a_ideal_moran_2003_ex_8_5`
@@ -201,6 +251,7 @@ Froid et cryogénie
 .. toctree::
    :hidden:
 
+   scenes/absorption_libr_h2o_simple_effet_100_kw_meunier_2010_tab_9_2
    scenes/absorption_nh3_h2o_tillner_roth_1998_tab_4
    scenes/absorption_nh3_lino3_sun_1998_tab_4_et_5
    scenes/absorption_a_simple_effet
@@ -215,6 +266,30 @@ Froid et cryogénie
    scenes/7_economiseur_a_injection_totale
    scenes/8_cascade_r744_r507a_evapocondenseur
    scenes/desurchauffeur_r134a_gicquel_2021_fig_11_1_et_11_5
+   scenes/froid_co2_transcritique_echangeur_interne_meunier_2010_tab_2_1
+   scenes/froid_bi_etage_injection_totale_nh3_isentropique_meunier_2010_p_188
+   scenes/froid_bi_etage_injection_totale_nh3_rendement_0_83_meunier_2010_p_188
+   scenes/froid_cascade_r_404a_r_23_isentropique_meunier_2010_p_210
+   scenes/froid_cascade_r_404a_r_23_rendement_0_5_meunier_2010_p_210
+   scenes/froid_cinq_fluides_r_134a_meunier_2010_tab_3_19
+   scenes/froid_cinq_fluides_r_22_meunier_2010_tab_3_19
+   scenes/froid_cinq_fluides_r_600a_meunier_2010_tab_3_19
+   scenes/froid_cinq_fluides_r_717_meunier_2010_tab_3_19
+   scenes/froid_cinq_fluides_r_718_meunier_2010_tab_3_19
+   scenes/froid_cycle_de_reference_r_134a_meunier_2010_tab_4_1
+   scenes/froid_cycle_de_reference_r_404a_meunier_2010_tab_4_1
+   scenes/froid_cycle_de_reference_r_717_meunier_2010_tab_4_1
+   scenes/froid_echangeur_liquide_vapeur_r_134a_meunier_2010_tab_4_6
+   scenes/froid_echangeur_liquide_vapeur_r_717_meunier_2010_tab_4_6
+   scenes/froid_mono_etage_nh3_30_30_isentropique_meunier_2010_p_188
+   scenes/froid_mono_etage_nh3_30_30_rendement_0_6_meunier_2010_p_188
+   scenes/froid_rendements_compresseur_cycle_constructeur_et_bitzer_w2na_meunier_2010_p_166_169
+   scenes/froid_six_fluides_r_134a_10_kw_meunier_2010_tab_7_1
+   scenes/froid_six_fluides_r_22_10_kw_meunier_2010_tab_7_1
+   scenes/froid_six_fluides_r_404a_10_kw_meunier_2010_tab_7_1
+   scenes/froid_six_fluides_r_407c_10_kw_meunier_2010_tab_7_1
+   scenes/froid_six_fluides_r_410a_10_kw_meunier_2010_tab_7_1
+   scenes/froid_six_fluides_r_717_10_kw_meunier_2010_tab_7_1
    scenes/froid_r_134a_9_bar_moran_2003_ex_8_6
    scenes/froid_r_134a_ideal_moran_2003_ex_8_5
    scenes/froid_r_134a_reel_moran_2003_ex_8_7
@@ -306,7 +381,7 @@ Hydraulique
 Composants et utilités
 ----------------------
 
-87 scènes, dont **70** validées par un exemple publié.
+88 scènes, dont **71** validées par un exemple publié.
 
 .. list-table::
    :header-rows: 1
@@ -350,6 +425,8 @@ Composants et utilités
      - ch. 25, Example 9 p. 25.22 — 1/1 grandeurs retrouvées
    * - :doc:`scenes/capteur_solaire_plan_kalogirou_2014_ex_4_2`
      - Example 4.2 p. 244-245, Table 4.4 — 1/1 grandeurs retrouvées
+   * - :doc:`scenes/centrale_d_air_comprime_bilan_atlas_copco_2015_ch_5`
+     - ch. 5 p. 114-122 (§ 5.3, 5.4.1, 5.4.2, 5.5, 5.7) — 7/7 grandeurs retrouvées
    * - :doc:`scenes/chaine_de_valeur_energetique`
      - aucune (scène de démonstration)
    * - :doc:`scenes/chambre_de_combustion_colannino_2006_ex_2_3`
@@ -510,6 +587,7 @@ Composants et utilités
    scenes/cta_recyclage_ashrae_fundamentals_2021_ch_1_ex_4
    scenes/cta_recuperation_ashrae_hvac_2008_ch_25_ex_9
    scenes/capteur_solaire_plan_kalogirou_2014_ex_4_2
+   scenes/centrale_d_air_comprime_bilan_atlas_copco_2015_ch_5
    scenes/chaine_de_valeur_energetique
    scenes/chambre_de_combustion_colannino_2006_ex_2_3
    scenes/chaudiere_biomasse_haydary_2019_ex_14_2

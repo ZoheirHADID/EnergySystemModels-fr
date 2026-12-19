@@ -73,7 +73,7 @@ Validation : ch. 13, Table 13.4 p. 290, Table 13.2 p. 281
 
 **Écart connu du modèle, déclaré.** T +0,06 K ; puissance 5,671 MJ/h pour 5,7 publiés (-0,5 %, valeur publiée arrondie au dixième).
 
-**Conclusion.** Relevé du 2026-12-17 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-19 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

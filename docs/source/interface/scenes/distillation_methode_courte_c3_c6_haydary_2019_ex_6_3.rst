@@ -87,7 +87,7 @@ Validation : ch. 6, éq. 6.13 et Example 6.3 p. 129-131, Fig. 6.8
 
 **Écart connu du modèle, déclaré.** alpha au point de bulle de l'alimentation (N_min -1,7 %, R_min -2,6 %, étage d'alimentation -0,08) ; Q_c partiel -7,1 %, Q_r -3,8 % (CoolProp PR contre HYSYS PR).
 
-**Conclusion.** Relevé du 2026-12-17 : les **6 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-19 : les **6 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="97.7194mm" height="42.3333mm"
+ viewBox="0 0 277 120"
+ xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"  version="1.2" baseProfile="tiny">
+<title>Centrale d'air comprime - bilan (Atlas Copco 2015 ch. 5)</title>
+<desc>Scène PyqtSimulator : Centrale d'air comprime - bilan (Atlas Copco 2015 ch. 5)</desc>
+<defs>
+</defs>
+<g fill="none" stroke="black" stroke-width="1" fill-rule="evenodd" stroke-linecap="square" stroke-linejoin="bevel" >
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,55,24)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,55,24)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+<image x="10.5399" y="0.0563632" width="50.9202" height="71.8873" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADMAAABICAYAAABbRM0oAAAACXBIWXMAAA9hAAAPYQGoP6dpAAABaUlEQVRoge3WP2sWQRAH4OeM0RjURiJCBAUtbAQxXyCIICkEGwvLWAULQQmCIAgi2FgLWtvEJoSIgiBGUAQFG4UUil/CSjGQYgJCAoH3370Rf093u3fL7O3M3BERERERERER/4ORPq3T4CDG8atPa7ZuFLexih94iU94gH1DjKtjx7CMSxvXM1jBVZzDC5weSmQdGsESJjeN78FNvMYFtaHxdkPr3HVc2Wb+MJ7gFR61ElEP3mM3pvER+/EMd3FS1dBxnMU31SAGblcXzzT4jT84hEX8VBs8gTd4iCP4jK8b9w1cN5vhb0s/j3ncwTUcVfVyX50W1fHWeohx4N6qYt+r0mkBY7iIW+oljeIyvmspzbo1i7lt5s+oTvYU91qJqAeNKvhTm8Yn8FhtYgrP1QnteBMqveZwADdUvUyrtr2kUvCf0aiU+6Jq4x0+qO9Qv/77hqKxwws9IiIiIiIiIiIiIiIiIiJiq3Vm0DEnzrnSJQAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#3c3c3c" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,55,24)"
+font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+>
+<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="-15" y="46" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+ >Centrale 450 l/s, 162 kW sur</text>
+<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="2.5" y="60" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+ >l'arbre (§ 5.3-5.7)</text>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,55,24)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,55,24)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,91,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#dbe220" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,91,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+<circle cx="0" cy="0" r="4"/>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,91,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,162,24)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,162,24)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+<image x="10.5399" y="0.0563632" width="50.9202" height="71.8873" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADMAAABICAYAAABbRM0oAAAACXBIWXMAAA9hAAAPYQGoP6dpAAABaUlEQVRoge3WP2sWQRAH4OeM0RjURiJCBAUtbAQxXyCIICkEGwvLWAULQQmCIAgi2FgLWtvEJoSIgiBGUAQFG4UUil/CSjGQYgJCAoH3370Rf093u3fL7O3M3BERERERERER/4ORPq3T4CDG8atPa7ZuFLexih94iU94gH1DjKtjx7CMSxvXM1jBVZzDC5weSmQdGsESJjeN78FNvMYFtaHxdkPr3HVc2Wb+MJ7gFR61ElEP3mM3pvER+/EMd3FS1dBxnMU31SAGblcXzzT4jT84hEX8VBs8gTd4iCP4jK8b9w1cN5vhb0s/j3ncwTUcVfVyX50W1fHWeohx4N6qYt+r0mkBY7iIW+oljeIyvmspzbo1i7lt5s+oTvYU91qJqAeNKvhTm8Yn8FhtYgrP1QnteBMqveZwADdUvUyrtr2kUvCf0aiU+6Jq4x0+qO9Qv/77hqKxwws9IiIiIiIiIiIiIiIiIiJiq3Vm0DEnzrnSJQAAAABJRU5ErkJggg==" />
+</g>
+
+<g fill="none" stroke="#3c3c3c" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,162,24)"
+font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+>
+<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="-15" y="46" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+ >Même besoin à 2 500 m, 35</text>
+<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="15.5" y="60" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+ >°C (§ 5.5)</text>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,162,24)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,162,24)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,198,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#dbe220" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,198,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+<circle cx="0" cy="0" r="4"/>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,198,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+</g>
+</svg>

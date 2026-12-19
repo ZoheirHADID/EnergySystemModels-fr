@@ -79,7 +79,7 @@ Validation : ch. 25, Example 4 p. 25.18
 
 **Écart connu du modèle, déclaré.** t2 6,60 pour 6,7 (q arrondi à 148 kW dans le livre) ; q +0,4 %.
 
-**Conclusion.** Relevé du 2026-12-17 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-19 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

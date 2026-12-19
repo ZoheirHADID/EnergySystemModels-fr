@@ -65,7 +65,7 @@ Validation : ch. 9, Example 9.6 p. 313-315
 
 **Écart connu du modèle, déclaré.** -0,06 % : air réel (CoolProp) contre gaz parfait de la Table T-9E.
 
-**Conclusion.** Relevé du 2026-12-17 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-19 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

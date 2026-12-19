@@ -11,6 +11,7 @@ Cycles thermodynamiques
    sink
    capteur_signaux
    compressor
+   centrale_air_comprime
    turbine
    pompe
    detente_distributeurs

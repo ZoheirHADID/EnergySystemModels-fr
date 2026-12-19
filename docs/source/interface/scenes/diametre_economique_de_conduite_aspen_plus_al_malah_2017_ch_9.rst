@@ -67,7 +67,7 @@ Validation : ch. 9, éq. 9.1-9.5 p. 251-252, Fig. 9.15-9.16 p. 260
 
 **Écart connu du modèle, déclaré.** D +0,57 % (285,02 mm) : vallée plate (12 $/an entre les deux diamètres), arrêt de l'optimiseur Complex d'Aspen. L'éq. 9.4 du livre, reprise par le Fortran d'Aspen, omet W -> kW : le nœud la reproduit sur choix, et calcule par défaut en unités cohérentes (102 mm).
 
-**Conclusion.** Relevé du 2026-12-17 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-19 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -67,7 +67,7 @@ Validation : ch. 6 p. 155-167, Fig. 6.16 (Fogler ex. 8.5)
 
 **Écart connu du modèle, déclaré.** Conversion +8,4 % (0,2237), T +3,0 K : enthalpie de formation du cétène. ATcT -48,57 kJ/mol (TRC -44,6, CRC -47,5, Yaws -47,7) ; la base d'Aspen, non publiée, implique -37,9 : avec cette valeur (champ Hf du nœud), X et T d'Aspen sont retrouvés à 0,01 kmol/h et 0,6 K.
 
-**Conclusion.** Relevé du 2026-12-17 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-19 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

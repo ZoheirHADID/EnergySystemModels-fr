@@ -65,7 +65,7 @@ Validation : ch. 4, Example 4.1 a, p. 86, Fig. 4.4
 
 **Écart connu du modèle, déclaré.** 7,95 kW pour « around 8 kW » : valeur publiée arrondie.
 
-**Conclusion.** Relevé du 2026-12-17 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-19 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

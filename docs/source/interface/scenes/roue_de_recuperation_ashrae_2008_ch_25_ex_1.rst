@@ -79,7 +79,7 @@ Validation : ch. 25, Example 1 p. 25.3-25.4
 
 **Écart connu du modèle, déclaré.** Humidités et échange total NON confrontés : l'exemple lit ses états d'entrée sur l'abaque, et ces lectures s'écartent des équations d'ASHRAE Fundamentals ch. 1 (voie d'AHU.air_humide) comme de CoolProp. À 24 °C / 50 % HR : w3 = 0,0088 publié contre 0,0093 calculé ; à 35 °C / 20 % HR : h1 = 54,2 publié contre 53,1. La roue applique exactement la méthode publiée (w2 = w1 - eps (w1 - w3), éq. 5a ; h idem) sur les vraies propriétés : w2 = w4 = 8,14 g/kg (7,95 publié), échange total 13,3 kW (15,5 avec les enthalpies publiées ; 16,62 avec cp = 1 et hfg = 2560, hypothèses de l'énoncé). Mesuré le 06/12/2026.
 
-**Conclusion.** Relevé du 2026-12-17 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-19 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------
