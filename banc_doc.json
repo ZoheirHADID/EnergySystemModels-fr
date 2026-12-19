@@ -2674,8 +2674,8 @@
   },
   "docs/source/interface/scenes.rst": {
    "blocs": 0,
-   "empreinte": "d7a93a11d94a0fff",
-   "mesure": "2026-12-17T08:28",
+   "empreinte": "e4e3d60d43694bfa",
+   "mesure": "2026-12-19T05:35",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
@@ -3690,6 +3690,21 @@
    "cran_max": 0,
    "recul": null
   },
+  "docs/source/interface/scenes/echangeur_eaux_usees_boucle_glycolee_rex_energido_arras_le_guilly_2015.rst": {
+   "blocs": 0,
+   "empreinte": "06ba16a8f948b9d7",
+   "mesure": "2026-12-19T05:35",
+   "figures": [
+    "../../images/scene_echangeur_eaux_usees_boucle_glycolee_rex_energido_arras_le_guilly_2015.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
   "docs/source/interface/scenes/filtre_de_cristaux_cuso4_split_fractions_aspen_plus_haydary_2019_ex_7_3.rst": {
    "blocs": 0,
    "empreinte": "74818aaf6bbd953e",
@@ -4116,6 +4131,21 @@
    "mesure": "2026-12-17T08:28",
    "figures": [
     "../../images/scene_paroi_composite_en_reseau_thermique.svg"
+   ],
+   "blocage": null,
+   "motif": "page de prose ou d'index",
+   "extraits": null,
+   "cran": 0,
+   "nom": "sans exemple",
+   "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/interface/scenes/pompe_a_chaleur_sur_eaux_usees_rex_energido_arras_le_guilly_2015.rst": {
+   "blocs": 0,
+   "empreinte": "38f35b8951116edd",
+   "mesure": "2026-12-19T05:35",
+   "figures": [
+    "../../images/scene_pompe_a_chaleur_sur_eaux_usees_rex_energido_arras_le_guilly_2015.svg"
    ],
    "blocage": null,
    "motif": "page de prose ou d'index",

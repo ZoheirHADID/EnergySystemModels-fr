@@ -5,13 +5,13 @@ Scènes d'exemple
 
 .. Page GÉNÉRÉE par tools/scenes_exemple.py — ne pas éditer à la main.
 
-La bibliothèque livre **150 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
+La bibliothèque livre **152 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
 des cycles, des machines frigorifiques, des réseaux hydrauliques et des chaînes
 de composants. Elles sont installées avec ``pip install energysystemmodels`` et
 se trouvent dans le menu **File > Exemples**, rangées en quatre dossiers. Chaque
 scène a **sa page** ci-dessous.
 
-**90 scènes sur 150 rejouent un exemple publié** (article, ouvrage ou norme) : leur
+**92 scènes sur 152 rejouent un exemple publié** (article, ouvrage ou norme) : leur
 page compare les valeurs publiées à celles que la scène affiche, avec l'écart.
 Les autres sont des scènes de démonstration, **sans validation par un cas
 publié** ; leur page le dit.
@@ -133,7 +133,7 @@ Cycles thermodynamiques
 Froid et cryogénie
 ------------------
 
-27 scènes, dont **12** validées par un exemple publié.
+28 scènes, dont **13** validées par un exemple publié.
 
 .. list-table::
    :header-rows: 1
@@ -193,6 +193,8 @@ Froid et cryogénie
      - ch. 13, Example 1 Pulldown Time, p. 13.4 — 1/1 grandeurs retrouvées
    * - :doc:`scenes/module_frigorifique_r290_de_vehicule_electrique`
      - aucune (scène de démonstration)
+   * - :doc:`scenes/pompe_a_chaleur_sur_eaux_usees_rex_energido_arras_le_guilly_2015`
+     - p. 9 (fiche Carrier 61WG 090), p. 14, 17-18 (moyennes d'octobre 2014) — 2/2 grandeurs retrouvées
    * - :doc:`scenes/separateur_r134a_gicquel_2021_fig_11_5`
      - ch. 11, Fig. 11.5 p. 291 — 2/2 grandeurs retrouvées
 
@@ -225,6 +227,7 @@ Froid et cryogénie
    scenes/machine_frigorifique
    scenes/mise_en_froid_d_une_saumure_ashrae_refrigeration_2018_ch_13
    scenes/module_frigorifique_r290_de_vehicule_electrique
+   scenes/pompe_a_chaleur_sur_eaux_usees_rex_energido_arras_le_guilly_2015
    scenes/separateur_r134a_gicquel_2021_fig_11_5
 
 Hydraulique
@@ -303,7 +306,7 @@ Hydraulique
 Composants et utilités
 ----------------------
 
-86 scènes, dont **69** validées par un exemple publié.
+87 scènes, dont **70** validées par un exemple publié.
 
 .. list-table::
    :header-rows: 1
@@ -397,6 +400,8 @@ Composants et utilités
      - ch. 6, éq. 6.13 et Example 6.3 p. 129-131, Fig. 6.8 — 6/6 grandeurs retrouvées
    * - :doc:`scenes/distributeur_servovalve_guillon_1991_ti_b_6071`
      - § 3.4 p. 20 (exemple de choix de servovalve) — 3/3 grandeurs retrouvées
+   * - :doc:`scenes/echangeur_eaux_usees_boucle_glycolee_rex_energido_arras_le_guilly_2015`
+     - p. 6 (fiche Alfa Laval ALSHE SW 625) et p. 16-17 (moyennes d'octobre 2014) — 2/2 grandeurs retrouvées
    * - :doc:`scenes/filtre_de_cristaux_cuso4_split_fractions_aspen_plus_haydary_2019_ex_7_3`
      - ch. 7, Example 7.3 p. 162-163, Table 7.5 — 2/2 grandeurs retrouvées
    * - :doc:`scenes/flash_c3_c6_a_v_f_impose_peng_robinson_aspen_hysys_haydary_2019_ex_6_1`
@@ -530,6 +535,7 @@ Composants et utilités
    scenes/distillation_methode_courte_gilliland_1940_cas_v
    scenes/distillation_methode_courte_c3_c6_haydary_2019_ex_6_3
    scenes/distributeur_servovalve_guillon_1991_ti_b_6071
+   scenes/echangeur_eaux_usees_boucle_glycolee_rex_energido_arras_le_guilly_2015
    scenes/filtre_de_cristaux_cuso4_split_fractions_aspen_plus_haydary_2019_ex_7_3
    scenes/flash_c3_c6_a_v_f_impose_peng_robinson_aspen_hysys_haydary_2019_ex_6_1
    scenes/flash_du_reacteur_n_octane_peng_robinson_aspen_hysys_foo_2023_ch_13

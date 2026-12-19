@@ -775,6 +775,30 @@ def obs_groupe_raccorde(m):
             "de votre machine.")
 
 
+def obs_arras_echangeur(m):
+    h = "Echangeur spirale ALSHE SW 625"
+    return (f"L'échangeur transfère **{fr(m.v(h, 'Puissance (kW)'))} kW** (efficacité "
+            f"{fr(m.v(h, 'Efficacité ε (-)'), 3)}). Les eaux usées sortent à "
+            f"{fr(m.v('Rejet eaux usees', 'Température (°C)'))} °C et la boucle glycolée à "
+            f"{fr(m.v('Vers PAC', 'Température (°C)'))} °C. **À essayer.** Passez le débit d'eaux usées "
+            "au débit de la fiche (60 m³/h, soit 16,651 kg/s) : la puissance monte à 105,4 kW et les eaux usées "
+            "ne sortent plus qu'à 13,99 °C. **Piège.** La boucle glycolée est calculée en eau : la concentration "
+            "du glycol n'est pas publiée.")
+
+
+def obs_arras_pac(m):
+    g = "2 PAC Carrier 61WG 090"
+    qh, w = m.v(g, "Chaleur rejetée (kW)"), m.v(g, "Puissance compresseur (kW)")
+    return (f"Les deux PAC livrent **{fr(qh)} kW** au chauffage pour {fr(w)} kW au compresseur, soit un COP "
+            f"de {fr(qh / w, 2)}. Le chauffage part à {fr(m.v(g, 'T sortie fluide chaud (°C)'))} °C ; "
+            f"évaporation à {fr(m.v(g, 'T évaporation (°C)'))} °C, condensation à "
+            f"{fr(m.v(g, 'T condensation (°C)'))} °C. **À essayer.** Mettez les deux approches à 1 K et le "
+            "rendement isentropique à 0,6256 (ce réglage redonne aussi le COP 4,31 de la fiche) : le COP ne "
+            "bouge presque pas (4,47). Le calage ne dépend donc pas du choix des approches. **Piège.** Le nœud "
+            "tourne à pleine charge en régime permanent ; il ne voit ni les deux étages de puissance ni les "
+            "cycles marche/arrêt des PAC réelles.")
+
+
 def obs_reseau_vapeur(m):
     c, n = "Ligne principale calorifugee", "Antenne nue"
     qc, qn = m.v(c, "Déperdition (kW)"), m.v(n, "Déperdition (kW)")
@@ -1040,6 +1064,12 @@ SCENES: dict[str, tuple[str, callable]] = {
     '4 - Composants et utilites/Volume de batiment - CTA et echangeur EC.json': (
         "Un bureau de 300 m³ en hiver, par −5 °C. Une CTA récupère la chaleur de l'air repris pour préchauffer 600 m³/h d'air neuf, puis une batterie à eau chaude à 70 °C termine le chauffage. Le nœud *Volume de bâtiment* donne ce qu'il reste à fournir dans la pièce.",
         obs_volume_cta),
+    '4 - Composants et utilites/Echangeur eaux usees - boucle glycolee (REX Energido Arras, Le Guilly 2015).json': (
+        "La récupération de chaleur sur les eaux usées d'Arras (Energido, Veolia), qui chauffe les bassins du centre aquatique Aquarena. Un échangeur spiralé Alfa Laval reçoit 26 m³/h d'eaux usées à 15,5 °C et 40 m³/h de boucle glycolée à 9,5 °C. Ce sont les moyennes d'octobre 2014.",
+        obs_arras_echangeur),
+    '2 - Froid et cryogenie/Pompe a chaleur sur eaux usees (REX Energido Arras, Le Guilly 2015).json': (
+        "Les deux pompes à chaleur Carrier 61WG 090 (R410A) d'Arras, vues comme une seule machine. Elles prennent la chaleur de la boucle glycolée, qui passe de 11,9 à 9,5 °C, et chauffent l'eau des bassins, qui arrive à 42,3 °C. Le rendement isentropique est calé sur la fiche Carrier.",
+        obs_arras_pac),
     '3 - Hydraulique/Reseau synthetique - 164 noeuds.json': (
         "Un réseau d'eau de 164 nœuds : une pompe, 65 tuyaux, 60 coudes, 9 vannes TA et un té. Il montre que le solveur traite un grand réseau ; ce n'est pas une installation réelle.",
         obs_synthetique),

@@ -4136,3 +4136,10 @@ expliqués dans la page.
 - **Fait.** Figure `006_pinch_limites_gcc.svg` (`generate_pinch_limites_plot`) : les **deux cas limites publiés** de la page, en deux panneaux : le problème à **seuil** (GCC qui s'arrête à l'extrémité, Qh,min = 0, Qc,min = 170 kW) et le **pincement unique** (zéro à 110 °C, Qh,min = 170, Qc,min = 60 kW). Lue depuis `PinchAnalysis.Object.GCC` (T_shifted, cumulative_delta_H). `assert` sur `pinch_case`, Qh,min, Qc,min et Pinch_Temperatures — toutes valeurs publiées de la page. Le cas « multiple » n'a **pas** été tracé : la page ne publie pas de jeu de flux qui le produise (le fragment donné rend « unique »).
 - **Banc.** `--page …/limites.rst` : cran 5, 8 blocs, 0 recul (339/339). **Cliquet.** 3 862 citations, **0 nom faux**. **Build.** rc 0.
 - **Suivant.** `usage/section-6-autres` (renvois, dernière page sans figure) ou retour au programme (F6/F10/G4).
+
+## 2026-12-19 (278) — Pages des deux scènes Energido Arras (échangeur EU/EG, PAC Carrier)
+
+- **Unité.** `interface/scenes` (F9) : la bibliothèque a livré deux scènes de validation (VB89, Le Guilly 2015).
+- **Fait.** Côté bibliothèque (loop ESM, `7ac0482c`, PyPI 202612190512) : les deux scènes inscrites à `validation_publications.CAS`, écarts déclarés. Ici : fiches et fonctions `obs_arras_echangeur`, `obs_arras_pac` dans `tools/scenes_exemple.py` (« À essayer » mesurés : EU à 60 m³/h → 105,4 kW, 13,99 °C ; approches 1/1 K et η_is 0,6256 → COP 4,47) ; pages et SVG générés par `scenes_exemple.py Energido` ; section Validation lue dans le catalogue (2/2 grandeurs dans la tolérance pour chacune ; COP 4,45 contre 3,84, +16 %, déclaré). La génération complète a été **tuée faute de mémoire** (1,1 Go libres) et n'est pas relancée : l'index `interface/scenes.rst` est complété à la main au format exact du générateur (152 scènes, 92 validées ; familles 2 et 4 : 28/13 et 87/70).
+- **Banc.** 3 pages mesurées, 341/341, 0 recul. **Build.** rc 0 (`-W`).
+- **Suivant.** Régénération complète des scènes quand la mémoire le permet (date de l'index inchangée au 17/12) ; G4 et F10 inchangés.

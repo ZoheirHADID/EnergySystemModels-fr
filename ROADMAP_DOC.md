@@ -402,6 +402,9 @@ sans page**, traités un par tour dans cet ordre :
   **150 pages** (118 → 150), **90 scènes validées sur 150** (59 → 90) ; 32 SVG ajoutés ;
   `interface/scenes.rst` régénéré ; banc `--static` 339/339 (154 cran 5, 0 recul) ;
   cliquet 0 nom faux ; build rc 0.
+  **2026-12-19 (it. 278)** : 2 scènes Energido Arras (VB89, `le_guilly_2015`) → **152 pages**, **92 validées** ;
+  génération complète tuée faute de mémoire (non relancée, consigne de la reprise) : les 2 pages
+  par `scenes_exemple.py Energido`, index complété au format du générateur ; banc 341/341, build rc 0.
 - `ouvert, côté bibliothèque` **F10 — une scène validée par article pour chaque
   configuration** (demande de l'utilisateur, 2026-12-08) : 58 scènes de démonstration
   sans cas publié, dont **les 19 scènes hydrauliques** (aucune validée). La
