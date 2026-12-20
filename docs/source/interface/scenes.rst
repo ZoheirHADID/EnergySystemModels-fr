@@ -5,18 +5,18 @@ Scènes d'exemple
 
 .. Page GÉNÉRÉE par tools/scenes_exemple.py — ne pas éditer à la main.
 
-La bibliothèque livre **178 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
+La bibliothèque livre **179 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
 des cycles, des machines frigorifiques, des réseaux hydrauliques et des chaînes
 de composants. Elles sont installées avec ``pip install energysystemmodels`` et
 se trouvent dans le menu **File > Exemples**, rangées en quatre dossiers. Chaque
 scène a **sa page** ci-dessous.
 
-**118 scènes sur 178 rejouent un exemple publié** (article, ouvrage ou norme) : leur
+**119 scènes sur 179 rejouent un exemple publié** (article, ouvrage ou norme) : leur
 page compare les valeurs publiées à celles que la scène affiche, avec l'écart.
 Les autres sont des scènes de démonstration, **sans validation par un cas
 publié** ; leur page le dit.
 
-Chaque page a été produite le 2026-12-19 en ouvrant la scène **comme le fait
+Chaque page a été produite le 2026-12-20 en ouvrant la scène **comme le fait
 l'IHM**, puis en cliquant sur **Simuler** : l'export de la scène, les nœuds
 qu'elle emploie et les valeurs que ses nœuds affichent sont relevés, pas
 recopiés. Quand une scène ne calcule pas ce qu'elle annonce, sa page le dit.
@@ -133,7 +133,7 @@ Cycles thermodynamiques
 Froid et cryogénie
 ------------------
 
-53 scènes, dont **38** validées par un exemple publié.
+54 scènes, dont **39** validées par un exemple publié.
 
 .. list-table::
    :header-rows: 1
@@ -201,6 +201,8 @@ Froid et cryogénie
      - ch. 4, tableau 4.6 p. 138-140 — 5/5 grandeurs retrouvées
    * - :doc:`scenes/froid_echangeur_liquide_vapeur_r_717_meunier_2010_tab_4_6`
      - ch. 4, tableau 4.6 p. 138-140 — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/froid_groupe_r_407c_deux_regimes_meunier_2010_tab_11_1`
+     - ch. 11, § 11.2, tableaux 11.1a et 11.1b p. 292-293 — 16/16 grandeurs retrouvées
    * - :doc:`scenes/froid_mono_etage_nh3_30_30_isentropique_meunier_2010_p_188`
      - ch. 7, exemple p. 188-189 — 2/2 grandeurs retrouvées
    * - :doc:`scenes/froid_mono_etage_nh3_30_30_rendement_0_6_meunier_2010_p_188`
@@ -281,6 +283,7 @@ Froid et cryogénie
    scenes/froid_cycle_de_reference_r_717_meunier_2010_tab_4_1
    scenes/froid_echangeur_liquide_vapeur_r_134a_meunier_2010_tab_4_6
    scenes/froid_echangeur_liquide_vapeur_r_717_meunier_2010_tab_4_6
+   scenes/froid_groupe_r_407c_deux_regimes_meunier_2010_tab_11_1
    scenes/froid_mono_etage_nh3_30_30_isentropique_meunier_2010_p_188
    scenes/froid_mono_etage_nh3_30_30_rendement_0_6_meunier_2010_p_188
    scenes/froid_rendements_compresseur_cycle_constructeur_et_bitzer_w2na_meunier_2010_p_166_169

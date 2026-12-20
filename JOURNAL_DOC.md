@@ -4171,3 +4171,10 @@ expliqués dans la page.
 - **Fait.** Section « Rendements d'un compresseur ouvert : Bitzer W2NA » : à quoi servent les deux rendements, code exécuté (`PYTHONPATH=../EnergySystemModels/src`, `py -3.13` ; `Compressor` à η = 1 pour la référence isentropique), sortie réelle (débit 0,02119 kg/s, 23,1 m³/h, ηv 0,826, wis 241,59 kJ/kg, T2is 129,69 °C, ηeff 0,788 pour 0,02109 / 23 / 0,82 / 241,63 / 129,07 / 0,784), écarts expliqués (h liquide du livre −0,46 %, REFPROP), piège (hermétique : puissance électrique seule), renvoi à la scène livrée le jour même (VB92, `f635bb98`), encadré Validation.
 - **Banc.** `--page …/compressor.rst` : cran 5, 20 blocs, 0 recul. **Build.** rc 0 (`-W --keep-going`).
 - **Suivant.** Page de la scène R-407C (Meunier tab. 11.1) à la prochaine régénération des scènes ; symboles P&ID dans les images des scènes quand VB116 aura changé les icônes des nœuds (étape 2).
+
+## 2026-12-20 (283) — Scènes : symboles P&ID (VB116) et page R-407C
+
+- Unité : pages et images des 179 scènes du menu Exemples, régénérées dossier par dossier après le passage des nœuds PyqtSimulator aux symboles P&ID de la plateforme (VB116 étape 6, ESM 202612200330) : dossiers 1 à 3 (`adf1675`), dossier 4 (`a441d57`), puis génération complète qui écrit l'index `interface/scenes.rst`.
+- Ajout : page de la scène « Groupe R-407C deux régimes » (Meunier 2010, tab. 11.1), entrée dans l'index.
+- Build : Sphinx strict, 0 avertissement.
+- Suivant : reprise de la file ROADMAP (pages des items ESM suivants : VB99 sécheurs et réseau d'air comprimé quand il sera livré).
