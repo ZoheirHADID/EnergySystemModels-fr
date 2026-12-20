@@ -84,7 +84,7 @@ Validation : ch. 8, Example 8.5 p. 212-213
 
 **Écart connu du modèle, déclaré.** Tables R-134a du livre contre CoolProp ; W et Q publiés à 2 ou 3 chiffres.
 
-**Conclusion.** Relevé du 2026-12-19 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-20 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -8,7 +8,7 @@ Cycle de Brayton ideal (Moran 2003 ex. 9.3)
 .. figure:: ../../images/scene_cycle_de_brayton_ideal_moran_2003_ex_9_3.svg
    :alt: Scène Cycle de Brayton ideal (Moran 2003 ex. 9.3)
    :align: center
-   :width: 617px
+   :width: 623px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -81,7 +81,7 @@ Validation : ch. 9, Example 9.3 p. 238-240
 
 **Écart connu du modèle, déclaré.** Table A-22 du livre (air, cp variable) contre CoolProp.
 
-**Conclusion.** Relevé du 2026-12-19 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-20 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

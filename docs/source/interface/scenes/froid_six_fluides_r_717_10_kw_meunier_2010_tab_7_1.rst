@@ -171,7 +171,7 @@ Validation : ch. 7, tableau 7.1 p. 183-184
 
 **Écart connu du modèle, déclaré.** CoolProp : T2is 93,5 / 127,0 / 154,5 °C pour 93,8 / 127,2 / 154,5.
 
-**Conclusion.** Relevé du 2026-12-19 : les **15 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-20 : les **15 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

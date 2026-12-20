@@ -8,7 +8,7 @@ Groupe froid raccorde - eau glacee et condenseur a eau
 .. figure:: ../../images/scene_groupe_froid_raccorde_eau_glacee_et_condenseur_a_eau.svg
    :alt: Scène Groupe froid raccorde - eau glacee et condenseur a eau
    :align: center
-   :width: 476px
+   :width: 473px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les

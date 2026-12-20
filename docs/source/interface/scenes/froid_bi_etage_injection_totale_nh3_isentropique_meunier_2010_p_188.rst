@@ -104,7 +104,7 @@ Validation : ch. 7, § 7.1.2, exemple p. 188-189
 
 **Écart connu du modèle, déclaré.** CoolProp : COP 3,549 (η = 1) et 2,908 (η = 0,83, désurchauffe du refoulement BP réel dans la bouteille, comme la formule du livre) ; T refoulement HP 71,90 °C. Les COP isentropiques par étage du livre (BP 7,67, HP 7,47) sont inversés : CoolProp donne BP 7,47 et HP 7,67 ; non contrôlés.
 
-**Conclusion.** Relevé du 2026-12-19 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-20 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

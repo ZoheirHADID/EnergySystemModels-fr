@@ -114,7 +114,7 @@ Validation : ch. 9, § 9.1, tableau 9.2 p. 251-252
 
 **Écart connu du modèle, déclaré.** Équilibre ASHRAE (ch. 30) contre le logiciel du livre : x7 60,91 % pour 61,19 (-0,28 point), h5 65,6 pour 66,35 kJ/kg, h7 185,5 pour 188,6.
 
-**Conclusion.** Relevé du 2026-12-19 : les **6 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-20 : les **6 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

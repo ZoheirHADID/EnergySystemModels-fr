@@ -166,7 +166,7 @@ Validation : ch. 7, tableau 7.1 p. 183-184
 
 **Écart connu du modèle, déclaré.** Coquilles du livre, non contrôlées : la colonne des débits (65,36 g/s à 3 bar) ne vaut pas 10 kW / Δh0 (59,2 g/s), alors que les débits volumiques publiés le valent ; Δh0 à 1 bar 158,0 publié pour 152,0 recalculé (le débit aspiré 46,7 m3/h publié correspond à 152,0).
 
-**Conclusion.** Relevé du 2026-12-19 : les **14 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-20 : les **14 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

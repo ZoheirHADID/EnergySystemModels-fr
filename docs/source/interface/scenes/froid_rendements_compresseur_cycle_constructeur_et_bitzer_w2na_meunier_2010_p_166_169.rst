@@ -186,7 +186,7 @@ Validation : ch. 6, § 6.2.1-6.2.2, tableaux 6.1-6.4 p. 166-169
 
 **Écart connu du modèle, déclaré.** NH3 : Δh0 1 047,6 kJ/kg pour 1 052,44 (−0,46 %, h du liquide à 50 °C du livre), d'où débit +0,5 %, ηv 0,826 pour 0,82 et ηeff 0,788 pour 0,784 ; T2is 129,69 °C pour 129,07 (REFPROP dans le livre). Non contrôlé : « 36,2 m3/h » p. 166, incohérent avec 10,2 dm3/s (= 36,7 m3/h).
 
-**Conclusion.** Relevé du 2026-12-19 : les **18 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-20 : les **18 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg width="88.9mm" height="47.9778mm"
- viewBox="0 0 252 136"
+<svg width="88.9mm" height="48.3306mm"
+ viewBox="0 0 252 137"
  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"  version="1.2" baseProfile="tiny">
 <title>Groupe froid a charge partielle (ASHRAE 2024 ch. 43 fig. 13)</title>
 <desc>Scène PyqtSimulator : Groupe froid a charge partielle (ASHRAE 2024 ch. 43 fig. 13)</desc>
@@ -26,15 +26,15 @@ font-family="Helvetica" font-size="12" font-weight="400" font-style="normal"
 <g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,36.5,24)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
-<image x="0" y="0" width="72" height="72" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAACXBIWXMAAA9hAAAPYQGoP6dpAAADhUlEQVR4nO3aW6jUVRTH8c+cTnTOUxJ1pDAfMk4SkhkUiXR56MEuFGHYQ2FBVA9BVBCVUARqRBcKKqiwC9VDFyzLioiiqB560dIKBTEoDSlLwrDAUHtYfzkyqefMf/Z/Zk/tL2wGZmavtec3e6+919p/CoVCoVAoFAqFQqFQKBT+U7Rq9luE2zEj4ViaZBsew6pOO9YR6FK8i0+xAftr2OglLZyBC3EZ3mva4VtCmEHjGzH2jhiq4egEfF+jX7/ZIsbeEXUE+l9RBJqEItAkNC3Q8XgB0xr20xhNCzQb1+PUKX5/etWyYbjfA2jj2er1ir6O4iBSzaAWRjvsM+rfB9VjqpYNqQS6ET/jTpP/wBEsxQ5ck8h/Y6QSaBVW4yF8J5ZI++xo4SpsxHK8JlKWrEkl0G9YgnPxqxDrQ5xSfT6OT/CGSBzPxg34PZH/ds7Ej1jYkP0j8oUQ4HAM4Vr8hL0imd2HH3C1IyfIH1StG07En5XPOQe9v1qMvSOa2Ob34XU8JQSCPXgCb2o2+x/BWrEB3IRvuzWYWqAWLhdxaIVYVvAZHhZVgIsT+zzAMNZgTGwWK1MYTSnQHBF33sZOzMey6rOlOF9M/ferNjuh75aoT12E+/FIKsOpBLoSX+N0Eazn48u273yOc0RwPkvUZ1IF0ZewoPK5IpFNpBNoI+7BaXhZxKFDsRfPi13tXmzu0m8L94lNYQPOkzjGpUo1NlVtquzCg136HMJzItd7R8ziw/0xtcktF5sqR+MVLBZi36IBcWheoN1trykYFceISyq7F4jDZyM0Xe74CieJGJWCcRHsF4pjw3Fic2iMXlQUtyew0cLNQvBZYuZvEgfQRhmEkuuYOFs9Lc5Z00RS/GIvnOccpGfgDpEy7MFdWIfHxTLrCTkKdJRIE5bgb1FlXCMu/T4S1949I0eBRsQ18QN4Umzjm/GLiEM9JUeBdpso8g+LpfYMXhW1pp6So0AHGBbLai5m9nMQufKoeBpjcT8HkfM2fyxuFWXavpHjDBoTT2LMEwG6r+Qm0JiIOetF8avbBPRj/NGNgdwEGhfLfp4aj8sdgutEMa02uQk0U9zN/5XA1n5x9dMVuQm0s2rZkPMulgV1BNph4sZ0kJglxt4RdZbYShOPAa83GI8BzxXXUnfX6VyHRbgNJ9fs32u2ijJJip2xUCgUCoVCoVAoFAqFQmGQ+Qeywp1Usz/F1wAAAABJRU5ErkJggg==" />
+<image x="0" y="0" width="72" height="72" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAACXBIWXMAAA9hAAAPYQGoP6dpAAAEFElEQVR4nO3bT4hXVRTA8Y9pxEwwbqIki6yFaVmItiihjUhEJDStwtJFi6AWYVm0SbQCoSihFrUpKLLc2B+yoCJcWFGLdAaHUMpgNBWLIpJoEGymxbmP34zp+73fzPu9mbH7hcvj93vnnXvu4b5z7zm/+yOTyWQymUwmk8lkMpkZxpxJPjcvtdnEmdS6yip8idMYm2XtdLJ9VScD7mQG3YlP8Ce+wUgnHc0AenAb5uMufFan8otwFD/j8joVN8wVYgxHxZhqY6mYptvqVDpNbBNjWVJFuKoXF6brr5OxaIZRjOGqKsK1TrMLkeygNmQHtSE7qA3ZQW0o0oWbsbpEbnG69nbJjkViK3Fl+nwCBzHchb6KMdyLZSVye3Cg+LBLte36zhoN7cEmDJT0N5Bkemrsd2dJf+PbLlqpxmVYXqJ0BZ7HE3ipBiP78YrYi/yC3diHk+n+AqzEWrH7PYZH8UENfW/Ci3gK+0vkBvFbVaVrhFc3Tsm0iHlbk65hrMfcEvm5SWY4PbPV1OPmxqRrzRT1TKAuB21Nej5CXwfP9YlZNoYtU7ShIwc1uYr1i8H9LmLK01iHG7SvLZ3CPfhYOLm/a1aeRVNFrx4Rc46Iwd0oYt6D6XophsR7X7QD+Gucjn9wf/r+ZXyqgZJLUw56RATkDWJlGsCOdG+OSIaXp7Yaj+E6/GSi0wbFLHwTD2N7tw1vykEPiNXq3XPcGxOr1DHxChX04SYtx/Wnz6dEdXC9C8RBi8QAXxevSVVO4evUCubheuGYO5Lu4RpsPC9NBOml6bqvBl1n8L3WfqhS0WsqNOGgIn04WSrVGYWuhaVSNZCT1TY04aAT6bqgRp2FruM16jwnTQTpg+m6sgZdF4sgXWwUD5bI1kITDhoW+5e1IrequpL1iTLM8nFtmVjd+pLOIzXb+h+aikE7RFa+7hz35uBq4cDNeA+H8QfewO1iw7gZ1+JJXIK3u2615jaKr4ok8TmxTBepRtF6RQoxiC9EOWLIxFSD+FX0GfHj32tNGN6Ug0ZEPed9fC7qMANi8ziIH7U/WDAX7+AaEYNm1E/fdZc7duus3DFfpCGNlzuqUmfBbItWwWyD9gWzDVoFsy0mf2SnoCMHFa9YlZIr5YOpwqiIIUXJ4i28IGbHdyaWXG/B3VoHDvrx4RT7pzWGFaVSZ5Vcp6to/7iIR+frb3+SmbaifTGDnsVXJUoXi/rLUI2GjoisfLvIypdo5VbHcUh3MvUh3CdWwR9K5PZ0orSuGDQTmLE16VlJdlAbsoPakB3UhuygNlR1UFGYms0nXAuKMRyrU+n/9hhw1Wx+FA+Jg+SH8C3+noSB00kvbtU6SD7ajU5WYa/Z+1eEvbr4V4Tx5D+zZDKZTCaTyWQymUwmM138CzDZXtOsqWO5AAAAAElFTkSuQmCC" />
 </g>
 
 <g fill="none" stroke="#3c3c3c" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,36.5,24)"
 font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
 >
-<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="1.5" y="70" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="1.5" y="71" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
  >Groupe à vis, 52 % de</text>
-<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="25.5" y="84" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="25.5" y="85" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
  >charge</text>
 </g>
 
@@ -72,15 +72,15 @@ font-family="Helvetica" font-size="12" font-weight="400" font-style="normal"
 <g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,143.5,24)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
-<image x="0" y="0" width="72" height="72" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAACXBIWXMAAA9hAAAPYQGoP6dpAAADhUlEQVR4nO3aW6jUVRTH8c+cTnTOUxJ1pDAfMk4SkhkUiXR56MEuFGHYQ2FBVA9BVBCVUARqRBcKKqiwC9VDFyzLioiiqB560dIKBTEoDSlLwrDAUHtYfzkyqefMf/Z/Zk/tL2wGZmavtec3e6+919p/CoVCoVAoFAqFQqFQKBT+U7Rq9luE2zEj4ViaZBsew6pOO9YR6FK8i0+xAftr2OglLZyBC3EZ3mva4VtCmEHjGzH2jhiq4egEfF+jX7/ZIsbeEXUE+l9RBJqEItAkNC3Q8XgB0xr20xhNCzQb1+PUKX5/etWyYbjfA2jj2er1ir6O4iBSzaAWRjvsM+rfB9VjqpYNqQS6ET/jTpP/wBEsxQ5ck8h/Y6QSaBVW4yF8J5ZI++xo4SpsxHK8JlKWrEkl0G9YgnPxqxDrQ5xSfT6OT/CGSBzPxg34PZH/ds7Ej1jYkP0j8oUQ4HAM4Vr8hL0imd2HH3C1IyfIH1StG07En5XPOQe9v1qMvSOa2Ob34XU8JQSCPXgCb2o2+x/BWrEB3IRvuzWYWqAWLhdxaIVYVvAZHhZVgIsT+zzAMNZgTGwWK1MYTSnQHBF33sZOzMey6rOlOF9M/ferNjuh75aoT12E+/FIKsOpBLoSX+N0Eazn48u273yOc0RwPkvUZ1IF0ZewoPK5IpFNpBNoI+7BaXhZxKFDsRfPi13tXmzu0m8L94lNYQPOkzjGpUo1NlVtquzCg136HMJzItd7R8ziw/0xtcktF5sqR+MVLBZi36IBcWheoN1trykYFceISyq7F4jDZyM0Xe74CieJGJWCcRHsF4pjw3Fic2iMXlQUtyew0cLNQvBZYuZvEgfQRhmEkuuYOFs9Lc5Z00RS/GIvnOccpGfgDpEy7MFdWIfHxTLrCTkKdJRIE5bgb1FlXCMu/T4S1949I0eBRsQ18QN4Umzjm/GLiEM9JUeBdpso8g+LpfYMXhW1pp6So0AHGBbLai5m9nMQufKoeBpjcT8HkfM2fyxuFWXavpHjDBoTT2LMEwG6r+Qm0JiIOetF8avbBPRj/NGNgdwEGhfLfp4aj8sdgutEMa02uQk0U9zN/5XA1n5x9dMVuQm0s2rZkPMulgV1BNph4sZ0kJglxt4RdZbYShOPAa83GI8BzxXXUnfX6VyHRbgNJ9fs32u2ijJJip2xUCgUCoVCoVAoFAqFQmGQ+Qeywp1Usz/F1wAAAABJRU5ErkJggg==" />
+<image x="0" y="0" width="72" height="72" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAACXBIWXMAAA9hAAAPYQGoP6dpAAAEFElEQVR4nO3bT4hXVRTA8Y9pxEwwbqIki6yFaVmItiihjUhEJDStwtJFi6AWYVm0SbQCoSihFrUpKLLc2B+yoCJcWFGLdAaHUMpgNBWLIpJoEGymxbmP34zp+73fzPu9mbH7hcvj93vnnXvu4b5z7zm/+yOTyWQymUwmk8lkMpkZxpxJPjcvtdnEmdS6yip8idMYm2XtdLJ9VScD7mQG3YlP8Ce+wUgnHc0AenAb5uMufFan8otwFD/j8joVN8wVYgxHxZhqY6mYptvqVDpNbBNjWVJFuKoXF6brr5OxaIZRjOGqKsK1TrMLkeygNmQHtSE7qA3ZQW0o0oWbsbpEbnG69nbJjkViK3Fl+nwCBzHchb6KMdyLZSVye3Cg+LBLte36zhoN7cEmDJT0N5Bkemrsd2dJf+PbLlqpxmVYXqJ0BZ7HE3ipBiP78YrYi/yC3diHk+n+AqzEWrH7PYZH8UENfW/Ci3gK+0vkBvFbVaVrhFc3Tsm0iHlbk65hrMfcEvm5SWY4PbPV1OPmxqRrzRT1TKAuB21Nej5CXwfP9YlZNoYtU7ShIwc1uYr1i8H9LmLK01iHG7SvLZ3CPfhYOLm/a1aeRVNFrx4Rc46Iwd0oYt6D6XophsR7X7QD+Gucjn9wf/r+ZXyqgZJLUw56RATkDWJlGsCOdG+OSIaXp7Yaj+E6/GSi0wbFLHwTD2N7tw1vykEPiNXq3XPcGxOr1DHxChX04SYtx/Wnz6dEdXC9C8RBi8QAXxevSVVO4evUCubheuGYO5Lu4RpsPC9NBOml6bqvBl1n8L3WfqhS0WsqNOGgIn04WSrVGYWuhaVSNZCT1TY04aAT6bqgRp2FruM16jwnTQTpg+m6sgZdF4sgXWwUD5bI1kITDhoW+5e1IrequpL1iTLM8nFtmVjd+pLOIzXb+h+aikE7RFa+7hz35uBq4cDNeA+H8QfewO1iw7gZ1+JJXIK3u2615jaKr4ok8TmxTBepRtF6RQoxiC9EOWLIxFSD+FX0GfHj32tNGN6Ug0ZEPed9fC7qMANi8ziIH7U/WDAX7+AaEYNm1E/fdZc7duus3DFfpCGNlzuqUmfBbItWwWyD9gWzDVoFsy0mf2SnoCMHFa9YlZIr5YOpwqiIIUXJ4i28IGbHdyaWXG/B3VoHDvrx4RT7pzWGFaVSZ5Vcp6to/7iIR+frb3+SmbaifTGDnsVXJUoXi/rLUI2GjoisfLvIypdo5VbHcUh3MvUh3CdWwR9K5PZ0orSuGDQTmLE16VlJdlAbsoPakB3UhuygNlR1UFGYms0nXAuKMRyrU+n/9hhw1Wx+FA+Jg+SH8C3+noSB00kvbtU6SD7ajU5WYa/Z+1eEvbr4V4Tx5D+zZDKZTCaTyWQymUwmM138CzDZXtOsqWO5AAAAAElFTkSuQmCC" />
 </g>
 
 <g fill="none" stroke="#3c3c3c" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,143.5,24)"
 font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
 >
-<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="1.5" y="70" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="1.5" y="71" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
  >Groupe à vis, 72 % de</text>
-<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="25.5" y="84" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="25.5" y="85" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
  >charge</text>
 </g>
 
