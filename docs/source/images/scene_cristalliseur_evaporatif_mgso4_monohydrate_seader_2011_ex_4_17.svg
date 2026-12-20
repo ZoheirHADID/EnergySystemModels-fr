@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg width="61.7361mm" height="52.9167mm"
- viewBox="0 0 175 150"
+<svg width="61.7361mm" height="51.5056mm"
+ viewBox="0 0 175 146"
  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"  version="1.2" baseProfile="tiny">
 <title>Cristalliseur evaporatif MgSO4, monohydrate (Seader 2011 ex. 4.17)</title>
 <desc>Scène PyqtSimulator : Cristalliseur evaporatif MgSO4, monohydrate (Seader 2011 ex. 4.17)</desc>
@@ -18,48 +18,48 @@ font-family="Helvetica" font-size="12" font-weight="400" font-style="normal"
 >
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,59.5,24)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,51.5,24)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,59.5,24)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,51.5,24)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
-<image x="0" y="0" width="72" height="72" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAACXBIWXMAAA9hAAAPYQGoP6dpAAAEH0lEQVR4nO2cOYgUQRSGv1mP8Q52lfVM1EAUFI/EG49FEQwUvGNxxQsTNRBMFCNRDFQ8AxEDMdBARUQDDxC8wCMQg/VWxAUXUXRX1+C9dnrWma6ent6p2rE+KLqnu6r67b9Vr6qr3gx4IsnYNiBEDbBKz88Cvy3a4iQLgXZNCyzb8pca2waEmBk6n2XNCkeZCbQCHzS1AjOsWqS44IOGA/eBN0CzXqsDhgJT9Lo1XOhijYgdS4FfmpYA3fTef08/YKCeX9EEMEjvWaW7bQOAr5o68qnShhQibR80G1hbRvm5erxeRh2HgDtllM8j7Ra0BFiDON0kBJPDMQnLTwYmAWMTlv+HzuhiL5HRxwZNwNU0K3RhFHMaL5ABL5ABL5ABL5ABL5ABL5ABL5ABL5ABL5ABL5ABL5ABL5ABL5ABL5CBjgI1AHuRnQYP+QtmfYCLQC9gK4XXiU30RXZGq4awQN+B58B44CZwN0F9DcDIFOxyhrBA7cia7jBk2TQJ/YD6co1yiY4+qI3k4lQlNkexLDIgNFi0wYgtgbLAOWAHsgsxzpIdRmwIFIizCBktXwA3cFQkGwKdBhYDq4EDwBxgAPAEGGHBnkhsCNRDj4W2vVsraUgcbAQvrES62BlgCLABaEFa0gcL9kRiowX9AJYBl4D9wGBEnKdF8tcie/2nKmJdJ3MA2R+PQxbYSXSgQS3wgFxw5zpDnU1qQ2rYjA/6AeyOuF8LXANGAdORaLMjSKs/3OnWdRKltCATl5FWM00/d0NGunbyI2LDNJFyC3J5Pei8HhsRcSYg04D3FPdXqeNCCF6YwJ424Lh+PowERY0A3iIOvblg6S7APqQLJHmjHwh80fJ1oevr9do7Q72DNd++BM+uGKOAz8BtZJSKSx3wiNxo9Yh8kaaRi4QtRBaJS/ysNjjNPHJdJE6QaCBOCzBVUwvwkHyRipEBTugz5xryOsMmpCVsipF3l+YNB40H3WpXjPKbNe/GEm20SgZpQW1Ii4qiHniGON6JiENu1msmXzZfn3EMN75WURJZxBc1Y/YLgUiBD4ojzmit+xbQsyxLLVIPvEYmeP1j5P2IRNibxBmAzIVexcjrPJOAb8AFzBPTHkBvQ54aZHvqG9Ilq4IVSNeJeveKyx6ta0UKdTlF8IctL6OONIV2jnK7RildtcuS1LnWa5mnWkdVU+rwnNW8caYLVUMwwTtK9AQvg0wC40w4q44tiMPdEJFno+bZXBGLHCMDnERaxzbka+CLNM0Atuu9E3TB14i0CF5H2oukUpdNUseF/0xPJCYJ4KAegzf0x8BPG0YFuLDk+hO4p+cterxXJG/FqdoJV1p4gQx4gQx4gQy44KTD9KbKwojTZDzyywu/yQ371nGpiw1B5mUZZBPQCVyYKAb4H3nrivwByXzDuUVRMeoAAAAASUVORK5CYII=" />
+<image x="0" y="0" width="72" height="72" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAACXBIWXMAAA9hAAAPYQGoP6dpAAAEnElEQVR4nO3bXYgVdRjH8c9Z183UCtzdMo1KMJUyqUW6iySlupOsiywwIiq6iCioQOoiqYuiG4PYkiIvegVRCIoKiiKtyKI3CSsqSgxJTZNefdnt4pnTHnf37Dln9pwzc2y+cDjM/Gf+z2+emef5v8x/KCgoKCgoKDhBKbWw7m6cj7noR1eT6x/CXuzGVzja5PpbxgA2Yj+G2/Tbn9gcaPbFNPMJ6sV63CBEb8db+BH7cKyJtmAK+nAOluOSZP/zuFM4LTcsxvfisd+IeRlomJfYHsJ3iaZcMF/crYO4KmMthIaDQtP8jLWYiZ34AxdnrKWSAaFpp9CYGetEvlmdpYgqrBbaHsxKwOniLm3T2u5CWkp4X2jsz0LAbeIOrcrCeJ2sEhpvzcL4a/gbM7IwXiczhcZXszD+Az7NwnCDfCa6IKlI2/3vEkOIPWkNt5E9OEvKa03roB5MFQkw7/wutPakObnZA8gTjsJBNSgcVIPCQTUoHFSDwkE1KBxUgywc1CvGR2sysN0wWThoffL/EE7NwH5DtNtBK7FCzCV/gsfabL9tTBNhsqmBc2aJcdHKZHu2mMy/ornSxrBJaJ3WYjvHkcZBz4k3DpWsxk/qD7V+MYtwSgN2O8JBK8XT0ztqfwlb8FSd9byc2H2yzuPpAAfNMPHM4+yk/NIa9VyLXVgg3qiuqEvpJB3UjiT9j3g1fF6V8jNxxMRzS314ArfgG9yBpzUWam2l0RC7EIfEu/pKevA57qpx/kt4pmK7hM0YrMN27kOszP34SCxqKLMOW8Vr5GpcI0LrtFH7zxChtryG3Y5x0FTR97kv2R4QT9WCCc7pxW+4skr5dSI0Jwq1jnEQLBFOuUiE1t01jp+f2FlUpXxpUj5ngjo6ykHwQHLuhyYOrTJr8cE4x56EHbi9xvkd56CpeMPEoVVJNz7GPaP2P4y31W6JO85BaVgsclE51JaKFRz1LLPJfT+oGezAo3gW08U6oLVi2NFSOsVB8IgIz4P4RWPDjdSkddBQ8l9Pkm0WR3GTcNLNFRpqUdZY7/HH0V37kHE5jAPGDj5bzZcaX2rTJ7QeTmNwMiG2SyygzDtnC62pmIyD3k2ML5xEHa1mkdD4TtoKJuOgzcn/9ZOoo9WUtW3JwniX6MAdEnGeN/qFtu0ybK2XiU7YK9rbotViitA0jMsy1vLfStdB6VvFZtIttGS6wrWSLtHDHcabsm3Zzk00DCeactMRLol5niExxTqIy6Vc1dUgPYmtQdHXGcK9mrQ0udnrm5eIIUH5k4Qj+FnM/I3+mKUk5qn34dcq9c0SDcC34qmoZIpIxHNE7xpeFzfqi9RXMI7IVrAQV4s3FXPFovPRj3tJXOAx1b/M6UvO22usg4bEmGw33hNN+ddN0J4rHle9pVmWlK0fp+x/w2LhhBfGKXsxKbugrYpyyDaR2Cs7m/3Jvq2ZKKogD83gBtESVa4XWpPs25CJopxxspiO2CkSd0kk2wNJWYHjk/UyRXIeQ2WyLpJzFbYZ+cw78+ScR2404qCOWODZbqYbcVBuknMepifK/GlkkcJfWQopKCgoKOgQ/gVY9RU/utgl/AAAAABJRU5ErkJggg==" />
 </g>
 
-<g fill="none" stroke="#3c3c3c" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,59.5,24)"
+<g fill="none" stroke="#3c3c3c" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,51.5,24)"
 font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
 >
-<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="-18.5" y="84" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="-10.5" y="80" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
  >Cristalliseur MgSO4.H2O, 160</text>
-<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="25" y="98" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="33" y="94" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
  >°F</text>
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,59.5,24)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,51.5,24)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,59.5,24)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,51.5,24)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,95.5,60)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,87.5,60)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="#dbe220" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,95.5,60)"
+<g fill="#dbe220" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,87.5,60)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 <circle cx="0" cy="0" r="4"/>
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,95.5,60)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,87.5,60)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>

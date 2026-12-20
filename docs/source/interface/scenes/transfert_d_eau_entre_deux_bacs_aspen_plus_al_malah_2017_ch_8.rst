@@ -111,7 +111,7 @@ Validation : ch. 8, Fig. 8.13-8.17 p. 237-240
 
 **Écart connu du modèle, déclaré.** Tube : ΔP +0,53 % (frottement de Colebrook contre celui d'Aspen, propriétés IAPWS-95 contre STEAMNBS) ; la longueur équivalente des raccords (25,11 m) est celle d'Aspen, imposée. Vanne 2 : Kv déduit du cas de base (non imprimé). Rendement de pompe : corrélation interne d'Aspen non publiée, valeur saisie. NPSH disponible −0,08 m, conséquence du ΔP du tube.
 
-**Conclusion.** Relevé du 2026-12-19 : les **9 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-20 : les **9 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

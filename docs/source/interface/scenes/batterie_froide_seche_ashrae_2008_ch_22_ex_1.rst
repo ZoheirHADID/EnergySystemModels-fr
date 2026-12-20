@@ -8,7 +8,7 @@ Batterie froide seche (ASHRAE 2008 ch. 22 ex. 1)
 .. figure:: ../../images/scene_batterie_froide_seche_ashrae_2008_ch_22_ex_1.svg
    :alt: Scène Batterie froide seche (ASHRAE 2008 ch. 22 ex. 1)
    :align: center
-   :width: 382px
+   :width: 375px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -65,7 +65,7 @@ Validation : ch. 22, Example 1 p. 22.8
 
 **Écart connu du modèle, déclaré.** cp de l'exemple arrondi à 1,0 kJ/(kg.K) ; la classe utilise l'enthalpie de l'air humide (1,006 pour W = 0) : +0,6 %.
 
-**Conclusion.** Relevé du 2026-12-19 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-20 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

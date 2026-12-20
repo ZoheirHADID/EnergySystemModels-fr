@@ -8,7 +8,7 @@ Distillation - methode courte (Gilliland 1940 cas V)
 .. figure:: ../../images/scene_distillation_methode_courte_gilliland_1940_cas_v.svg
    :alt: Scène Distillation - methode courte (Gilliland 1940 cas V)
    :align: center
-   :width: 295px
+   :width: 291px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -62,7 +62,7 @@ Validation : Tableau I, cas V
 
 **Écart connu du modèle, déclaré.** R_min 1,0175 contre 1,0 publié : volatilité relative CoolProp PR, documentée dans Distillation.ShortcutColumn.
 
-**Conclusion.** Relevé du 2026-12-19 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-20 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

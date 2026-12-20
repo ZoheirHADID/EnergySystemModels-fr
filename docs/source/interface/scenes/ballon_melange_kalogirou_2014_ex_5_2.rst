@@ -8,7 +8,7 @@ Ballon melange (Kalogirou 2014 ex. 5.2)
 .. figure:: ../../images/scene_ballon_melange_kalogirou_2014_ex_5_2.svg
    :alt: Scène Ballon melange (Kalogirou 2014 ex. 5.2)
    :align: center
-   :width: 347px
+   :width: 421px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -62,7 +62,7 @@ Validation : Example 5.2 p. 286-287, Table 5.3
 
 **Écart connu du modèle, déclaré.** +0,11 K : solution exacte contre Euler explicite horaire de l'ouvrage.
 
-**Conclusion.** Relevé du 2026-12-19 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-20 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -8,7 +8,7 @@ Compresseur de recyclage n-octane, Peng-Robinson (Aspen HYSYS, Foo 2023 ch. 13)
 .. figure:: ../../images/scene_compresseur_de_recyclage_n_octane_peng_robinson_aspen_hysys_foo_2023_ch_13.svg
    :alt: Scène Compresseur de recyclage n-octane, Peng-Robinson (Aspen HYSYS, Foo 2023 ch. 13)
    :align: center
-   :width: 497px
+   :width: 494px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -73,7 +73,7 @@ Validation : ch. 13, Table 13.4 p. 290, Table 13.2 p. 281
 
 **Écart connu du modèle, déclaré.** T +0,06 K ; puissance 5,671 MJ/h pour 5,7 publiés (-0,5 %, valeur publiée arrondie au dixième).
 
-**Conclusion.** Relevé du 2026-12-19 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-20 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

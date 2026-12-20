@@ -8,7 +8,7 @@ Compresseur de gaz naturel, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 4.2)
 .. figure:: ../../images/scene_compresseur_de_gaz_naturel_peng_robinson_aspen_hysys_haydary_2019_ex_4_2.svg
    :alt: Scène Compresseur de gaz naturel, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 4.2)
    :align: center
-   :width: 500px
+   :width: 497px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -73,7 +73,7 @@ Validation : ch. 4, Example 4.2 p. 89-92, Table 4.2, Fig. 4.10
 
 **Écart connu du modèle, déclaré.** T +0,23 K, puissance +0,11 % (PR de CoolProp, kij de sa base, 10 étages d'intégration polytropique) ; débit massique +0,33 % au-dessus de celui qu'implique HYSYS (convention Nm3 non publiée).
 
-**Conclusion.** Relevé du 2026-12-19 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-20 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

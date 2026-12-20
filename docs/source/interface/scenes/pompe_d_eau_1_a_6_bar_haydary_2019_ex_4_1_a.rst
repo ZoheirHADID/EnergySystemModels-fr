@@ -8,7 +8,7 @@ Pompe d'eau 1 a 6 bar (Haydary 2019 ex. 4.1 a)
 .. figure:: ../../images/scene_pompe_d_eau_1_a_6_bar_haydary_2019_ex_4_1_a.svg
    :alt: Scène Pompe d'eau 1 a 6 bar (Haydary 2019 ex. 4.1 a)
    :align: center
-   :width: 343px
+   :width: 342px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -65,7 +65,7 @@ Validation : ch. 4, Example 4.1 a, p. 86, Fig. 4.4
 
 **Écart connu du modèle, déclaré.** 7,95 kW pour « around 8 kW » : valeur publiée arrondie.
 
-**Conclusion.** Relevé du 2026-12-19 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-20 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

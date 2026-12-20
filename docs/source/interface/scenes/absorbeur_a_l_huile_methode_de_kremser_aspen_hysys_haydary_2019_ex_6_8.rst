@@ -8,7 +8,7 @@ Absorbeur a l'huile, methode de Kremser (Aspen HYSYS, Haydary 2019 ex. 6.8)
 .. figure:: ../../images/scene_absorbeur_a_l_huile_methode_de_kremser_aspen_hysys_haydary_2019_ex_6_8.svg
    :alt: Scène Absorbeur a l'huile, methode de Kremser (Aspen HYSYS, Haydary 2019 ex. 6.8)
    :align: center
-   :width: 241px
+   :width: 309px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -77,7 +77,7 @@ Validation : Example 6.8 p. 145-148, Tables 6.7 et 6.8
 
 **Écart connu du modèle, déclaré.** Méthode de groupe de Kremser (Seader 2011 §5.4.1), isotherme, K constantes (flash PR des entrées) ; HYSYS calcule étage par étage (pied à 34,83 °C) : G-out -1,0 %, CH4 +0,6 %, C2 -2,5 %, C3 -16 % ; efficacité 0,2 = 6 étages théoriques par hypothèse. DOCUMENTÉ, NON CORRIGÉ.
 
-**Conclusion.** Relevé du 2026-12-19 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-20 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

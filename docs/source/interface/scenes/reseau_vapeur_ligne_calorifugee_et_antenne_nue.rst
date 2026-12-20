@@ -8,7 +8,7 @@ Reseau vapeur - ligne calorifugee et antenne nue
 .. figure:: ../../images/scene_reseau_vapeur_ligne_calorifugee_et_antenne_nue.svg
    :alt: Scène Reseau vapeur - ligne calorifugee et antenne nue
    :align: center
-   :width: 644px
+   :width: 643px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les

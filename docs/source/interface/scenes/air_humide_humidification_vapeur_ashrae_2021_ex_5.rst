@@ -8,7 +8,7 @@ Air humide - humidification vapeur (ASHRAE 2021 ex. 5)
 .. figure:: ../../images/scene_air_humide_humidification_vapeur_ashrae_2021_ex_5.svg
    :alt: Scène Air humide - humidification vapeur (ASHRAE 2021 ex. 5)
    :align: center
-   :width: 473px
+   :width: 468px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -73,7 +73,7 @@ Validation : ch. 1, Example 5 p. 1.15
 
 **Écart connu du modèle, déclaré.** La classe fige h_vap à 100 °C (2683,4 kJ/kg) au lieu de 110 °C (2691,07) : t2 +0,07 °C, vapeur +0,9 % (story 8-x).
 
-**Conclusion.** Relevé du 2026-12-19 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-20 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

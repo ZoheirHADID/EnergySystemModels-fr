@@ -1,0 +1,5 @@
+﻿5  docs/source/005-aeraulic/registre_iris.rst ù personnalisable
+ 5  docs/source/005-aeraulic/registre_iris.rst  (3 blocs)
+
+RÚpartition : personnalisable : 126, sans exemple : 34
+Pages au banc : 160 ù mesurÚes : 160 ù non mesurÚes : 0

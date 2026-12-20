@@ -82,7 +82,7 @@ Validation : ch. 7 p. 197-214, Fig. 7.3-7.5 et 7.16-7.17
 
 **Écart connu du modèle, déclaré.** Débits à 0,33 kmol/h sur 36 962. Puissance non contrôlée : -54,31 MW (gaz parfait) contre -63,6452 (SRK) ; avec les écarts SRK de thermo -56,39 ; le reste vient des enthalpies de courant d'Aspen (alimentation +2,8 %, produit +1,2 %), données de corps purs non publiées.
 
-**Conclusion.** Relevé du 2026-12-19 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-20 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

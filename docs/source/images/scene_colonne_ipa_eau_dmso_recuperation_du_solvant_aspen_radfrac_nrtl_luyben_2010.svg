@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg width="61.0306mm" height="52.9167mm"
- viewBox="0 0 173 150"
+<svg width="78.3167mm" height="42.3333mm"
+ viewBox="0 0 222 120"
  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"  version="1.2" baseProfile="tiny">
 <title>Colonne IPA-eau-DMSO, recuperation du solvant (Aspen RadFrac NRTL, Luyben 2010)</title>
 <desc>Scène PyqtSimulator : Colonne IPA-eau-DMSO, recuperation du solvant (Aspen RadFrac NRTL, Luyben 2010)</desc>
@@ -18,48 +18,48 @@ font-family="Helvetica" font-size="12" font-weight="400" font-style="normal"
 >
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,50.5,24)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,24)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,50.5,24)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,24)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
-<image x="0" y="0" width="72" height="72" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAACXBIWXMAAA9hAAAPYQGoP6dpAAAFA0lEQVR4nO3ca4hVVRTA8Z8zYzNjNmmCaRRMUqkQKtWH0iyNqEwqKwmEPoRBD3oQBIEZEVRkEGFf+2BYkRG9qRAz6ElvKupDRFZiUZaS+ci39mGd2530Ovfec8+59850/nDY47n3rL3Pumuvvfdae0tBQUFBQdsyooV192Ir9mF/hnKPTspM3q0rCyEp6UzqfwOfZiSzG/ckf5+DDzOS2xJG4yBuykjeNKxPZB5IysfR0YjQhh5uI7rwLDbghOTfV2Exbqjh+fGYpUK3bGUXy5LTMRXn4dfk3kv4APfh3EGe7cKVOAp34tFDPxwO9CblzgqfjcaUQZ4t+UIYm2WjGiVLH9QjLOc54agJn7QN99bw/Fm4XnkE/JdmDfOzhRlPxrHJvU6cjXX4Lbm3R/iRt/A8/q6jjkvwQiLjIPrEKHYhdqdteN5OehxW4V0sEr/0ZmzC7/hRjDybkmsXzsBKfImZddS1GjPElGGssMy5GlBO3kwSZv8LLleftZ4sXng/bqyz3juEBbU1nXgPX2BMShkjcL+wqql1PDckFHS78AXTG5TThU/wsdotcEgo6Gs8nZGseeKFp9X4/bZXUK9o4M0ZyetL5NV7ZUIeE8XxSbkxI3lbsRdrsLbGZ37OqO5cFFTyFQcylLkHH2F5hjJrYrgsVnMjDws6KimX4LqUMraL+c+OLBrUCHkoqDMp+4TvSEPPADktJQ8FlVbUS/ByDvKbSuGDqlAoqAqFgqpQKKgKhYKq0KyYdKdy3DhPTsItOBFvigVzlknJTOgXi8UFA+69Jt2Cc+D1YpV6J4so5UaxbjuAFRrsJc2yoAeEktKyHN8N8vlEYTEbROpnB+YndV6tHAdvC/odbkGNsl05pVyJKXhbdLGB7E3aMljaZ1Aqmd9IXIFT0gptAd9ijrCggZRiUg+lFVypi90lusQ+vJOU9VByxhPSNipDjknK+SIMU3cgbbgP89cm5UiRs8+ERrtYv+b7oErMTNqxNCnnpKm4kgXtxSv4Po3ANuE4PCMytGuSe9vSCMoz5Hqx9H5ou3jBNGHbDjFB7BVdbG5yf13KtmTOdI1PCnfj+AEya+1i3cqKvSi595gGEgh5WNBfSblI+snhPpFRrYc+MduejWtE1+oWVpQ6R5fnTHqX+OWbQZ+YKJ4mhvRSemiB8Ecr0goeLhuoJok49gUiVV1iFF7FV61o1JHo1x7DfCYM94liwxQKqkKhoCo0y0nfjUsbeL5H+Lam0ywFbRF7ENNyUPosbdvRrxjF/j8UCqpCoaAq5KGg0vprdEbyukToolnrusMqz5rNYkVfz97mwThV/JBzHXmof12kfYYMT4mIZE8GspaJ8Md6/FThynRXa7PoF7tTH25QzplCObcN8p33DdGNWotFXvxB5SNK9TBPbOdda3BfmauC8pxJPyE2dD4ijkeuxDfCP5W6xAT8obzBoFtY32Uis7IKt8p2S3HbMUmc/dqp9pj051hYo/wha0ElfhAv2yO2pZRO/4wSmdtl4iAc5QN1fzahXTXRzJDrLv/NtZXmSevxWYXvzxCHdasxS+TxcqGdY9LLcX6N392cVyNa+V9TjBFdaYdyimec6G4LRQq81n09W9S/yaImWqmgDjwpfv1SWnipUFYztusNSVYnV9vQbj6odBivoALTxITwgNqPX+ZOO8WDJgqfOEJ77E5Da530oXSIDQ/EEmNYLy+GDf8AC7Incdg9fPsAAAAASUVORK5CYII=" />
+<image x="22" y="0" width="28" height="72" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAABICAYAAADlEpV1AAAACXBIWXMAAA9hAAAPYQGoP6dpAAABUElEQVRYhe3ZPS5EURgG4AeZwQb8jIREjx2MxCaIv84uzEpsgKBiAxI9QkKhJeio/BQUc27ljtwfo5DvrW7OOd95qtPcl/+egQozTYyl7ye89wMcwRZWMI67tD6FR+xiB69l8F5ZwiW2MZOzP4MOrtLZWtnECSYLnJ1MZzeqYos4xWiJmdE00y6LNXGO6bKDaeYMjbzNoR5D63jBYQXwGbOYwEXRoWPMV8CyLOCozMCtam80y0C641sGc9aa+MBnDfAz3dEsCr7VwLK8FQX7mgADDDDAAAMMMMAAAwwwwAADDDDAAAMMMMDq4DuGf+HuYTmtTS+wof4v6EZREG4wVwOcx3XeRi9wH2s1wFUclBnoW1HyU9r+sArKsqFbYLUKnG2pWXZlyeq8jp/rvEsF6ryyheWybqd0n9ZbeMCegoVllbfW0G1J6bajHxXu+Mf5Aiz3N5mvlxBpAAAAAElFTkSuQmCC" />
 </g>
 
-<g fill="none" stroke="#3c3c3c" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,50.5,24)"
+<g fill="none" stroke="#3c3c3c" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,24)"
 font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
 >
-<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="-7.5" y="84" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="49" y="32" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
  >Colonne C2 de récupération</text>
-<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="10" y="98" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="49" y="46" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
  >du DMSO (NRTL)</text>
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,50.5,24)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,24)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,50.5,24)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,24)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,86.5,60)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,60,60)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>
 
-<g fill="#dbe220" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,86.5,60)"
+<g fill="#dbe220" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,60,60)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 <circle cx="0" cy="0" r="4"/>
 </g>
 
-<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,86.5,60)"
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,60,60)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
 </g>

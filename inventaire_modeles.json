@@ -90,7 +90,7 @@
    "classe": "Object",
    "import": "from AHU.Coil import CoolingCoil_Expert",
    "appel": "CoolingCoil_Expert.Object()",
-   "objet": "",
+   "objet": "Batterie froide « expert » : sortie imposée par une consigne de teneur en eau ``w_target`` (g/kg) et une HR visée ``Outlet_RH`` (90 % par défaut, saturation si l'air entrant dépasse 90 %), puissance p",
    "entrees": [
     {
      "nom": "Inlet",
@@ -405,7 +405,7 @@
    "classe": "HeatingCoilNUT",
    "import": "from AHU.Coil.HeatingCoilNUT import HeatingCoilNUT",
    "appel": "HeatingCoilNUT()",
-   "objet": "",
+   "objet": "Batterie chaude eau / air par la méthode epsilon-NUT (UA imposé).",
    "entrees": [
     {
      "nom": "Inlet",
@@ -448,6 +448,16 @@
      "note": "Coefficient d'échange global [W/m².K]"
     },
     {
+     "nom": "arrangement",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "cp_water_model",
+     "defaut": "'cp0_legacy'",
+     "note": ""
+    },
+    {
      "nom": "To_target",
      "defaut": "20",
      "note": "Température de consigne sortie air [°C]"
@@ -485,7 +495,9 @@
     "Effectiveness (-)",
     "T_water_out (C)"
    ],
-   "refus": [],
+   "refus": [
+    "ValueError"
+   ],
    "sources": [],
    "trace": [],
    "noeud_ihm": [
@@ -3812,19 +3824,13 @@
     "ValueError"
    ],
    "sources": [
-    "ashrae_hvac_systems_equipment_2024"
+    "ashrae_hvac_systems_equipment_2024",
+    "merigoux_1999_bm4500",
+    "simpson_marchi_2013"
    ],
    "trace": [],
    "noeud_ihm": [
-    "aeraulic_bend",
-    "aeraulic_damper",
-    "aeraulic_filter",
-    "aeraulic_iris_damper",
-    "aeraulic_obstruction",
-    "aeraulic_straight_pipe",
-    "aeraulic_tee",
-    "fan_curve",
-    "fan_system_effect"
+    "fan_power"
    ],
    "pages": [
     "005-aeraulic/ventilateur.rst",
@@ -4361,6 +4367,11 @@
      "nom": "P_bar",
      "defaut": "None",
      "note": ""
+    },
+    {
+     "nom": "citations",
+     "defaut": "[cite('patek_klomfar_1995', page='230-231', note='eq. (6), (7), (9), (10), Tables 1, 2, 4, 5')]",
+     "note": ""
     }
    ],
    "sorties": [
@@ -4388,7 +4399,9 @@
    "refus": [
     "ValueError"
    ],
-   "sources": [],
+   "sources": [
+    "patek_klomfar_1995"
+   ],
    "trace": [],
    "noeud_ihm": [],
    "pages": [
@@ -4456,6 +4469,11 @@
      "nom": "T_fluid_limit_degC",
      "defaut": "None",
      "note": "si defini -> calcule length_m"
+    },
+    {
+     "nom": "citations",
+     "defaut": "[cite('chiasson_2016', chapter=5, page='150-154', note='Ex. 5.1-5.3 : ILS, Rb, superposition eq. 5.20 (validation).')]",
+     "note": ""
     }
    ],
    "sorties": [
@@ -4482,8 +4500,12 @@
     "T_penalite_K",
     "Nb_sondes"
    ],
-   "refus": [],
-   "sources": [],
+   "refus": [
+    "ValueError"
+   ],
+   "sources": [
+    "chiasson_2016"
+   ],
    "trace": [],
    "noeud_ihm": [
     "borehole_hex"
@@ -5265,8 +5287,18 @@
    "classe": "Object",
    "import": "from ThermodynamicCycles.Compressor import Compressor_m",
    "appel": "Compressor_m.Object()",
-   "objet": "",
+   "objet": "Compresseur volumetrique a debit impose par la cylindree.",
    "entrees": [
+    {
+     "nom": "coefficients",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "citations",
+     "defaut": "[cite('winandy_2002', page='187', table='1', note='25 essais R12 ; coefficients identifies')]",
+     "note": ""
+    },
     {
      "nom": "MecEff",
      "defaut": "1",
@@ -5298,21 +5330,6 @@
      "note": "piston, à vis= 0.008"
     },
     {
-     "nom": "eta_lim",
-     "defaut": "None",
-     "note": ""
-    },
-    {
-     "nom": "eta_max",
-     "defaut": "None",
-     "note": ""
-    },
-    {
-     "nom": "t_max",
-     "defaut": "None",
-     "note": ""
-    },
-    {
      "nom": "Inlet",
      "defaut": "FluidPort()",
      "note": ""
@@ -5339,6 +5356,9 @@
     "K1",
     "K2",
     "K3",
+    "eta_lim",
+    "eta_max",
+    "t_max",
     "F",
     "So_is",
     "To_is",
@@ -5378,7 +5398,9 @@
    "refus": [
     "ValueError"
    ],
-   "sources": [],
+   "sources": [
+    "winandy_2002"
+   ],
    "trace": [],
    "noeud_ihm": [
     "ahri540_compressor",
@@ -5938,7 +5960,7 @@
    "classe": "Object",
    "import": "from ThermodynamicCycles.Desuperheater import Desuperheater",
    "appel": "Desuperheater.Object()",
-   "objet": "",
+   "objet": "Desurchauffeur : la vapeur surchauffee est refroidie jusqu'a la vapeur saturee a pression constante ; Qdesurch = F (h_entree - h_vapeur saturee).",
    "entrees": [
     {
      "nom": "Inlet",
@@ -6059,6 +6081,46 @@
      "nom": "u",
      "defaut": "False",
      "note": "False : P -> A, True : T -> A"
+    },
+    {
+     "nom": "Q_nominal",
+     "defaut": "None",
+     "note": "m3/s sous dp_nominal"
+    },
+    {
+     "nom": "dp_nominal",
+     "defaut": "None",
+     "note": "Pa"
+    },
+    {
+     "nom": "p_retour",
+     "defaut": "None",
+     "note": "Pa, meme reference que Inlet_P.P (requis par l'option)"
+    },
+    {
+     "nom": "F_charge",
+     "defaut": "0.0",
+     "note": "N, force antagoniste du verin"
+    },
+    {
+     "nom": "S_verin",
+     "defaut": "None",
+     "note": "m2, section utile du verin"
+    },
+    {
+     "nom": "dp_disponible",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "Q_disponible",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "v_verin",
+     "defaut": "None",
+     "note": ""
     }
    ],
    "sorties": [],
@@ -6111,6 +6173,46 @@
      "nom": "u",
      "defaut": "False",
      "note": ""
+    },
+    {
+     "nom": "Q_nominal",
+     "defaut": "None",
+     "note": "m3/s sous dp_nominal"
+    },
+    {
+     "nom": "dp_nominal",
+     "defaut": "None",
+     "note": "Pa"
+    },
+    {
+     "nom": "p_retour",
+     "defaut": "None",
+     "note": "Pa, meme reference que Inlet_P.P (requis par l'option)"
+    },
+    {
+     "nom": "F_charge",
+     "defaut": "0.0",
+     "note": "N, force antagoniste du verin"
+    },
+    {
+     "nom": "S_verin",
+     "defaut": "None",
+     "note": "m2, section utile du verin"
+    },
+    {
+     "nom": "dp_disponible",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "Q_disponible",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "v_verin",
+     "defaut": "None",
+     "note": ""
     }
    ],
    "sorties": [],
@@ -6162,6 +6264,46 @@
      "nom": "u",
      "defaut": "0",
      "note": "-1 / 0 / +1"
+    },
+    {
+     "nom": "Q_nominal",
+     "defaut": "None",
+     "note": "m3/s sous dp_nominal"
+    },
+    {
+     "nom": "dp_nominal",
+     "defaut": "None",
+     "note": "Pa"
+    },
+    {
+     "nom": "p_retour",
+     "defaut": "None",
+     "note": "Pa, meme reference que Inlet_P.P (requis par l'option)"
+    },
+    {
+     "nom": "F_charge",
+     "defaut": "0.0",
+     "note": "N, force antagoniste du verin"
+    },
+    {
+     "nom": "S_verin",
+     "defaut": "None",
+     "note": "m2, section utile du verin"
+    },
+    {
+     "nom": "dp_disponible",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "Q_disponible",
+     "defaut": "None",
+     "note": ""
+    },
+    {
+     "nom": "v_verin",
+     "defaut": "None",
+     "note": ""
     }
    ],
    "sorties": [],
@@ -7464,7 +7606,9 @@
    ],
    "sources": [],
    "trace": [],
-   "noeud_ihm": [],
+   "noeud_ihm": [
+    "frost_plate"
+   ],
    "pages": [
     "002-thermodynamic_cycles/givrage.rst"
    ]
@@ -7579,7 +7723,9 @@
    ],
    "sources": [],
    "trace": [],
-   "noeud_ihm": [],
+   "noeud_ihm": [
+    "frost_plate"
+   ],
    "pages": [
     "002-thermodynamic_cycles/givrage.rst"
    ]
@@ -10265,6 +10411,11 @@
      "note": "1.8 lisse ; 4.0 rugueux"
     },
     {
+     "nom": "A_lam",
+     "defaut": "360.0",
+     "note": "constante visqueuse : 360 Idel'chik (8.8) ; 300 = Ergun 1952"
+    },
+    {
      "nom": "l0",
      "defaut": "0.5",
      "note": "m, epaisseur du lit"
@@ -11167,7 +11318,12 @@
     {
      "nom": "orifice_type",
      "defaut": "'thin'",
-     "note": "'thin' ou 'thick'"
+     "note": "'thin', 'thick' ou 'crane'"
+    },
+    {
+     "nom": "Cd",
+     "defaut": "None",
+     "note": "coefficient de décharge, option 'crane' seulement (abaque A-21 de Crane)"
     }
    ],
    "sorties": [
@@ -11189,8 +11345,12 @@
     "P_in (Pa)",
     "P_out (Pa)"
    ],
-   "refus": [],
-   "sources": [],
+   "refus": [
+    "ValueError"
+   ],
+   "sources": [
+    "crane_tp410"
+   ],
    "trace": [
     "network_plot_kwargs"
    ],
@@ -11228,6 +11388,16 @@
      "nom": "delta_deg",
      "defaut": "0.0",
      "note": "deg, 0 ouverte -> 90 fermee"
+    },
+    {
+     "nom": "zeta_model",
+     "defaut": "'legacy'",
+     "note": ""
+    },
+    {
+     "nom": "curve",
+     "defaut": "1",
+     "note": "courbe du tableau 9.18 (1 a 4), option idelchik seulement"
     }
    ],
    "sorties": [
@@ -13547,6 +13717,16 @@
      "note": "W/m2-K2 (pertes quadratiques)"
     },
     {
+     "nom": "temperature_basis",
+     "defaut": "'mean'",
+     "note": "'mean' (Tm, EN 12975-2) ou 'inlet' (Ti, ISO 9806-1)"
+    },
+    {
+     "nom": "K_theta",
+     "defaut": "1.0",
+     "note": "modificateur d'angle d'incidence (1 = incidence normale)"
+    },
+    {
      "nom": "G",
      "defaut": "1000.0",
      "note": "eclairement global dans le plan (W/m2)"
@@ -13880,7 +14060,7 @@
    "classe": "Object",
    "import": "from ThermodynamicCycles.Tank import MixedStorage",
    "appel": "MixedStorage.Object()",
-   "objet": "",
+   "objet": "MixedStorage -- ballon de stockage parfaitement melange (une temperature).",
    "entrees": [
     {
      "nom": "Inlet",
@@ -13921,6 +14101,11 @@
      "nom": "Tamb_degC",
      "defaut": "12",
      "note": "Température ambiance"
+    },
+    {
+     "nom": "Q_in_W",
+     "defaut": "0.0",
+     "note": "puissance nette apportée au ballon (W) : apports - soutirages (option, défaut 0)"
     }
    ],
    "sorties": [
@@ -14402,7 +14587,7 @@
    "classe": "Object",
    "import": "from ThermodynamicCycles.Valve3Way import Valve3Way",
    "appel": "Valve3Way.Object()",
-   "objet": "",
+   "objet": "Valve3Way -- vanne 3 voies de reglage (melange / repartition), loi Kv.",
    "entrees": [
     {
      "nom": "Return_Port",

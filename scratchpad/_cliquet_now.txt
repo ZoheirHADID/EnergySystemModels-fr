@@ -1,0 +1,3 @@
+﻿3861 citations, 1361 noms distincts, 307 pages : 1 nom(s) faux, 18 absence(s) dite(s)
+  FAUX     006-pinch_analysis/validations.rst:28  PinchAnalysis.Object  ->  PinchAnalysis n'a pas de Object
+

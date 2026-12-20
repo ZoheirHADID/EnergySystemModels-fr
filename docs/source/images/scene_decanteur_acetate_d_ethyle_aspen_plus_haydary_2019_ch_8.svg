@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg width="61.7361mm" height="45.5083mm"
- viewBox="0 0 175 129"
+<svg width="61.7361mm" height="42.3333mm"
+ viewBox="0 0 175 120"
  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"  version="1.2" baseProfile="tiny">
 <title>Decanteur acetate d'ethyle (Aspen Plus, Haydary 2019 ch. 8)</title>
 <desc>Scène PyqtSimulator : Decanteur acetate d'ethyle (Aspen Plus, Haydary 2019 ch. 8)</desc>
@@ -26,13 +26,13 @@ font-family="Helvetica" font-size="12" font-weight="400" font-style="normal"
 <g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,51.5,24)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
-<image x="0" y="0" width="72" height="72" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAACXBIWXMAAA9hAAAPYQGoP6dpAAAEJElEQVR4nO3bXYiVRRzH8c9ZFW1DW7ByM7MyiF4siCWT3ggsIoi66KK6DC8qIggvpKKgCKJio6CLDKqrCr0KvQitrgKpCA0KofIlM3zdXpYsEzW3i/8cz9Pi+pxd9znnWZsvDM+zc56d+c3/zMzzn//MIZPJZDKZTCZTB65IKXMSBjCS0kCXtZygp9sCCvSNcZ9JNLA5pUaXtZxgercFFBjBgcJ9LajTEKsl2UAlZAOVkA1UQjZQCdlAJWQDlVC1H9SL87Tv+J2Vrpe0+fwIhnBofLK6Qw9uwiC+wbDW2qrqNJzqHMSNJnFkTIZL34MH8QIuFd/oBmzHbvyK422W1Z+u+8ZR91xciMtwp+ixP+IZrB5H3ZVwDTaJb3G16EHTuqhnWtKwJmnahMXdEnMvDuJzNQpPFBgQ2g7ink5X/pDouu9iZqcrHwczhcbjQnNHuAVH8IoahSVOQUNoPYKbq66sX0zC60wtH6pHaB7SehFUwlvYizlVVlIRc4T2VVVVcBX+wSNVVdABHsUxXFlF4avwE2ZUUXiHmCHa8OZkF9wjuudrk11wF3gde7Q5h7b7FloqfIplOB+3TURZDfgUv6frUnxZ9g/tLlavTdcv8Kypa6D94pVPtKnUQKNZiPswa1T+88LyZwrDeK6dB4s9aIbYk5orJrLvCp9dLRytM4U9YoFbSrvO3jQcnbCc+nFIK/Z0Soo96Ciuw/X4CIcLn73nf3qoYPQk/XNKmUS7Q+xPzK5SSIeZLdpUSrsG2oMLJiynfswX0c4ii/CGCcaOlosI3VRcpI7mHNGWw6IXNdPRQn5v8+F2HcWv0vV+XFzI/1qENZdreeVb8Bke1uqhP4g49WOFvJ34EI8XdOzGB3hCa813AO9ghVZw7jfxba/UehsNi6XQSpyd8v4SjuEKYRgiXg1v+2/s+wbcjW/x91iGGIsGduBjEVP5JaU1qdBi3lrcnhrWzPtE7DbsL+RtFGHRfYW8zSJqsLeQtwWXC+M1877HAuwq5G3DPGH4Zt7OlLct/T2E9WJD4WTLrH6nEed6NTWwt+zBGtMr2jBYReELxfh8sorCO8RTYvhcVFUFL4uxPq+qCipkntD+UpWV9IlJbqN672aMZpbQvEMHDoguFntN76vXGcexmC60/iEW3R3hLjEfbVDvI7t94s17WGjuKEvE63ir8D7rtEfWEJq2ilXAkm4JWSD2m0bEGH9AyyHrBn1Jw8akaZ3QOGEm61u/FS+KgwPHtCbEphPY7gmLZhBr9DppLHpwrnDwFqX6p6f6nxYe/Wkx2cNioejad6T7+SLIXyUHxDDaJTz2tc7gkM36lGrDVNpf7wrZQCVkA5WQDVRCNlAJdVpLNbRcgoYa/WasLizTOve8rMtaTlCnITY8xn2mQP5ZeCaTyWQymUxN+BfxpPKaiY+y2QAAAABJRU5ErkJggg==" />
+<image x="0" y="17.5" width="72" height="37" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAAAlCAYAAADhh6/DAAAACXBIWXMAAA9hAAAPYQGoP6dpAAABt0lEQVRoge3Zv05UURDH8c9KQyu7jUCyUCsVdlbwAjZU/olWWMtTqC8gSo9vIdVWaqelRk1gLRAqEhJNtBgLk+XE3fsnnl3Ot705c34zd869c2YoFAqFQmFa6dRYu4gbWEK3GTmN8x2HeI+jKgYmDdA8HuEO1vEZQ5zgVxUBLdLBAq5hBe+wjxc4b2PDLXzFAHflmzUX0cM9of2L8KUx5vBMZMpt9Y7l/6YjfBjiqfCttsE9kZ7LdY1lxLLwaU/NF76DjyJFZ40ePuFxVQOrOMNaU4oyZE34uFpl8Ss8b1ROnuyKv9tEdPET/cbl5EcfP0z4V36IN22oyZS3eHDRgyuJBbdw0Jqc/HgtfB4hFaAlUaJfFo6EzyOkAtTDaWty8uNEopRJBegYV1uTkx8LwucRUgE6lEi5GWVR4pOSCtAAG63JyY9N4fPYlDpoDEol/Q8u011spaqBHXHjLbf5BKUfNAZzovs2Sx3Fb3iigY7i32yJfu5A9Hen6dj1cF+FnnSVqca2mGrc/LPZUIxXcpxqdMVUoy9u7Pt4aYKpRt252HVRceeaTceiQv6g4lysUCgUCoXp5TeHF1F2jls8ZAAAAABJRU5ErkJggg==" />
 </g>
 
 <g fill="none" stroke="#3c3c3c" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,51.5,24)"
 font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
 >
-<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="-9" y="77" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="-9" y="61" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
  >Décanteur DEC (25 °C, 1 bar)</text>
 </g>
 

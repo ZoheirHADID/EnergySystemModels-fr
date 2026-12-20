@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-16"?><Task version="1.4" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <Description>Boucle a creneaux creux DeepSeek (04:00-06:00 et 10:00-24:00 UTC, lundi-vendredi) : </Description>
+  </RegistrationInfo>
+  <Triggers>
+    <CalendarTrigger>
+
+      <StartBoundary>2026-11-27T01:00:00</StartBoundary>
+
+      <Enabled>true</Enabled>
+
+      <ScheduleByWeek>
+
+        <DaysOfWeek><Monday/><Tuesday/><Wednesday/><Thursday/><Friday/></DaysOfWeek>
+
+        <WeeksInterval>1</WeeksInterval>
+
+      </ScheduleByWeek>
+
+    </CalendarTrigger>
+    <CalendarTrigger>
+
+      <StartBoundary>2026-11-27T05:00:00</StartBoundary>
+
+      <Enabled>true</Enabled>
+
+      <ScheduleByWeek>
+
+        <DaysOfWeek><Monday/><Tuesday/><Wednesday/><Thursday/><Friday/></DaysOfWeek>
+
+        <WeeksInterval>1</WeeksInterval>
+
+      </ScheduleByWeek>
+
+    </CalendarTrigger>
+    <CalendarTrigger>
+
+      <StartBoundary>2026-11-27T11:00:00</StartBoundary>
+
+      <Enabled>true</Enabled>
+
+      <ScheduleByWeek>
+
+        <DaysOfWeek><Monday/><Tuesday/><Wednesday/><Thursday/><Friday/></DaysOfWeek>
+
+        <WeeksInterval>1</WeeksInterval>
+
+      </ScheduleByWeek>
+
+    </CalendarTrigger>
+    <LogonTrigger><Enabled>true</Enabled></LogonTrigger>
+  </Triggers>
+  <Principals>
+    <Principal id="Author">
+      <UserId>DESKTOP-GBS71E2\zohei</UserId>
+      <LogonType>InteractiveToken</LogonType>
+      <RunLevel>LeastPrivilege</RunLevel>
+    </Principal>
+  </Principals>
+  <Settings>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <StartWhenAvailable>true</StartWhenAvailable>
+    <ExecutionTimeLimit>PT6H</ExecutionTimeLimit>
+    <Enabled>true</Enabled>
+  </Settings>
+  <Actions Context="Author">
+    <Exec>
+      <Command>powershell.exe</Command>
+      <Arguments>-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File &quot;C:\Users\zohei\.claude\loop-energysystemmodels\run-loop.ps1&quot; </Arguments>
+      <WorkingDirectory>A:\OneDrive\_Github_\EnergySystemModels</WorkingDirectory>
+    </Exec>
+  </Actions>
+</Task>

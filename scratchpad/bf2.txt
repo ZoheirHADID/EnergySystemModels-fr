@@ -1,0 +1,6 @@
+﻿1  docs/source/002-thermodynamic_cycles/aerorefrigerant.rst ù bloc 6 : NameError: name 'self' is not defined
+!1  docs/source/002-thermodynamic_cycles/aerorefrigerant.rst  (6 blocs) ù bloc 6 : NameError: name 'self' is not defined
+
+RÚpartition : figure rÚelle : 2, personnalisable : 123, plante : 1, sans exemple : 34
+Pages au banc : 160 ù mesurÚes : 160 ù non mesurÚes : 0
+RECUL : docs/source/002-thermodynamic_cycles/aerorefrigerant.rst

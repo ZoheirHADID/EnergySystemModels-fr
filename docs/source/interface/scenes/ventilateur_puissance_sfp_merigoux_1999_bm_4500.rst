@@ -67,7 +67,7 @@ Validation : § 3.4 p. 28-29, Fig. 39
 
 **Écart connu du modèle, déclaré.** P = Qv ΔP / η = 3,047 kW pour « 3 kW » lus sur la figure (+1,6 %) ; transmission : le livre ajoute 5 % à la valeur lue, 3,199 kW calculés (+1,6 %).
 
-**Conclusion.** Relevé du 2026-12-19 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-20 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

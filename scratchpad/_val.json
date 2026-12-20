@@ -1,0 +1,1037 @@
+[
+ {
+  "page": "001-heat_transfer\\composite_wall_heat_transfer.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Çengel & Ghajar, *Heat and Mass Transfer*, 5e éd. SI (2015)**, ch. 3,",
+  "test": "test/HeatTransfer/test_mur_composite_cengel.py",
+  "ecart_bloc": false,
+  "ecart_apres": true,
+  "conclusion": true
+ },
+ {
+  "page": "001-heat_transfer\\corps_parallelepipedique.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Çengel & Ghajar, *Heat and Mass Transfer*, 5e éd. SI (2015)**,",
+  "test": "test/HeatTransfer/test_corps_parallelepipedique_cengel.py",
+  "ecart_bloc": false,
+  "ecart_apres": true,
+  "conclusion": true
+ },
+ {
+  "page": "001-heat_transfer\\pipe_insulation_analysis.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Çengel & Ghajar, *Heat and Mass Transfer*, 5e éd. SI (2015)**, exemple 9-1 p. 545, éq. 9",
+  "test": "test/HeatTransfer/test_conduite_calorifugee_cengel.py",
+  "ecart_bloc": true,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "001-heat_transfer\\reseau_thermique.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Çengel & Ghajar, *Heat and Mass Transfer*, 5e éd. SI (2015)**, ch. 3 ;",
+  "test": "test/HeatTransfer/test_convection_naturelle_cengel.py",
+  "ecart_bloc": false,
+  "ecart_apres": true,
+  "conclusion": true
+ },
+ {
+  "page": "002-thermodynamic_cycles\\aerorefrigerant.rst",
+  "titre": "Ce que cette section valide, et ce qu'elle ne valide pas",
+  "source": "",
+  "test": "test/ThermodynamicCycles/HEX/test_aerorefrigerant_feidt.py",
+  "ecart_bloc": true,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "002-thermodynamic_cycles\\ballon_stratifie.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Modelica, *Fluid.Storage.StratifiedStorageTank*.**",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "002-thermodynamic_cycles\\capteur_signaux.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Modèle de signal de la bibliothèque** (grandeur, unité) ; aucune corrélation publique.",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "002-thermodynamic_cycles\\chaudiere_biomasse.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "classeur **« Solid fuel boiler efficiency — EN1295X — rev20190717 »**",
+  "test": "test/Combustion/test_SolidFuel_Boiler_Efficiency_EN1295X.py",
+  "ecart_bloc": false,
+  "ecart_apres": true,
+  "conclusion": true
+ },
+ {
+  "page": "002-thermodynamic_cycles\\chaudiere_electrique.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Fiche constructeur** (rendement) ; aucune corrélation publiée n'intervient dans ce modèl",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "002-thermodynamic_cycles\\chaudiere_fioul.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**EN 12952-15 et EN 12953-11** (méthode indirecte du rendement).",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "002-thermodynamic_cycles\\chiller.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Çengel & Boles, *Thermodynamics: An Engineering Approach*,** exemple 11-1.",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "002-thermodynamic_cycles\\collecteur_distributeur.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**P. N. Menon, *Piping Calculations Manual* (2005)**, éq. 2.38.",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "002-thermodynamic_cycles\\combustion_moteurs.rst",
+  "titre": "Validation : le moteur gaz industriel de Gicquel (ch. 9)",
+  "source": "",
+  "test": "",
+  "ecart_bloc": true,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "002-thermodynamic_cycles\\combustion_moteurs.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**R. Gicquel, *Energy Systems*, chap. 15** (cycles d'oxy-combustion).",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": true,
+  "conclusion": false
+ },
+ {
+  "page": "002-thermodynamic_cycles\\combustion_moteurs.rst",
+  "titre": "Validation sur un article publié",
+  "source": "**R. Gicquel, *Energy Systems*, chap. 8** (moteurs à combustion",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": true,
+  "conclusion": false
+ },
+ {
+  "page": "002-thermodynamic_cycles\\compressor.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Çengel & Boles, *Thermodynamics: An Engineering Approach*,** ch.7 (compresseurs) ; **Mor",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": true,
+  "conclusion": false
+ },
+ {
+  "page": "002-thermodynamic_cycles\\condenseur_evaporateur.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Z. Hadid, *Gazéification du GNL par cycle de Brayton associé à une",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "002-thermodynamic_cycles\\dessalement_evaporation.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**R. Gicquel, *Energy Systems*, chap. 17**, sections MSF et MVR.",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "002-thermodynamic_cycles\\detente_distributeurs.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, section 4 (orifices) ; ét",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "002-thermodynamic_cycles\\distillation.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Seader, Henley & Roper, *Separation Process Principles*, 3e éd. (2011)**, ch.9 ; **Fensk",
+  "test": "test/Distillation/test_colonne_courte_ports.py",
+  "ecart_bloc": false,
+  "ecart_apres": true,
+  "conclusion": true
+ },
+ {
+  "page": "002-thermodynamic_cycles\\echangeur_calandre.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Serth & Lestina, *Process Heat Transfer* (2014)**, ch.5 ; **Žukauskas (1972)**, éq. 38-4",
+  "test": "test/HeatTransfer/test_faisceau_zukauskas_1972.py",
+  "ecart_bloc": false,
+  "ecart_apres": true,
+  "conclusion": true
+ },
+ {
+  "page": "002-thermodynamic_cycles\\echangeurs.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**W. M. Kays & A. L. London, *Compact Heat Exchangers*, 3e éd.** ; **Shah & Sekulic, *Fund",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "002-thermodynamic_cycles\\ejecteur_tour_refroidissement.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**H. Jaber, R. L. Webb**, *Design of Cooling Towers by the",
+  "test": "test/ThermodynamicCycles/CoolingTower/test_jaber_webb_1989.py",
+  "ecart_bloc": false,
+  "ecart_apres": true,
+  "conclusion": true
+ },
+ {
+  "page": "002-thermodynamic_cycles\\exergie.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**T. J. Kotas, *The Exergy Method of Thermal Plant Analysis* (1995)**, ch.3, éq. 3.9, 3.38",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "002-thermodynamic_cycles\\fluid_source.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1 ; **CoolProp** (``PropsSI``, ``HAPropsSI",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "002-thermodynamic_cycles\\froid_absorption.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**ASHRAE Handbook** (enthalpie de la solution LiBr-H2O) ; **R. Gicquel, *Energy Systems***",
+  "test": "test/ThermodynamicCycles/AbsorptionChiller/test_AbsorptionChiller.py",
+  "ecart_bloc": false,
+  "ecart_apres": true,
+  "conclusion": true
+ },
+ {
+  "page": "002-thermodynamic_cycles\\geothermie_solaire.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**R. Gicquel, *Energy Systems*, chap. 22**.",
+  "test": "test/ThermodynamicCycles/Geothermal/test_Geothermal_Gicquel.py",
+  "ecart_bloc": false,
+  "ecart_apres": true,
+  "conclusion": false
+ },
+ {
+  "page": "002-thermodynamic_cycles\\givrage.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**M. Hadid, *Gazéification du GNL par cycle de Brayton associé à une",
+  "test": "test/ThermodynamicCycles/test_CroissanceDuGivre.py",
+  "ecart_bloc": false,
+  "ecart_apres": true,
+  "conclusion": true
+ },
+ {
+  "page": "002-thermodynamic_cycles\\hydrogene_piles.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**R. Gicquel, *Energy Systems: A New Approach to Engineering Thermodynamics*, ch. 18**.",
+  "test": "test/ThermodynamicCycles/FuelCellSystem/test_SOFC_SOEC_Gicquel.py",
+  "ecart_bloc": false,
+  "ecart_apres": true,
+  "conclusion": true
+ },
+ {
+  "page": "002-thermodynamic_cycles\\melangeur_flash_stockage.rst",
+  "titre": "Validation : ce qui est vérifié, et ce qui ne l'est pas",
+  "source": "",
+  "test": "",
+  "ecart_bloc": true,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "002-thermodynamic_cycles\\ng_boiler_efficiency.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**EN 12952-15 et EN 12953-11**.",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": true,
+  "conclusion": false
+ },
+ {
+  "page": "002-thermodynamic_cycles\\ng_heating_value.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**ISO 6976** (pouvoir calorifique du gaz naturel) ; composition de Hassi R'Mel citée par l",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": true,
+  "conclusion": false
+ },
+ {
+  "page": "002-thermodynamic_cycles\\outils_diagrammes.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1 ; **CoolProp**.",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "002-thermodynamic_cycles\\pertes_cycle.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "",
+  "test": "test/Combustion/test_cycling_losses.py",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": true
+ },
+ {
+  "page": "002-thermodynamic_cycles\\pompe.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**KSB, livret de courbes 1311.45/12-FR (2025)**, p. 93, feuille",
+  "test": "test/Reference/test_ksb_etanorm_150_125_315.py",
+  "ecart_bloc": false,
+  "ecart_apres": true,
+  "conclusion": true
+ },
+ {
+  "page": "002-thermodynamic_cycles\\raccords_fittings.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Modelica Standard Library, Fluid.Fittings** ; **ThermodynamicCycles.Mixer** (bilan par c",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "002-thermodynamic_cycles\\refrigerant_transcritique.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**S. Liao, T. S. Zhao, A. Jakobsen, *A correlation of optimal heat",
+  "test": "test/ThermodynamicCycles/Refrigeration/test_transcritical_co2.py",
+  "ecart_bloc": true,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "002-thermodynamic_cycles\\refrigeration.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Çengel & Boles, *Thermodynamics: An Engineering Approach*,** ch.11.",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "002-thermodynamic_cycles\\separation.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Seader, Henley & Roper, *Separation Process Principles*, 3e éd. (2011)**, exemples 4.17,",
+  "test": "test/Separation/test_kremser_seader_exemple_5_3.py",
+  "ecart_bloc": false,
+  "ecart_apres": true,
+  "conclusion": false
+ },
+ {
+  "page": "002-thermodynamic_cycles\\sink.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**ThermodynamicCycles.References** (bilan) ; états CoolProp.",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "002-thermodynamic_cycles\\turbine.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**P. S. Varbanov, S. Doyle, R. Smith, *Modelling and Optimization of Utility Systems*, Che",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": true,
+  "conclusion": false
+ },
+ {
+  "page": "003-ahu_modules\\air_humide.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1, éq. 31, 33 et 35, p.1.10.",
+  "test": "",
+  "ecart_bloc": true,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "003-ahu_modules\\batteries.rst",
+  "titre": "Validation : méthode de référence (pas encore d'exemple publ",
+  "source": "**ASHRAE Handbook — HVAC Systems and Equipment, 2008 (SI)**, ch. 22 (*Air-Cooling and Dehu",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "003-ahu_modules\\composant_air_neuf.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1, éq. 31, 33 et 35, p.1.10.",
+  "test": "test/AHU/test_air_humide_ashrae.py",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "003-ahu_modules\\composant_capteur_air.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1 ; **CoolProp** (``HAPropsSI``).",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "003-ahu_modules\\composant_humidificateur.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1.",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "003-ahu_modules\\composant_melange.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1.",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "003-ahu_modules\\composant_recuperateur_plaques.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Kays & London, *Compact Heat Exchangers* 3e éd.** ; **Shah & Sekulic (2003)**, Table 3.3",
+  "test": "test/ThermodynamicCycles/HEX/test_eps_ntu_arrangements.py",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "003-ahu_modules\\composant_recuperateur_roue.rst",
+  "titre": "Validation : méthode de référence (pas encore d'exemple publ",
+  "source": "**ASHRAE Handbook — HVAC Systems and Equipment, 2008 (SI)**, ch. 25 (*Air-to-Air Energy Re",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "003-ahu_modules\\cta_air_neuf.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1 ; **Kays & London** (NUT-ε).",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "003-ahu_modules\\generic_ahu.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**ASHRAE Handbook — Fundamentals, 2021 SI**, ch.1 ; **ASHRAE Handbook — HVAC Systems and E",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "003-ahu_modules\\refroidisseur_evaporatif.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**ASHRAE Handbook — HVAC Systems and Equipment, 2008**, ch.40, éq. 1 et 2, figure 5.",
+  "test": "test/ThermodynamicCycles/test_evaporative_cooler.py",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "003-batiment\\buildingrc.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Modèle RC à 1 ou 2 nœuds** (cf. docstring de ``Building.BuildingRC``) ; solution analyti",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "004-hydraulic\\TA_valve.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**ANSI/ISA-75.01.01-2002 ; CEI/IEC 60534-2-1** ; **catalogue TA Hydronics** (courbes de ré",
+  "test": "test/Reference/test_ansi_isa_examples.py",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "004-hydraulic\\clapet_anti_retour.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Crane, Technical Paper No. 410, éd. 2009**, p. A-28, SWING, LIFT and TILTING DISC CHECK ",
+  "test": "test/Hydraulic/test_crane_valve_coefficients.py",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "004-hydraulic\\clapet_volet.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, diagramme 4.23, p. 306-30",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "004-hydraulic\\coudes_tes_singularites.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, sections 4 à 7 ; **ASHRAE",
+  "test": "test/Hydraulic/test_element_singularite_ashrae.py",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "004-hydraulic\\coups_de_belier.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Allievi (1913) ; Joukowsky (1898)** ; **Wylie & Streeter, *Fluid Transients in Systems* ",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "004-hydraulic\\dimensionnement_vannes.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**ANSI/ISA-75.01.01-2002**, Example 3, p. 64 ; **CEI/IEC 60534-2-1**.",
+  "test": "test/Reference/test_ansi_isa_examples.py",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "004-hydraulic\\elargissement_section.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, section 3 (élargissements",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "004-hydraulic\\entree_conduite.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, diagramme 3.18.",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "004-hydraulic\\grille_plaque.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, diagramme 8.6, p. 634.",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "004-hydraulic\\lit_grains.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, section 8, éq. 8.7.",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "004-hydraulic\\methodes_2k_3k.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Crane, Technical Paper No. 410, éd. 2009**, p. A-26 à A-29.",
+  "test": "test/Hydraulic/test_crane_data.py",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "004-hydraulic\\orifice.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Crane Co., *Flow of Fluids Through Valves, Fittings and Pipe*, Technical Paper No. 410, ",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "004-hydraulic\\perte_pression_lineaire.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Crane Co., Technical Paper No. 410, éd. 2009**, exemple 7-10 ; **Çengel & Ghajar, *Heat ",
+  "test": "test/Reference/test_crane_7_10_vapeur.py",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "004-hydraulic\\reduction_section.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, section 3 ; **W. B. Hoope",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "004-hydraulic\\regulateur_dp.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**ANSI/ISA-75.01.01-2002 ; CEI/IEC 60534-2-1**.",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "004-hydraulic\\resolution_circuit.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Crane TP-410** (perte par branche) ; **lois de Kirchhoff** pour la distribution des débi",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "004-hydraulic\\serpentin.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, diagramme 6.2, p. 426-428",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "004-hydraulic\\sortie_libre.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, section 11.",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "004-hydraulic\\te_jonction.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**ASHRAE Handbook — Fundamentals, 2021 SI**, ch.22, Table 3.",
+  "test": "test/Hydraulic/test_element_jonction_ashrae.py",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "004-hydraulic\\valve_3_voies.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**ANSI/ISA-75.01.01-2002 ; CEI/IEC 60534-2-1** ; **Crane, Technical Paper No. 410, éd. 200",
+  "test": "test/ThermodynamicCycles/test_Valve3Way_authority.py",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "004-hydraulic\\vanne_boule.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Crane, Technical Paper No. 410, éd. 2009**, p. A-29, BALL VALVES.",
+  "test": "test/Hydraulic/test_crane_valve_coefficients.py",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "004-hydraulic\\vanne_generique.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**ANSI/ISA-75.01.01-2002 ; CEI/IEC 60534-2-1**, p. 116-117 ; **Crane, Technical Paper No. ",
+  "test": "test/Reference/test_ansi_isa_examples.py",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "004-hydraulic\\vanne_isolement.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Crane, Technical Paper No. 410, éd. 2009**, p. A-28, GATE VALVES.",
+  "test": "test/Hydraulic/test_crane_valve_coefficients.py",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "004-hydraulic\\vanne_papillon.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Crane, Technical Paper No. 410, éd. 2009**, p. A-29, BUTTERFLY VALVES ; **I. E. Idel'chi",
+  "test": "test/Hydraulic/test_crane_valve_coefficients.py",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "004-hydraulic\\vanne_soupape.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Crane, Technical Paper No. 410, éd. 2009**, p. A-28, GLOBE AND ANGLE VALVES.",
+  "test": "test/Hydraulic/test_crane_valve_coefficients.py",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "005-aeraulic\\coude_aeraulique.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**ASHRAE Handbook — Fundamentals, 2021 SI**, ch.21 (fittings), Table 14 et suivantes.",
+  "test": "test/ThermodynamicCycles/Aeraulic/test_ashrae_elbows.py",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "005-aeraulic\\effet_systeme.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**ASHRAE Handbook — Fundamentals, 2021 SI**, ch.21 (fan system effect).",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "005-aeraulic\\filtre.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Fiche constructeur** (Kv du filtre) ; **ASHRAE Fundamentals 2021**, ch.21 pour la loi de",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "005-aeraulic\\obstruction.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**I. E. Idel'chik, *Handbook of Hydraulic Resistance*, 4e éd.**, sections 3 et 4 ; **ASHRA",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "005-aeraulic\\perte_pression_lineaire.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**ASHRAE Handbook — Fundamentals, 2021 SI**, ch.21, Example 6 p.21.6 (Table 2) et Example ",
+  "test": "test/Reference/test_ashrae2021_duct_examples.py",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "005-aeraulic\\registre_iris.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Fiche constructeur** (courbe du registre à iris).",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": true,
+  "conclusion": false
+ },
+ {
+  "page": "005-aeraulic\\registre_lames.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**ASHRAE Handbook — Fundamentals, 2021 SI**, ch.21 (dampers) ; **ASHRAE HVAC Systems and E",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "005-aeraulic\\te_aeraulique.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**ASHRAE Handbook — Fundamentals, 2021 SI**, ch.21 (junctions).",
+  "test": "test/ThermodynamicCycles/Aeraulic/test_ashrae_junctions.py",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "005-aeraulic\\ventilateur.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Courbe constructeur** (cf. ``test_ventilateur_courbe``) ; **ASHRAE Fundamentals 2021**, ",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "006-pinch_analysis\\limites.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Linnhoff & Hindmarsh, Chem. Eng. Sci. 38 (1983) 745-763** ; **Yee & Grossmann, Comput. C",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "006-pinch_analysis\\methode.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**B. Linnhoff & E. Hindmarsh, *The pinch design method for heat exchanger networks*, Chem.",
+  "test": "test/PinchAnalysis/test_linnhoff_hindmarsh_1983.py",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "006-pinch_analysis\\reseau_echangeurs.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**T. F. Yee & I. E. Grossmann, *Simultaneous optimization models for heat integration - II",
+  "test": "",
+  "ecart_bloc": true,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "007-ipmvp\\exemples.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**EVO, *IPMVP*, vol. I (2012)**, exemples d'application.",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "007-ipmvp\\mesure_economies.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Efficiency Valuation Organization, *International Performance Measurement and Verificati",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "007-ipmvp\\modeles_mathematiques.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**EVO, *IPMVP*, vol. I (2012)**, ch.4 ; **ASHRAE Guideline 14**.",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "008-meteo\\degres_jours.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Météo-France**, degrés-jours unifiés (DJU) publiés par station.",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "008-meteo\\meteociel.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Météociel** (données et prévisions météo publiées).",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "008-meteo\\openweathermap.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**API OpenWeatherMap** (documentation de l'API).",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "010-achat-energie\\appoint_electrique_spot.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**EPEX SPOT** (prix horaires) ; **RTE** (mécanisme d'ajustement).",
+  "test": "",
+  "ecart_bloc": true,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "010-achat-energie\\contrat_electricite.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**TURPE 6**, délibération de la CRE et arrêté tarifaire ; barèmes publiés par Enedis.",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "010-achat-energie\\contrat_gaz.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Tarif ATRD / ATRT**, délibérations de la CRE ; barèmes publiés par GRDF et Teréga.",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "010-achat-energie\\guide_audit_facture.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**TURPE 6** pour l'électricité ; **ATRD / ATRT** pour le gaz ; facture du fournisseur.",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "011-cee\\agriculture.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Fiches d'opérations standardisées CEE, secteur agriculture** (annexe à l'arrêté du 22 dé",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "011-cee\\date_validite.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Arrêté du 22 décembre 2014** et avenants (dates de validité des fiches).",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "011-cee\\industrie.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Fiches d'opérations standardisées CEE, secteur industrie** (annexe à l'arrêté du 22 déce",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "011-cee\\principe.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Dispositif des certificats d'économies d'énergie**, fiches d'opérations standardisées (a",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "011-cee\\reseaux_transport.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Fiches d'opérations standardisées CEE, secteur réseaux et transport** (annexe à l'arrêté",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "011-cee\\residentiel.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Fiches d'opérations standardisées CEE, secteur résidentiel** (annexe à l'arrêté du 22 dé",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "011-cee\\tertiaire.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Fiches d'opérations standardisées CEE, secteur tertiaire** (annexe à l'arrêté du 22 déce",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "013-simulation-temporelle\\bache_niveau.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "013-simulation-temporelle\\ballon_stratifie_temps.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Modelica, *Fluid.Storage.StratifiedStorageTank*.**",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "013-simulation-temporelle\\chambre_froide.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Modèle RC** (cf. ``Building.BuildingRC``) ; bilans de la bibliothèque.",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "013-simulation-temporelle\\coup_de_belier.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Allievi (1913) ; Joukowsky (1898)** ; **Wylie & Streeter (1993)**.",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "013-simulation-temporelle\\regulation_pid.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Åström & Hägglund, *PID Controllers: Theory, Design and Tuning*, 2e éd. (1995)** ; **Zie",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "013-simulation-temporelle\\series_chronologiques.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "013-simulation-temporelle\\signaux_operations.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Modèle de signal de la bibliothèque** ; profils de scénario.",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ },
+ {
+  "page": "013-simulation-temporelle\\simulation_temporelle.rst",
+  "titre": "Validation : l'exemple publié",
+  "source": "**Bibliothèque temporelle** (cf. docstring) ; **Cellier & Kofman** (intégration à pas vari",
+  "test": "",
+  "ecart_bloc": false,
+  "ecart_apres": false,
+  "conclusion": false
+ }
+]

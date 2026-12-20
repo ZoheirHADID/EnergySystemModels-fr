@@ -8,7 +8,7 @@ Flash du reacteur n-octane, Peng-Robinson (Aspen HYSYS, Foo 2023 ch. 13)
 .. figure:: ../../images/scene_flash_du_reacteur_n_octane_peng_robinson_aspen_hysys_foo_2023_ch_13.svg
    :alt: Scène Flash du reacteur n-octane, Peng-Robinson (Aspen HYSYS, Foo 2023 ch. 13)
    :align: center
-   :width: 379px
+   :width: 498px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -95,7 +95,7 @@ Validation : ch. 13, Table 13.4 p. 290 (courants 2 et 3)
 
 **Écart connu du modèle, déclaré.** V 6,1424 contre 6,141 (+0,02 %) ; n-octane vapeur 2,549 contre 2,538 (+0,4 %), n-butane 2,098 contre 2,107 (-0,4 %) : PR de CoolProp, kij = 0, constantes critiques de la banque HYSYS non publiées.
 
-**Conclusion.** Relevé du 2026-12-19 : les **7 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-20 : les **7 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

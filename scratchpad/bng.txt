@@ -1,0 +1,5 @@
+﻿5  docs/source/002-thermodynamic_cycles/ng_heating_value.rst ù personnalisable
+ 5  docs/source/002-thermodynamic_cycles/ng_heating_value.rst  (3 blocs)
+
+RÚpartition : personnalisable : 126, sans exemple : 34
+Pages au banc : 160 ù mesurÚes : 160 ù non mesurÚes : 0

@@ -8,7 +8,7 @@ Flash C3-C6 a V-F impose, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 6.1)
 .. figure:: ../../images/scene_flash_c3_c6_a_v_f_impose_peng_robinson_aspen_hysys_haydary_2019_ex_6_1.svg
    :alt: Scène Flash C3-C6 a V-F impose, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 6.1)
    :align: center
-   :width: 364px
+   :width: 480px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -105,7 +105,7 @@ Validation : Example 6.1 p. 126-127, Table 6.1
 
 **Écart connu du modèle, déclaré.** T +0,20 K (97,54 contre 97,34 °C) avec le PR de CoolProp, kij = 0 ; avec les kij ChemSep de thermo, -0,62 K : HYSYS est plus proche de kij = 0, le reste vient des constantes critiques de sa banque (non publiées). Réchauffeur (thermo PR) : 465,79 kW contre 465,46.
 
-**Conclusion.** Relevé du 2026-12-19 : les **9 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-20 : les **9 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

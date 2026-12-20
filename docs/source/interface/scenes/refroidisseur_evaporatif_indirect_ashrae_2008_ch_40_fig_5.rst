@@ -8,7 +8,7 @@ Refroidisseur evaporatif indirect (ASHRAE 2008 ch. 40 fig. 5)
 .. figure:: ../../images/scene_refroidisseur_evaporatif_indirect_ashrae_2008_ch_40_fig_5.svg
    :alt: Scène Refroidisseur evaporatif indirect (ASHRAE 2008 ch. 40 fig. 5)
    :align: center
-   :width: 486px
+   :width: 480px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -71,7 +71,7 @@ Validation : ch. 40, Fig. 5 p. 40.3-40.4
      - **+0,00 %**
      - ± 0,0100
 
-**Conclusion.** Relevé du 2026-12-19 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-20 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

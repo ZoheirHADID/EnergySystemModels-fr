@@ -8,7 +8,7 @@ Distillation - debutaniseur methode courte (UniSim, Foo 2023 ch. 6)
 .. figure:: ../../images/scene_distillation_debutaniseur_methode_courte_unisim_foo_2023_ch_6.svg
    :alt: Scène Distillation - debutaniseur methode courte (UniSim, Foo 2023 ch. 6)
    :align: center
-   :width: 308px
+   :width: 304px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -77,7 +77,7 @@ Validation : ch. 6, Table 6.1 p. 128, Fig. 6.6 p. 133, Table 6.2 p. 135
 
 **Écart connu du modèle, déclaré.** N_min +0,36 %, R -0,47 %, N +1,3 % : alpha constants pris au point de bulle de l'alimentation (CoolProp PR, kij = 0) ; UniSim ne publie pas les siens. Étage d'alimentation (6,6) non calculé : Kirkbride non détenu.
 
-**Conclusion.** Relevé du 2026-12-19 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-20 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -8,7 +8,7 @@ Detendeur spiro (Lemort 2009 fig. 11)
 .. figure:: ../../images/scene_detendeur_spiro_lemort_2009_fig_11.svg
    :alt: Scène Detendeur spiro (Lemort 2009 fig. 11)
    :align: center
-   :width: 364px
+   :width: 363px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -109,7 +109,7 @@ Validation : Fig. 11 p. 3101, Table 3 p. 3100
 
 **Écart connu du modèle, déclaré.** Valeurs publiées en figure seulement : tolérance de lecture 0,01, pas une validation fine ; les 39 points d'essai (Fig. 8-10) ne sont pas rejoués.
 
-**Conclusion.** Relevé du 2026-12-19 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-20 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

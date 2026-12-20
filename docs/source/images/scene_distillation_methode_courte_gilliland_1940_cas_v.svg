@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg width="74.4361mm" height="42.3333mm"
- viewBox="0 0 211 120"
+<svg width="73.3778mm" height="42.3333mm"
+ viewBox="0 0 208 120"
  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"  version="1.2" baseProfile="tiny">
 <title>Distillation - methode courte (Gilliland 1940 cas V)</title>
 <desc>Scène PyqtSimulator : Distillation - methode courte (Gilliland 1940 cas V)</desc>
@@ -26,13 +26,13 @@ font-family="Helvetica" font-size="12" font-weight="400" font-style="normal"
 <g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,24)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
-<image x="0" y="0" width="72" height="72" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAACXBIWXMAAA9hAAAPYQGoP6dpAAADfElEQVR4nO2cPWgUQRiGn4sJIYkIYsQoxDQKCaiFJo2mjAoqWAfEQrGyERUbwVhY2CoWgpBCBBG0sBEbwRSKEIWgFnYh/otRCGoC5pKzmG/vljO58TLz3eyd88Ayx93uu9+9uzOzMzszEKlILnQAKZqAYfl8G1gMGEsm2Q8UZNsXOJYizaEDSPEJYw7A55CBZJkx4HHoINJk6Q4CmAsdQDkhDMoB24HdwAagJfXbVkkvpb6bB74AT4FXlLJhQ7IXmKBUGM8A06ltTrb0dzOp/SeAoZpHXQNywEXMnxwHDgLtVRzfLsc8F40RsvWI4sxZzB87j1u2bhaNAnDGQ1yZoA/IA1c8al4VzV6PmsG4BUwCHR41O0TzlkfNILQCP4ALCtojot2qoF2kSVMc6AFWYwpX34yL9mYF7SLaBnVKOq2g/U3S9QraRbQNSvQ1WuYLZedQQftJOnlKHgYGHbXuAu8dNapG26AuSU970PoO3PSgUxXaBr2TdACdglod7TKo7okGWYgGWYgGWQjVo9gG7HLUSBqqqt0eoQw6BlzzpLXJk86ShDLoBvAMt6vfh3ku+uglomUIZdBv4IUnLdU+6lhIW4gGWYgGWahVGdSO6dxaKQXgl6dYqkLboB5JxzxoHQdGPehUhbZBHyS9DEw56BSAB+7hVI+2QXlJ79FA3R0twGFgS41jySRL3UHnMIMH8piyI7/EPv/KWknXOGgEJVbzK8BnFhvEFLD9HrTK6Rdt15cBFVkqi80D9zVPWk+Eaqx2Ye5Sl9Z88oy1yj2c5Qll0AHguict1TeroQwaBe7gdgftxNSyqiNiQw7idG1bzXqJwkKs5i1EgyxEgyzUqgzqczx+AXhJachLw3CU0hhn1+1kmXawJ2mfTEp6AnjjoLNIoO4SbYOSVzITNFB/UCRFNMhCNMhCNMhCKIOOYGoml2p/XLS6NQMN1Vh9BJzC7QJ1Y0bP1vX81rrvctXOYskIe43zJD2JqvPrtQ1K5mh0VtxrZayT9KuCdhFtg6aAn+hksQHMdKi3Cto1JU6os9BLnJJpJU7qtZDDTKEsYFr1h6guy3XIMQ07LTxhiMoLC8zKlpmFBUJchRywDdjD30tTpNcPSkiWpngCvKbBl6aw8VC2zJC11V/a+M/vkErswDQbFuVzJshSf9BGTPmUozTXNThZqirjIm/1yB9Eo8hefz9HPgAAAABJRU5ErkJggg==" />
+<image x="22" y="0" width="28" height="72" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAABICAYAAADlEpV1AAAACXBIWXMAAA9hAAAPYQGoP6dpAAABUElEQVRYhe3ZPS5EURgG4AeZwQb8jIREjx2MxCaIv84uzEpsgKBiAxI9QkKhJeio/BQUc27ljtwfo5DvrW7OOd95qtPcl/+egQozTYyl7ye89wMcwRZWMI67tD6FR+xiB69l8F5ZwiW2MZOzP4MOrtLZWtnECSYLnJ1MZzeqYos4xWiJmdE00y6LNXGO6bKDaeYMjbzNoR5D63jBYQXwGbOYwEXRoWPMV8CyLOCozMCtam80y0C641sGc9aa+MBnDfAz3dEsCr7VwLK8FQX7mgADDDDAAAMMMMAAAwwwwAADDDDAAAMMMMDq4DuGf+HuYTmtTS+wof4v6EZREG4wVwOcx3XeRi9wH2s1wFUclBnoW1HyU9r+sArKsqFbYLUKnG2pWXZlyeq8jp/rvEsF6ryyheWybqd0n9ZbeMCegoVllbfW0G1J6bajHxXu+Mf5Aiz3N5mvlxBpAAAAAElFTkSuQmCC" />
 </g>
 
 <g fill="none" stroke="#3c3c3c" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,24,24)"
 font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
 >
-<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="52" y="39" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="49" y="39" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
  >Benzène / toluène, cas V</text>
 </g>
 

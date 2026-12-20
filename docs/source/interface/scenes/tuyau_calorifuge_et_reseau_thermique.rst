@@ -8,7 +8,7 @@ Tuyau calorifuge et reseau thermique
 .. figure:: ../../images/scene_tuyau_calorifuge_et_reseau_thermique.svg
    :alt: Scène Tuyau calorifuge et reseau thermique
    :align: center
-   :width: 624px
+   :width: 622px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les

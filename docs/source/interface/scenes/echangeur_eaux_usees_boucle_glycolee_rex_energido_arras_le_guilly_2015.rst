@@ -8,7 +8,7 @@ Echangeur eaux usees - boucle glycolee (REX Energido Arras, Le Guilly 2015)
 .. figure:: ../../images/scene_echangeur_eaux_usees_boucle_glycolee_rex_energido_arras_le_guilly_2015.svg
    :alt: Scène Echangeur eaux usees - boucle glycolee (REX Energido Arras, Le Guilly 2015)
    :align: center
-   :width: 496px
+   :width: 494px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -79,7 +79,7 @@ Validation : p. 6 (fiche Alfa Laval ALSHE SW 625) et p. 16-17 (moyennes d'octobr
 
 **Écart connu du modèle, déclaré.** Boucle glycolée : 11,44 °C calculés pour 11,9 mesurés. La mesure côté glycol (102-112 kW) dépasse le bilan eaux usées de plus de 10 % : les deux mesures ne peuvent pas être justes ensemble. Côté glycol calculé en eau (concentration non publiée). DOCUMENTÉ, NON CORRIGÉ.
 
-**Conclusion.** Relevé du 2026-12-19 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-20 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------
