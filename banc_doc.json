@@ -293,6 +293,19 @@
    "cran_max": 5,
    "recul": null
   },
+  "docs/source/002-thermodynamic_cycles/comptage_mesure.rst": {
+   "blocs": 3,
+   "empreinte": "6dde105dca7cec4b",
+   "mesure": "2026-12-22T22:47",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/002-thermodynamic_cycles/condenseur_calandre.rst": {
    "blocs": 4,
    "empreinte": "a8a6e8707871c504",
@@ -317,6 +330,19 @@
     "../images/schema_evaporator.svg",
     "../images/002_echangeur_givrant_temps.svg"
    ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/002-thermodynamic_cycles/cuve_discontinue_agitation.rst": {
+   "blocs": 4,
+   "empreinte": "a9d80581a89a4a42",
+   "mesure": "2026-12-22T22:48",
+   "figures": [],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -2389,11 +2415,24 @@
   "docs/source/012-electrical/index.rst": {
    "blocs": 7,
    "empreinte": "6783aa030968bfa5",
-   "mesure": "2026-12-17T08:28",
+   "mesure": "2026-12-22T22:48",
    "figures": [
     "/images/schema_electrique_compensation.svg",
     "/images/schema_electrique_transfo.svg"
    ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/012-electrical/moteur_variateur.rst": {
+   "blocs": 3,
+   "empreinte": "e90aa514836ae028",
+   "mesure": "2026-12-22T22:48",
+   "figures": [],
    "blocage": null,
    "motif": "",
    "extraits": null,

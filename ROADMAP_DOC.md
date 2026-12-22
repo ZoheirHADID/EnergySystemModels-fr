@@ -376,6 +376,7 @@ sans page**, traités un par tour dans cet ordre :
   `compressor` § VolumetricCompressor (2026-12-19, it. 279 : Carrier 61XWH-ZE 1501, 40 points à 2,7 % rms, COP p. 40),
   `compressor` rendements W2NA (2026-12-19, it. 282 : Meunier 2010 p. 169, ηv 0,826 / 0,82, ηeff 0,788 / 0,784),
   `centrale_air_comprime` page créée (2026-12-19, it. 281 : module VB98 de la bibliothèque, Atlas Copco 2015 ch. 5, 7 grandeurs, condensats +1,5 % déclaré ; scènes régénérées : 178 dont 118 validées, +26 du jour),
+  `cuve_discontinue_agitation`, `comptage_mesure` et `012-electrical/moteur_variateur` pages créées (2026-12-22, it. 284 : modules VB101-105 et VB111 de la bibliothèque ; Kern 1950, Roustan 2002, ISO 5167, 31 lignes calculé/publié ; cran 5),
   `chiller` second cas (2026-12-19, it. 280 : Meunier et al. 2010 tab. 3.19, 5 fluides dont l'eau, COP à 0,015, refoulement à 0,7 K ; renvoi aux scènes Meunier 3.19 / 4.1 / 4.6),
   `valve_3_voies` (ASHRAE S&E 2024 ch. 46 éq. 2),
   `vanne_generique` (ISA ex. 1-2, +3,4 % mesuré),

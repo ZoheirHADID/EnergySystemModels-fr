@@ -4178,3 +4178,11 @@ expliqués dans la page.
 - Ajout : page de la scène « Groupe R-407C deux régimes » (Meunier 2010, tab. 11.1), entrée dans l'index.
 - Build : Sphinx strict, 0 avertissement.
 - Suivant : reprise de la file ROADMAP (pages des items ESM suivants : VB99 sécheurs et réseau d'air comprimé quand il sera livré).
+
+## 2026-12-22 (284) — Cuves et agitation, comptage, moteur et variateur
+
+- **Unité.** Trois pages neuves pour des classes livrées le jour même (bibliothèque `d090991d`, version 202612222245) : `002-thermodynamic_cycles/cuve_discontinue_agitation`, `002-thermodynamic_cycles/comptage_mesure`, `012-electrical/moteur_variateur`.
+- **Fait.** 10 blocs exécutés (Python 3.13, `PYTHONPATH=src`), sorties réelles collées, cas limites refusés montrés. 31 lignes calculé/publié reprises des tests de la bibliothèque (Kern 1950, Roustan 2002, Perry 2008, Webster 1999, Neuilly 1999, Spirax Sarco 2005, Çengel, Crane TP-410, Emadi 2005, Hughes et Drury 2013). Non validé écrit dans chaque page : variateur à débit réduit, ε des gaz, EN 1434, classes IE. Pas encore de nœud PyqtSimulator pour ces classes : dit dans les pages (VB117). Sommaires 002 et 012 complétés.
+- **Au passage.** `centrale_air_comprime.rst` : la classe IFC « IfcCompressor » était comptée comme un nom faux par le cliquet ; elle n'est plus écrite comme un nom de la bibliothèque.
+- **Banc.** Quatre pages mesurées (les trois neuves et `012-electrical/index`) : cran 5, 0 recul (345/345, 158 cran 5). **Cliquet.** 3 936 citations, **0 nom faux**. **Build.** `sphinx -W --keep-going -q` rc 0.
+- **Suivant.** Pages des autres classes du même lot : séchoir convectif, dégazeur, chaudière vapeur, condenseur de surface, sécheurs d'air, pompe volumétrique, plancher chauffant ; puis VB109, VB110 et VB113 une fois publiés.

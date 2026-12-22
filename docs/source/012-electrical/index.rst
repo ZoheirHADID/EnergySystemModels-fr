@@ -3,7 +3,7 @@
 Modèles électriques
 ===================
 
-Le paquet ``Electrical`` répond à deux questions d'audit électrique, à partir des
+Cette page répond à deux questions d'audit électrique, à partir des
 seules données de **plaque signalétique** :
 
 * **combien de condensateurs** poser au pied d'un moteur pour ramener son
@@ -13,7 +13,15 @@ seules données de **plaque signalétique** :
   s'il vaut mieux un ou deux transformateurs en service
   (``TransformerEnergyBalance``).
 
-Les deux existent aussi dans l'interface ``PyqtSimulator`` : nœuds **Compensation d'un moteur** et
+Pour un moteur à charge partielle ou alimenté par un variateur de vitesse, voir
+:doc:`moteur_variateur`.
+
+.. toctree::
+   :maxdepth: 1
+
+   moteur_variateur
+
+Ces deux modèles existent aussi dans l'interface ``PyqtSimulator`` : nœuds **Compensation d'un moteur** et
 **Pertes de transformateur** (:doc:`../interface/noeuds`).
 
 Les deux modèles, figure et fiche

@@ -10,6 +10,7 @@ Cycles thermodynamiques
    fluid_source
    sink
    capteur_signaux
+   comptage_mesure
    compressor
    centrale_air_comprime
    turbine
@@ -36,6 +37,7 @@ Cycles thermodynamiques
    hydrogene_piles
    ballon_stratifie
    melangeur_flash_stockage
+   cuve_discontinue_agitation
    raccords_fittings
    collecteur_distributeur
    dessalement_evaporation

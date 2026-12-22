@@ -181,8 +181,8 @@ reprend ces cinq calculs. La scène *Centrale d'air comprime - bilan (Atlas Copc
 ci-dessus et la variante en altitude : voir
 :doc:`../interface/scenes/centrale_d_air_comprime_bilan_atlas_copco_2015_ch_5`.
 
-Le même nœud est proposé dans le P&ID de la plateforme pour un équipement de
-classe ``IfcCompressor``.
+Le même nœud est proposé dans le P&ID de la plateforme pour un compresseur
+(classe IFC « IfcCompressor »).
 
 Voir aussi
 ----------
