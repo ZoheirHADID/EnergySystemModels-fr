@@ -311,7 +311,11 @@ surchauffée) est retrouvée à 0,22 point près jusqu'à 10 K, et à 1,02 point
 Dans PyqtSimulator
 ------------------
 
-Ces classes n'ont pas de nœud : elles s'utilisent en Python.
+Trois nœuds reprennent ces classes : « Débitmètre à organe déprimogène », « Diaphragme
+(dimensionnement) » et « Compteur d'énergie thermique ».
+
+Pour un exemple prêt à calculer, ouvrez *File > Exemples > Composants et utilités >
+Comptage - diaphragme et energie (Cengel 2013 et 2015)*.
 
 Voir aussi
 ----------

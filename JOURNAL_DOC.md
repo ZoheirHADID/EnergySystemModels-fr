@@ -4186,3 +4186,11 @@ expliqués dans la page.
 - **Au passage.** `centrale_air_comprime.rst` : la classe IFC « IfcCompressor » était comptée comme un nom faux par le cliquet ; elle n'est plus écrite comme un nom de la bibliothèque.
 - **Banc.** Quatre pages mesurées (les trois neuves et `012-electrical/index`) : cran 5, 0 recul (345/345, 158 cran 5). **Cliquet.** 3 936 citations, **0 nom faux**. **Build.** `sphinx -W --keep-going -q` rc 0.
 - **Suivant.** Pages des autres classes du même lot : séchoir convectif, dégazeur, chaudière vapeur, condenseur de surface, sécheurs d'air, pompe volumétrique, plancher chauffant ; puis VB109, VB110 et VB113 une fois publiés.
+
+## 2026-12-23 (285) — Centrale vapeur, sécheurs, manutention des solides
+
+- **Unité.** Trois pages neuves : `002-thermodynamic_cycles/centrale_vapeur`, `secheurs`, `solides_manutention` (bibliothèque `4737dddc`, version 202612230030).
+- **Fait.** 16 blocs exécutés (Python 3.13, `PYTHONPATH=src`), sorties réelles, cas refusés montrés, tableaux calculé/publié repris des tests (Ganapathy 2003, Spirax Sarco 2007, Çengel 2015, Atlas Copco 2015, Perry 2008, Couper 2010, Saudemont 2002 ; ouvrages non rouverts). Pages cuve, comptage et moteur : la mention « pas de nœud » est remplacée par les nœuds PyqtSimulator livrés.
+- **Bibliothèque.** Défauts trouvés en rédigeant et corrigés dans la version citée : refus injustifiés de la vis et de la bande, refus peu clairs des sécheurs, résultats périmés après un refus. Restes : VB118 du sprint.
+- **Banc.** Six pages : cran 5 ; 347/347 mesurées, 160 au cran 5. **Cliquet.** 4 052 citations, 0 nom faux. **Build.** `sphinx -W --keep-going -q` rc 0.
+- **Suivant.** Pompe volumétrique, plancher chauffant, ECS et vase d'expansion, cheminée et four, câbles et éclairage ; pages des dix scènes du 23/12.

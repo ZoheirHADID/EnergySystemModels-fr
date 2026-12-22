@@ -13,6 +13,7 @@ Cycles thermodynamiques
    comptage_mesure
    compressor
    centrale_air_comprime
+   secheurs
    turbine
    pompe
    detente_distributeurs
@@ -38,6 +39,8 @@ Cycles thermodynamiques
    ballon_stratifie
    melangeur_flash_stockage
    cuve_discontinue_agitation
+   solides_manutention
+   centrale_vapeur
    raccords_fittings
    collecteur_distributeur
    dessalement_evaporation

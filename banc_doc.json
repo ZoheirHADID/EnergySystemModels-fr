@@ -185,6 +185,19 @@
    "cran_max": 5,
    "recul": null
   },
+  "docs/source/002-thermodynamic_cycles/centrale_vapeur.rst": {
+   "blocs": 4,
+   "empreinte": "ada7cd72d6bc87d1",
+   "mesure": "2026-12-22T23:35",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/002-thermodynamic_cycles/chaudiere_biomasse.rst": {
    "blocs": 3,
    "empreinte": "7bdeddc72e85a7a1",
@@ -296,7 +309,7 @@
   "docs/source/002-thermodynamic_cycles/comptage_mesure.rst": {
    "blocs": 3,
    "empreinte": "6dde105dca7cec4b",
-   "mesure": "2026-12-22T22:47",
+   "mesure": "2026-12-22T23:35",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -341,7 +354,7 @@
   "docs/source/002-thermodynamic_cycles/cuve_discontinue_agitation.rst": {
    "blocs": 4,
    "empreinte": "a9d80581a89a4a42",
-   "mesure": "2026-12-22T22:48",
+   "mesure": "2026-12-22T23:35",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -784,6 +797,19 @@
    "cran_max": 5,
    "recul": null
   },
+  "docs/source/002-thermodynamic_cycles/secheurs.rst": {
+   "blocs": 4,
+   "empreinte": "a0484f4283f2f006",
+   "mesure": "2026-12-22T23:34",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/002-thermodynamic_cycles/separation.rst": {
    "blocs": 11,
    "empreinte": "383f2eae3a89dab6",
@@ -806,6 +832,19 @@
    "figures": [
     "../images/schema_sink.svg"
    ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/002-thermodynamic_cycles/solides_manutention.rst": {
+   "blocs": 8,
+   "empreinte": "f0a6fdc7502c23b1",
+   "mesure": "2026-12-22T23:34",
+   "figures": [],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -2431,7 +2470,7 @@
   "docs/source/012-electrical/moteur_variateur.rst": {
    "blocs": 3,
    "empreinte": "e90aa514836ae028",
-   "mesure": "2026-12-22T22:48",
+   "mesure": "2026-12-22T23:35",
    "figures": [],
    "blocage": null,
    "motif": "",

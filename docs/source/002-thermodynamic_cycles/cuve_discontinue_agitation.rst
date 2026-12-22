@@ -335,7 +335,9 @@ Kern : ils sont vérifiés par intégration numérique du bilan.
 Dans PyqtSimulator
 ------------------
 
-Ces modules n'ont pas de nœud dans PyqtSimulator : ils s'utilisent en Python.
+Deux nœuds sont préremplis avec les cas publiés : « Cuve discontinue (chauffe ou
+refroidissement) » et « Agitateur de cuve ». Les modules de dimensionnement s'utilisent en
+Python.
 
 Voir aussi
 ----------

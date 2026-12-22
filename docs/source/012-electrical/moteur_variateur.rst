@@ -283,7 +283,8 @@ dans la classe.
 Dans PyqtSimulator
 ------------------
 
-Ces classes n'ont pas de nœud dans l'interface : elles s'utilisent en Python.
+Trois nœuds reprennent ces classes : « Moteur à charge partielle », « Moteur (circuit
+équivalent) » et « Moteur avec variateur ».
 
 Voir aussi
 ----------
