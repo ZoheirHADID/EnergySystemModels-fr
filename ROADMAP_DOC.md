@@ -380,6 +380,7 @@ sans page**, traités un par tour dans cet ordre :
   `centrale_vapeur`, `secheurs` et `solides_manutention` pages créées (2026-12-23, it. 285 : modules VB99, VB100, VB105 et VB113 de la bibliothèque ; cran 5),
   `012-electrical/cables_batterie_eclairage`, `cheminee_four_economiseur` et `chauffage_eau_chaude` pages créées (2026-12-23, it. 287 : modules VB106, VB107, VB109 et VB110 de la bibliothèque ; cran 5),
   `pompes_selection_vide`, `sechoirs_dimensionnement` et `separateurs_cyclones_filtres` pages créées (2026-12-23, it. 288 : modules VB103, VB105 et VB112 de la bibliothèque),
+  `filtre_liquide`, `chaudiere_recuperation`, `012-electrical/alternateur`, `reducteur_paliers`, `lit_oxyde_zinc` et `001-heat_transfer/conduite_enterree` pages créées, `comptage_mesure` complétée (débitmètre à bas Reynolds) (2026-12-23, it. 292 : modules VB124 à VB127, VB129, VB130 et VB141 de la bibliothèque ; cran 5 ; 7 scènes ; nœuds 258 → 273),
   `chiller` second cas (2026-12-19, it. 280 : Meunier et al. 2010 tab. 3.19, 5 fluides dont l'eau, COP à 0,015, refoulement à 0,7 K ; renvoi aux scènes Meunier 3.19 / 4.1 / 4.6),
   `valve_3_voies` (ASHRAE S&E 2024 ch. 46 éq. 2),
   `vanne_generique` (ISA ex. 1-2, +3,4 % mesuré),

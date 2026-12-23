@@ -26,6 +26,7 @@ script s'exécute depuis un répertoire temporaire : l'IHM écrit un journal
 from __future__ import annotations
 
 import ast
+import collections
 import io
 import contextlib
 import os
@@ -274,6 +275,8 @@ def relever() -> list[dict]:
         rang += 1
 
     ICONES.mkdir(parents=True, exist_ok=True)
+    partages = collections.Counter(
+        m.__module__ for m in {getattr(c, "MODELE", None) for c in calc_conf.CALC_NODES.values()} if m)
     fiches = []
     for op_code, classe in calc_conf.CALC_NODES.items():
         fichier = Path(sys.modules[classe.__module__].__file__)
@@ -287,7 +290,9 @@ def relever() -> list[dict]:
         modele = getattr(classe, "MODELE", None)
         if modele is not None:
             module = sys.modules[modele.__module__]
-            role = _premiere_phrase(classe.__dict__.get("__doc__") or module.__doc__) or role
+            # module à plusieurs classes (conduites enterrées) : la docstring de la classe
+            propre = modele.__dict__.get("__doc__") if partages[modele.__module__] > 1 else None
+            role = _premiere_phrase(classe.__dict__.get("__doc__") or propre or module.__doc__) or role
 
         instance = None
         with contextlib.redirect_stdout(tampon), contextlib.redirect_stderr(tampon):
@@ -346,7 +351,7 @@ def relever() -> list[dict]:
 # --------------------------------------------------------------------------- #
 
 def _cellule(texte: str) -> str:
-    return texte.replace("|", "/").replace("*", r"\*").replace("`", "'")
+    return texte.replace("|", r"\|").replace("*", r"\*").replace("`", "'")
 
 
 def _ports_texte(f: dict) -> str:

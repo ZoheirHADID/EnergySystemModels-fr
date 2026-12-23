@@ -878,6 +878,76 @@ def obs_detendeurs(m):
             ":doc:`../004-hydraulic/detendeur_autonome`.")
 
 
+#: libellé à apostrophe, dans une f-string déjà délimitée par des guillemets
+_A = "{}'{}"
+
+
+def obs_filtre_liquide(m):
+    a, b, c = "Crépine K = 20, propre", "Même crépine, toile bouchée à 80 %", "Kv et surface de toile"
+    p = "Perte de charge (Pa)"
+    return (f"Propre, la crépine perd **{fr(m.v(a, p) / 1e3)} kPa**, soit 3,24 m d'eau comme le publie Han. Bouchée à 80 %, "
+            f"elle perd {fr(m.v(b, p) / 1e3)} kPa ; les 50 kPa admis seraient atteints à "
+            f"{fr(100 * m.v(b, 'Colmatage à la perte admissible'), 0)} % d'ouvertures bouchées. Le dimensionnement demande un Kv "
+            f"de **{fr(m.v(c, 'Kv nécessaire, filtre propre (m3/h)'))} m³/h** (89,4 par l'équation 22b de Karassik). Réglages et "
+            "pièges : :doc:`../004-hydraulic/filtre_liquide`.")
+
+
+def obs_coin(m):
+    n = "Débitmètre à coin, huile lourde"
+    return (f"124,5 Pa lus sur la cellule donnent **{fr(1e3 * m.v(n, 'Débit-volume (m3/s)'), 3)} L/s** (publié : 2,475 L/s). Le "
+            f"Reynolds vaut {fr(m.v(n, 'Reynolds de conduite'), 0)} et le coefficient de décharge "
+            f"{fr(m.v(n, 'Coefficient de décharge'), 2)} (publié : 0,66). Voir :doc:`../002-thermodynamic_cycles/comptage_mesure`.")
+
+
+def obs_zno(m):
+    a, b = "Lit de 50 t de ZnO", "Charge de ZnO pour un an"
+    return (f"Le lit retient **{fr(m.v(a, 'Soufre retenu par an (t/an)'))} t de soufre par an** et consomme "
+            f"{fr(m.v(a, 'Oxyde de zinc consommé par an (t/an)'))} t d'oxyde de zinc (la source publie « environ 10 » et « environ "
+            f"50 » t/an). Un lit de 50 t dure {fr(m.v(a, 'Durée du lit neuf (h)'), 0)} h. Pour 8 000 h, il faut "
+            f"{fr(m.v(b, _A.format('Masse d', 'oxyde de zinc nécessaire (kg)')) / 1e3)} t. "
+            "Voir :doc:`../002-thermodynamic_cycles/lit_oxyde_zinc`.")
+
+
+def obs_recuperation(m):
+    a, b = "Dimensionnement (150 000 lb/h, 900 °F)", "Même chaudière (165 000 lb/h, 840 °F)"
+    v, t, g = "Vapeur produite (kg/s)", "Température de la vapeur (K)", "Gaz à la cheminée (K)"
+    return (f"Au dimensionnement : **{fr(m.v(a, v), 3)} kg/s** de vapeur (publié : 2,345) et une cheminée à "
+            f"{fr(m.v(a, g) - 273.15, 0)} °C (publié : 189 °C). Avec 10 % de gaz en plus mais 33 K de moins, la même chaudière "
+            f"produit **{fr(m.v(b, v), 3)} kg/s** (publié : 2,246) à {fr(m.v(b, t) - 273.15, 0)} °C (publié : 334 °C). L'approche "
+            f"tombe à {fr(m.v(b, 'Approche (K)'))} K : l'économiseur est près de vaporiser. Voir "
+            ":doc:`../002-thermodynamic_cycles/chaudiere_recuperation`.")
+
+
+def obs_alternateur(m):
+    a, b, r = "Alternateur 900 MW, cos phi 0,9", "Même machine, 450 MW, cos phi 1", "Roue et vis, 1 800 tr/min"
+    return (f"À pleine charge, l'alternateur a un rendement de **{fr(100 * m.v(a, 'Rendement'), 2)} %** (publié : 98,79 %) et cède "
+            f"{fr(m.v(a, 'Chaleur aux réfrigérants (kW)') / 1e3, 2)} MW aux réfrigérants (publié : 9,97 MW). À mi-charge et "
+            f"cos φ 1 : {fr(100 * m.v(b, 'Rendement'), 2)} % (99,02 % lu sur la courbe). La roue et vis a un rendement de "
+            f"**{fr(100 * m.v(r, 'Rendement global'))} %** (publié : 81,8 %) ; son bain d'huile monte à "
+            f"{fr(m.v(r, _A.format('Bain d', 'huile sans circulation (vis) (K)')) - 273.15, 0)} °C (publié : 74 °C). Voir "
+            ":doc:`../012-electrical/alternateur` et :doc:`../002-thermodynamic_cycles/reducteur_paliers`.")
+
+
+def obs_reseau_enterre(m):
+    c, f, k = "Réseau de chaleur 120 / 65 °C", "Réseau d'eau glacée 40 / 55 °F, 1000 ft", "Caniveau 1 x 0,7 m, 160 / 100 °C"
+    q1, q2 = (f"Perte linéique {i} aux températures d'entrée (W/m)" for i in (1, 2))
+    return (f"L'aller à 120 °C perd **{fr(m.v(c, q1))} W/m** et le retour à 65 °C {fr(m.v(c, q2))} W/m (publié : 25,7 et 11,5). "
+            f"L'eau glacée gagne {fr(-m.v(f, q1))} et {fr(-m.v(f, q2))} W/m (publié : 6,6 et 4,6). Les deux conduites en caniveau "
+            f"perdent **{fr(m.v(k, 'Perte linéique totale (W/m)'))} W/m** (publié : 79,3), dans un air à "
+            f"{fr(m.v(k, _A.format('Température de l', 'air du caniveau (°C)')))} °C. Voir :doc:`../001-heat_transfer/conduite_enterree`.")
+
+
+def obs_isolant_enterre(m):
+    s, d, c, p = ("Sol du sud du Texas à 3 m", "Silicate 40 mm + mousse 25 mm", "Silicate pour une mousse à 120 °C",
+                  "Laine minérale pour 48,6 W/m")
+    return (f"À 3 m, le sol monte à **{fr(m.v(s, 'Température du sol à cette profondeur (°C)'))} °C** (publié : 23,2) ; un signal "
+            f"transmet cette valeur à la conduite et à son dimensionnement. Avec 40 mm de silicate, la perte vaut "
+            f"{fr(m.v(d, _A.format('Perte linéique à la température d', 'entrée (W/m)')))} W/m (publié : 49,5). Pour garder la mousse sous "
+            f"120 °C, il faut **{fr(1e3 * m.v(c, 'Épaisseur retenue (m)'), 0)} mm** de silicate (publié : environ 125 mm). Pour "
+            f"48,6 W/m, il faut {fr(1e3 * m.v(p, 'Épaisseur retenue (m)'), 0)} mm de laine minérale (publié : 80 mm). Voir "
+            ":doc:`../001-heat_transfer/conduite_enterree`.")
+
+
 SCENES: dict[str, tuple[str, callable]] = {
     # 1 - Cycles thermodynamiques
     "1 - Cycles thermodynamiques/Brayton - turbine a gaz.json": (
@@ -1071,6 +1141,27 @@ SCENES: dict[str, tuple[str, callable]] = {
     '4 - Composants et utilites/Detendeur autonome - Kv et laminage (ISA 75.01.01 et BREF 2009).json': (
         "Deux exemples publiés : le Kv d'un détendeur de CO₂ de 680 à 310 kPa (ANSI/ISA-75.01.01-2002, exemple 3 p. 59-60), et la température de la vapeur détendue de 40 à 8 kg/cm² (BREF Efficacité énergétique 2009, p. 339-340).",
         obs_detendeurs),
+    "4 - Composants et utilites/Filtre sur liquide - propre et colmate (Han 2008).json": (
+        "Une crépine de coefficient K = 20 sur une conduite de 10 cm, avec 14 L/s d'eau à 27 °C (Han 2008, p. 177). La même crépine est ensuite calculée avec 80 % de ses ouvertures bouchées, puis le filtre est dimensionné pour la même perte. La toile de 0,05 m² et la perte admissible de 50 kPa sont ajoutées à l'exemple.",
+        obs_filtre_liquide),
+    "4 - Composants et utilites/Debitmetre a coin - huile lourde a bas Reynolds (Hollingshead 2011).json": (
+        "Un débitmètre à coin (hauteur libre de 0,4 diamètre) sur une conduite de 15,41 cm qui transporte une huile lourde. La cellule lit 1,27 cm d'eau. La viscosité et la masse volumique de l'huile sont saisies dans le débitmètre : la source ne donne que la pression.",
+        obs_coin),
+    "4 - Composants et utilites/Lit d'oxyde de zinc - gaz naturel (Higman 2003).json": (
+        "397 kmol/h de gaz naturel à 100 ppmv de soufre traversent un lit d'oxyde de zinc à 375 °C. Un nœud calcule la durée d'un lit de 50 t, l'autre la charge nécessaire pour un an. Les 8 000 h/an et la pression de 36 bar sont ajoutées : la source ne les donne pas.",
+        obs_zno),
+    "4 - Composants et utilites/Chaudiere de recuperation - dimensionnement et autre regime (Ganapathy 1991).json": (
+        "Une chaudière de récupération est dimensionnée sur 68 t/h de gaz à 482 °C (pincement 11,1 K, approche 5,6 K, vapeur à 32 bar et 343 °C). La même chaudière reçoit ensuite 75 t/h de gaz à 449 °C. C'est l'exemple 1 de Ganapathy (1991, p. 215 et 219).",
+        obs_recuperation),
+    "4 - Composants et utilites/Alternateur et reducteur - pertes (Bernot 2003, Shigley 2024).json": (
+        "Les pertes d'un alternateur de 900 MW à pleine charge, puis à mi-charge et cos φ 1 (Techniques de l'Ingénieur D 3 552). À côté, une roue et vis de 3,4 kW en sortie, à 1 800 tr/min (Shigley, exemple 15-3).",
+        obs_alternateur),
+    "4 - Composants et utilites/Reseau enterre - aller et retour, caniveau (ASHRAE 2024 et 2013).json": (
+        "Trois réseaux enterrés : aller et retour de chaleur à 120 et 65 °C, aller et retour d'eau glacée à 4,4 et 12,8 °C, et deux conduites à 160 et 100 °C dans un caniveau. L'aller et le retour circulent à contre-courant.",
+        obs_reseau_enterre),
+    "4 - Composants et utilites/Conduite enterree - epaisseur d'isolant et temperature du sol (ASHRAE 2024).json": (
+        "Une conduite à 200 °C enterrée à 3 m, isolée par du silicate de calcium puis par de la mousse. La scène calcule la température du sol la plus chaude, la perte, puis l'épaisseur de silicate qui protège la mousse. Une seconde conduite à 175 °C est isolée pour une perte visée.",
+        obs_isolant_enterre),
     '4 - Composants et utilites/Batiment - CTA double flux et radiateurs.json': (
         "Un bureau de 300 m³ en hiver, par -5 °C : 120 m² de mur en brique, 15 m² de fenêtres, une dalle de 80 m². Une CTA double flux (efficacité 70 %, batterie chaude) souffle 150 m³/h à 18 °C, et des radiateurs à eau chaude couvrent le besoin que le bâtiment leur transmet par signal.",
         obs_batiment_cta),
@@ -1284,20 +1375,34 @@ def _nb(x: float) -> str:
 #: Scènes à valeurs publiées contrôlées par un test propre, hors du catalogue ``validation_publications``
 VALIDEES_AILLEURS = {
     "4 - Composants et utilites/Soupape de surete - vapeur, gaz et liquide (Crosby 1997).json":
-        ("Crosby 1997, p. 6-6, 6-7 et 7-10", "soupape_surete"),
+        ("Crosby 1997, p. 6-6, 6-7 et 7-10", "004-hydraulic/soupape_surete", "soupape_detendeur"),
     "4 - Composants et utilites/Detendeur autonome - Kv et laminage (ISA 75.01.01 et BREF 2009).json":
-        ("ISA-75.01.01 ex. 3 p. 60 ; BREF 2009 p. 340", "detendeur_autonome"),
+        ("ISA-75.01.01 ex. 3 p. 60 ; BREF 2009 p. 340", "004-hydraulic/detendeur_autonome", "soupape_detendeur"),
+    "4 - Composants et utilites/Filtre sur liquide - propre et colmate (Han 2008).json":
+        ("Han 2008, p. 177 ; Idel'chik 2008, p. 598", "004-hydraulic/filtre_liquide", "filtre_debitmetre_zno"),
+    "4 - Composants et utilites/Debitmetre a coin - huile lourde a bas Reynolds (Hollingshead 2011).json":
+        ("Hollingshead et al. 2011, p. 565", "002-thermodynamic_cycles/comptage_mesure", "filtre_debitmetre_zno"),
+    "4 - Composants et utilites/Lit d'oxyde de zinc - gaz naturel (Higman 2003).json":
+        ("Higman et van der Burgt 2003, p. 312", "002-thermodynamic_cycles/lit_oxyde_zinc", "filtre_debitmetre_zno"),
+    "4 - Composants et utilites/Chaudiere de recuperation - dimensionnement et autre regime (Ganapathy 1991).json":
+        ("Ganapathy 1991, exemple 1, p. 215 et 219", "002-thermodynamic_cycles/chaudiere_recuperation", "recuperation_entrainement"),
+    "4 - Composants et utilites/Alternateur et reducteur - pertes (Bernot 2003, Shigley 2024).json":
+        ("D 3 552 (2003), tableau 1 et figure 4 ; Shigley 2024, exemple 15-3", "012-electrical/alternateur", "recuperation_entrainement"),
+    "4 - Composants et utilites/Reseau enterre - aller et retour, caniveau (ASHRAE 2024 et 2013).json":
+        ("ASHRAE 2024, ch. 12, exemples 9 et 10 ; ASHRAE 2013, exemple 4.7", "001-heat_transfer/conduite_enterree", "conduites_enterrees"),
+    "4 - Composants et utilites/Conduite enterree - epaisseur d'isolant et temperature du sol (ASHRAE 2024).json":
+        ("ASHRAE 2024, ch. 12, exemples 6 et 13", "001-heat_transfer/conduite_enterree", "conduites_enterrees"),
 }
 
 
 def _section_validation(cas, controles, relatif="") -> list[str]:
     if relatif in VALIDEES_AILLEURS:
-        reference, page = VALIDEES_AILLEURS[relatif]
+        reference, page, essai = VALIDEES_AILLEURS[relatif]
         return ["Validation", "----------", "",
                 f"**Exemples publiés rejoués : {reference}.** Les valeurs publiées et celles de la scène sont",
                 "données dans *Ce qu'on observe* ; tous les cas et leurs écarts sont dans",
-                f":doc:`../../004-hydraulic/{page}`. Vérifié à chaque exécution de la suite de la bibliothèque par",
-                "``test/PyqtSimulator/test_scenes_soupape_detendeur.py``.", ""]
+                f":doc:`../../{page}`. Vérifié à chaque exécution de la suite de la bibliothèque par",
+                f"``test/PyqtSimulator/test_scenes_{essai}.py``.", ""]
     if cas is None:
         return ["Validation", "----------", "",
                 "**Aucun exemple publié n'est rejoué dans cette scène.** Elle montre le",

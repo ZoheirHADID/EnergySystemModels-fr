@@ -16,6 +16,21 @@
    "cran_max": 5,
    "recul": null
   },
+  "docs/source/001-heat_transfer/conduite_enterree.rst": {
+   "blocs": 5,
+   "empreinte": "c26f0658a872b585",
+   "mesure": "2026-12-23T11:46",
+   "figures": [
+    "../images/scene_reseau_enterre_aller_et_retour_caniveau_ashrae_2024_et_2013.svg"
+   ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/001-heat_transfer/convection_vent.rst": {
    "blocs": 4,
    "empreinte": "8fe1a74a5bcb62c6",
@@ -243,6 +258,21 @@
    "cran_max": 5,
    "recul": null
   },
+  "docs/source/002-thermodynamic_cycles/chaudiere_recuperation.rst": {
+   "blocs": 4,
+   "empreinte": "8f51059c3e62fb06",
+   "mesure": "2026-12-23T11:45",
+   "figures": [
+    "../images/scene_chaudiere_de_recuperation_dimensionnement_et_autre_regime_ganapathy_1991.svg"
+   ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/002-thermodynamic_cycles/chauffage_eau_chaude.rst": {
    "blocs": 8,
    "empreinte": "0dc87ac9f4b0debd",
@@ -333,9 +363,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/comptage_mesure.rst": {
-   "blocs": 3,
-   "empreinte": "6dde105dca7cec4b",
-   "mesure": "2026-12-22T23:35",
+   "blocs": 4,
+   "empreinte": "5e061ebf4da28a34",
+   "mesure": "2026-12-23T11:47",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -675,6 +705,21 @@
    "cran_max": 0,
    "recul": null
   },
+  "docs/source/002-thermodynamic_cycles/lit_oxyde_zinc.rst": {
+   "blocs": 4,
+   "empreinte": "7a74af58dbea70cf",
+   "mesure": "2026-12-23T11:46",
+   "figures": [
+    "../images/scene_lit_d_oxyde_de_zinc_gaz_naturel_higman_2003.svg"
+   ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/002-thermodynamic_cycles/melangeur_flash_stockage.rst": {
    "blocs": 15,
    "empreinte": "aa8f91616130a6a1",
@@ -798,6 +843,19 @@
    "figures": [
     "../images/schema_raccords.svg"
    ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/002-thermodynamic_cycles/reducteur_paliers.rst": {
+   "blocs": 6,
+   "empreinte": "83e2103cc41e4602",
+   "mesure": "2026-12-23T11:46",
+   "figures": [],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -1365,6 +1423,21 @@
    "figures": [
     "../images/004_equilibrage_point_fonctionnement.svg",
     "../images/004_equilibrage_reseau.svg"
+   ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/004-hydraulic/filtre_liquide.rst": {
+   "blocs": 4,
+   "empreinte": "1bd6c6ea198bfcc3",
+   "mesure": "2026-12-23T11:45",
+   "figures": [
+    "../images/scene_filtre_sur_liquide_propre_et_colmate_han_2008.svg"
    ],
    "blocage": null,
    "motif": "",
@@ -2537,6 +2610,21 @@
    "mesure": "2026-12-23T08:06",
    "figures": [
     "../images/011_cee_tertiaire_fiches.svg"
+   ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/012-electrical/alternateur.rst": {
+   "blocs": 3,
+   "empreinte": "8e5d2d675c3628b7",
+   "mesure": "2026-12-23T11:46",
+   "figures": [
+    "../images/scene_alternateur_et_reducteur_pertes_bernot_2003_shigley_2024.svg"
    ],
    "blocage": null,
    "motif": "",

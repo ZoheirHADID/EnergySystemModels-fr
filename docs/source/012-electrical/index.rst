@@ -15,13 +15,15 @@ seules données de **plaque signalétique** :
 
 Pour un moteur à charge partielle ou alimenté par un variateur de vitesse, voir
 :doc:`moteur_variateur`. Pour un câble, une batterie de condensateurs, une batterie de
-secours ou un éclairage, voir :doc:`cables_batterie_eclairage`.
+secours ou un éclairage, voir :doc:`cables_batterie_eclairage`. Pour les pertes et le
+refroidissement d'un alternateur, voir :doc:`alternateur`.
 
 .. toctree::
    :maxdepth: 1
 
    moteur_variateur
    cables_batterie_eclairage
+   alternateur
 
 ``MotorPFCompensation`` et ``TransformerEnergyBalance`` existent aussi dans l'interface ``PyqtSimulator`` : nœuds **Compensation d'un moteur** et
 **Pertes de transformateur** (:doc:`../interface/noeuds`).

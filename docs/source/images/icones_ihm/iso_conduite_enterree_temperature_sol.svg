@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Température du sol">
+  <title>Température du sol</title>
+  <metadata>{&quot;standard&quot;: &quot;Pratique courante&quot;, &quot;name&quot;: &quot;Température du sol&quot;, &quot;pid_id&quot;: &quot;&quot;}</metadata>
+  <g><path d="M0 12H64" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M4 12L9 6M13 12L18 6M22 12L27 6M31 12L36 6M40 12L45 6M49 12L54 6M58 12L63 6" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M28 46V22A4 4 0 0 1 36 22V46" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><circle cx="32" cy="52" r="7" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M32 52V30" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><path d="M40 24H45M40 31H45M40 38H45" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /></g>
+</svg>

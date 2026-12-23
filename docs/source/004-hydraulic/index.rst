@@ -116,6 +116,12 @@ sauf mention contraire. Avant d'assembler un réseau, lire
        (vapeur, gaz, liquide)
      - Soupape de sûreté (existante), (dimensionnement)
      - :doc:`soupape_surete`
+   * - Filtration d'un liquide
+     - ``LiquidStrainer``, ``LiquidStrainerDesign``
+     - filtre en Y, à panier ou crépine : perte propre et encrassée, ou Kv et
+       surface de toile nécessaires
+     - Filtre sur liquide (existant), (dimensionnement)
+     - :doc:`filtre_liquide`
    * - Vannes d'isolement et clapets
      - ``GateValve``
      - vanne d'isolement (à opercule)
@@ -310,6 +316,7 @@ emploie, relevés dans le fichier de la scène.
    elargissement_section
    orifice
    grille_plaque
+   filtre_liquide
    lit_grains
    entree_conduite
    sortie_libre

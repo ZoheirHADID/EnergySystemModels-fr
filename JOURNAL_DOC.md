@@ -4239,3 +4239,14 @@ expliqués dans la page.
 - **Bibliothèque.** Défauts trouvés en rédigeant et corrigés dans cette version : diamètre d'orifice négatif, perte supérieure à la pression amont, vanne fermée calculée ouverte avec `source="crane"`. Le reste est inscrit en VB131.
 - **Banc.** 57 pages mesurées, aucun recul. **Cliquet.** 4 513 citations, 0 nom faux. **Build.** `sphinx -W --keep-going` rc 0.
 - **Suivant.** Dix nœuds sans page (diamètre économique, flash triphasique, RadFrac, épaisseur économique, réacteurs piston et agité, transport pneumatique, bande, élévateur, pompe à anneau liquide) ; pompe volumétrique ; pages des quinze scènes du 23/12.
+
+## 2026-12-23 (292) — Filtre, chaudière de récupération, alternateur, réducteur et paliers, oxyde de zinc, conduites enterrées
+
+- **Unité.** Six pages neuves : `004-hydraulic/filtre_liquide`, `002-thermodynamic_cycles/chaudiere_recuperation`, `reducteur_paliers`, `lit_oxyde_zinc`, `012-electrical/alternateur`, `001-heat_transfer/conduite_enterree`. `comptage_mesure` complétée par `LowReynoldsFlowMeter`. Bibliothèque `460077f6`, version 202612231120.
+- **Scènes.** Sept pages neuves, toutes convergées. Index : 181 → 188 scènes, dont 121 → 128 rejouant un exemple publié.
+- **Nœuds.** `interface/noeuds` régénérée sur la version publiée : 258 → 273.
+- **Outils.** `scenes_exemple.py` : sept scènes ajoutées. `catalogue_noeuds.py` : un module à plusieurs classes donne le rôle de chaque classe ; le séparateur « | » des réglages est échappé au lieu d'être changé en « / ».
+- **Bibliothèque.** Quatre défauts inscrits dans `BUGS_LIB.md` : raccords superposés de la chaudière de récupération, repère de dimensionnement en carré noir, message d'un palier très peu chargé, titres de sorties tronqués.
+- **Banc.** 358 → 364 pages, 169 → 175 au cran 5, aucun recul. **Cliquet.** 4 641 citations, 0 nom faux. **Build.** `sphinx -W --keep-going -q` rc 0.
+- **Reste.** Réducteur à engrenages parallèles : débit d'huile sans cas publié. Quinze scènes livrées n'ont pas encore de page (203 livrées, 188 documentées). État par classe non régénéré.
+- **Suivant.** Dix nœuds sans page (liste de l'it. 291) ; pages des quinze scènes ; pompe volumétrique.

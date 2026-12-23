@@ -4,13 +4,15 @@ Comptage et mesure — énergie, débit, incertitude
 À quoi ça sert
 --------------
 
-Le paquet ``ThermodynamicCycles.Metering`` répond à quatre questions de comptage :
+Le paquet ``ThermodynamicCycles.Metering`` répond à cinq questions de comptage :
 
 - **quelle énergie passe ?** ``ThermalEnergyMeter`` : débit, pression et
   températures donnent la puissance et l'énergie, en eau ou en vapeur, avec leur
   incertitude ;
 - **quel débit donne ma pression différentielle ?** ``DifferentialPressureMeter`` :
   diaphragme, tuyère ou Venturi existant ;
+- **et si le fluide est très visqueux ?** ``LowReynoldsFlowMeter`` : Venturi,
+  diaphragme ou débitmètre à coin sur huile lourde ;
 - **quel orifice installer ?** ``DifferentialPressureMeterDesign`` : diamètre pour
   un débit maximal et une cellule donnés ;
 - **de combien mon compteur vapeur se trompe-t-il ?** ``steam_metering`` : pression
@@ -98,6 +100,99 @@ Sortie réelle :
 La cellule lit 26 % de sa pleine échelle pour 51 % du débit maximal : la pression
 différentielle varie comme le carré du débit. La perte permanente (4 467 Pa) est
 inférieure à la pression lue (6 400 Pa), car une partie se récupère en aval.
+
+Fluide visqueux : débitmètre à bas Reynolds
+-------------------------------------------
+
+Sur une huile lourde, le coefficient de décharge C n'est plus constant. ``LowReynoldsFlowMeter`` le prend dans les tables de
+Hollingshead et al. (2011), de Re = 1 à 5·10⁷ :
+
+.. code-block:: python
+
+   from CoolProp.CoolProp import PropsSI
+   from ThermodynamicCycles.Metering import DifferentialPressureMeter, LowReynoldsFlowMeter
+
+   def huile_lourde(m, organe, d, dP=None, F=None, mu=0.264, **reglages):
+       """Conduite de 154,1 mm. L'huile est décrite par sa viscosité et sa masse volumique mesurées."""
+       m.Inlet.fluid, m.Inlet.P, m.Inlet.F = "Water", 3e5, F
+       m.Inlet.h = PropsSI("H", "P", 3e5, "T", 293.15, "Water")
+       m.meter, m.mode = organe, "debit" if dP else "dp"
+       m.D, m.d, m.dP, m.mu_impose, m.rho_impose = 0.1541, d, dP, mu, 1000.0
+       for nom, valeur in reglages.items():
+           setattr(m, nom, valeur)
+       m.calculate()
+       return m
+
+   # débitmètre à coin, hauteur libre de 0,4 D, 12,7 mm d'eau lus
+   c = huile_lourde(LowReynoldsFlowMeter.Object(), "coin", 0.4 * 0.1541, dP=124.54, dP_permanent_impose=124.54)
+   print(f"débit {1000*c.V_dot:.3f} L/s, Re {c.Re_D:.0f}, C {c.C:.3f}, beta {c.beta:.4f}")
+
+   # Venturi de beta 0,661 : C(Re) comparé au coefficient constant de l'ISO 5167
+   print("viscosité      Re      C      débit      débit avec C constant")
+   for mu in (0.264, 0.05, 0.005):
+       v = huile_lourde(LowReynoldsFlowMeter.Object(), "venturi_lisse", 0.661 * 0.1541, dP=2000.0, mu=mu,
+                        dP_permanent_impose=2000.0)
+       n = DifferentialPressureMeter.Object()
+       n.Inlet.fluid, n.Inlet.P, n.Inlet.h = "Water", 3e5, v.Inlet.h
+       n.meter, n.mode, n.D, n.d, n.dP = "venturi_usine", "debit", 0.1541, v.d, 2000.0
+       n.calculate()
+       print(f"{mu:5.3f} Pa.s  {v.Re_D:6.0f}   {v.C:.3f}   {1000*v.V_dot:5.2f} L/s   {1000*n.V_dot:5.2f} L/s")
+
+   essais = [
+       ("perte permanente absente", dict(organe="coin", d=0.0616, dP=124.54)),
+       ("diaphragme de beta 0,40", dict(organe="diaphragme", d=0.0616, dP=124.54)),
+       ("huile trop visqueuse", dict(organe="coin", d=0.0616, dP=5.0, mu=20.0)),
+   ]
+   for nom, reglages in essais:
+       try:
+           huile_lourde(LowReynoldsFlowMeter.Object(), **reglages)
+           print(nom, ": accepté")
+       except ValueError as e:
+           print(f"{nom} : {e}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   débit 2.479 L/s, Re 78, C 0.661, beta 0.6112
+   viscosité      Re      C      débit      débit avec C constant
+   0.264 Pa.s     500   0.881   15.96 L/s   18.04 L/s
+   0.050 Pa.s    2823   0.943   17.09 L/s   18.04 L/s
+   0.005 Pa.s   28947   0.967   17.52 L/s   18.04 L/s
+   perte permanente absente : perte permanente non publiée pour coin à Re = 77.5 : saisir dP_permanent_impose (au plus la dP mesurée, 124.5 Pa)
+   diaphragme de beta 0,40 : diaphragme : beta = 0.3997, tables de 0.5 à 0.7
+   huile trop visqueuse : cette dP donne un Reynolds hors des tables (1 à 5e7)
+
+- **À Re = 500, le coefficient constant surestime le débit de 13 %.** À Re = 29 000, l'écart tombe à 3 %.
+- **Le fluide** : ``mu_impose`` et ``rho_impose`` remplacent la viscosité et la masse volumique de CoolProp. Saisissez les valeurs
+  mesurées à la température du compteur, car la viscosité d'une huile change vite.
+- **La perte permanente** n'est pas publiée sous Re = 75 000 : saisissez ``dP_permanent_impose``. La pression lue est son maximum.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 24 24 52
+
+   * - ``meter``
+     - ``beta`` admis
+     - ``d``
+   * - ``'venturi_lisse'``
+     - 0,661
+     - diamètre du col
+   * - ``'venturi_aretes'``
+     - 0,661
+     - diamètre du col ; Venturi à arêtes vives
+   * - ``'venturi_024'``
+     - 0,24
+     - diamètre du col
+   * - ``'diaphragme'``
+     - 0,50 à 0,70
+     - diamètre de l'orifice
+   * - ``'coin'``
+     - 0,5023 à 0,611
+     - hauteur libre sous le coin
+
+``mode`` vaut ``'dp'`` par défaut (débit de ``Inlet.F`` → pression) ; ``'debit'`` lit ``dP``. Un ``beta`` ou un Reynolds hors de ces tables
+est refusé, ainsi qu'un gaz.
 
 Paramètres à personnaliser
 --------------------------
@@ -241,7 +336,7 @@ Pièges
 Validation
 ----------
 
-Test ``test/Reference/test_vb104_metering.py`` de la bibliothèque :
+Tests ``test/Reference/test_vb104_metering.py`` et ``test_vb129_low_reynolds_meter.py`` de la bibliothèque :
 
 .. list-table::
    :header-rows: 1
@@ -287,6 +382,14 @@ Test ``test/Reference/test_vb104_metering.py`` de la bibliothèque :
      - Crane TP-410 2009, ex. 7-12, p. 7-7
      - 5,838
      - 5,84
+   * - Débitmètre à coin, huile à 2,64·10⁻⁴ m²/s, débit
+     - Hollingshead et al. 2011, p. 565
+     - 2,479 L/s
+     - 2,475 L/s
+   * - Même cas, coefficient de décharge
+     - Hollingshead et al. 2011, p. 565
+     - 0,661
+     - 0,66
    * - Énergie, eau de 20 à 80 °C
      - Çengel et Ghajar 2015, ex. 11-4, p. 668
      - 301,2 kW
@@ -300,6 +403,9 @@ Neuilly interpole sa table de Student, la bibliothèque la calcule exactement : 
 l'écart de −2,4 % et −0,8 %. La figure 4.4.9 de Spirax Sarco (68 valeurs de vapeur
 surchauffée) est retrouvée à 0,22 point près jusqu'à 10 K, et à 1,02 point à 50 K.
 
+Les tables de Hollingshead sont rendues à 0,0015 près sur C pour les Venturis, à 0,003 près au pire pour le diaphragme et à
+0,007 près au pire pour le coin. Elles viennent de calculs CFD, à 3 % au plus des essais des auteurs (p. 561).
+
 **Ce qui n'est pas validé :**
 
 - le coefficient de détente ε des gaz et de la vapeur, repris de ``fluids`` sans
@@ -311,11 +417,13 @@ surchauffée) est retrouvée à 0,22 point près jusqu'à 10 K, et à 1,02 point
 Dans PyqtSimulator
 ------------------
 
-Trois nœuds reprennent ces classes : « Débitmètre à organe déprimogène », « Diaphragme
-(dimensionnement) » et « Compteur d'énergie thermique ».
+Quatre nœuds reprennent ces classes : « Débitmètre à organe déprimogène », « Diaphragme
+(dimensionnement) », « Compteur d'énergie thermique » et « Débitmètre à dP, bas Reynolds »
+(op 787).
 
 Pour un exemple prêt à calculer, ouvrez *File > Exemples > Composants et utilités >
-Comptage - diaphragme et energie (Cengel 2013 et 2015)*.
+Comptage - diaphragme et energie (Cengel 2013 et 2015)*. Pour l'huile lourde :
+:doc:`../interface/scenes/debitmetre_a_coin_huile_lourde_a_bas_reynolds_hollingshead_2011`.
 
 Voir aussi
 ----------

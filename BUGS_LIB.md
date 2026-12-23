@@ -1958,3 +1958,35 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Risque** : 0,0 °C se lit comme un point de rosée mesuré ; un gaz sec n'en a pas, et un gaz froid peu humide condense (ou givre) sous 0 °C.
 - **Attendu** : `None` pour un gaz sans vapeur (comme le statut « non mesuré » de la bibliothèque) ; sous 611 Pa, le point de rosée réel (ou de givre), ou un refus explicite.
 - **Statut** : ouvert. Signalé dans la page (figure et texte).
+
+## `PyqtSimulator` — raccords « top » et « bottom » superposés au bord gauche (2026-12-23)
+
+- **Page concernée** : `002-thermodynamic_cycles/chaudiere_recuperation` et sa scène (nœuds 791 et 792).
+- **Constat** : `waste_heat_and_drives.py` déclare `("bottom", 50, 0, 0)` et `("top", 50, 0, 0)`, mais `_socket_spec_to_xy` ne connaît que `left`, `right` et `center`. Mesuré à l'ouverture de la scène : gaz (entrée 0), eau (entrée 1) et vapeur (sortie 1) tous trois en (0 ; 36) ; purge en (0 ; 58) au lieu du bas du symbole.
+- **Risque** : dans l'IHM, on ne peut pas voir ni choisir quel raccord on relie ; eau et gaz peuvent être inversés. Le calcul de la scène livrée est juste (liaisons enregistrées par numéro).
+- **Attendu** : côtés `top` et `bottom` pris en charge, ou positions des deux nœuds écrites avec `left`/`right`/`center` ; un côté inconnu devrait lever une erreur.
+- **Traitement dans le guide** : signalé dans « Dans PyqtSimulator ».
+- **Statut** : ouvert.
+
+## `PyqtSimulator` — repère « dimensionnement » des symboles teinté en carré noir (2026-12-23)
+
+- **Page concernée** : scène de la chaudière de récupération.
+- **Constat** : la teinte d'état (`CompositionMode_SourceIn` dans `calc_node_base.py`) colore aussi les fonds blancs. Le cartouche de `iso_chaudiere_recuperation_dim.svg` (`fill="#ffffff"`) devient un rectangle noir dans la scène.
+- **Risque** : repère illisible. 30 icônes de la palette contiennent un fond `#ffffff` ; les autres n'ont pas été vérifiées une à une.
+- **Attendu** : fonds en `fill="none"`, ou teinte limitée aux traits.
+- **Statut** : ouvert.
+
+## `MechanicalDrive.JournalBearing` — palier très peu chargé : erreur d'huile au lieu du refus prévu (2026-12-23)
+
+- **Page concernée** : `002-thermodynamic_cycles/reducteur_paliers`.
+- **Constat** : géométrie de l'exemple 8.4 de Khonsari et Booser, `Oil_ISO_VG32`, sans `mu_inlet` ni `beta`. À 200 et 100 N : « palier trop peu chargé ». À 50 N : `OilPropertyError : Oil_ISO_VG32 : 151.80 degC hors du domaine [-10 ; 150] degC`. Avec `mu_inlet` et `beta`, le refus à 50 N est le bon.
+- **Risque** : le message accuse l'huile, alors que la charge est en cause.
+- **Attendu** : recherche de température bornée au domaine de l'huile, puis refus « palier trop peu chargé ».
+- **Traitement dans le guide** : piège nommé.
+- **Statut** : ouvert.
+
+## Scène « Reseau enterre - aller et retour, caniveau » — titres de sorties tronqués (2026-12-23)
+
+- **Constat** : les sorties s'appellent « Aller, arrivée (de) » et « Aller, arrivée (d'eau) » ; le générateur `generate_conduites_enterrees_scenes.py` prend un mot du titre du réseau (« Réseau **de** chaleur », « Réseau **d'eau** glacée »).
+- **Attendu** : « (chaleur) » et « (eau glacée) ».
+- **Statut** : ouvert, sans effet sur le calcul.

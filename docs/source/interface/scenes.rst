@@ -5,18 +5,18 @@ Scènes d'exemple
 
 .. Page GÉNÉRÉE par tools/scenes_exemple.py — ne pas éditer à la main.
 
-La bibliothèque livre **181 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
+La bibliothèque livre **188 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
 des cycles, des machines frigorifiques, des réseaux hydrauliques et des chaînes
 de composants. Elles sont installées avec ``pip install energysystemmodels`` et
 se trouvent dans le menu **File > Exemples**, rangées en quatre dossiers. Chaque
 scène a **sa page** ci-dessous.
 
-**121 scènes sur 181 rejouent un exemple publié** (article, ouvrage ou norme) : leur
+**128 scènes sur 188 rejouent un exemple publié** (article, ouvrage ou norme) : leur
 page compare les valeurs publiées à celles que la scène affiche, avec l'écart.
 Les autres sont des scènes de démonstration, **sans validation par un cas
 publié** ; leur page le dit.
 
-Chaque page a été produite le 2026-12-20 en ouvrant la scène **comme le fait
+Chaque page a été produite entre le 2026-12-20 et le 2026-12-23 en ouvrant la scène **comme le fait
 l'IHM**, puis en cliquant sur **Simuler** : l'export de la scène, les nœuds
 qu'elle emploie et les valeurs que ses nœuds affichent sont relevés, pas
 recopiés. Quand une scène ne calcule pas ce qu'elle annonce, sa page le dit.
@@ -384,7 +384,7 @@ Hydraulique
 Composants et utilités
 ----------------------
 
-90 scènes, dont **73** validées par un exemple publié.
+97 scènes, dont **80** validées par un exemple publié.
 
 .. list-table::
    :header-rows: 1
@@ -406,6 +406,8 @@ Composants et utilités
      - ch. 1, Example 4 p. 1.14 — 1/1 grandeurs retrouvées
    * - :doc:`scenes/air_neuf_ashrae_fundamentals_2021_ch_1_ex_2_et_3`
      - ch. 1, Examples 2 et 3 p. 1.12 — 4/4 grandeurs retrouvées
+   * - :doc:`scenes/alternateur_et_reducteur_pertes_bernot_2003_shigley_2024`
+     - D 3 552 (2003), tableau 1 et figure 4 ; Shigley 2024, exemple 15-3 — grandeurs retrouvées
    * - :doc:`scenes/appoint_electrique_d_une_chaufferie_gaz_spot_et_afrr`
      - aucune (scène de démonstration)
    * - :doc:`scenes/ballon_melange_kalogirou_2014_ex_5_2`
@@ -438,6 +440,8 @@ Composants et utilités
      - Example 14.2, Table 14.5 p. 330-331 (Table 14.3 p. 322) — 3/3 grandeurs retrouvées
    * - :doc:`scenes/chaudiere`
      - aucune (scène de démonstration)
+   * - :doc:`scenes/chaudiere_de_recuperation_dimensionnement_et_autre_regime_ganapathy_1991`
+     - Ganapathy 1991, exemple 1, p. 215 et 219 — grandeurs retrouvées
    * - :doc:`scenes/colonne_ipa_eau_dmso_recuperation_du_solvant_aspen_radfrac_nrtl_luyben_2010`
      - ch. 10, Tables 10.1-10.2 p. 302, Fig. 10.14 p. 312 — 7/7 grandeurs retrouvées
    * - :doc:`scenes/combustion_d_un_effluent_haydary_2019_ex_11_3`
@@ -454,12 +458,16 @@ Composants et utilités
      - aucune (scène de démonstration)
    * - :doc:`scenes/conduite_d_eau_1_5_in_sch_40_turton_2018_ex_19_4`
      - ch. 19, Example 19.4, p. 712-714 — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/conduite_enterree_epaisseur_d_isolant_et_temperature_du_sol_ashrae_2024`
+     - ASHRAE 2024, ch. 12, exemples 6 et 13 — grandeurs retrouvées
    * - :doc:`scenes/conduite_vapeur_surchauffee_crane_2009_ex_7_10`
      - ch. 7, Example 7-10 p. 7-6 ; table A-18 p. A-18 — 2/2 grandeurs retrouvées
    * - :doc:`scenes/cristalliseur_cuso4_pentahydrate_aspen_plus_haydary_2019_ex_7_2`
      - ch. 7, Example 7.2 p. 160-162, Tables 7.3-7.4 — 1/1 grandeurs retrouvées
    * - :doc:`scenes/cristalliseur_evaporatif_mgso4_monohydrate_seader_2011_ex_4_17`
      - ch. 4 §4.10.1, exemple 4.17 p. 166 — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/debitmetre_a_coin_huile_lourde_a_bas_reynolds_hollingshead_2011`
+     - Hollingshead et al. 2011, p. 565 — grandeurs retrouvées
    * - :doc:`scenes/decanteur_acetate_d_ethyle_aspen_plus_haydary_2019_ch_8`
      - ch. 8 Table 8.7 p. 192 ; NRTL Fig. 2.27 p. 34 ; MW Table 8.1 p. 183 — 4/4 grandeurs retrouvées
    * - :doc:`scenes/decanteur_acetone_eau_mibk_aspen_plus_al_malah_2017_ch_4`
@@ -486,6 +494,8 @@ Composants et utilités
      - p. 6 (fiche Alfa Laval ALSHE SW 625) et p. 16-17 (moyennes d'octobre 2014) — 2/2 grandeurs retrouvées
    * - :doc:`scenes/filtre_de_cristaux_cuso4_split_fractions_aspen_plus_haydary_2019_ex_7_3`
      - ch. 7, Example 7.3 p. 162-163, Table 7.5 — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/filtre_sur_liquide_propre_et_colmate_han_2008`
+     - Han 2008, p. 177 ; Idel'chik 2008, p. 598 — grandeurs retrouvées
    * - :doc:`scenes/flash_c3_c6_a_v_f_impose_peng_robinson_aspen_hysys_haydary_2019_ex_6_1`
      - Example 6.1 p. 126-127, Table 6.1 — 9/9 grandeurs retrouvées
    * - :doc:`scenes/flash_du_reacteur_n_octane_peng_robinson_aspen_hysys_foo_2023_ch_13`
@@ -500,6 +510,8 @@ Composants et utilités
      - Example 14.3, Table 14.10 p. 338-339 — 4/4 grandeurs retrouvées
    * - :doc:`scenes/ligne_vapeur_calorifugee_cengel_2015_ex_3_8`
      - Example 3-8 p. 166-167 — 1/1 grandeurs retrouvées
+   * - :doc:`scenes/lit_d_oxyde_de_zinc_gaz_naturel_higman_2003`
+     - Higman et van der Burgt 2003, p. 312 — grandeurs retrouvées
    * - :doc:`scenes/lit_de_grains_ergun_towler_2022_ex_15_4`
      - Example 15.4 p. 552, éq. 15.28 — 2/2 grandeurs retrouvées
    * - :doc:`scenes/orifice_mince_crane_ex_7_12`
@@ -542,6 +554,8 @@ Composants et utilités
      - ch. 25, Example 1 p. 25.3-25.4 — 2/2 grandeurs retrouvées
    * - :doc:`scenes/recuperateur_a_plaques_ashrae_hvac_2008_ch_25_ex_4`
      - ch. 25, Example 4 p. 25.18 — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/reseau_enterre_aller_et_retour_caniveau_ashrae_2024_et_2013`
+     - ASHRAE 2024, ch. 12, exemples 9 et 10 ; ASHRAE 2013, exemple 4.7 — grandeurs retrouvées
    * - :doc:`scenes/series_chronologiques_autoconsommation_pv_avec_batterie`
      - aucune (scène de démonstration)
    * - :doc:`scenes/series_chronologiques_ballon_pilote_par_fichier`
@@ -583,6 +597,7 @@ Composants et utilités
    scenes/air_humide_humidification_vapeur_ashrae_2021_ex_5
    scenes/air_humide_melange_adiabatique_ashrae_2021_ex_4
    scenes/air_neuf_ashrae_fundamentals_2021_ch_1_ex_2_et_3
+   scenes/alternateur_et_reducteur_pertes_bernot_2003_shigley_2024
    scenes/appoint_electrique_d_une_chaufferie_gaz_spot_et_afrr
    scenes/ballon_melange_kalogirou_2014_ex_5_2
    scenes/ballon_stratifie
@@ -599,6 +614,7 @@ Composants et utilités
    scenes/chambre_de_combustion_colannino_2006_ex_2_3
    scenes/chaudiere_biomasse_haydary_2019_ex_14_2
    scenes/chaudiere
+   scenes/chaudiere_de_recuperation_dimensionnement_et_autre_regime_ganapathy_1991
    scenes/colonne_ipa_eau_dmso_recuperation_du_solvant_aspen_radfrac_nrtl_luyben_2010
    scenes/combustion_d_un_effluent_haydary_2019_ex_11_3
    scenes/compensation_de_l_energie_reactive_hofmann_2012
@@ -607,9 +623,11 @@ Composants et utilités
    scenes/compresseur_de_recyclage_n_octane_peng_robinson_aspen_hysys_foo_2023_ch_13
    scenes/compresseur
    scenes/conduite_d_eau_1_5_in_sch_40_turton_2018_ex_19_4
+   scenes/conduite_enterree_epaisseur_d_isolant_et_temperature_du_sol_ashrae_2024
    scenes/conduite_vapeur_surchauffee_crane_2009_ex_7_10
    scenes/cristalliseur_cuso4_pentahydrate_aspen_plus_haydary_2019_ex_7_2
    scenes/cristalliseur_evaporatif_mgso4_monohydrate_seader_2011_ex_4_17
+   scenes/debitmetre_a_coin_huile_lourde_a_bas_reynolds_hollingshead_2011
    scenes/decanteur_acetate_d_ethyle_aspen_plus_haydary_2019_ch_8
    scenes/decanteur_acetone_eau_mibk_aspen_plus_al_malah_2017_ch_4
    scenes/decanteur_acetone_eau_mibk_1er_etage_aspen_plus_al_malah_2017_ch_3
@@ -623,6 +641,7 @@ Composants et utilités
    scenes/distributeur_servovalve_guillon_1991_ti_b_6071
    scenes/echangeur_eaux_usees_boucle_glycolee_rex_energido_arras_le_guilly_2015
    scenes/filtre_de_cristaux_cuso4_split_fractions_aspen_plus_haydary_2019_ex_7_3
+   scenes/filtre_sur_liquide_propre_et_colmate_han_2008
    scenes/flash_c3_c6_a_v_f_impose_peng_robinson_aspen_hysys_haydary_2019_ex_6_1
    scenes/flash_du_reacteur_n_octane_peng_robinson_aspen_hysys_foo_2023_ch_13
    scenes/four_a_methane_haydary_2019_ex_11_1
@@ -630,6 +649,7 @@ Composants et utilités
    scenes/gaine_spiralee_ashrae_2021_ch_21_ex_6
    scenes/gazeification_rdf_oxygene_vapeur_haydary_2019_ex_14_3
    scenes/ligne_vapeur_calorifugee_cengel_2015_ex_3_8
+   scenes/lit_d_oxyde_de_zinc_gaz_naturel_higman_2003
    scenes/lit_de_grains_ergun_towler_2022_ex_15_4
    scenes/orifice_mince_crane_ex_7_12
    scenes/papillon_rectangulaire_idelchik_diagramme_9_18
@@ -651,6 +671,7 @@ Composants et utilités
    scenes/reseau_vapeur_ligne_calorifugee_et_antenne_nue
    scenes/roue_de_recuperation_ashrae_2008_ch_25_ex_1
    scenes/recuperateur_a_plaques_ashrae_hvac_2008_ch_25_ex_4
+   scenes/reseau_enterre_aller_et_retour_caniveau_ashrae_2024_et_2013
    scenes/series_chronologiques_autoconsommation_pv_avec_batterie
    scenes/series_chronologiques_ballon_pilote_par_fichier
    scenes/series_chronologiques_chaudiere_gaz_pilotee_par_une_serie
