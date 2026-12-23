@@ -14,13 +14,13 @@ Rayonnement des fumees - four cylindrique et cube (Cengel 2015, VDI 2010)
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** Le rayonnement du CO₂ et de la vapeur d'eau vers les parois, dans un four cylindrique (Çengel et Ghajar 2015, exemples 13-14 et 13-15) et dans un cube (VDI Heat Atlas 2010, K3, exemple 1).
 
 **Nœuds employés** (3 nœuds, 0 liaisons) : Rayonnement des fumées (CO2, H2O) ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Rayonnement des fumees - four cylindrique et cube (Cengel 2015, VDI 2010)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** Le four cylindrique reçoit **5,36 MW** par la relation de Leckner (publié : 5,69, lu sur abaque) et le cube 242 kW par trois gaz gris (publié : 238). Voir :doc:`../../001-heat_transfer/rayonnement_fumees`.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
@@ -44,12 +44,10 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 Validation
 ----------
 
-**Aucun exemple publié n'est rejoué dans cette scène.** Elle montre le
-fonctionnement des nœuds qu'elle assemble ; ses valeurs ne sont confrontées à
-aucun article ni à aucun exemple résolu. Les modèles qu'elle emploie peuvent
-l'être séparément : voir l'encadré *Validation* de leur page. Une scène de
-validation par un cas publié reste **à construire** pour cette configuration
-(demande du 08/12/2026, suivie dans la feuille de route du guide).
+**Exemples publiés rejoués : Çengel et Ghajar 2015, ex. 13-14 et 13-15 ; VDI Heat Atlas 2010, K3 ex. 1.** Les valeurs publiées et celles de la scène sont
+données dans *Ce qu'on observe* ; tous les cas et leurs écarts sont dans
+:doc:`../../001-heat_transfer/rayonnement_fumees`. Vérifié à chaque exécution de la suite de la bibliothèque par
+``test/PyqtSimulator/test_scenes_foyers.py``.
 
 Voir aussi
 ----------

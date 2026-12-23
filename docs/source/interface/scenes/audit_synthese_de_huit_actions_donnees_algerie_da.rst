@@ -14,13 +14,13 @@ Audit - synthese de huit actions (donnees Algerie, DA)
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** Le tableau de huit actions d'un audit anonyme : retour de chacune, prix implicite de l'énergie et total du plan.
 
 **Nœuds employés** (2 nœuds, 0 liaisons) : Synthèse des actions d'audit, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Audit - synthese de huit actions (donnees Algerie, DA)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** Le plan entier est remboursé en **15,5 mois**. Le nœud signale les prix implicites atypiques et compare le total à l'économie annoncée par l'audit. Voir :doc:`../../010-achat-energie/rentabilite_actions`.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

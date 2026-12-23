@@ -20,7 +20,7 @@ Distillation discontinue - Rayleigh et reflux (Seader 2011, Korovessi 2006)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Distillation discontinue - Rayleigh et reflux (Seader 2011, Korovessi 2006)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** L'alambic laisse **6,5 kmol** après 9,3 h (publié : 6,52 kmol et 9,35 h). À reflux constant, le distillat moyen est à 0,9 (publié : 0,9001). À distillat constant, le reflux finit à 2,6 (publié : 2,5926). Voir :doc:`../../002-thermodynamic_cycles/distillation_discontinue`.
+**Ce qu'on observe.** L'alambic laisse **6,52 kmol** après 9,35 h (publié : 6,52 kmol et 9,35 h). À reflux constant, le distillat moyen est à 0,9004 (publié : 0,9001). À distillat constant, le reflux finit à 2,5944 (publié : 2,5926). Voir :doc:`../../002-thermodynamic_cycles/distillation_discontinue`.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

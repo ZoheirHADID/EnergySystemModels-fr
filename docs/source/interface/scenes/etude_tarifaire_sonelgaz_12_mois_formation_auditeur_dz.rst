@@ -14,13 +14,13 @@ Etude tarifaire Sonelgaz 12 mois (formation Auditeur DZ)
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** Un site algérien anonyme au tarif 41, sur 12 mois : comparaison des quatre tarifs, puissance souscrite, énergie réactive et heures de pointe.
 
 **Nœuds employés** (2 nœuds, 0 liaisons) : Étude tarifaire Sonelgaz (Algérie), Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Etude tarifaire Sonelgaz 12 mois (formation Auditeur DZ)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** Le T41 coûte **46 277 803,63 DA** par an (corrigé : 46 277 803,62) et reste le moins cher. Toutes les actions réunies font gagner 6,9 %. Voir :doc:`../../010-achat-energie/etudes_tarifaires_sonelgaz`.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
@@ -41,12 +41,10 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 Validation
 ----------
 
-**Aucun exemple publié n'est rejoué dans cette scène.** Elle montre le
-fonctionnement des nœuds qu'elle assemble ; ses valeurs ne sont confrontées à
-aucun article ni à aucun exemple résolu. Les modèles qu'elle emploie peuvent
-l'être séparément : voir l'encadré *Validation* de leur page. Une scène de
-validation par un cas publié reste **à construire** pour cette configuration
-(demande du 08/12/2026, suivie dans la feuille de route du guide).
+**Exemples publiés rejoués : corrigé de la formation « Auditeur énergétique DZ ».** Les valeurs publiées et celles de la scène sont
+données dans *Ce qu'on observe* ; tous les cas et leurs écarts sont dans
+:doc:`../../010-achat-energie/etudes_tarifaires_sonelgaz`. Vérifié à chaque exécution de la suite de la bibliothèque par
+``test/PyqtSimulator/test_scenes_sonelgaz.py``.
 
 Voir aussi
 ----------

@@ -20,7 +20,7 @@ Foyer - temperature de sortie et flux (VDI 2010, Mullinger 2014)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Foyer - temperature de sortie et flux (VDI 2010, Mullinger 2014)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** Les fumées sortent du foyer à **1 293,8 °C** (publié : 1 294) et les parois reçoivent 28,4 MW par rayonnement (publié : 28,38). Le dimensionnement retrouve une largeur de 5,0 m (publié : 5). Le four à ciment transmet 21,4 MW à la charge (publié : 21,42). Voir :doc:`../../002-thermodynamic_cycles/foyer_rayonnant`.
+**Ce qu'on observe.** Les fumées sortent du foyer à **1 294 °C** (publié : 1 294) et les parois reçoivent 28,38 MW par rayonnement (publié : 28,38). Le dimensionnement retrouve une largeur de 5,00 m (publié : 5). Le four à ciment transmet 21,42 MW à la charge (publié : 21,42). Voir :doc:`../../002-thermodynamic_cycles/foyer_rayonnant`.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

@@ -14,13 +14,13 @@ Audit - rentabilite, retour, VAN et TRI (Towler 2022 ex. 9.4)
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** Deux calculs publiés : un projet à flux variables (Towler et Sinnott 2022, exemple 9.4) et une action à gain constant (BREF efficacité énergétique 2009, tableau 3.26).
 
 **Nœuds employés** (3 nœuds, 0 liaisons) : Rentabilité (retour, VAN, TRI) ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Audit - rentabilite, retour, VAN et TRI (Towler 2022 ex. 9.4)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** Le projet a une VAN de **146,40 M$** (publié : 146,40) et un TRI de 44,35 % (publié : 44,35). L'action du BREF est remboursée en 7,0 ans (publié : 7,0). Voir :doc:`../../010-achat-energie/rentabilite_actions`.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
@@ -44,12 +44,10 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 Validation
 ----------
 
-**Aucun exemple publié n'est rejoué dans cette scène.** Elle montre le
-fonctionnement des nœuds qu'elle assemble ; ses valeurs ne sont confrontées à
-aucun article ni à aucun exemple résolu. Les modèles qu'elle emploie peuvent
-l'être séparément : voir l'encadré *Validation* de leur page. Une scène de
-validation par un cas publié reste **à construire** pour cette configuration
-(demande du 08/12/2026, suivie dans la feuille de route du guide).
+**Exemples publiés rejoués : Towler et Sinnott 2022, exemple 9.4 ; BREF 2009, tableau 3.26.** Les valeurs publiées et celles de la scène sont
+données dans *Ce qu'on observe* ; tous les cas et leurs écarts sont dans
+:doc:`../../010-achat-energie/rentabilite_actions`. Vérifié à chaque exécution de la suite de la bibliothèque par
+``test/PyqtSimulator/test_scenes_audit_energetique.py``.
 
 Voir aussi
 ----------

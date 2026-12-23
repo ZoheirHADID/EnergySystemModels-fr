@@ -20,7 +20,7 @@ Colonne a garnissage (Stichlmair 1989, Trambouze 1999)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Colonne a garnissage (Stichlmair 1989, Trambouze 1999)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** La colonne donnée est à **62,6 %** de l'engorgement et perd 539,9 Pa/m (publié : 539,81). Le diamètre calculé vaut 2,4 m (publié : 2,42) et les hauteurs 6,2 m (publié : 6,36) et 3,2 m (publié : 3,2). Voir :doc:`../../002-thermodynamic_cycles/colonne_garnissage`.
+**Ce qu'on observe.** La colonne donnée est à **62,6 %** de l'engorgement et perd 539,88 Pa/m (publié : 539,81). Le diamètre calculé vaut 2,42 m (publié : 2,42) et les hauteurs 6,24 m (publié : 6,36) et 3,19 m (publié : 3,2). Voir :doc:`../../002-thermodynamic_cycles/colonne_garnissage`.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

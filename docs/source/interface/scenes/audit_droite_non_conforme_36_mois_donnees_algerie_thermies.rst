@@ -14,13 +14,13 @@ Audit - droite non conforme, 36 mois (donnees Algerie, thermies)
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** Un site industriel anonyme sur 36 mois, avec trois variables, puis avec la production totale et les degrés-jours. Le premier nœud rejoue un corrigé de formation.
 
 **Nœuds employés** (3 nœuds, 0 liaisons) : Droite énergie-production ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Audit - droite non conforme, 36 mois (donnees Algerie, thermies)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** Avec trois variables, R² ne vaut que **0,6179** (corrigé : 0,6179), sous le seuil de 0,75 : le modèle est non conforme et aucun talon n'est annoncé. Voir :doc:`../../007-ipmvp/droite_energie_production`.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

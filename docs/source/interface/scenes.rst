@@ -11,7 +11,7 @@ de composants. Elles sont installées avec ``pip install energysystemmodels`` et
 se trouvent dans le menu **File > Exemples**, rangées en quatre dossiers. Chaque
 scène a **sa page** ci-dessous.
 
-**148 scènes sur 217 rejouent un exemple publié** (article, ouvrage ou norme) : leur
+**152 scènes sur 217 rejouent un exemple publié** (article, ouvrage ou norme) : leur
 page compare les valeurs publiées à celles que la scène affiche, avec l'écart.
 Les autres sont des scènes de démonstration, **sans validation par un cas
 publié** ; leur page le dit.
@@ -390,7 +390,7 @@ Hydraulique
 Composants et utilités
 ----------------------
 
-124 scènes, dont **98** validées par un exemple publié.
+124 scènes, dont **102** validées par un exemple publié.
 
 .. list-table::
    :header-rows: 1
@@ -419,11 +419,11 @@ Composants et utilités
    * - :doc:`scenes/appoint_electrique_d_une_chaufferie_gaz_spot_et_afrr`
      - aucune (scène de démonstration)
    * - :doc:`scenes/audit_droite_de_chauffage_et_cusum_beggs_2002_ex_4_4`
-     - aucune (scène de démonstration)
+     - Beggs 2002, exemple 4.4 et tableau 4.9, p. 68-70 — grandeurs retrouvées
    * - :doc:`scenes/audit_droite_non_conforme_36_mois_donnees_algerie_thermies`
      - aucune (scène de démonstration)
    * - :doc:`scenes/audit_rentabilite_retour_van_et_tri_towler_2022_ex_9_4`
-     - aucune (scène de démonstration)
+     - Towler et Sinnott 2022, exemple 9.4 ; BREF 2009, tableau 3.26 — grandeurs retrouvées
    * - :doc:`scenes/audit_synthese_de_huit_actions_donnees_algerie_da`
      - aucune (scène de démonstration)
    * - :doc:`scenes/ballon_melange_kalogirou_2014_ex_5_2`
@@ -527,7 +527,7 @@ Composants et utilités
    * - :doc:`scenes/echangeur_eaux_usees_boucle_glycolee_rex_energido_arras_le_guilly_2015`
      - p. 6 (fiche Alfa Laval ALSHE SW 625) et p. 16-17 (moyennes d'octobre 2014) — 2/2 grandeurs retrouvées
    * - :doc:`scenes/etude_tarifaire_sonelgaz_12_mois_formation_auditeur_dz`
-     - aucune (scène de démonstration)
+     - corrigé de la formation « Auditeur énergétique DZ » — grandeurs retrouvées
    * - :doc:`scenes/facture_sonelgaz_tarif_41_formation_auditeur_dz`
      - aucune (scène de démonstration)
    * - :doc:`scenes/filtre_de_cristaux_cuso4_split_fractions_aspen_plus_haydary_2019_ex_7_3`
@@ -581,7 +581,7 @@ Composants et utilités
    * - :doc:`scenes/purgeur_vapeur_defaillant_ouvert_taplin_2014_tab_14_1`
      - ch. 14, Tableau 14.1 p. 265 — 5/5 grandeurs retrouvées
    * - :doc:`scenes/rayonnement_des_fumees_four_cylindrique_et_cube_cengel_2015_vdi_2010`
-     - aucune (scène de démonstration)
+     - Çengel et Ghajar 2015, ex. 13-14 et 13-15 ; VDI Heat Atlas 2010, K3 ex. 1 — grandeurs retrouvées
    * - :doc:`scenes/reacteur_agite_ethylbenzene_al_malah_2017_ch_15`
      - ch. 15, Fig. 15.11 p. 416 et Fig. 15.19 p. 420 — 3/3 grandeurs retrouvées
    * - :doc:`scenes/reacteur_de_gibbs_white_johnson_dantzig_1958`

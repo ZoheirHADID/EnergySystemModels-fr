@@ -882,6 +882,53 @@ def obs_detendeurs(m):
 _A = "{}'{}"
 
 
+def obs_fumees(m):
+    a, b = "Four cylindrique 5 x 5 m, 1 200 K, 2 atm", "Cube de 1 m, 1 400 °C"
+    return (f"Le four cylindrique reçoit **{fr(m.v(a, 'Puissance rayonnée nette (W)') / 1e6, 2)} MW** par la relation de Leckner (publié : 5,69, "
+            f"lu sur abaque) et le cube {fr(m.v(b, 'Puissance rayonnée nette (W)') / 1e3, 0)} kW par trois gaz gris (publié : 238). "
+            "Voir :doc:`../001-heat_transfer/rayonnement_fumees`.")
+
+
+def obs_audit_cusum(m):
+    t = "Gaz d'un immeuble de bureaux, 17 mois de référence, 27 de suivi"
+    return (f"La pente vaut **{fr(m.v(t, 'Pente (première variable) (énergie/unité)'), 2)} kWh par degré-jour** (publié : 427,16) et le CUSUM "
+            f"finit à {fr(m.v(t, 'CUSUM final (réel − modèle) (énergie)'), 0)} kWh (publié : −68 910) : l'immeuble consomme moins qu'avant. "
+            "Voir :doc:`../007-ipmvp/droite_energie_production`.")
+
+
+def obs_audit_non_conforme(m):
+    t = "Trois variables (corrigé de la formation)"
+    return (f"Avec trois variables, R² ne vaut que **{fr(m.v(t, 'R²'), 4)}** (corrigé : 0,6179), sous le seuil de 0,75 : le modèle est non "
+            "conforme et aucun talon n'est annoncé. Voir :doc:`../007-ipmvp/droite_energie_production`.")
+
+
+def obs_audit_rentabilite(m):
+    a, b = "Projet à flux variables (Towler 9.4)", "Action à gain constant (BREF)"
+    return (f"Le projet a une VAN de **{fr(m.v(a, 'VAN (monnaie)'), 2)} M$** (publié : 146,40) et un TRI de {fr(m.v(a, 'TRI (%)'), 2)} % (publié : 44,35). "
+            f"L'action du BREF est remboursée en {fr(m.v(b, 'Temps de retour simple (ans)'))} ans (publié : 7,0). "
+            "Voir :doc:`../010-achat-energie/rentabilite_actions`.")
+
+
+def obs_audit_synthese(m):
+    t = "Huit actions d'un audit (Algérie)"
+    return (f"Le plan entier est remboursé en **{fr(m.v(t, 'Retour du total (mois)'))} mois**. Le nœud signale les prix implicites atypiques et "
+            "compare le total à l'économie annoncée par l'audit. Voir :doc:`../010-achat-energie/rentabilite_actions`.")
+
+
+def obs_sonelgaz_etude(m):
+    t = "Site de 12 mois, T41, PMD 5 000 kW"
+    return (f"Le T41 coûte **{fr(m.v(t, 'Coût annuel en T41, TTC (DA)'), 2)} DA** par an (corrigé : 46 277 803,62) et reste le moins cher. "
+            f"Toutes les actions réunies font gagner {fr(m.v(t, 'Gain cumulé (%)'))} %. "
+            "Voir :doc:`../010-achat-energie/etudes_tarifaires_sonelgaz`.")
+
+
+def obs_sonelgaz_gaz(m):
+    a, b, s = "40 000 th/mois, actuellement en T21", "100 000 th/mois, actuellement en T22", "Seuil d'indifférence T21 / T22 (th/mois)"
+    return (f"Le seuil est à **{fr(m.v(a, s), 0)} th/mois** pour le premier site : il gagnerait {fr(m.v(a, 'Gain du changement de tarif (DA/an)'), 0)} DA/an "
+            f"en passant au T22. Le second, au-dessus de son seuil, gagnerait {fr(m.v(b, 'Gain du changement de tarif (DA/an)'), 0)} DA/an en T21. "
+            "Voir :doc:`../010-achat-energie/etudes_tarifaires_sonelgaz`.")
+
+
 def obs_filtre_liquide(m):
     a, b, c = "Crépine K = 20, propre", "Même crépine, toile bouchée à 80 %", "Kv et surface de toile"
     p = "Perte de charge (Pa)"
@@ -894,42 +941,42 @@ def obs_filtre_liquide(m):
 
 def obs_linde(m):
     t = "Liquéfacteur : Linde idéal"
-    return (f"**{fr(100 * m.v(t, 'Fraction liquéfiée (kg/kg comprimé)'))} %** du gaz comprimé est liquéfié (publié : 7,56 %), pour "
-            f"{fr(m.v(t, 'Travail net par kg liquéfié (J/kg)') / 1e3)} kJ/kg de liquide (publié : 6 193). Les deux montages, en "
+    return (f"**{fr(100 * m.v(t, 'Fraction liquéfiée (kg/kg comprimé)'), 2)} %** du gaz comprimé est liquéfié (publié : 7,56 %), pour "
+            f"{fr(m.v(t, 'Travail net par kg liquéfié (J/kg)') / 1e3, 0)} kJ/kg de liquide (publié : 6 193). Les deux montages, en "
             "composants et en un seul nœud, donnent la même fraction. Réglages et pièges : "
             ":doc:`../002-thermodynamic_cycles/liquefaction_gaz`.")
 
 
 def obs_claude(m):
     t = "Liquéfacteur : Kapitza"
-    return (f"**{fr(100 * m.v(t, 'Fraction liquéfiée (kg/kg comprimé)'))} %** du gaz comprimé est liquéfié (publié : 16,1 %). Le "
+    return (f"**{fr(100 * m.v(t, 'Fraction liquéfiée (kg/kg comprimé)'), 2)} %** du gaz comprimé est liquéfié (publié : 16,1 %). Le "
             f"cycle atteint {fr(100 * m.v(t, 'Rendement par rapport au minimum réversible'))} % du minimum réversible (publié : 48,0 %). "
             "Voir :doc:`../002-thermodynamic_cycles/liquefaction_gaz`.")
 
 
 def obs_garnissage(m):
     return (f"La colonne donnée est à **{fr(100 * m.v('Colonne donnée', _A.format('Part de l', 'engorgement')))} %** de l'engorgement et "
-            f"perd {fr(m.v('Colonne donnée', 'Perte de charge arrosée (Pa/m)'))} Pa/m (publié : 539,81). Le diamètre calculé vaut "
-            f"{fr(m.v('Diamètre', 'Diamètre (m)'))} m (publié : 2,42) et les hauteurs "
-            f"{fr(m.v('Hauteur par HETP', 'Hauteur de garnissage (m)'))} m (publié : 6,36) et "
-            f"{fr(m.v('Hauteur par NUT', 'Hauteur de garnissage (m)'))} m (publié : 3,2). "
+            f"perd {fr(m.v('Colonne donnée', 'Perte de charge arrosée (Pa/m)'), 2)} Pa/m (publié : 539,81). Le diamètre calculé vaut "
+            f"{fr(m.v('Diamètre', 'Diamètre (m)'), 2)} m (publié : 2,42) et les hauteurs "
+            f"{fr(m.v('Hauteur par HETP', 'Hauteur de garnissage (m)'), 2)} m (publié : 6,36) et "
+            f"{fr(m.v('Hauteur par NUT', 'Hauteur de garnissage (m)'), 2)} m (publié : 3,2). "
             "Voir :doc:`../002-thermodynamic_cycles/colonne_garnissage`.")
 
 
 def obs_discontinue(m):
-    return (f"L'alambic laisse **{fr(m.v('Rayleigh', 'Résidu (mol)') / 1e3)} kmol** après {fr(m.v('Rayleigh', 'Durée (s)') / 3600)} h "
+    return (f"L'alambic laisse **{fr(m.v('Rayleigh', 'Résidu (mol)') / 1e3, 2)} kmol** après {fr(m.v('Rayleigh', 'Durée (s)') / 3600, 2)} h "
             f"(publié : 6,52 kmol et 9,35 h). À reflux constant, le distillat moyen est à "
-            f"{fr(m.v('Reflux constant', 'Fraction moyenne du distillat'))} (publié : 0,9001). À distillat constant, le reflux finit à "
-            f"{fr(m.v('Distillat constant', 'Reflux à la fin'))} (publié : 2,5926). "
+            f"{fr(m.v('Reflux constant', 'Fraction moyenne du distillat'), 4)} (publié : 0,9001). À distillat constant, le reflux finit à "
+            f"{fr(m.v('Distillat constant', 'Reflux à la fin'), 4)} (publié : 2,5926). "
             "Voir :doc:`../002-thermodynamic_cycles/distillation_discontinue`.")
 
 
 def obs_foyer(m):
     a, b, c = "Foyer 5 x 5 x 15 m, méthane 117 MW", "Taille pour sortir à 1 567 K", "Four à ciment 4 x 60 m, gaz naturel"
-    return (f"Les fumées sortent du foyer à **{fr(m.v(a, 'Fumées en sortie de foyer (°C)'))} °C** (publié : 1 294) et les parois reçoivent "
-            f"{fr(m.v(a, 'dont rayonné par le gaz (W)') / 1e6)} MW par rayonnement (publié : 28,38). Le dimensionnement retrouve une "
-            f"largeur de {fr(m.v(b, 'Largeur de la chambre (m)'))} m (publié : 5). Le four à ciment transmet "
-            f"{fr(m.v(c, 'Reçu par la surface refroidie (W)') / 1e6)} MW à la charge (publié : 21,42). "
+    return (f"Les fumées sortent du foyer à **{fr(m.v(a, 'Fumées en sortie de foyer (°C)'), 0)} °C** (publié : 1 294) et les parois reçoivent "
+            f"{fr(m.v(a, 'dont rayonné par le gaz (W)') / 1e6, 2)} MW par rayonnement (publié : 28,38). Le dimensionnement retrouve une "
+            f"largeur de {fr(m.v(b, 'Largeur de la chambre (m)'), 2)} m (publié : 5). Le four à ciment transmet "
+            f"{fr(m.v(c, 'Reçu par la surface refroidie (W)') / 1e6, 2)} MW à la charge (publié : 21,42). "
             "Voir :doc:`../002-thermodynamic_cycles/foyer_rayonnant`.")
 
 
@@ -1200,6 +1247,27 @@ SCENES: dict[str, tuple[str, callable]] = {
     "4 - Composants et utilites/Foyer - temperature de sortie et flux (VDI 2010, Mullinger 2014).json": (
         "Le foyer au méthane de 117 MW du VDI Heat Atlas (K5 § 3.2), le dimensionnement qui retrouve sa chambre, et le four à ciment au gaz naturel de Mullinger et Jenkins (exemple 6.1).",
         obs_foyer),
+    "4 - Composants et utilites/Audit - droite de chauffage et CUSUM (Beggs 2002 ex. 4.4).json": (
+        "Le gaz d'un immeuble de bureaux sur 44 mois, expliqué par les degrés-jours (Beggs 2002, exemple 4.4) : 17 mois de référence, puis 27 mois de suivi.",
+        obs_audit_cusum),
+    "4 - Composants et utilites/Audit - droite non conforme, 36 mois (donnees Algerie, thermies).json": (
+        "Un site industriel anonyme sur 36 mois, avec trois variables, puis avec la production totale et les degrés-jours. Le premier nœud rejoue un corrigé de formation.",
+        obs_audit_non_conforme),
+    "4 - Composants et utilites/Audit - rentabilite, retour, VAN et TRI (Towler 2022 ex. 9.4).json": (
+        "Deux calculs publiés : un projet à flux variables (Towler et Sinnott 2022, exemple 9.4) et une action à gain constant (BREF efficacité énergétique 2009, tableau 3.26).",
+        obs_audit_rentabilite),
+    "4 - Composants et utilites/Audit - synthese de huit actions (donnees Algerie, DA).json": (
+        "Le tableau de huit actions d'un audit anonyme : retour de chacune, prix implicite de l'énergie et total du plan.",
+        obs_audit_synthese),
+    "4 - Composants et utilites/Etude tarifaire Sonelgaz 12 mois (formation Auditeur DZ).json": (
+        "Un site algérien anonyme au tarif 41, sur 12 mois : comparaison des quatre tarifs, puissance souscrite, énergie réactive et heures de pointe.",
+        obs_sonelgaz_etude),
+    "4 - Composants et utilites/Gaz Sonelgaz T21 contre T22 (Algerie, CREG 2016).json": (
+        "Deux sites algériens au gaz en moyenne pression, chacun au mauvais tarif, avec le seuil entre T21 et T22.",
+        obs_sonelgaz_gaz),
+    "4 - Composants et utilites/Rayonnement des fumees - four cylindrique et cube (Cengel 2015, VDI 2010).json": (
+        "Le rayonnement du CO₂ et de la vapeur d'eau vers les parois, dans un four cylindrique (Çengel et Ghajar 2015, exemples 13-14 et 13-15) et dans un cube (VDI Heat Atlas 2010, K3, exemple 1).",
+        obs_fumees),
     "4 - Composants et utilites/Debitmetre a coin - huile lourde a bas Reynolds (Hollingshead 2011).json": (
         "Un débitmètre à coin (hauteur libre de 0,4 diamètre) sur une conduite de 15,41 cm qui transporte une huile lourde. La cellule lit 1,27 cm d'eau. La viscosité et la masse volumique de l'huile sont saisies dans le débitmètre : la source ne donne que la pression.",
         obs_coin),
@@ -1456,6 +1524,14 @@ VALIDEES_AILLEURS = {
         ("Stichlmair 1989, p. 27-28 ; Trambouze 1999, p. 79-80 ; Cussler 2009, p. 318", "002-thermodynamic_cycles/colonne_garnissage", "liquefaction_garnissage"),
     "4 - Composants et utilites/Distillation discontinue - Rayleigh et reflux (Seader 2011, Korovessi 2006).json":
         ("Seader 2011, ex. 13.1 ; Korovessi et Linninger 2006, ex. 5.2 et 5.3", "002-thermodynamic_cycles/distillation_discontinue", "liquefaction_garnissage"),
+    "4 - Composants et utilites/Audit - droite de chauffage et CUSUM (Beggs 2002 ex. 4.4).json":
+        ("Beggs 2002, exemple 4.4 et tableau 4.9, p. 68-70", "007-ipmvp/droite_energie_production", "audit_energetique"),
+    "4 - Composants et utilites/Audit - rentabilite, retour, VAN et TRI (Towler 2022 ex. 9.4).json":
+        ("Towler et Sinnott 2022, exemple 9.4 ; BREF 2009, tableau 3.26", "010-achat-energie/rentabilite_actions", "audit_energetique"),
+    "4 - Composants et utilites/Etude tarifaire Sonelgaz 12 mois (formation Auditeur DZ).json":
+        ("corrigé de la formation « Auditeur énergétique DZ »", "010-achat-energie/etudes_tarifaires_sonelgaz", "sonelgaz"),
+    "4 - Composants et utilites/Rayonnement des fumees - four cylindrique et cube (Cengel 2015, VDI 2010).json":
+        ("Çengel et Ghajar 2015, ex. 13-14 et 13-15 ; VDI Heat Atlas 2010, K3 ex. 1", "001-heat_transfer/rayonnement_fumees", "foyers"),
     "4 - Composants et utilites/Foyer - temperature de sortie et flux (VDI 2010, Mullinger 2014).json":
         ("VDI Heat Atlas 2010, K5 § 3.2 ; Mullinger et Jenkins 2014, ex. 6.1", "002-thermodynamic_cycles/foyer_rayonnant", "foyers"),
 }

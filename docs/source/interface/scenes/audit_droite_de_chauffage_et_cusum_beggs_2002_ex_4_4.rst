@@ -14,13 +14,13 @@ Audit - droite de chauffage et CUSUM (Beggs 2002 ex. 4.4)
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** Le gaz d'un immeuble de bureaux sur 44 mois, expliqué par les degrés-jours (Beggs 2002, exemple 4.4) : 17 mois de référence, puis 27 mois de suivi.
 
 **Nœuds employés** (2 nœuds, 0 liaisons) : Droite énergie-production, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Audit - droite de chauffage et CUSUM (Beggs 2002 ex. 4.4)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** La pente vaut **427,16 kWh par degré-jour** (publié : 427,16) et le CUSUM finit à -68 910 kWh (publié : −68 910) : l'immeuble consomme moins qu'avant. Voir :doc:`../../007-ipmvp/droite_energie_production`.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
@@ -41,12 +41,10 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 Validation
 ----------
 
-**Aucun exemple publié n'est rejoué dans cette scène.** Elle montre le
-fonctionnement des nœuds qu'elle assemble ; ses valeurs ne sont confrontées à
-aucun article ni à aucun exemple résolu. Les modèles qu'elle emploie peuvent
-l'être séparément : voir l'encadré *Validation* de leur page. Une scène de
-validation par un cas publié reste **à construire** pour cette configuration
-(demande du 08/12/2026, suivie dans la feuille de route du guide).
+**Exemples publiés rejoués : Beggs 2002, exemple 4.4 et tableau 4.9, p. 68-70.** Les valeurs publiées et celles de la scène sont
+données dans *Ce qu'on observe* ; tous les cas et leurs écarts sont dans
+:doc:`../../007-ipmvp/droite_energie_production`. Vérifié à chaque exécution de la suite de la bibliothèque par
+``test/PyqtSimulator/test_scenes_audit_energetique.py``.
 
 Voir aussi
 ----------

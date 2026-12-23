@@ -20,7 +20,7 @@ Liquefaction de l'azote - Claude-Kapitza (Venkatarathnam 2008)
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Liquefaction de l'azote - Claude-Kapitza (Venkatarathnam 2008)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** **16,1 %** du gaz comprimé est liquéfié (publié : 16,1 %). Le cycle atteint 48,1 % du minimum réversible (publié : 48,0 %). Voir :doc:`../../002-thermodynamic_cycles/liquefaction_gaz`.
+**Ce qu'on observe.** **16,09 %** du gaz comprimé est liquéfié (publié : 16,1 %). Le cycle atteint 48,1 % du minimum réversible (publié : 48,0 %). Voir :doc:`../../002-thermodynamic_cycles/liquefaction_gaz`.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

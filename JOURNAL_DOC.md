@@ -4267,3 +4267,11 @@ expliqués dans la page.
 - **Outils.** `ESM_LIB_ROOT` désigne la bibliothèque à lire (extraction `git archive` du commit publié) dans `banc_doc`, `publier_sorties`, `scenes_exemple`, `catalogue_noeuds`, `inventaire_modeles` et `cliquet_noms` : la copie de travail peut porter les modifications d'une autre session.
 - **Catalogue.** 286 nœuds, 23 → 16 modèles sans page. **Cliquet.** 4 707 citations, 0 nom faux.
 - **Suivant.** Audit énergétique et tarifs Sonelgaz (5 nœuds), rayonnement des fumées, puis diamètre et calorifuge économiques, réacteurs piston et agité, NRTL (flash triphasique, RadFrac), transport pneumatique, convoyeur, élévateur, pompe à anneau liquide.
+
+## 2026-12-23 (295) — Audit énergétique, tarifs Sonelgaz, rayonnement des fumées
+
+- **Quatre pages neuves, six classes, toutes au cran 5** : `007-ipmvp/droite_energie_production` (`EnergyProductionLine`), `010-achat-energie/rentabilite_actions` (`ProjectProfitability`, `ActionPlanSummary`), `010-achat-energie/etudes_tarifaires_sonelgaz` (`SonalgazTariffStudy`, `SonalgazGasTariffStudy`), `001-heat_transfer/rayonnement_fumees` (`FlueGasRadiation`). Sorties insérées par `publier_sorties.py`.
+- **Scènes.** Sept scènes décrites (quatre « Audit », deux Sonelgaz, fumées). Les nombres comparés à un résultat publié gardent les décimales de la source, y compris dans les fiches de l'it. 294.
+- **Réserve écrite dans la page.** Rayonnement des fumées : au-dessus de 1 100 °C, Leckner dépasse le cube du VDI de 29 % ; la page conseille les trois gaz gris.
+- **Catalogue.** 286 nœuds, 16 → 10 modèles sans page. **Cliquet.** 4 732 citations, 0 nom faux.
+- **Suivant.** Diamètre économique de conduite et épaisseur économique de calorifuge, réacteurs piston et agité, NRTL (flash triphasique, RadFrac), transport pneumatique, convoyeur, élévateur, pompe à anneau liquide.

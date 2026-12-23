@@ -9,5 +9,6 @@ IPMVP — mesure et vérification
 
    exemples
    mesure_economies
+   droite_energie_production
    modeles_mathematiques
    contexte

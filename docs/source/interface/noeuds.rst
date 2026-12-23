@@ -1904,7 +1904,7 @@ Libellé de la palette : « Production d'utilite » — 35 nœud(s).
        *Réglages* : CO2 des fumées humides (mol/mol), H2O des fumées humides (mol/mol), Pression absolue (Pa), Température des fumées (°C), Température de la paroi (°C), Émissivité de la paroi, Dimension de la forme choisie (m), Volume de gaz (forme quelconque) (m3), … (11 au total)
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.FlueGasRadiation.FlueGasRadiation``
-     - —
+     - :doc:`../001-heat_transfer/rayonnement_fumees`
    * - |ic_808| **Foyer de four ou de chaudière (existant)**
 
        ``radiant_furnace.py``
@@ -2684,7 +2684,7 @@ Libellé de la palette : « Utilitaires et outils » — 13 nœud(s).
        *Réglages* : Année des factures, Énergie de nuit, 12 mois (kWh), Énergie de pointe, 12 mois (kWh), Énergie en heures pleines, 12 mois (kWh), Énergie réactive, 12 mois (kvarh), Puissance maximale absorbée, 12 mois (kW), Puissance mise à disposition actuelle (kW), Cos phi visé (vide = sans compensation), … (11 au total)
      - aucun port matière ; prise de signal
      - ``Facture.SonalgazTariffStudy``
-     - —
+     - :doc:`../010-achat-energie/etudes_tarifaires_sonelgaz`, :doc:`../010-achat-energie/index`
    * - |ic_803| **Gaz Sonelgaz (Algérie) : T21 / T22**
 
        ``sonelgaz_studies.py``
@@ -2693,7 +2693,7 @@ Libellé de la palette : « Utilitaires et outils » — 13 nœud(s).
        *Réglages* : Année des factures, Gaz consommé, 12 mois (th), Débit mis à disposition (th/h), Tarif actuel
      - aucun port matière ; prise de signal
      - ``Facture.SonalgazGasTariffStudy``
-     - —
+     - :doc:`../010-achat-energie/etudes_tarifaires_sonelgaz`, :doc:`../010-achat-energie/index`
    * - |ic_804| **Droite énergie-production**
 
        ``energy_audit.py``
@@ -2702,7 +2702,7 @@ Libellé de la palette : « Utilitaires et outils » — 13 nœud(s).
        *Réglages* : Consommations [liste, une par période] (énergie), Variables {'nom': [liste], …} ou [liste], Périodes de référence, en tête de série (vide = toutes), Production totale [liste] (vide = variable unique), Constante imposée (vide = estimée) (énergie), Unité d'énergie (libellé), Niveau de confiance de l'économie
      - aucun port matière ; prise de signal
      - ``IPMVP.EnergyProductionLine``
-     - —
+     - :doc:`../007-ipmvp/droite_energie_production`
    * - |ic_805| **Rentabilité (retour, VAN, TRI)**
 
        ``energy_audit.py``
@@ -2711,7 +2711,7 @@ Libellé de la palette : « Utilitaires et outils » — 13 nœud(s).
        *Réglages* : Investissement (monnaie), Gain annuel net (monnaie/an), Durée (ans), Taux d'actualisation (0,05 = 5 %), Ou flux nets [année 0, 1, …] (monnaie), Monnaie (libellé)
      - aucun port matière ; prise de signal
      - ``Facture.ProjectProfitability``
-     - —
+     - :doc:`../010-achat-energie/rentabilite_actions`, :doc:`../010-achat-energie/index`
    * - |ic_806| **Synthèse des actions d'audit**
 
        ``energy_audit.py``
@@ -2720,7 +2720,7 @@ Libellé de la palette : « Utilitaires et outils » — 13 nœud(s).
        *Réglages* : Actions [('nom', énergie/an, gain/an, investissement), …], Consommation du site (facultatif) (énergie/an), Économie annoncée par l'audit (facultatif) (énergie/an), Écart signalé, prix et bouclage (0,05 = 5 %), Unité d'énergie (libellé), Monnaie (libellé)
      - aucun port matière ; prise de signal
      - ``Facture.ActionPlanSummary``
-     - —
+     - :doc:`../010-achat-energie/rentabilite_actions`, :doc:`../010-achat-energie/index`
    * - |ic_960| **Étude de pincement**
 
        ``pinch_study.py``

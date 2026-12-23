@@ -11,6 +11,7 @@ Transfert de chaleur
    composite_wall_heat_transfer
    pipe_insulation_analysis
    conduite_enterree
+   rayonnement_fumees
    reseau_thermique
    reseau_transitoire
    convection_vent

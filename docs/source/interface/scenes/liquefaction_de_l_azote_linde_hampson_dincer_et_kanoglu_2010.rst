@@ -20,7 +20,7 @@ Liquefaction de l'azote - Linde-Hampson (Dincer et Kanoglu 2010)
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Liquefaction de l'azote - Linde-Hampson (Dincer et Kanoglu 2010)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** **7,6 %** du gaz comprimé est liquéfié (publié : 7,56 %), pour 6 202,7 kJ/kg de liquide (publié : 6 193). Les deux montages, en composants et en un seul nœud, donnent la même fraction. Réglages et pièges : :doc:`../../002-thermodynamic_cycles/liquefaction_gaz`.
+**Ce qu'on observe.** **7,55 %** du gaz comprimé est liquéfié (publié : 7,56 %), pour 6 203 kJ/kg de liquide (publié : 6 193). Les deux montages, en composants et en un seul nœud, donnent la même fraction. Réglages et pièges : :doc:`../../002-thermodynamic_cycles/liquefaction_gaz`.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

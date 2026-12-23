@@ -62,6 +62,12 @@ Les calculateurs du paquet ``Facture``
    * - ``Facture.SpotPriceFR`` — ``DayAheadPrice``, ``AnnualHourlyPrice``
      - France : prix spot prévu, pour demain ou heure par heure sur une année
      - :doc:`prix_spot_prevision`
+   * - ``Facture.SonalgazTariffStudy``, ``Facture.SonalgazGasTariffStudy``
+     - Algérie : optimiser le contrat sur 12 mois (tarif, puissance, réactif, pointe ; gaz T21 ou T22)
+     - :doc:`etudes_tarifaires_sonelgaz`
+   * - ``Facture.ProjectProfitability``, ``Facture.ActionPlanSummary``
+     - Rentabilité d'une action (retour, VAN, TRI) et synthèse d'un plan d'actions
+     - :doc:`rentabilite_actions`
    * - ``Facture.df_utils``
      - Mise en forme des tableaux auditables
      - :doc:`guide_audit_facture`, section 10.3.5
@@ -78,6 +84,8 @@ calcule pas. Les périodes couvertes sont données page par page.
    grilles_turpe
    contrat_gaz
    guide_audit_facture
+   etudes_tarifaires_sonelgaz
+   rentabilite_actions
    appoint_electrique_spot
    prix_spot_prevision
 

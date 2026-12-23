@@ -14,13 +14,13 @@ Gaz Sonelgaz T21 contre T22 (Algerie, CREG 2016)
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** Deux sites algériens au gaz en moyenne pression, chacun au mauvais tarif, avec le seuil entre T21 et T22.
 
 **Nœuds employés** (3 nœuds, 0 liaisons) : Gaz Sonelgaz (Algérie) : T21 / T22 ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Gaz Sonelgaz T21 contre T22 (Algerie, CREG 2016)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** Le seuil est à **74 703 th/mois** pour le premier site : il gagnerait 109 420 DA/an en passant au T22. Le second, au-dessus de son seuil, gagnerait 79 761 DA/an en T21. Voir :doc:`../../010-achat-energie/etudes_tarifaires_sonelgaz`.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

@@ -90,6 +90,21 @@
    "cran_max": 5,
    "recul": null
   },
+  "docs/source/001-heat_transfer/rayonnement_fumees.rst": {
+   "blocs": 4,
+   "empreinte": "2a7a12a5f9dc26dc",
+   "mesure": "2026-12-23T17:43",
+   "figures": [
+    "../images/scene_rayonnement_des_fumees_four_cylindrique_et_cube_cengel_2015_vdi_2010.svg"
+   ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/001-heat_transfer/reseau_thermique.rst": {
    "blocs": 4,
    "empreinte": "ef4c370a953284c4",
@@ -2200,6 +2215,21 @@
    "cran_max": 0,
    "recul": null
   },
+  "docs/source/007-ipmvp/droite_energie_production.rst": {
+   "blocs": 4,
+   "empreinte": "f128c0cda9bda482",
+   "mesure": "2026-12-23T17:40",
+   "figures": [
+    "../images/scene_audit_droite_de_chauffage_et_cusum_beggs_2002_ex_4_4.svg"
+   ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/007-ipmvp/exemples.rst": {
    "blocs": 5,
    "empreinte": "4dcc427ded1da425",
@@ -2377,6 +2407,21 @@
    "cran_max": 5,
    "recul": null
   },
+  "docs/source/010-achat-energie/etudes_tarifaires_sonelgaz.rst": {
+   "blocs": 4,
+   "empreinte": "dcdc849f7329c763",
+   "mesure": "2026-12-23T17:41",
+   "figures": [
+    "../images/scene_etude_tarifaire_sonelgaz_12_mois_formation_auditeur_dz.svg"
+   ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/010-achat-energie/exemples/exemple_bt_m36_cu4.rst": {
    "blocs": 3,
    "empreinte": "a46b57a79ba9c64f",
@@ -2537,6 +2582,21 @@
    "mesure": "2026-12-23T08:04",
    "figures": [
     "../images/010_prix_spot_prevision_jour.svg"
+   ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/010-achat-energie/rentabilite_actions.rst": {
+   "blocs": 5,
+   "empreinte": "a4a11d0906f88822",
+   "mesure": "2026-12-23T17:41",
+   "figures": [
+    "../images/scene_audit_synthese_de_huit_actions_donnees_algerie_da.svg"
    ],
    "blocage": null,
    "motif": "",

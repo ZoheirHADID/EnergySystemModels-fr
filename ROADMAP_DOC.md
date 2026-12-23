@@ -744,4 +744,5 @@ Reste à faire, par priorité (contenu d'abord, images en dernier) :
 ## Pages manquantes au 2026-12-23 (version 202612231645)
 
 - `fait` (it. 294, cran 5) colonnes à garnissage, distillation discontinue, liquéfaction, foyers.
-- `à faire`, 16 modèles, dans cet ordre : droite énergie-production, rentabilité, synthèse des actions d'audit, étude tarifaire Sonelgaz, gaz Sonelgaz T21/T22 ; rayonnement des fumées ; diamètre économique de conduite, épaisseur économique de calorifuge ; réacteur piston, réacteur agité continu ; flash triphasique et colonne NRTL ; transport pneumatique, convoyeur à bande, élévateur à godets ; pompe à vide à anneau liquide.
+- `fait` (it. 295, cran 5) droite énergie-production, rentabilité, synthèse des actions, Sonelgaz électricité et gaz, rayonnement des fumées.
+- `à faire`, 10 modèles, dans cet ordre : diamètre économique de conduite, épaisseur économique de calorifuge ; réacteur piston, réacteur agité continu ; flash triphasique et colonne NRTL ; transport pneumatique, convoyeur à bande, élévateur à godets ; pompe à vide à anneau liquide.
