@@ -4199,3 +4199,11 @@ expliqués dans la page.
 
 - **Fait.** `solides_manutention` (vitesse de bande contrôlée si la matière est donnée), `secheurs` (très bas points de rosée corrigés dans la bibliothèque, piège retiré), `centrale_vapeur` (fumées plus froides que l'eau refusées) ; bibliothèque 202612230130. Les 16 blocs des trois pages rejoués : sorties identiques.
 - **Suivant.** Inchangé (it. 285).
+
+## 2026-12-23 (287) — Câbles et éclairage, cheminée et four, eau chaude
+
+- **Unité.** Trois pages neuves : `012-electrical/cables_batterie_eclairage`, `002-thermodynamic_cycles/cheminee_four_economiseur`, `002-thermodynamic_cycles/chauffage_eau_chaude` (bibliothèque `4a839483`, version 202612230300) ; `solides_manutention` complétée (pente de bande, phase dense).
+- **Fait.** Tous les blocs exécutés (Python 3.13, `PYTHONPATH=src`) et rejoués sur la version publiée : sorties identiques. Sommaires 002 et 012 complétés.
+- **Bibliothèque.** Défauts trouvés en rédigeant et corrigés dans cette version : condensat de l'économiseur, cheminée (kf négatif), ventilo-convecteur (local sursaturé), résultats périmés après un refus.
+- **Banc.** Trois pages neuves au cran 5. **Cliquet.** 0 nom faux. **Build.** `sphinx -W --keep-going -q` rc 0.
+- **Suivant.** Pages des classes de VB103 (pompes, vide), VB105 (séchoirs) et VB112 (séparateurs) ; pompe volumétrique, épaisseur économique ; pages des quatorze scènes du 23/12.

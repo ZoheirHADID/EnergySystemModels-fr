@@ -486,8 +486,8 @@ Pièges
 - **EMS est une donnée.** ``ExtruderEnergy`` ne calcule ni le débit de la vis, ni la
   pression de filière.
 - **Phase dense non refusée.** Au-delà de 15 kg de solide par kg d'air, ``phase`` vaut
-  ``"dense"`` et la méthode sort de son domaine, sans erreur.
-  ``PneumaticConveyingDesign`` peut retenir un tel diamètre : lisez ``phase``.
+  ``"dense"`` et la méthode sort de son domaine. ``PneumaticConveyingDesign`` émet alors un
+  avertissement, sans refuser.
 - **Saltation non contrôlée par défaut.** Sans ``d_particle``, aucun contrôle n'est
   fait.
 - **Puissance pneumatique majorée.** La source additionne la compression et les
@@ -498,7 +498,8 @@ Pièges
   45°. Au-delà de 45 m environ, la source conseille un autre convoyeur.
 - **Bande existante : donnez la matière.** Avec ``material`` (``"sable"``, ``"gravier"``…),
   ``BeltConveyor`` refuse une vitesse supérieure au maximum conseillé. Sans elle, la
-  vitesse n'est pas contrôlée. La pente ne l'est jamais : vérifiez-la.
+  vitesse n'est pas contrôlée. La pente ne l'est que si vous donnez la limite de la
+  matière, ``slope_max_deg``.
 - **Bande longue et peu chargée.** La largeur peut être fixée par la longueur et non par
   le débit : l'abaque de puissance s'arrête à 244 m pour 406 mm. ``BeltConveyorDesign``
   passe alors à la largeur suivante.

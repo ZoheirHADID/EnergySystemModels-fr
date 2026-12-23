@@ -243,6 +243,32 @@
    "cran_max": 5,
    "recul": null
   },
+  "docs/source/002-thermodynamic_cycles/chauffage_eau_chaude.rst": {
+   "blocs": 8,
+   "empreinte": "0dc87ac9f4b0debd",
+   "mesure": "2026-12-23T01:39",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/002-thermodynamic_cycles/cheminee_four_economiseur.rst": {
+   "blocs": 8,
+   "empreinte": "06eaf5b3f4988765",
+   "mesure": "2026-12-23T01:39",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/002-thermodynamic_cycles/chiller.rst": {
    "blocs": 13,
    "empreinte": "6fbf565f94a3c7f5",
@@ -2443,6 +2469,19 @@
    "figures": [
     "../images/011_cee_tertiaire_fiches.svg"
    ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/012-electrical/cables_batterie_eclairage.rst": {
+   "blocs": 5,
+   "empreinte": "e0a35e464bcaee82",
+   "mesure": "2026-12-23T01:34",
+   "figures": [],
    "blocage": null,
    "motif": "",
    "extraits": null,

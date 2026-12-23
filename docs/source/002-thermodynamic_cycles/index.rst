@@ -41,6 +41,8 @@ Cycles thermodynamiques
    cuve_discontinue_agitation
    solides_manutention
    centrale_vapeur
+   cheminee_four_economiseur
+   chauffage_eau_chaude
    raccords_fittings
    collecteur_distributeur
    dessalement_evaporation
