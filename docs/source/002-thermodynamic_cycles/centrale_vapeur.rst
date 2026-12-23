@@ -384,8 +384,9 @@ Pièges
 - **La chaudière est un bilan, pas un dimensionnement.** La température des fumées est
   une donnée : elle ne varie ni avec la charge, ni avec l'économiseur. À charge
   partielle, saisissez la valeur mesurée.
-- **Température de fumées non contrôlée.** Une valeur trop basse pour l'installation est
-  acceptée et donne un rendement flatteur.
+- **Température de fumées.** La classe refuse des fumées plus froides que l'eau
+  alimentaire, sauf si l'air est préchauffé (``air_temperature_C``). Au-dessus, elle ne
+  juge pas si la valeur est réaliste pour votre installation.
 - **Rendement au PCS** : ``efficiency_direct_HHV`` et ``efficiency_indirect_HHV``
   comptent aussi l'humidité de l'air comburant. Pour comparer à un ouvrage américain,
   calculez ``Q_useful_kW / Q_fuel_HHV_kW``. Sur le cas de Ganapathy à pleine charge :

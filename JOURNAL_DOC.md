@@ -4194,3 +4194,8 @@ expliqués dans la page.
 - **Bibliothèque.** Défauts trouvés en rédigeant et corrigés dans la version citée : refus injustifiés de la vis et de la bande, refus peu clairs des sécheurs, résultats périmés après un refus. Restes : VB118 du sprint.
 - **Banc.** Six pages : cran 5 ; 347/347 mesurées, 160 au cran 5. **Cliquet.** 4 052 citations, 0 nom faux. **Build.** `sphinx -W --keep-going -q` rc 0.
 - **Suivant.** Pompe volumétrique, plancher chauffant, ECS et vase d'expansion, cheminée et four, câbles et éclairage ; pages des dix scènes du 23/12.
+
+## 2026-12-23 (286) — Pièges mis à jour après VB118
+
+- **Fait.** `solides_manutention` (vitesse de bande contrôlée si la matière est donnée), `secheurs` (très bas points de rosée corrigés dans la bibliothèque, piège retiré), `centrale_vapeur` (fumées plus froides que l'eau refusées) ; bibliothèque 202612230130. Les 16 blocs des trois pages rejoués : sorties identiques.
+- **Suivant.** Inchangé (it. 285).

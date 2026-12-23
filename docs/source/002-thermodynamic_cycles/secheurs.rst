@@ -344,8 +344,6 @@ Pièges
   tambour. La classe ne vérifie pas que le compresseur fournit assez de chaleur.
 - **Sécheur frigorifique à 0 °C ou moins** : la classe refuse, l'eau gèlerait dans
   l'évaporateur. Passez à l'adsorption.
-- **Très bas points de rosée** : l'humidité absolue est arrondie. À −70 °C, ``w_out``
-  vaut 0 et ``T_dp_atm`` reste vide.
 - **Base humide.** Une teneur donnée en kg d'eau par kg de produit sec, X, se convertit
   par x = X / (1 + X).
 - **Séchoir : ce qui n'est pas calculé.** Durée de séchage, longueur ou surface, eau

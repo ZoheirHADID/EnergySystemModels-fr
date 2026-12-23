@@ -496,8 +496,9 @@ Pièges
   ``speed_rpm`` pour garder une réserve.
 - **Vis en pente.** Au-delà de 8°, la capacité chute : 55 % à 20°, 30 % à 30°, nulle à
   45°. Au-delà de 45 m environ, la source conseille un autre convoyeur.
-- **Bande existante : vitesse et pente non contrôlées.** ``BeltConveyor`` accepte une
-  vitesse supérieure au maximum conseillé et une pente irréaliste. Vérifiez-les.
+- **Bande existante : donnez la matière.** Avec ``material`` (``"sable"``, ``"gravier"``…),
+  ``BeltConveyor`` refuse une vitesse supérieure au maximum conseillé. Sans elle, la
+  vitesse n'est pas contrôlée. La pente ne l'est jamais : vérifiez-la.
 - **Bande longue et peu chargée.** La largeur peut être fixée par la longueur et non par
   le débit : l'abaque de puissance s'arrête à 244 m pour 406 mm. ``BeltConveyorDesign``
   passe alors à la largeur suivante.
