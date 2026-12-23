@@ -41,22 +41,22 @@ Sortie réelle :
 
 .. code-block:: text
 
-                                  Sink
-    Timestamp      2026-07-04 23:50:41
-    fluid                          air
-    F_kgs                        0.334
-    Inlet.P(Pa)                 101325
-    Inlet.P(bar)                   1.0
-    Inlet.h(J/kg)               420000
-    H(W)                      140280.0
-    fluid_quality                vapor
-    Q                         2.050715
-    D (kg/m3)                      1.2
-    F_Sm3h                       981.0
-    F_m3h                       1000.0
-    F_kgh                       1202.0
+                                 Sink
+   Timestamp      2026-07-04 23:50:41
+   fluid                          air
+   F_kgs                        0.334
+   Inlet.P(Pa)                 101325
+   Inlet.P(bar)                   1.0
+   Inlet.h(J/kg)               420000
+   H(W)                      140280.0
+   fluid_quality                vapor
+   Q                         2.050715
+   D (kg/m3)                      1.2
+   F_Sm3h                       981.0
+   F_m3h                       1000.0
+   F_kgh                       1202.0
 
-    20.59143900300944
+   20.59143900300944
 
 Le puits calcule la puissance enthalpique ``H`` = 140,3 kW, la température de
 sortie ``To_degC`` ≈ 20,6 °C et les débits volumiques équivalents. Pour l'air,
@@ -195,10 +195,10 @@ Sortie réelle :
 
 .. code-block:: text
 
-    T_sat 180.24   (publié 179.91)
-    v_sat 0.1946   (publié 0.1944)
-    T_240C 239.78   (publié 240.0)
-    v_240C 0.2274   (publié 0.2275)
+   T_sat 180.24   (publié 179.91)
+   v_sat 0.1946   (publié 0.1944)
+   T_240C 239.78   (publié 240.0)
+   v_240C 0.2274   (publié 0.2275)
 
 **Pourquoi +0,33 K à saturation.** La table de Moran donne h_g = 2 778,1 kJ/kg ;
 CoolProp (IAPWS-95), qu'emploie le puits, donne 2 777,1. Le kJ/kg d'écart place
@@ -217,16 +217,20 @@ Pièges
     from ThermodynamicCycles.Sink import Sink
     from ThermodynamicCycles.FluidPort.FluidPort import ThermoPropsSI
 
-    # 1) Un même puits réutilisé garde la pression de son premier calcul
+    # 1) Un même puits réutilisé suit l'amont, sauf si Po_bar est saisi
     SINK = Sink.Object()
     SINK.Inlet.fluid = "water"
     SINK.Inlet.F = 1.0
     SINK.Inlet.P = 10e5
-    SINK.Inlet.h = 632000      # eau vers 150 °C
+    SINK.Inlet.h = 420000      # eau vers 100 °C
     SINK.calculate()
     SINK.Inlet.P = 2e5         # nouvelle pression amont
     SINK.calculate()
     print("Po_bar :", SINK.Po_bar, "; Inlet.P :", SINK.Inlet.P)
+    SINK.Po_bar = 5.0          # pression imposée au puits
+    SINK.Inlet.P = 2e5
+    SINK.calculate()
+    print("imposée :", SINK.Po_bar, "; Inlet.P :", SINK.Inlet.P)
 
     # 2) Un mélange liquide-vapeur n'a pas de df
     P = 10e5
@@ -244,14 +248,14 @@ Sortie réelle :
 
 .. code-block:: text
 
-   Po_bar : 10.0 ; Inlet.P : 1000000.0
+   Po_bar : 2.0 ; Inlet.P : 200000.0
+   imposée : 5.0 ; Inlet.P : 500000.0
    titre : 0.5 ; df vide : True
 
-* **Un puits réutilisé garde sa première pression.** Au premier calcul,
-  ``Po_bar`` est rempli avec la pression amont ; aux suivants, il est traité
-  comme une pression imposée et **écrase** ``Inlet.P`` (ici 2 bar redevient
-  10 bar). Dans une boucle, créez un ``Sink.Object()`` neuf, ou remettez
-  ``SINK.Po_bar = None`` avant chaque calcul.
+* **Une pression saisie dans Po_bar reste imposée** à tous les calculs suivants :
+  elle écrase ``Inlet.P`` (ici 2 bar devient 5 bar). Remettez
+  ``SINK.Po_bar = None`` pour que le puits suive de nouveau l'amont.
+* **Sans saisie, Po_bar est un résultat** : il est relu en amont à chaque calcul.
 * **Un mélange liquide-vapeur n'a pas de df.** Le titre (0,5) et le débit
   volumique sont bien calculés, mais le calcul final de la masse volumique
   échoue sur la saturation : le message « Error! please connect the sink… »

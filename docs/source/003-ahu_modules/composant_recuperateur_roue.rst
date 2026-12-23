@@ -222,11 +222,11 @@ Sortie réelle :
 
 .. code-block:: text
 
-   air neuf   : 29.51 °C (publié 29,5), 8.14 g/kg (publié 7,95)
+   air neuf   : 29.50 °C (publié 29,5), 8.14 g/kg (publié 7,95)
    air rejeté : 29.48 °C (publié 29,5), 50.5 kJ/kg (publié 50,9)
-   sensible   : 27.8 kW (publié 27,5)
+   sensible   : 28.0 kW (publié 27,5)
    humidité de l'air extrait à 24 °C / 50 % : 9.30 g/kg (le livre lit 8,8)
-   latent     : -14.6 kW (publié -10,9) ; total 13.2 kW
+   latent     : -14.7 kW (publié -10,9) ; total 13.3 kW
    objet réutilisé :
       -5 °C : demandée 80 %, appliquée 80.0 %, 113.2 kW
       12 °C : demandée 80 %, appliquée 41.5 %, 18.2 kW
@@ -264,8 +264,8 @@ Sortie réelle :
         - 0
       * - Chaleur sensible
         - 27,5 kW
-        - 27,8 kW
-        - +1 %
+        - 28,0 kW
+        - +2 %
       * - Enthalpie de l'air rejeté
         - 50,9 kJ/kg
         - 50,5 kJ/kg
@@ -276,8 +276,8 @@ Sortie réelle :
         - +2 %
       * - Chaleur latente
         - −10,9 kW
-        - −14,6 kW
-        - 34 %
+        - −14,7 kW
+        - 35 %
 
    **Ce que disent les chiffres.** L'écart sur la chaleur latente vient surtout de la lecture du livre :
    il prend 8,8 g/kg pour de l'air à 24 °C et 50 %, alors que cet état contient 9,3 g/kg.

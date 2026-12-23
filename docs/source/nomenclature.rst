@@ -435,6 +435,66 @@ Pertes de charge
      - m²
      - StraightPipe
 
+Soupape de sûreté et détendeur autonome
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: 15 40 15 30
+
+   * - Symbole
+     - Description
+     - Unité
+     - Module
+   * - P_set
+     - Pression de tarage (manométrique)
+     - Pa
+     - SafetyReliefValve, SafetyReliefValveDesign
+   * - overpressure
+     - Surpression admise, part du tarage
+     - -
+     - SafetyReliefValveDesign
+   * - P_back_superimposed, P_back_built_up
+     - Contre-pression permanente, contre-pression créée par la décharge (manométriques)
+     - Pa
+     - SafetyReliefValve, SafetyReliefValveDesign
+   * - P_relief
+     - Pression de décharge (absolue)
+     - Pa
+     - SafetyReliefValve, SafetyReliefValveDesign
+   * - A_mm2, A_required, A_selected
+     - Section de la soupape existante, requise, retenue
+     - mm²
+     - SafetyReliefValve, SafetyReliefValveDesign
+   * - orifice
+     - Lettre de l'orifice retenu, D à T2
+     - -
+     - SafetyReliefValveDesign
+   * - capacity
+     - Débit de décharge
+     - kg/s
+     - SafetyReliefValve, SafetyReliefValveDesign
+   * - K, Kb, Kw, Kv, Ksh, Kn
+     - Coefficient de décharge ; corrections de contre-pression (gaz, liquide), de viscosité, de surchauffe et de haute pression
+     - -
+     - SafetyReliefValve, SafetyReliefValveDesign
+   * - P_out_set
+     - Consigne de pression aval (absolue)
+     - Pa
+     - PressureReducingValve, PressureReducingValveDesign
+   * - Kvs, Kv_required
+     - Kv à pleine ouverture, Kv nécessaire
+     - m³/h
+     - PressureReducingValve, PressureReducingValveDesign
+   * - x_T
+     - Rapport de pression critique du détendeur
+     - -
+     - PressureReducingValve, PressureReducingValveDesign
+   * - load
+     - Part du Kvs utilisée
+     - -
+     - PressureReducingValve, PressureReducingValveDesign
+
 Conventions
 -----------
 

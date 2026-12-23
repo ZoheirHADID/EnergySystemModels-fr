@@ -20,7 +20,7 @@ Reseau vapeur - ligne calorifugee et antenne nue
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Reseau vapeur - ligne calorifugee et antenne nue**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** Les 30 m nus perdent **24,0 kW**, les 200 m calorifugés 10,7 kW : par mètre, 800 W contre 53, soit 15 fois plus. Les purgeurs évacuent 5,1 et 42,4 kg/h de condensat. La surface nue est à 177 °C : il y a risque de brûlure. **À essayer.** Donnez 50 mm d'isolant à l'antenne : sa perte tombe à 1,6 kW.
+**Ce qu'on observe.** Les 30 m nus perdent **25,7 kW**, les 200 m calorifugés 10,7 kW : par mètre, 856 W contre 53, soit 16 fois plus. Les purgeurs évacuent 5,1 et 45,4 kg/h de condensat. La surface nue est à 177 °C : il y a risque de brûlure. **À essayer.** Donnez 50 mm d'isolant à l'antenne : sa perte tombe à 1,6 kW.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
@@ -36,19 +36,19 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Temp. effective (°C) = 185.000 ; Pression effective (bar) = 10.000
    * - Ligne principale calorifugee
      - Ligne vapeur
-     - Déperdition (kW) = 10.671 ; Déperdition linéique (W/m) = 53.4 ; Condensat (kg/h) = 5.12
+     - Déperdition (kW) = 10.673 ; Déperdition linéique (W/m) = 53.4 ; Condensat (kg/h) = 5.12
    * - Antenne nue
      - Ligne vapeur
-     - Déperdition (kW) = 23.995 ; Déperdition linéique (W/m) = 799.8 ; Condensat (kg/h) = 42.41
+     - Déperdition (kW) = 25.678 ; Déperdition linéique (W/m) = 855.9 ; Condensat (kg/h) = 45.41
    * - Utilisateur vapeur
      - Sortie
-     - Température (°C) = 177.3 °C ; Pression (bar) = 9.412 bar ; Débit (kg/h) = 1752.467 kg/h
+     - Température (°C) = 177.3 °C ; Pression (bar) = 9.412 bar ; Débit (kg/h) = 1749.470 kg/h
    * - Purgeur ligne principale
      - Sortie
-     - Température (°C) = 177.6 °C ; Pression (bar) = 9.491 bar ; Débit (kg/h) = 5.119 kg/h
+     - Température (°C) = 177.6 °C ; Pression (bar) = 9.491 bar ; Débit (kg/h) = 5.123 kg/h
    * - Purgeur antenne
      - Sortie
-     - Température (°C) = 177.3 °C ; Pression (bar) = 9.412 bar ; Débit (kg/h) = 42.414 kg/h
+     - Température (°C) = 177.3 °C ; Pression (bar) = 9.412 bar ; Débit (kg/h) = 45.408 kg/h
 
 Validation
 ----------

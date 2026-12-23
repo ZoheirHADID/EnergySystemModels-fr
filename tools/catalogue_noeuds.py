@@ -282,6 +282,12 @@ def relever() -> list[dict]:
         # définit plusieurs nœuds, décrit la famille
         role = ROLE_COMPLEMENT.get(classe.__name__) or _premiere_phrase(
             classe.__dict__.get("__doc__") or ast.get_docstring(ast.parse(texte)))
+        # nœud construit depuis l'INTERFACE d'une classe : c'est elle qui le décrit,
+        # le fichier du nœud en regroupe plusieurs
+        modele = getattr(classe, "MODELE", None)
+        if modele is not None:
+            module = sys.modules[modele.__module__]
+            role = _premiere_phrase(classe.__dict__.get("__doc__") or module.__doc__) or role
 
         instance = None
         with contextlib.redirect_stdout(tampon), contextlib.redirect_stderr(tampon):
@@ -297,10 +303,11 @@ def relever() -> list[dict]:
         icone = calc_conf.resolve_node_icon(getattr(classe, "icon", ""))
         image = ""
         if icone and os.path.exists(icone):
-            image = f"{fichier.stem}{Path(icone).suffix.lower()}"
+            image = (Path(icone).name if modele is not None
+                     else f"{fichier.stem}{Path(icone).suffix.lower()}")
             shutil.copyfile(icone, ICONES / image)
 
-        modeles = _imports_modeles(fichier)
+        modeles = [modele.__module__] if modele is not None else _imports_modeles(fichier)
         pages = []
         for m in modeles:
             for p in _pages_du_modele(carte, m):

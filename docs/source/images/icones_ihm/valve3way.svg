@@ -1,20 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Appareil de robinetterie à trois voies" data-iso-part="8" data-iso-ref="2103">
-  <title>ISO 14617-8 — 2103 — Appareil de robinetterie à trois voies</title>
-  <desc>Appareil de robinetterie (vanne) à trois voies.</desc>
-  <metadata>{&quot;standard&quot;: &quot;ISO 14617-8&quot;, &quot;ref&quot;: &quot;2103&quot;, &quot;name&quot;: &quot;Appareil de robinetterie à trois voies&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-w&quot;, &quot;x&quot;: 8, &quot;y&quot;: 50, &quot;dir&quot;: &quot;w&quot;, &quot;role&quot;: &quot;inlet&quot;}, {&quot;id&quot;: &quot;port-e&quot;, &quot;x&quot;: 92, &quot;y&quot;: 50, &quot;dir&quot;: &quot;e&quot;, &quot;role&quot;: &quot;outlet&quot;}, {&quot;id&quot;: &quot;port-s&quot;, &quot;x&quot;: 50, &quot;y&quot;: 92, &quot;dir&quot;: &quot;s&quot;, &quot;role&quot;: &quot;outlet&quot;}]}</metadata>
-  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <polygon points="30,39 30,61 50,50"/>
-    <polygon points="70,39 70,61 50,50"/>
-    <polygon points="41,50 59,50 50,68"/>
-    <line x1="30" y1="50" x2="8" y2="50"/>
-    <line x1="70" y1="50" x2="92" y2="50"/>
-    <line x1="50" y1="68" x2="50" y2="92"/>
-  </g>
-  <g class="ports">
-    <circle class="port" cx="8" cy="50" r="2.0" fill="#000000" stroke="none" data-port="port-w" data-dir="w" data-role="inlet"/>
-    <circle class="port" cx="92" cy="50" r="2.0" fill="#000000" stroke="none" data-port="port-e" data-dir="e" data-role="outlet"/>
-    <circle class="port" cx="50" cy="92" r="2.0" fill="#000000" stroke="none" data-port="port-s" data-dir="s" data-role="outlet"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Vanne trois voies de régulation (motorisée)">
+  <title>Vanne trois voies de régulation (motorisée)</title>
+  <metadata>{&quot;standard&quot;: &quot;ISA 5.1-2022, ISO 14617&quot;, &quot;name&quot;: &quot;Vanne trois voies de régulation (motorisée)&quot;, &quot;pid_id&quot;: &quot;vanne-3v-reg&quot;, &quot;categorie&quot;: &quot;van&quot;, &quot;dexpi&quot;: &quot;ThreeWayValve&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 0, &quot;y&quot;: 32, &quot;dir&quot;: &quot;w&quot;}, {&quot;id&quot;: &quot;port-1&quot;, &quot;x&quot;: 64, &quot;y&quot;: 32, &quot;dir&quot;: &quot;e&quot;}, {&quot;id&quot;: &quot;port-2&quot;, &quot;x&quot;: 32, &quot;y&quot;: 64, &quot;dir&quot;: &quot;s&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><path d="M0 32H12M52 32H64" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M12 20L52 44V20L12 44Z" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M32 32L22 52H42Z" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M32 52V64" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M32 32V12" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><circle cx="32" cy="8" r="7" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><text x="32" y="10.67" font-size="8" fill="#000000" stroke="none" text-anchor="middle" font-family="Consolas, monospace">M</text></g>
 </svg>
-

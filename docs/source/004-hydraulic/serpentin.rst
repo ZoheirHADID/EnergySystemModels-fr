@@ -25,8 +25,10 @@ coefficient de frottement λ du tube droit par un ``λ_el`` de tube courbe, et
    \zeta = \lambda_{el} \frac{L_{dev}}{d_{hyd}}, \qquad
    L_{dev} = \delta \, R_0 , \qquad \Delta P = \zeta \frac{\rho V^2}{2}
 
-``λ_el`` vient soit de formules (si ``X = Re √(d/2R_0)`` est entre 50 et 5 000),
-soit d'une table ; ``lambda_source_used`` dit laquelle a servi.
+``λ_el`` est lu dans la **table** du diagramme pour ``400 ≤ Re ≤ 10⁵``. En dehors, il
+vient des formules du même diagramme (si ``X = Re √(d/2R_0)`` est entre 50 et 5 000)
+ou du bord de la table, sans jamais descendre sous le frottement du tube droit lisse.
+``lambda_source_used`` dit ce qui a servi : ``table``, ``formula`` ou ``straight``.
 
 Exemple : serpentin de ballon, 10 spires, 0,6 m³/h d'eau à 60 °C
 ----------------------------------------------------------------
@@ -93,7 +95,7 @@ Fiche du modèle
      - b0/a0, obligatoire si rectangular
    * - ``lambda_source``
      - ``'auto'``
-     - auto \| formula \| table
+     - auto \| formula \| table \| historique
 
 Lignes du ``df`` de sortie : ``fluid``, ``F_kgs``, ``d_hyd_mm``, ``R0_d_hyd``, ``delta_deg``, ``L_dev_m``, ``V_ms``, ``Re``, ``X``, ``lambda_el``, ``lambda_source``, ``ksi_total``, ``dP_Pa``, ``dP_mbar``.
 
@@ -117,9 +119,9 @@ Paramètres à personnaliser
      - nombre de spires (sinon ``delta`` en radians)
      - Fixe la longueur développée ``2π R_0 × spires``.
    * - ``lambda_source``
-     - ``"auto"`` (défaut), ``"formula"`` ou ``"table"``
-     - Voir la variante : **préférez** ``"table"`` tant que l'écart ci-dessous
-       n'est pas résolu.
+     - ``"auto"`` (défaut), ``"table"``, ``"formula"`` ou ``"historique"``
+     - Gardez ``"auto"``. ``"historique"`` prend la formule d'abord : il ne sert
+       qu'à retrouver un ancien calcul.
    * - ``section``, ``aspect_ratio``
      - ``"circular"``, ``"square"`` ou ``"rectangular"`` (avec b0/a0)
      - Autres corrélations du même diagramme.
@@ -128,41 +130,42 @@ Paramètres à personnaliser
      - Le diagramme ne vaut que pour des tubes lisses ; au-delà de 2·10⁻⁴
        de rugosité relative, ``out_of_domain`` passe à ``True``.
 
-Variante exécutée : rayon d'enroulement, formule ou table
----------------------------------------------------------
+Variante exécutée : rayon d'enroulement
+---------------------------------------
 
 Même tube, mêmes 10 spires ; on change le rayon et on compare au même tube
-déroulé en ligne droite (``StraightPipe``).
+déroulé en ligne droite (``StraightPipe``), et à l'ancien calcul (``"historique"``).
 
 .. code-block:: python
 
-    # variante : rayon d'enroulement, choix formule / table, comparé au tube déroulé
+    # variante : rayon d'enroulement, comparé à l'ancien calcul et au tube déroulé
     from ThermodynamicCycles.Hydraulic import StraightPipe
 
-    print("R0/d   L (m)   auto (source)       table    dP auto   dP table   dP droit (Pa)")
+    print("R0/d   L (m)   auto (source)       historique   dP auto   dP historique   dP droit (Pa)")
     for R0 in [0.06, 0.10, 0.15, 0.30, 0.60]:
         SERP.R_0, SERP.lambda_source = R0, "auto"
         SERP.calculate()
         lam_auto, src, dp_auto = SERP.lambda_el, SERP.lambda_source_used, SERP.delta_P
-        SERP.lambda_source = "table"
+        SERP.lambda_source = "historique"
         SERP.calculate()
         droit = StraightPipe.Object()
         droit.d_hyd, droit.L, droit.K, droit.alpha = 0.020, SERP.L_dev, 1.5e-6, 0.0
         Fluid_connect(droit.Inlet, source().Outlet)
         droit.calculate()
-        print(f"{R0 / 0.020:4.0f}  {SERP.L_dev:6.2f}   {lam_auto:.4f} ({src:7s})   {SERP.lambda_el:.4f}"
-              f"   {dp_auto:7.0f}   {SERP.delta_P:8.0f}   {droit.delta_P:9.0f}")
+        print(f"{R0 / 0.020:4.0f}  {SERP.L_dev:6.2f}   {lam_auto:.4f} ({src:7s})     {SERP.lambda_el:.4f}"
+              f"     {dp_auto:7.0f}   {SERP.delta_P:13.0f}   {droit.delta_P:13.0f}")
+    SERP.lambda_source = "auto"
 
 Sortie réelle :
 
 .. code-block:: text
 
-   R0/d   L (m)   auto (source)       table    dP auto   dP table   dP droit (Pa)
-      3    3.77   0.0494 (table  )   0.0494      1289       1289         660
-      5    6.28   0.0439 (table  )   0.0439      1910       1910        1100
-      8    9.42   0.0412 (table  )   0.0412      2688       2688        1650
-     15   18.85   0.0216 (formula)   0.0327      2822       4267        3299
-     30   37.70   0.0179 (formula)   0.0289      4665       7528        6598
+   R0/d   L (m)   auto (source)       historique   dP auto   dP historique   dP droit (Pa)
+      3    3.77   0.0494 (table  )     0.0494        1289            1289             660
+      5    6.28   0.0439 (table  )     0.0439        1910            1910            1100
+      8    9.42   0.0412 (table  )     0.0412        2688            2688            1650
+     15   18.85   0.0327 (table  )     0.0216        4267            2822            3299
+     30   37.70   0.0289 (table  )     0.0179        7528            4665            6598
 
 .. warning::
 
@@ -178,8 +181,11 @@ Sortie réelle :
    ``lambda_source = "table"`` et comparez toujours au tube droit. L'écart est
    consigné dans ``BUGS_LIB.md``.
 
-Lecture (avec la table) : un serpentin serré (R0/d = 3) perd deux fois plus
-que le même tube droit ; l'écart retombe à 14 % pour R0/d = 30.
+* **Un serpentin serré (R0/d = 3) perd deux fois plus** que le même tube droit ;
+  l'écart retombe à 14 % pour R0/d = 30.
+* **L'ancien calcul est à refaire quand il prenait la formule**, ici au-delà de
+  R0/d = 8 : elle rend un serpentin moins résistant que le tube droit (2 822 Pa contre 3 299,
+  4 665 contre 6 598). C'est impossible : la courbure ajoute du frottement.
 
 Cas limites refusés
 -------------------
@@ -201,7 +207,7 @@ Sortie réelle :
 .. code-block:: text
 
    rectangulaire sans rapport  refusé : Serpentin rectangulaire : le rapport b0/a0 est obligatoire (parametre aspect_ratio) -
-   source 'moody'              refusé : lambda_source inconnue 'moody' ; attendu auto | formula | table
+   source 'moody'              refusé : lambda_source inconnue 'moody' ; attendu auto | formula | table | historique
 
 Pièges
 ------
@@ -231,18 +237,18 @@ Sortie réelle :
 * **Sous R0/d = 3, rien n'est refusé** : le résultat est signalé hors domaine
   et ``domain_note`` renvoie au diagramme des coudes (:doc:`coudes_tes_singularites`).
 * **Lisez lambda_source_used**, pas ``lambda_source`` : en mode ``"auto"``,
-  c'est lui qui dit si la formule ou la table a servi.
+  c'est lui qui dit si la table, la formule ou le tube droit a servi.
 
 .. _validation_serpentin_idelchik:
 
 Validation chiffrée : Diagramme 6.2 d'Idel'chik
 -----------------------------------------------
 
-**Résultat.** Avec ``lambda_source="table"``, le modèle rend exactement la table
-publiée. Avec le défaut ``"auto"``, il prend la formule dès que X est dans son
-domaine, et s'en écarte jusqu'à −48 %.
+**Résultat.** Avec le défaut ``"auto"``, le modèle rend exactement la table
+publiée pour ``400 ≤ Re ≤ 10⁵``.
 
-**Consigne.** Écrire ``lambda_source="table"``.
+**Consigne.** Gardez le défaut. Un calcul fait avec les formules (``"formula"`` ou
+``"historique"``) peut sous-estimer λ_el de 46 % : refaites-le.
 
 **Source** (relue le 08/12/2026) : I. E. Idel'chik, *Handbook of Hydraulic
 Resistance*, 4ᵉ éd., Begell House, 2008, **Diagramme 6.2** — serpentins lisses,
@@ -274,49 +280,53 @@ R0/D0 ≥ 3 : trois formules en fonction de X = Re·√(D0/2R0) (p. 426) et tabl
    # section circulaire. Bandes R0/D0 prises en leur milieu.
    TABLE = [(3.1, 1000, 0.19), (3.1, 10000, 0.055), (6.5, 4000, 0.060),
             (12.5, 2000, 0.08), (40.0, 30000, 0.027)]
-   print("R0/D0 / Re : lambda_el publié / modèle (table) / modèle (formule)")
+   print("R0/D0 / Re : lambda_el publié / modèle (auto) / ancien calcul (historique)")
    for r, Re, publie in TABLE:
-       t = serpentin(Re, r, "table")
-       f = serpentin(Re, r, "auto")
+       t = serpentin(Re, r, "auto")
+       f = serpentin(Re, r, "historique")
        print(f"  {r:4.1f} / {t.Re:6.0f} : {publie:.3f} / {t.lambda_el:.3f} / "
-             f"{f.lambda_el:.3f} ({f.lambda_source_used})")
+             f"{f.lambda_el:.4f} ({f.lambda_source_used})")
 
 Sortie réelle :
 
 .. code-block:: text
 
-   R0/D0 / Re : lambda_el publié / modèle (table) / modèle (formule)
-      3.1 /   1000 : 0.190 / 0.190 / 0.163 (formula)
-      3.1 /  10001 : 0.055 / 0.055 / 0.048 (formula)
-      6.5 /   4000 : 0.060 / 0.060 / 0.061 (formula)
-     12.5 /   2000 : 0.080 / 0.080 / 0.081 (formula)
-     40.0 /  30002 : 0.027 / 0.027 / 0.014 (formula)
+   R0/D0 / Re : lambda_el publié / modèle (auto) / ancien calcul (historique)
+      3.1 /   1000 : 0.190 / 0.190 / 0.1631 (formula)
+      3.1 /  10001 : 0.055 / 0.055 / 0.0480 (formula)
+      6.5 /   4000 : 0.060 / 0.060 / 0.0610 (formula)
+     12.5 /   2000 : 0.080 / 0.080 / 0.0814 (formula)
+     40.0 /  30002 : 0.027 / 0.027 / 0.0145 (formula)
 
 .. list-table:: Synthèse
    :header-rows: 1
-   :widths: 34 22 22 22
+   :widths: 24 16 20 22 18
 
    * - Cas (R0/D0, Re)
-     - Table
-     - ``"auto"`` (formule)
-     - Écart
+     - Publié
+     - ``"auto"`` (table)
+     - ``"historique"`` (formule)
+     - Écart de l'ancien
    * - 3,1 ; 10³
+     - 0,190
      - 0,190
      - 0,163
      - −14 %
    * - 6,5 ; 4·10³
      - 0,060
+     - 0,060
      - 0,061
      - +2 %
    * - 40 ; 3·10⁴
      - 0,027
-     - 0,014
-     - −48 %
+     - 0,027
+     - 0,0145
+     - −46 %
 
-**Pourquoi.** Les formules et la table sont deux publications de la même page,
-et elles ne concordent pas ; le modèle les reproduit l'une et l'autre fidèlement.
-Au dernier point, la formule donne moins qu'un tube droit lisse (Blasius,
-0,3164·Re^−0,25 = 0,024) : un serpentin ne peut pas frotter moins qu'un tube droit.
+**Pourquoi la table.** Les formules et la table viennent du même diagramme et ne
+concordent pas. Au dernier point, la formule donne moins qu'un tube droit lisse
+(Blasius, 0,3164·Re^−0,25 = 0,024) : un serpentin ne peut pas frotter moins qu'un
+tube droit.
 
 **Limite.** La table s'arrête à Re = 10⁵ ; les bandes de R0/D0 sont prises en leur
 milieu (3,0-3,2 → 3,1).
@@ -334,8 +344,8 @@ Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
 
       * - Cas
         - Publié
-        - ``table``
         - ``auto``
+        - ``historique``
       * - R0/D0 3,1, Re 10³
         - 0,190
         - 0,190
@@ -343,7 +353,7 @@ Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
       * - R0/D0 40, Re 3·10⁴
         - 0,027
         - 0,027
-        - 0,014
+        - 0,0145
 
-   **Conclusion.** Validé avec ``lambda_source="table"``. Le défaut ``auto`` s'écarte
-   jusqu'à −48 % (détail : :ref:`validation_serpentin_idelchik`).
+   **Conclusion.** Validé avec le défaut ``auto``. L'ancien calcul ``historique``
+   s'écarte jusqu'à −46 % (détail : :ref:`validation_serpentin_idelchik`).

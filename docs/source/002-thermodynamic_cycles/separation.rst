@@ -440,8 +440,9 @@ Limites à garder en tête
 - **Pas d'énergie.** Aucun de ces modèles ne donne de charge thermique : la
   vapeur du cristalliseur ou le solvant à régénérer se chiffrent ensuite avec
   :doc:`dessalement_evaporation` ou :doc:`echangeurs`.
-- **Bilan matière à refaire soi-même.** La docstring de ``ResultatCascade`` annonce un
-  ``residu_bilan_matiere`` mesuré ; l'attribut n'existe pas. Bouclez le bilan à la main :
+- **Contrôlez le bilan matière avec residu_bilan_matiere.** ``ResultatCascade`` y donne le plus
+  grand écart, espèce par espèce, entre ce qui entre et ce qui sort, dans l'unité de vos débits.
+  Il doit être nul à l'arrondi près :
 
   .. code-block:: python
 
@@ -451,7 +452,7 @@ Limites à garder en tête
      huile = {"nC4": 0.05, "nC5": 0.78, "huile": 164.17}
      K = {"C1": 6.65, "C2": 1.64, "C3": 0.584, "nC4": 0.195, "nC5": 0.0713, "huile": 0.0001}
      res = KremserCascade(n_stages=6, vapeur_entrante=gaz, liquide_entrant=huile, k_values=K).calculate()
-     print(type(res).__name__, hasattr(res, "residu_bilan_matiere"))
+     print(f"résidu nul à 1e-9 près : {abs(res.residu_bilan_matiere) < 1e-9}")
      entree = sum(gaz.values()) + sum(huile.values())
      print(f"bilan : entrée {entree:.4f}, sortie {res.V1 + res.LN:.4f}")
 
@@ -459,10 +460,8 @@ Limites à garder en tête
 
   .. code-block:: text
 
-     ResultatCascade False
-     bilan : entrée 965.0000, sortie 965.0000
-
-  Signalé à la bibliothèque.
+   résidu nul à 1e-9 près : True
+   bilan : entrée 965.0000, sortie 965.0000
 
 .. _validation_separation_seader:
 
@@ -521,21 +520,21 @@ Sortie réelle :
 
 .. code-block:: text
 
-    cristaux_lb            publié       550   modèle     549.1   écart  -0.17 %
-    x_H2O                  publié     0.923   modèle    0.9224   écart  -0.06 %
-    P_psia                 publié      4.38   modèle     4.372   écart  -0.18 %
-    E                      publié       2.4   modèle       2.4   écart  +0.00 %
-    un_etage               publié     0.706   modèle    0.7059   écart  -0.02 %
-    croise_2_etages        publié     0.793   modèle    0.7934   écart  +0.05 %
-    contre_2_etages        publié     0.891   modèle    0.8908   écart  -0.02 %
-    étages à contre-courant pour 99 % : publié 5, modèle 5
-    C3_y1                  publié     155.4   modèle     155.3   écart  -0.03 %
-    nC4_fA                 publié     0.119   modèle      0.12   écart  +0.82 %
-    nC4_y1                 publié      3.02   modèle     3.041   écart  +0.70 %
-    nC4_l6                 publié     22.03   modèle     22.01   écart  -0.10 %
-    huile_y1               publié     0.075   modèle    0.0796   écart  +6.13 %
-    V1                     publié   637.275   modèle     637.2   écart  -0.00 %
-    L6                     publié   327.725   modèle     327.8   écart  +0.01 %
+   cristaux_lb            publié       550   modèle     549.1   écart  -0.17 %
+   x_H2O                  publié     0.923   modèle    0.9224   écart  -0.06 %
+   P_psia                 publié      4.38   modèle     4.372   écart  -0.18 %
+   E                      publié       2.4   modèle       2.4   écart  +0.00 %
+   un_etage               publié     0.706   modèle    0.7059   écart  -0.02 %
+   croise_2_etages        publié     0.793   modèle    0.7934   écart  +0.05 %
+   contre_2_etages        publié     0.891   modèle    0.8908   écart  -0.02 %
+   étages à contre-courant pour 99 % : publié 5, modèle 5
+   C3_y1                  publié     155.4   modèle     155.3   écart  -0.03 %
+   nC4_fA                 publié     0.119   modèle      0.12   écart  +0.82 %
+   nC4_y1                 publié      3.02   modèle     3.041   écart  +0.70 %
+   nC4_l6                 publié     22.03   modèle     22.01   écart  -0.10 %
+   huile_y1               publié     0.075   modèle    0.0796   écart  +6.13 %
+   V1                     publié   637.275   modèle     637.2   écart  -0.00 %
+   L6                     publié   327.725   modèle     327.8   écart  +0.01 %
 
 **Pourquoi l'écart sur le n-butane.** Le livre arrondit A à 1,06 avant de
 calculer fA : (A − 1)/(A⁷ − 1) donne 0,1191 avec 1,06 et 0,1199 avec la valeur

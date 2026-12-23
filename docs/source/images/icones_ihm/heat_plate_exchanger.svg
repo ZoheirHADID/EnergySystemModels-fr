@@ -1,15 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Récupérateur à plaques">
-  <title>Récupérateur à plaques</title>
-  <desc>Échangeur air-air à plaques à flux croisés : air neuf (gauche haut vers droite haut) et air extrait (gauche bas vers droite bas) séparés par les plaques. Remplace le 23/11/2026 un tracé vectorisé depuis un PNG d'environ 12 × 25 % de la boîte, illisible à l'export (item 2j).</desc>
-  <metadata>{"standard": "pictogramme ESM", "name": "Récupérateur à plaques", "ports": ["air neuf (gauche)", "air extrait (gauche)", "air neuf préchauffé (droite)", "air extrait refroidi (droite)"]}</metadata>
-  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="4" y="4" width="56" height="56" rx="3"/>
-    <path d="M4 4 L60 60 M60 4 L4 60"/>
-    <path d="M18 4 L60 46 M4 18 L46 60 M46 4 L4 46 M60 18 L18 60" stroke="#888888" stroke-width="1"/>
-    <path d="M10 16 H24 M20 12 L24 16 L20 20" stroke="#2f7fd7" stroke-width="2.5"/>
-    <path d="M40 16 H54 M50 12 L54 16 L50 20" stroke="#d73f2f" stroke-width="2.5"/>
-    <path d="M10 48 H24 M20 44 L24 48 L20 52" stroke="#d73f2f" stroke-width="2.5"/>
-    <path d="M40 48 H54 M50 44 L54 48 L50 52" stroke="#2f7fd7" stroke-width="2.5"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Récupérateur à plaques air/air (flux croisés)">
+  <title>Récupérateur à plaques air/air (flux croisés)</title>
+  <metadata>{&quot;standard&quot;: &quot;EN 12792&quot;, &quot;name&quot;: &quot;Récupérateur à plaques air/air (flux croisés)&quot;, &quot;pid_id&quot;: &quot;plaques-air&quot;, &quot;categorie&quot;: &quot;ech&quot;, &quot;dexpi&quot;: &quot;HeatExchanger&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 0, &quot;y&quot;: 32, &quot;dir&quot;: &quot;w&quot;}, {&quot;id&quot;: &quot;port-1&quot;, &quot;x&quot;: 64, &quot;y&quot;: 32, &quot;dir&quot;: &quot;e&quot;}, {&quot;id&quot;: &quot;port-2&quot;, &quot;x&quot;: 32, &quot;y&quot;: 0, &quot;dir&quot;: &quot;n&quot;}, {&quot;id&quot;: &quot;port-3&quot;, &quot;x&quot;: 32, &quot;y&quot;: 64, &quot;dir&quot;: &quot;s&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><rect x="12" y="12" width="40" height="40" rx="0" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M12 12L52 52M52 12L12 52" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M0 32H12M52 32H64M32 0V12M32 52V64" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></g>
 </svg>

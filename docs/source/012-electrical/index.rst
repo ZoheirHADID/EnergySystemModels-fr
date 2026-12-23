@@ -385,6 +385,7 @@ Sortie réelle :
    S_n_kVA                          1000.0
    S_charge_kVA                      780.0
    taux_charge_%                      78.0
+   surcharge                         False
    pertes_actives_vide_kW              1.1
    pertes_actives_charge_kW          6.388
    pertes_reactives_vide_kVar         11.0

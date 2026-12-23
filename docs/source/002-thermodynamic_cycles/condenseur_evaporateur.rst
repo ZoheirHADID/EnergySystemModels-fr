@@ -601,14 +601,12 @@ Sortie réelle :
 
    Pevap : 2.0 bar ; Tsv : -10.08 °C
    profil : 20 puissances, 20 températures
-   profil : 20 puissances, 40 températures
+   profil : 20 puissances, 20 températures
 
 * **LP_bar l'emporte sur Ti_degC** : ici l'évaporation se fait à
   −10,08 °C, pas à 0 °C. Ne saisissez qu'un des deux.
-* **Le profil Tfluid_i s'allonge à chaque appel** de ``calculate()`` :
-  après deux appels il a 40 points pour 20 puissances, et
-  ``plt.plot(EVAP.Qevap_i, EVAP.Tfluid_i)`` échoue. Dans une boucle, créez un
-  nouvel ``Evaporator.Object()`` à chaque calcul.
+* **Le profil est refait à chaque appel** de ``calculate()`` : le même objet se
+  recalcule dans une boucle, ``Qevap_i`` et ``Tfluid_i`` gardent 20 points.
 * **Ti_degC remplace la pression reçue** de l'amont mais garde son
   enthalpie : c'est voulu (détente isenthalpe), mais l'entrée doit être un
   liquide ou un diphasique, pas une vapeur déjà surchauffée.
@@ -674,8 +672,8 @@ Sortie réelle :
 
 .. code-block:: text
 
-    Condenseur  : 14.419 kW (publié 0,08 x (264,7 - 85,75) = 14.316)
-    Évaporateur : 13.011 kW (publié 0,08 x (247,23 - 85,75) = 12.918)
+   Condenseur  : 14.419 kW (publié 0,08 x (264,7 - 85,75) = 14.316)
+   Évaporateur : 13.011 kW (publié 0,08 x (247,23 - 85,75) = 12.918)
 
 **Pourquoi +0,7 %.** Les tables du livre (Table T-6) et CoolProp ne donnent pas
 la même différence d'enthalpie : 162,6 kJ/kg à l'évaporateur avec CoolProp
@@ -1013,14 +1011,14 @@ Sortie réelle :
 
 .. code-block:: text
 
-    exemple ci-dessus                :  3670 W    640 g   surface  -6.1 °C
-    frigoporteur : 0,2 kg/s          :  2814 W    389 g   surface  -3.7 °C
-    frigoporteur : 2 kg/s            :  4924 W   1016 g   surface -10.2 °C
-    frigoporteur à -15 °C dès 15 min :  2392 W    463 g   surface  -2.9 °C
-    site à 1 500 m (84 556 Pa)       :  3710 W    725 g   surface  -5.8 °C
-    pas de 10 s                      :  3670 W    640 g   surface  -6.1 °C
-    frigoporteur à -5 °C refusé : surface a 0.72 degC, au-dessus de 0 degC. Le modele ne decrit ni la cond
-    eau à -25 °C refusé : proprietes de 'water' introuvables a -25.00 degC et 2e+05 Pa (For now, w
+   exemple ci-dessus                :  3670 W    640 g   surface  -6.1 °C
+   frigoporteur : 0,2 kg/s          :  2814 W    389 g   surface  -3.7 °C
+   frigoporteur : 2 kg/s            :  4924 W   1016 g   surface -10.2 °C
+   frigoporteur à -15 °C dès 15 min :  2392 W    463 g   surface  -2.9 °C
+   site à 1 500 m (84 556 Pa)       :  3710 W    725 g   surface  -5.8 °C
+   pas de 10 s                      :  3670 W    640 g   surface  -6.1 °C
+   frigoporteur à -5 °C refusé : surface a 0.72 degC, au-dessus de 0 degC. Le modele ne decrit ni la cond
+   eau à -25 °C refusé : proprietes de 'water' introuvables a -25.00 degC et 2e+05 Pa (For now, w
 
 * **Le débit de frigoporteur compte** : de 0,2 à 2 kg/s, la puissance passe de 2,8 à 4,9 kW et le givre fait plus que doubler.
 * **L'altitude augmente le givre** : 13 % de plus à 1 500 m, à même humidité relative et même débit d'air.
@@ -1066,8 +1064,8 @@ Sortie réelle :
 
 .. code-block:: text
 
-       0 s   h_a  58.3 (lu 59.5)   surface  -4.95 °C (lu -4.85)   S 0.789 (lu 0.775)
-    3600 s   h_a  37.9 (lu 38.5)   surface  -6.98 °C (lu -5.87)   S 1.130 (lu 0.945)
+      0 s   h_a  58.3 (lu 59.5)   surface  -4.95 °C (lu -4.85)   S 0.789 (lu 0.775)
+   3600 s   h_a  37.9 (lu 38.5)   surface  -6.98 °C (lu -5.87)   S 1.130 (lu 0.945)
 
 .. admonition:: Validation partielle : Hadid 2012, figure 2.41 p. 114
    :class: validation

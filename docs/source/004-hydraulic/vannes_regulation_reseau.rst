@@ -160,7 +160,9 @@ Cas limites refusés
            ("type inconnu", lambda: ControlledValveElement("TRV", ATM + 3e5, kv_max=30)),
            ("vanne sans Kv", lambda: ControlledValveElement("PRV", ATM + 3e5, kv_max=0)),
            ("coefficient en %", lambda: EmitterElement.orifice(20e-6, Cd=60)),
-           ("débits en double", lambda: HeadLossCurveElement([0, 20, 20], [0, 5, 20]))):
+           ("débits en double", lambda: HeadLossCurveElement([0, 20, 20], [0, 5, 20])),
+           ("perte négative", lambda: HeadLossCurveElement([0, 20, 40], [0, -5, -20])),
+           ("perte décroissante", lambda: HeadLossCurveElement([0, 20, 40], [20, 5, 0]))):
        try:
            calcul()
            print(nom, ": accepté")
@@ -182,8 +184,10 @@ Sortie réelle :
    vanne sans Kv : kv_max doit etre > 0, recu 0
    coefficient en % : orifice : aire > 0 et Cd dans ]0 ; 1] requis, recu 2e-05, 60.0
    débits en double : courbe de perte : debits strictement croissants, recu [0.0, 20.0, 20.0]
+   perte négative : courbe de perte : pertes >= 0 requises, recu [0.0, -5.0, -20.0]
+   perte décroissante : courbe de perte : une perte de charge ne diminue pas quand le debit augmente, recu [20.0, 5.0, 0.0]
    3 bar sans l'atmosphère       16.9 m³/h   rampe 1.99 bar   règle
-   brise-charge de 9 bar          0.0 m³/h   rampe 0.00 bar   
+   brise-charge de 9 bar          0.0 m³/h   rampe 0.00 bar
        pression ABSOLUE negative (-0.987 bar) en conduite / brise-charge 9 bar : resultat non physique (le liquide se vaporise bien avant)
    consigne saisie en bar : convergé False
 
@@ -195,8 +199,8 @@ Pièges
   ``False``. Lisez aussi ``r.warnings``.
 * **Un émetteur se raccorde à l'air libre** : le second nœud de sa branche doit être à la pression atmosphérique.
 * **Un brise-charge n'est pas un réducteur** : il retire toujours la même pression, quelle que soit l'alimentation.
-* **Une courbe de perte décroissante ou négative est acceptée.** Vérifiez l'ordre des valeurs saisies. Le défaut est
-  signalé à la bibliothèque.
+* **Une courbe de perte se saisit débits puis pertes**, dans le même ordre : une perte qui baisse quand le débit monte est
+  refusée.
 * **Régime permanent seulement** : ni temps de réponse, ni battement de la vanne, ni coup de bélier.
 
 Contrôle : EPANET 2.2

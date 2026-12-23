@@ -660,15 +660,18 @@ Pièges
        print("BAR-TH-171,", S, "m² ->", mwh(calcul_CEE("BAR-TH-171", type_logement="maison", etas=145,
                                                        surface_chauffee=S, zone="H2", **ref)))
    # 2. un oui/non se saisit True ou False, jamais en texte
-   for choix in (False, "non"):
-       print("BAR-TH-122, avec_bar_th_150 =", repr(choix), "->", mwh(calcul_CEE(
-           "BAR-TH-122", nombre_appartements=40, puissance_chaudieres_equipees=200, puissance_chaufferie=300,
-           avec_bar_th_150=choix, puissance_pac=100, zone="H1", **ref)))
+   ref122 = dict(nombre_appartements=40, puissance_chaudieres_equipees=200, puissance_chaufferie=300,
+                 puissance_pac=100, zone="H1")
+   for choix in (False, True):
+       print("BAR-TH-122, avec_bar_th_150 =", choix, "->", mwh(calcul_CEE(
+           "BAR-TH-122", avec_bar_th_150=choix, **ref122, **ref)))
    # 3. cas refusés
-   for fiche, p in (("BAR-TH-102", dict(besoin_annuel=10000, taux_couverture=0.5)),
+   for fiche, p in (("BAR-TH-122", dict(avec_bar_th_150="non", **ref122)),
+                    ("BAR-TH-102", dict(besoin_annuel=10000, taux_couverture=0.5)),
                     ("BAR-TH-171", dict(type_logement="maison", etas=1.45, surface_chauffee=110, zone="H2")),
                     ("BAR-TH-173", dict(nombre_emetteurs=10, type_logement="maison", zone="H1")),
-                    ("BAR-TH-141", dict(puissance_frigorifique=3.5, seer=7))):
+                    ("BAR-TH-141", dict(puissance_frigorifique=3.5, seer=7)),
+                    ("BAR-TH-141", dict(puissance_btu=9000, puissance_frigorifique=2.05, seer=7))):
        try:
            calcul_CEE(fiche, **p, **ref)
        except ValueError as e:
@@ -681,22 +684,26 @@ Sortie réelle :
    BAR-TH-171, 89 m² -> 76.4 MWh cumac
    BAR-TH-171, 90 m² -> 109.2 MWh cumac
    BAR-TH-122, avec_bar_th_150 = False -> 652.0 MWh cumac
-   BAR-TH-122, avec_bar_th_150 = 'non' -> 434.7 MWh cumac
+   BAR-TH-122, avec_bar_th_150 = True -> 434.7 MWh cumac
+   refusé : BAR-TH-122 : avec_bar_th_150 = 'non' doit valoir True ou False.
    refusé : BAR-TH-102 : taux_couverture = 0.5 est attendu en % (50 pour 50 %), pas en fraction.
    refusé : BAR-TH-171 : etas = 1.45 semble exprimé en fraction ; la fiche l'exprime en % (ex. 126 pour 126 %).
    refusé : BAR-TH-173 : nombre_emetteurs = 10 ; la fiche exige 2 <= N < 10.
    refusé : BAR-TH-141 : puissance_frigorifique = 3.5 inconnu. Valeurs admises : 2.05, 2.64.
+   refusé : BAR-TH-141 : puissance_frigorifique = 2.05 kW incohérente avec puissance_btu = 9000 BTU/h (2.64 kW).
 
 1. **Surface.** À 89 m², le volume perd 30 % par rapport à 90 m². Saisissez la surface
    habitable réellement chauffée par la pompe à chaleur, pas une valeur arrondie.
-2. **Texte lu comme « oui ».** ``avec_bar_th_150="non"`` est traité comme ``True`` : le
-   volume perd un tiers, sans message.
+2. **Oui / non.** ``avec_bar_th_150`` attend ``True`` ou ``False`` ; un texte comme
+   ``"non"`` est refusé.
 3. **Pourcentages.** ``taux_couverture`` et ``etas`` se saisissent en % : une fraction est
    refusée.
-4. **BAR-TH-174 et 175 : avertissement de version.** Depuis le 1er septembre 2026, la
-   bibliothèque prévient que « le montant peut être faux ». Les montants du Journal officiel
-   du 23 août 2026 sont les mêmes. Les conditions ont changé : le logement doit être de
-   classe E, F ou G avant travaux, ce que le calcul ne vérifie pas.
+4. **BAR-TH-141 : une seule puissance suffit.** Donnez ``puissance_btu`` (9 000 ou 7 000)
+   ou ``puissance_frigorifique`` (2,64 ou 2,05 kW). Si vous donnez les deux, elles doivent
+   désigner le même climatiseur.
+5. **BAR-TH-174 et 175 : vérifiez la classe avant travaux.** Pour un engagement à partir du
+   1er septembre 2026 (version A86-4), le logement doit être de classe **E, F ou G avant
+   travaux**. Le calcul ne le vérifie pas : les montants, eux, n'ont pas changé.
 
 Contrôle sur les fiches officielles
 -----------------------------------

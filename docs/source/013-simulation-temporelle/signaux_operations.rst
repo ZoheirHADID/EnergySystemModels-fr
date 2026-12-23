@@ -289,11 +289,12 @@ Sortie réelle :
    Rendement PCS : 85.2 %
 
 Dans la scène « Chaine de valeur energetique » (:doc:`../interface/scenes`), la
-tuyauterie perd 70 kW et l'usage reçoit 830 kW : deux lignes rapport de plus,
+tuyauterie perd 72 kW et l'usage reçoit 829 kW : deux lignes rapport de plus,
 ``Heater_Cooler.heat_duty_kW / Chaudière GN.useful_heat_LHV|Rendement réseau|%|1|100``
 et ``Heater_Cooler.heat_duty_kW / Chaudière GN.Q_ng_HHV|Rendement global|%|1|100``,
-complètent le badge (830 / 900 = 92,2 %, 830 / 1 057 = 78,5 % sur les valeurs
-arrondies ; le livre, sur les valeurs exactes, donne 92,3 % et 78,6 %).
+complètent le badge (829 / 900 = 92,1 % et 829 / 1 057 = 78,4 %). Le livre, qui
+calcule la perte avec les propriétés de l'air ambiant et non de l'air tiédi au
+contact du tuyau, donne 92,3 % et 78,6 %.
 
 **Pièges.**
 

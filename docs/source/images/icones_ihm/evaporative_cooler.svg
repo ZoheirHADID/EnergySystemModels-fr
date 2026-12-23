@@ -1,24 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Refroidisseur évaporatif">
-  <title>Refroidisseur évaporatif</title>
-  <desc>Média humidifié (cadre hachuré) alimenté en eau par le haut, traversé par l'air.</desc>
-  <metadata>{"standard": "pictogramme ESM", "ref": "", "name": "Refroidisseur évaporatif", "ports": [{"id": "port-w", "x": 8, "y": 50, "dir": "w", "role": "inlet"}, {"id": "port-e", "x": 92, "y": 50, "dir": "e", "role": "outlet"}]}</metadata>
-  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="34" y="22" width="32" height="60"/>
-    <line x1="34" y1="34" x2="46" y2="22"/>
-    <line x1="34" y1="50" x2="62" y2="22"/>
-    <line x1="34" y1="66" x2="66" y2="34"/>
-    <line x1="34" y1="82" x2="66" y2="50"/>
-    <line x1="50" y1="82" x2="66" y2="66"/>
-    <line x1="40" y1="12" x2="60" y2="12"/>
-    <line x1="44" y1="12" x2="44" y2="18"/>
-    <line x1="50" y1="12" x2="50" y2="18"/>
-    <line x1="56" y1="12" x2="56" y2="18"/>
-    <line x1="8" y1="50" x2="34" y2="50"/>
-    <line x1="66" y1="50" x2="92" y2="50"/>
-  </g>
-  <g class="ports">
-    <circle class="port" cx="8" cy="50" r="2.0" fill="#000000" stroke="none" data-port="port-w" data-dir="w" data-role="inlet"/>
-    <circle class="port" cx="92" cy="50" r="2.0" fill="#000000" stroke="none" data-port="port-e" data-dir="e" data-role="outlet"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Condenseur évaporatif">
+  <title>Condenseur évaporatif</title>
+  <metadata>{&quot;standard&quot;: &quot;EN 1861, Pratique courante&quot;, &quot;name&quot;: &quot;Condenseur évaporatif&quot;, &quot;pid_id&quot;: &quot;cond-evaporatif&quot;, &quot;categorie&quot;: &quot;ech&quot;, &quot;dexpi&quot;: &quot;HeatExchanger&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 0, &quot;y&quot;: 36, &quot;dir&quot;: &quot;w&quot;}, {&quot;id&quot;: &quot;port-1&quot;, &quot;x&quot;: 64, &quot;y&quot;: 36, &quot;dir&quot;: &quot;e&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><rect x="10" y="8" width="44" height="50" rx="0" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M18 16l3 5M30 16l3 5M42 16l3 5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M14 36L17.0 31L23.0 41L29.0 31L35.0 41L41.0 31L47.0 41L50 36" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M0 36H14M50 36H64" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></g>
 </svg>

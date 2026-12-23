@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Séparateur d’huile">
+  <title>Séparateur d’huile</title>
+  <metadata>{&quot;standard&quot;: &quot;EN 1861&quot;, &quot;name&quot;: &quot;Séparateur d’huile&quot;, &quot;pid_id&quot;: &quot;sep-huile&quot;, &quot;categorie&quot;: &quot;cvc&quot;, &quot;dexpi&quot;: &quot;Separator&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 0, &quot;y&quot;: 18, &quot;dir&quot;: &quot;w&quot;}, {&quot;id&quot;: &quot;port-1&quot;, &quot;x&quot;: 64, &quot;y&quot;: 18, &quot;dir&quot;: &quot;e&quot;}, {&quot;id&quot;: &quot;port-2&quot;, &quot;x&quot;: 32, &quot;y&quot;: 64, &quot;dir&quot;: &quot;s&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><rect x="20" y="6" width="24" height="52" rx="12" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><text x="32" y="33.33" font-size="10" fill="#000000" stroke="none" text-anchor="middle" font-family="Consolas, monospace">H</text><path d="M0 18H20M44 18H64M32 58V64" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></g>
+</svg>

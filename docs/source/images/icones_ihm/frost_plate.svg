@@ -1,17 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Givrage d'une plaque froide">
-  <title>Givrage d'une plaque froide</title>
-  <desc>Plaque froide sous un écoulement d'air humide, couche de givre et cristal : épaisseur, masse volumique et masse de givre au cours du temps.</desc>
-  <metadata>{"standard": "pictogramme ESM", "name": "Givrage d'une plaque froide", "ports": []}</metadata>
-  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="14" y="70" width="72" height="10"/>
-    <path d="M14 70 C24 62, 34 64, 44 60 C54 56, 66 62, 86 58 L86 70"/>
-    <line x1="14" y1="26" x2="40" y2="26"/>
-    <line x1="14" y1="38" x2="40" y2="38"/>
-    <path d="M34 20 L40 26 L34 32"/>
-    <path d="M34 32 L40 38 L34 44"/>
-    <line x1="66" y1="16" x2="66" y2="44"/>
-    <line x1="54" y1="23" x2="78" y2="37"/>
-    <line x1="54" y1="37" x2="78" y2="23"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Évaporateur à air (batterie + ventilateur)">
+  <title>Évaporateur à air (batterie + ventilateur)</title>
+  <metadata>{&quot;standard&quot;: &quot;EN 1861, EN 12792&quot;, &quot;name&quot;: &quot;Évaporateur à air (batterie + ventilateur)&quot;, &quot;pid_id&quot;: &quot;evap-air&quot;, &quot;categorie&quot;: &quot;cvc&quot;, &quot;dexpi&quot;: &quot;HeatExchanger&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 0, &quot;y&quot;: 22, &quot;dir&quot;: &quot;w&quot;}, {&quot;id&quot;: &quot;port-1&quot;, &quot;x&quot;: 64, &quot;y&quot;: 22, &quot;dir&quot;: &quot;e&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><rect x="8" y="8" width="48" height="48" rx="0" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M12 22L15.3 17L22.0 27L28.7 17L35.3 27L42.0 17L48.7 27L52 22" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><circle cx="32" cy="44" r="7" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M27 44H37" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M0 22H8M56 22H64" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></g>
 </svg>

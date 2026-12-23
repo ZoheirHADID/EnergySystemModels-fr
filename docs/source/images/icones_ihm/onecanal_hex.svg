@@ -1,33 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Échangeur mono-canal">
-  <title>Échangeur mono-canal</title>
-  <desc>Un seul courant dans un canal dont la paroi (hachurée) est à température imposée Tp.</desc>
-  <metadata>{"standard": "pictogramme ESM", "ref": "", "name": "Échangeur mono-canal", "ports": [{"id": "port-w", "x": 8, "y": 50, "dir": "w", "role": "inlet"}, {"id": "port-e", "x": 92, "y": 50, "dir": "e", "role": "outlet"}]}</metadata>
-  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <line x1="14" y1="38" x2="86" y2="38"/>
-    <line x1="14" y1="62" x2="86" y2="62"/>
-    <line x1="18" y1="38" x2="24" y2="31"/>
-    <line x1="27" y1="38" x2="33" y2="31"/>
-    <line x1="36" y1="38" x2="42" y2="31"/>
-    <line x1="45" y1="38" x2="51" y2="31"/>
-    <line x1="54" y1="38" x2="60" y2="31"/>
-    <line x1="63" y1="38" x2="69" y2="31"/>
-    <line x1="72" y1="38" x2="78" y2="31"/>
-    <line x1="81" y1="38" x2="87" y2="31"/>
-    <line x1="18" y1="62" x2="24" y2="69"/>
-    <line x1="27" y1="62" x2="33" y2="69"/>
-    <line x1="36" y1="62" x2="42" y2="69"/>
-    <line x1="45" y1="62" x2="51" y2="69"/>
-    <line x1="54" y1="62" x2="60" y2="69"/>
-    <line x1="63" y1="62" x2="69" y2="69"/>
-    <line x1="72" y1="62" x2="78" y2="69"/>
-    <line x1="81" y1="62" x2="87" y2="69"/>
-    <line x1="8" y1="50" x2="84" y2="50"/>
-    <polygon points="90,50 83.6,46 83.6,54" fill="#000000"/>
-    <text x="50" y="22" font-family="Segoe UI, Arial, sans-serif" font-weight="bold" font-size="15" fill="#000000" stroke="none" text-anchor="middle">Tp</text>
-  </g>
-  <g class="ports">
-    <circle class="port" cx="8" cy="50" r="2.0" fill="#000000" stroke="none" data-port="port-w" data-dir="w" data-role="inlet"/>
-    <circle class="port" cx="92" cy="50" r="2.0" fill="#000000" stroke="none" data-port="port-e" data-dir="e" data-role="outlet"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 100 68" width="100" height="68" role="img" aria-label="Échangeur double tube">
+  <title>Échangeur double tube</title>
+  <metadata>{&quot;standard&quot;: &quot;ISO 10628-2&quot;, &quot;name&quot;: &quot;Échangeur double tube&quot;, &quot;pid_id&quot;: &quot;double-tube&quot;, &quot;categorie&quot;: &quot;ech&quot;, &quot;dexpi&quot;: &quot;DoublePipeHeatExchanger&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 0, &quot;y&quot;: 32, &quot;dir&quot;: &quot;w&quot;}, {&quot;id&quot;: &quot;port-1&quot;, &quot;x&quot;: 96, &quot;y&quot;: 32, &quot;dir&quot;: &quot;e&quot;}, {&quot;id&quot;: &quot;port-2&quot;, &quot;x&quot;: 20, &quot;y&quot;: 0, &quot;dir&quot;: &quot;n&quot;}, {&quot;id&quot;: &quot;port-3&quot;, &quot;x&quot;: 76, &quot;y&quot;: 64, &quot;dir&quot;: &quot;s&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><rect x="12" y="22" width="72" height="20" rx="0" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M0 32H96" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M20 0V22M76 42V64" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></g>
 </svg>

@@ -227,15 +227,15 @@ Sortie réelle :
    === VARIANTE : constante imposée à 0 ===
                  valeur  conformité IPMVP
    r2              0.66             False
-   cv_remse        0.29             False
+   cv_remse        0.28             False
    stat_t_DJU     25.90              True
    Pente DJU  : 53.4 -> 77.2 kWh/DJU
-   CV(RMSE)   : 0.05 -> 0.29
+   CV(RMSE)   : 0.05 -> 0.28
    Économie ANTE-POST : 15.99 % -> -3.63 %
 
 **Forcer le talon à zéro sur un site qui en a un est une erreur grave** : la pente
 gonfle de 53 à 77 kWh/DJU pour compenser, le modèle devient non conforme
-(R² = 0,66, CV(RMSE) = 0,29), et l'économie de 15 % devient une **surconsommation
+(R² = 0,66, CV(RMSE) = 0,28), et l'économie de 15 % devient une **surconsommation
 de 3,6 %**. N'imposez une constante que si elle est physiquement connue (sous-comptage
 dédié au chauffage, par exemple).
 
@@ -243,10 +243,8 @@ dédié au chauffage, par exemple).
    Avec une constante imposée, la constante n'est pas estimée : elle n'a ni
    erreur-type ni ``stat_t``, et la table de conformité ne la juge plus. La
    pente est jugée sur l'erreur-type du modèle **effectivement ajusté** (par
-   l'origine) : ``stat_t_DJU`` = 25,9. Jusqu'au 28/09/2026, elle empruntait
-   l'erreur-type d'un modèle à constante libre (100,1) et ``stat_t_const``
-   valait 0, déclaré non conforme. Écart restant : ``ddof`` (donc ``rmse`` et
-   ``cv_rmse``) compte encore la constante comme estimée (n − p − 1).
+   l'origine) : ``stat_t_DJU`` = 25,9. ``ddof`` vaut n − p : une constante imposée ne
+   consomme pas de degré de liberté. ``ddof_constante_imposee='n-p-1'`` rend l'ancien compte.
 
 Relevés journaliers : agréger avec la durée
 -------------------------------------------
@@ -340,6 +338,8 @@ ciment dont on mesure la chaleur dégagée (p. 460-461). ``y`` est multiplié pa
    print("Constante imposée à 0")
    print(ligne_coef(origine, "x"))
    print(f"s2 {(origine['rmse'] / 1000) ** 2:.3f}   ddof {origine['ddof']:.0f}")
+   ancien, _ = ajuster(x_d, y_d, imposed_intercept=0, ddof_constante_imposee="n-p-1")
+   print(f"ancien compte : s2 {(ancien['rmse'] / 1000) ** 2:.3f}   ddof {ancien['ddof']:.0f}")
 
    # --- Quatre variables, ciment, p. 460 ---
    ciment = pd.DataFrame(
@@ -365,7 +365,8 @@ Sortie réelle :
    R2 0.64   s2 1.721   ddof 10
    Constante imposée à 0
    x      coef   0.1610   erreur-type   0.0063   t  25.7
-   s2 1.976   ddof 10
+   s2 1.796   ddof 11
+   ancien compte : s2 1.976   ddof 10
    Ciment, Y11 = 83.9   s 2.456
    const  coef  61.7510   erreur-type  70.3660   t   0.9
    X1     coef   1.5592   erreur-type   0.7479   t   2.1
@@ -410,8 +411,8 @@ Sortie réelle :
         - 0,161
         - 0,1610
       * - Par l'origine : s² / ddof
-        - **1,8 / 11**
-        - **1,976 / 10**
+        - 1,8 / 11
+        - 1,796 / 11
       * - Ciment (Y₁₁ = 83,8) : constante, X1 à X4
         - 62,41 ; 1,5511 ; 0,5102 ; 0,1019 ; −0,1441
         - 62,405 ; 1,5511 ; 0,5102 ; 0,1019 ; −0,1441
@@ -422,20 +423,17 @@ Sortie réelle :
         - 2,446
         - 2,446
 
-   **Ce que disent les chiffres.** Les régressions à constante libre retrouvent
+   **Ce que disent les chiffres.** Les régressions, avec ou sans constante, retrouvent
    la source à l'arrondi près. Pour le ciment, il faut lire 83,8 et non 83,9 pour
    la 11ᵉ chaleur : avec la valeur imprimée, la constante vaut 61,75 au lieu de
    62,41. Nous en déduisons une coquille du livre : sur 390 corrections d'une
    seule donnée essayées, c'est la seule qui retrouve les coefficients, les
    erreurs-types et s. La table de la p. 97 du même livre porte trois autres
-   valeurs différentes : ne pas l'utiliser. Avec une constante imposée, la pente
-   est juste, mais le module compte un degré de liberté de trop peu (10 au lieu
-   de 11) : s² est 10 % trop fort, donc ``rmse`` et l'incertitude 5 % trop forts.
+   valeurs différentes : ne pas l'utiliser.
 
    **Conclusion.** La régression à constante libre est validée, à une et à quatre
-   variables. Avec ``imposed_intercept``, la pente est validée, pas ``rmse``,
-   ``cv_rmse`` ni l'incertitude (écart d'autant plus faible que les points sont
-   nombreux). Ces exemples valident la **statistique**, pas une économie
+   variables ; celle à constante nulle l'est à une variable (pente, s² et degrés de
+   liberté). Ces exemples valident la **statistique**, pas une économie
    d'énergie : aucun cas publié de mesure et vérification n'est rejoué ici.
 
 Pièges
@@ -454,11 +452,10 @@ Pièges
 * **Pourcentage ANTE-POST** : rapporté à la référence ajustée depuis le
   28/09/2026 ; une version antérieure le rapportait à la consommation mesurée
   après travaux et affichait ici 19,03 % au lieu de 15,99 %.
-* **Variable à effet négatif** : la colonne ``conformité IPMVP`` compare
-  ``stat_t`` au seuil **avec son signe**. Une consommation qui baisse quand la
-  température extérieure monte donne un ``stat_t`` très négatif, déclaré ``False``
-  alors que la variable est très significative. La règle est \|t\| > seuil (Dodge,
-  p. 493) : jugez sur la valeur absolue, ou prenez les DJU.
+* **Variable à effet négatif** : une consommation qui baisse quand la température
+  extérieure monte donne un ``stat_t`` négatif. La colonne ``conformité IPMVP`` juge sur
+  \|t\| (Dodge, p. 493) : la variable est retenue. Un rapport produit avec une version antérieure
+  la déclarait non conforme.
 
   .. code-block:: python
 
@@ -470,9 +467,9 @@ Pièges
 
   .. code-block:: text
 
-                   valeur  conformité IPMVP
-     r2               1.0              True
-     stat_t_T_ext  -180.5             False
+                 valeur  conformité IPMVP
+   r2               1.0              True
+   stat_t_T_ext  -180.5              True
 
 * **Unités trop grandes** : ``rmse``, ``serr_*`` et ``stat_t_*`` sont arrondis à
   une décimale. Avec des MWh, une erreur-type de 0,04 s'affiche 0,0 : donnez

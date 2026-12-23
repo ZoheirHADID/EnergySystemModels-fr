@@ -1,16 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Onduleur">
-  <title>Onduleur</title>
-  <desc>Conversion continu vers alternatif : trait et symbole continu à gauche, sinusoïde à droite.</desc>
-  <metadata>{"standard": "pictogramme ESM", "name": "Onduleur", "ports": []}</metadata>
-  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="2" y="2" width="60" height="60" rx="8"/>
-    <path d="M8 32 H20"/>
-    <path d="M14 26 V38 M20 24 V40" stroke="#8c8c8c"/>
-    <rect x="20" y="16" width="24" height="32" rx="3"/>
-    <path d="M26 24 H38 M26 32 H38 M26 40 H38" stroke="#8c8c8c" stroke-width="1.5"/>
-    <path d="M44 32 H56" stroke="#1d5f86"/>
-    <path d="M44 26 q3 -6 6 0 q3 6 6 0" stroke="#1d5f86"/>
-    <path d="M44 38 q3 6 6 0 q3 -6 6 0" stroke="#1d5f86"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Onduleur / convertisseur continu-alternatif">
+  <title>Onduleur / convertisseur continu-alternatif</title>
+  <metadata>{&quot;standard&quot;: &quot;IEC 60617&quot;, &quot;name&quot;: &quot;Onduleur / convertisseur continu-alternatif&quot;, &quot;pid_id&quot;: &quot;onduleur&quot;, &quot;categorie&quot;: &quot;elec&quot;, &quot;dexpi&quot;: &quot;Inverter&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 0, &quot;y&quot;: 32, &quot;dir&quot;: &quot;w&quot;}, {&quot;id&quot;: &quot;port-1&quot;, &quot;x&quot;: 64, &quot;y&quot;: 32, &quot;dir&quot;: &quot;e&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><path d="M0 32H14M50 32H64" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><rect x="14" y="14" width="36" height="36" rx="0" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M14 50L50 14" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><text x="24" y="27.67" font-size="11" fill="#000000" stroke="none" text-anchor="middle" font-family="Consolas, monospace">=</text><text x="40" y="43.67" font-size="11" fill="#000000" stroke="none" text-anchor="middle" font-family="Consolas, monospace">~</text></g>
 </svg>

@@ -224,10 +224,9 @@ Pièges
 - **Traces abondantes** : la fonction imprime chaque colonne de température
   téléchargée. ``contextlib.redirect_stdout`` les fait taire, comme dans
   l'exemple.
-- **DJU de rafraîchissement sous-estimés** : la colonne ``DJU_Rafraichissement``
-  est fausse pour les journées mixtes. Recalculez-la depuis ``Température_min`` et
-  ``Température_max`` de ``df_day`` avec la fonction donnée dans
-  :doc:`degres_jours`.
+- **Anciens relevés de rafraîchissement** : une colonne ``DJU_Rafraichissement``
+  enregistrée avec l'ancien calcul sous-estime les journées mixtes. Relancez la
+  lecture avant de comparer deux étés (voir :doc:`degres_jours`).
 - **Pas tout à fait les DJU officiels** : ici, minimum et maximum sont ceux des
   relevés de la journée civile. Météo-France prend le minimum de la veille 18 h au
   jour même 18 h UTC, et le maximum de 6 h au lendemain 6 h UTC. Pour une clause
@@ -238,7 +237,7 @@ Les défauts ci-dessus sont consignés dans ``BUGS_LIB.md``.
 Renvois
 -------
 
-- :doc:`degres_jours` — formule COSTIC, bases, piège du rafraîchissement.
+- :doc:`degres_jours` — formule COSTIC, bases, comparaison à la fiche de Météo-France.
 - :doc:`openweathermap` — la température **instantanée** par API.
 - :doc:`../007-ipmvp/index` — les DJU comme variable explicative.
 
@@ -250,6 +249,6 @@ Renvois
    **Montage** : l'exemple de cette page utilise des températures construites et
    vérifie la chaîne lecture, agrégation, DJU. Il ne compare rien à des mesures.
 
-   **Conclusion.** DJU de chauffage : formule validée. DJU de rafraîchissement :
-   faux pour les journées mixtes. Les chiffres sont dans :doc:`degres_jours`. Les
+   **Conclusion.** DJU de chauffage et de rafraîchissement : formules conformes à la
+   fiche de Météo-France. Les chiffres sont dans :doc:`degres_jours`. Les
    DJU obtenus n'ont pas été comparés aux DJU publiés d'une station.

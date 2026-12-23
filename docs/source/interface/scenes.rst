@@ -5,13 +5,13 @@ Scènes d'exemple
 
 .. Page GÉNÉRÉE par tools/scenes_exemple.py — ne pas éditer à la main.
 
-La bibliothèque livre **179 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
+La bibliothèque livre **181 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
 des cycles, des machines frigorifiques, des réseaux hydrauliques et des chaînes
 de composants. Elles sont installées avec ``pip install energysystemmodels`` et
 se trouvent dans le menu **File > Exemples**, rangées en quatre dossiers. Chaque
 scène a **sa page** ci-dessous.
 
-**119 scènes sur 179 rejouent un exemple publié** (article, ouvrage ou norme) : leur
+**121 scènes sur 181 rejouent un exemple publié** (article, ouvrage ou norme) : leur
 page compare les valeurs publiées à celles que la scène affiche, avec l'écart.
 Les autres sont des scènes de démonstration, **sans validation par un cas
 publié** ; leur page le dit.
@@ -384,7 +384,7 @@ Hydraulique
 Composants et utilités
 ----------------------
 
-88 scènes, dont **71** validées par un exemple publié.
+90 scènes, dont **73** validées par un exemple publié.
 
 .. list-table::
    :header-rows: 1
@@ -468,6 +468,8 @@ Composants et utilités
      - ch. 3 p. 90 ; résultats Fig. 4.2 p. 100 ; NRTL Fig. 3.2 p. 73 — 3/3 grandeurs retrouvées
    * - :doc:`scenes/depart_chauffage_pi_adaptatif`
      - aucune (scène de démonstration)
+   * - :doc:`scenes/detendeur_autonome_kv_et_laminage_isa_75_01_01_et_bref_2009`
+     - ISA-75.01.01 ex. 3 p. 60 ; BREF 2009 p. 340 — grandeurs retrouvées
    * - :doc:`scenes/detendeur_spiro_lemort_2009_fig_11`
      - Fig. 11 p. 3101, Table 3 p. 3100 — 5/5 grandeurs retrouvées
    * - :doc:`scenes/diametre_economique_de_conduite_aspen_plus_al_malah_2017_ch_9`
@@ -548,6 +550,8 @@ Composants et utilités
      - aucune (scène de démonstration)
    * - :doc:`scenes/sonde_geothermique_chiasson_2016_ex_5_1`
      - Ex. 5.1 p. 150-151 — 1/1 grandeurs retrouvées
+   * - :doc:`scenes/soupape_de_surete_vapeur_gaz_et_liquide_crosby_1997`
+     - Crosby 1997, p. 6-6, 6-7 et 7-10 — grandeurs retrouvées
    * - :doc:`scenes/station_de_detente_et_desurchauffe_turton_2018_ex_8_6`
      - ch. 8, Example 8.6, p. 230, Fig. E8.6 — 1/1 grandeurs retrouvées
    * - :doc:`scenes/tour_de_refroidissement_ashrae_2008_ch_39_ex_1`
@@ -610,6 +614,7 @@ Composants et utilités
    scenes/decanteur_acetone_eau_mibk_aspen_plus_al_malah_2017_ch_4
    scenes/decanteur_acetone_eau_mibk_1er_etage_aspen_plus_al_malah_2017_ch_3
    scenes/depart_chauffage_pi_adaptatif
+   scenes/detendeur_autonome_kv_et_laminage_isa_75_01_01_et_bref_2009
    scenes/detendeur_spiro_lemort_2009_fig_11
    scenes/diametre_economique_de_conduite_aspen_plus_al_malah_2017_ch_9
    scenes/distillation_debutaniseur_methode_courte_unisim_foo_2023_ch_6
@@ -650,6 +655,7 @@ Composants et utilités
    scenes/series_chronologiques_ballon_pilote_par_fichier
    scenes/series_chronologiques_chaudiere_gaz_pilotee_par_une_serie
    scenes/sonde_geothermique_chiasson_2016_ex_5_1
+   scenes/soupape_de_surete_vapeur_gaz_et_liquide_crosby_1997
    scenes/station_de_detente_et_desurchauffe_turton_2018_ex_8_6
    scenes/tour_de_refroidissement_ashrae_2008_ch_39_ex_1
    scenes/transfert_d_eau_entre_deux_bacs_aspen_plus_al_malah_2017_ch_8

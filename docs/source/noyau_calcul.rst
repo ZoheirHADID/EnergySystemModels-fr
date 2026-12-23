@@ -460,8 +460,8 @@ Sortie réelle :
 
 .. code-block:: text
 
-        7 °C : 25.001 kg/s, V=2.037 m/s, dP=76468 Pa
-       80 °C : 24.298 kg/s, V=2.037 m/s, dP=66890 Pa
+    7 °C : 25.001 kg/s, V=2.037 m/s, dP=76468 Pa
+   80 °C : 24.298 kg/s, V=2.037 m/s, dP=66890 Pa
 
 À 80 °C, l'eau pèse 971,8 kg/m³ : 90 m³/h valent 24,30 kg/s. Si votre débit
 est connu en masse, saisissez-le en kg/s. Les anciennes versions comptaient
@@ -487,7 +487,8 @@ champ, enregistrer une scène dans l'interface et lire ``parse_model``.
 ``SystemModel.boundary_conditions`` (des ``BoundaryCondition`` : port visé, ``variable``,
 ``value``, ``unit``) est relu depuis la scène et contrôlé (un composant inconnu est
 refusé), mais le solveur prend les pressions et débits **dans les paramètres des
-bornes** (``p``, ``pimp``, ``f``). Changer ``value`` ne change rien :
+bornes** (``p``, ``pimp``, ``f``). Changer ``value`` ne change pas le résultat ; un
+avertissement le signale dans ``["state"]["diagnostics"]["warnings"]`` :
 
 .. code-block:: python
 
@@ -505,11 +506,13 @@ bornes** (``p``, ``pimp``, ``f``). Changer ``value`` ne change rien :
        print(bc.target.component_id, bc.variable, bc.value, bc.unit)
 
    d = modele.to_dict()
-   avant = service.solve(d)["component_results"]
+   avant = service.solve(d)
    for bc in d["boundary_conditions"]:
        bc["value"] = 99.0                       # valeur absurde
-   apres = service.solve(d)["component_results"]
-   print("résultats identiques :", avant == apres)
+   apres = service.solve(d)
+   print("résultats identiques :", avant["component_results"] == apres["component_results"])
+   for message in apres["state"]["diagnostics"]["warnings"]:
+       print("averti :", message)
 
    d["boundary_conditions"][0]["target"]["component_id"] = "inconnu"
    try:
@@ -524,10 +527,12 @@ Sortie réelle :
    1788333274992 pressure 1.01325 bar
    1788333276000 pressure 3.6 bar
    résultats identiques : True
+   averti : condition aux limites ignorée : pressure = 99.0 sur 1788333274992 ; le solveur emploie p = '1.01325'
+   averti : condition aux limites ignorée : pressure = 99.0 sur 1788333276000 ; le solveur emploie pimp = '3.6'
    refusé : invalid_model
 
-Modifiez ``boundary.source`` et ``boundary.sink``, pas ``boundary_conditions``.
-Signalé à la bibliothèque.
+Modifiez les paramètres de ``boundary.source`` et ``boundary.sink``, pas
+``boundary_conditions``.
 
 **Un composant non relié n'est pas ignoré** : il revient avec
 ``valid = False`` et un message « Non relié », pendant que le reste du réseau se

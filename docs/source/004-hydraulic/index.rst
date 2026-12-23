@@ -104,6 +104,18 @@ sauf mention contraire. Avant d'assembler un réseau, lire
        (conversions Cv/Kv, cavitation…) — pas de ``Object()``
      - —
      - :doc:`dimensionnement_vannes`
+   * - Vannes de réglage et d'équilibrage
+     - ``PressureReducingValve``, ``PressureReducingValveDesign``
+     - détendeur autonome de gaz ou de vapeur : pression aval tenue, ou Kv
+       nécessaire
+     - Détendeur autonome (existant), (dimensionnement)
+     - :doc:`detendeur_autonome`
+   * - Protection contre la surpression
+     - ``SafetyReliefValve``, ``SafetyReliefValveDesign``
+     - soupape de sûreté : débit évacué, ou section et orifice nécessaires
+       (vapeur, gaz, liquide)
+     - Soupape de sûreté (existante), (dimensionnement)
+     - :doc:`soupape_surete`
    * - Vannes d'isolement et clapets
      - ``GateValve``
      - vanne d'isolement (à opercule)
@@ -289,6 +301,8 @@ emploie, relevés dans le fichier de la scène.
    clapet_volet
    regulateur_dp
    dimensionnement_vannes
+   detendeur_autonome
+   soupape_surete
    coudes_tes_singularites
    serpentin
    te_jonction

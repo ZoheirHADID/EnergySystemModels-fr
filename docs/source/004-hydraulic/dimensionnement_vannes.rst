@@ -17,6 +17,9 @@ et facteur d'expansion des gaz. Ce sont des **fonctions pures** : on leur passe
 des nombres, elles rendent des nombres ; c'est à l'appelant de garder des
 unités cohérentes.
 
+Pour un détendeur de gaz ou de vapeur complet (pression aval, température, choix du Kvs), voir
+:doc:`detendeur_autonome`.
+
 La question la plus fréquente pour un énergéticien : *une vanne sur de l'eau
 chaude va-t-elle caviter ?*
 

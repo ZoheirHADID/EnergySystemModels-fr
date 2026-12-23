@@ -47,16 +47,7 @@ Exemple : 1 MW d'appoint sur une chaufferie de 2 MW
 
    import numpy as np
    import pandas as pd
-   from Facture.HybridHeatDispatch import Object
-
-   def plages_hta(t, creuses_hiver, creuses_ete, pointe=(9, 10, 18, 19)):
-       """Plage TURPE HTA à pointe fixe de chaque heure (CRE 2025-78, p. 151-152)."""
-       dimanche = t.dayofweek == 6                          # entièrement en heures creuses
-       hiver = t.month.isin([11, 12, 1, 2, 3])              # saison haute par défaut
-       creuse = dimanche | np.where(hiver, t.hour.isin(creuses_hiver), t.hour.isin(creuses_ete))
-       en_pointe = t.month.isin([12, 1, 2]) & t.hour.isin(pointe) & ~dimanche   # samedi compris
-       return pd.Series(np.select([en_pointe, hiver & creuse, hiver, creuse],
-                                  ["P", "HCH", "HPH", "HCE"], "HPE"), index=t)
+   from Facture.HybridHeatDispatch import Object, classify_periods
 
    # Une année horaire SYNTHÉTIQUE (à remplacer par vos courbes) :
    t = pd.date_range("2026-01-01", "2026-12-31 23:00", freq="h")
@@ -69,7 +60,10 @@ Exemple : 1 MW d'appoint sur une chaufferie de 2 MW
    D = Object()                                   # France uniquement (TURPE, accise, RTE)
    D.load_kW, D.spot_EUR_MWh = charge, spot
    nuit = [22, 23, 0, 1, 2, 3, 4, 5]              # heures creuses de VOTRE contrat
-   D.periods = plages_hta(t, creuses_hiver=nuit, creuses_ete=nuit)
+   # règle HTA : dimanche entier en heures creuses, pointe du lundi au samedi (CRE 2025-78, p. 151-152)
+   plages = dict(winter_months=[11, 12, 1, 2, 3], off_peak_hours=nuit,
+                 peak_months=[12, 1, 2], peak_hours=[9, 10, 18, 19], weekend_off_peak="dimanche")
+   D.periods = classify_periods(t, **plages)
    D.P_max_kW, D.efficiency = 1000, 0.99          # chaudière électrique (constructeur)
    D.gas_marginal_EUR_MWh_PCS = 63.37             # molécule + ATRD variable + accise
    D.gas_efficiency_PCS = 0.8243                  # chaudière gaz (modèle EN 12952-15)
@@ -146,8 +140,8 @@ Paramètres à personnaliser
      - série alignée sur la charge
    * - ``periods``
      - plage TURPE de chaque pas
-     - heures creuses et pointe **du contrat** ; ``plages_hta`` ci-dessus en HTA,
-       ``classify_periods`` en HTB (voir les pièges)
+     - heures creuses et pointe **du contrat**, par ``classify_periods`` : ``weekend_off_peak="dimanche"``
+       en HTA, ``True`` en HTB (voir les pièges) ; ``summer_off_peak_hours`` si elles changent l'été
    * - ``P_max_kW``, ``efficiency``, ``P_min_kW``
      - appoint (chaudière : rendement ; PAC : COP)
      - données constructeur
@@ -260,7 +254,7 @@ grille de la CRE recopiée à la main.
 
    apres_midi = [2, 3, 4, 5, 12, 13, 14, 15]                # heures creuses d'été déplacées
    for nom, ete in (("creuses la nuit", nuit), ("creuses 2h-6h et 12h-16h l'été", apres_midi)):
-       D.periods = plages_hta(t, creuses_hiver=nuit, creuses_ete=ete)
+       D.periods = classify_periods(t, summer_off_peak_hours=ete, **plages)
        D.calculate()
        gain, souscrit = optimum_lineaire(D.periods)
        print(f"{nom} : {D.best_option}, {D.hours_running:.0f} h, {D.MWh_switched:.0f} MWh, "
@@ -382,9 +376,9 @@ Pièges et limites
 * **Accise** : elle change deux fois par an. Prenez le taux de la période étudiée ;
   4 EUR/MWh d'écart déplacent d'autant le spot d'équilibre.
 * **Samedi en HTA** : seul le dimanche est entièrement en heures creuses, et la pointe
-  existe aussi le samedi (CRE 2025-78, p. 117 et 152). ``classify_periods`` suit la règle
-  de la **HTB** : samedi et dimanche traités ensemble, jamais de pointe le samedi.
-  En HTA, utilisez ``plages_hta``.
+  existe aussi le samedi (CRE 2025-78, p. 117 et 152). Donnez ``weekend_off_peak="dimanche"``.
+  ``True`` applique la règle de la **HTB** : samedi et dimanche creux, jamais de pointe le samedi.
+  Les jours fériés, creux en HTB, ne sont pas distingués.
 * **Souscription tout ou rien** : la classe ajoute ``P_max_kW`` en entier sur les plages
   retenues. Si deux options sont proches, essayez aussi un appoint plus petit.
 
@@ -404,7 +398,10 @@ Pièges et limites
 Dans PyqtSimulator
 ------------------
 
-Nœud **« Appoint électrique : dispatch (France) »** (op 986). Il lit, par une
+Nœud **« Appoint électrique : dispatch (France) »** (op 986). Ses défauts sont ceux de la HTA : « Dimanche
+seul (HTA) », accise 26,35 €/MWh et grille TURPE du 1er août 2026. Le champ « Heures creuses d'été » reste
+vide si elles sont les mêmes qu'en hiver. Une scène enregistrée garde ses choix : vérifiez le week-end des
+anciennes. Il lit, par une
 arête de signal (ou le seul nœud de ce type dans la scène) : la charge et les
 prix dans le nœud **Séries chronologiques**, l'appoint dans le nœud
 **Chaudière électrique** (:doc:`../002-thermodynamic_cycles/chaudiere_electrique`),

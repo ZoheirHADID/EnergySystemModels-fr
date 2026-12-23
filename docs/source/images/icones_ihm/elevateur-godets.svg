@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Élévateur à godets">
+  <title>Élévateur à godets</title>
+  <metadata>{&quot;standard&quot;: &quot;ISO 10628-2, ISO 14617&quot;, &quot;name&quot;: &quot;Élévateur à godets&quot;, &quot;pid_id&quot;: &quot;elevateur-godets&quot;, &quot;categorie&quot;: &quot;man&quot;, &quot;dexpi&quot;: &quot;BucketElevator&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 20, &quot;y&quot;: 52, &quot;dir&quot;: &quot;s&quot;}, {&quot;id&quot;: &quot;port-1&quot;, &quot;x&quot;: 44, &quot;y&quot;: 10, &quot;dir&quot;: &quot;n&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><rect x="20" y="4" width="24" height="56" rx="4" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M26 12V52M38 12V52" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M38 18h4v4h-4M38 30h4v4h-4M38 42h4v4h-4" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /></g>
+</svg>

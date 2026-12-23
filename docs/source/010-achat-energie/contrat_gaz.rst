@@ -126,7 +126,7 @@ reseau de distribution (GRDF ou regie locale).
      - Abonnement fixe + souscription capacite CJA (euro/kWh/j) + terme proportionnel
    * - **TP**
      - Trinome + distance
-     - Abonnement fixe + souscription capacite + terme de distance (euro/m/an) + terme proportionnel
+     - Abonnement fixe + souscription capacite + terme de distance (euro/m/an)
 
 **Formules de calcul ATRD :**
 
@@ -139,12 +139,13 @@ reseau de distribution (GRDF ou regie locale).
    Si CJA <= 500 MWh/j :
        souscription = CJA x 1000 x tarif_capacite_inf500
    Sinon :
-       souscription = CJA x 1000 x tarif_capacite_supp500
+       souscription = 500 x 1000 x tarif_capacite_inf500
+                      + (CJA - 500) x 1000 x tarif_capacite_supp500
    ATRD = ATRD_fixe + souscription + (kWh_total x prix_proportionnel)
 
    # TP (trinome + terme distance)
-   ATRD = ATRD_fixe + (CJA x tarif_capacite x nb_jour)
-          + (distance_km x tarif_distance / 365 x nb_jour)
+   ATRD = ATRD_fixe + CJA x 1000 x tarif_capacite
+          + distance_km x 1000 x tarif_distance x coefficient_densite
 
 **Souscription de capacite distribution (T4 et TP uniquement) :**
 
@@ -154,15 +155,16 @@ Ce terme remunere GRDF pour la reservation de capacite sur le reseau de distribu
 
 *Tarif T4 :*
 
-Le tarif de souscription depend du seuil de 500 MWh/j (500 000 kWh/j). Un tarif
-degressif s'applique au-dela de ce seuil :
+La capacité se paie par tranches : un prix jusqu'à 500 MWh/j (500 000 kWh/j), puis un prix
+réduit sur le supplément :
 
 .. code-block:: text
 
    Si CJA <= 500 MWh/j :
        Souscription = CJA x 1000 x tarif_capacite_inf500  (EUR/an)
    Sinon :
-       Souscription = CJA x 1000 x tarif_capacite_supp500  (EUR/an)
+       Souscription = 500 x 1000 x tarif_capacite_inf500
+                      + (CJA - 500) x 1000 x tarif_capacite_supp500  (EUR/an)
 
    ATRD_fixe_total = ATRD_fixe + Souscription
    ATRD_fixe_mensuel = ATRD_fixe_total / 12
@@ -190,11 +192,26 @@ degressif s'applique au-dela de ce seuil :
      - 0,21300
      - 0,10644
      - 50%
+   * - ATRD5
+     - 07/2019 -- 06/2020
+     - 0,20556
+     - 0,20556
+     - 100%
    * - ATRD6
-     - 07/2019 -- 06/2023
-     - 0,23640
-     - 0,10644
-     - 45%
+     - 07/2020 -- 06/2021
+     - 0,20472
+     - 0,10248
+     - 50%
+   * - ATRD6
+     - 07/2021 -- 06/2022
+     - 0,20616
+     - 0,10308
+     - 50%
+   * - ATRD6
+     - 07/2022 -- 06/2023
+     - 0,20412
+     - 0,10212
+     - 50%
    * - ATRD6
      - 07/2023 -- 06/2024
      - 0,21300
@@ -205,21 +222,25 @@ degressif s'applique au-dela de ce seuil :
      - 0,27156
      - 0,13572
      - 50%
+   * - ATRD7
+     - 07/2025 -- 06/2026
+     - 0,28800
+     - 0,14400
+     - 50%
    * - **ATRD7**
-     - **07/2025 -- 06/2026**
-     - **0,28800**
-     - **0,14394**
+     - **07/2026 -- 06/2027**
+     - **0,30492**
+     - **0,15240**
      - **50%**
 
 *Tarif TP (Proximite) :*
 
 Le tarif TP ajoute un **terme de distance** en plus de la souscription de capacite.
 La CRE le multiplie selon la densité de la commune : 1 sous 400 habitants/km², 1,75 de
-400 à 4 000, 3 au-delà. La bibliothèque **n'applique pas** ce coefficient : multipliez
-vous-même ``distance`` par 1,75 ou 3 si la commune est concernée.
+400 à 4 000, 3 au-delà. Saisissez ``densite_commune_hab_km2`` pour l'appliquer ; sans elle,
+le coefficient vaut 1 et un avertissement le dit.
 
-La bibliothèque calcule l'option TP depuis le 28/09/2026 (elle levait
-``KeyError`` auparavant). Les termes sont annuels, lus dans la grille ATRD
+Les termes sont annuels, lus dans la grille ATRD
 (``souscription_annuelle_capacite_euro_kWh_j``, ``terme_annuel_distance_euro_m``),
 puis proratisés comme l'abonnement ; l'option TP n'a pas de terme
 proportionnel à la quantité :
@@ -227,7 +248,7 @@ proportionnel à la quantité :
 .. code-block:: text
 
    Souscription_annuelle   = CJA (MWh/j) x 1000 x tarif_capacite (EUR/kWh/j/an)
-   Terme_distance_annuel   = distance (km) x 1000 x tarif_distance (EUR/m/an)
+   Terme_distance_annuel   = distance (km) x 1000 x tarif_distance (EUR/m/an) x coefficient_densite
    ATRD_fixe_total_annuel  = ATRD_fixe + Souscription_annuelle + Terme_distance_annuel
    Montant de la facture   = annuel / 12 (facture de 28 à 35 jours), sinon annuel x nb_jour / 365
 
@@ -245,26 +266,46 @@ proportionnel à la quantité :
      - 0,07992
      - 62,64
      - 32 407,20
+   * - ATRD5
+     - 07/2019 -- 06/2020
+     - 0,10248
+     - 67,32
+     - 36 916,56
    * - ATRD6
-     - 07/2019 -- 06/2023
-     - 0,07992
-     - 62,64
-     - 32 407,20
+     - 07/2020 -- 06/2021
+     - 0,10212
+     - 67,08
+     - 36 795,36
+   * - ATRD6
+     - 07/2021 -- 06/2022
+     - 0,10284
+     - 67,56
+     - 37 040,88
+   * - ATRD6
+     - 07/2022 -- 06/2023
+     - 0,10188
+     - 66,84
+     - 36 682,32
    * - ATRD6
      - 07/2023 -- 06/2024
      - 0,10620
      - 69,72
-     - 38 164,56
+     - 38 262,96
    * - ATRD7
      - 07/2024 -- 06/2025
      - 0,13548
      - 88,92
      - 48 770,64
+   * - ATRD7
+     - 07/2025 -- 06/2026
+     - 0,14364
+     - 94,32
+     - 51 721,80
    * - **ATRD7**
-     - **07/2025 -- 06/2026**
-     - **0,13548**
-     - **88,92**
-     - **48 770,64**
+     - **07/2026 -- 06/2027**
+     - **0,15216**
+     - **99,84**
+     - **54 749,88**
 
 .. note::
 
@@ -274,12 +315,10 @@ proportionnel à la quantité :
 
 **Historique complet des coefficients ATRD (source : coefficients_gaz_ATRD.json) :**
 
-.. warning::
+.. note::
 
-   Ces tableaux montrent les grilles **livrées avec la bibliothèque**. Plusieurs ne
-   sont pas celles de la CRE : option TP depuis juillet 2025, T1, T2 et TP en
-   2023-2024, presque toute la grille avant juillet 2023. Voir la section 4.5 avant
-   de contrôler une facture de ces périodes.
+   De juillet 2019 à juin 2027, ces grilles sont celles des délibérations de la CRE
+   (contrôle en section 4.5). Celle de janvier 2018 à juin 2019 n'a pas été relue.
 
 *Tarif T1 — Menages, petits usages (CAR <= 6 MWh/an) :*
 
@@ -295,22 +334,38 @@ proportionnel à la quantité :
      - 01/2018 -- 06/2019
      - 45,12
      - 0,03323
+   * - ATRD5
+     - 07/2019 -- 06/2020
+     - 41,64
+     - 0,02885
    * - ATRD6
-     - 07/2019 -- 06/2023
-     - 46,80
-     - 0,03323
+     - 07/2020 -- 06/2021
+     - 41,28
+     - 0,02979
+   * - ATRD6
+     - 07/2021 -- 06/2022
+     - 41,16
+     - 0,03107
+   * - ATRD6
+     - 07/2022 -- 06/2023
+     - 40,44
+     - 0,03186
    * - ATRD6
      - 07/2023 -- 06/2024
-     - 33,48
+     - 42,24
      - 0,03323
    * - ATRD7
      - 07/2024 -- 06/2025
      - 51,96
      - 0,04237
+   * - ATRD7
+     - 07/2025 -- 06/2026
+     - 54,72
+     - 0,04494
    * - **ATRD7**
-     - **07/2025 -- 06/2026**
-     - **54,72**
-     - **0,04494**
+     - **07/2026 -- 06/2027**
+     - **57,48**
+     - **0,04757**
 
 *Tarif T2 — PME, commerces (6 < CAR <= 300 MWh/an) :*
 
@@ -326,22 +381,38 @@ proportionnel à la quantité :
      - 01/2018 -- 06/2019
      - 177,96
      - 0,00893
+   * - ATRD5
+     - 07/2019 -- 06/2020
+     - 143,28
+     - 0,00838
    * - ATRD6
-     - 07/2019 -- 06/2023
-     - 163,68
-     - 0,00893
+     - 07/2020 -- 06/2021
+     - 139,92
+     - 0,00843
+   * - ATRD6
+     - 07/2021 -- 06/2022
+     - 137,76
+     - 0,00857
+   * - ATRD6
+     - 07/2022 -- 06/2023
+     - 133,56
+     - 0,00856
    * - ATRD6
      - 07/2023 -- 06/2024
-     - 130,68
+     - 139,44
      - 0,00893
    * - ATRD7
      - 07/2024 -- 06/2025
      - 175,92
      - 0,01139
+   * - ATRD7
+     - 07/2025 -- 06/2026
+     - 186,12
+     - 0,01208
    * - **ATRD7**
-     - **07/2025 -- 06/2026**
-     - **186,12**
-     - **0,01208**
+     - **07/2026 -- 06/2027**
+     - **196,68**
+     - **0,01279**
 
 *Tarif T3 — Industries moyennes (300 < CAR <= 5 000 MWh/an) :*
 
@@ -357,9 +428,21 @@ proportionnel à la quantité :
      - 01/2018 -- 06/2019
      - 804,12
      - 0,00642
+   * - ATRD5
+     - 07/2019 -- 06/2020
+     - 858,48
+     - 0,00584
    * - ATRD6
-     - 07/2019 -- 06/2023
-     - 1 100,00
+     - 07/2020 -- 06/2021
+     - 884,28
+     - 0,00594
+   * - ATRD6
+     - 07/2021 -- 06/2022
+     - 918,60
+     - 0,00609
+   * - ATRD6
+     - 07/2022 -- 06/2023
+     - 941,40
      - 0,00615
    * - ATRD6
      - 07/2023 -- 06/2024
@@ -369,10 +452,14 @@ proportionnel à la quantité :
      - 07/2024 -- 06/2025
      - 1 231,08
      - 0,00819
+   * - ATRD7
+     - 07/2025 -- 06/2026
+     - 1 301,40
+     - 0,00869
    * - **ATRD7**
-     - **07/2025 -- 06/2026**
-     - **1 301,40**
-     - **0,00869**
+     - **07/2026 -- 06/2027**
+     - **1 858,68**
+     - **0,00757**
 
 *Tarif T4 — Avec souscription de capacite :*
 
@@ -392,12 +479,30 @@ proportionnel à la quantité :
      - 0,00087
      - 0,21300
      - 0,10644
+   * - ATRD5
+     - 07/2019 -- 06/2020
+     - 15 875,64
+     - 0,00082
+     - 0,20556
+     - 0,20556
    * - ATRD6
-     - 07/2019 -- 06/2023
+     - 07/2020 -- 06/2021
+     - 15 699,00
+     - 0,00083
+     - 0,20472
+     - 0,10248
+   * - ATRD6
+     - 07/2021 -- 06/2022
+     - 15 678,48
+     - 0,00085
+     - 0,20616
+     - 0,10308
+   * - ATRD6
+     - 07/2022 -- 06/2023
      - 15 405,24
      - 0,00084
-     - 0,23640
-     - 0,10644
+     - 0,20412
+     - 0,10212
    * - ATRD6
      - 07/2023 -- 06/2024
      - 16 069,56
@@ -410,12 +515,18 @@ proportionnel à la quantité :
      - 0,00111
      - 0,27156
      - 0,13572
+   * - ATRD7
+     - 07/2025 -- 06/2026
+     - 21 705,72
+     - 0,00118
+     - 0,28800
+     - 0,14400
    * - **ATRD7**
-     - **07/2025 -- 06/2026**
-     - **21 705,72**
-     - **0,00118**
-     - **0,28800**
-     - **0,14394**
+     - **07/2026 -- 06/2027**
+     - **22 973,52**
+     - **0,00125**
+     - **0,30492**
+     - **0,15240**
 
 *Tarif TP — Proximite (capacite + distance) :*
 
@@ -433,14 +544,29 @@ proportionnel à la quantité :
      - 32 407,20
      - 0,07992
      - 62,64
+   * - ATRD5
+     - 07/2019 -- 06/2020
+     - 36 916,56
+     - 0,10248
+     - 67,32
    * - ATRD6
-     - 07/2019 -- 06/2023
-     - 32 407,20
-     - 0,07992
-     - 62,64
+     - 07/2020 -- 06/2021
+     - 36 795,36
+     - 0,10212
+     - 67,08
+   * - ATRD6
+     - 07/2021 -- 06/2022
+     - 37 040,88
+     - 0,10284
+     - 67,56
+   * - ATRD6
+     - 07/2022 -- 06/2023
+     - 36 682,32
+     - 0,10188
+     - 66,84
    * - ATRD6
      - 07/2023 -- 06/2024
-     - 38 164,56
+     - 38 262,96
      - 0,10620
      - 69,72
    * - ATRD7
@@ -448,17 +574,22 @@ proportionnel à la quantité :
      - 48 770,64
      - 0,13548
      - 88,92
+   * - ATRD7
+     - 07/2025 -- 06/2026
+     - 51 721,80
+     - 0,14364
+     - 94,32
    * - **ATRD7**
-     - **07/2025 -- 06/2026**
-     - **48 770,64**
-     - **0,13548**
-     - **88,92**
+     - **07/2026 -- 06/2027**
+     - **54 749,88**
+     - **0,15216**
+     - **99,84**
 
 .. note::
 
    Les coefficients ATRD sont publies par la CRE et stockes dans ``coefficients_gaz_ATRD.json``.
-   Le tarif applicable est selectionne automatiquement en fonction de la date de debut de la facture
-   et du type de tarif d'acheminement du contrat.
+   Le tarif applicable est selectionne automatiquement selon les dates de la facture et l'option du
+   contrat. Une facture a cheval sur deux grilles est repartie au nombre de jours (section 4.5).
 
 2.2 Acheminement Transport — ATRT
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -519,7 +650,7 @@ meme raccorde au reseau de distribution, car le gaz transite d'abord par le tran
    * - **NTR**
      - Niveau Tarifaire Regional (0 a 10) selon la localisation du site
    * - **coef_stockage**
-     - Coefficient unitaire de stockage (euro/MWh/j), ex : 331,44 pour 2025-2026
+     - Coefficient unitaire de stockage (euro/MWh/j), ex : 398,08 pour 2026-2027
 
 .. _calcul-cjn:
 
@@ -656,10 +787,10 @@ Sortie réelle :
 
 **Historique complet des coefficients ATRT (source : coefficients_gaz_ATRT.json) :**
 
-.. warning::
+.. note::
 
-   Ce sont les valeurs **livrées avec la bibliothèque**. Le terme de stockage est faux
-   d'avril 2020 à mars 2023 (section 4.5).
+   Ce sont les valeurs **livrées avec la bibliothèque**. Le terme de stockage est contrôlé d'avril 2020
+   à mars 2027 (section 4.5). Les termes de transport d'avant avril 2022 n'ont pas été relus.
 
 *TCS — Terme de Capacite de Sortie (reseau principal, euro/MWh/j/an) :*
 
@@ -687,10 +818,14 @@ Sortie réelle :
      - 04/2024 -- 03/2025
      - 124,42
      - +30,7%
+   * - ATRT8
+     - 04/2025 -- 03/2026
+     - 123,58
+     - -0,7%
    * - **ATRT8**
-     - **04/2025 -- 03/2026**
-     - **123,58**
-     - **-0,7%**
+     - **04/2026 -- 03/2027**
+     - **127,80**
+     - **+3,4%**
 
 *TCR — Terme de Capacite Regionale (euro/MWh/j/an), pondere par NTR :*
 
@@ -718,10 +853,14 @@ Sortie réelle :
      - 04/2024 -- 03/2025
      - 96,38
      - 102,60
+   * - ATRT8
+     - 04/2025 -- 03/2026
+     - 95,85
+     - 100,71
    * - **ATRT8**
-     - **04/2025 -- 03/2026**
-     - **95,85**
-     - **100,71**
+     - **04/2026 -- 03/2027**
+     - **99,12**
+     - **104,14**
 
 *TCL — Terme de Capacite de Livraison au PITD (euro/MWh/j/an) :*
 
@@ -749,10 +888,14 @@ Sortie réelle :
      - 04/2024 -- 03/2025
      - 56,62
      - 67,18
+   * - ATRT8
+     - 04/2025 -- 03/2026
+     - 56,31
+     - 65,94
    * - **ATRT8**
-     - **04/2025 -- 03/2026**
-     - **56,31**
-     - **65,94**
+     - **04/2026 -- 03/2027**
+     - **58,23**
+     - **68,19**
 
 .. note::
 
@@ -779,25 +922,37 @@ Voir :ref:`calcul de la modulation <calcul-modulation>` pour le detail du calcul
      - Coefficient (euro/MWh/j)
      - Evolution
    * - ATRT6
-     - 04/2017 -- 03/2022
+     - 04/2017 -- 03/2020
      - 0
-     - (non disponible dans le modele)
+     - --
+   * - ATRT6
+     - 04/2020 -- 03/2021
+     - 78,63
+     - --
+   * - ATRT6
+     - 04/2021 -- 03/2022
+     - 185,11
+     - +135,4%
    * - ATRT7
      - 04/2022 -- 03/2023
-     - 139,07 (publié : 261,08)
-     - --
+     - 261,08
+     - +41,0%
    * - ATRT7
      - 04/2023 -- 03/2024
      - 186,70
-     - -28,5% par rapport au terme publie de 2022
+     - -28,5%
    * - ATRT8
      - 04/2024 -- 03/2025
      - 139,07
      - -25,5%
+   * - ATRT8
+     - 04/2025 -- 03/2026
+     - 331,44
+     - +138,3%
    * - **ATRT8**
-     - **04/2025 -- 03/2026**
-     - **331,44**
-     - **+138,3%** (encheres stockage en forte hausse)
+     - **04/2026 -- 03/2027**
+     - **398,08**
+     - **+20,1%**
 
 .. note::
 
@@ -829,13 +984,16 @@ Voir :ref:`calcul de la modulation <calcul-modulation>` pour le detail du calcul
    * - 04/2025 -- 03/2026
      - 371,59
      - -0,6%
+   * - **04/2026 -- 03/2027**
+     - **384,27**
+     - **+3,4%**
 
 .. note::
 
    Les coefficients ATRT sont publies par la CRE et stockes dans ``coefficients_gaz_ATRT.json``.
    La transition ATRT7 vers ATRT8 (avril 2024) a marque une hausse significative (+19,3%)
    principalement sur le TCS (+30,7%). La compensation stockage a ete multipliee par 2,4
-   en 2025-2026 (331,44 vs 139,07 euro/MWh/j).
+   en 2025-2026 (331,44 vs 139,07 euro/MWh/j), puis portee a 398,08 en 2026-2027.
 
 2.3 Taxes et contributions
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -898,9 +1056,24 @@ Ou :
      - 0,8321
      - 20,80%
      - 4,71%
-   * - ATRD6
-     - 07/2019 -- 06/2023
+   * - ATRD5
+     - 07/2019 -- 06/2020
      - 0,8321
+     - 20,80%
+     - 4,71%
+   * - ATRD6
+     - 07/2020 -- 06/2021
+     - 0,8321
+     - 20,80%
+     - 4,71%
+   * - ATRD6
+     - 07/2021 -- 06/2022
+     - 0,8329
+     - 20,80%
+     - 4,71%
+   * - ATRD6
+     - 07/2022 -- 06/2023
+     - 0,8413
      - 20,80%
      - 4,71%
    * - ATRD6
@@ -913,17 +1086,21 @@ Ou :
      - 0,8357
      - 20,80%
      - 4,71%
+   * - ATRD7
+     - 07/2025 -- 06/2026
+     - 0,8321
+     - 20,80%
+     - 4,71%
    * - **ATRD7**
-     - **07/2025 -- 06/2026**
-     - **0,8321**
+     - **07/2026 -- 06/2027**
+     - **0,7271**
      - **20,80%**
      - **4,71%**
 
 .. note::
 
-   Ces valeurs sont celles de la bibliothèque. Le coefficient publié est 0,8329 au 1er juillet 2021
-   et 0,8413 au 1er juillet 2022 : contrôle en section 4.6. Au 1er juillet 2026, il passe à
-   **0,7271** (projet d'arrêté, avis CRE 2026-98, p. 2).
+   Contrôle en section 4.6. La valeur de 2026-2027, **0,7271**, est lue dans le projet d'arrêté
+   (avis CRE 2026-98, p. 2) : vérifiez-la sur l'arrêté publié. Avant juillet 2021, la valeur n'est pas sourcée.
 
 **Accise sur les gaz naturels (ex-TICGN)**
 
@@ -994,12 +1171,12 @@ Evolution historique des taux de l'accise gaz (ex-TICGN) :
      - 0,01543
      - 15,43
    * - 01/02/2026
-     - 31/07/2026 (31/12/2026 dans la bibliothèque)
+     - 31/07/2026
      - 0,01639
      - 16,39
    * - 01/08/2026
      - 31/01/2027
-     - 0,01666, **à saisir**
+     - 0,01666
      - 16,66
 
 .. note::
@@ -1090,7 +1267,7 @@ Le prix unitaire est negocie dans le contrat de fourniture.
 
 Le coefficient Zi est une constante reglementaire publiee par la CRE, stockee dans
 ``coefficients_gaz_ATRT.json``. Il est indexe par une table a double entree :
-**station meteo** (36 stations) x **profil de consommation** (P011 a P019).
+**station meteo** (35 stations) x **profil de consommation** (P011 a P019).
 
 .. list-table::
    :header-rows: 1
@@ -1282,17 +1459,20 @@ Plus le profil est eleve, plus Zi est grand, ce qui augmente la CJN et les couts
      - 1.000
      - 1.000
    * - ATRT7 (2022-04 au 2023-03)
-     - *(non disponible)*
-     - *(non disponible)*
+     - 1.008
+     - 1.146
    * - ATRT7 (2023-04 au 2024-03)
      - 1.073
      - 1.203
    * - ATRT8 (2024-04 au 2025-03)
      - 1.181
      - 1.305
-   * - **ATRT8 (2025-04 au 2026-03)**
-     - **1.168**
-     - **1.277**
+   * - ATRT8 (2025-04 au 2026-03)
+     - 1.168
+     - 1.277
+   * - **ATRT8 (2026-04 au 2027-03)**
+     - **1.147**
+     - **1.324**
 
 Ces valeurs sont publiees par la CRE et stockees dans ``coefficients_gaz_ATRT.json``.
 Le coefficient A pour ATRT6 est fixe a 1.0 par defaut (valeurs exactes par GRD
@@ -1439,10 +1619,20 @@ renseignez-le dès qu'il figure sur une facture (voir la section 2.2).
    * - ``distance``
      - km ou ``None``
      - Obligatoire pour le tarif TP (distance au réseau de transport)
+   * - ``densite_commune_hab_km2``
+     - hab/km² ou ``None``
+     - Option TP : coefficient 1, 1,75 ou 3 du terme de distance ; ``None`` = 1, avec un avertissement
+   * - ``debit_normalise_Nm3_h``
+     - Nm³/h ou ``None``
+     - Options T1 à T3 depuis le 1er juillet 2026 : 5,73 EUR/an par Nm³/h au-delà de 40 ; ``None`` = non compté
+
+**Régler le calcul** (``ATR_calculation``) : ``grilles="prorata_jours"`` (défaut) ou ``"premier_jour"`` pour une
+facture à cheval ; ``capacite_T4="tranches"`` (défaut) ou ``"tarif_unique"``. Les seconds choix sont les anciens calculs
+(section 4.5).
 
 **Déclarer une facture gaz** (``input_Facture``) : ``start`` et ``end`` (date
 ou ``"AAAA-MM-JJ"``, bornes incluses), ``kWh_total`` (consommation de la
-période). Les grilles sont choisies d'après la **date de début**. Une seule
+période). Une période à cheval sur deux grilles est répartie au nombre de jours. Une seule
 règle de proratisation vaut pour tous les termes annuels (ATRD, ATRT,
 compensation de stockage, CTA, abonnement fournisseur) : une facture de 28 à
 35 jours en porte le douzième, toute autre durée le prorata au jour.
@@ -1452,8 +1642,7 @@ molécule) ; ``abonnement_annuel_fournisseur`` (EUR/an, proratisé, ajouté à l
 fourniture et à l'assiette TVA de l'abonnement) ; ``distribution_cta_rate``
 (taux de CTA part distribution) et ``ticgn_rate`` (accise, EUR/kWh) :
 ``None`` par défaut = taux des fichiers de coefficients, une valeur saisie les
-remplace. Jusqu'au 28/09/2026 ces trois entrées étaient acceptées mais
-ignorées.
+remplace.
 
 4.3 Variante : réduire la capacité souscrite
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1491,9 +1680,9 @@ un engagement de capacité, pas une estimation.
 4.4 Pièges
 ^^^^^^^^^^
 
-1. **Grilles jusqu'en 2026.** Les coefficients ATRT s'arrêtent au
-   31 mars 2026, les coefficients ATRD au 30 juin 2026 : une facture qui
-   commence le 1er avril 2026 ou après lève ``ValueError``.
+1. **Grilles jusqu'à début 2027.** L'accise s'arrête au 31 janvier 2027, le transport au
+   31 mars 2027 et la distribution au 30 juin 2027. Au-delà, le calcul est refusé. Saisir
+   ``ticgn_rate`` permet d'aller jusqu'au 31 mars.
 2. **Option TP : la distance est obligatoire.** ``type_tarif_acheminement="TP"``
    sans ``distance`` lève une ``ValueError`` ; la distance se saisit en km, le
    terme de la grille est en EUR par mètre et par an.
@@ -1505,11 +1694,11 @@ un engagement de capacité, pas une estimation.
    prorata dès 32 jours et l'ATRD au-delà de 35 : une facture de 32 à 35 jours
    mélangeait les deux conventions).
 
-5. **T4 au-delà de 500 MWh/j, option TP, factures d'avant juillet 2024** : le
-   calcul ou la grille est faux. La section 4.5 donne la correction.
-6. **Facture à cheval sur deux grilles.** La CRE demande une répartition au
-   nombre de jours (délibération 2025-122, p. 11). La bibliothèque applique la grille
-   du premier jour à toute la facture : calculez deux factures, une par période.
+5. **Transport d'avant avril 2022, options T1 à T3** : aucun coefficient Zi n'est livré. Sans
+   ``CJN_MWh_j`` saisie, le transport est compté à zéro, avec un avertissement.
+6. **Anciens résultats.** Un calcul fait avec une version antérieure peut différer : T4 au-delà de
+   500 MWh/j, option TP, factures à cheval sur deux grilles ou d'avant juillet 2024. Refaites-le.
+7. **Non calculé** : pénalités de dépassement de capacité et composante de relève résiduelle.
 
 4.5 Grilles contrôlées sur les délibérations de la CRE
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1529,7 +1718,7 @@ EUR/MWh/j et EUR/m. Il n'imprime que les écarts.
                     ("terme_annuel_distance_euro_m", 1)]}
    TERMES["T1"] = TERMES["T2"] = TERMES["T3"] = TERMES["T4"][:2]
 
-   # Délibérations 2022-126 (p. 7-8), 2023-123 (p. 7-8), 2024-40 (p. 9), 2025-122 (p. 10-11)
+   # Délibérations 2022-126 (p. 7-8), 2023-123 (p. 7-8), 2024-40 (p. 9), 2025-122 (p. 10-11), 2026-96 (p. 19)
    CRE_ATRD = {
        2022: {"T1": (40.44, 31.86), "T2": (133.56, 8.56), "T3": (941.40, 6.15),
               "T4": (15405.24, 0.84, 204.12, 102.12), "TP": (36682.32, 101.88, 66.84)},
@@ -1539,6 +1728,8 @@ EUR/MWh/j et EUR/m. Il n'imprime que les écarts.
               "T4": (20469.60, 1.11, 271.56, 135.72), "TP": (48770.64, 135.48, 88.92)},
        2025: {"T1": (54.72, 44.94), "T2": (186.12, 12.08), "T3": (1301.40, 8.69),
               "T4": (21705.72, 1.18, 288.00, 144.00), "TP": (51721.80, 143.64, 94.32)},
+       2026: {"T1": (57.48, 47.57), "T2": (196.68, 12.79), "T3": (1858.68, 7.57),
+              "T4": (22973.52, 1.25, 304.92, 152.40), "TP": (54749.88, 152.16, 99.84)},
    }
    for an, grille in CRE_ATRD.items():
        periode = input_Facture(start=f"{an}-07-01", end=f"{an}-07-31")
@@ -1549,128 +1740,121 @@ EUR/MWh/j et EUR/m. Il n'imprime que les écarts.
            if valeurs != list(publie):
                ecarts.append(f"   {option} livré {valeurs}  publié {list(publie)}")
        print(f"ATRD 07/{an} : {5 - len(ecarts)} options exactes sur 5")
-       print("\n".join(ecarts) if ecarts else "   aucun écart")
+       if ecarts:
+           print("\n".join(ecarts))
 
    # Terme de stockage au 1er avril : délibération 2026-63, p. 6
-   for an, publie in {2020: 78.63, 2021: 185.11, 2022: 261.08, 2023: 186.70, 2024: 139.07, 2025: 331.44}.items():
+   for an, publie in {2020: 78.63, 2021: 185.11, 2022: 261.08, 2023: 186.70, 2024: 139.07, 2025: 331.44, 2026: 398.08}.items():
        livre, _ = find_atrt_coeff(input_Contrat(), input_Facture(start=f"{an}-04-01", end=f"{an}-04-30"))
        print(f"stockage 04/{an} : livré {livre['coef_compensation_stockage']:6.2f}  publié {publie:6.2f}")
 
    # Transport au 1er avril 2025 : délibération 2025-35, p. 33
    publie = {"TCS": 123.58, "TCR_GRTgaz": 95.85, "TCR_Terega": 100.71,
              "TCL_GRTgaz_PITD": 56.31, "TCL_Terega_PITD": 65.94}
+   livre, _ = find_atrt_coeff(input_Contrat(), input_Facture(start="2025-04-01", end="2025-04-30"))
    print("transport 04/2025 : écart maximal", max(abs(livre[k] - v) for k, v in publie.items()))
 
 Sortie réelle :
 
 .. code-block:: text
 
-   ATRD 07/2022 : 0 options exactes sur 5
-      T1 livré [46.8, 33.23]  publié [40.44, 31.86]
-      T2 livré [163.68, 8.93]  publié [133.56, 8.56]
-      T3 livré [1100, 6.15]  publié [941.4, 6.15]
-      T4 livré [15405.24, 0.84, 236.4, 106.44]  publié [15405.24, 0.84, 204.12, 102.12]
-      TP livré [32407.2, 79.92, 62.64]  publié [36682.32, 101.88, 66.84]
-   ATRD 07/2023 : 2 options exactes sur 5
-      T1 livré [33.48, 33.23]  publié [42.24, 33.23]
-      T2 livré [130.68, 8.93]  publié [139.44, 8.93]
-      TP livré [38164.56, 106.2, 69.72]  publié [38262.96, 106.2, 69.72]
+   ATRD 07/2022 : 5 options exactes sur 5
+   ATRD 07/2023 : 5 options exactes sur 5
    ATRD 07/2024 : 5 options exactes sur 5
-      aucun écart
-   ATRD 07/2025 : 3 options exactes sur 5
-      T4 livré [21705.72, 1.18, 288.0, 143.94]  publié [21705.72, 1.18, 288.0, 144.0]
-      TP livré [48770.64, 135.48, 88.92]  publié [51721.8, 143.64, 94.32]
-   stockage 04/2020 : livré   0.00  publié  78.63
-   stockage 04/2021 : livré   0.00  publié 185.11
-   stockage 04/2022 : livré 139.07  publié 261.08
+   ATRD 07/2025 : 5 options exactes sur 5
+   ATRD 07/2026 : 5 options exactes sur 5
+   stockage 04/2020 : livré  78.63  publié  78.63
+   stockage 04/2021 : livré 185.11  publié 185.11
+   stockage 04/2022 : livré 261.08  publié 261.08
    stockage 04/2023 : livré 186.70  publié 186.70
    stockage 04/2024 : livré 139.07  publié 139.07
    stockage 04/2025 : livré 331.44  publié 331.44
+   stockage 04/2026 : livré 398.08  publié 398.08
    transport 04/2025 : écart maximal 0.0
 
-**Au-delà de 500 MWh/j en T4**, la CRE facture par tranches : 288 EUR/MWh/j jusqu'à
-500, 144 EUR/MWh/j sur le reste. La bibliothèque applique le tarif réduit à toute la
-capacité. Le bloc mesure l'écart, puis corrige les deux défauts en remplaçant la
-grille de l'objet **avant** ``calculate()`` :
+**Capacité, densité et débit.** Le bloc suivant contrôle trois règles par un calcul à la main :
 
 .. code-block:: python
 
-   fevrier = input_Facture(start="2026-02-01", end="2026-02-28", kWh_total=5_000_000)
-
-   def atrd_fixe_annuel(option, cja, grille=None, **contrat):
-       a = ATR_calculation(input_Contrat(type_tarif_acheminement=option, CAR_MWh=60000,
-                                         CJA_MWh_j=cja, **contrat), fevrier, tarif)
-       if grille:
-           a.coeff_atrd = {**a.coeff_atrd, **grille}     # grille corrigée
+   def calcul(option, debut="2026-07-01", fin="2026-07-31", kwh=100_000, options=None, **k):
+       a = ATR_calculation(input_Contrat(type_tarif_acheminement=option, **k),
+                           input_Facture(start=debut, end=fin, kWh_total=kwh), tarif, **(options or {}))
        a.calculate()
-       return a.euro_an_ATRD_fixe_total
+       return a
 
-   # T4 : tarif moyen équivalent aux deux tranches
+   # variante : T4 autour de 500 MWh/j, par tranches ou au tarif unique
    for cja in (500, 501, 600, 1000):
-       moyen = (min(cja, 500) * 288.00 + max(cja - 500, 0) * 144.00) / cja / 1000
-       corrige = atrd_fixe_annuel("T4", cja, {"souscription_annuelle_capacite_euro_kWh_j_supp500": moyen})
-       print(f"T4, {cja:4d} MWh/j : bibliothèque {atrd_fixe_annuel('T4', cja):10.2f}   "
-             f"grille CRE {corrige:10.2f} EUR/an")
+       main = min(cja, 500) * 304.92 + max(cja - 500, 0) * 152.40
+       tranches = calcul("T4", CAR_MWh=90_000, CJA_MWh_j=cja).euro_an_ATRD_souscript_capa_CJA
+       unique = calcul("T4", CAR_MWh=90_000, CJA_MWh_j=cja,
+                       options=dict(capacite_T4="tarif_unique")).euro_an_ATRD_souscript_capa_CJA
+       print(f"T4, {cja:4d} MWh/j : {tranches:9.2f} EUR/an, à la main {main:9.2f}   tarif_unique {unique:9.2f}")
 
-   # TP : grille publiée au 1er juillet 2025, commune de moins de 400 habitants/km2
-   tp_2025 = {"ATRD_fixe": 51721.80, "souscription_annuelle_capacite_euro_kWh_j": 0.14364,
-              "terme_annuel_distance_euro_m": 94.32}
-   print(f"TP, 300 MWh/j, 1,2 km : bibliothèque {atrd_fixe_annuel('TP', 300, distance=1.2):.2f}   "
-         f"grille CRE {atrd_fixe_annuel('TP', 300, tp_2025, distance=1.2):.2f} EUR/an")
+   # TP : le terme de distance dépend de la densité de la commune (hab/km2)
+   for densite, coef in ((100, 1), (1000, 1.75), (9000, 3)):
+       a = calcul("TP", CAR_MWh=90_000, CJA_MWh_j=600, distance=2.5, densite_commune_hab_km2=densite)
+       print(f"TP, {densite:4d} hab/km2 : distance {a.euro_an_terme_distance:9.2f} EUR/an, à la main {2500 * 99.84 * coef:9.2f}")
+
+   # T1 à T3 depuis le 1er juillet 2026 : débit normalisé au-delà de 40 Nm3/h
+   a = calcul("T3", CAR_MWh=1000, debit_normalise_Nm3_h=100)
+   print(f"T3, 100 Nm3/h : terme de débit {a.euro_an_terme_debit:.2f} EUR/an, à la main {5.73 * 60:.2f}")
 
 Sortie réelle :
 
 .. code-block:: text
 
-   T4,  500 MWh/j : bibliothèque  165705.72   grille CRE  165705.72 EUR/an
-   T4,  501 MWh/j : bibliothèque   93819.66   grille CRE  165849.72 EUR/an
-   T4,  600 MWh/j : bibliothèque  108069.72   grille CRE  180105.72 EUR/an
-   T4, 1000 MWh/j : bibliothèque  165645.72   grille CRE  237705.72 EUR/an
-   TP, 300 MWh/j, 1,2 km : bibliothèque 196118.64   grille CRE 207997.80 EUR/an
+   T4,  500 MWh/j : 152460.00 EUR/an, à la main 152460.00   tarif_unique 152460.00
+   T4,  501 MWh/j : 152612.40 EUR/an, à la main 152612.40   tarif_unique  76352.40
+   T4,  600 MWh/j : 167700.00 EUR/an, à la main 167700.00   tarif_unique  91440.00
+   T4, 1000 MWh/j : 228660.00 EUR/an, à la main 228660.00   tarif_unique 152400.00
+   TP,  100 hab/km2 : distance 249600.00 EUR/an, à la main 249600.00
+   TP, 1000 hab/km2 : distance 436800.00 EUR/an, à la main 436800.00
+   TP, 9000 hab/km2 : distance 748800.00 EUR/an, à la main 748800.00
+   T3, 100 Nm3/h : terme de débit 343.80 EUR/an, à la main 343.80
 
-À 501 MWh/j, la souscription de capacité est comptée **moitié trop bas** : ne concluez
-pas qu'il est rentable de dépasser 500 MWh/j.
+* **Au-delà de 500 MWh/j, seul le supplément est au tarif réduit.** Dépasser 500 MWh/j ne fait donc pas baisser la
+  facture. ``capacite_T4="tarif_unique"`` applique le tarif réduit à toute la capacité : c'est l'ancien calcul, à ne
+  prendre que pour comprendre un ancien résultat.
+* **En TP, saisissez la densité de la commune.** Sans elle, le coefficient vaut 1 et un avertissement le dit : le terme
+  de distance peut être compté jusqu'à trois fois trop bas.
+* **Débit normalisé** : débit du compteur × (1 + pression de livraison). Non saisi, le terme n'est pas compté.
 
-**Grille ATRD au 1er juillet 2026** (délibération 2026-96, p. 19), absente de la
-bibliothèque :
+**Facture à cheval sur deux grilles.** La CRE demande une répartition au nombre de jours (2025-122, p. 11 ;
+2026-96, p. 20) :
 
-.. list-table::
-   :header-rows: 1
+.. code-block:: python
 
-   * - Option
-     - Abonnement (EUR/an)
-     - Proportionnel (EUR/MWh)
-     - Capacité (EUR/MWh/j)
-     - Distance (EUR/m/an)
-   * - T1
-     - 57,48
-     - 47,57
-     - --
-     - --
-   * - T2
-     - 196,68
-     - 12,79
-     - --
-     - --
-   * - T3
-     - 1 858,68
-     - 7,57
-     - --
-     - --
-   * - T4
-     - 22 973,52
-     - 1,25
-     - 304,92 puis 152,40 au-delà de 500
-     - --
-   * - TP
-     - 54 749,88
-     - --
-     - 152,16
-     - 99,84
+   # variante : 16 juin - 15 juillet 2026, 15 jours sous chaque grille ATRD
+   for grilles in ("prorata_jours", "premier_jour"):
+       a = calcul("T2", "2026-06-16", "2026-07-15", CAR_MWh=100, options=dict(grilles=grilles))
+       print(f"{grilles:13s} : {[j for *_, j in a.repartition]} jours, terme variable {a.euro_ATRD_variable:.2f}, "
+             f"abonnement annuel {a.euro_an_ATRD_fixe_total:.2f}, total TTC {a.euro_total_TTC:.2f} EUR")
+   print(f"à la main     : terme variable {100 * (12.08 + 12.79) / 2:.2f}, abonnement annuel {(186.12 + 196.68) / 2:.2f}")
 
-S'y ajoute un terme nouveau, 5,73 EUR/an par Nm³/h, pour les clients T1 à T3 dont le
-débit normalisé dépasse 40 Nm³/h. Le terme de stockage est de 398,08 EUR/MWh/j/an au
-1er avril 2026 (délibération 2026-63, p. 6).
+   # cas refusés
+   for debut, fin, options in (("2027-01-15", "2027-02-14", {}), ("2027-04-01", "2027-04-30", {}),
+                               ("2026-07-01", "2026-07-31", dict(grilles="jours")),
+                               ("2026-07-01", "2026-07-31", dict(capacite_T4="moyenne"))):
+       try:
+           calcul("T2", debut, fin, CAR_MWh=100, options=options)
+       except ValueError as e:
+           print("refusé :", e)
+
+Sortie réelle :
+
+.. code-block:: text
+
+   prorata_jours : [15, 15] jours, terme variable 1243.50, abonnement annuel 191.40, total TTC 9053.26 EUR
+   premier_jour  : [30] jours, terme variable 1208.00, abonnement annuel 186.12, total TTC 9010.06 EUR
+   à la main     : terme variable 1243.50, abonnement annuel 191.40
+   refusé : Facture du 2027-01-15 au 2027-02-14 : aucune grille gaz à partir du 2027-02-01 (Aucun taux TICGN trouvé pour cette période.). Choisissez grilles='premier_jour' pour appliquer à toute la facture la grille du premier jour.
+   refusé : Aucun coefficient ATRT trouve pour la periode 2027-04-01.
+   refusé : grilles : 'jours' inconnu, attendu 'prorata_jours' ou 'premier_jour'
+   refusé : capacite_T4 : 'moyenne' inconnu, attendu 'tranches' ou 'tarif_unique'
+
+* **La répartition s'applique à tous les postes** : ATRD, transport, stockage, CTA et accise. La CRE ne l'écrit que pour
+  la distribution ; la bibliothèque l'étend aux autres. ``atr.repartition`` donne les périodes et leurs jours.
+* ``grilles="premier_jour"`` applique la grille du premier jour à toute la facture. C'est l'ancien calcul.
 
 .. _gaz_accise_cta:
 
@@ -1685,7 +1869,8 @@ débit normalisé dépasse 40 Nm³/h. Le terme de stockage est de 398,08 EUR/MWh
    ACCISE = {"2018-01": 8.45, "2019-01": 8.45, "2020-01": 8.45, "2021-01": 8.43, "2022-01": 8.41, "2023-01": 8.37,
              "2024-01": 16.37, "2025-01": 17.16, "2025-08": 15.43, "2026-02": 16.39, "2026-08": 16.66}
    # Coefficient de la CTA transport au 1er juillet : CRE 2021-156, 2022-131, 2023-122, 2024-82, 2025-119
-   CTA = {2021: 0.8329, 2022: 0.8413, 2023: 0.8351, 2024: 0.8357, 2025: 0.8321}
+   # et, pour 2026, projet d'arrêté (CRE 2026-98, p. 2)
+   CTA = {2021: 0.8329, 2022: 0.8413, 2023: 0.8351, 2024: 0.8357, 2025: 0.8321, 2026: 0.7271}
 
    exacts = 0
    for mois, publie in ACCISE.items():
@@ -1704,18 +1889,16 @@ Sortie réelle :
 
 .. code-block:: text
 
-   accise 2026-08 : livré 16.39, publié 16.66
-   accise : 10 périodes exactes sur 11
-   CTA 07/2021 : taux (0.208, 0.0471), coefficient livré 0.8321, publié 0.8329
-   CTA 07/2022 : taux (0.208, 0.0471), coefficient livré 0.8321, publié 0.8413
+   accise : 11 périodes exactes sur 11
+   CTA 07/2021 : taux (0.208, 0.0471), coefficient livré 0.8329, publié 0.8329
+   CTA 07/2022 : taux (0.208, 0.0471), coefficient livré 0.8413, publié 0.8413
    CTA 07/2023 : taux (0.208, 0.0471), coefficient livré 0.8351, publié 0.8351
    CTA 07/2024 : taux (0.208, 0.0471), coefficient livré 0.8357, publié 0.8357
    CTA 07/2025 : taux (0.208, 0.0471), coefficient livré 0.8321, publié 0.8321
+   CTA 07/2026 : taux (0.208, 0.0471), coefficient livré 0.7271, publié 0.7271
 
-* **L'accise vaut 16,66 EUR/MWh depuis le 1er août 2026.** La bibliothèque refuse encore les factures de
-  cette période, faute de grilles de réseau (piège 1). Quand elles seront livrées, vérifiez l'accise appliquée ;
-  au besoin, saisissez ``input_Tarif(ticgn_rate=0.01666)``, ou ``gas_excise_EUR_kWh`` dans ``EnergyBill``.
-* **L'erreur de coefficient en 2021 et 2022 est négligeable** : 0,04 % de l'abonnement de distribution au plus.
+* **L'accise vaut 16,66 EUR/MWh depuis le 1er août 2026.** Pour un autre taux, saisissez
+  ``input_Tarif(ticgn_rate=...)`` en EUR/**kWh**, ou ``gas_excise_EUR_kWh`` dans ``EnergyBill``.
 
 **Accise réduite.** Elle concerne les entreprises grandes consommatrices d'énergie : achats d'énergie d'au
 moins 3 % de la valeur de la production, ou taxes énergétiques de plus de 0,5 % de la valeur ajoutée. Il faut
@@ -1749,7 +1932,7 @@ Voir aussi : :doc:`guide_audit_facture` (lecture des tableaux par section).
 
    **Source** : une facture réelle de février 2026 (T4, 109 MWh/j), fournie par
    l'auteur de l'exemple ; délibérations de la CRE 2022-126, 2023-123, 2024-40
-   (traduction anglaise de la CRE), 2025-35, 2025-122 et 2026-63. Taxes : ministère de
+   (traduction anglaise de la CRE), 2025-35, 2025-122, 2026-63 et 2026-96. Taxes : ministère de
    la Transition écologique, *Guide 2026 sur la fiscalité des énergies*, p. 17-18 ; DGFiP, notice
    2040-TIC, cadre 2 ; avis de la CRE 2021-156, 2022-131, 2023-122, 2024-82 et 2025-119, p. 2.
    **Montage** : facture recalculée en section 4.1, grilles comparées en section 4.5,
@@ -1767,45 +1950,40 @@ Voir aussi : :doc:`guide_audit_facture` (lecture des tableaux par section).
       * - Même facture : abonnement transport, modulation estimée
         - 4 176,67 EUR
         - **5 215,47 EUR**
-      * - ATRD 07/2024, 5 options
-        - 2024-40
+      * - ATRD de juillet 2022 à 2026, 5 options
+        - 5 délibérations
         - exacte
-      * - ATRD 07/2025, T1 à T3 et T4 jusqu'à 500 MWh/j
-        - 2025-122
-        - exacte
-      * - ATRD 07/2025, option TP
-        - 51 721,80 EUR/an
-        - **48 770,64** (grille de 2024)
-      * - ATRD 07/2022, 5 options
-        - 2022-126
-        - **aucune exacte**
+      * - T4 de 600 MWh/j, 2026-2027
+        - 167 700,00 EUR/an
+        - 167 700,00
+      * - TP, 2,5 km, 1 000 hab/km², 2026-2027
+        - 436 800,00 EUR/an
+        - 436 800,00
+      * - Facture à cheval, terme variable
+        - 1 243,50 EUR
+        - 1 243,50
       * - Transport 04/2025 (TCS, TCR, TCL PITD)
         - 2025-35
         - exact
-      * - Stockage 04/2022
-        - 261,08 EUR/MWh/j/an
-        - **139,07**
-
-      * - Accise, 01/2018 à 07/2026
-        - 10 taux
+      * - Stockage, avril 2020 à 2026
+        - 7 valeurs
+        - exactes
+      * - Accise, 01/2018 à 01/2027
+        - 11 taux
         - exacts
-      * - Accise à partir du 01/08/2026
-        - 16,66 EUR/MWh
-        - **16,39**
       * - CTA, taux de 20,80 % et 4,71 %
         - 2021 à 2025
         - exacts
-      * - Coefficient de CTA, 2023 à 2025 / 2021 / 2022
-        - 3 valeurs / 0,8329 / 0,8413
-        - exactes / **0,8321** / **0,8321**
+      * - Coefficient de CTA, 2021 à 2026
+        - 6 valeurs
+        - exactes
 
-   **Ce que disent les chiffres.** Les grilles récentes sont justes pour les options
-   courantes. Les erreurs portent sur l'option TP, sur les T4 au-delà de 500 MWh/j et
-   sur les périodes antérieures à juillet 2024.
+   **Ce que disent les chiffres.** Grilles, stockage, taxes et règles de calcul sont ceux
+   des textes. Le seul écart est la modulation, que la bibliothèque estime si vous ne la
+   donnez pas.
 
-   **Conclusion.** Pour T1 à T4 jusqu'à 500 MWh/j, la distribution est validée de
-   juillet 2024 à juin 2026 et le transport d'avril 2025 à mars 2026, à condition de
-   donner la modulation ou l'abonnement transport facturé. Ailleurs, corrigez la
-   grille (section 4.5). Ne sont pas contrôlés : les grilles ATRD d'avant
-   juillet 2022, le transport d'avant avril 2025, les coefficients Zi, l'accise d'avant
-   2018 et la CTA d'avant juillet 2021.
+   **Conclusion.** Distribution validée de juillet 2022 à juin 2027 pour les cinq options.
+   Donnez la modulation ou l'abonnement transport facturé pour que le transport soit juste.
+   Ne sont pas contrôlés ici : les grilles ATRD d'avant juillet 2022 (relues par les tests
+   de la bibliothèque depuis juillet 2019), les termes de transport hors avril 2025, les
+   coefficients Zi, l'accise d'avant 2018 et la CTA d'avant juillet 2021.

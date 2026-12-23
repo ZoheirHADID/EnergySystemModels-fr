@@ -1,22 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Vanne d'équilibrage">
-  <title>Vanne d'équilibrage</title>
-  <desc>Vanne d'équilibrage (ISO 14617-8) à volant de réglage et deux prises de pression de mesure.</desc>
-  <metadata>{"standard": "pictogramme ESM", "ref": "", "name": "Vanne d'équilibrage", "ports": [{"id": "port-w", "x": 8, "y": 62, "dir": "w", "role": "inlet"}, {"id": "port-e", "x": 92, "y": 62, "dir": "e", "role": "outlet"}]}</metadata>
-  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <polygon points="30,51 30,73 50,62"/>
-    <polygon points="70,51 70,73 50,62"/>
-    <line x1="30" y1="62" x2="8" y2="62"/>
-    <line x1="70" y1="62" x2="92" y2="62"/>
-    <line x1="50" y1="62" x2="50" y2="36"/>
-    <line x1="40" y1="36" x2="60" y2="36"/>
-    <line x1="20" y1="62" x2="20" y2="46"/>
-    <circle cx="20" cy="42" r="4"/>
-    <line x1="80" y1="62" x2="80" y2="46"/>
-    <circle cx="80" cy="42" r="4"/>
-  </g>
-  <g class="ports">
-    <circle class="port" cx="8" cy="62" r="2.0" fill="#000000" stroke="none" data-port="port-w" data-dir="w" data-role="inlet"/>
-    <circle class="port" cx="92" cy="62" r="2.0" fill="#000000" stroke="none" data-port="port-e" data-dir="e" data-role="outlet"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Vanne d’équilibrage / de réglage">
+  <title>Vanne d’équilibrage / de réglage</title>
+  <metadata>{&quot;standard&quot;: &quot;ISO 4067-1, Pratique courante&quot;, &quot;name&quot;: &quot;Vanne d’équilibrage / de réglage&quot;, &quot;pid_id&quot;: &quot;vanne-equilibrage&quot;, &quot;categorie&quot;: &quot;van&quot;, &quot;dexpi&quot;: &quot;OperatedValve&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 0, &quot;y&quot;: 32, &quot;dir&quot;: &quot;w&quot;}, {&quot;id&quot;: &quot;port-1&quot;, &quot;x&quot;: 64, &quot;y&quot;: 32, &quot;dir&quot;: &quot;e&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><path d="M0 32H12M52 32H64" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M12 20L52 44V20L12 44Z" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M16 50L48 14" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M48 14L46.1 20.7L41.5 16.7Z" fill="#000000" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></g>
 </svg>

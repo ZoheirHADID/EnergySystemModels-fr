@@ -392,14 +392,12 @@ Paramètres à personnaliser
 Pièges
 ------
 
-* **IND-UT-133** : ``taux_freinage`` est une **fraction** (0,30 pour 30 %). Saisir 30
-  est refusé (version 202612100008 ou plus récente).
-* **IND-UT-138 et IND-UT-139** : ``rendement`` est aussi une fraction, mais **rien ne
-  contrôle la saisie**. Avec 40 au lieu de 0,40, IND-UT-138 rend un volume 171 fois trop
-  grand (voir le contrôle ci-dessous).
+* **IND-UT-133, 138 et 139** : ``taux_freinage`` et ``rendement`` sont des **fractions**
+  (0,30 pour 30 %), alors que les fiches les expriment en %. Une valeur hors de 0 à 1 est
+  refusée.
 * **IND-UT-131** : il n'y a pas de forfait entre 10 et 40 °C ; le calcul est refusé.
-* **IND-UT-135** : la fiche couvre des consignes de 12 à 21 °C. Hors de cette plage, le
-  calcul s'arrête sur ``UnboundLocalError``, un message qui ne dit pas la cause.
+* **IND-UT-135** : ``Supply_Temperature`` est la consigne au départ du groupe froid. La
+  fiche couvre 12 à 21 °C ; hors de cette plage, le calcul est refusé.
 
 Contrôle sur les fiches officielles
 -----------------------------------
@@ -500,15 +498,14 @@ jour.
 
    # cas refusés
    for fiche, p in (("IND-UT-131", dict(fonctionnement="1*8h", Temperature=25, Geometry="plan", S=100)),
-                    ("IND-UT-133", dict(heures_fonctionnement=2000, taux_freinage=30, puissance_utile=75))):
+                    ("IND-UT-133", dict(heures_fonctionnement=2000, taux_freinage=30, puissance_utile=75)),
+                    ("IND-UT-135", dict(fonctionnement="1*8h", Department=75, Supply_Temperature=25, puissance_nominale=100)),
+                    ("IND-UT-138", dict(D=5000, Precup=300, rendement=40, Pconso=50)),
+                    ("IND-UT-139", dict(rendement=90, capacite_stockage=100, nb_cycles=200))):
        try:
            calcul_CEE(fiche, date_engagement="2026-09-28", **p)
        except ValueError as e:
            print("refusé :", e)
-   # saisie fausse acceptée
-   for r in (0.40, 40):
-       kwh = calcul_CEE("IND-UT-138", date_engagement="2026-09-28", D=5000, Precup=300, rendement=r, Pconso=50)
-       print("IND-UT-138, rendement =", r, "->", mwh(kwh))
 
 Sortie réelle :
 
@@ -517,8 +514,9 @@ Sortie réelle :
    417 montants, 32 fiches, 0 écart
    refusé : IND-UT-131 vA37-2 : température du fluide 25.0 °C hors des plages de la fiche (-80 < T <= 10 ou T > 40).
    refusé : IND-UT-133 : taux_freinage = 30 est une fraction entre 0 et 1 (0.05 pour 5 %).
-   IND-UT-138, rendement = 0.4 -> 4 946.9 MWh cumac
-   IND-UT-138, rendement = 40 -> 844 506.5 MWh cumac
+   refusé : IND-UT-135 : Supply_Temperature = 25 °C hors de la plage de la fiche, 12 à 21 °C (température de consigne du réseau hydraulique, au départ du groupe froid).
+   refusé : IND-UT-138 : rendement = 40 est une fraction entre 0 et 1 (0.12 pour 12 %).
+   refusé : IND-UT-139 : rendement = 90 est une fraction entre 0 et 1 (0.9 pour 90 %).
 
 .. admonition:: Validation : 417 montants des fiches officielles
    :class: validation

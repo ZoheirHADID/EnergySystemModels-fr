@@ -668,17 +668,18 @@ Pièges
    (``AcciseNonVerifieeWarning``) : saisissez-le. Détail et taux :
    :ref:`turpe_accise_tarifs_reduits`.
 
-3. **Gaz : grilles jusqu'en 2026.** Les coefficients ATRT s'arrêtent au
-   31 mars 2026 et les coefficients ATRD au 30 juin 2026 : une facture
-   ultérieure lève ``ValueError: Aucun coefficient ATRT trouve``. Certaines grilles
-   livrées sont fausses (TP, T4 au-delà de 500 MWh/j, périodes d'avant juillet
-   2024) : voir la section 4.5 de :doc:`contrat_gaz`.
+3. **Gaz : grilles jusqu'à début 2027.** L'accise s'arrête au 31 janvier 2027, le transport au
+   31 mars 2027 et la distribution au 30 juin 2027 ; au-delà, le calcul est refusé. Une facture à
+   cheval sur deux grilles est répartie au nombre de jours : si le fournisseur applique la grille du premier
+   jour, saisissez ``gas_grid_split="premier_jour"`` dans ``EnergyBill``. Contrôle des grilles : section 4.5 de
+   :doc:`contrat_gaz`.
 
 4. **Option TP.** ``type_tarif_acheminement="TP"`` exige
    ``input_Contrat(distance=...)`` en km : abonnement, souscription de
    capacité (CJA × tarif annuel) et terme à la distance (EUR/m/an) sont
-   proratisés ; l'option TP n'a pas de terme proportionnel. Elle levait
-   ``KeyError`` avant le 28/09/2026.
+   proratisés ; l'option TP n'a pas de terme proportionnel. Saisissez aussi
+   ``densite_commune_hab_km2`` (``commune_density_hab_km2`` dans ``EnergyBill``) : au-delà de 400 hab/km², le
+   terme à la distance est multiplié par 1,75, puis par 3 au-delà de 4 000.
 
 5. **Gaz : un seul seuil de proratisation.** ATRD, ATRT, compensation de
    stockage et CTA suivent la même règle : une facture de 28 à 35 jours porte
@@ -697,10 +698,10 @@ Pièges
    les autres (elle l'était cent fois trop cher avant le 28/09/2026), et la
    dernière tranche du 23NM (au-delà de 2 500 thermies/mois) est facturée.
 
-9. **Sonalgaz HTA : une taxe nulle est ignorée.** Saisir 0 pour la taxe sur les
-   produits énergétiques applique quand même 3 cDA/kWh. Sur la facture de février
-   2025 de la section suivante, le total est alors trop haut de 392,47 DA. Si la
-   taxe ne figure pas sur votre facture, saisissez ``1e-9``.
+9. **Sonalgaz HTA : saisissez 0 si la taxe ne figure pas sur la facture.** Sans saisie
+   (``None``), la taxe sur les produits énergétiques vaut 3 cDA/kWh en HTA et 0 en basse tension. Sur la
+   facture de février 2025 de la section suivante, l'oublier rend le total trop haut de 392,47 DA. Une valeur
+   négative est refusée.
 
 10. **Sonalgaz : TVA à 19 % partout.** Ce taux est vérifié sur des factures HTA et
     haute pression. Il ne l'est pas pour les ménages (codes 5x et 23) : comparez la
@@ -746,7 +747,7 @@ imprimé, le montant calculé et l'écart :
    elec_dz = dict(family="SONALGAZ_elec", tariff_code="42", start="2025-02-01", end="2025-02-28",
                   PMD_kW=80, PMA_kW=37, kWh_hors_pointe=9665.97, kWh_pointe=3416.34,
                   kvarh_reactif=11540.32, housing_tax_DA=100,
-                  energy_products_tax_cDA_kWh=1e-9)   # taxe absente de la facture (piège 9)
+                  energy_products_tax_cDA_kWh=0)   # taxe absente de la facture (piège 9)
    # 4) Gaz Sonalgaz, tarif 11, mars 2025
    gaz_dz = dict(family="SONALGAZ_gaz", tariff_code="11", start="2025-03-01", end="2025-03-31",
                  DMD_thermie_h=40000, DMA_thermie_h=37079, thermies=23177817.83,
@@ -1040,7 +1041,7 @@ Voir aussi : :doc:`contrat_electricite`, :doc:`contrat_gaz`,
         - 94 292,37
       * - Électricité Sonalgaz 42, février 2025 : total
         - 71 287,00 DA
-        - 71 287,00 (393 de trop si la taxe est saisie à 0)
+        - 71 287,00 (392 de trop si la taxe n'est pas saisie)
       * - Gaz Sonalgaz 11, mars 2025 : total
         - 5 143 756,99 DA
         - 5 143 756,99

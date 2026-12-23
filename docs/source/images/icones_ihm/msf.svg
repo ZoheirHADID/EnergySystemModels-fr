@@ -1,18 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Dessalement MSF">
-  <title>Dessalement MSF</title>
-  <desc>Distillation par détentes successives (MSF) : étages en cascade, niveau de saumure décroissant, faisceau condenseur en tête.</desc>
-  <metadata>{"standard": "pictogramme ESM", "ref": "", "name": "Dessalement MSF", "ports": []}</metadata>
-  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="8" y="24" width="84" height="46"/>
-    <line x1="8" y1="34" x2="92" y2="34"/>
-    <line x1="29" y1="42" x2="29" y2="70"/>
-    <line x1="50" y1="42" x2="50" y2="70"/>
-    <line x1="71" y1="42" x2="71" y2="70"/>
-    <path d="M 9.5 56 q 2.6 -3 5.2 0 t 5.2 0 t 5.2 0 t 5.2 0"/>
-    <path d="M 30.5 59 q 2.6 -3 5.2 0 t 5.2 0 t 5.2 0 t 5.2 0"/>
-    <path d="M 51.5 62 q 2.6 -3 5.2 0 t 5.2 0 t 5.2 0 t 5.2 0"/>
-    <path d="M 72.5 65 q 2.6 -3 5.2 0 t 5.2 0 t 5.2 0 t 5.2 0"/>
-    <text x="50" y="92" font-family="Segoe UI, Arial, sans-serif" font-weight="bold" font-size="17" fill="#000000" stroke="none" text-anchor="middle">MSF</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Évaporateur concentrateur">
+  <title>Évaporateur concentrateur</title>
+  <metadata>{&quot;standard&quot;: &quot;ISO 10628-2&quot;, &quot;name&quot;: &quot;Évaporateur concentrateur&quot;, &quot;pid_id&quot;: &quot;evaporateur-conc&quot;, &quot;categorie&quot;: &quot;sep&quot;, &quot;dexpi&quot;: &quot;Evaporator&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 32, &quot;y&quot;: 4, &quot;dir&quot;: &quot;n&quot;}, {&quot;id&quot;: &quot;port-1&quot;, &quot;x&quot;: 32, &quot;y&quot;: 60, &quot;dir&quot;: &quot;s&quot;}, {&quot;id&quot;: &quot;port-2&quot;, &quot;x&quot;: 0, &quot;y&quot;: 40, &quot;dir&quot;: &quot;w&quot;}, {&quot;id&quot;: &quot;port-3&quot;, &quot;x&quot;: 64, &quot;y&quot;: 40, &quot;dir&quot;: &quot;e&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><rect x="14" y="4" width="36" height="56" rx="10" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M16 40L18.7 35L24.0 45L29.3 35L34.7 45L40.0 35L45.3 45L48 40" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M0 40H16M48 40H64" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></g>
 </svg>

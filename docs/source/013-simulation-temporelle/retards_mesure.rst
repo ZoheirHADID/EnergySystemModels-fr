@@ -149,11 +149,14 @@ Cas limites
    essai("secondes puis date", lambda: deux_pas(FirstOrderLag(30.0), "2026-01-01 00:00:20"))
    essai("convention inconnue", lambda: deux_pas(PlugFlowDelay(1.0, hold="milieu"), 20, 0.01))
 
-   # acceptés sans avertir
    essai("constante de temps négative", lambda: deux_pas(FirstOrderLag(-30.0), 20))
    essai("volume négatif", lambda: deux_pas(PlugFlowDelay(-1.0), 20, 0.01))
+   essai("une mesure manquante", lambda: FirstOrderLag(30.0).update(10, math.nan))
+
+   # une série à trou : on saute la mesure absente, le calcul reprend à la suivante
    sonde = FirstOrderLag(30.0)
-   essai("une mesure manquante", lambda: [sonde.update(t, x) for t, x in ((0, 20.0), (10, math.nan), (20, 70.0), (30, 70.0))])
+   valeurs = [sonde.update(t, x) for t, x in ((0, 20.0), (10, math.nan), (20, 70.0), (30, 70.0)) if math.isfinite(x)]
+   print("série sans la mesure absente :", [round(v, 1) for v in valeurs])
 
 Sortie réelle :
 
@@ -162,12 +165,13 @@ Sortie réelle :
    temps qui recule : FirstOrderLag : le temps recule (-10 s) ; appeler reset()
    secondes puis date : FirstOrderLag : horodatage en date apres un horodatage en secondes
    convention inconnue : PlugFlowDelay : tenue 'milieu' inconnue (attendu forward ou backward)
-   constante de temps négative : 70.0
-   volume négatif : 70.0
-   une mesure manquante : [20.0, nan, nan, nan]
+   constante de temps négative : FirstOrderLag : tau_s >= 0 requis, recu -30.0
+   volume négatif : PlugFlowDelay : volume_m3 >= 0 requis, recu -1.0
+   une mesure manquante : FirstOrderLag : entree nan a l'instant 10
+   série sans la mesure absente : [20.0, 44.3, 51.6]
 
-Une constante de temps ou un volume négatif supprime le retard sans avertir. Une seule valeur manquante (``nan``) rend
-toutes les suivantes inutilisables : complétez la série avant le calcul. Ces points sont signalés à la bibliothèque.
+Une constante de temps ou un volume négatif est refusé ; zéro supprime le retard. Une valeur manquante (``nan``) arrête le
+calcul et donne l'instant : complétez la série avant le calcul, ou sautez ce pas.
 
 Pièges
 ------
@@ -177,7 +181,8 @@ Pièges
 * **Pas trop long.** La sortie du tuyau change à un instant multiple du pas. Prenez au plus un dixième du retard.
 * **Pas de perte thermique ni de mélange.** L'eau arrive à sa température de départ, d'un seul coup. En réalité, le tuyau
   absorbe de la chaleur et le front s'étale. Pour les pertes, voir :doc:`../004-hydraulic/temperatures_reseau`.
-* **Débit nul ou inversé.** Le contenu du tuyau reste figé. Un débit négatif est traité comme nul.
+* **Débit nul ou inversé.** Le contenu du tuyau reste figé. Un débit négatif est traité comme nul, avec un
+  avertissement.
 
 Contrôle : définition d'ASHRAE et calculs à la main
 ---------------------------------------------------

@@ -1,7 +1,6 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <path d="M16 54 L22 20 H42 L48 54 Z" fill="#000000" stroke="#000000" stroke-width="2"/>
-  <path d="M22 20 Q32 12 42 20" fill="none" stroke="#000000" stroke-width="2"/>
-  <path d="M26 16 q-3 -6 3 -8 M34 16 q3 -6 -3 -8" fill="none" stroke="#000000" stroke-width="2"/>
-  <path d="M20 40 h24" stroke="#000000" stroke-width="1.5" stroke-dasharray="2 2"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 76" width="68" height="76" role="img" aria-label="Tour de refroidissement à tirage mécanique">
+  <title>Tour de refroidissement à tirage mécanique</title>
+  <metadata>{&quot;standard&quot;: &quot;ISO 10628-2, ISO 14617&quot;, &quot;name&quot;: &quot;Tour de refroidissement à tirage mécanique&quot;, &quot;pid_id&quot;: &quot;tour-forcee&quot;, &quot;categorie&quot;: &quot;ech&quot;, &quot;dexpi&quot;: &quot;CoolingTower&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 64, &quot;y&quot;: 34, &quot;dir&quot;: &quot;e&quot;}, {&quot;id&quot;: &quot;port-1&quot;, &quot;x&quot;: 64, &quot;y&quot;: 58, &quot;dir&quot;: &quot;e&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><path d="M10 66L18 18H46L54 66Z" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M22 10H42M32 10V18" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><ellipse cx="26" cy="10" rx="6" ry="2" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><ellipse cx="38" cy="10" rx="6" ry="2" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M54 34H64M54 58H64" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M22 34H44" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" /></g>
 </svg>
-

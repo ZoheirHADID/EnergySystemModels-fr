@@ -105,7 +105,8 @@ donne sa température (``T`` en K, ``T_degC`` en °C) ; avant, ``T`` vaut ``None
      - ``h``, ``area``
    * - ``NaturalConvectionHorizontalCylinder``
      - convection naturelle autour d'un tube ; h dépend de la température de surface
-     - ``diameter``, ``length``, ``RH`` (``beta``, ``g`` facultatifs)
+     - ``diameter``, ``length`` (``beta``, ``g``, ``air_properties`` facultatifs ;
+       ``RH`` ne sert qu'avec ``air_properties='ambiante'``)
    * - ``Radiation``
      - surface grise vers une grande enceinte, σ CODATA (``scipy``) ;
        Cengel & Ghajar 2015, éq. 13-37
@@ -166,11 +167,13 @@ rayonnement **en parallèle** vers l'air ambiant.
 
 .. code-block:: text
 
-   Déperdition 587.8 W : convection 220.2 W, rayonnement 367.7 W
-   Surface de l'isolant 26.11 °C, h naturel 3.177 W/m².K
+   Déperdition 588.0 W : convection 221.0 W, rayonnement 366.9 W
+   Surface de l'isolant 26.10 °C, h naturel 3.196 W/m².K
 
-Avec les hypothèses de :doc:`pipe_insulation_analysis` (``beta=0.0034``,
-``g=9.81``, σ = 5,670373·10⁻⁸ et son propre coefficient de film), le réseau
+Les propriétés de l'air sont prises à la température de film
+(``air_properties='film'``).
+
+Avec les hypothèses de :doc:`pipe_insulation_analysis` (``g=9.81``, σ = 5,670373·10⁻⁸ et son propre coefficient de film), le réseau
 retrouve ce modèle à 10⁻⁹ près sur cinq cas chauds, froids et proches de
 l'ambiance (tests ``test/HeatTransfer/test_thermal_network.py``).
 

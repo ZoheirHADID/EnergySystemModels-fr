@@ -51,7 +51,10 @@ Paramètres
   ``precision_absolue`` / ``precision_relative`` de ``table_incertitude`` ;
 * **conformite_sur_valeurs_arrondies** (**défaut** ``True``) : le verdict de
   conformité est rendu sur R² et CV(RMSE) **arrondis à deux décimales**. Passez
-  ``False`` pour juger sur les valeurs brutes (voir la note plus bas).
+  ``False`` pour juger sur les valeurs brutes (voir la note plus bas) ;
+* **ddof_constante_imposee** (**défaut** ``'n-p'``) : degrés de liberté avec une constante imposée. Elle
+  n'est pas estimée, elle n'en consomme donc pas (Dodge, p. 496). ``'n-p-1'`` rend l'ancien calcul. Sans effet
+  si la constante est estimée.
 
 Valeurs de retour
 -----------------
@@ -96,6 +99,9 @@ Critères de conformité
    distinction mensuel/horaire. Ils n'ont **pas de source relue** : l'IPMVP
    détenu ne les donne pas et l'ASHRAE Guideline 14 n'est pas dans la
    bibliothèque. Si votre contrat fixe des seuils, ce sont eux qui s'appliquent.
+
+**Student** : une variable est retenue si :math:`|t|` dépasse le seuil à 95 % (Dodge, p. 493). Une variable à
+effet négatif est donc jugée comme une autre.
 
 .. warning::
    Avec le défaut ``conformite_sur_valeurs_arrondies=True``, R² et CV(RMSE) sont
@@ -186,7 +192,8 @@ Formule (identique au calcul Excel M&V) :
    \text{prec}_{\text{abs}}(m) = t \cdot rmse \cdot \sqrt{m}
 
 où :math:`m` est le nombre de mois. Cette formule omet l'erreur sur les
-coefficients du modèle, sensible sur un contrat long : l'effet est chiffré dans
+coefficients du modèle, sensible sur un contrat long. ``erreur_coefficients=True``
+l'ajoute, à partir des variables de la référence (``X_reference``) : voir
 :doc:`mesure_economies`. La fonction est **pure** (aucun effet de
 bord) et retourne un ``dict`` contenant les clés ``contrat`` et ``reporting``
 (chacune : ``mois``, ``economie_kwh``, ``precision_absolue_kwh``,
@@ -227,12 +234,11 @@ Références
         - 1,721
       * - s², constante imposée à 0
         - 1,8
-        - 1,976
+        - 1,796
 
    **Ce que disent les chiffres.** Coefficients, erreurs-types, R² et ``rmse``
-   sont exacts à l'arrondi près quand la constante est estimée. Quand elle est
-   imposée, ``rmse`` est surestimé (``ddof`` trop petit de 1).
+   sont exacts à l'arrondi près, que la constante soit estimée ou imposée.
 
-   **Conclusion.** La statistique est validée à constante libre. Ne sont validés
+   **Conclusion.** La statistique est validée avec et sans constante. Ne sont validés
    ni les seuils de conformité (sans source relue), ni l'exclusion par z-score,
    ni ``incertitude_savings``.

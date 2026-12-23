@@ -307,6 +307,8 @@ Pièges et refus
        m.calculate()
 
    for nom, essai in (("niveau oublié", lambda: annee(None)),
+                      ("niveau nul", lambda: annee(0.0)),
+                      ("niveau infini", lambda: annee(float("inf"))),
                       ("un seul mois", lambda: annee({1: 80.0})),
                       ("météo de 2026, incomplète", lambda: annee(60.0, meteo=2026)),
                       ("dates sans fuseau", essai_fuseau),
@@ -321,6 +323,8 @@ Sortie réelle :
 .. code-block:: text
 
    niveau oublié : price_level_EUR_MWh requis : prix moyen par mois {1: ..., 12: ...} ou moyenne de la période (marché à terme, budget). Aucun défaut : il dépend du gaz et du CO2
+   niveau nul : price_level_EUR_MWh : niveaux finis et strictement positifs requis
+   niveau infini : price_level_EUR_MWh : niveaux finis et strictement positifs requis
    un seul mois : price_level_EUR_MWh : mois 2027-02 manquant
    météo de 2026, incomplète : history : 2953 heures manquantes autour de 2026
    dates sans fuseau : scenario : index de dates AVEC fuseau horaire requis (sinon l'heure légale et les changements d'heure sont ambigus)
@@ -397,7 +401,8 @@ Dans l'IHM : le nœud « Prix spot France (prévision) »
 Le nœud 717 fait le même calcul sans code. Choisissez l'horizon :
 
 * **Année heure par heure (hors ligne)** : champs ``Année : …``, mêmes réglages que
-  ``AnnualHourlyPrice``. Les prix moyens se saisissent par mois, séparés par « ; ».
+  ``AnnualHourlyPrice``. Les prix moyens se saisissent par mois, séparés par « ; ». La répartition
+  « Quantiles (monotone restituée) » se choisit dans la même liste que le défaut.
 * **Demain par LEAR** : champ ``Demain : jour à prévoir`` (vide = demain). Le calcul tourne
   en tâche de fond.
 

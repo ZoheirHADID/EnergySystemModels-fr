@@ -264,7 +264,7 @@ Sortie réelle :
 
 .. code-block:: text
 
-   au mois   : 2383.45 EUR
+   au mois  : 2383.45 EUR
    au prorata: 2399.12 EUR
 
 **Ce que la variante mesure, au centime.** L'oubli de ``facturation_fixe="mois"``

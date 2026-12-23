@@ -106,8 +106,8 @@ pourcentage de la valeur » de référence).
 ``incertitude_savings`` — précision de l'économie annoncée (niveau 90 %) : sur
 60 mois, 234 139 kWh à ± 3 765 kWh (précision relative 0,016) ; sur 12 mois,
 46 828 kWh à ± 1 684 kWh (0,036). La précision relative s'améliore avec la durée
-cumulée, mais moins vite que la fonction ne l'annonce : voir
-`Ce que l'incertitude annoncée ne compte pas`_.
+cumulée, mais moins vite que ce calcul simple ne l'annonce : voir
+`Compter l'erreur du modèle`_.
 
 Paramètres à personnaliser
 --------------------------
@@ -148,6 +148,22 @@ Ceux de ``incertitude_savings`` :
      - Niveau de confiance de la précision annoncée
      - 0,80 à 0,95
      - 0,8
+   * - ``erreur_coefficients``
+     - Ajoute l'erreur sur les coefficients du modèle ; demande ``X_reference``
+     - ``True`` sur un contrat long
+     - ``False``
+   * - ``X_reference``
+     - Variables explicatives de la référence, sans les mois exclus (n lignes)
+     - —
+     - ``None``
+   * - ``X_contrat``, ``X_reporting``
+     - Variables des mois prédits, une ligne par mois. Sans elles, conditions moyennes de la référence
+     - —
+     - ``None``
+   * - ``constante_estimee``
+     - ``False`` si le modèle est à constante imposée
+     - —
+     - ``True``
 
 Variante : exigence de confiance à 95 %
 ---------------------------------------
@@ -183,16 +199,16 @@ de 1,673) ; avec un gain attendu plus faible, la précision **relative** se dég
 précision relative reste nettement inférieure à 50 % : c'est ce calcul qui dit si
 le compteur et le modèle suffisent à la démontrer.
 
-Ce que l'incertitude annoncée ne compte pas
--------------------------------------------
+Compter l'erreur du modèle
+--------------------------
 
+Pour un contrat de plusieurs années, passez ``erreur_coefficients=True``. Par défaut,
 ``incertitude_savings`` ne retient que la dispersion des relevés : t · rmse · √m.
 Les coefficients du modèle sont eux aussi estimés, sur un nombre limité de mois.
 Pour une valeur prévue, la variance est σ² (1 + 1/n + …) et non σ² (Cornillon et
 Matzner-Løber, *Régression avec R*, Springer, 2011, éq. 1.7 p. 20). Cette erreur
 est **commune à tous les mois** prédits : elle croît comme m, pas comme √m. Le
-bloc suivant l'ajoute, en répétant les 12 premiers mois de suivi sur la durée du
-contrat.
+bloc suivant répète les 12 premiers mois de suivi sur la durée du contrat, et refait le calcul à la main.
 
 .. code-block:: python
 
@@ -200,23 +216,40 @@ contrat.
    suivi = X[X.index >= datetime(2021, 10, 1)]["DJU"].to_numpy()[:12]    # 12 mois de suivi
    for annees in (1, 5):
        m = 12 * annees
+       r = incertitude_savings(rmse, ddof, moyenne, gain_pct=0.18, duree_contrat_mois=m, duree_reporting_mois=12,
+                               niveau_confiance=0.9, erreur_coefficients=True, X_reference=X[mask],
+                               X_contrat=np.tile(suivi, annees))["contrat"]
        somme = np.array([m, annees * suivi.sum()])                       # somme des lignes [1, DJU]
        variance = m + somme @ np.linalg.inv(A.T @ A) @ somme
        simple = inc["stat_t"] * rmse * np.sqrt(m)
-       complete = inc["stat_t"] * rmse * np.sqrt(variance)
-       print(f"{m:2d} mois : ± {simple:5.0f} kWh annoncés, ± {complete:5.0f} kWh "
-             f"avec l'erreur du modèle (x {complete / simple:.2f})")
+       main = inc["stat_t"] * rmse * np.sqrt(variance)
+       complete = r["precision_absolue_kwh"]
+       print(f"{m:2d} mois : ± {simple:5.0f} kWh par défaut, ± {complete:5.0f} kWh "
+             f"avec l'erreur du modèle (x {complete / simple:.2f}) ; à la main ± {main:5.0f}")
+
+   # cas refusés
+   for options in (dict(erreur_coefficients=True), dict(X_reference=X[mask]),
+                   dict(erreur_coefficients=True, X_reference=X[mask][:20])):
+       try:
+           incertitude_savings(rmse, ddof, moyenne, gain_pct=0.18, duree_contrat_mois=60,
+                               duree_reporting_mois=12, **options)
+       except ValueError as e:
+           print("refusé :", e)
 
 Sortie réelle :
 
 .. code-block:: text
 
-   12 mois : ±  1684 kWh annoncés, ±  1853 kWh avec l'erreur du modèle (x 1.10)
-   60 mois : ±  3765 kWh annoncés, ±  5399 kWh avec l'erreur du modèle (x 1.43)
+   12 mois : ±  1684 kWh par défaut, ±  1853 kWh avec l'erreur du modèle (x 1.10) ; à la main ±  1853
+   60 mois : ±  3765 kWh par défaut, ±  5399 kWh avec l'erreur du modèle (x 1.43) ; à la main ±  5399
+   refusé : erreur_coefficients : X_reference (variables de la periode de reference) est requis
+   refusé : X_reference, X_contrat et X_reporting ne servent qu'avec erreur_coefficients=True
+   refusé : ddof = 55.0 incoherent avec X_reference (20 lignes, 2 coefficients estimes)
 
 L'écart est de 10 % sur un an et de **43 % sur cinq ans**, avec 57 mois de
-référence. En ordre de grandeur, multipliez la précision annoncée par
-√(1 + m/n), n étant le nombre de mois de référence. Sur un contrat long, une
+référence. En ordre de grandeur, le facteur vaut √(1 + m/n), n étant le nombre
+de mois de référence. L'extension de l'équation à une somme de mois est un calcul propre à la bibliothèque : pour
+un seul mois, elle redonne l'éq. 1.7. Sur un contrat long, une
 référence courte devient la première source d'incertitude.
 
 Figure produite
@@ -254,8 +287,8 @@ de suivi. Depuis le 02/12/2026, les figures ne sont plus écrites en fichiers
         - 18,09 %
 
    **Ce que disent les chiffres.** Les deux approches retrouvent la baisse
-   introduite à 0,1 point près. L'incertitude annoncée est trop faible : elle
-   omet l'erreur sur les coefficients du modèle (section ci-dessus).
+   introduite à 0,1 point près. L'incertitude par défaut est trop faible : elle
+   omet l'erreur sur les coefficients du modèle ; ``erreur_coefficients=True`` l'ajoute.
 
    **Conclusion.** Calcul cohérent, non validé sur un cas publié. La régression
    sous-jacente est validée sur Dodge (2009) : voir :doc:`exemples`.

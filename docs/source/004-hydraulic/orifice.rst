@@ -15,16 +15,20 @@ Orifice
 --------------
 
 ``Orifice`` donne la perte de charge d'un trou calibré dans une paroi : diaphragme
-de réglage ou de limitation de débit, orifice de mesure, trou dans une tôle. Deux
-modes :
+de réglage ou de limitation de débit, orifice de mesure, trou dans une tôle. Trois
+modes, avec ``β = d / D1`` :
 
-* ``orifice_type = "thin"`` (défaut, tôle mince) : ``ζ = 0,5 (1 − β²)² + 0,5/Re``,
-  avec ``β = d / D1`` ;
+* ``orifice_type = "thin"`` (défaut, tôle mince à arête vive) : perte d'Idel'chik
+  (*Handbook of Hydraulic Resistance*, 4ᵉ éd., 2008, Diagramme 4.14 p. 259),
+  ``ζ = [(1 − β²) + 0,707 √(1 − β²)]²``, valable pour ``Re ≥ 10⁵`` et une épaisseur
+  d'au plus 1,5 % du diamètre du trou ;
+* ``orifice_type = "crane"`` : perte permanente de Crane, avec le coefficient de
+  décharge ``Cd`` que vous donnez ;
 * ``orifice_type = "thick"`` avec ``L > d`` : contraction ``0,5 (1 − β²)²`` +
   frottement dans le trou ``f L/d`` + ré-expansion ``(1 − β²)²``.
 
-ζ est rapporté à la vitesse **dans le trou**. Lisez la réserve de la variante
-avant de dimensionner un diaphragme avec ce modèle.
+ζ est rapporté à la vitesse **dans le trou**. En mode mince ou Crane, ``K_pipe``
+donne le même coefficient rapporté à la vitesse dans la conduite.
 
 Exemple : trou de 25 mm dans une conduite DN50, 10 m³/h d'eau
 -------------------------------------------------------------
@@ -57,7 +61,7 @@ Sortie réelle :
 
 .. code-block:: text
 
-   V orifice 5.66 m/s, zeta 0.2813 (rapporté à V orifice), dP 4496 Pa
+   V orifice 5.66 m/s, zeta 1.8558 (rapporté à V orifice), dP 29663 Pa
 
 Fiche du modèle
 ---------------
@@ -83,7 +87,13 @@ Fiche du modèle
      - Épaisseur paroi / longueur orifice (m)
    * - ``orifice_type``
      - ``'thin'``
-     - 'thin' ou 'thick'
+     - ``'thin'``, ``'thick'`` ou ``'crane'``
+   * - ``zeta_model``
+     - ``'idelchik'``
+     - perte de l'orifice mince : ``'idelchik'`` ou ``'legacy'`` (ancien calcul)
+   * - ``Cd``
+     - ``None``
+     - coefficient de décharge, mode ``'crane'`` seulement
 
 Lignes du ``df`` de sortie : ``fluid``, ``V (m/s)``, ``Re``, ``ζ_total (-)``, ``ΔP (Pa)``, ``P_in (Pa)``, ``P_out (Pa)``.
 
@@ -99,14 +109,19 @@ Paramètres à personnaliser
      - Effet sur le résultat
    * - ``d``
      - diamètre du trou (m), plus petit que ``D1``
-     - Premier facteur : la perte varie à peu près comme ``1/d⁴``.
+     - Premier facteur : passer de 25 à 20 mm triple la perte.
    * - ``D1``
      - diamètre intérieur de la conduite amont (m)
      - Entre dans ``β = d / D1``.
    * - ``orifice_type``
-     - ``"thin"`` ou ``"thick"`` (exactement)
-     - Change la formule (voir ci-dessus) ; toute autre valeur donne le mode
-       mince.
+     - ``"thin"``, ``"thick"`` ou ``"crane"``
+     - Change la formule (voir ci-dessus) ; toute autre valeur est refusée.
+   * - ``Cd``
+     - lu sur l'abaque A-21 de Crane, obligatoire avec ``"crane"``
+     - Perte permanente de l'orifice de mesure.
+   * - ``zeta_model``
+     - ``"idelchik"`` (défaut) ; ``"legacy"`` pour retrouver un ancien calcul
+     - ``"legacy"`` ne compte que la contraction : perte 6 à 10 fois trop faible.
    * - ``L``
      - épaisseur de la paroi (m) ; le mode épais n'est pris que si ``L > d``
      - Frottement dans le trou en mode épais.
@@ -118,7 +133,7 @@ Variante exécutée : diamètre du trou, mince contre épais
 
     # variante : diamètre du trou, orifice mince contre épais (à la suite)
     print("d (mm)  beta   dP mince (Pa)   dP épais L=3d (Pa)   épais / mince")
-    for d_mm in [15, 20, 25, 30, 35]:
+    for d_mm in [20, 25, 30, 35, 40]:
         d = d_mm / 1000
         mince = orifice(d, "thin")
         epais = orifice(d, "thick", L=3 * d)
@@ -130,58 +145,61 @@ Sortie réelle :
 .. code-block:: text
 
    d (mm)  beta   dP mince (Pa)   dP épais L=3d (Pa)   épais / mince
-      15   0.30          51066              159115         3.12
-      20   0.40          13768               43238         3.14
-      25   0.50           4496               14306         3.18
-      30   0.60           1579                5143         3.26
-      35   0.70            541                1849         3.42
+      20   0.40          86401               43238         0.50
+      25   0.50          29663               14306         0.48
+      30   0.60          11204                5143         0.46
+      35   0.70           4286                1849         0.43
+      40   0.80           1500                 610         0.41
 
-.. warning::
+* **Un orifice épais perd environ deux fois moins qu'un orifice mince** de même
+  trou : le jet se recolle dans le trou. Une tôle percée se calcule donc en mode
+  mince, un trou plus long que son diamètre en mode épais.
+* **Passer de 25 à 20 mm triple la perte** : 86 kPa sur les 300 kPa disponibles.
 
-   **Le mode mince omet la perte de ré-expansion du jet.** Sa formule ne garde
-   que le terme de contraction ``0,5 (1 − β²)²``, alors que le mode épais
-   ajoute ``(1 − β²)²`` pour la ré-expansion. Résultat : un orifice épais sort
-   **trois fois plus résistant** qu'un orifice mince de même trou, alors qu'un
-   orifice à paroi mince, où le jet ne se recolle pas, est normalement le plus
-   pénalisant des deux. Le docstring annonce une formule de Hooper que le code
-   n'applique pas. Pour un diaphragme de réglage ou de mesure, confrontez le
-   résultat à une source (diagrammes des diaphragmes d'Idel'chik, norme de
-   l'organe de mesure) avant de dimensionner ; l'écart est consigné dans
-   ``BUGS_LIB.md``.
+Seuls les modes mince et Crane sont contrôlés contre une source
+(:ref:`validation_orifice_crane`) ; le mode épais ne l'est pas.
 
-Cas limites : aucun n'est refusé
---------------------------------
+Cas limites : ce qui est refusé, ce qui est averti
+--------------------------------------------------
 
 .. code-block:: python
 
-    # à la suite : aucune saisie n'est refusée
+    # à la suite : saisies refusées, et un cas calculé avec un avertissement
+    import warnings
     for nom, kw in [("type 'epais' (faute de frappe)", dict(d=0.025, orifice_type="epais", L=0.075)),
-                    ("épais mais L < d", dict(d=0.025, orifice_type="thick", L=0.010)),
                     ("trou plus grand que la conduite", dict(d=0.060)),
                     ("trou de 0 mm", dict(d=0.0)),
-                    ("diamètre négatif", dict(d=-0.020))]:
-        o = orifice(**kw)
-        print(f"{nom:32s}: dP {o.delta_P:6.0f} Pa")
+                    ("trou de 15 mm", dict(d=0.015)),
+                    ("diamètre négatif", dict(d=-0.020)),
+                    ("épais mais L < d", dict(d=0.025, orifice_type="thick", L=0.010))]:
+        with warnings.catch_warnings(record=True) as avertis:
+            warnings.simplefilter("always")
+            try:
+                print(f"{nom} : dP {orifice(**kw).delta_P:.0f} Pa, averti : {avertis[-1].message}")
+            except ValueError as erreur:
+                print(f"{nom} : refusé, {erreur}")
 
 Sortie réelle :
 
 .. code-block:: text
 
-   type 'epais' (faute de frappe)  : dP   4496 Pa
-   épais mais L < d                : dP   4496 Pa
-   trou plus grand que la conduite : dP     47 Pa
-   trou de 0 mm                    : dP      0 Pa
-   diamètre négatif                : dP  13767 Pa
+   type 'epais' (faute de frappe) : refusé, orifice_type 'epais' inconnu ; attendu 'thin', 'thick' ou 'crane'
+   trou plus grand que la conduite : refusé, orifice : 0 < d <= D1 requis, reçu d = 0.06 et D1 = 0.05 m
+   trou de 0 mm : refusé, orifice : 0 < d <= D1 requis, reçu d = 0.0 et D1 = 0.05 m
+   trou de 15 mm : refusé, orifice : perte de charge 3.096 bar >= pression amont 3 bar (absolue) ; ce debit ne passe pas dans d = 0.015 m
+   diamètre négatif : refusé, orifice : 0 < d <= D1 requis, reçu d = -0.02 et D1 = 0.05 m
+   épais mais L < d : dP 29663 Pa, averti : orifice 'thick' avec L = 0.01 m <= d = 0.025 m : calcule comme un orifice mince
 
 Pièges
 ------
 
-* **Un trou fermé (d = 0) donne une perte nulle**, au lieu d'un débit
-  impossible : le modèle ne vérifie aucune dimension.
-* **Une faute de frappe sur le type** (``"epais"``) ou une paroi plus mince que
-  le trou font retomber silencieusement sur le mode mince.
-* **Un trou plus grand que la conduite** (β > 1) est calculé sans message
-  (47 Pa ci-dessus).
+* **Un trou trop petit pour le débit arrête le calcul.** À 10 m³/h, un trou de
+  15 mm perdrait 310 kPa, plus que les 300 kPa de l'amont : le refus donne les deux
+  pressions. Agrandissez le trou, ou baissez le débit.
+* **Une paroi plus mince que le trou** (``L < d``) fait retomber le mode épais sur
+  le mode mince, avec un avertissement.
+* **Au-dessous de Re = 10⁵**, la formule sort de son domaine, sans message : lisez
+  ``Re`` dans le ``df`` (88 000 pour le trou de 40 mm ci-dessus).
 * **ζ est rapporté à la vitesse dans le trou**, pas à celle de la conduite :
   ne le mélangez pas avec un ζ de catalogue rapporté à la conduite.
 
@@ -201,10 +219,9 @@ vitesse dans la conduite,
 C étant lu sur l'abaque A-21. Étapes 8 à 10 : trois essais de β avec leur Cd et
 leur K publiés.
 
-**Montage.** ``Orifice`` avec ``orifice_type = "crane"`` (option ajoutée le
-08/12/2026) ; ``Cd`` est une **donnée** à saisir (lue sur l'abaque A-21, sans
+**Montage.** ``Orifice`` avec ``orifice_type = "crane"`` ; ``Cd`` est une **donnée** à saisir (lue sur l'abaque A-21, sans
 valeur par défaut : un oubli lève ``ValueError``). ``K_pipe`` publie K rapporté à
-la conduite. Le défaut ``"thin"`` est calculé au même β pour comparaison.
+la conduite. Le défaut ``"thin"`` est calculé aux mêmes β, sans ``Cd``.
 
 .. code-block:: python
 
@@ -239,9 +256,10 @@ la conduite. Le défaut ``"thin"`` est calculé au même β pour comparaison.
        print(f"{beta:.2f}  {cd:.4f}   {k:6.2f}     {o.K_pipe:7.3f}   {(o.K_pipe / k - 1) * 100:+.2f} %")
    o = orifice(0.67, "crane", 0.6094)
    print(f"perte à beta 0,67 : {o.delta_P / 1000:.1f} kPa")
-   mince = orifice(0.67, "thin")
-   print(f"défaut 'thin' à beta 0,67 : K conduite = {mince.zeta_total / 0.67**4:.3f} "
-         f"({(mince.zeta_total / 0.67**4 / 5.84 - 1) * 100:+.0f} %)")
+   print("beta   K publié   K défaut 'thin'   écart")
+   for beta, cd, k in ETAPES:
+       o = orifice(beta, "thin")
+       print(f"{beta:.2f}   {k:6.2f}      {o.K_pipe:7.3f}       {(o.K_pipe / k - 1) * 100:+.1f} %")
 
 Sortie réelle :
 
@@ -252,7 +270,10 @@ Sortie réelle :
    0.65  0.6073     7.14       7.136   -0.06 %
    0.67  0.6094     5.84       5.838   -0.04 %
    perte à beta 0,67 : 27.1 kPa
-   défaut 'thin' à beta 0,67 : K conduite = 0.754 (-87 %)
+   beta   K publié   K défaut 'thin'   écart
+   0.70     4.34        4.290       -1.2 %
+   0.65     7.14        6.962       -2.5 %
+   0.67     5.84        5.745       -1.6 %
 
 .. list-table:: Synthèse
    :header-rows: 1
@@ -266,24 +287,24 @@ Sortie réelle :
      - 4,34 ; 7,14 ; 5,84
      - 4,336 ; 7,136 ; 5,838
      - **≤ 0,10 %**
-   * - ``"thin"`` (défaut), β = 0,67
-     - 5,84
-     - 0,754
-     - **−87 %**
+   * - ``"thin"`` (défaut), trois β
+     - 4,34 ; 7,14 ; 5,84
+     - 4,290 ; 6,962 ; 5,745
+     - **≤ 2,5 %**
 
 **Ce que les chiffres disent.**
 
 - L'option ``"crane"`` retrouve les trois K de l'exemple à l'arrondi de
   l'ouvrage près (deux décimales).
-- Le défaut ``"thin"`` (0,5 (1 − β²)², Hooper) ne compte que la **contraction** ;
-  la perte d'un orifice en plaque est surtout due à la **ré-expansion** du jet en
-  aval. Il sous-estime donc la perte permanente d'un diaphragme d'un facteur 7 à
-  β = 0,67. Écart documenté dans la bibliothèque, défaut conservé pour ne pas
-  changer les scènes enregistrées.
+- Le défaut ``"thin"`` les retrouve à 2,5 % près, sans ``Cd`` à fournir : deux
+  ouvrages indépendants, Idel'chik et Crane, donnent donc la même perte.
+- La formule imprimée au Diagramme 4.14 porte un exposant 0,375 qui ne redonne pas
+  la table de la même page. La bibliothèque emploie l'exposant 0,5, qui la suit à
+  3,3 % près (4 % à F0/F1 = 0,95).
 
-**Conclusion.** Validé avec ``orifice_type = "crane"`` et le ``Cd`` de l'abaque
-A-21. Pour la perte permanente d'un diaphragme de mesure ou de restriction,
-utiliser ce réglage plutôt que le défaut.
+**Conclusion.** Prenez le défaut ``"thin"`` si vous n'avez pas le ``Cd`` ; prenez
+``"crane"`` avec le ``Cd`` de l'abaque A-21 si vous l'avez. La table d'Idel'chik est
+vérifiée par ``test/Reference/test_vb8_9_10_defauts.py``.
 
 Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
 
@@ -291,7 +312,8 @@ Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
    :class: validation
 
    **Source** : Crane Co., *Flow of Fluids*, TP-410, éd. 2009, Example 7-12, p. 7-7,
-   étapes 7 à 10. **Montage** : ``orifice_type = "crane"``, Cd de l'abaque A-21.
+   étapes 7 à 10. **Montage** : ``orifice_type = "crane"``, Cd de l'abaque A-21 ;
+   puis le défaut ``"thin"``, sans Cd (Idel'chik 2008, Diagramme 4.14 p. 259).
 
    .. list-table::
       :header-rows: 1
@@ -310,8 +332,8 @@ Voir :doc:`index` pour la liste de tous les modèles hydrauliques.
         - −0,04 %
       * - 0,67, défaut ``thin``
         - 5,84
-        - 0,754
-        - −87 %
+        - 5,745
+        - −1,6 %
 
-   **Conclusion.** Validé avec l'option ``crane`` (détail :
+   **Conclusion.** Validé avec l'option ``crane`` et avec le défaut ``thin`` (détail :
    :ref:`validation_orifice_crane`).

@@ -11,9 +11,9 @@ champs. Derrière presque chaque nœud se trouve un modèle Python de la
 bibliothèque, celui qu'on appellerait soi-même dans un script. Cette page les
 recense **tous**, famille par famille, dans l'ordre de la palette.
 
-Relevé du 2026-12-10 : **185 nœuds** enregistrés dans
+Relevé du 2026-12-23 : **258 nœuds** enregistrés dans
 ``CALC_NODES``, répartis en **15 familles**.
-174 enveloppent un modèle de la bibliothèque ; 11 sont des
+247 enveloppent un modèle de la bibliothèque ; 11 sont des
 outils propres à l'IHM (sources, sorties, capteurs, signaux, annotations).
 
 Comment lire les tableaux
@@ -47,7 +47,7 @@ Familles de la palette :
    * - Famille
      - Nœuds
    * - Courants et mesures
-     - 6
+     - 9
    * - Calculs et signaux
      - 16
    * - Chaîne d'air (CTA)
@@ -55,32 +55,32 @@ Familles de la palette :
    * - Aéraulique
      - 8
    * - Hydraulique
-     - 33
+     - 34
    * - Séparation
-     - 12
+     - 30
    * - Échange thermique
-     - 24
+     - 31
    * - Réacteurs
-     - 6
+     - 9
    * - Production d'utilité
-     - 17
+     - 30
    * - Machines tournantes
-     - 18
+     - 39
    * - Éjecteur
      - 4
    * - Mélange et division
      - 2
    * - Équipements de transfert
-     - 5
+     - 11
    * - Utilitaires et outils
-     - 7
+     - 8
    * - Autres modèles
      - 9
 
 Courants et mesures
 -------------------
 
-Libellé de la palette : « Courants et Mesures » — 6 nœud(s).
+Libellé de la palette : « Courants et Mesures » — 9 nœud(s).
 
 .. list-table::
    :header-rows: 1
@@ -127,6 +127,33 @@ Libellé de la palette : « Courants et Mesures » — 6 nœud(s).
      - 1 entrée(s) / 0 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.Sensor.Sensor``
      - :doc:`../002-thermodynamic_cycles/capteur_signaux`
+   * - |ic_746| **Débitmètre à organe déprimogène**
+
+       ``process_utilities.py``
+     - Organe déprimogène (diaphragme, tuyère, Venturi) : comportement, matériel donné.
+
+       *Réglages* : Diamètre intérieur de conduite (m), Diamètre du col ou de l'orifice (m), Pression différentielle mesurée (mode debit) (Pa), Coefficient de décharge étalonné, Perte permanente imposée (Pa), Organe, Calcul
+     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Metering.DifferentialPressureMeter``
+     - :doc:`../002-thermodynamic_cycles/comptage_mesure`
+   * - |ic_747| **Diaphragme (dimensionnement)**
+
+       ``process_utilities.py``
+     - Dimensionnement d'un organe déprimogène : débit maximal et DP pleine échelle -> diamètre d.
+
+       *Réglages* : Diamètre intérieur de conduite (m), DP au débit maximal (Pa), Coefficient de décharge étalonné, Organe
+     - 1 entrée(s) / 0 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Metering.DifferentialPressureMeterDesign``
+     - :doc:`../002-thermodynamic_cycles/comptage_mesure`
+   * - |ic_748| **Compteur d'énergie thermique**
+
+       ``process_utilities.py``
+     - Compteur d'énergie thermique, eau ou vapeur : débit, P, T -> puissance et énergie.
+
+       *Réglages* : Durée de comptage (h), Masse volumique de réglage (compteur non compensé) (kg/m3), Incertitude-type relative du signal de débit, Incertitude-type d'une sonde de température (K), Incertitude-type de la pression aller (Pa), Corrélation des deux sondes, Facteur d'élargissement, Principe du débitmètre
+     - 2 entrée(s) / 0 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Metering.ThermalEnergyMeter``
+     - :doc:`../002-thermodynamic_cycles/comptage_mesure`
    * - |ic_965| **Bouclage (recyclage)**
 
        ``recycle_tear.py``
@@ -292,7 +319,7 @@ Libellé de la palette : « Calculs et signaux » — 16 nœud(s).
        ``time_series.py``
      - Nœud « Séries chronologiques » : un fichier de mesures qui pilote la scène dans le temps.
 
-       *Réglages* : Fichier (xlsx, csv…), Feuille (Excel), Colonne de temps (vide = auto), Pas d'agrégation (vide = brut), Séries et méthodes (JSON), Trous (valeurs manquantes), Bornes des pas
+       *Réglages* : Fichier (xlsx, csv…), Feuille (Excel), Colonne de temps (vide = auto), Pas d'agrégation (vide = brut), Séries et méthodes (JSON), Trous (valeurs manquantes), Bornes des pas, Horodatages en double
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.Signals.TimeSeries``
      - :doc:`../013-simulation-temporelle/series_chronologiques`
@@ -335,7 +362,7 @@ Libellé de la palette : « Modeles CTA (chaine d'air) » — 18 nœud(s).
      - Nœud AirOutput : puits terminal d'air humide (affiche l'état du flux).
      - 1 entrée(s) / 0 sortie(s), fluide ; prise de signal
      - ``AHU.air_humide.air_humide``
-     - —
+     - :doc:`../002-thermodynamic_cycles/secheurs`, :doc:`../003-ahu_modules/cta_air_neuf`
    * - |ic_200| **Heating Coil**
 
        ``heating_coil.py``
@@ -350,7 +377,7 @@ Libellé de la palette : « Modeles CTA (chaine d'air) » — 18 nœud(s).
        ``cooling_coil.py``
      - Nœud Batterie froide (Cooling Coil) : refroidissement + déshumidification d'air humide jusqu'à un poids d'eau cible.
 
-       *Réglages* : Perte de pression (bar), Temp Eau glacée ou évap (°C), poid d'eau (g/kgas)
+       *Réglages* : Perte de pression (bar), Temp Eau glacée ou évap (°C), poid d'eau (g/kgas), T° de sortie si air déjà sec (°C)
      - 1 entrée(s) / 1 sortie(s), air humide ; prise de signal
      - ``AHU.Coil.CoolingCoil``
      - :doc:`../003-ahu_modules/batteries`
@@ -429,7 +456,7 @@ Libellé de la palette : « Modeles CTA (chaine d'air) » — 18 nœud(s).
        ``heating_coil_nut.py``
      - Nœud Batterie chaude à eau (HeatingCoilNUT) - échangeur air/eau (ε-NUT).
 
-       *Réglages* : T° consigne air sortie (°C), Surface d'échange (m²), Coeff global U (W/m²K), Perte de charge air (bar), Arrangement (efficacité), cp de l'eau
+       *Réglages* : T° consigne air sortie (°C), Surface d'échange (m²), Coeff global U (W/m²K), Perte de charge air (bar), Arrangement (efficacité), cp de l'eau, Borner la sortie à la consigne
      - 2 entrée(s) / 2 sortie(s), air + fluide ; prise de signal
      - ``AHU.Coil.HeatingCoilNUT``
      - :doc:`../003-ahu_modules/batteries`
@@ -441,7 +468,7 @@ Libellé de la palette : « Modeles CTA (chaine d'air) » — 18 nœud(s).
        *Réglages* : Consigne soufflage (°C), Consigne soufflage HR (%), Consigne antigivre (°C), Batterie antigivre, Batterie chaude, Batterie froide, Humidificateur, Type humidification, … (9 au total)
      - 2 entrée(s) / 1 sortie(s), air humide ; prise de signal
      - ``AHU.GenericAHU.AirRecyclingAHU``, ``AHU.air_humide.air_humide``
-     - :doc:`../003-ahu_modules/generic_ahu`
+     - :doc:`../003-ahu_modules/generic_ahu`, :doc:`../002-thermodynamic_cycles/secheurs`
    * - |ic_690| **CTA récupération air**
 
        ``air_recovery_ahu.py``
@@ -450,7 +477,7 @@ Libellé de la palette : « Modeles CTA (chaine d'air) » — 18 nœud(s).
        *Réglages* : Consigne soufflage (°C), Consigne soufflage HR (%), Consigne antigivre (°C), Efficacité récupération (%), Récupérateur, Batterie antigivre, Batterie chaude, Batterie froide, … (11 au total)
      - 2 entrée(s) / 2 sortie(s), air humide ; prise de signal
      - ``AHU.GenericAHU.AirRecoveryAHU``, ``AHU.air_humide.air_humide``
-     - :doc:`../003-ahu_modules/generic_ahu`
+     - :doc:`../003-ahu_modules/generic_ahu`, :doc:`../002-thermodynamic_cycles/secheurs`
    * - |ic_700| **Capteur air humide**
 
        ``air_sensor.py``
@@ -492,7 +519,7 @@ Libellé de la palette : « Aeraulique (reseau air) » — 8 nœud(s).
        *Réglages* : Diamètre hydraulique (mm), Longueur (m), Rugosité absolue (mm), Loi de frottement
      - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
      - ``AHU.air_humide.air_humide``, ``ThermodynamicCycles.Aeraulic.StraightPipe``
-     - :doc:`../005-aeraulic/perte_pression_lineaire`
+     - :doc:`../002-thermodynamic_cycles/secheurs`, :doc:`../003-ahu_modules/cta_air_neuf`
    * - |ic_946| **Coude aéraulique**
 
        ``aeraulic_bend.py``
@@ -560,7 +587,7 @@ Libellé de la palette : « Aeraulique (reseau air) » — 8 nœud(s).
 Hydraulique
 -----------
 
-Libellé de la palette : « Hydraulique (reseau eau) » — 33 nœud(s).
+Libellé de la palette : « Hydraulique (reseau eau) » — 34 nœud(s).
 
 .. list-table::
    :header-rows: 1
@@ -607,6 +634,15 @@ Libellé de la palette : « Hydraulique (reseau eau) » — 33 nœud(s).
      - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.Hydraulic.StraightPipe``, ``ThermodynamicCycles.Hydraulic.crane_data``, ``ThermodynamicCycles.Hydraulic.fluid_regime`` …
      - :doc:`../004-hydraulic/perte_pression_lineaire`, :doc:`../004-hydraulic/resolution_circuit`
+   * - |ic_531| **Diamètre économique de conduite**
+
+       ``economic_pipe_diameter.py``
+     - Nœud Diamètre économique de conduite : diamètre intérieur qui minimise le coût annuel total (annuité d'investissement + énergie de pompage).
+
+       *Réglages* : Débit massique (kg/h), Température (°C), Pression pour les propriétés (bar), Longueur (m), Rugosité absolue (mm), Diamètre mini cherché (mm), Diamètre maxi cherché (mm), X, prix du tube ($/m^(1+x)), … (20 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.Hydraulic.EconomicPipeDiameter``
+     - —
    * - |ic_540| **Coude courbe**
 
        ``curved_bend.py``
@@ -615,7 +651,7 @@ Libellé de la palette : « Hydraulique (reseau eau) » — 33 nœud(s).
        *Réglages* : Diamètre hydraulique (mm), Rayon courbure R0 (mm), Déviation (°), Rugosité (mm), Corrections handbook (0 = non, 1 = oui), Multiplicateur de rugosité (0 = auto), Rapport de section a/b (0 = sans objet), Section rectangulaire a0/b0 (0 = circulaire), … (11 au total)
      - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.Hydraulic.CurvedBend``
-     - :doc:`../004-hydraulic/coudes_tes_singularites`
+     - :doc:`../004-hydraulic/coudes_tes_singularites`, :doc:`../004-hydraulic/propagation_pression`
    * - |ic_550| **Coude vif**
 
        ``edged_bend.py``
@@ -872,7 +908,7 @@ Libellé de la palette : « Hydraulique (reseau eau) » — 33 nœud(s).
 Séparation
 ----------
 
-Libellé de la palette : « Operations de separation » — 12 nœud(s).
+Libellé de la palette : « Operations de separation » — 30 nœud(s).
 
 .. list-table::
    :header-rows: 1
@@ -899,6 +935,123 @@ Libellé de la palette : « Operations de separation » — 12 nœud(s).
      - 1 entrée(s) / 2 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.FlashTank.FlashTank``
      - :doc:`../002-thermodynamic_cycles/melangeur_flash_stockage`
+   * - |ic_624| **Séparateur huile / eau (existant)**
+
+       ``drying_separation.py``
+     - Séparateur huile / eau gravitaire (décanteur liquide-liquide) de dimensions connues (COMPORTEMENT).
+
+       *Réglages* : Débit de la phase légère (huile) (kg/s), Débit de la phase lourde (eau) (kg/s), Masse volumique de la phase légère (kg/m3), Masse volumique de la phase lourde (kg/m3), Viscosité de la phase légère (Pa.s), Viscosité de la phase lourde (Pa.s), Diamètre de la cuve (m), Longueur utile (horizontal) (m), … (17 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.Separation.OilWaterSeparator``
+     - :doc:`../002-thermodynamic_cycles/separateurs_cyclones_filtres`
+   * - |ic_625| **Séparateur huile / eau (dimensionnement)**
+
+       ``drying_separation.py``
+     - Dimensionnement d'un séparateur huile / eau gravitaire : surface, diamètre, niveaux (DESIGN).
+
+       *Réglages* : Débit de la phase légère (huile) (kg/s), Débit de la phase lourde (eau) (kg/s), Masse volumique de la phase légère (kg/m3), Masse volumique de la phase lourde (kg/m3), Viscosité de la phase légère (Pa.s), Viscosité de la phase lourde (Pa.s), Goutte à séparer (m), Plafond de la vitesse de décantation (m/s), … (20 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.Separation.OilWaterSeparatorDesign``
+     - :doc:`../002-thermodynamic_cycles/separateurs_cyclones_filtres`
+   * - |ic_626| **Cyclone (existant)**
+
+       ``drying_separation.py``
+     - Cyclone gaz-solide donné : rendement de captage et perte de charge (COMPORTEMENT).
+
+       *Réglages* : Débit total de gaz (m3/s), Masse volumique du gaz (kg/m3), Viscosité du gaz (Pa.s), Masse volumique du solide (kg/m3), Tailles des tranches (µm), Fractions massiques des tranches, Diamètre d'un cyclone (m), Cyclones en parallèle, … (11 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.Separation.CycloneSeparator``
+     - :doc:`../002-thermodynamic_cycles/separateurs_cyclones_filtres`
+   * - |ic_627| **Cyclones (dimensionnement)**
+
+       ``drying_separation.py``
+     - Dimensionnement d'une batterie de cyclones : nombre et diamètre pour un débit donné (DESIGN).
+
+       *Réglages* : Débit total de gaz (m3/s), Masse volumique du gaz (kg/m3), Viscosité du gaz (Pa.s), Masse volumique du solide (kg/m3), Tailles des tranches (µm), Fractions massiques des tranches, Vitesse d'entrée visée (m/s), Nombre de cyclones imposé (vide = calculé), … (14 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.Separation.CycloneDesign``
+     - :doc:`../002-thermodynamic_cycles/separateurs_cyclones_filtres`
+   * - |ic_628| **Filtre à gâteau (existant)**
+
+       ``drying_separation.py``
+     - Filtre à gâteau de surface donnée : filtrat, gâteau et perte de charge (COMPORTEMENT).
+
+       *Réglages* : Surface filtrante (m2), Durée de filtration (s), Pression de filtration (pression constante) (Pa), Débit de filtrat (débit constant) (m3/s), Fraction massique de solide, Masse volumique du filtrat (kg/m3), Viscosité du filtrat (Pa.s), Résistance spécifique du gâteau (vide = Kozeny) (m/kg), … (15 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.Separation.CakeFiltration``
+     - :doc:`../002-thermodynamic_cycles/separateurs_cyclones_filtres`
+   * - |ic_629| **Filtre à gâteau (dimensionnement)**
+
+       ``drying_separation.py``
+     - Surface d'un filtre à gâteau à pression constante pour un volume de filtrat par cycle (DESIGN).
+
+       *Réglages* : Volume de filtrat par cycle (m3), Pression de filtration (Pa), Durée de filtration (cycle duree) (s), Temps mort par cycle (s), Fraction massique de solide, Masse volumique du filtrat (kg/m3), Viscosité du filtrat (Pa.s), Résistance spécifique du gâteau (vide = Kozeny) (m/kg), … (16 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.Separation.CakeFiltrationDesign``
+     - :doc:`../002-thermodynamic_cycles/separateurs_cyclones_filtres`
+   * - |ic_738| **Durée de séchage (cinétique)**
+
+       ``drying_separation.py``
+     - Durée de séchage d'un produit en couche (séchoir à plateaux) : vitesse constante puis décroissante.
+
+       *Réglages* : Teneur en eau initiale (base sèche) (kg/kg), Teneur en eau finale (base sèche) (kg/kg), Teneur en eau critique (base sèche) (kg/kg), Teneur en eau d'équilibre (base sèche) (kg/kg), Masse de solide sec (kg), Surface de séchage (m2), Vitesse de séchage constante (mode vitesse) (kg/m2/s), Température de l'air (mode transfert) (°C), … (18 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.ProcessDryer.DryingKinetics``
+     - :doc:`../002-thermodynamic_cycles/sechoirs_dimensionnement`
+   * - |ic_739| **Séchoir à bande (dimensionnement)**
+
+       ``drying_separation.py``
+     - Dimensionnement d'un séchoir à bande : surface, longueur et vitesse de la bande (DESIGN).
+
+       *Réglages* : Débit de solide sec (kg/s), Teneur en eau à l'entrée (base sèche) (kg/kg), Teneur en eau à la sortie (base sèche) (kg/kg), Teneur en eau d'équilibre (base sèche) (kg/kg), Teneur critique (vide = vitesse décroissante dès le départ) (kg/kg), Constante de temps du produit (mode cinetique) (s), Durée de séchage (mode duree) (s), Épaisseur de la couche (m), … (15 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.ProcessDryer.ConveyorDryerDesign``
+     - :doc:`../002-thermodynamic_cycles/sechoirs_dimensionnement`
+   * - |ic_741| **Sécheur d'air à adsorption**
+
+       ``process_utilities.py``
+     - Sécheur d'air comprimé par adsorption (modèle de CONSIGNE : point de rosée sous pression imposé).
+
+       *Réglages* : Point de rosée sous pression visé (classe 2 ISO 8573-1 : -40 °C) (°C), Purge (fraction de la capacité ; vide : selon le mode), Capacité nominale (vide : débit d’entrée) (kg/s), Énergie spécifique de l’air comprimé (kWh/m3), Perte de charge du sécheur (bar), Régénération
+     - 1 entrée(s) / 2 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.AirDryer.AdsorptionDryer``
+     - :doc:`../002-thermodynamic_cycles/secheurs`
+   * - |ic_742| **Sécheur d'air frigorifique**
+
+       ``process_utilities.py``
+     - Sécheur d'air comprimé frigorifique (modèle de CONSIGNE : point de rosée sous pression imposé).
+
+       *Réglages* : Point de rosée sous pression visé (classe 4 ISO 8573-1 : +3 °C) (°C), Température de sortie d’air sec (réchauffage par le récupérateur) (°C), Efficacité du récupérateur air/air (vide : sortie à T_out_C), COP du groupe froid (vide : 5,1 kW pour 450 l/s, Atlas Copco), Perte de charge du sécheur (bar)
+     - 1 entrée(s) / 2 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.AirDryer.RefrigeratedDryer``
+     - :doc:`../002-thermodynamic_cycles/secheurs`
+   * - |ic_749| **Séchoir convectif**
+
+       ``process_utilities.py``
+     - ConvectiveDryer -- sécheur convectif de procédé, avec recyclage d'air (BILAN).
+
+       *Réglages* : Débit de produit humide en entrée (kg/s), Teneur en eau du produit en entrée (base humide), Teneur en eau du produit en sortie (base humide), Chaleur massique du solide sec (J/kg/K), Température du produit en entrée (°C), Température du produit en sortie (°C), Température de l'air à l'entrée du séchoir (°C), Température de l'air en sortie (mode débit) (°C), … (13 au total)
+     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.ProcessDryer.ConvectiveDryer``
+     - :doc:`../002-thermodynamic_cycles/secheurs`
+   * - |ic_778| **Séchoir à tambour (existant)**
+
+       ``drying_separation.py``
+     - Séchoir rotatif à tambour (« rotary dryer ») existant : temps de séjour, charge et chaleur échangeable.
+
+       *Réglages* : Diamètre intérieur du tambour (m), Longueur du tambour (m), Pente du tambour (m/m), Vitesse de rotation (tr/min), Débit de produit séché (kg/s), Débit de gaz (kg/s), Diamètre des particules (m), Masse volumique du produit en vrac (kg/m3), … (16 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.ProcessDryer.DrumDryer``
+     - :doc:`../002-thermodynamic_cycles/sechoirs_dimensionnement`
+   * - |ic_779| **Séchoir à tambour (dimensionnement)**
+
+       ``drying_separation.py``
+     - Dimensionnement d'un séchoir rotatif à tambour : débit d'air, diamètre, longueur, vitesse (DESIGN).
+
+       *Réglages* : Débit de produit humide en entrée (kg/s), Teneur en eau du produit en entrée (base humide), Teneur en eau du produit en sortie (base humide), Chaleur massique du solide sec (J/kg/K), Température du produit en entrée (°C), Température du produit en sortie (°C), Température de l'air avant réchauffeur (°C), Température de l'air à l'entrée du tambour (°C), … (24 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.ProcessDryer.DrumDryerDesign``
+     - :doc:`../002-thermodynamic_cycles/sechoirs_dimensionnement`
    * - |ic_790| **Évaporateur multi-effet**
 
        ``multi_effect_evaporator.py``
@@ -913,7 +1066,7 @@ Libellé de la palette : « Operations de separation » — 12 nœud(s).
        ``reverse_osmosis.py``
      - Nœud Osmose inverse (ReverseOsmosis) — dessalement.
 
-       *Réglages* : Débit perméat (kg/s), Taux de conversion (0-1), Salinité alimentation (g/L), Salinité perméat (g/L), Température (°C), Coeff. van't Hoff (-), Pression appliquée (bar), Rendement pompe HP (-), … (11 au total)
+       *Réglages* : Débit perméat (kg/s), Taux de conversion (0-1), Salinité alimentation (g/L), Salinité perméat (g/L), Température (°C), Coeff. van't Hoff (-), Pression appliquée (bar), Rendement pompe HP (-), … (12 au total)
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.ReverseOsmosis.ReverseOsmosis``
      - :doc:`../002-thermodynamic_cycles/dessalement_evaporation`
@@ -926,12 +1079,57 @@ Libellé de la palette : « Operations de separation » — 12 nœud(s).
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.MSF.MSF``
      - :doc:`../002-thermodynamic_cycles/dessalement_evaporation`
+   * - |ic_822| **Flash triphasique (NRTL)**
+
+       ``three_phase_flash.py``
+     - Nœud Flash triphasique (NRTL) : décanteur liquide-liquide-vapeur à T et P imposées, équivalent du bloc « Flash3 » d'Aspen Plus.
+
+       *Réglages* : Constituants (noms thermo), Alimentations cumulées, constituant:kg/h, NRTL i/j: AIJ AJI BIJ BJI CIJ ; …, Température du flash (°C), Pression du flash (bar), Constituant clé de la 2e phase liquide (vide = la plus dense)
+     - aucun port matière ; prise de signal
+     - ``Separation.ThreePhaseFlash``
+     - —
+   * - |ic_824| **Absorbeur / stripper de Kremser**
+
+       ``kremser_cascade.py``
+     - Nœud Absorbeur / stripper de Kremser : cascade à contre-courant à UNE section, N étages d'équilibre, méthode de groupe (équivalent de l'« Absorber » simplifié des simulateurs de procédés).
+
+       *Réglages* : Étages d'équilibre N, Vapeur entrante en pied, espèce:débit molaire, Liquide entrant en tête, espèce:débit molaire, K-values espèce:K (mode Saisies), T moyenne des entrées, flash PR (°C), P moyenne, flash PR (kPa), K-values
+     - aucun port matière ; prise de signal
+     - ``Separation.KremserCascade``
+     - :doc:`../002-thermodynamic_cycles/separation`
+   * - |ic_826| **Colonne rigoureuse NRTL (RadFrac)**
+
+       ``activity_column.py``
+     - Nœud Colonne rigoureuse NRTL : colonne à étages d'équilibre γ-φ (vapeur idéale), condenseur total, spécifications D et reflux — l'équivalent du bloc RadFrac d'Aspen Plus avec la méthode de propriétés NRTL.
+
+       *Réglages* : Étages N (condenseur = 1, rebouilleur = N), Constituants (thermo, séparés par « ; »), Paramètres NRTL (JSON [[i, j, aij, aji, bij, bji, alpha], ...]), Antoine PLXANT (JSON {espèce: [C1..C7]}, T en K), Pression du condenseur (Pa), Pression du rebouilleur (Pa), Alimentations liquides étage:débit:z1/.../zn[:T °C] ; ..., Distillat D (unité des débits), … (11 au total)
+     - aucun port matière ; prise de signal
+     - ``Distillation.ActivityColumn``
+     - —
+   * - |ic_827| **Séparateur de constituants (split fractions)**
+
+       ``component_separator.py``
+     - Nœud Séparateur de constituants : séparation SPÉCIFIÉE par espèce (« split fractions »), équivalent du « Sep » / « Component Splitter » des simulateurs de procédés (Aspen Plus Sep, HYSYS Component Splitter).
+
+       *Réglages* : Alimentation, espèce:débit (unité libre), Split fractions vers le produit 1, espèce:SF (0-1)
+     - aucun port matière ; prise de signal
+     - ``Separation.ComponentSeparator``
+     - :doc:`../002-thermodynamic_cycles/separation`
+   * - |ic_828| **Cristalliseur évaporatif**
+
+       ``evaporative_crystallizer.py``
+     - Nœud Cristalliseur évaporatif : bilan matière d'un cristalliseur à un sel, éventuellement hydraté (équivalent du bloc « Crystallizer » d'Aspen Plus en spécification de solubilité).
+
+       *Réglages* : Solution entrante (masse, unité libre), Titre en sel anhydre (fraction massique), Fraction de l'eau entrante évaporée (0-1), Solubilité à T de marche (g sel anhydre / kg d'eau), Molécules d'eau de l'hydrate (0 = anhydre), Masse molaire du sel anhydre (g/mol), Masse molaire de l'eau (g/mol)
+     - aucun port matière ; prise de signal
+     - ``Separation.EvaporativeCrystallizer``
+     - :doc:`../002-thermodynamic_cycles/separation`
    * - |ic_880| **Générateur (désorbeur)**
 
        ``desorber.py``
      - Noeud Desorber (generateur) d'une machine a absorption -- tout couple.
 
-       *Réglages* : T° générateur (°C), Pression condenseur (kPa), Couple
+       *Réglages* : T° générateur (°C), Pression condenseur (kPa), Couple, Vapeur produite
      - 1 entrée(s) / 2 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.AbsorptionChiller.WorkingPairs``, ``ThermodynamicCycles.Desorber.Desorber``
      - :doc:`../002-thermodynamic_cycles/absorption_froid_negatif`, :doc:`../002-thermodynamic_cycles/froid_absorption`
@@ -949,7 +1147,7 @@ Libellé de la palette : « Operations de separation » — 12 nœud(s).
        ``multicomponent_flash.py``
      - Nœud Ballon de flash MULTI-CONSTITUANTS (équilibre liquide-vapeur à T et P).
 
-       *Réglages* : Coefficients K (espece:K, ...), T du flash (C), modes CoolProp, Debit molaire d'alimentation (0 = deduit), Masses molaires kg/mol (espece:M, ...), Source des K, Test de stabilite (Michelsen, modes CoolProp)
+       *Réglages* : Coefficients K (espece:K, ...), T du flash (C), modes CoolProp, V/F impose (0 = T saisie ; T alors cherchee), modes CoolProp, Debit molaire d'alimentation (0 = deduit), Masses molaires kg/mol (espece:M, ...), Source des K, Test de stabilite (Michelsen, modes CoolProp)
      - 1 entrée(s) / 2 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.FlashTank.MulticomponentFlash``, ``ThermodynamicCycles.FlashTank.rachford_rice``, ``ThermodynamicCycles.FlashTank.coolprop_eos``
      - :doc:`../002-thermodynamic_cycles/melangeur_flash_stockage`
@@ -976,7 +1174,7 @@ Libellé de la palette : « Operations de separation » — 12 nœud(s).
        ``shortcut_column.py``
      - Nœud Colonne de distillation (méthode courte Fenske-Underwood-Gilliland).
 
-       *Réglages* : Alimentation, fractions molaires (noms CoolProp), Clé légère, Clé lourde, Récupération clé légère au distillat (-), Récupération clé lourde au résidu (-), Débit d'alimentation (kg/s), Pression de colonne (bar), État thermique de l'alimentation q (-), … (10 au total)
+       *Réglages* : Alimentation, fractions molaires (noms CoolProp), Clé légère, Clé lourde, Récupération clé légère au distillat (-), Récupération clé lourde au résidu (-), Débit d'alimentation (kg/s), Pression de colonne (bar), État thermique de l'alimentation q (-), … (11 au total)
      - aucun port matière ; prise de signal
      - ``Distillation.ShortcutColumn``
      - :doc:`../002-thermodynamic_cycles/separation`
@@ -993,7 +1191,7 @@ Libellé de la palette : « Operations de separation » — 12 nœud(s).
 Échange thermique
 -----------------
 
-Libellé de la palette : « Echange thermique » — 24 nœud(s).
+Libellé de la palette : « Echange thermique » — 31 nœud(s).
 
 .. list-table::
    :header-rows: 1
@@ -1083,15 +1281,6 @@ Libellé de la palette : « Echange thermique » — 24 nœud(s).
      - 2 entrée(s) / 2 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.HEX.TwoStreamDiscretizedCounterflowHEX``
      - :doc:`../002-thermodynamic_cycles/echangeurs`
-   * - |ic_505| **Échangeur à calandre (Kern)**
-
-       ``shell_tube_hex.py``
-     - Nœud Échangeur à calandre (Kern) : la GÉOMÉTRIE donne UA, Q et les deux ΔP.
-
-       *Réglages* : Calandre D ext (mm), Epaisseur calandre (mm), Nombre de chicanes (-), Coupe de chicane (-), Pas des chicanes (mm, 0 = deduit), Nombre de tubes (-), Tube D ext (mm), Epaisseur tube (mm), … (15 au total)
-     - 2 entrée(s) / 2 sortie(s), fluide ; prise de signal
-     - ``ThermodynamicCycles.HEX``
-     - :doc:`../002-thermodynamic_cycles/echangeurs`, :doc:`../002-thermodynamic_cycles/echangeur_calandre`
    * - |ic_704| **Évaporateur segmenté (tubes)**
 
        ``segmented_evaporator.py``
@@ -1164,6 +1353,60 @@ Libellé de la palette : « Echange thermique » — 24 nœud(s).
      - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.CoolingTower.CoolingTower``
      - :doc:`../002-thermodynamic_cycles/ejecteur_tour_refroidissement`
+   * - |ic_735| **Plancher chauffant (dimensionnement)**
+
+       ``thermal_equipment_design.py``
+     - RadiantFloorDesign -- plancher chauffant ou rafraîchissant à eau (DESIGN).
+
+       *Réglages* : Flux utile vers la pièce (négatif = rafraîchissement) (W/m2), Température d'air (°C), Température moyenne des autres parois (vide = air) (°C), Surface active (m2), Pas des tubes (m), Diamètre extérieur du tube (m), Diamètre intérieur du tube (m), Conductivité du tube (0,38 : PEX, Table 2) (W/(m.K)), … (16 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.RadiantPanel.RadiantFloorDesign``
+     - :doc:`../002-thermodynamic_cycles/chauffage_eau_chaude`
+   * - |ic_745| **Économiseur à condensation**
+
+       ``process_utilities.py``
+     - Économiseur à condensation (CONSIGNE) : température de sortie des fumées imposée -> bilan.
+
+       *Réglages* : Débit de fumées humides (kg/s), Composition molaire humide {CO2, H2O, N2, O2...}, Fumées à l'entrée (°C), Fumées à la sortie (consigne) (°C), Pression des fumées (Pa)
+     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.CondensingEconomizer.CondensingEconomizer``
+     - :doc:`../002-thermodynamic_cycles/cheminee_four_economiseur`
+   * - |ic_753| **Condenseur de surface (consigne)**
+
+       ``process_utilities.py``
+     - SurfaceCondenser -- condenseur de surface (vapeur d'echappement d'une turbine a condensation).
+
+       *Réglages* : Pression de condensation (None = pression d'entrée) (bar), Sous-refroidissement du condensat (K), Température de sortie d'eau (None = débit d'eau donné) (°C), Perte de charge côté eau (Pa)
+     - 2 entrée(s) / 2 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.SurfaceCondenser.SurfaceCondenser``
+     - :doc:`../002-thermodynamic_cycles/centrale_vapeur`
+   * - |ic_754| **Condenseur de surface (existant)**
+
+       ``process_utilities.py``
+     - SurfaceCondenser -- condenseur de surface (vapeur d'echappement d'une turbine a condensation).
+
+       *Réglages* : Conductance globale (méthode UA) (W/K), Coefficient d'échange global (méthode U_A) (W/(m2.K)), Surface d'échange (méthodes U_A et HEI) (m2), Constante HEI du diamètre de tube (SI) (W/(m2.K)/(m/s)^0.5), Vitesse de l'eau dans les tubes (HEI) (m/s), Facteur HEI de température d'entrée d'eau, Facteur HEI de matériau et épaisseur de tube, Facteur de propreté, … (11 au total)
+     - 2 entrée(s) / 2 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.SurfaceCondenser.SurfaceCondenser``
+     - :doc:`../002-thermodynamic_cycles/centrale_vapeur`
+   * - |ic_755| **Condenseur de surface (dimensionnement)**
+
+       ``process_utilities.py``
+     - SurfaceCondenser -- condenseur de surface (vapeur d'echappement d'une turbine a condensation).
+
+       *Réglages* : Pression de condensation visée (bar), Température de sortie d'eau visée (None = débit d'eau donné) (°C), Sous-refroidissement du condensat (K), Coefficient d'échange global (W/(m2.K)), Constante HEI (remplace U si donnée) (W/(m2.K)/(m/s)^0.5), Facteur HEI de température d'entrée d'eau, Facteur HEI de matériau et épaisseur de tube, Facteur de propreté, … (12 au total)
+     - 2 entrée(s) / 2 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.SurfaceCondenser.SurfaceCondenser``
+     - :doc:`../002-thermodynamic_cycles/centrale_vapeur`
+   * - |ic_757| **Cuve discontinue (chauffe ou refroidissement)**
+
+       ``process_utilities.py``
+     - BatchVessel -- mise en température d'une charge en cuve (COMPORTEMENT).
+
+       *Réglages* : Masse de la charge (kg), Chaleur massique de la charge (J/kg/K), Température initiale (°C), Température à atteindre (mode durée) (°C), Durée imposée (mode température) (s), Coefficient global d'échange (W/m2/K), Surface d'échange (m2), Débit de recirculation (échangeur externe) (kg/s), … (13 au total)
+     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Tank.BatchVessel``
+     - :doc:`../002-thermodynamic_cycles/cuve_discontinue_agitation`
    * - |ic_770| **Capteur solaire thermique**
 
        ``solar_collector.py``
@@ -1173,6 +1416,24 @@ Libellé de la palette : « Echange thermique » — 24 nœud(s).
      - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.SolarThermalCollector.SolarThermalCollector``
      - :doc:`../002-thermodynamic_cycles/geothermie_solaire`
+   * - |ic_771| **Ventilo-convecteur (dimensionnement)**
+
+       ``electrical_design.py``
+     - FanCoilDesign -- ventilo-convecteur : débit d'air et puissance de batterie (DESIGN).
+
+       *Réglages* : Charge sensible du local (valeur positive) (W), Apport latent du local (W), Température du local (°C), Humidité relative du local (consigne, en chaud) (%), Température de soufflage (vide si débit imposé) (°C), Humidité relative au soufflage (en froid) (%), Débit d'air sec imposé (vide = calculé) (kg/s), Air neuf, à son état extérieur (m3/h), … (15 au total)
+     - aucun port matière ; prise de signal
+     - ``AHU.FanCoil.FanCoilDesign``
+     - :doc:`../002-thermodynamic_cycles/chauffage_eau_chaude`
+   * - |ic_772| **Épaisseur économique de calorifuge**
+
+       ``electrical_design.py``
+     - EconomicInsulationThickness -- épaisseur économique de calorifuge d'une tuyauterie (DESIGN).
+
+       *Réglages* : Diamètre extérieur du tube (mm), Conductivité de l'isolant à sa température moyenne (W/(m.K)), Température de la face chaude (°C), Température ambiante (°C), Coefficient d'échange extérieur (tabulation) (W/(m2.K)), Durée d'évaluation (heures de fonctionnement) (h), Prix de la chaleur utile (€/MWh), Épaisseurs du devis (tabulation) (mm), … (11 au total)
+     - aucun port matière ; prise de signal
+     - ``HeatTransfer.EconomicInsulationThickness``
+     - —
    * - |ic_900| **Échangeur de solution (SHE)**
 
        ``solution_hex.py``
@@ -1222,7 +1483,7 @@ Libellé de la palette : « Echange thermique » — 24 nœud(s).
 Réacteurs
 ---------
 
-Libellé de la palette : « Reacteurs » — 6 nœud(s).
+Libellé de la palette : « Reacteurs » — 9 nœud(s).
 
 .. list-table::
    :header-rows: 1
@@ -1274,10 +1535,37 @@ Libellé de la palette : « Reacteurs » — 6 nœud(s).
        ``gibbs_reactor.py``
      - Nœud Réacteur de Gibbs : équilibre chimique par minimisation de l'énergie de Gibbs (équivalent RGibbs), calcul délégué à Cantera.
 
-       *Réglages* : Alimentation, fractions molaires (noms Cantera), Produits possibles (vide = tout le mécanisme), Débit d'alimentation (kg/s), Pression (bar), T de sortie, mode T imposée (K), T d'alimentation, mode adiabatique (K), Mode
+       *Réglages* : Alimentation, fractions molaires (noms Cantera), Produits possibles (vide = tout le mécanisme), Débit d'alimentation (kg/s), Pression (bar), T de sortie, mode T imposée (K), T d'alimentation (K) : adiabatique ou alimentation saisie, Mode, Alimentation (mode T imposée)
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.GibbsReactor.GibbsReactor``
-     - :doc:`../002-thermodynamic_cycles/combustion_moteurs`
+     - :doc:`../002-thermodynamic_cycles/combustion_moteurs`, :doc:`../002-thermodynamic_cycles/hydrogene_piles`
+   * - |ic_823| **Réacteur piston (gaz)**
+
+       ``plug_flow_reactor.py``
+     - Nœud Réacteur piston (gaz) : équivalent du bloc RPlug pour UNE réaction en loi de puissance (k = exp(ln A - (E/R)/T)), gaz parfait, pression constante, adiabatique ou refroidi à température imposée.
+
+       *Réglages* : Constituants (noms chemicals), Stœchiométrie espèce:coef, Ordres espèce:ordre, ln A (A en mol, m3, s), E/R (K), Alimentation, fractions molaires, Débit (kg/h), Température d'entrée (K), … (20 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.PlugFlowReactor.PlugFlowReactor``
+     - —
+   * - |ic_825| **Réacteur agité continu (liquide)**
+
+       ``stirred_tank_reactor.py``
+     - Nœud Réacteur agité continu (liquide) : équivalent du bloc RCSTR (T et P imposées, phase « liquide seule », volume de réaction imposé), réactions en loi de puissance.
+
+       *Réglages* : Constituants (noms chemicals), Alimentations espèce:kmol/s:T(K), …, Volume de liquide (m3), Température (K), Pression (bar), Stœchiométrie espèce:coef (1 réaction), Ordres espèce:ordre, A (r en mol/m3.s, C en mol/m3), … (12 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.StirredTankReactor.StirredTankReactor``
+     - —
+   * - |ic_940| **Gazéifieur biomasse**
+
+       ``gasifier.py``
+     - Nœud Gazéifieur — gazéification de biomasse en lit fixe (downdraft).
+
+       *Réglages* : Atomes C (par motif), Atomes H (par motif), Atomes O (par motif), Atomes N (par motif), Flux de carbone (mol/s, 0 = déduit de la biomasse), Pression (atm), Biomasse sèche (kg/s), Humidité massique (-), … (12 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.Gasifier.Gasifier``
+     - :doc:`../002-thermodynamic_cycles/hydrogene_piles`
    * - |ic_941| **Oxy-combustion**
 
        ``oxy_combustion.py``
@@ -1291,7 +1579,7 @@ Libellé de la palette : « Reacteurs » — 6 nœud(s).
 Production d'utilité
 --------------------
 
-Libellé de la palette : « Production d'utilite » — 17 nœud(s).
+Libellé de la palette : « Production d'utilite » — 30 nœud(s).
 
 .. list-table::
    :header-rows: 1
@@ -1374,6 +1662,123 @@ Libellé de la palette : « Production d'utilite » — 17 nœud(s).
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.Frost.CroissanceDuGivre``, ``ThermodynamicCycles.Frost.Air``
      - :doc:`../002-thermodynamic_cycles/givrage`
+   * - |ic_731| **Cheminée (tirage)**
+
+       ``thermal_equipment_design.py``
+     - Cheminée à tirage naturel (COMPORTEMENT) : hauteur, diamètre et débit donnés -> dépression disponible.
+
+       *Réglages* : Débit de fumées (kg/s), Température moyenne des fumées (°C), Multiplicateur de l'écart de température (Fig. 3), Température extérieure (°C), Pression atmosphérique locale (Pa), Hauteur au-dessus du raccordement (m), Diamètre intérieur (m), Longueur du conduit de raccordement (m), … (14 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.Chimney.Chimney``
+     - :doc:`../002-thermodynamic_cycles/cheminee_four_economiseur`
+   * - |ic_732| **Cheminée (dimensionnement)**
+
+       ``thermal_equipment_design.py``
+     - Dimensionnement d'une cheminée (DESIGN) : diamètre, hauteur ou surpression de ventilateur.
+
+       *Réglages* : Débit de fumées (kg/s), Température moyenne des fumées (°C), Température extérieure (°C), Pression atmosphérique locale (Pa), Dépression exigée par l'appareil (Pa), Hauteur (si donnée) (m), Diamètre intérieur (si donné) (m), Longueur du conduit de raccordement (m), … (11 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.Chimney.ChimneyDesign``
+     - :doc:`../002-thermodynamic_cycles/cheminee_four_economiseur`
+   * - |ic_733| **Four industriel (bilan)**
+
+       ``thermal_equipment_design.py``
+     - Four industriel à combustible (COMPORTEMENT) : rendements direct et indirect d'après des mesures.
+
+       *Réglages* : Débit de combustible mesuré (kg/s), Débit de charge (kg/s), Chaleur massique moyenne de la charge (J/(kg.K)), Charge à l'entrée (°C), Charge à la sortie (°C), Pouvoir calorifique supérieur (J/kg), Air théorique par kg de combustible (kg/kg), Hydrogène du combustible (kg/kg), … (16 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.IndustrialFurnace.IndustrialFurnace``
+     - :doc:`../002-thermodynamic_cycles/cheminee_four_economiseur`
+   * - |ic_734| **Four industriel (puissance des brûleurs)**
+
+       ``thermal_equipment_design.py``
+     - Four industriel (DESIGN) : production visée -> débit de combustible et puissance des brûleurs.
+
+       *Réglages* : Débit de charge (kg/s), Chaleur massique moyenne de la charge (J/(kg.K)), Charge à l'entrée (°C), Charge à la sortie (°C), Pouvoir calorifique supérieur (J/kg), Air théorique par kg de combustible (kg/kg), Hydrogène du combustible (kg/kg), Eau du combustible (kg/kg), … (15 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.IndustrialFurnace.IndustrialFurnaceDesign``
+     - :doc:`../002-thermodynamic_cycles/cheminee_four_economiseur`
+   * - |ic_736| **Ballon ECS (dimensionnement)**
+
+       ``thermal_equipment_design.py``
+     - DHWStorageDesign -- puissance et volume de stockage d'eau chaude sanitaire (DESIGN).
+
+       *Réglages* : Nombre d'occupants, Température de production (°C), Température d'eau froide (°C), Rendement du producteur, Part utile du ballon, Niveau de consommation, Durée de pointe retenue (min)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.Tank.DHWStorageDesign``
+     - :doc:`../002-thermodynamic_cycles/chauffage_eau_chaude`
+   * - |ic_743| **Dégazeur thermique**
+
+       ``process_utilities.py``
+     - Deaerator -- degazeur thermique de l'eau alimentaire de chaudiere (consigne de pression).
+
+       *Réglages* : Pression absolue du dégazeur (bar), Fraction d'évent (0 = évent négligé), Base de la fraction d'évent
+     - 3 entrée(s) / 2 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Deaerator.Deaerator``
+     - :doc:`../002-thermodynamic_cycles/centrale_vapeur`
+   * - |ic_752| **Chaudière vapeur à tubes d'eau**
+
+       ``process_utilities.py``
+     - Chaudière vapeur à tubes d'eau, à combustible gazeux -- modèle de BILAN (22/12/2026).
+
+       *Réglages* : Pression du ballon (absolue) (bar), Perte de charge du surchauffeur (bar), Température de la vapeur (vide = saturée) (°C), Température d'eau en sortie d'économiseur (vide = sans économiseur) (°C), Débit de vapeur imposé (sinon débit d’eau alimentaire) (kg/s), Purge continue (fraction du débit de vapeur), TDS de l'eau alimentaire (purge calculée) (ppm), TDS admis dans l'eau de chaudière (ppm), … (22 au total)
+     - 1 entrée(s) / 3 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.SteamBoiler.SteamBoiler``
+     - :doc:`../002-thermodynamic_cycles/centrale_vapeur`
+   * - |ic_761| **Câble (pertes et chute de tension)**
+
+       ``electrical_design.py``
+     - Câble ou jeu de barres en service : pertes Joule et chute de tension (COMPORTEMENT).
+
+       *Réglages* : Tension (entre phases en triphasé) (V), Puissance active transitée (vide si courant donné) (kW), Courant (vide si puissance donnée) (A), Facteur de puissance, Longueur de la liaison (aller seul) (m), Section de l'âme (mm2), Température de l'âme (°C), Réactance linéique (0 pour la négliger) (ohm/km), … (16 au total)
+     - aucun port matière ; prise de signal
+     - ``Electrical.Cable``
+     - :doc:`../012-electrical/cables_batterie_eclairage`
+   * - |ic_762| **Section de câble**
+
+       ``electrical_design.py``
+     - Section de câble (DESIGN) : chute de tension admise et intensité admissible.
+
+       *Réglages* : Tension (entre phases en triphasé) (V), Puissance active (vide si courant donné) (kW), Courant d'emploi (vide si puissance donnée) (A), Facteur de puissance, Majoration du courant, Longueur de la liaison (aller seul) (m), Chute de tension admise (%), Température de l'âme (°C), … (13 au total)
+     - aucun port matière ; prise de signal
+     - ``Electrical.CableDesign``
+     - :doc:`../012-electrical/cables_batterie_eclairage`
+   * - |ic_763| **Batterie de condensateurs (répartition)**
+
+       ``electrical_design.py``
+     - Batterie de condensateurs d'une installation (DESIGN) : puissance et emplacement.
+
+       *Réglages* : Départs : liste de {P_kW, Q_kvar, R_ohm}, Tension entre phases (V), Tangente phi visée au poste principal, Puissance du transformateur (résonance) (kVA), Tension de court-circuit du transformateur (%), Emplacement, Gamme de condensateurs
+     - aucun port matière ; prise de signal
+     - ``Electrical.CapacitorBankDesign``
+     - :doc:`../012-electrical/cables_batterie_eclairage`
+   * - |ic_764| **Batterie stationnaire (dimensionnement)**
+
+       ``electrical_design.py``
+     - Batterie stationnaire (DESIGN) : capacité et association des éléments.
+
+       *Réglages* : Puissance de la charge (vide si énergie donnée) (W), Énergie à fournir pendant l'autonomie (Wh), Autonomie (h), Tension de la batterie (V), Profondeur de décharge admise, Rendement onduleur et câbles, Rendement de la batterie, Tension d'un bloc (V), … (9 au total)
+     - aucun port matière ; prise de signal
+     - ``Electrical.StationaryBatteryDesign``
+     - :doc:`../012-electrical/cables_batterie_eclairage`
+   * - |ic_765| **Éclairage (installation existante)**
+
+       ``electrical_design.py``
+     - Éclairage intérieur d'un local rectangulaire (COMPORTEMENT, méthode du flux).
+
+       *Réglages* : Longueur du local (m), Largeur du local (m), Hauteur du luminaire au-dessus du plan utile (m), Nombre de luminaires, Flux des lampes d'un luminaire (lm), Facteur d'utilisation (vide si table), Table du fabricant {K: UF}, Facteur de maintenance, … (10 au total)
+     - aucun port matière ; prise de signal
+     - ``Electrical.Lighting``
+     - :doc:`../012-electrical/cables_batterie_eclairage`
+   * - |ic_766| **Éclairage (nombre de luminaires)**
+
+       ``electrical_design.py``
+     - Projet d'éclairage intérieur (DESIGN) : nombre de luminaires, méthode du flux.
+
+       *Réglages* : Longueur du local (m), Largeur du local (m), Hauteur du luminaire au-dessus du plan utile (m), Éclairement moyen à maintenir (lx), Flux des lampes d'un luminaire (lm), Facteur d'utilisation (vide si table), Table du fabricant {K: UF}, Facteur de maintenance, … (12 au total)
+     - aucun port matière ; prise de signal
+     - ``Electrical.LightingDesign``
+     - :doc:`../012-electrical/cables_batterie_eclairage`
    * - |ic_983| **Production PV**
 
        ``pv_production.py``
@@ -1388,7 +1793,7 @@ Libellé de la palette : « Production d'utilite » — 17 nœud(s).
        ``pv_generateur.py``
      - Nœud « Générateur PV » (op 989) : modules en série × chaînes en parallèle.
 
-       *Réglages* : Module Sandia (vide = saisie directe), Modules par chaîne, Chaînes en parallèle, Tension à vide module (V, si saisie), Résistance série module (Ω, si saisie), Puissance disponible (kVA, 0 = non limitée), Puissance appelée si l'entrée est libre (kVA)
+       *Réglages* : Module Sandia (vide = saisie directe), Modules par chaîne, Chaînes en parallèle, Tension à vide module (V, si saisie), Résistance série module (Ω, si saisie), Puissance disponible (kVA, 0 = crête de la fiche, ou non limitée), Puissance appelée si l'entrée est libre (kVA)
      - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
      - ``PV.Electrique``
      - :doc:`../009-pv-solaire/index`
@@ -1397,7 +1802,7 @@ Libellé de la palette : « Production d'utilite » — 17 nœud(s).
        ``pv_onduleur.py``
      - Nœud « Onduleur » (op 990) : conversion continu → alternatif.
 
-       *Réglages* : Rendement continu → alternatif (-)
+       *Réglages* : Rendement continu → alternatif (-), Puissance alternative max (kW, 0 = non limitée)
      - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
      - ``PV.Electrique``
      - :doc:`../009-pv-solaire/index`
@@ -1457,7 +1862,7 @@ Libellé de la palette : « Production d'utilite » — 17 nœud(s).
 Machines tournantes
 -------------------
 
-Libellé de la palette : « Machines tournantes » — 18 nœud(s).
+Libellé de la palette : « Machines tournantes » — 39 nœud(s).
 
 .. list-table::
    :header-rows: 1
@@ -1548,7 +1953,7 @@ Libellé de la palette : « Machines tournantes » — 18 nœud(s).
        *Réglages* : T° évaporation (°C), Surchauffe (K), Débit frigorigène (kg/s), T° condensation (°C), Rendement isentropique, Sous-refroidissement (K), T° refoulement si refroidi (°C), Fluide frigorigène, … (10 au total)
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.Chiller``
-     - :doc:`../002-thermodynamic_cycles/chiller`
+     - :doc:`../002-thermodynamic_cycles/chiller`, :doc:`../002-thermodynamic_cycles/compressor`
    * - |ic_620| **Turbine à aubes**
 
        ``turbine_blade.py``
@@ -1612,6 +2017,123 @@ Libellé de la palette : « Machines tournantes » — 18 nœud(s).
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.Aeraulic.FanPower``
      - :doc:`../005-aeraulic/ventilateur`
+   * - |ic_718| **Centrale d'air comprimé (bilan)**
+
+       ``compressed_air_plant.py``
+     - Nœud « Centrale d'air comprimé (bilan) » (op 718, autonome, sans port).
+
+       *Réglages* : Débit normal à convertir (Nl/s, 0 = aucun), Température d'aspiration (°C), Pression d'aspiration (bar a), Débit aspiré pour les condensats (l/s), Humidité relative à l'aspiration (%), Rapport de pression p service / p aspiration (-), Point de rosée sous pression (°C), Puissance sur l'arbre (kW), … (15 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.Compressor.compressed_air_plant``
+     - :doc:`../002-thermodynamic_cycles/centrale_air_comprime`
+   * - |ic_719| **Broyeur (énergie de fragmentation)**
+
+       ``solids_handling.py``
+     - Énergie de broyage : lois de Bond, de Kick et de Rittinger (COMPORTEMENT).
+
+       *Réglages* : Débit de solide (kg/s), Maille à 80 % passant, alimentation (µm), Maille à 80 % passant, produit (µm), Indice de travail de Bond (kWh/tonne courte), Énergie de l'essai (Kick, Rittinger) (kWh/t), Alimentation de l'essai (µm), Produit de l'essai (µm), Loi
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.SolidsHandling.SizeReduction``
+     - :doc:`../002-thermodynamic_cycles/solides_manutention`
+   * - |ic_721| **Extrudeuse (bilan d'énergie)**
+
+       ``solids_handling.py``
+     - Extrudeuse monovis : énergie spécifique et échauffement de la matière (COMPORTEMENT, bilan global).
+
+       *Réglages* : Débit de matière (kg/s), Énergie mécanique spécifique (J/kg), Température d'entrée (°C), Température du fourreau (°C), Capacité thermique du solide (J/(kg.K)), Capacité thermique du fondu (J/(kg.K)), Enthalpie de fusion (J/kg), Chaleur reçue du fourreau (négatif = refroidi) (W), … (11 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.SolidsHandling.ExtruderEnergy``
+     - :doc:`../002-thermodynamic_cycles/solides_manutention`
+   * - |ic_722| **Transport pneumatique (ligne existante)**
+
+       ``solids_handling.py``
+     - Transport pneumatique en phase diluée : ligne donnée -> perte de charge et puissance (COMPORTEMENT).
+
+       *Réglages* : Débit de solide (kg/s), Diamètre intérieur (m), Longueur de ligne (m), Hauteur de levée (m), Nombre de coudes longs à 90°, Nombre d'étages de cyclone, Nombre de filtres, Vitesse de l'air ramené à la pression d'aspiration (m/s), … (16 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.SolidsHandling.PneumaticConveying``
+     - :doc:`../002-thermodynamic_cycles/solides_manutention`
+   * - |ic_723| **Transport pneumatique (choix du diamètre)**
+
+       ``solids_handling.py``
+     - Choix du diamètre d'une ligne pneumatique : le plus petit diamètre admissible (DESIGN).
+
+       *Réglages* : Débit de solide (kg/s), Diamètres intérieurs proposés (m), Perte de charge admise (vide = surpression disponible) (Pa), Longueur de ligne (m), Hauteur de levée (m), Nombre de coudes longs à 90°, Nombre d'étages de cyclone, Nombre de filtres, … (17 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.SolidsHandling.PneumaticConveyingDesign``
+     - —
+   * - |ic_724| **Convoyeur à vis (existant)**
+
+       ``solids_handling.py``
+     - Vis d'Archimède : capacité, puissance et couple d'une vis donnée (COMPORTEMENT).
+
+       *Réglages* : Débit de solide (kg/s), Masse volumique en vrac (kg/m3), Diamètre de la spire (m), Vitesse de rotation (tr/min), Longueur de la vis (m), Hauteur de levée (m), Facteur F de la matière (couper), Pas de la spire (saudemont ; vide = diamètre) (m), … (16 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.SolidsHandling.ScrewConveyor``
+     - :doc:`../002-thermodynamic_cycles/solides_manutention`
+   * - |ic_725| **Convoyeur à vis (dimensionnement)**
+
+       ``solids_handling.py``
+     - Choix d'une vis : diamètre, vitesse et accouplement pour un débit donné (DESIGN).
+
+       *Réglages* : Débit de solide (kg/s), Masse volumique en vrac (kg/m3), Longueur de la vis (m), Hauteur de levée (m), Facteur F de la matière, Vitesse imposée (vide = calculée) (tr/min), Classe de matière, Palier intermédiaire
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.SolidsHandling.ScrewConveyorDesign``
+     - :doc:`../002-thermodynamic_cycles/solides_manutention`
+   * - |ic_726| **Convoyeur à bande (existant)**
+
+       ``solids_handling.py``
+     - Convoyeur à bande en auge (45°) : remplissage et puissance d'une bande donnée (COMPORTEMENT).
+
+       *Réglages* : Débit de solide (kg/s), Masse volumique en vrac (kg/m3), Largeur de bande (m), Vitesse de bande (m/s), Distance horizontale (m), Hauteur de levée (m), Angle de talus en marche (°), Pente maximale de la matière (vide = non contrôlée) (°), … (9 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.SolidsHandling.BeltConveyor``
+     - —
+   * - |ic_727| **Convoyeur à bande (dimensionnement)**
+
+       ``solids_handling.py``
+     - Choix d'une bande : plus petite largeur dont la vitesse nécessaire reste admise (DESIGN).
+
+       *Réglages* : Débit de solide (kg/s), Masse volumique en vrac (kg/m3), Distance horizontale (m), Hauteur de levée (m), Angle de talus en marche (°), Matière
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.SolidsHandling.BeltConveyorDesign``
+     - :doc:`../002-thermodynamic_cycles/solides_manutention`
+   * - |ic_728| **Élévateur à godets (existant)**
+
+       ``solids_handling.py``
+     - Élévateur à godets sur courroie : débit et puissance absorbée (COMPORTEMENT).
+
+       *Réglages* : Charge par godet plein (kg), Nombre de godets au mètre (1/m), Vitesse de la courroie (m/s), Entraxe des tambours (m), Remplissage des godets, Chargement, Matière
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.SolidsHandling.BucketElevator``
+     - —
+   * - |ic_729| **Élévateur à godets (tension de bande)**
+
+       ``solids_handling.py``
+     - Courroie d'un élévateur à godets : tensions et effort de service (DESIGN).
+
+       *Réglages* : Charge par godet plein (kg), Nombre de godets au mètre (1/m), Vitesse de la courroie (m/s), Entraxe des tambours (m), Remplissage des godets, Puissance installée (W), Masse d'un godet vide (kg), Masse linéique de la courroie (kg/m), … (16 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.SolidsHandling.BucketElevatorDesign``
+     - :doc:`../002-thermodynamic_cycles/solides_manutention`
+   * - |ic_751| **Pompe volumétrique**
+
+       ``process_utilities.py``
+     - Pompe volumétrique (engrenages, palettes, lobes, piston ou plongeur) -- VB103, 22/12/2026.
+
+       *Réglages* : Cylindrée par tour (m3), Vitesse de rotation (tr/min), Pression de refoulement (bar), Glissement (constructeur) (m3/h), Glissement en part du débit théorique (sinon : m3/h), Écart de pression de lecture du glissement (proportionnel si renseigné) (bar), Puissance visqueuse et mécanique (constructeur) (W), Rendement mécanique (sinon : puissance visqueuse)
+     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Pump.VolumetricPump``
+     - :doc:`../002-thermodynamic_cycles/pompes_selection_vide`
+   * - |ic_756| **Agitateur de cuve**
+
+       ``process_utilities.py``
+     - Agitator -- puissance absorbée et pompage d'un agitateur en cuve (COMPORTEMENT).
+
+       *Réglages* : Diamètre du mobile (m), Diamètre de la cuve (m), Hauteur de liquide (m), Vitesse de rotation (tr/min), Masse volumique (vide = fluide d'entrée) (kg/m3), Viscosité dynamique (vide = fluide d'entrée) (Pa.s), Nombre de puissance (mobile personnalisé), Nombre de pompage (mobile personnalisé), … (13 au total)
+     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Tank.Agitator``
+     - :doc:`../002-thermodynamic_cycles/cuve_discontinue_agitation`
    * - |ic_760| **Moteur alternatif**
 
        ``recip_engine.py``
@@ -1621,6 +2143,78 @@ Libellé de la palette : « Machines tournantes » — 18 nœud(s).
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.ReciprocatingEngine.ReciprocatingEngine``
      - :doc:`../002-thermodynamic_cycles/combustion_moteurs`
+   * - |ic_767| **Moteur à charge partielle**
+
+       ``electrical_design.py``
+     - Moteur asynchrone triphasé : rendement selon la charge.
+
+       *Réglages* : Puissance nominale à l'arbre (kW), Rendement nominal, Puissance absorbée à vide (kW), Puissance à l'arbre (kW), Facteur de puissance nominal, Puissance réactive à vide (kvar), Tension entre phases (V), Charge maximale admise
+     - aucun port matière ; prise de signal
+     - ``Electrical.InductionMotor``
+     - :doc:`../012-electrical/moteur_variateur`
+   * - |ic_768| **Moteur (circuit équivalent)**
+
+       ``electrical_design.py``
+     - Moteur asynchrone triphasé : rendement selon la charge.
+
+       *Réglages* : Tension entre phases (V), Fréquence (Hz), Paires de pôles, Résistance du stator (ohm), Réactance de fuite du stator (ohm), Résistance du rotor ramenée (ohm), Réactance de fuite du rotor ramenée (ohm), Réactance magnétisante (ohm), … (13 au total)
+     - aucun port matière ; prise de signal
+     - ``Electrical.InductionMotor``
+     - :doc:`../012-electrical/moteur_variateur`
+   * - |ic_769| **Moteur avec variateur**
+
+       ``electrical_design.py``
+     - Variateur de fréquence et ensemble moteur + variateur.
+
+       *Réglages* : Puissance nominale à l'arbre (kW), Rendement nominal du moteur, Puissance à vide, vitesse nominale (kW), Puissance à l'arbre (kW), Vitesse / vitesse nominale, Puissance à vide à cette vitesse (kW), Rendement du variateur, Couple réduit maximal admis
+     - aucun port matière ; prise de signal
+     - ``Electrical.VariableSpeedDrive``
+     - :doc:`../012-electrical/moteur_variateur`
+   * - |ic_773| **Adaptation de pompe (vitesse ou rognage)**
+
+       ``pump_vacuum.py``
+     - Adapter une pompe centrifuge à un point demandé : vitesse ou rognage de la roue (DESIGN).
+
+       *Réglages* : Débits de la courbe (m3/h), HMT de la courbe (m), Rendements de la courbe (vide : pas de puissance), Vitesse de la courbe (tr/min), Diamètre de roue de la courbe (rognage) (m), Débit demandé (m3/h), HMT demandée (m), Part de la HMT indépendante du débit (m), … (16 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.Pump.PumpSelectionDesign``
+     - :doc:`../002-thermodynamic_cycles/pompes_selection_vide`
+   * - |ic_774| **Circulateur à pression régulée**
+
+       ``pump_vacuum.py``
+     - Circulateur à vitesse variable réglé en pression constante ou proportionnelle (COMPORTEMENT).
+
+       *Réglages* : Débits de la courbe à vitesse maximale (m3/h), HMT de la courbe (m), Rendements de la courbe, Vitesse maximale (celle de la courbe) (tr/min), Vitesse minimale (vide = sans limite) (tr/min), Débit nominal de la consigne (m3/h), HMT de consigne au débit nominal (m), HMT de consigne à débit nul (sauf pression constante) (m), … (11 au total)
+     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Pump.ControlledCirculator``
+     - :doc:`../002-thermodynamic_cycles/pompes_selection_vide`
+   * - |ic_775| **Débit à aspirer sous vide**
+
+       ``pump_vacuum.py``
+     - Débit volumique à aspirer par une pompe à vide (BILAN).
+
+       *Réglages* : Débits massiques des constituants (kg/s), Masses molaires des constituants (kg/kmol), Pression absolue d'aspiration (Pa), Température d'aspiration (°C), Vapeur à saturation (nom CoolProp), État du gaz
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.Pump.VacuumSuctionLoad``
+     - :doc:`../002-thermodynamic_cycles/pompes_selection_vide`
+   * - |ic_776| **Pompe à vide à anneau liquide**
+
+       ``pump_vacuum.py``
+     - Pompe à vide à anneau liquide : débit aspiré et puissance (COMPORTEMENT).
+
+       *Réglages* : Pressions d'aspiration de la courbe (Pa), Débits aspirés de la courbe (m3/h), Puissances à l'arbre de la courbe (W), Rendement isotherme (sinon : courbe de puissance), Pression absolue d'aspiration (Pa), Pression absolue de refoulement (Pa), Facteur de température du liquide (figure 1-34), Facteur de condensation (figure 1-35), … (9 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.Pump.LiquidRingVacuumPump``
+     - —
+   * - |ic_777| **Vidage d'une enceinte sous vide**
+
+       ``pump_vacuum.py``
+     - Temps de vidage d'une enceinte par une pompe à vide (COMPORTEMENT, transitoire).
+
+       *Réglages* : Volume de l'enceinte (m3), Pression absolue initiale (Pa), Pression absolue visée (Pa), Pressions de la courbe (Pa), Débits aspirés (m3/h), Pression limite de la pompe (Pa), Fuite (Pa.m3/s), Lecture de la courbe
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.Pump.VacuumVesselPumpDown``
+     - :doc:`../002-thermodynamic_cycles/pompes_selection_vide`
    * - |ic_780| **MVR (recompression vapeur)**
 
        ``mvr.py``
@@ -1716,7 +2310,7 @@ Libellé de la palette : « Melange et division » — 2 nœud(s).
 Équipements de transfert
 ------------------------
 
-Libellé de la palette : « Equipements de transfert » — 5 nœud(s).
+Libellé de la palette : « Equipements de transfert » — 11 nœud(s).
 
 .. list-table::
    :header-rows: 1
@@ -1727,6 +2321,58 @@ Libellé de la palette : « Equipements de transfert » — 5 nœud(s).
      - Ports
      - Modèle enveloppé
      - Documenté dans
+   * - |ic_737| **Vase d'expansion (dimensionnement)**
+
+       ``thermal_equipment_design.py``
+     - ExpansionTankDesign -- volume d'un vase d'expansion de réseau hydraulique (DESIGN).
+
+       *Réglages* : Volume d'eau du réseau (m3), Température basse (remplissage ou départ eau glacée) (°C), Température haute (°C), Pression absolue au vase, à froid (bar), Pression absolue maximale au vase (bar), Pression atmosphérique (bar), Volume massique à froid (vide = CoolProp) (m3/kg), Volume massique à chaud (vide = CoolProp) (m3/kg), … (10 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.Tank.ExpansionTankDesign``
+     - :doc:`../002-thermodynamic_cycles/chauffage_eau_chaude`
+   * - |ic_744| **Bouteille de découplage**
+
+       ``process_utilities.py``
+     - HydraulicSeparator -- bouteille de découplage hydraulique (COMPORTEMENT, régime permanent).
+     - 2 entrée(s) / 2 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.HydraulicSeparator.HydraulicSeparator``
+     - :doc:`../002-thermodynamic_cycles/chauffage_eau_chaude`
+   * - |ic_781| **Soupape de sûreté (existante)**
+
+       ``safety_valves.py``
+     - Soupape de sûreté existante : débit de décharge d'une section donnée (COMPORTEMENT).
+
+       *Réglages* : Section effective de décharge (mm2), Pression de tarage (manométrique) (Pa), Contre-pression permanente constante (manométrique) (Pa), Contre-pression créée par la décharge (manométrique) (Pa), Pression atmosphérique (Pa), Coefficient de décharge (gaz, vapeur), Coefficient de décharge (liquide ; vide = formule Crosby), Facteur du disque de rupture en amont (1 = sans disque), … (17 au total)
+     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Hydraulic.SafetyReliefValve``
+     - :doc:`../004-hydraulic/soupape_surete`
+   * - |ic_782| **Soupape de sûreté (dimensionnement)**
+
+       ``safety_valves.py``
+     - Choix d'une soupape de sûreté : section requise pour un débit à évacuer, puis orifice normalisé (DESIGN).
+
+       *Réglages* : Pression de tarage (manométrique) (Pa), Surpression admise (part du tarage ; vide = règle ASME), Nombre de soupapes, Température de décharge (vide = température d'entrée) (K), Contre-pression permanente constante (manométrique) (Pa), Contre-pression créée par la décharge (manométrique) (Pa), Pression atmosphérique (Pa), Coefficient de décharge (gaz, vapeur), … (19 au total)
+     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Hydraulic.SafetyReliefValveDesign``
+     - :doc:`../004-hydraulic/soupape_surete`
+   * - |ic_783| **Détendeur autonome (existant)**
+
+       ``safety_valves.py``
+     - Détendeur autonome existant : pression aval tenue à la consigne, dans la limite de son Kvs (COMPORTEMENT, gaz et vapeur).
+
+       *Réglages* : Consigne de pression aval (absolue) (Pa), Kv à pleine ouverture (m3/h), Rapport de pression critique xT (constructeur), Facteur de géométrie de tuyauterie Fp, Rapport des chaleurs massiques (vide = CoolProp)
+     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Hydraulic.PressureReducingValve``
+     - :doc:`../004-hydraulic/detendeur_autonome`
+   * - |ic_784| **Détendeur autonome (dimensionnement)**
+
+       ``safety_valves.py``
+     - Choix d'un détendeur autonome : Kv nécessaire pour un débit et une pression aval (DESIGN, gaz et vapeur).
+
+       *Réglages* : Pression aval voulue (absolue) (Pa), Rapport de pression critique xT (constructeur), Facteur de géométrie de tuyauterie Fp, Rapport des chaleurs massiques (vide = CoolProp), Kvs du catalogue (liste, facultatif) (m3/h)
+     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Hydraulic.PressureReducingValveDesign``
+     - :doc:`../004-hydraulic/detendeur_autonome`
    * - |ic_933| **Vanne générique (Kv)**
 
        ``general_valve.py``
@@ -1735,7 +2381,7 @@ Libellé de la palette : « Equipements de transfert » — 5 nœud(s).
        *Réglages* : Coefficient Kv max (m³/h), Diamètre nominal (mm), Ouverture (%), F_L recuperation de pression (IEC), F_LP avec raccords (IEC, 0 = sans raccords), F_P geometrie de tuyauterie (IEC), Courbe d'ouverture, Modèle du ζ exporté, … (10 au total)
      - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.Hydraulic.GeneralValve``
-     - :doc:`../004-hydraulic/vanne_generique`
+     - :doc:`../004-hydraulic/vanne_generique`, :doc:`../004-hydraulic/propagation_pression`
    * - |ic_935| **Vanne Globe (arrêt/régulation)**
 
        ``globe_valve.py``
@@ -1776,7 +2422,7 @@ Libellé de la palette : « Equipements de transfert » — 5 nœud(s).
 Utilitaires et outils
 ---------------------
 
-Libellé de la palette : « Utilitaires et outils » — 7 nœud(s).
+Libellé de la palette : « Utilitaires et outils » — 8 nœud(s).
 
 .. list-table::
    :header-rows: 1
@@ -1810,10 +2456,19 @@ Libellé de la palette : « Utilitaires et outils » — 7 nœud(s).
        ``cold_storage_bang_bang.py``
      - Noeud composite chambre froide et regulation frigorifique bang-bang.
 
-       *Réglages* : Volume thermique (m3), Masse volumique (kg/m3), Capacite thermique (J/kgK), Apport thermique (W), Puissance frigorifique ON (W), Temperature demarrage (degC), Temperature arret (degC), Temperature initiale (degC), … (10 au total)
+       *Réglages* : Volume thermique (m3), Masse volumique (kg/m3), Capacite thermique (J/kgK), Apport thermique (W), Puissance frigorifique ON (W), Temperature demarrage (degC), Temperature arret (degC), Temperature initiale (degC), … (11 au total)
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.Refrigeration.ColdStorageTank``, ``ThermodynamicCycles.Refrigeration.RefrigerationBangBang``
      - :doc:`../002-thermodynamic_cycles/refrigeration`, :doc:`../013-simulation-temporelle/chambre_froide`
+   * - |ic_717| **Prix spot France (prévision)**
+
+       ``spot_price_fr.py``
+     - Nœud « Prix spot France (prévision) » (op 717) : un SIGNAL de prix, deux horizons.
+
+       *Réglages* : Heure publiée en spot_EUR_MWh (0 = première heure), Année : année à prévoir, Année : année météo rejouée (2021 à 2025), Année : prix moyens (€/MWh ; 12 mois séparés par « ; », ou 1), Année : facteur sur la consommation (-), Année : facteur sur le parc éolien (-), Année : facteur sur le parc solaire (-), Année : facteur sur le nucléaire disponible (-), … (11 au total)
+     - aucun port matière ; prise de signal
+     - ``Facture.SpotPriceFR``
+     - :doc:`../010-achat-energie/prix_spot_prevision`, :doc:`../010-achat-energie/index`
    * - |ic_960| **Étude de pincement**
 
        ``pinch_study.py``
@@ -1837,16 +2492,16 @@ Libellé de la palette : « Utilitaires et outils » — 7 nœud(s).
        ``energy_bill.py``
      - Nœud « Facture d'énergie » (op 982, autonome, sans port fluide).
 
-       *Réglages* : Début de période (AAAA-MM-JJ), Fin de période (AAAA-MM-JJ), PMD - puissance mise à disposition (kW), PMA - puissance max. absorbée (kW), Énergie heures de pointe (kWh), Énergie heures pleines (kWh), Énergie poste jour (kWh), Énergie hors pointe (kWh), … (65 au total)
+       *Réglages* : Début de période (AAAA-MM-JJ), Fin de période (AAAA-MM-JJ), PMD - puissance mise à disposition (kW), PMA - puissance max. absorbée (kW), Énergie heures de pointe (kWh), Énergie heures pleines (kWh), Énergie poste jour (kWh), Énergie hors pointe (kWh), … (68 au total)
      - aucun port matière ; prise de signal
      - ``Facture.EnergyBill``, ``Facture``
-     - :doc:`../010-achat-energie/guide_audit_facture`, :doc:`../010-achat-energie/contrat_electricite`
+     - :doc:`../010-achat-energie/guide_audit_facture`, :doc:`../010-achat-energie/appoint_electrique_spot`
    * - |ic_986| **Appoint électrique : dispatch (France)**
 
        ``hybrid_heat_dispatch.py``
      - Nœud « Appoint électrique : dispatch (France) » (op 986, autonome).
 
-       *Réglages* : Série : charge thermique utile (kW), Série : prix spot (€/MWh), Série : capacité aFRR RTE hausse (€/MW/h ; vide = sans), Série : capacité aFRR RTE baisse (€/MW/h ; vide = sans), Temps de réponse exigé par la réserve RTE (s), Gaz marginal (€/MWh PCS : molécule + ATRD var. + accise), Rendement PCS chaudière gaz (-, si pas de nœud 510), Prix du CO2 payé (€/t ; 0 = hors EU ETS), … (25 au total)
+       *Réglages* : Série : charge thermique utile (kW), Série : prix spot (€/MWh), Série : capacité aFRR RTE hausse (€/MW/h ; vide = sans), Série : capacité aFRR RTE baisse (€/MW/h ; vide = sans), Temps de réponse exigé par la réserve RTE (s), Gaz marginal (€/MWh PCS : molécule + ATRD var. + accise), Rendement PCS chaudière gaz (-, si pas de nœud 510), Prix du CO2 payé (€/t ; 0 = hors EU ETS), … (26 au total)
      - aucun port matière ; prise de signal
      - ``Facture.HybridHeatDispatch``
      - :doc:`../010-achat-energie/appoint_electrique_spot`, :doc:`../010-achat-energie/index`
@@ -1865,6 +2520,15 @@ Libellé de la palette : « Autres modeles » — 9 nœud(s).
      - Ports
      - Modèle enveloppé
      - Documenté dans
+   * - |ic_505| **Échangeur à calandre (Kern)**
+
+       ``shell_tube_hex.py``
+     - Nœud Échangeur à calandre (Kern) : la GÉOMÉTRIE donne UA, Q et les deux ΔP.
+
+       *Réglages* : Calandre D ext (mm), Epaisseur calandre (mm), Nombre de chicanes (-), Coupe de chicane (-), Pas des chicanes (mm, 0 = deduit), Nombre de tubes (-), Tube D ext (mm), Epaisseur tube (mm), … (15 au total)
+     - 2 entrée(s) / 2 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.HEX``
+     - :doc:`../002-thermodynamic_cycles/echangeurs`, :doc:`../002-thermodynamic_cycles/echangeur_calandre`
    * - |ic_930| **Singularité Hooper 2K**
 
        ``hooper_method_2k.py``
@@ -1901,15 +2565,6 @@ Libellé de la palette : « Autres modeles » — 9 nœud(s).
      - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.Hydraulic.CheckValve``
      - :doc:`../004-hydraulic/clapet_anti_retour`
-   * - |ic_940| **Gazéifieur biomasse**
-
-       ``gasifier.py``
-     - Nœud Gazéifieur — gazéification de biomasse en lit fixe (downdraft).
-
-       *Réglages* : Atomes C (par motif), Atomes H (par motif), Atomes O (par motif), Atomes N (par motif), Flux de carbone (mol/s, 0 = déduit de la biomasse), Pression (atm), Biomasse sèche (kg/s), Humidité massique (-), … (12 au total)
-     - aucun port matière ; prise de signal
-     - ``ThermodynamicCycles.Gasifier.Gasifier``
-     - :doc:`../002-thermodynamic_cycles/hydrogene_piles`
    * - |ic_942| **Séchage par atomisation**
 
        ``spray_dryer.py``
@@ -1927,7 +2582,7 @@ Libellé de la palette : « Autres modeles » — 9 nœud(s).
        *Réglages* : Volume intérieur V (m³), Température extérieure (°C), Fenêtres : surface vitrée A_fenetre (m² ; 0 = voir UA), Fenêtres : coefficient U (W/m²·K), UA des fenêtres si A_fenetre = 0 (W/K ; 0 = sans fenêtres), Renouvellement d'air extérieur hors port (m³/h ; 0 par défaut), Consigne de chauffage (°C), Apports internes (W), … (63 au total)
      - 1 entrée(s) / 1 sortie(s), air humide ; prise de signal
      - ``AHU.air_humide.air_humide``, ``Building.BuildingRC``, ``Building.avant_projet``
-     - :doc:`../003-batiment/buildingrc`, :doc:`../003-batiment/index`
+     - :doc:`../003-batiment/buildingrc`, :doc:`../002-thermodynamic_cycles/secheurs`
    * - |ic_996| **Température extérieure**
 
        ``outdoor_temperature.py``
@@ -1962,6 +2617,12 @@ Voir aussi
 .. |ic_30| image:: ../images/icones_ihm/output.svg
    :width: 28px
 .. |ic_670| image:: ../images/icones_ihm/sensor.svg
+   :width: 28px
+.. |ic_746| image:: ../images/icones_ihm/diaphragme.svg
+   :width: 28px
+.. |ic_747| image:: ../images/icones_ihm/diaphragme.svg
+   :width: 28px
+.. |ic_748| image:: ../images/icones_ihm/cpt-thermique.svg
    :width: 28px
 .. |ic_965| image:: ../images/icones_ihm/recycle_tear.svg
    :width: 28px
@@ -2059,6 +2720,8 @@ Voir aussi
    :width: 28px
 .. |ic_530| image:: ../images/icones_ihm/straight_pipe.svg
    :width: 28px
+.. |ic_531| image:: ../images/icones_ihm/economic_pipe_diameter.svg
+   :width: 28px
 .. |ic_540| image:: ../images/icones_ihm/curved_bend.svg
    :width: 28px
 .. |ic_550| image:: ../images/icones_ihm/edged_bend.svg
@@ -2121,11 +2784,47 @@ Voir aussi
    :width: 28px
 .. |ic_380| image:: ../images/icones_ihm/flash_tank.svg
    :width: 28px
+.. |ic_624| image:: ../images/icones_ihm/sep-huile.svg
+   :width: 28px
+.. |ic_625| image:: ../images/icones_ihm/sep-huile.svg
+   :width: 28px
+.. |ic_626| image:: ../images/icones_ihm/cyclone.svg
+   :width: 28px
+.. |ic_627| image:: ../images/icones_ihm/cyclone.svg
+   :width: 28px
+.. |ic_628| image:: ../images/icones_ihm/filtre-presse.svg
+   :width: 28px
+.. |ic_629| image:: ../images/icones_ihm/filtre-presse.svg
+   :width: 28px
+.. |ic_738| image:: ../images/icones_ihm/secheur-plateaux.svg
+   :width: 28px
+.. |ic_739| image:: ../images/icones_ihm/secheur-bande.svg
+   :width: 28px
+.. |ic_741| image:: ../images/icones_ihm/iso_secheur_adsorption.svg
+   :width: 28px
+.. |ic_742| image:: ../images/icones_ihm/iso_secheur_frigo.svg
+   :width: 28px
+.. |ic_749| image:: ../images/icones_ihm/secheur.svg
+   :width: 28px
+.. |ic_778| image:: ../images/icones_ihm/secheur-tambour.svg
+   :width: 28px
+.. |ic_779| image:: ../images/icones_ihm/secheur-tambour.svg
+   :width: 28px
 .. |ic_790| image:: ../images/icones_ihm/multi_effect_evaporator.svg
    :width: 28px
 .. |ic_800| image:: ../images/icones_ihm/reverse_osmosis.svg
    :width: 28px
 .. |ic_810| image:: ../images/icones_ihm/msf.svg
+   :width: 28px
+.. |ic_822| image:: ../images/icones_ihm/three_phase_flash.svg
+   :width: 28px
+.. |ic_824| image:: ../images/icones_ihm/kremser_cascade.svg
+   :width: 28px
+.. |ic_826| image:: ../images/icones_ihm/activity_column.svg
+   :width: 28px
+.. |ic_827| image:: ../images/icones_ihm/component_separator.svg
+   :width: 28px
+.. |ic_828| image:: ../images/icones_ihm/evaporative_crystallizer.svg
    :width: 28px
 .. |ic_880| image:: ../images/icones_ihm/desorber.svg
    :width: 28px
@@ -2159,8 +2858,6 @@ Voir aussi
    :width: 28px
 .. |ic_495| image:: ../images/icones_ihm/discretized_hex.svg
    :width: 28px
-.. |ic_505| image:: ../images/icones_ihm/shell_tube_hex.svg
-   :width: 28px
 .. |ic_704| image:: ../images/icones_ihm/segmented_evaporator.svg
    :width: 28px
 .. |ic_705| image:: ../images/icones_ihm/segmented_condenser.svg
@@ -2177,7 +2874,23 @@ Voir aussi
    :width: 28px
 .. |ic_730| image:: ../images/icones_ihm/cooling_tower.svg
    :width: 28px
+.. |ic_735| image:: ../images/icones_ihm/plancher.svg
+   :width: 28px
+.. |ic_745| image:: ../images/icones_ihm/economiseur.svg
+   :width: 28px
+.. |ic_753| image:: ../images/icones_ihm/condenseur.svg
+   :width: 28px
+.. |ic_754| image:: ../images/icones_ihm/condenseur.svg
+   :width: 28px
+.. |ic_755| image:: ../images/icones_ihm/condenseur.svg
+   :width: 28px
+.. |ic_757| image:: ../images/icones_ihm/double-enveloppe.svg
+   :width: 28px
 .. |ic_770| image:: ../images/icones_ihm/solar_collector.svg
+   :width: 28px
+.. |ic_771| image:: ../images/icones_ihm/ventilo.svg
+   :width: 28px
+.. |ic_772| image:: ../images/icones_ihm/calorifuge.svg
    :width: 28px
 .. |ic_900| image:: ../images/icones_ihm/solution_hex.svg
    :width: 28px
@@ -2199,6 +2912,12 @@ Voir aussi
    :width: 28px
 .. |ic_821| image:: ../images/icones_ihm/gibbs_reactor.svg
    :width: 28px
+.. |ic_823| image:: ../images/icones_ihm/plug_flow_reactor.svg
+   :width: 28px
+.. |ic_825| image:: ../images/icones_ihm/stirred_tank_reactor.svg
+   :width: 28px
+.. |ic_940| image:: ../images/icones_ihm/gasifier.svg
+   :width: 28px
 .. |ic_941| image:: ../images/icones_ihm/oxy_combustion.svg
    :width: 28px
 .. |ic_510| image:: ../images/icones_ihm/ng_boiler.svg
@@ -2216,6 +2935,32 @@ Voir aussi
 .. |ic_715| image:: ../images/icones_ihm/ng_heating_value.svg
    :width: 28px
 .. |ic_716| image:: ../images/icones_ihm/frost_plate.svg
+   :width: 28px
+.. |ic_731| image:: ../images/icones_ihm/cheminee.svg
+   :width: 28px
+.. |ic_732| image:: ../images/icones_ihm/cheminee.svg
+   :width: 28px
+.. |ic_733| image:: ../images/icones_ihm/four.svg
+   :width: 28px
+.. |ic_734| image:: ../images/icones_ihm/four.svg
+   :width: 28px
+.. |ic_736| image:: ../images/icones_ihm/ballon-ecs.svg
+   :width: 28px
+.. |ic_743| image:: ../images/icones_ihm/iso_ballon_botte.svg
+   :width: 28px
+.. |ic_752| image:: ../images/icones_ihm/iso_chaudiere_te.svg
+   :width: 28px
+.. |ic_761| image:: ../images/icones_ihm/iso_jeu_barres.svg
+   :width: 28px
+.. |ic_762| image:: ../images/icones_ihm/iso_jeu_barres_dim.svg
+   :width: 28px
+.. |ic_763| image:: ../images/icones_ihm/condensateur.svg
+   :width: 28px
+.. |ic_764| image:: ../images/icones_ihm/batterie-elec.svg
+   :width: 28px
+.. |ic_765| image:: ../images/icones_ihm/lampe.svg
+   :width: 28px
+.. |ic_766| image:: ../images/icones_ihm/lampe.svg
    :width: 28px
 .. |ic_983| image:: ../images/icones_ihm/pv_production.svg
    :width: 28px
@@ -2267,7 +3012,49 @@ Voir aussi
    :width: 28px
 .. |ic_713| image:: ../images/icones_ihm/fan_power.svg
    :width: 28px
+.. |ic_718| image:: ../images/icones_ihm/compressed_air_plant.svg
+   :width: 28px
+.. |ic_719| image:: ../images/icones_ihm/broyeur.svg
+   :width: 28px
+.. |ic_721| image:: ../images/icones_ihm/extrudeuse.svg
+   :width: 28px
+.. |ic_722| image:: ../images/icones_ihm/transport-pneu.svg
+   :width: 28px
+.. |ic_723| image:: ../images/icones_ihm/transport-pneu.svg
+   :width: 28px
+.. |ic_724| image:: ../images/icones_ihm/convoyeur-vis.svg
+   :width: 28px
+.. |ic_725| image:: ../images/icones_ihm/convoyeur-vis.svg
+   :width: 28px
+.. |ic_726| image:: ../images/icones_ihm/convoyeur-bande.svg
+   :width: 28px
+.. |ic_727| image:: ../images/icones_ihm/convoyeur-bande.svg
+   :width: 28px
+.. |ic_728| image:: ../images/icones_ihm/elevateur-godets.svg
+   :width: 28px
+.. |ic_729| image:: ../images/icones_ihm/elevateur-godets.svg
+   :width: 28px
+.. |ic_751| image:: ../images/icones_ihm/pompe-vol.svg
+   :width: 28px
+.. |ic_756| image:: ../images/icones_ihm/iso_agitateur.svg
+   :width: 28px
 .. |ic_760| image:: ../images/icones_ihm/recip_engine.svg
+   :width: 28px
+.. |ic_767| image:: ../images/icones_ihm/moteur.svg
+   :width: 28px
+.. |ic_768| image:: ../images/icones_ihm/moteur.svg
+   :width: 28px
+.. |ic_769| image:: ../images/icones_ihm/variateur.svg
+   :width: 28px
+.. |ic_773| image:: ../images/icones_ihm/pompe.svg
+   :width: 28px
+.. |ic_774| image:: ../images/icones_ihm/circulateur.svg
+   :width: 28px
+.. |ic_775| image:: ../images/icones_ihm/pompe-vide.svg
+   :width: 28px
+.. |ic_776| image:: ../images/icones_ihm/pompe-anneau.svg
+   :width: 28px
+.. |ic_777| image:: ../images/icones_ihm/pompe-vide.svg
    :width: 28px
 .. |ic_780| image:: ../images/icones_ihm/mvr.svg
    :width: 28px
@@ -2282,6 +3069,18 @@ Voir aussi
 .. |ic_40| image:: ../images/icones_ihm/operations.png
    :width: 28px
 .. |ic_330| image:: ../images/icones_ihm/mixer.svg
+   :width: 28px
+.. |ic_737| image:: ../images/icones_ihm/vase-expansion.svg
+   :width: 28px
+.. |ic_744| image:: ../images/icones_ihm/bouteille-decouplage.svg
+   :width: 28px
+.. |ic_781| image:: ../images/icones_ihm/soupape.svg
+   :width: 28px
+.. |ic_782| image:: ../images/icones_ihm/soupape.svg
+   :width: 28px
+.. |ic_783| image:: ../images/icones_ihm/detendeur.svg
+   :width: 28px
+.. |ic_784| image:: ../images/icones_ihm/detendeur.svg
    :width: 28px
 .. |ic_933| image:: ../images/icones_ihm/general_valve.svg
    :width: 28px
@@ -2299,6 +3098,8 @@ Voir aussi
    :width: 28px
 .. |ic_660| image:: ../images/icones_ihm/cold_storage_bang_bang.svg
    :width: 28px
+.. |ic_717| image:: ../images/icones_ihm/spot_price_fr.svg
+   :width: 28px
 .. |ic_960| image:: ../images/icones_ihm/pinch_study.svg
    :width: 28px
 .. |ic_976| image:: ../images/icones_ihm/exergy_study.svg
@@ -2307,6 +3108,8 @@ Voir aussi
    :width: 28px
 .. |ic_986| image:: ../images/icones_ihm/hybrid_heat_dispatch.svg
    :width: 28px
+.. |ic_505| image:: ../images/icones_ihm/shell_tube_hex.svg
+   :width: 28px
 .. |ic_930| image:: ../images/icones_ihm/hooper_method_2k.svg
    :width: 28px
 .. |ic_931| image:: ../images/icones_ihm/darby_method_3k.svg
@@ -2314,8 +3117,6 @@ Voir aussi
 .. |ic_932| image:: ../images/icones_ihm/orifice.svg
    :width: 28px
 .. |ic_934| image:: ../images/icones_ihm/check_valve.svg
-   :width: 28px
-.. |ic_940| image:: ../images/icones_ihm/gasifier.svg
    :width: 28px
 .. |ic_942| image:: ../images/icones_ihm/spray_dryer.svg
    :width: 28px

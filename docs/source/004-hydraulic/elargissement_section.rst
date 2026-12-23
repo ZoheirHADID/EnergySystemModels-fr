@@ -96,7 +96,7 @@ Fiches des deux modèles
      - ``True`` applique les deux facteurs ci-dessous à ζ
    * - ``handbook_roughness_multiplier``
      - ``None``
-     - facteur de rugosité sur ζ, ex. 1.2 ; **à donner** : laissé à ``None``, il vaut 1 avec la corrélation par défaut (voir Pièges)
+     - facteur de rugosité sur ζ, ex. 1.2 ; laissé à ``None``, il vaut 1,1 au-delà de Re = 40 000 et 1 au-dessous
    * - ``handbook_aspect_ratio``
      - ``None``
      - rapport a/b d'une section non circulaire ; hors de 0,6 à 1,7, ζ est majoré de 5 %
@@ -298,7 +298,7 @@ Sortie réelle :
 
    brusque inversé : zeta 9.00
    cône inversé    : zeta 0.105
-   corrections, facteur None : zeta 0.562
+   corrections, facteur None : zeta 0.619
    corrections, facteur 1.1 : zeta 0.619
    angle nul       : ZeroDivisionError
 
@@ -307,9 +307,9 @@ Sortie réelle :
   rétrécissement (ζ = 9) et le diffuseur rend un ζ de 0,105 pour un cône qui
   rétrécit. Pour un passage du grand au petit diamètre, utilisez
   :doc:`reduction_section`.
-* **apply_handbook_corrections seul ne change rien** ici : la majoration de 10 %
-  prévue au-delà de Re = 40 000 n'est jamais appliquée avec la corrélation par
-  défaut. Donnez le facteur dans ``handbook_roughness_multiplier``.
+* **apply_handbook_corrections majore ζ de 10 %** au-delà de Re = 40 000. Pour un
+  autre facteur, renseignez ``handbook_roughness_multiplier`` : il remplace les 10 %,
+  il ne s'y ajoute pas.
 * **Un angle nul** lève une ``ZeroDivisionError`` brute (longueur infinie),
   au lieu du message « angle_deg doit être dans ]0, 180] » qu'affiche la
   formule d'Idel'chik.

@@ -1,23 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Groupe froid / pompe à chaleur">
-  <title>Groupe froid / pompe à chaleur</title>
-  <desc>Cycle frigorifique complet autonome : condenseur en haut (chaleur rejetée), compresseur à droite, détendeur à gauche, évaporateur en bas (chaleur prélevée). Remplace le 23/11/2026 un tracé vectorisé depuis un PNG qui n'occupait que 33 × 17 % de la boîte et sortait illisible à l'export (item 2i).</desc>
-  <metadata>{"standard": "pictogramme ESM", "name": "Groupe froid (cycle)", "ports": []}</metadata>
-  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="4" y="4" width="56" height="56" rx="5"/>
-    <!-- condenseur : serpentin chaud -->
-    <path d="M16 14 L20 9 L24 14 L28 9 L32 14 L36 9 L40 14 L44 9 L48 14" stroke="#d73f2f" stroke-width="2.5"/>
-    <!-- évaporateur : serpentin froid -->
-    <path d="M16 50 L20 55 L24 50 L28 55 L32 50 L36 55 L40 50 L44 55 L48 50" stroke="#2f7fd7" stroke-width="2.5"/>
-    <!-- circuit frigorigène -->
-    <path d="M48 14 H52 V25"/>
-    <path d="M52 39 V50 H48"/>
-    <path d="M16 50 H12 V38"/>
-    <path d="M12 26 V14 H16"/>
-    <!-- compresseur : cercle et triangle -->
-    <circle cx="52" cy="32" r="7"/>
-    <path d="M47 36 L52 25.5 L57 36"/>
-    <!-- détendeur : deux triangles opposés -->
-    <path d="M7 26 H17 L7 38 H17 Z"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Groupe de production d’eau glacée">
+  <title>Groupe de production d’eau glacée</title>
+  <metadata>{&quot;standard&quot;: &quot;EN 1861, Pratique courante&quot;, &quot;name&quot;: &quot;Groupe de production d’eau glacée&quot;, &quot;pid_id&quot;: &quot;groupe-froid&quot;, &quot;categorie&quot;: &quot;cvc&quot;, &quot;dexpi&quot;: &quot;Chiller&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 0, &quot;y&quot;: 22, &quot;dir&quot;: &quot;w&quot;}, {&quot;id&quot;: &quot;port-1&quot;, &quot;x&quot;: 0, &quot;y&quot;: 42, &quot;dir&quot;: &quot;w&quot;}, {&quot;id&quot;: &quot;port-2&quot;, &quot;x&quot;: 64, &quot;y&quot;: 22, &quot;dir&quot;: &quot;e&quot;}, {&quot;id&quot;: &quot;port-3&quot;, &quot;x&quot;: 64, &quot;y&quot;: 42, &quot;dir&quot;: &quot;e&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><rect x="8" y="12" width="48" height="40" rx="3" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><circle cx="32" cy="32" r="10" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M25 26L41 29M25 38L41 35" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M0 22H8M0 42H8M56 22H64M56 42H64" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></g>
 </svg>

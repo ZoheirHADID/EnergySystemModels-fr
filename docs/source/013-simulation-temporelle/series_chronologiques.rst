@@ -80,12 +80,13 @@ Sortie réelle :
 
 .. code-block:: text
 
-             serie           cle  valides  manquants    min    max  moyenne methode_defaut                                                     raison
-   0     charge_kW     charge_kW        5          1  100.0  150.0    128.0           mean                             grandeur instantanée : moyenne
-   1  prix_EUR_MWh  prix_EUR_MWh        6          0   49.0   60.0     54.0            sum  grandeur cumulée sur le pas (« mwh » dans le nom) : somme
+             serie           cle  valides  manquants    min    max  moyenne methode_defaut                                                  raison
+   0     charge_kW     charge_kW        5          1  100.0  150.0    128.0           mean                          grandeur instantanée : moyenne
+   1  prix_EUR_MWh  prix_EUR_MWh        6          0   49.0   60.0     54.0           mean  grandeur rapportée à une autre (« eur_mwh ») : moyenne
 
-La méthode par défaut est déduite du **nom** de la colonne. Ici, elle est **fausse pour le
-prix** : le nom contient « mwh », la table le prend pour une énergie et l'additionnera.
+La méthode par défaut est déduite du **nom** de la colonne : une énergie ou un volume s'additionne, un
+prix (€/MWh), une puissance, un débit ou un ratio se moyenne, un index de compteur garde sa dernière
+valeur. Relisez la colonne ``raison`` : un nom peut tromper la règle.
 
 Pour un script, lisez les mêmes informations sans passer par le tableau : ``t.series``
 est une liste de ``SeriesInfo`` (``name``, ``key``, ``n_valid``, ``n_missing``,
@@ -110,12 +111,12 @@ Sortie réelle :
 .. code-block:: text
 
    SeriesInfo charge_kW 1 mean
-   SeriesInfo prix_EUR_MWh 0 sum
+   SeriesInfo prix_EUR_MWh 0 mean
 
 Changer de pas : ``resample``
 -----------------------------
 
-Indiquez toujours la méthode vous-même pour un prix, un débit ou un ratio :
+Vérifiez la méthode de chaque colonne, et choisissez-la dès que vous voulez autre chose qu'une moyenne :
 
 .. code-block:: python
 
@@ -134,16 +135,16 @@ Sortie réelle :
 .. code-block:: text
 
                charge_kW  debit_m3h  prix_EUR_MWh
-   horodatage                                    
-   2026-01-01      100.0      240.0        1200.0
-   2026-01-02      100.0      240.0        1200.0
+   horodatage
+   2026-01-01      100.0       10.0          50.0
+   2026-01-02      100.0       10.0          50.0
                charge_kW|integral_h  charge_kW|max  debit_m3h  prix_EUR_MWh
-   horodatage                                                              
+   horodatage
    2026-01-01                2400.0          100.0      240.0          50.0
    2026-01-02                2400.0          100.0      240.0          50.0
 
-Le premier tableau donne un prix de 1 200 €/MWh et un débit de 240 m³/h : les 24 valeurs ont
-été additionnées. Le second est juste : 2 400 kWh, 240 m³ et 50 €/MWh par jour.
+Le premier tableau donne les moyennes : 100 kW, 10 m³/h et 50 €/MWh. Le second donne les cumuls utiles à
+un bilan : 2 400 kWh et 240 m³ par jour, avec la pointe de 100 kW.
 
 .. list-table::
    :header-rows: 1
@@ -318,9 +319,9 @@ Le reste de l'API
 Paramètres à personnaliser
 --------------------------
 
-Les trois choix qui changent réellement le résultat, et ce qu'ils coûtent.
+Les choix qui changent réellement le résultat, et ce qu'ils coûtent.
 
-.. list-table:: Les trois réglages qui comptent
+.. list-table:: Les réglages qui comptent
    :header-rows: 1
    :widths: 22 20 58
 
@@ -329,9 +330,17 @@ Les trois choix qui changent réellement le résultat, et ce qu'ils coûtent.
      - Ce qu'il change, et à quoi le reconnaître
    * - Nom des colonnes
      - libre
-     - Il **décide de la méthode par défaut** : somme si le nom contient « wh », « m3 »,
-       « conso », « energie », « volume », « rain »…, moyenne sinon. ``debit_m3h``,
-       ``conso_kW`` et ``temp_drain`` sont donc additionnés : donnez ``methods``.
+     - Il **décide de la méthode par défaut** : somme pour une énergie, un volume ou une pluie
+       (``energie_kWh``, ``volume_m3``), dernière valeur pour un index, moyenne sinon.
+       ``regle_methodes="historique"`` rend l'ancienne règle, qui additionnait aussi les prix et les débits.
+   * - ``doublons``
+     - ``"garder"``
+     - Lignes au même horodatage. ``"garder"`` retient la première et avertit ; ``"cumuler"``
+       additionne ou moyenne selon la série ; ``"refuser"`` arrête la lecture ; ``"changement_heure"`` lit une
+       heure locale et rend un jour de 25 h.
+   * - ``fuseau``
+     - ``"Europe/Paris"``
+     - Fuseau de ``"changement_heure"`` et des dates texte à décalages mélangés.
    * - ``fill(how)``
      - ``none``
      - Cinq traitements seulement. Sur un trou isolé, ``interpolate`` place le
@@ -395,6 +404,9 @@ Le bloc compare l'agrégation à des calculs faits à la main, puis montre deux 
 
 .. code-block:: python
 
+   import warnings
+   from ThermodynamicCycles.Signals.TimeSeries import TimeSeriesWarning
+
    # pas irrégulier : 600 kW pendant 10 min, 0 jusqu'à 2 h, 120 kW pendant 1 h 30, puis 60 kW
    mesure = TimeSeriesTable.from_dataframe(pd.DataFrame({
        "horodatage": pd.to_datetime(["2026-01-01 00:00", "2026-01-01 00:10",
@@ -418,9 +430,27 @@ Le bloc compare l'agrégation à des calculs faits à la main, puis montre deux 
 
    # passage à l'heure d'hiver : 25 heures d'1 kWh le 25 octobre 2026
    jour = pd.date_range("2026-10-25", periods=25, freq="h", tz="Europe/Paris")
-   for nom, temps in (("heure locale sans fuseau", jour.tz_localize(None)), ("avec fuseau", jour)):
-       t25 = TimeSeriesTable.from_dataframe(pd.DataFrame({"horodatage": temps, "energie_kWh": 1.0}))
-       print(f"heure d'hiver, {nom} : {t25.resample('1D')['energie_kWh'].sum():.0f} kWh pour 25")
+   locale = jour.tz_localize(None)
+   for nom, temps, doublons in (("heure locale, garder", locale, "garder"), ("heure locale, cumuler", locale, "cumuler"),
+                                ("heure locale, changement_heure", locale, "changement_heure"),
+                                ("avec fuseau", jour, "garder"),
+                                ("texte +02:00 et +01:00", [str(x) for x in jour], "garder")):
+       with warnings.catch_warnings(record=True) as avertis:
+           warnings.simplefilter("always", TimeSeriesWarning)
+           t25 = TimeSeriesTable.from_dataframe(pd.DataFrame({"horodatage": temps, "energie_kWh": 1.0}),
+                                                doublons=doublons)
+       print(f"heure d'hiver, {nom} : {t25.resample('1D')['energie_kWh'].sum():.0f} kWh pour 25"
+             + (", averti" if avertis else ""))
+   print("notes :", t25.notes[0])
+
+   # doublon refusé
+   double = pd.DataFrame({"horodatage": pd.to_datetime(["2026-01-01 00:00", "2026-01-01 01:00", "2026-01-01 01:00"]),
+                          "energie_kWh": 1.0})
+   for doublons in ("refuser", "changement_heure"):
+       try:
+           TimeSeriesTable.from_dataframe(double, doublons=doublons)
+       except ValueError as e:
+           print("refusé :", e)
 
    # deux heures manquantes sur 24
    trou = pd.DataFrame({"horodatage": heures[:24], "energie_kWh": [1.0] * 5 + [None] * 2 + [1.0] * 17})
@@ -437,16 +467,23 @@ Sortie réelle :
    marche : à la main 2.167 h, modèle 2.167 h
    par heure : [100.0, 0.0, 120.0, 90.0] -> total 310.0
    année : somme directe 1313984 kWh, 12 mois 1313984 kWh
-   heure d'hiver, heure locale sans fuseau : 24 kWh pour 25
+   heure d'hiver, heure locale, garder : 24 kWh pour 25, averti
+   heure d'hiver, heure locale, cumuler : 25 kWh pour 25, averti
+   heure d'hiver, heure locale, changement_heure : 25 kWh pour 25
    heure d'hiver, avec fuseau : 25 kWh pour 25
+   heure d'hiver, texte +02:00 et +01:00 : 25 kWh pour 25, averti
+   notes : Colonne de temps « horodatage » : décalages horaires différents, instants convertis en heure de Europe/Paris.
+   refusé : Colonne de temps « horodatage » : 1 ligne(s) au même horodatage qu'une autre (1re : 2026-01-01 01:00:00).
+   refusé : Doublon hors changement d'heure (Europe/Paris) : 2026-01-01 01:00:00 apparaît 2 fois.
    trou de 2 h : 22.0 kWh ; interpolé : 24.0 kWh
 
 * **Pas irrégulier** : ``mean`` fait la moyenne des lignes, pas du temps. Elle donne ici
   195 kW au lieu de 77,5. Prenez ``time_mean`` ou ``integral_h``.
-* **Passage à l'heure d'hiver** : en heure locale, 2 h apparaît deux fois. La seconde ligne est
-  supprimée sans message, et une heure de consommation avec elle. Gardez le fuseau dans la
-  colonne de temps (DataFrame), ou convertissez le fichier en UTC avant de le lire. Un CSV dont
-  les dates mélangent ``+02:00`` et ``+01:00`` est refusé par une erreur de pandas.
+* **Passage à l'heure d'hiver** : en heure locale, 2 h apparaît deux fois. Lisez le fichier avec
+  ``doublons="changement_heure"`` : le jour compte bien 25 heures. Par défaut, la seconde ligne est écartée
+  avec un avertissement (``TimeSeriesWarning``, repris dans ``notes``), et une heure de consommation avec elle.
+* **Dates à décalages mélangés** (``+02:00`` et ``+01:00``) : elles sont converties en heure de Paris, instants
+  conservés, et ``notes`` le dit. Un mélange de dates avec et sans décalage est refusé.
 * **Trous** : la somme ignore les valeurs manquantes sans avertir. Regardez la colonne
   ``manquants`` de ``describe()``, puis choisissez ``fill``.
 
@@ -481,14 +518,17 @@ Sortie réelle :
         - 1 313 984 kWh
         - 1 313 984 kWh
         - 0
-      * - Jour de 25 h, heure locale sans fuseau
+      * - Jour de 25 h, ``doublons="changement_heure"``
         - 25 kWh
-        - 24 kWh
+        - 25 kWh
+        - 0
+      * - Jour de 25 h, ``doublons="garder"`` (défaut)
+        - 25 kWh
+        - 24 kWh, avec avertissement
         - −1 kWh
 
-   **Conclusion.** Les méthodes pondérées par la durée conservent l'énergie. Les méthodes par
-   défaut ne conviennent ni à un pas irrégulier, ni à un prix, ni à un débit. Les scènes
-   ci-dessous ne sont comparées à aucune référence.
+   **Conclusion.** Les méthodes pondérées par la durée conservent l'énergie. La moyenne par défaut
+   ne convient pas à un pas irrégulier. Les scènes ci-dessous ne sont comparées à aucune référence.
 
 
 Les trois scènes livrées : une série pilote un composant

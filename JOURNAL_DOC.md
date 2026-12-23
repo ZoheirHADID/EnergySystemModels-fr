@@ -4230,3 +4230,12 @@ expliqués dans la page.
 - **Non rejoué.** Blocs PVGIS de `009-pv-solaire` : service en ligne indisponible au moment du contrôle ; ils n'emploient pas les classes modifiées.
 - **Banc.** Pages au cran 5, sans recul. **Cliquet.** 4 383 citations, 0 nom faux. **Build.** `sphinx -W --keep-going -q` rc 0.
 - **Suivant.** Pages des quinze scènes du 23/12 (génération complète de `scenes_exemple.py`), pompe volumétrique, épaisseur économique.
+
+## 2026-12-23 (291) — Soupape de sûreté et détendeur ; pages reprises après vingt-neuf corrections
+
+- **Unité.** Deux pages neuves : `004-hydraulic/soupape_surete`, `004-hydraulic/detendeur_autonome`, et les pages de leurs deux scènes (bibliothèque `1181eeb2`, version 202612231030).
+- **Corrigé.** Une cinquantaine de pages dont les sorties ou les pièges décrivaient des défauts maintenant corrigés : orifice, serpentin, calorifuge, vannes, équilibrage, plaques, condenseur en calandre, réseau transitoire, retards, séries chronologiques, degrés-jours, IPMVP, contrat de gaz, audit de facture, prix spot, CEE.
+- **Outils.** `catalogue_noeuds.py` : un nœud d'un fichier partagé prend le modèle et la page de sa propre classe ; `interface/noeuds` régénérée (185 → 258 nœuds, icônes de la palette recopiées).
+- **Bibliothèque.** Défauts trouvés en rédigeant et corrigés dans cette version : diamètre d'orifice négatif, perte supérieure à la pression amont, vanne fermée calculée ouverte avec `source="crane"`. Le reste est inscrit en VB131.
+- **Banc.** 57 pages mesurées, aucun recul. **Cliquet.** 4 513 citations, 0 nom faux. **Build.** `sphinx -W --keep-going` rc 0.
+- **Suivant.** Dix nœuds sans page (diamètre économique, flash triphasique, RadFrac, épaisseur économique, réacteurs piston et agité, transport pneumatique, bande, élévateur, pompe à anneau liquide) ; pompe volumétrique ; pages des quinze scènes du 23/12.

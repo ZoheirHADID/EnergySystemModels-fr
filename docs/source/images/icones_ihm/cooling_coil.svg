@@ -1,14 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Refroidissement">
-  <title>Refroidissement</title>
-  <desc>Batterie froide : même symbole que la batterie chaude (rectangle + diagonale) avec un signe « − » (moins) au lieu du « + ».</desc>
-  <g fill="none" stroke="#000000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Corps de la batterie (rectangle), identique à la batterie chaude -->
-    <rect x="30.6" y="20.1" width="40.5" height="60.7"/>
-    <!-- Diagonale (serpentin) bas-gauche -> haut-droite -->
-    <line x1="30.6" y1="80.8" x2="71.1" y2="20.1"/>
-    <!-- Signe « − » (froid), à l'emplacement du « + » de la batterie chaude -->
-    <line x1="59.5" y1="71.0" x2="68.5" y2="71.0"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Batterie froide (gaine)">
+  <title>Batterie froide (gaine)</title>
+  <metadata>{&quot;standard&quot;: &quot;EN 12792&quot;, &quot;name&quot;: &quot;Batterie froide (gaine)&quot;, &quot;pid_id&quot;: &quot;batterie-froide&quot;, &quot;categorie&quot;: &quot;cvc&quot;, &quot;dexpi&quot;: &quot;HeatExchanger&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 0, &quot;y&quot;: 32, &quot;dir&quot;: &quot;w&quot;}, {&quot;id&quot;: &quot;port-1&quot;, &quot;x&quot;: 64, &quot;y&quot;: 32, &quot;dir&quot;: &quot;e&quot;}, {&quot;id&quot;: &quot;port-2&quot;, &quot;x&quot;: 24, &quot;y&quot;: 64, &quot;dir&quot;: &quot;s&quot;}, {&quot;id&quot;: &quot;port-3&quot;, &quot;x&quot;: 40, &quot;y&quot;: 64, &quot;dir&quot;: &quot;s&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><path d="M0 32H14M50 32H64" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><rect x="14" y="14" width="36" height="36" rx="0" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M14 50L50 14" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><text x="24" y="25.67" font-size="11" fill="#000000" stroke="none" text-anchor="middle" font-family="Consolas, monospace">−</text><path d="M24 50V64M40 50V64" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></g>
 </svg>
-

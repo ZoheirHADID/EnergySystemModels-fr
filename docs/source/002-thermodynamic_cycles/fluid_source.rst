@@ -36,19 +36,19 @@ Sortie réelle (``SOURCE.df``) :
 
 .. code-block:: text
 
-                                Source
-    Timestamp      2026-07-04 23:33:33
-    fluid                          air
-    Ti_degC                       25.0
-    Pi_bar                        1.01
-    F_Sm3h                      2937.5
-    F_Nm3h                 2784.081453
-    F_m3h                       3039.7
-    F_kgh                         3600
-    F_kgs                            1
-    F_m3s                        0.844
-    F_Sm3s                       0.816
-    self.Outlet.h        424436.043917
+                               Source
+   Timestamp      2026-07-04 23:33:33
+   fluid                          air
+   Ti_degC                       25.0
+   Pi_bar                        1.01
+   F_Sm3h                      2937.5
+   F_Nm3h                 2784.081453
+   F_m3h                       3039.7
+   F_kgh                         3600
+   F_kgs                            1
+   F_m3s                        0.844
+   F_Sm3s                       0.816
+   self.Outlet.h        424436.043917
 
 Le DataFrame contient : la température d'entrée ``Ti_degC`` [°C], la pression
 ``Pi_bar`` [bar], les débits déclinés en Sm³/h, Nm³/h, m³/h, kg/h, kg/s, m³/s,
@@ -225,8 +225,12 @@ Pièges
         SOURCE.calculate()
         return SOURCE
 
-    # 1) deux débits saisis : le débit volumique l'emporte sur F
-    s = eau(20, F=2.0, F_m3h=36.0)
+    # 1) deux débits saisis : avertissement, le débit volumique l'emporte sur F
+    import warnings
+    with warnings.catch_warnings(record=True) as messages:
+        warnings.simplefilter("always")
+        s = eau(20, F=2.0, F_m3h=36.0)
+    print("avertissement :", messages[0].message)
     print("F saisi 2 kg/s, F_m3h 36 m3/h -> F =", round(s.F, 3), "kg/s")
     # 2) aucun débit : pas d'erreur, débit nul
     print("sans débit -> F =", eau(20).F)
@@ -239,15 +243,17 @@ Sortie réelle :
 
 .. code-block:: text
 
+   avertissement : Source : plusieurs debits donnes (F, F_m3h) ; seul F_m3h est retenu
    F saisi 2 kg/s, F_m3h 36 m3/h -> F = 9.982 kg/s
    sans débit -> F = 0
    100 °C, 1 atm -> vapor
    F_m3h après calcul : None
 
-* **Deux débits saisis : pas d'erreur, l'un écrase l'autre.** Les unités
+* **Deux débits saisis : un avertissement, et l'un écrase l'autre.** Les unités
   sont lues dans l'ordre ``F_Sm3h``, ``F_Nm3h``, ``F_m3s``, ``F_m3h``,
   ``F_kgh``, ``F_Sm3s``, ``F_Nm3s`` après ``F`` : la dernière renseignée
-  gagne. Ne saisissez qu'un débit.
+  gagne. L'avertissement ne paraît qu'au premier calcul de l'objet. Ne saisissez
+  qu'un débit.
 * **Aucun débit : pas d'erreur, débit nul.** Toute la ligne aval calcule
   alors des puissances nulles.
 * **L'état se décide sur (P, T).** De l'eau à 100 °C sous 1,01325 bar est de
@@ -338,8 +344,8 @@ Sortie réelle :
 
 .. code-block:: text
 
-    h = 2828.3 kJ/kg (publié 2827.9)
-    v = 0.2060 m3/kg pour 1 kg/s (publié 0.2060)
+   h = 2828.3 kJ/kg (publié 2827.9)
+   v = 0.2060 m3/kg pour 1 kg/s (publié 0.2060)
 
 **Pourquoi 0,4 kJ/kg.** La table de 2003 et la formulation IAPWS-95 de CoolProp
 diffèrent dans la dernière décimale publiée.

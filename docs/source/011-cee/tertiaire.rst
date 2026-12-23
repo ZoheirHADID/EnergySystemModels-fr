@@ -644,7 +644,9 @@ Pièges
    for fiche, p in (("BAT-TH-111", dict(besoin_annuel=100000, taux_couverture=0.5)),
                     ("BAT-TH-154", dict(nombre_unites=10, efficacite=80, debits="egaux", usage="hotellerie", zone="H1")),
                     ("BAT-TH-121", dict(besoin_annuel=100000, taux_couverture=0.6, type_chauffe_eau="individuel")),
-                    ("BAT-EN-101", dict(surface=400, zone="H1", secteur_activite="bureau"))):
+                    ("BAT-EN-101", dict(surface=400, zone="H1", secteur_activite="bureau")),
+                    ("BAT-TH-158", dict(surface=400, zone="H1", secteur_activite="bureaux", puissance_calorifique=100,
+                                        rooftop="non"))):
        try:
            calcul_CEE(fiche, **p, **ref)
        except ValueError as e:
@@ -660,6 +662,7 @@ Sortie réelle :
    refusé : BAT-TH-154 : efficacite = 80 > 1 ; l'exprimer en fraction (35 % -> 0,35).
    refusé : BAT-TH-121 : taux_couverture = 0.6 hors de ]50 ; 100] %.
    refusé : BAT-EN-101 : secteur_activite = 'bureau' inconnu. Valeurs admises : 'bureaux', 'enseignement', 'commerces', 'hotellerie_restauration', 'sante', 'autres'.
+   refusé : BAT-TH-158 : rooftop = 'non' doit valoir True ou False.
 
 1. **Facteur R.** Sous 40 % de la puissance de la chaufferie (BAT-TH-162, 163, 164), R est
    le rapport des puissances ; à partir de 40 %, R = 1. Pour BAT-TH-110, le seuil est d'un
@@ -669,6 +672,7 @@ Sortie réelle :
    ``production_solaire_utile`` en kWh/an.
 3. **Les noms de secteur changent d'une fiche à l'autre** : ``"commerces"`` pour
    BAT-EN-101, ``"commerce"`` pour BAT-EN-106. Le message d'erreur liste les valeurs admises.
+4. **Oui / non.** ``rooftop`` attend ``True`` ou ``False`` ; un texte comme ``"non"`` est refusé.
 
 Contrôle sur les fiches officielles
 -----------------------------------

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Ventilo-convecteur">
+  <title>Ventilo-convecteur</title>
+  <metadata>{&quot;standard&quot;: &quot;EN 12792, Pratique courante&quot;, &quot;name&quot;: &quot;Ventilo-convecteur&quot;, &quot;pid_id&quot;: &quot;ventilo&quot;, &quot;categorie&quot;: &quot;cvc&quot;, &quot;dexpi&quot;: &quot;FanCoilUnit&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 0, &quot;y&quot;: 22, &quot;dir&quot;: &quot;w&quot;}, {&quot;id&quot;: &quot;port-1&quot;, &quot;x&quot;: 0, &quot;y&quot;: 42, &quot;dir&quot;: &quot;w&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><rect x="6" y="14" width="52" height="36" rx="3" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M10 24L13.0 20L19.0 28L25.0 20L31.0 28L37.0 20L40 24" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><circle cx="48" cy="36" r="7" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M0 22H6M0 42H6" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></g>
+</svg>

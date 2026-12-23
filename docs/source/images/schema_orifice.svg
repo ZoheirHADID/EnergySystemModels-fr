@@ -47,7 +47,7 @@
 <text x="330.0" y="239.0" fill="#1f2933" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="12">D1 = 0.05              # m, conduite</text>
 <text x="330.0" y="256.0" fill="#1f2933" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="12">d = 0.025              # m, trou</text>
 <text x="330.0" y="273.0" fill="#1f2933" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="12">L = 0.002              # m, épaisseur</text>
-<text x="330.0" y="290.0" fill="#1f2933" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="12">orifice_type = 'thin'  # ou 'thick'</text>
+<text x="330.0" y="290.0" fill="#1f2933" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="12">orifice_type = 'thin'  # 'thick', 'crane'</text>
 <rect x="24.0" y="290.0" width="912.0" height="28.0" rx="4" fill="#f4f6f8" stroke="#c9d1d9" stroke-width="1.0"/>
 <text x="34.0" y="310.0" fill="#1f2933" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12">Plaque percée d'un trou de diamètre d dans une conduite de diamètre D1.</text>
 </svg>

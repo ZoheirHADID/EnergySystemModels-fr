@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Filtre-presse">
+  <title>Filtre-presse</title>
+  <metadata>{&quot;standard&quot;: &quot;ISO 10628-2, ISO 14617&quot;, &quot;name&quot;: &quot;Filtre-presse&quot;, &quot;pid_id&quot;: &quot;filtre-presse&quot;, &quot;categorie&quot;: &quot;sep&quot;, &quot;dexpi&quot;: &quot;FilterPress&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 0, &quot;y&quot;: 32, &quot;dir&quot;: &quot;w&quot;}, {&quot;id&quot;: &quot;port-1&quot;, &quot;x&quot;: 64, &quot;y&quot;: 32, &quot;dir&quot;: &quot;e&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><rect x="4" y="18" width="56" height="28" rx="0" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M12 18V46M18 18V46M24 18V46M30 18V46M36 18V46M42 18V46M48 18V46" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M0 32H4M60 32H64" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></g>
+</svg>

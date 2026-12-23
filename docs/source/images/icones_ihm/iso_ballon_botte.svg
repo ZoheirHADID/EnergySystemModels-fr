@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 100 68" width="100" height="68" role="img" aria-label="Ballon séparateur avec botte de décantation">
+  <title>Ballon séparateur avec botte de décantation</title>
+  <metadata>{&quot;standard&quot;: &quot;ISO 10628-2&quot;, &quot;name&quot;: &quot;Ballon séparateur avec botte de décantation&quot;, &quot;pid_id&quot;: &quot;ballon-botte&quot;, &quot;categorie&quot;: &quot;res&quot;, &quot;dexpi&quot;: &quot;Vessel&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 30, &quot;y&quot;: 6, &quot;dir&quot;: &quot;n&quot;}, {&quot;id&quot;: &quot;port-1&quot;, &quot;x&quot;: 90, &quot;y&quot;: 22, &quot;dir&quot;: &quot;e&quot;}, {&quot;id&quot;: &quot;port-2&quot;, &quot;x&quot;: 65, &quot;y&quot;: 54, &quot;dir&quot;: &quot;s&quot;}, {&quot;id&quot;: &quot;port-3&quot;, &quot;x&quot;: 6, &quot;y&quot;: 22, &quot;dir&quot;: &quot;w&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><rect x="6" y="6" width="84" height="32" rx="16" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M58 37V54H72V37" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></g>
+</svg>

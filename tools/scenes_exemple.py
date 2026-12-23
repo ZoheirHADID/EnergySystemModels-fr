@@ -859,6 +859,25 @@ def obs_tuyau_calorifuge(m):
             "coefficient d'échange unique du tuyau.")
 
 
+def obs_soupapes(m):
+    v, g, q = "Vapeur 9 750 kg/h, section", "Gaz naturel, orifice G", "Liquide 475 l/min, section"
+    a, o = "Section requise (total) (mm2)", "Orifice retenu (chaque soupape)"
+    return (f"Pour la vapeur, il faut **{fr(m.v(v, a), 0)} mm²** et l'orifice {m.s(v, o)} (Crosby publie 1 054 mm², "
+            f"orifice K). La soupape de gaz évacue **{fr(m.v(g, 'Débit de décharge (kg/s)'), 3)} kg/s** (publié : "
+            f"0,945 kg/s). Pour le liquide, il faut **{fr(m.v(q, a), 0)} mm²** et l'orifice {m.s(q, o)} (publié : "
+            "412 mm², orifice H). Le choix final d'une soupape revient au constructeur ou à l'organisme de contrôle : "
+            "voir :doc:`../004-hydraulic/soupape_surete`.")
+
+
+def obs_detendeurs(m):
+    k, v = "CO2 680 -> 310 kPa, Kv", "Vapeur 40 -> 8 kg/cm²"
+    return (f"Le CO₂ demande un Kv de **{fr(m.v(k, 'Kv nécessaire (m3/h)'))} m³/h** (la norme ISA publie 62,7). La vapeur "
+            f"sort à **{fr(m.v(v, 'Température aval (K)') - 273.15, 0)} °C** (le BREF publie 319 °C) : elle perd "
+            f"{fr(-m.v(v, 'Variation de température (K)'), 0)} K à enthalpie constante. Son détendeur travaille à "
+            f"{fr(100 * m.v(v, 'Part du Kvs utilisée'), 0)} % de son Kvs. Réglages et pièges : "
+            ":doc:`../004-hydraulic/detendeur_autonome`.")
+
+
 SCENES: dict[str, tuple[str, callable]] = {
     # 1 - Cycles thermodynamiques
     "1 - Cycles thermodynamiques/Brayton - turbine a gaz.json": (
@@ -1046,6 +1065,12 @@ SCENES: dict[str, tuple[str, callable]] = {
     '4 - Composants et utilites/Tuyau calorifuge et reseau thermique.json': (
         "Un tuyau d'eau chaude calorifugé dont la déperdition passe par un réseau thermique extérieur : convection naturelle et rayonnement en parallèle vers une ambiance à 20 °C.",
         obs_tuyau_calorifuge),
+    '4 - Composants et utilites/Soupape de surete - vapeur, gaz et liquide (Crosby 1997).json': (
+        "Trois exemples du manuel Crosby de 1997 : la section d'une soupape pour 9 750 kg/h de vapeur saturée (p. 6-6), le débit d'une soupape G sur du gaz naturel (p. 7-10), et la section d'une soupape équilibrée pour 475 l/min de liquide (p. 6-7).",
+        obs_soupapes),
+    '4 - Composants et utilites/Detendeur autonome - Kv et laminage (ISA 75.01.01 et BREF 2009).json': (
+        "Deux exemples publiés : le Kv d'un détendeur de CO₂ de 680 à 310 kPa (ANSI/ISA-75.01.01-2002, exemple 3 p. 59-60), et la température de la vapeur détendue de 40 à 8 kg/cm² (BREF Efficacité énergétique 2009, p. 339-340).",
+        obs_detendeurs),
     '4 - Composants et utilites/Batiment - CTA double flux et radiateurs.json': (
         "Un bureau de 300 m³ en hiver, par -5 °C : 120 m² de mur en brique, 15 m² de fenêtres, une dalle de 80 m². Une CTA double flux (efficacité 70 %, batterie chaude) souffle 150 m³/h à 18 °C, et des radiateurs à eau chaude couvrent le besoin que le bâtiment leur transmet par signal.",
         obs_batiment_cta),
@@ -1098,7 +1123,7 @@ COMPLEMENTS: dict[str, str] = {
     '3 - Hydraulique/Vanne 3 voies/Montage en injection.json': (
         "**Pourquoi le montage découple primaire et secondaire.** Chaque boucle a sa pompe : la pompe secondaire fait circuler un débit à peu près constant dans les émetteurs, quelle que soit la position de la vanne. La vanne 3 voies ne règle que la part de débit **primaire injectée** ; le reste du secondaire recircule par le bypass. La puissance livrée varie donc par la température de départ, pas par le débit des émetteurs, et les deux pompes ne se « voient » qu'à travers la vanne et le bypass.\n\n"
         "**Paramètres à changer.** Dans la *Vanne 3 voies* : l'« Ouverture (%) », la « Caractéristique vanne », le « DN (déduit le Kvs) », et pour juger l'autorité la « ΔP branche variable (bar) » avec le « Débit design autorité » (à saisir : à 0, le calcul prend le débit maximal du nœud, pas le débit réel). Dans les deux *Pompes* : leurs courbes ; dans la *Vanne TA* : son réglage, qui équilibre la branche primaire.\n\n"
-        "**Pièges.** L'ouverture est une **commande** : la vanne ne se règle pas seule sur une température (la régulation interne a été retirée, voir :doc:`../004-hydraulic/valve_3_voies`) ; pour une régulation, reliez un régulateur à son signal d'ouverture. Le verdict de dimensionnement affiché (« Dimensionnement ») est **inversé** par rapport à son message : lisez l'autorité et le message. Signaux publiés (``alpha`` en fraction, ``opening`` en %, ``dp_valve_bar`` en bar) : même page.\n\n"
+        "**Pièges.** L'ouverture est une **commande** : la vanne ne se règle pas seule sur une température (la régulation interne a été retirée, voir :doc:`../004-hydraulic/valve_3_voies`) ; pour une régulation, reliez un régulateur à son signal d'ouverture. Le verdict de dimensionnement affiché (« Dimensionnement ») qualifie la **vanne** : autorité trop faible = vanne surdimensionnée. Signaux publiés (``alpha`` en fraction, ``opening`` en %, ``dp_valve_bar`` en bar) : même page.\n\n"
     ),
 }
 
@@ -1256,7 +1281,23 @@ def _nb(x: float) -> str:
     return f"{x:,.{nd}f}".replace(",", " ").replace(".", ",").replace("-", "−")
 
 
-def _section_validation(cas, controles) -> list[str]:
+#: Scènes à valeurs publiées contrôlées par un test propre, hors du catalogue ``validation_publications``
+VALIDEES_AILLEURS = {
+    "4 - Composants et utilites/Soupape de surete - vapeur, gaz et liquide (Crosby 1997).json":
+        ("Crosby 1997, p. 6-6, 6-7 et 7-10", "soupape_surete"),
+    "4 - Composants et utilites/Detendeur autonome - Kv et laminage (ISA 75.01.01 et BREF 2009).json":
+        ("ISA-75.01.01 ex. 3 p. 60 ; BREF 2009 p. 340", "detendeur_autonome"),
+}
+
+
+def _section_validation(cas, controles, relatif="") -> list[str]:
+    if relatif in VALIDEES_AILLEURS:
+        reference, page = VALIDEES_AILLEURS[relatif]
+        return ["Validation", "----------", "",
+                f"**Exemples publiés rejoués : {reference}.** Les valeurs publiées et celles de la scène sont",
+                "données dans *Ce qu'on observe* ; tous les cas et leurs écarts sont dans",
+                f":doc:`../../004-hydraulic/{page}`. Vérifié à chaque exécution de la suite de la bibliothèque par",
+                "``test/PyqtSimulator/test_scenes_soupape_detendeur.py``.", ""]
     if cas is None:
         return ["Validation", "----------", "",
                 "**Aucun exemple publié n'est rejoué dans cette scène.** Elle montre le",
@@ -1313,7 +1354,7 @@ def _page(relatif: str, m: Mesure, image: str, montre: str, observation: str,
     L = [f".. _scene_{slug}:", "", nom, "=" * max(len(nom), 3), "",
          ".. Page GÉNÉRÉE par tools/scenes_exemple.py — ne pas éditer à la main.", "",
          texte.rstrip(), ""]
-    L += _section_validation(cas, controles)
+    L += _section_validation(cas, controles, relatif)
     L += ["Voir aussi", "----------", "",
           "- :doc:`../scenes` — toutes les scènes livrées et leur état de validation ;",
           "- :doc:`../noeuds` — les nœuds de la palette.", ""]
@@ -1386,7 +1427,7 @@ bibliothèque :
 
 def ecrire(mesures: dict, images: dict, cas_par_scene: dict, controles: dict) -> tuple[str, dict]:
     """Rend (index, {chemin de page: texte})."""
-    publies = {r for r in mesures if r in cas_par_scene}
+    publies = {r for r in mesures if r in cas_par_scene or r in VALIDEES_AILLEURS}
     pages: dict[Path, str] = {}
     slugs: dict[str, str] = {}
     for relatif in mesures:
@@ -1409,7 +1450,9 @@ def ecrire(mesures: dict, images: dict, cas_par_scene: dict, controles: dict) ->
               "   * - Scène", "     - Validation"]
         for r in rel:
             cas = cas_par_scene.get(r)
-            if cas is None:
+            if r in VALIDEES_AILLEURS:
+                etat = f"{VALIDEES_AILLEURS[r][0]} — grandeurs retrouvées"
+            elif cas is None:
                 etat = "aucune (scène de démonstration)"
             else:
                 ctrl = controles[r]

@@ -1,7 +1,6 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <circle cx="16" cy="14" r="6" fill="#000000"/>
-  <path d="M16 4 v-3 M16 27 v-2 M6 14 h-3 M27 14 h2 M9 7 L7 5 M23 7 L25 5" stroke="#000000" stroke-width="1.5"/>
-  <rect x="20" y="26" width="34" height="24" rx="2" fill="#000000" stroke="#000000" stroke-width="2" transform="skewX(-10)"/>
-  <path d="M22 32 h30 M22 38 h30 M22 44 h30" stroke="#000000" stroke-width="1.2" transform="skewX(-10)"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Générateur photovoltaïque">
+  <title>Générateur photovoltaïque</title>
+  <metadata>{&quot;standard&quot;: &quot;IEC 60617&quot;, &quot;name&quot;: &quot;Générateur photovoltaïque&quot;, &quot;pid_id&quot;: &quot;pv&quot;, &quot;categorie&quot;: &quot;elec&quot;, &quot;dexpi&quot;: &quot;PhotovoltaicGenerator&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 64, &quot;y&quot;: 34, &quot;dir&quot;: &quot;e&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><rect x="10" y="18" width="44" height="30" rx="0" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M10 48L54 18" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M20 4L28 14M30 2L38 12" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M54 34H64" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></g>
 </svg>
-

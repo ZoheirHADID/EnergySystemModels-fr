@@ -1,8 +1,6 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <rect x="20" y="10" width="24" height="26" rx="2" fill="#000000" stroke="#000000" stroke-width="2"/>
-  <rect x="26" y="20" width="12" height="14" fill="#000000" stroke="#000000" stroke-width="2"/>
-  <path d="M32 34 v10" stroke="#000000" stroke-width="2"/>
-  <circle cx="32" cy="50" r="8" fill="none" stroke="#000000" stroke-width="2"/>
-  <circle cx="32" cy="50" r="2" fill="#000000"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Moteur à combustion interne">
+  <title>Moteur à combustion interne</title>
+  <metadata>{&quot;standard&quot;: &quot;ISO 14617, Pratique courante&quot;, &quot;name&quot;: &quot;Moteur à combustion interne&quot;, &quot;pid_id&quot;: &quot;moteur-thermique&quot;, &quot;categorie&quot;: &quot;cmp&quot;, &quot;dexpi&quot;: &quot;CombustionEngine&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 0, &quot;y&quot;: 32, &quot;dir&quot;: &quot;w&quot;}, {&quot;id&quot;: &quot;port-1&quot;, &quot;x&quot;: 64, &quot;y&quot;: 32, &quot;dir&quot;: &quot;e&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><path d="M0 32H10M54 32H64" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><rect x="10" y="16" width="44" height="32" rx="3" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><text x="32" y="35.33" font-size="10" fill="#000000" stroke="none" text-anchor="middle" font-family="Consolas, monospace">MCI</text></g>
 </svg>
-

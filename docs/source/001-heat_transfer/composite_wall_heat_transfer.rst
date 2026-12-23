@@ -223,10 +223,12 @@ Pièges du calcul enchaîné
 
 .. code-block:: python
 
-    # à la suite : summary() ne recalcule pas après une modification
+    # à la suite : ajouter une couche, puis relire la synthèse
     paroi, s = enveloppe(50)
     paroi.add_layer(0.050, conductivity=0.04)          # 50 mm de laine en plus
-    print(f"summary sans recalcul : {paroi.summary()['heat_loss_kW']:.2f} kW (valeur périmée)")
+    print(f"couche ajoutée        : {paroi.summary()['heat_loss_kW']:.2f} kW")
+    paroi.Ti = 90                                      # température changée à la main
+    print(f"Ti changée, summary() : {paroi.summary()['heat_loss_kW']:.2f} kW (valeur périmée)")
     paroi.calculate()
     print(f"après calculate()     : {paroi.summary()['heat_loss_kW']:.2f} kW")
     try:
@@ -238,13 +240,15 @@ Sortie réelle :
 
 .. code-block:: text
 
-   summary sans recalcul : 5.67 kW (valeur périmée)
-   après calculate()     : 2.96 kW
+   couche ajoutée        : 2.96 kW
+   Ti changée, summary() : 2.96 kW (valeur périmée)
+   après calculate()     : 1.24 kW
    Refusé : Couche illisible : '100 laine' (attendu « epaisseur_mm|lambda_ou_materiau »)
 
-* **summary() ne recalcule pas** si ``calculate()`` a déjà été appelé : après
-  un ``add_layer``, rappelez ``calculate()``, sinon la synthèse rend l'ancien
-  flux.
+* **Après un add_layer, summary() recalcule** : la synthèse tient compte de la
+  nouvelle couche.
+* **Après un changement d'attribut** (``Ti``, ``Te``, ``he``, ``hi``, ``A``),
+  rappelez ``calculate()``, sinon la synthèse rend l'ancien flux.
 * **parse_layers attend « épaisseur_mm|λ_ou_matériau »**, couches séparées par
   ``;`` : une ligne mal formée est refusée avec son texte.
 

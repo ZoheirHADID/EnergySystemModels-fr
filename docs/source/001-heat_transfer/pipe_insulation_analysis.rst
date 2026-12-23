@@ -43,8 +43,8 @@ Utilisation
 
 Résultats ::
 
-  Déperditions totales: 8051.45 W
-  Température de surface: 28.86 °C
+  Déperditions totales: 8057.11 W
+  Température de surface: 28.83 °C
                                                            0
   Fluid                                                water
   Regime                                           turbulent
@@ -62,29 +62,29 @@ Résultats ::
   Tamb (°C)                                               20
   Humidity (%)                                            40
   Flow Regime                                      turbulent
-  Tc (°C)                                          28.861788
-  Tf (°C)                                          24.430894
+  Tc (°C)                                          28.832852
+  Tf (°C)                                          24.416426
   Outer Diameter with Insulation (m)                  0.1689
   Prandtl Number (Pr)                               2.562899
   External Surface Area (m²)                        265.3075
-  Rayleigh Number                             4241339.584536
-  Nusselt Number                                   21.964602
-  Average Heat Transfer Coefficient (W/m².K)        3.364762
-  Convective Heat Transfer (W)                   7910.888153
-  Radiative Heat Transfer (W)                     140.557459
-  Total Heat Transfer (W)                        8051.445612
-  Convective Resistance (K/W)                        0.00112
-  Radiative Resistance (K/W)                        0.063047
-  Equivalent Resistance (K/W)                       0.001101
+  Rayleigh Number                               4119028.5412
+  Nusselt Number                                   21.776215
+  Average Heat Transfer Coefficient (W/m².K)        3.378406
+  Convective Heat Transfer (W)                   7917.030989
+  Radiative Heat Transfer (W)                     140.077872
+  Total Heat Transfer (W)                        8057.108861
+  Convective Resistance (K/W)                       0.001116
+  Radiative Resistance (K/W)                        0.063057
+  Equivalent Resistance (K/W)                       0.001096
   Internal Surface Area (m²)                      127.077423
   Reynolds Number (Re_fluid)                    211849.78334
   velocity (m/s)                                    1.080788
   Nusselt Number (self.Nu_fluid)                  611.002334
   Heat Transfer Coefficient (self.h_fluid)       4982.865678
   Internal Convective Resistance (K/W)              0.000002
-  Internal Wall Temperature (°C)                   69.987285
-  External Wall Temperature (°C)                   69.982451
-  Insulation Temperature (°C)                      28.861788
+  Internal Wall Temperature (°C)                   69.987276
+  External Wall Temperature (°C)                   69.982439
+  Insulation Temperature (°C)                      28.832852
   Conductive Resistance of Bare Tube (K/W)          0.000001
 
 Le calcul retourne :
@@ -148,10 +148,10 @@ Paramètres à personnaliser
      - Effet mesuré (eau 70 °C, DN 80, 500 m, ``Tamb`` = 20 °C)
    * - ``insulation_thickness``
      - 0,02 / 0,04 / 0,08 m
-     - 11 978,0 / 8 051,4 / 5 487,2 W ; surface à 34,6 / 28,9 / 25,0 °C
+     - 11 996,2 / 8 057,1 / 5 489,0 W ; surface à 34,5 / 28,8 / 25,0 °C
    * - ``insulation``
      - ``'aucun isolant'`` (épaisseur 0)
-     - 40 774,5 W, surface à 69,9 °C : le tuyau nu perd 5 fois plus
+     - 41 431,7 W, surface à 69,9 °C : le tuyau nu perd 5 fois plus
    * - ``insulation``
      - nom de la table ci-dessous
      - fixe la conductivité ; un nom inconnu lève ``ValueError``
@@ -164,6 +164,9 @@ Paramètres à personnaliser
    * - ``F_m3h``
      - 20 m3/h
      - débit : fixe la vitesse (1,08 m/s) et le régime
+   * - ``air_properties``
+     - ``'film'`` (défaut) / ``'ambiante'``
+     - 8 057,1 / 8 051,4 W ; ``'ambiante'`` ne sert qu'à retrouver un ancien calcul
 
 Variante : épaisseur d'isolant
 ------------------------------
@@ -185,19 +188,21 @@ Sortie réelle :
 
 .. code-block:: text
 
-    0.02 laine minérale 11978.0 34.56
-    0.04 laine minérale 8051.4 28.86
-    0.08 laine minérale 5487.2 25.03
-    0.0 aucun isolant 40774.5 69.91
+   0.02 laine minérale 11996.2 34.51
+   0.04 laine minérale 8057.1 28.83
+   0.08 laine minérale 5489.0 25.02
+   0.0 aucun isolant 41431.7 69.91
 
 Doubler l'isolant de 4 à 8 cm retire 32 % de la perte ; l'isolation d'une ligne de
-500 m évite 32,7 kW de perte par rapport au tuyau nu (à 2 cm : 28,8 kW évités).
+500 m évite 33,4 kW de perte par rapport au tuyau nu (à 2 cm : 29,4 kW évités).
 
 Pièges d'usage
 --------------
 
 - **Un nom absent des tables lève ``ValueError``** (``'laine de roche'`` :
   « not found in the INSULATION_MATERIALS table ») : prendre l'un des noms listés.
+- **``humidity`` ne change rien** au calcul par défaut : l'air est pris sec. Elle
+  n'agit qu'avec ``air_properties='ambiante'``.
 - **Sans isolant, passer ``'aucun isolant'`` et une épaisseur nulle** : la surface
   rejoint alors la température du fluide (69,9 °C), perte maximale.
 
@@ -213,6 +218,9 @@ Le calcul prend en compte :
 3. **Conduction dans l'isolant** : Transfert à travers l'isolation
 4. **Convection externe** : Transfert entre la surface et l'air ambiant (convection naturelle)
 5. **Rayonnement** : Émission thermique vers l'environnement
+
+Les propriétés de l'air sont prises à la **température de film**, moyenne entre la
+surface et l'ambiance (``Tf``), comme dans Çengel & Ghajar.
 
 Le modèle détermine automatiquement :
 
@@ -255,6 +263,17 @@ SI, McGraw-Hill, 2015, **exemple 9-1 p. 545** (cylindre horizontal, Churchill & 
    print(f"h  : publié 5.867   / modèle {h:.3f} W/m².K")
    print(f"Q  : publié 442     / modèle {Q:.1f} W")
 
+   # Même tube, calcul complet : la bibliothèque cherche elle-même les propriétés de l'air
+   from HeatTransfer.ThermalNetwork import (FixedTemperature, Heat_connect, ThermalNetwork,
+                                            NaturalConvectionHorizontalCylinder)
+   for air in ("film", "ambiante"):
+       surface, piece = FixedTemperature(TS), FixedTemperature(TA)
+       tube = NaturalConvectionHorizontalCylinder(D, L, air_properties=air)
+       Heat_connect(surface.port, tube.port_a)
+       Heat_connect(tube.port_b, piece.port)
+       ThermalNetwork(surface).solve()
+       print(f"calcul complet, air_properties={air!r:10s} : {surface.Q_W:.1f} W ({surface.Q_W / 442 - 1:+.1%})")
+
 Sortie réelle :
 
 .. code-block:: text
@@ -263,18 +282,25 @@ Sortie réelle :
    Nu : publié 17.39   / modèle 17.3917
    h  : publié 5.867   / modèle 5.868 W/m².K
    Q  : publié 442     / modèle 442.4 W
+   calcul complet, air_properties='film'     : 449.5 W (+1.7%)
+   calcul complet, air_properties='ambiante' : 432.2 W (-2.2%)
 
-**Ce que ce cas ne couvre pas : le calcul complet.** ``PipeInsulationAnalysis.Object``
-ne prend pas les propriétés de l'air à T_film comme le livre : β fixé à 0,0034 1/K,
-µ, k et Cp à la température ambiante, ρ en air humide. Écart sur le coefficient
-extérieur h, mesuré par ``test/HeatTransfer/test_conduite_calorifugee_cengel.py`` :
+**Calcul complet.** Par défaut (``air_properties='film'``), ``PipeInsulationAnalysis.Object``
+et ``NaturalConvectionHorizontalCylinder`` prennent l'air à T_film, comme le livre.
+L'écart de +1,7 % vient de la conductivité de l'air : 0,02772 W/m·K pour CoolProp,
+0,02699 dans la table du livre.
+
+**Ancien calcul.** ``air_properties='ambiante'`` fixe β à 0,0034 1/K et prend µ, k et
+Cp à la température ambiante, ρ en air humide. Son écart sur le coefficient extérieur h,
+mesuré par ``test/HeatTransfer/test_conduite_calorifugee_cengel.py``, croît avec la
+température de surface :
 
 .. list-table::
    :header-rows: 1
    :widths: 40 30
 
    * - Surface (air à 20 °C)
-     - Écart sur h
+     - Écart sur h, ``'ambiante'``
    * - 70 °C (exemple 9-1)
      - −0,2 %
    * - 200 °C
@@ -282,13 +308,9 @@ extérieur h, mesuré par ``test/HeatTransfer/test_conduite_calorifugee_cengel.p
    * - 300 °C
      - −76 %
 
-**Consigne.** Le calcul est fiable pour une surface isolée (au-dessous d'environ
-120 °C). Pour un tuyau nu ou mal isolé plus chaud, la perte côté air est
-sous-estimée : la recalculer à part avec la corrélation ci-dessus et les
-propriétés à T_film.
-
-**Pourquoi l'écart reste faible à 70 °C.** Les erreurs sur Ra (+16 %) et sur k se
-compensent dans h = Nu·k/D ; la compensation cesse au-delà de 120 °C environ.
+**Consigne.** Gardez le défaut ``'film'``, surtout pour un tuyau nu et chaud. Une étude
+faite avec l'ancien calcul reste juste sur une surface isolée : sur l'exemple de cette
+page, la perte ne bouge que de +0,1 %.
 
 .. admonition:: Validation : Çengel & Ghajar, exemple 9-1 p. 545, relu
    :class: validation
@@ -311,7 +333,11 @@ compensent dans h = Nu·k/D ; la compensation cesse au-delà de 120 °C environ.
         - 442 W
         - 442,4 W
         - +0,1 %
+      * - Q, calcul complet
+        - 442 W
+        - 449,5 W
+        - +1,7 %
 
-   **Conclusion.** Corrélation validée. Le calcul complet prend l'air à T_amb :
-   h −0,2 % à 70 °C, −15 % à 200 °C, −76 % à 300 °C
+   **Conclusion.** Corrélation validée. Le calcul complet prend l'air à T_film ; ses
+   +1,7 % viennent de la conductivité de l'air de CoolProp
    (détail : :ref:`validation_conduite_cengel_9_1`).

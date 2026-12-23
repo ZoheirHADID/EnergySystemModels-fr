@@ -1,24 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Ballon de flash">
-  <title>Ballon de flash</title>
-  <desc>Ballon séparateur alimenté à travers une vanne de détente : vapeur en tête, liquide en pied (niveau en tirets).</desc>
-  <metadata>{"standard": "pictogramme ESM", "ref": "", "name": "Ballon de flash", "ports": [{"id": "port-w", "x": 8, "y": 50, "dir": "w", "role": "inlet"}, {"id": "port-n", "x": 50, "y": 8, "dir": "n", "role": "outlet"}, {"id": "port-s", "x": 50, "y": 92, "dir": "s", "role": "outlet"}]}</metadata>
-  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="30" y="14" width="40" height="72" rx="14"/>
-    <line x1="50" y1="14" x2="50" y2="8"/>
-    <line x1="50" y1="86" x2="50" y2="92"/>
-    <line x1="8" y1="50" x2="11" y2="50"/>
-    <line x1="27" y1="50" x2="30" y2="50"/>
-    <polygon points="11,43 11,57 19,50"/>
-    <polygon points="27,43 27,57 19,50"/>
-    <line x1="34" y1="64" x2="66" y2="64" stroke-dasharray="4,3"/>
-    <circle cx="44" cy="36" r="2.2"/>
-    <circle cx="56" cy="30" r="2.2"/>
-    <circle cx="54" cy="42" r="2.2"/>
-  </g>
-  <g class="ports">
-    <circle class="port" cx="8" cy="50" r="2.0" fill="#000000" stroke="none" data-port="port-w" data-dir="w" data-role="inlet"/>
-    <circle class="port" cx="50" cy="8" r="2.0" fill="#000000" stroke="none" data-port="port-n" data-dir="n" data-role="outlet"/>
-    <circle class="port" cx="50" cy="92" r="2.0" fill="#000000" stroke="none" data-port="port-s" data-dir="s" data-role="outlet"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 52 100" width="52" height="100" role="img" aria-label="Ballon / capacité verticale (fonds bombés)">
+  <title>Ballon / capacité verticale (fonds bombés)</title>
+  <metadata>{&quot;standard&quot;: &quot;ISO 10628-2, ISO 14617&quot;, &quot;name&quot;: &quot;Ballon / capacité verticale (fonds bombés)&quot;, &quot;pid_id&quot;: &quot;ballon-v&quot;, &quot;categorie&quot;: &quot;res&quot;, &quot;dexpi&quot;: &quot;Vessel&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 24, &quot;y&quot;: 6, &quot;dir&quot;: &quot;n&quot;}, {&quot;id&quot;: &quot;port-1&quot;, &quot;x&quot;: 24, &quot;y&quot;: 90, &quot;dir&quot;: &quot;s&quot;}, {&quot;id&quot;: &quot;port-2&quot;, &quot;x&quot;: 8, &quot;y&quot;: 48, &quot;dir&quot;: &quot;w&quot;}, {&quot;id&quot;: &quot;port-3&quot;, &quot;x&quot;: 40, &quot;y&quot;: 48, &quot;dir&quot;: &quot;e&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><rect x="8" y="6" width="32" height="84" rx="16" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></g>
 </svg>

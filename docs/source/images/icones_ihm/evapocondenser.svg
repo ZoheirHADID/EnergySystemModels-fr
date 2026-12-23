@@ -1,19 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Évapocondenseur">
-  <title>Évapocondenseur (bilan enthalpique sous pincement)</title>
-  <desc>Échangeur à tubes (ISO 14617-11, 2511) parcouru par un serpentin : un fluide condense pendant que l'autre s'évapore. Bilan à débits donnés et pincement imposé.</desc>
-  <metadata>{"standard": "ISO 14617-11", "ref": "2511 (variante)", "name": "Évapocondenseur", "ports": [{"id": "port-w1", "x": 8, "y": 40, "dir": "w", "role": "process"}, {"id": "port-w2", "x": 8, "y": 60, "dir": "w", "role": "process"}, {"id": "port-e1", "x": 92, "y": 40, "dir": "e", "role": "process"}, {"id": "port-e2", "x": 92, "y": 60, "dir": "e", "role": "process"}]}</metadata>
-  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="18" y="22" width="64" height="56" rx="10"/>
-    <polyline points="8,40 26,40 32,32 40,48 48,32 56,48 64,32 70,40 92,40"/>
-    <line x1="8" y1="60" x2="18" y2="60"/>
-    <line x1="82" y1="60" x2="92" y2="60"/>
-    <path d="M30 66 q5 -6 10 0 t10 0 t10 0 t10 0"/>
-  </g>
-  <g class="ports">
-    <circle class="port" cx="8" cy="40" r="2.0" fill="#000000" stroke="none" data-port="port-w1" data-dir="w" data-role="process"/>
-    <circle class="port" cx="8" cy="60" r="2.0" fill="#000000" stroke="none" data-port="port-w2" data-dir="w" data-role="process"/>
-    <circle class="port" cx="92" cy="40" r="2.0" fill="#000000" stroke="none" data-port="port-e1" data-dir="e" data-role="process"/>
-    <circle class="port" cx="92" cy="60" r="2.0" fill="#000000" stroke="none" data-port="port-e2" data-dir="e" data-role="process"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Condenseur évaporatif">
+  <title>Condenseur évaporatif</title>
+  <metadata>{&quot;standard&quot;: &quot;EN 1861, Pratique courante&quot;, &quot;name&quot;: &quot;Condenseur évaporatif&quot;, &quot;pid_id&quot;: &quot;cond-evaporatif&quot;, &quot;categorie&quot;: &quot;ech&quot;, &quot;dexpi&quot;: &quot;HeatExchanger&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 0, &quot;y&quot;: 36, &quot;dir&quot;: &quot;w&quot;}, {&quot;id&quot;: &quot;port-1&quot;, &quot;x&quot;: 64, &quot;y&quot;: 36, &quot;dir&quot;: &quot;e&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><rect x="10" y="8" width="44" height="50" rx="0" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M18 16l3 5M30 16l3 5M42 16l3 5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M14 36L17.0 31L23.0 41L29.0 31L35.0 41L41.0 31L47.0 41L50 36" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M0 36H14M50 36H64" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></g>
 </svg>

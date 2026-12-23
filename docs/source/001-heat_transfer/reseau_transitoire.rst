@@ -52,6 +52,8 @@ La chambre est à 3 °C et il fait 30 °C dehors. Les produits ne doivent pas d�
        if heure % 6 == 0:
            print(f"{heure:2d} h : produits {etat[0]:.1f} °C, dalle {etat[1]:.1f} °C")
    print("8 °C dépassés à l'heure", panne(chambre())[0])
+   air, produits, dalle = chambre().temperatures(etat, [30.0, 0.0])     # tous les nœuds, même sans masse
+   print(f"air à 24 h : {air:.1f} °C")
 
 Sortie réelle :
 
@@ -62,9 +64,11 @@ Sortie réelle :
    18 h : produits 7.5 °C, dalle 6.4 °C
    24 h : produits 8.7 °C, dalle 7.6 °C
    8 °C dépassés à l'heure 21
+   air à 24 h : 9.5 °C
 
 ``avancer`` rend les températures des nœuds **qui ont une masse**, dans l'ordre de leur création : ici les produits, puis
-la dalle. L'air n'y figure pas.
+la dalle. L'air n'y figure pas : ``temperatures(etat, entrees)`` le déduit et rend **tous** les nœuds, dans l'ordre de leur
+création.
 
 .. figure:: ../images/001_chambre_froide_panne_temperatures.svg
    :alt: Températures des produits et de la dalle pendant 72 h de panne, et des produits pour cinq variantes
@@ -92,7 +96,8 @@ Paramètres à personnaliser
    * - ``ReseauTransitoire(nb_entrees)``
      - Nombre de grandeurs imposées : températures extérieures et puissances.
    * - ``noeud(capacite)``
-     - Un objet, avec sa capacité en J/K (masse × chaleur massique). Sans valeur, le nœud n'a pas de masse.
+     - Un objet, avec sa capacité en J/K (masse × chaleur massique) : un nombre ou une ``CapaciteThermique``. Sans valeur, le
+       nœud n'a pas de masse.
    * - ``lien(i, j, g)``
      - Conductance entre deux nœuds, en W/K (coefficient d'échange × surface).
    * - ``borne(i, entree, g)``
@@ -101,8 +106,10 @@ Paramètres à personnaliser
      - Puissance apportée à un nœud, en W. Négative, elle refroidit. Le coefficient sert à partager une puissance.
    * - ``avancer(etat, duree, entrees)``
      - Calcule l'état après ``duree`` secondes, avec des entrées constantes. Appelez-la en boucle si elles varient.
+   * - ``temperatures(etat, entrees)``
+     - Températures de tous les nœuds, y compris ceux qui n'ont pas de masse.
    * - ``fraction_tau``
-     - Finesse du découpage interne, 0,1 par défaut. Plus petit : plus précis et plus lent.
+     - Finesse du découpage interne, 0,1 par défaut, entre 0 (exclu) et 1. Plus petit : plus précis et plus lent.
 
 Variante : tenir plus longtemps
 -------------------------------
@@ -153,13 +160,22 @@ Cas limites refusés
        r.borne(a, 0, 50.0)
        return r
 
+   def isole_sans_masse():
+       r = chambre()
+       r.noeud()                                        # sans masse et relié à rien
+       return r
+
    essai("capacité négative", lambda: ReseauTransitoire(1).noeud(-1000))
    essai("durée nulle", lambda: chambre().avancer([3, 3], 0, [30, 0]))
    essai("nœud isolé", lambda: isole().avancer([20, 20], 3600, [0]))
 
-   # acceptés à tort : 30 jours de panne, découpage mal réglé
-   for fraction in (0.1, -0.1, 3.0):
-       print(f"fraction_tau {fraction:4.1f} : produits {chambre().avancer([3, 3], 30 * 86400, [30, 0], fraction)[0]:.4g} °C")
+   essai("nœud sans masse isolé", lambda: isole_sans_masse().avancer([3, 3], 3600, [30, 0]))
+   essai("conductance négative", lambda: chambre().lien(0, 1, -10.0))
+
+   # 30 jours de panne : le découpage doit rester entre 0 et 1
+   for fraction in (0.1, 1.0, 3.0, -0.1):
+       essai(f"fraction_tau {fraction}",
+             lambda: f"produits {chambre().avancer([3, 3], 30 * 86400, [30, 0], fraction)[0]:.2f} °C")
 
 Sortie réelle :
 
@@ -168,12 +184,15 @@ Sortie réelle :
    capacité négative : capacité négative : -1000.0 J/K
    durée nulle : pas de temps nul ou négatif
    nœud isolé : nœud capacitif sans fuite : constante de temps infinie (diagonale de S nulle ou négative)
-   fraction_tau  0.1 : produits 29.96 °C
-   fraction_tau -0.1 : produits 3 °C
-   fraction_tau  3.0 : produits 2.593e+11 °C
+   nœud sans masse isolé : nœud(s) sans masse isolé(s) : 3 ; les relier à une capacité ou à une borne
+   conductance négative : conductance >= 0 requise, reçu -10.0 W/K
+   fraction_tau 0.1 : produits 29.96 °C
+   fraction_tau 1.0 : produits 29.97 °C
+   fraction_tau 3.0 : fraction_tau doit être dans ]0 ; 1], reçu 3.0
+   fraction_tau -0.1 : fraction_tau doit être dans ]0 ; 1], reçu -0.1
 
-Après 30 jours, les produits sont à la température extérieure. Avec un ``fraction_tau`` négatif, rien ne bouge ; avec 3, le
-calcul diverge. Aucun message ne le signale : gardez une valeur entre 0 et 1. Le défaut est signalé à la bibliothèque.
+Après 30 jours, les produits sont à la température extérieure. Au-dessus de 1, le calcul divergerait ; à 0 ou au-dessous, il
+n'avancerait pas : ``avancer`` refuse ces valeurs.
 
 Pièges
 ------
@@ -184,29 +203,24 @@ Pièges
   usuelle : un seul nœud suffit si h × L / k < 0,1, avec L le volume divisé par la surface d'échange.
 * **constantes_de_temps_s() ne donne pas la durée de réchauffement.** Elle sert à régler le découpage. Ici, elle affiche
   17,5 et 11,6 h, alors que l'ensemble se réchauffe avec une constante de temps de 110 h.
-* **Un nœud sans masse relié à rien** provoque l'erreur « Singular matrix ».
-* **noeud() attend un nombre, pas une CapaciteThermique.** La classe ``CapaciteThermique`` contrôle
-  qu'une capacité n'est pas négative, mais ``noeud()`` la refuse :
+* **Les nœuds sont numérotés à partir de 0**, dans l'ordre de leur création : le message « nœud(s) sans masse isolé(s) » donne
+  ce numéro.
+* **noeud() accepte une CapaciteThermique** aussi bien qu'un nombre en J/K :
 
   .. code-block:: python
 
      from HeatTransfer.TransientNetwork import CapaciteThermique, ReseauTransitoire
 
      r = ReseauTransitoire(1)
-     try:
-         r.noeud(CapaciteThermique(500.0))
-     except TypeError as err:
-         print("refusé :", err)
-     print("indice :", r.noeud(CapaciteThermique(500.0).capacite_J_K))
+     print("indices :", r.noeud(CapaciteThermique(500.0)), r.noeud(500.0))
+     print("capacités (J/K) :", r.capacites)
 
   Sortie réelle :
 
   .. code-block:: text
 
-     refusé : float() argument must be a string or a real number, not 'CapaciteThermique'
-     indice : 0
-
-  Passez ``.capacite_J_K``, ou directement le nombre. Signalé à la bibliothèque.
+   indices : 0 1
+   capacités (J/K) : [500.0, 500.0]
 * **``Building.enveloppe.ReseauRC`` est l'ancien nom de cette classe.** Elle en hérite sans rien
   ajouter ; un script qui l'emploie donne les mêmes résultats.
 
@@ -222,8 +236,8 @@ Pièges
 
   .. code-block:: text
 
-     True ReseauTransitoire
-     indice : 0
+   True ReseauTransitoire
+   indice : 0
 
 Contrôle : Çengel et solution exacte
 ------------------------------------

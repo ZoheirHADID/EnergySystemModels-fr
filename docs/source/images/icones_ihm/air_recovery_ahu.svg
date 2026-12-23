@@ -1,22 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="CTA à récupération">
-  <title>CTA à récupération</title>
-  <desc>Caisson double flux : soufflage et extraction croisés dans un récupérateur à plaques (losange barré).</desc>
-  <metadata>{"standard": "pictogramme ESM", "ref": "", "name": "CTA à récupération", "ports": [{"id": "port-w", "x": 8, "y": 34, "dir": "w", "role": "inlet"}, {"id": "port-e", "x": 92, "y": 34, "dir": "e", "role": "outlet"}, {"id": "port-e2", "x": 92, "y": 66, "dir": "e", "role": "inlet"}, {"id": "port-w2", "x": 8, "y": 66, "dir": "w", "role": "outlet"}]}</metadata>
-  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="16" y="22" width="68" height="56"/>
-    <polygon points="50,34 66,50 50,66 34,50"/>
-    <line x1="42" y1="42" x2="58" y2="58"/>
-    <line x1="58" y1="42" x2="42" y2="58"/>
-    <line x1="8" y1="34" x2="92" y2="34" stroke-dasharray="0" />
-    <line x1="92" y1="66" x2="8" y2="66"/>
-    <polygon points="92,34 86.4,30.5 86.4,37.5" fill="#000000"/>
-    <polygon points="8,66 13.600000000000001,62.5 13.600000000000001,69.5" fill="#000000"/>
-  </g>
-  <g class="ports">
-    <circle class="port" cx="8" cy="34" r="2.0" fill="#000000" stroke="none" data-port="port-w" data-dir="w" data-role="inlet"/>
-    <circle class="port" cx="92" cy="34" r="2.0" fill="#000000" stroke="none" data-port="port-e" data-dir="e" data-role="outlet"/>
-    <circle class="port" cx="92" cy="66" r="2.0" fill="#000000" stroke="none" data-port="port-e2" data-dir="e" data-role="inlet"/>
-    <circle class="port" cx="8" cy="66" r="2.0" fill="#000000" stroke="none" data-port="port-w2" data-dir="w" data-role="outlet"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 100 68" width="100" height="68" role="img" aria-label="Centrale de traitement d’air (assemblage)">
+  <title>Centrale de traitement d’air (assemblage)</title>
+  <metadata>{&quot;standard&quot;: &quot;EN 12792, Pratique courante&quot;, &quot;name&quot;: &quot;Centrale de traitement d’air (assemblage)&quot;, &quot;pid_id&quot;: &quot;cta&quot;, &quot;categorie&quot;: &quot;cvc&quot;, &quot;dexpi&quot;: &quot;AirHandlingUnit&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 0, &quot;y&quot;: 32, &quot;dir&quot;: &quot;w&quot;}, {&quot;id&quot;: &quot;port-1&quot;, &quot;x&quot;: 96, &quot;y&quot;: 32, &quot;dir&quot;: &quot;e&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><rect x="2" y="14" width="92" height="36" rx="0" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M20 14V50M38 14V50M56 14V50M74 14V50" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M4 48L18 16" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" /><path d="M22 50L36 14" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><text x="47" y="27.67" font-size="11" fill="#000000" stroke="none" text-anchor="middle" font-family="Consolas, monospace">+</text><text x="47" y="43.67" font-size="11" fill="#000000" stroke="none" text-anchor="middle" font-family="Consolas, monospace">−</text><circle cx="84" cy="32" r="7" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M0 32H2M94 32H96" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></g>
 </svg>

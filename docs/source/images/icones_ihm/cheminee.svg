@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Cheminée">
+  <title>Cheminée</title>
+  <metadata>{&quot;standard&quot;: &quot;ISO 10628-2, Pratique courante&quot;, &quot;name&quot;: &quot;Cheminée&quot;, &quot;pid_id&quot;: &quot;cheminee&quot;, &quot;categorie&quot;: &quot;feu&quot;, &quot;dexpi&quot;: &quot;Chimney&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 0, &quot;y&quot;: 52, &quot;dir&quot;: &quot;w&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><path d="M24 64L28 6H36L40 64Z" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M0 52H25" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></g>
+</svg>

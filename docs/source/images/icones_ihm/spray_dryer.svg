@@ -1,24 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Séchage par atomisation">
-  <title>Séchage par atomisation</title>
-  <desc>Tour d'atomisation : chambre cylindro-conique, buse de pulvérisation en tête, air chaud entrant, poudre soutirée au cône.</desc>
-  <metadata>{"standard": "ISO 14617-12", "ref": "X2621 (adapté)", "name": "Séchage par atomisation", "ports": [{"id": "port-n", "x": 50, "y": 8, "dir": "n", "role": "inlet"}, {"id": "port-w", "x": 8, "y": 30, "dir": "w", "role": "inlet"}, {"id": "port-e", "x": 92, "y": 50, "dir": "e", "role": "outlet"}, {"id": "port-s", "x": 50, "y": 92, "dir": "s", "role": "outlet"}]}</metadata>
-  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M 28 22 H 72 V 58 L 54 80 H 46 L 28 58 Z"/>
-    <line x1="50" y1="8" x2="50" y2="26"/>
-    <line x1="50" y1="26" x2="38" y2="42" stroke-dasharray="3,3"/>
-    <line x1="50" y1="26" x2="50" y2="44" stroke-dasharray="3,3"/>
-    <line x1="50" y1="26" x2="62" y2="42" stroke-dasharray="3,3"/>
-    <polygon points="44,24 56,24 50,30"/>
-    <line x1="8" y1="30" x2="28" y2="30"/>
-    <line x1="72" y1="50" x2="92" y2="50"/>
-    <line x1="50" y1="80" x2="50" y2="92"/>
-    <polygon points="28,30 22.4,26.5 22.4,33.5" fill="#000000"/>
-  </g>
-  <g class="ports">
-    <circle class="port" cx="50" cy="8" r="2.0" fill="#000000" stroke="none" data-port="port-n" data-dir="n" data-role="inlet"/>
-    <circle class="port" cx="8" cy="30" r="2.0" fill="#000000" stroke="none" data-port="port-w" data-dir="w" data-role="inlet"/>
-    <circle class="port" cx="92" cy="50" r="2.0" fill="#000000" stroke="none" data-port="port-e" data-dir="e" data-role="outlet"/>
-    <circle class="port" cx="50" cy="92" r="2.0" fill="#000000" stroke="none" data-port="port-s" data-dir="s" data-role="outlet"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Tour d’atomisation (spray dryer)">
+  <title>Tour d’atomisation (spray dryer)</title>
+  <metadata>{&quot;standard&quot;: &quot;ISO 10628-2, ISO 14617&quot;, &quot;name&quot;: &quot;Tour d’atomisation (spray dryer)&quot;, &quot;pid_id&quot;: &quot;atomiseur&quot;, &quot;categorie&quot;: &quot;sec&quot;, &quot;dexpi&quot;: &quot;SprayDryer&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 32, &quot;y&quot;: 0, &quot;dir&quot;: &quot;n&quot;}, {&quot;id&quot;: &quot;port-1&quot;, &quot;x&quot;: 32, &quot;y&quot;: 58, &quot;dir&quot;: &quot;s&quot;}, {&quot;id&quot;: &quot;port-2&quot;, &quot;x&quot;: 54, &quot;y&quot;: 20, &quot;dir&quot;: &quot;e&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><path d="M10 6H54V40L36 58H28L10 40Z" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M32 0V14" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M26 18l-6 8M32 18v10M38 18l6 8" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /></g>
 </svg>

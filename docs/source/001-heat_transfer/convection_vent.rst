@@ -106,7 +106,7 @@ Paramètres à personnaliser
    * - ``h_rad_ext_W_m2K``
      - ``ConvectionDOE2`` : part du rayonnement, ajoutée à celle du vent.
    * - ``pluie``, ``t_humide_C``
-     - ``ConvectionDOE2`` : heures de pluie (0 ou 1) et température humide de l'air.
+     - ``ConvectionDOE2`` : part de chaque heure sous la pluie (0 à 1) et température humide de l'air.
 
 Avec un fichier météo EPW lu par ``pvlib``, ``ConvectionDOE2.depuis_epw(donnees, terrain, h_rad_ext_W_m2K)`` remplit les
 séries.
@@ -194,7 +194,7 @@ Cas limites refusés
    essai("vent négatif", lambda: paroi(-4))
    essai("donnée manquante (999)", lambda: annee(0.10, vent=999.0))
 
-   # accepté à tort : même durée de pluie, deux façons de l'écrire
+   # même durée de pluie, deux façons de l'écrire
    une_heure_sur_dix = (np.arange(8760) % 10 == 0) * 1.0
    print(f"sec {annee(0.10, 4.0):.0f}   une heure sur dix {annee(0.10, 4.0, une_heure_sur_dix):.0f}   "
          f"10 % de chaque heure {annee(0.10, 4.0, 0.1):.0f} kWh/an")
@@ -207,10 +207,10 @@ Sortie réelle :
    terrain inconnu : terrain 'montagne' inconnu (campagne_plate, campagne_boisee, ville, ocean, zone_urbaine_industrielle_fore
    vent négatif : Convection extérieure : aire > 0, vent >= 0, inclinaison dans [0 ; 180].
    donnée manquante (999) : vitesse du vent hors de [0 ; 99] m/s (999 = donnee manquante en EPW)
-   sec 6449   une heure sur dix 6597   10 % de chaque heure 7778 kWh/an
+   sec 6449   une heure sur dix 6597   10 % de chaque heure 6604 kWh/an
 
-Pour la même durée de pluie, « 10 % de chaque heure » compte neuf fois plus de pertes supplémentaires que « une heure sur
-dix ». Donnez **0 ou 1** pour chaque heure, jamais une fraction. Le défaut est signalé à la bibliothèque.
+À durée de pluie égale, les deux écritures donnent le même supplément de pertes, à 5 % près. Une heure en partie
+pluvieuse est coupée en deux : une part sèche, une part mouillée, chacune avec son échange.
 
 Pièges
 ------

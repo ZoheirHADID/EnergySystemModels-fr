@@ -154,7 +154,7 @@ Lecture : contrairement à la vanne à boule et à la vanne papillon, la loi
 d'ouverture ``legacy`` est ici **monotone** : la perte croît jusqu'à la
 fermeture. Mais la vanne fermée reste **passante** (ζ = 360, 296 kPa) et la
 loi ``exp(3 (1 − ouverture))`` n'a pas de source citée ; le mode ``crane``
-ignore l'ouverture. Pour une vanne de régulation, préférez un modèle à Kv
+ignore l'ouverture, avec un avertissement. Pour une vanne de régulation, préférez un modèle à Kv
 (:doc:`valve_3_voies`, :doc:`dimensionnement_vannes`).
 
 Cas limites refusés

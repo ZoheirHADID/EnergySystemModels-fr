@@ -1,19 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Groupe froid à fluides secondaires">
-  <title>Groupe froid à fluides secondaires</title>
-  <desc>Groupe de production de froid : évaporateur (bas) et condenseur (haut) chacun traversé par son fluide secondaire, compresseur au centre.</desc>
-  <metadata>{"standard": "ISO 14617 (variante)", "name": "Groupe froid à fluides secondaires", "ports": [{"id": "froid-e", "x": 8, "y": 70, "dir": "w", "role": "inlet"}, {"id": "chaud-e", "x": 8, "y": 30, "dir": "w", "role": "inlet"}, {"id": "froid-s", "x": 92, "y": 70, "dir": "e", "role": "outlet"}, {"id": "chaud-s", "x": 92, "y": 30, "dir": "e", "role": "outlet"}]}</metadata>
-  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="20" y="20" width="60" height="20" rx="2"/>
-    <rect x="20" y="60" width="60" height="20" rx="2"/>
-    <circle cx="50" cy="50" r="7"/>
-    <line x1="50" y1="40" x2="50" y2="43"/>
-    <line x1="50" y1="57" x2="50" y2="60"/>
-    <line x1="8" y1="30" x2="20" y2="30"/>
-    <line x1="80" y1="30" x2="92" y2="30"/>
-    <line x1="8" y1="70" x2="20" y2="70"/>
-    <line x1="80" y1="70" x2="92" y2="70"/>
-    <polyline points="28,74 33,66 38,74 43,66"/>
-    <polyline points="57,26 62,34 67,26 72,34"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Groupe de production d’eau glacée">
+  <title>Groupe de production d’eau glacée</title>
+  <metadata>{&quot;standard&quot;: &quot;EN 1861, Pratique courante&quot;, &quot;name&quot;: &quot;Groupe de production d’eau glacée&quot;, &quot;pid_id&quot;: &quot;groupe-froid&quot;, &quot;categorie&quot;: &quot;cvc&quot;, &quot;dexpi&quot;: &quot;Chiller&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 0, &quot;y&quot;: 22, &quot;dir&quot;: &quot;w&quot;}, {&quot;id&quot;: &quot;port-1&quot;, &quot;x&quot;: 0, &quot;y&quot;: 42, &quot;dir&quot;: &quot;w&quot;}, {&quot;id&quot;: &quot;port-2&quot;, &quot;x&quot;: 64, &quot;y&quot;: 22, &quot;dir&quot;: &quot;e&quot;}, {&quot;id&quot;: &quot;port-3&quot;, &quot;x&quot;: 64, &quot;y&quot;: 42, &quot;dir&quot;: &quot;e&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><rect x="8" y="12" width="48" height="40" rx="3" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><circle cx="32" cy="32" r="10" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M25 26L41 29M25 38L41 35" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M0 22H8M0 42H8M56 22H64M56 42H64" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></g>
 </svg>

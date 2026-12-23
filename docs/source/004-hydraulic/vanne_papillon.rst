@@ -110,8 +110,10 @@ Variante exécutée : ouverture partielle
 .. code-block:: python
 
     # variante : ouverture partielle, legacy et Crane (à la suite)
+    import warnings
+    warnings.simplefilter("ignore")                # avertissement du mode crane, repris plus bas
     print("ouverture   zeta legacy   dP legacy (Pa)   zeta crane centric")
-    for pct in [100, 75, 50, 25, 10, 0]:
+    for pct in [100, 75, 50, 25, 10]:
         l, c = papillon(pct, "legacy"), papillon(pct, "crane", "centric")
         print(f"  {pct:3d} %     {l.zeta:9.3f}   {l.delta_P:12.0f}     {c.zeta:7.3f}")
 
@@ -125,17 +127,14 @@ Sortie réelle :
       50 %         1.058            543       0.720
       25 %         6.574           3373       0.720
       10 %        77.669          39851       0.720
-       0 %        37.500          19241       0.720
 
 .. warning::
 
-   **Même défaut que la vanne à boule** (:doc:`vanne_boule`) : en mode
-   ``legacy``, la vanne fermée (ζ = 37,5) perd deux fois moins qu'à 10 %
-   d'ouverture (ζ = 77,7) et laisse passer tout le débit ; la loi
-   d'ouverture en ``1/cos³`` du code n'a pas de source citée. En mode
-   ``crane``, l'ouverture est ignorée. Modélisez la vanne ouverte avec Crane,
-   et une vanne de réglage avec un modèle prévu pour (:doc:`TA_valve`,
-   :doc:`valve_3_voies`). Défaut consigné dans ``BUGS_LIB.md``.
+   **L'ouverture partielle n'est pas fiable**, comme pour la vanne à boule
+   (:doc:`vanne_boule`). En mode ``legacy``, la loi d'ouverture en ``1/cos³`` du
+   code n'a pas de source citée. En mode ``crane``, l'ouverture est ignorée, avec
+   un avertissement. Modélisez la vanne ouverte avec Crane, et une vanne de réglage
+   avec un modèle prévu pour (:doc:`TA_valve`, :doc:`valve_3_voies`).
 
 Cas limites refusés
 -------------------
@@ -143,12 +142,20 @@ Cas limites refusés
 .. code-block:: python
 
     # à la suite : saisies refusées
-    for nom, kw in [("source inconnue", dict(source_coeff="idelchik")),
-                    ("disque inconnu", dict(source_coeff="crane", disque="centrique"))]:
+    for nom, pct, kw in [("source inconnue", 100, dict(source_coeff="idelchik")),
+                         ("disque inconnu", 100, dict(source_coeff="crane", disque="centrique")),
+                         ("vanne fermée", 0, dict()),
+                         ("fermée, crane", 0, dict(source_coeff="crane", disque="centric"))]:
         try:
-            papillon(100, **kw)
+            papillon(pct, **kw)
         except ValueError as erreur:
             print(f"{nom:16s} refusé : {str(erreur)[:80]}")
+
+    # mode crane à demi ouvert : calculé, mais signalé
+    with warnings.catch_warnings(record=True) as messages:
+        warnings.simplefilter("always")
+        papillon(50, "crane", "centric")
+    print("averti :", messages[-1].message)
 
 Sortie réelle :
 
@@ -156,13 +163,17 @@ Sortie réelle :
 
    source inconnue  refusé : source 'idelchik' inconnue ; attendu 'legacy' ou 'crane'
    disque inconnu   refusé : unknown butterfly disc type 'centrique'; expected 'centric', 'double_offset' or
+   vanne fermée     refusé : ButterflyValve fermée : aucun débit possible, reçu 8.31915 kg/s
+   fermée, crane    refusé : ButterflyValve fermée : aucun débit possible, reçu 8.31915 kg/s
+   averti : ButterflyValve source='crane' : ouverture = 0.5 ignoree, Crane TP-410 ne publie K que grande ouverte
 
 Pièges
 ------
 
 * **set_opening recalcule immédiatement** : à appeler après
   ``Fluid_connect`` (sinon ``TypeError``, comme pour la vanne à boule).
-* **Une vanne fermée n'arrête pas le débit** dans ce modèle.
+* **Une vanne fermée est refusée si un débit la traverse**, dans les deux modes.
+  Retirez la branche du circuit.
 * **RectangularButterflyValve** utilise, pour la part quadratique de ζ, une
   corrélation analytique que son docstring présente comme « cohérente avec la
   tendance » de la courbe d'Idel'chik, pas comme une valeur publiée :

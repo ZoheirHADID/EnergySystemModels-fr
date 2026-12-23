@@ -278,21 +278,21 @@ Sortie réelle :
 
 .. code-block:: text
 
-   DN15: dP grande ouverte 5.760 bar, a = 0.97, verdict « surdimensionnee », DN conseillé DN40
+   DN15: dP grande ouverte 5.760 bar, a = 0.97, verdict « sous-dimensionnee », DN conseillé DN40
          message : Autorite a=0.97 > 0.70 : vanne trop petite (DN/Kvs trop fa
-   DN25: dP grande ouverte 0.810 bar, a = 0.80, verdict « surdimensionnee », DN conseillé DN40
+   DN25: dP grande ouverte 0.810 bar, a = 0.80, verdict « sous-dimensionnee », DN conseillé DN40
          message : Autorite a=0.80 > 0.70 : vanne trop petite (DN/Kvs trop fa
-   DN50: dP grande ouverte 0.058 bar, a = 0.22, verdict « sous-dimensionnee », DN conseillé DN40
+   DN50: dP grande ouverte 0.058 bar, a = 0.22, verdict « surdimensionnee », DN conseillé DN40
          message : Autorite a=0.22 < 0.30 : vanne trop grande (DN/Kvs trop el
 
-.. warning::
+**Lecture.** Le verdict qualifie la **vanne** :
 
-   **Le champ ``verdict`` est inversé par rapport au message.** Une autorité
-   trop forte (vanne qui étrangle, DN15 et DN25) est étiquetée
-   « surdimensionnee » alors que le message, juste, dit « vanne trop
-   petite » ; et inversement pour le DN50. **Fiez-vous au message, à
-   l'autorité et au DN conseillé** (DN40 ici : le DN dont le Kvs est le plus
-   proche du Kvs visé), pas au mot du verdict. Défaut consigné dans ``BUGS_LIB.md``.
+* autorité au-dessus de 0,70 (DN15, DN25) : la vanne étrangle, elle est
+  sous-dimensionnée ; prenez un DN plus grand ;
+* autorité au-dessous de 0,30 (DN50) : la vanne ne pèse pas assez dans le circuit,
+  elle est surdimensionnée ; prenez un DN plus petit.
+
+Le DN conseillé (DN40 ici) est celui dont le Kvs est le plus proche du Kvs visé.
 
 .. _vanne3v_debit_reel:
 
@@ -334,16 +334,16 @@ Sortie réelle :
 
 .. code-block:: text
 
-    DN     autorité  accepté   débit réel (%) à 25 / 50 / 75 % d'ouverture
-    DN32   0.64      non        31 /  58 /  82   linear
-    DN32   0.64      non         7 /  18 /  45   equal_percentage
-    DN40   0.39      oui        38 /  68 /  88   linear
-    DN40   0.39      oui         8 /  22 /  54   equal_percentage
-    DN50   0.22      non        48 /  77 /  92   linear
-    DN50   0.22      non        11 /  29 /  65   equal_percentage
-    DN65   0.09      non        64 /  88 /  97   linear
-    DN65   0.09      non        17 /  42 /  80   equal_percentage
-    DN conseillé : DN40 (Kvs visé 21.9)
+   DN     autorité  accepté   débit réel (%) à 25 / 50 / 75 % d'ouverture
+   DN32   0.64      non        31 /  58 /  82   linear
+   DN32   0.64      non         7 /  18 /  45   equal_percentage
+   DN40   0.39      oui        38 /  68 /  88   linear
+   DN40   0.39      oui         8 /  22 /  54   equal_percentage
+   DN50   0.22      non        48 /  77 /  92   linear
+   DN50   0.22      non        11 /  29 /  65   equal_percentage
+   DN65   0.09      non        64 /  88 /  97   linear
+   DN65   0.09      non        17 /  42 /  80   equal_percentage
+   DN conseillé : DN40 (Kvs visé 21.9)
 
 * **Une vanne trop grande ne règle presque plus.** En DN65 linéaire, un quart d'ouverture donne déjà 64 % du débit.
 * **L'égal pourcentage compense** une partie de cet effet : 17 % au même point.
@@ -371,10 +371,10 @@ Sortie réelle :
 
 .. code-block:: text
 
-    a = 0.10  modèle  63.2  84.7  93.8  98.1   figure  62.8  82.5  92.9  98.5   écart max +2.2 points
-    a = 0.25  modèle  45.9  71.0  86.3  95.5   figure  42.3  64.3  80.6  92.5   écart max +6.7 points
-    a = 0.50  modèle  34.3  58.0  77.1  91.6   figure  32.2  53.9  72.7  88.5   écart max +4.4 points
-    a = 1.00  modèle  25.0  45.0  65.0  85.0   figure  24.9  44.9  64.9  84.9   écart max +0.1 points
+   a = 0.10  modèle  63.2  84.7  93.8  98.1   figure  62.8  82.5  92.9  98.5   écart max +2.2 points
+   a = 0.25  modèle  45.9  71.0  86.3  95.5   figure  42.3  64.3  80.6  92.5   écart max +6.7 points
+   a = 0.50  modèle  34.3  58.0  77.1  91.6   figure  32.2  53.9  72.7  88.5   écart max +4.4 points
+   a = 1.00  modèle  25.0  45.0  65.0  85.0   figure  24.9  44.9  64.9  84.9   écart max +0.1 points
 
 .. admonition:: Validation partielle : débit réel d'une vanne linéaire
    :class: validation
@@ -486,8 +486,7 @@ tombe entre les deux. Le même cas est livré comme scène de l'IHM :
 :doc:`../interface/scenes/vanne_3_voies_kv_ashrae_hvac_2024_ch_46`.
 
 **Conclusion.** Le dimensionnement par le Kv de ``Valve3Way.check_sizing`` est
-validé contre l'éq. (2) d'ASHRAE (−0,04 %). Le mot du ``verdict`` reste inversé
-(voir l'avertissement plus haut) : ce cas ne le corrige pas.
+validé contre l'éq. (2) d'ASHRAE (−0,04 %).
 
 Signaux publiés par la vanne 3 voies
 ------------------------------------
@@ -551,7 +550,6 @@ Sortie réelle :
 * **check_sizing calcule au débit F_max** si ``design_flow_kg_s`` n'est pas
   saisi : 10 kg/s par défaut, cinq fois le débit réel de l'exemple, d'où une
   autorité fausse (0,88 au lieu de 0,22).
-* **Le verdict de check_sizing est inversé** (avertissement ci-dessus).
 
 .. note::
    Le mélange (débit et enthalpie) est calculé dans le modèle ; l'ouverture

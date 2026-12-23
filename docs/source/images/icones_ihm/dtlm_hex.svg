@@ -1,22 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Échangeur DTLM">
-  <title>Échangeur DTLM</title>
-  <desc>Échangeur à tubes (ISO 14617-11, 2511) repéré « DTLM » : dimensionnement par la différence de température logarithmique moyenne.</desc>
-  <metadata>{"standard": "ISO 14617-11", "ref": "2511 (variante)", "name": "Échangeur DTLM", "ports": [{"id": "port-nw", "x": 30, "y": 8, "dir": "n", "role": "process"}, {"id": "port-ne", "x": 70, "y": 8, "dir": "n", "role": "process"}, {"id": "port-sw", "x": 30, "y": 92, "dir": "s", "role": "process"}, {"id": "port-se", "x": 70, "y": 92, "dir": "s", "role": "process"}]}</metadata>
-  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="10" y="30" width="80" height="40"/>
-    <line x1="18" y1="30" x2="18" y2="70"/>
-    <line x1="82" y1="30" x2="82" y2="70"/>
-    <line x1="30" y1="30" x2="30" y2="8"/>
-    <line x1="70" y1="30" x2="70" y2="8"/>
-    <line x1="30" y1="70" x2="30" y2="92"/>
-    <line x1="70" y1="70" x2="70" y2="92"/>
-    <text x="50" y="56" font-family="Segoe UI, Arial, sans-serif" font-weight="bold" font-size="17" fill="#000000" stroke="none" text-anchor="middle">DTLM</text>
-  </g>
-  <g class="ports">
-    <circle class="port" cx="30" cy="8" r="2.0" fill="#000000" stroke="none" data-port="port-nw" data-dir="n" data-role="process"/>
-    <circle class="port" cx="70" cy="8" r="2.0" fill="#000000" stroke="none" data-port="port-ne" data-dir="n" data-role="process"/>
-    <circle class="port" cx="30" cy="92" r="2.0" fill="#000000" stroke="none" data-port="port-sw" data-dir="s" data-role="process"/>
-    <circle class="port" cx="70" cy="92" r="2.0" fill="#000000" stroke="none" data-port="port-se" data-dir="s" data-role="process"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Échangeur de chaleur (générique)">
+  <title>Échangeur de chaleur (générique)</title>
+  <metadata>{&quot;standard&quot;: &quot;ISO 10628-2, ISO 14617&quot;, &quot;name&quot;: &quot;Échangeur de chaleur (générique)&quot;, &quot;pid_id&quot;: &quot;echangeur&quot;, &quot;categorie&quot;: &quot;ech&quot;, &quot;dexpi&quot;: &quot;HeatExchanger&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 0, &quot;y&quot;: 32, &quot;dir&quot;: &quot;w&quot;}, {&quot;id&quot;: &quot;port-1&quot;, &quot;x&quot;: 64, &quot;y&quot;: 32, &quot;dir&quot;: &quot;e&quot;}, {&quot;id&quot;: &quot;port-2&quot;, &quot;x&quot;: 32, &quot;y&quot;: 0, &quot;dir&quot;: &quot;n&quot;}, {&quot;id&quot;: &quot;port-3&quot;, &quot;x&quot;: 32, &quot;y&quot;: 64, &quot;dir&quot;: &quot;s&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><circle cx="32" cy="32" r="20" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M0 32H16L24 20L32 44L40 20L48 32H64" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M32 0V12M32 52V64" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></g>
 </svg>

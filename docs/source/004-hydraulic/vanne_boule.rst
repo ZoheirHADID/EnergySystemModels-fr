@@ -131,8 +131,10 @@ Variante exécutée : ouverture partielle
 .. code-block:: python
 
     # variante : ouverture partielle (à la suite)
+    import warnings
+    warnings.simplefilter("ignore")                # avertissement du mode crane, repris plus bas
     print("ouverture   zeta legacy   dP legacy (Pa)   zeta crane")
-    for pct in [100, 75, 50, 25, 10, 0]:
+    for pct in [100, 75, 50, 25, 10]:
         l, c = boule(pct, "legacy"), boule(pct, "crane")
         print(f"  {pct:3d} %     {l.zeta:9.3f}   {l.delta_P:12.0f}     {c.zeta:7.3f}")
 
@@ -146,41 +148,47 @@ Sortie réelle :
       50 %         1.715           1410       0.057
       25 %         7.754           6372       0.057
       10 %        51.304          42165       0.057
-       0 %        37.501          30821       0.057
 
 .. warning::
 
    **L'ouverture partielle n'est pas fiable.**
 
-   * En mode ``legacy``, ζ croît jusqu'à 10 % d'ouverture puis **redescend**
-     à vanne fermée (37,5 contre 51,3) : une vanne fermée laisse passer tout
-     le débit avec une perte finie, moindre qu'entrouverte. Le facteur
-     d'ouverture (``ouverture^2,2`` du code, et ``× 100`` à la fermeture) n'a
-     pas de source citée.
-   * En mode ``crane``, l'ouverture est **ignorée** : ζ reste celui de la
-     pleine ouverture, faute de données Crane pour les ouvertures partielles.
+   * En mode ``legacy``, le facteur d'ouverture (``ouverture^2,2`` du code) n'a pas
+     de source citée.
+   * En mode ``crane``, l'ouverture est **ignorée**, avec un avertissement : ζ reste
+     celui de la pleine ouverture, faute de données Crane pour les ouvertures
+     partielles.
 
    Un robinet sphérique est un organe d'isolement, pas de réglage : modélisez-le
    ouvert (``crane``) ou retirez la branche quand il est fermé. Pour du réglage,
-   voir :doc:`TA_valve` ou :doc:`valve_3_voies`. Défauts consignés dans
-   ``BUGS_LIB.md``.
+   voir :doc:`TA_valve` ou :doc:`valve_3_voies`.
 
-Cas limite refusé
------------------
+Cas limites refusés
+-------------------
 
 .. code-block:: python
 
-    # à la suite : source de coefficients inconnue
-    try:
-        boule(100, "idelchik")
-    except ValueError as erreur:
-        print("Refusé :", erreur)
+    # à la suite : source de coefficients inconnue, puis vanne fermée sur un débit
+    for pct, src in [(100, "idelchik"), (0, "legacy"), (0, "crane")]:
+        try:
+            boule(pct, src)
+        except ValueError as erreur:
+            print("Refusé :", erreur)
+
+    # mode crane à demi ouvert : calculé, mais signalé
+    with warnings.catch_warnings(record=True) as messages:
+        warnings.simplefilter("always")
+        boule(50, "crane")
+    print("Averti :", messages[-1].message)
 
 Sortie réelle :
 
 .. code-block:: text
 
    Refusé : source 'idelchik' inconnue ; attendu 'legacy' ou 'crane'
+   Refusé : BallValve fermée : aucun débit possible, reçu 2.77305 kg/s
+   Refusé : BallValve fermée : aucun débit possible, reçu 2.77305 kg/s
+   Averti : BallValve source='crane' : ouverture = 0.5 ignoree, Crane TP-410 ne publie K que grande ouverte
 
 Pièges
 ------
@@ -203,8 +211,8 @@ Sortie réelle :
 * **set_opening recalcule immédiatement** : appelez-le après
   ``Fluid_connect``, sinon une ``TypeError`` de CoolProp signale des ports
   vides.
-* **Une vanne fermée n'arrête pas le débit** dans ce modèle (avertissement
-  ci-dessus).
+* **Une vanne fermée est refusée si un débit la traverse**, dans les deux modes.
+  Retirez la branche du circuit.
 * **D_in_pouces et d_hyd ne sont pas reliés** : déclarez la même taille dans
   les deux unités.
 

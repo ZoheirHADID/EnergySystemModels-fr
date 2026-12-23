@@ -60,6 +60,8 @@ Hydraulique et aéraulique
 
    from ThermodynamicCycles.Hydraulic import StraightPipe, TA_Valve
    from ThermodynamicCycles.Hydraulic import SteamTrap      # purgeur en ligne
+   from ThermodynamicCycles.Hydraulic import SafetyReliefValve, SafetyReliefValveDesign          # soupape de sûreté
+   from ThermodynamicCycles.Hydraulic import PressureReducingValve, PressureReducingValveDesign  # détendeur autonome
    from ThermodynamicCycles.Aeraulic import StraightPipe as AirDuct
    from ThermodynamicCycles.Aeraulic.FanPower import FanPower
 
@@ -202,7 +204,7 @@ Sortie réelle :
 
 .. code-block:: text
 
-   151 sources, 5 non détenues : ashrae_dfdb_2016, imi_ta_fiches, iso_9906, miller_ifs, nf_en_1506
+   233 sources, 5 non détenues : ashrae_dfdb_2016, imi_ta_fiches, iso_9906, miller_ifs, nf_en_1506
    {'source': 'ashrae_fundamentals_2021', 'title': 'ASHRAE Handbook-Fundamentals', 'edition': '2021 SI', 'chapter': '21', 'section': '3.1 Friction Losses', 'table': '', 'page': '609', 'note': '', 'available': True}
    ASHRAE Duct Fitting Database (2016), p.1 | détenu : False
 
@@ -211,7 +213,7 @@ Sortie réelle :
    :align: center
    :width: 640px
 
-   Les 151 sources du registre (``list_sources``, ``get_source``) par décennie de publication. Cinq
+   Les 233 sources du registre (``list_sources``, ``get_source``) par décennie de publication. Cinq
    n'ont pas d'année (``year = 0`` : formation interne, fiches IMI TA, IPMVP, ISO 9906, NF EN 1506) et
    ne sont pas tracées. Les cinq non détenues sont en orange.
 
@@ -220,9 +222,9 @@ Sortie réelle :
 
    Le registre ne calcule rien : ce qui se vérifie, c'est que chaque ouvrage
    cité existe là où il est déclaré. ``test/Core/test_registre_chemins_sources.py``
-   (14 tests, relancés le 12/12/2026, tous verts) contrôle que les chemins
+   (14 tests, relancés le 23/12/2026, tous verts) contrôle que les chemins
    résolvent depuis la racine ``ESM_BIBLIO_ROOT`` ; au tracé de la figure,
-   les 135 chemins renseignés sur 151 sources sont trouvés sur le disque.
+   211 des 211 chemins renseignés (233 sources) sont trouvés sur le disque.
 
 Pièges :
 
@@ -259,7 +261,7 @@ Pièges :
 
      moran_2003 | M. J. Moran, H. N. Shapiro, B. R. Munson, D. P. DeWitt | 2003 | True
      dataclasses | FrozenInstanceError | cannot assign to field 'year'
-     ThermodynamicCycles.References.registry | UnknownSourceError | "source inconnue : 'aucune_source'. Sources connues : abrams ...
+     ThermodynamicCycles.References.registry | UnknownSourceError | "source inconnue : 'aucune_source'. Sources connues : abbes_ ...
 
 Paramètres à personnaliser : deux conventions d'appel
 -----------------------------------------------------

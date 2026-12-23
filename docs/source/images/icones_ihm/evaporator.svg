@@ -1,21 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Évaporateur">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 52" width="68" height="52" role="img" aria-label="Évaporateur">
   <title>Évaporateur</title>
-  <desc>Évaporateur : calandre contenant un faisceau chauffant, liquide en ébullition (bulles), vapeur sortant en haut.</desc>
-  <metadata>{"standard": "pictogramme ESM", "ref": "", "name": "Évaporateur", "ports": [{"id": "port-w", "x": 8, "y": 70, "dir": "w", "role": "inlet"}, {"id": "port-n", "x": 50, "y": 8, "dir": "n", "role": "outlet"}]}</metadata>
-  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="14" y="38" width="72" height="40" rx="18"/>
-    <line x1="50" y1="38" x2="50" y2="8"/>
-    <line x1="8" y1="70" x2="14" y2="70"/>
-    <path d="M 24 60 H 66 A 5 5 0 0 1 66 70 H 24"/>
-    <line x1="22" y1="52" x2="78" y2="52" stroke-dasharray="4,3"/>
-    <circle cx="34" cy="46" r="2.5"/>
-    <circle cx="50" cy="44" r="2.5"/>
-    <circle cx="64" cy="47" r="2.5"/>
-    <polygon points="50,12 46,18.4 54,18.4" fill="#000000"/>
-  </g>
-  <g class="ports">
-    <circle class="port" cx="8" cy="70" r="2.0" fill="#000000" stroke="none" data-port="port-w" data-dir="w" data-role="inlet"/>
-    <circle class="port" cx="50" cy="8" r="2.0" fill="#000000" stroke="none" data-port="port-n" data-dir="n" data-role="outlet"/>
-  </g>
+  <metadata>{&quot;standard&quot;: &quot;ISO 10628-2, EN 1861&quot;, &quot;name&quot;: &quot;Évaporateur&quot;, &quot;pid_id&quot;: &quot;evaporateur&quot;, &quot;categorie&quot;: &quot;ech&quot;, &quot;dexpi&quot;: &quot;HeatExchanger&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 0, &quot;y&quot;: 24, &quot;dir&quot;: &quot;w&quot;}, {&quot;id&quot;: &quot;port-1&quot;, &quot;x&quot;: 64, &quot;y&quot;: 24, &quot;dir&quot;: &quot;e&quot;}, {&quot;id&quot;: &quot;port-2&quot;, &quot;x&quot;: 32, &quot;y&quot;: 0, &quot;dir&quot;: &quot;n&quot;}, {&quot;id&quot;: &quot;port-3&quot;, &quot;x&quot;: 32, &quot;y&quot;: 48, &quot;dir&quot;: &quot;s&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><rect x="6" y="10" width="52" height="28" rx="14" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M0 24H14L20 18L26 30L32 18L38 30L44 18L50 24H64" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M12 32q4-3 8 0t8 0t8 0t8 0t8 0" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M32 0V10M32 38V48" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></g>
 </svg>

@@ -1532,7 +1532,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Page.** `013-simulation-temporelle/chambre_froide`.
 - **Constat.** Pas de 30 s, bande de 1 K : 10,0 démarrages/h pour 12,33 exacts. Énergie et temps de marche justes. `RefrigerationBangBang` accepte aussi des seuils inversés.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-chambre-froide-pas-2026-12-10.md`.
-- **Statut.** ouvert, priorité basse. Le guide conseille un pas de 5 s.
+- **Statut.** ✅ CORRIGÉ (VB27, `1181eeb2`, 202612231030). Pages rejouées à l'it. 291.
 
 ## 2026-12-10 — `TimeSeriesTable` : heure d'hiver perdue, prix et débits additionnés
 
@@ -1541,7 +1541,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Constat 2.** Dates texte à décalages mêlés : erreur brute de pandas.
 - **Constat 3.** Somme par défaut pour `prix_EUR_MWh`, `debit_m3h`, `conso_kW`, `temp_drain_C`.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-timeseries-2026-12-10.md`.
-- **Statut.** ouvert. Après correction : reprendre `resample`, le tableau des réglages et la section « Pièges et contrôle ».
+- **Statut.** ✅ CORRIGÉ (VB28, `1181eeb2`, 202612231030). Pages rejouées à l'it. 291.
 
 ## 2026-12-10 — PyqtSimulator : « 7,5 » devient 0 sans message
 
@@ -1587,35 +1587,35 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Page.** `004-hydraulic/vannes_regulation_reseau`.
 - **Constat.** Pertes `[20, 5, 0]` ou `[0, -5, -20]` acceptées sans message ; les valeurs négatives donnent le même débit que les positives (23,6 m³/h sur le réseau de la page).
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-courbe-de-perte-2026-12-10.md`. Mineur.
-- **Statut.** ouvert. Après correction : retirer le piège et ajouter le refus aux cas limites.
+- **Statut.** ✅ CORRIGÉ (VB34, `1181eeb2`, 202612231030). Pages rejouées à l'it. 291.
 
 ## 2026-12-10 — `PlateGeometry` : cotes de l'ondulation non contrôlées
 
 - **Page.** `002-thermodynamic_cycles/echangeur_plaques`.
 - **Constat.** Amplitude négative acceptée : `UA` de −43,8 kW/K, eau froide sortie à 83,5 °C pour une eau chaude à 80 °C. Longueur d'onde nulle : `ZeroDivisionError`. Épaisseur négative acceptée. Cotes en millimètres : 1,1 kW au lieu de 219,5, sans message.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-plaques-2026-12-10.md`.
-- **Statut.** ouvert. Après correction : rejouer « Cas limites refusés » et le piège sur les mètres.
+- **Statut.** ✅ CORRIGÉ (VB35, `1181eeb2`, 202612231030). Pages rejouées à l'it. 291.
 
 ## 2026-12-10 — `ReseauTransitoire.avancer` : `fraction_tau` non contrôlé
 
 - **Page.** `001-heat_transfer/reseau_transitoire`.
 - **Constat.** `fraction_tau` négatif : l'état est rendu inchangé, sans message. À 3 : 2,6·10¹¹ °C, sans message. À 0 : `OverflowError`.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-reseau-transitoire-2026-12-10.md`.
-- **Statut.** ouvert. Après correction : rejouer « Cas limites refusés ».
+- **Statut.** ✅ CORRIGÉ (VB36, `1181eeb2`, 202612231030). Pages rejouées à l'it. 291.
 
 ## 2026-12-10 — `CondensationCalandreDesign` : encrassement ignoré, formules de tube en calandre
 
 - **Page.** `002-thermodynamic_cycles/condenseur_calandre`.
 - **Constat.** 1) `geo.fouling_resistance` sans effet : `U` = 966 W/m².K avec 0 comme avec 1,8·10⁻⁴ m².K/W. 2) Shah 2009 et Cavallini 2006 valent pour une condensation dans un tube ; la classe les applique autour d'un faisceau. 3) `puissance` ne dépend pas de la surface d'échange.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-condenseur-calandre-2026-12-10.md`.
-- **Statut.** ouvert. Après correction : rejouer la page, retirer l'avertissement si une formule de faisceau est ajoutée.
+- **Statut.** ✅ CORRIGÉ (VB37, `1181eeb2`, 202612231030). Pages rejouées à l'it. 291.
 
 ## 2026-12-10 — `ConvectionDOE2` : une fraction de pluie pèse beaucoup trop
 
 - **Page.** `001-heat_transfer/convection_vent`.
 - **Constat.** Mur isolé, 4 m/s : 6 449 kWh/an sec, 6 597 avec une heure de pluie sur dix, 7 778 avec `pluie = 0.1` à chaque heure, pour la même durée. La température équivalente est pondérée par les conductances (1 000 W/m².K mouillé), pas par la durée.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-pluie-convection-2026-12-10.md`.
-- **Statut.** ouvert. Sans effet avec `depuis_epw`, qui donne 0 ou 1. Après correction : rejouer « Cas limites refusés ».
+- **Statut.** ✅ CORRIGÉ (VB38, `1181eeb2`, 202612231030). Pages rejouées à l'it. 291.
 
 ## 2026-12-10 — Absorption à l'ammoniac : vapeur du générateur saturée au lieu de surchauffée
 
@@ -1640,7 +1640,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Page.** `013-simulation-temporelle/retards_mesure`.
 - **Constat.** `FirstOrderLag(tau_s < 0)` et `PlugFlowDelay(volume_m3 < 0)` suppriment le retard sans avertir. Un débit négatif est traité comme nul. Un seul `nan` contamine toutes les sorties suivantes de `FirstOrderLag`.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-retards-2026-12-10.md`.
-- **Statut.** ouvert, faible priorité. Après correction : rejouer « Cas limites ».
+- **Statut.** ✅ CORRIGÉ (VB41, `1181eeb2`, 202612231030). Pages rejouées à l'it. 291.
 
 ## 2026-12-10 — Paquet PyPI : l'interface ne démarre pas (PRIORITAIRE)
 
@@ -1664,7 +1664,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Page.** `004-hydraulic/equilibrage_reseau`.
 - **Constat.** Les tours de la vanne principale sont arrondis au plus proche. Si l'arrondi la ferme, le circuit défavorisé passe sous sa perte minimale : message « pression insuffisante » et méthode `proportional` sur un réseau équilibré à 0,7 %.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-vanne-principale-2026-12-10.md`.
-- **Statut.** ouvert, faible priorité. Après correction : rejouer la variante et le piège « Pression insuffisante ».
+- **Statut.** ✅ CORRIGÉ (VB46, `1181eeb2`, 202612231030). Pages rejouées à l'it. 291.
 
 ## 2026-12-10 — Interface : trois exemples livrés en échec, valeurs absurdes « convergées »
 
@@ -1697,7 +1697,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Pages.** `004-hydraulic/reduction_section`, `004-hydraulic/elargissement_section`.
 - **Constat.** Avec la corrélation par défaut, `Re_large` / `Re_small` reste à `None`. `apply_handbook_corrections = True` sans facteur ne change donc pas ζ, quel que soit le Reynolds. Les six autres modèles qui ont l'option appliquent bien × 1,1 au-delà de 40 000.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-corrections-rugosite-2026-12-10.md`.
-- **Statut.** ouvert ; piège exécuté dans les deux pages. Après correction : retirer ce piège et la mention « à donner » des deux fiches.
+- **Statut.** ✅ CORRIGÉ (VB54, `1181eeb2`, 202612231030). Pages rejouées à l'it. 291.
 
 ## 2026-12-10 — `HEX.PlateHeatExchanger` : facteur de frottement contraire à l'article cité
 
@@ -1840,7 +1840,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Contrôlé juste.** Accise 2018 à 07/2026 (10 taux), taux de CTA 2021 à 2025, coefficient 2023 à 2025.
 - **Traitement dans le guide.** `contrat_gaz`, section 4.6.
 - **Demande.** `sprint/demande-loop-doc-fr-taxes-gaz-2026-12-10.md`.
-- **Statut.** ouvert.
+- **Statut.** ✅ CORRIGÉ (VB19 et VB73, `1181eeb2`, 202612231030). Pages rejouées à l'it. 291.
 
 ## `HeatTransfer.CompositeWall`, `lame_air='cavite'` — vitrages courants refusés, lame réfléchissante trop isolante (2026-12-10)
 
@@ -1878,7 +1878,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Contrôlé juste.** Table 7 p. 25 de Koechlin 2025 relue ; 30 jours de 2026 : erreur 17,09 EUR/MWh, naïve 23,26.
 - **Traitement dans le guide.** `010-achat-energie/prix_spot_prevision`.
 - **Demande.** `sprint/demande-loop-doc-fr-prix-spot-2026-12-10.md`.
-- **Statut.** partiellement corrigé (VB78, 2026-12-11, vérifié par exécution le 2026-12-12) : constat 2 corrigé (`load_factor = -1.0 : facteur positif ou nul requis`) ; constat 3 corrigé (série doublée sur place relue : 86,91 EUR/MWh ; backtest inversé : `SpotPriceError … fin avant le début ?`) ; constat 1 atténué par l'option `distribution='quantiles'` (défaut `'median'` inchangé), pas encore décrite dans la page.
+- **Statut.** ✅ CORRIGÉ (VB78, `1181eeb2`, 202612231030). Pages rejouées à l'it. 291.
 
 ## `Building.emetteur.RadiateurEauChaude` — retour plus chaud que le départ accepté (2026-12-10)
 
@@ -1894,7 +1894,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Contrôlé juste.** `noeud(CapaciteThermique(500.0).capacite_J_K)` rend l'indice 0 ; capacité négative refusée par les deux.
 - **Traitement dans le guide.** Piège nommé dans `001-heat_transfer/reseau_transitoire`.
 - **Demande.** `sprint/demande-loop-doc-fr-capacite-thermique-2026-12-10.md`.
-- **Statut.** ouvert.
+- **Statut.** ✅ CORRIGÉ (VB83, `1181eeb2`, 202612231030). Pages rejouées à l'it. 291.
 
 ## `Separation.KremserCascade.ResultatCascade` — `residu_bilan_matiere` annoncé, absent (2026-12-10)
 
@@ -1902,7 +1902,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Contrôlé juste.** Bilan global refait à la main : entrée 965,0000 = sortie V1 + LN 965,0000 lbmol/h.
 - **Traitement dans le guide.** Piège exécuté dans `002-thermodynamic_cycles/separation`.
 - **Demande.** `sprint/demande-loop-doc-fr-kremser-residu-bilan-2026-12-10.md`.
-- **Statut.** ouvert.
+- **Statut.** ✅ CORRIGÉ (VB84, `1181eeb2`, 202612231030). Pages rejouées à l'it. 291.
 
 ## `energysystemmodels.domain.BoundaryCondition` — relue et contrôlée, jamais appliquée (2026-12-10)
 
@@ -1910,7 +1910,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Risque.** Un modèle écrit à la main avec des conditions aux limites est calculé sans elles, sans avertissement.
 - **Traitement dans le guide.** Piège exécuté dans `noyau_calcul`.
 - **Demande.** `sprint/demande-loop-doc-fr-boundary-conditions-2026-12-10.md`.
-- **Statut.** ouvert.
+- **Statut.** ✅ CORRIGÉ (VB85, `1181eeb2`, 202612231030). Pages rejouées à l'it. 291.
 
 ## `Hydraulic.CurvedBend` (et tout `TwoPortPressureMixin._propagate_pressure`) — sortie écrêtée à 1 bar en silence (2026-12-11)
 

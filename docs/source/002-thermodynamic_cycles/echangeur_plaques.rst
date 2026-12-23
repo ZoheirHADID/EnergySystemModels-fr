@@ -83,7 +83,8 @@ Paramètres à personnaliser
    * - ``amplitude``
      - Amplitude de l'ondulation (m) : la **moitié** du jeu entre deux plaques.
    * - ``wavelength``
-     - Longueur d'onde de l'ondulation (m). Le VDI conseille un rapport longueur d'onde / amplitude de 4 à 8.
+     - Longueur d'onde de l'ondulation (m). Le VDI conseille un rapport longueur d'onde / amplitude de 4 à 8 ;
+       en dehors, un avertissement s'affiche.
    * - ``phi_deg``
      - Angle de l'ondulation par rapport à la **longueur** de la plaque. Grand angle : plus d'échange, plus de pertes. Si
        deux types de plaques alternent, prenez la moyenne des angles.
@@ -129,15 +130,22 @@ Cas limites refusés
 
 .. code-block:: python
 
-   for nom, options in (("angle de 95°", dict(angle=95)), ("aucune plaque", dict(nombre=0))):
+   import warnings
+
+   for nom, options in (("angle de 95°", dict(angle=95)), ("aucune plaque", dict(nombre=0)),
+                        ("amplitude négative", dict(amplitude=-0.00125))):
        try:
            ligne(nom, echangeur(plaques(**options)))
        except ValueError as exc:
            print(f"{nom} : {exc}")
 
-   # acceptés à tort
-   ligne("cotes en mm", echangeur(plaques(amplitude=1.25, onde=9)))
-   ligne("amplitude négative", echangeur(plaques(amplitude=-0.00125)))
+   # calculés : le premier est signalé par un avertissement, le second ne l'est pas
+   for nom, options in (("onde de 20 mm", dict(onde=0.020)), ("cotes en mm", dict(amplitude=1.25, onde=9))):
+       with warnings.catch_warnings(record=True) as messages:
+           warnings.simplefilter("always")
+           ligne(nom, echangeur(plaques(**options)))
+       for texte in sorted({str(m.message) for m in messages}):
+           print("   avertissement :", texte)
 
 Sortie réelle :
 
@@ -145,10 +153,16 @@ Sortie réelle :
 
    angle de 95° : φ hors de ]0 ; 90[ degrés
    aucune plaque : plaques : n_plates >= 1, largeur et longueur > 0
+   amplitude négative : plaques : amplitude et longueur d'onde > 0 (en m), recu -0.00125 et 0.009
+   onde de 20 mm         5.2 m²  UA 25.7 kW/K  211.9 kW  secondaire 66.9 °C  pertes 9.6 / 21.0 kPa
+      avertissement : plaques : longueur d'onde / amplitude = 16, hors de 4 a 8 (VDI Heat Atlas 2010, N6 § 3.4 p. 1519)
    cotes en mm           5.9 m²  UA  0.0 kW/K    1.1 kW  secondaire 50.1 °C  pertes 0.0 / 0.0 kPa
-   amplitude négative    5.9 m²  UA -43.8 kW/K  421.3 kW  secondaire 83.5 °C  pertes -11.0 / -23.8 kPa
 
-Les deux dernières lignes devraient être refusées. Le défaut est signalé à la bibliothèque.
+Les cotes nulles ou négatives sont refusées. Un avertissement signale un résultat hors du domaine du VDI : longueur d'onde /
+amplitude hors de 4 à 8, ou Reynolds hors de 60 à 30 000.
+
+**Amplitude et longueur d'onde saisies en millimètres : aucun message.** Leur rapport reste bon et le Reynolds ne dépend pas
+de l'amplitude. Le signe à repérer est un ``UA`` presque nul.
 
 Pièges
 ------
@@ -177,16 +191,16 @@ Pièges
 
   .. code-block:: text
 
-     30° : PlateVDI 0.44   HEX.PlateHeatExchanger 0.44
-     45° : PlateVDI 0.88   HEX.PlateHeatExchanger 0.88
-     60° : PlateVDI 1.98   HEX.PlateHeatExchanger 1.98
-     facteur de surface 1.00 : 30.3 kPa
-     facteur de surface 1.22 : 37.6 kPa
+   30° : PlateVDI 0.44   HEX.PlateHeatExchanger 0.44
+   45° : PlateVDI 0.88   HEX.PlateHeatExchanger 0.88
+   60° : PlateVDI 1.98   HEX.PlateHeatExchanger 1.98
+   facteur de surface 1.00 : 30.3 kPa
+   facteur de surface 1.22 : 37.6 kPa
 
   **Mettez la bibliothèque à jour** : avant la version 202612100011, ce module donnait six fois moins de frottement à 60°.
 
 * **Les pertes des collecteurs ne sont pas comptées.** Ajoutez-les, surtout pour des plaques souples.
-* **Les cotes sont en mètres.** Des millimètres donnent un échange presque nul, sans message.
+* **Les cotes sont en mètres.** Une amplitude et une onde en millimètres donnent un échange presque nul, sans message.
 * **Vérifiez la vitesse** : le VDI (p. 1520) juge économiques 0,2 à 0,8 m/s entre les plaques pour de l'eau.
 * **Pas de condensation ni d'évaporation** : ce modèle ne convient pas à un évaporateur de pompe à chaleur.
 

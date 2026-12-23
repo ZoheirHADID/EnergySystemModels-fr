@@ -168,7 +168,7 @@ Sortie :
 .. code-block:: text
 
    vannes seules          écart max 1.6 %   vannes de circuit  214 W   arbre de pompe  646 W
-   vanne principale       écart max 0.7 %   vannes de circuit  121 W   arbre de pompe  645 W
+   vanne principale       écart max 1.8 %   vannes de circuit  134 W   arbre de pompe  644 W
    vitesse variable       écart max 0.9 %   vannes de circuit  124 W   arbre de pompe  511 W
    vitesse conseillée : 45.3 Hz
    tours : {'Bureaux': 1.6, 'Atelier': 4.0, 'Vestiaires': 1.4}
@@ -304,11 +304,10 @@ Pièges
 
 * **Un seul fonctionnement est traité.** Réglez toutes vannes de régulation
   ouvertes, au débit nominal.
-* **« Pression insuffisante » avec une vanne principale** : la vanne principale est
-  arrondie au dixième de tour le plus proche. Si l'arrondi la ferme un peu, le
-  circuit défavorisé passe juste sous sa pression et reçoit ce message. Regardez
-  l'écart de débit : s'il est sous 1 %, le réglage est bon. Ici, 4,3 tours sur la
-  vanne principale laissent l'atelier à −0,7 % ; 4,4 tours le mettent à +0,9 %.
+* **La vanne principale est arrondie vers l'ouverture**, au dixième de tour suivant :
+  fermée d'une fraction de pas, elle manquerait de pression pour le circuit
+  défavorisé. Ici, 4,33 tours calculés donnent 4,4 tours conseillés, et l'atelier
+  reçoit 0,5 % de plus que son débit visé.
 * **« Vanne trop grande »** : le réglage demandé est sous le premier point de la
   table du fabricant. Prenez un diamètre plus petit.
 * **Sous un tour, un dixième de tour compte beaucoup.** Petitjean conseille de

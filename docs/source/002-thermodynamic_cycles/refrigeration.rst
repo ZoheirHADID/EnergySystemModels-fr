@@ -397,9 +397,9 @@ marche 195 s, arrêt 97 s, soit 12,3 cycles/h.
 Cas limites : pas de temps et seuils inversés
 ---------------------------------------------
 
-**Aucune saisie n'est refusée** par ces deux modèles : ni des seuils inversés,
-ni un pas de temps trop long, ni une puissance négative. Le code ci-dessous
-montre ce qu'on obtient.
+**Des seuils égaux ou inversés sont refusés.** En revanche, ni un pas de temps
+trop long ni une puissance négative ne le sont. Le code ci-dessous montre ce
+qu'on obtient.
 
 .. code-block:: python
 
@@ -430,8 +430,10 @@ montre ce qu'on obtient.
     for pas in [10.0, 60.0, 300.0]:
         tmin, tmax, n = derniere_heure(pas)
         print(f"pas {pas:5.0f} s : {tmin:7.2f} à {tmax:7.2f} °C, {n:3d} démarrages/h")
-    tmin, tmax, n = derniere_heure(10.0, T_opening_degC=-40.0, T_closing_degC=-39.0)
-    print(f"seuils inversés : {tmin:7.2f} à {tmax:7.2f} °C, {n:3d} démarrages/h")
+    try:
+        derniere_heure(10.0, T_opening_degC=-40.0, T_closing_degC=-39.0)
+    except ValueError as e:
+        print("refusé :", e)
 
 Sortie réelle :
 
@@ -440,7 +442,7 @@ Sortie réelle :
    pas    10 s :  -40.00 à  -38.97 °C,  12 démarrages/h
    pas    60 s :  -40.31 à  -38.46 °C,   6 démarrages/h
    pas   300 s :  -40.00 à  -36.92 °C,   4 démarrages/h
-   seuils inversés :  -39.02 à  -38.92 °C, 120 démarrages/h
+   refusé : RefrigerationBangBang : la temperature de demarrage T_opening (233.14999999999998 K) doit etre superieure a la temperature d'arret T_closing (234.14999999999998 K)
 
 .. _validation_cold_storage_cengel:
 
@@ -486,9 +488,9 @@ Sortie réelle :
 
 .. code-block:: text
 
-    m_Cp_kJ/K 194.616
-    dT_K -2.0553
-    U2_kJ 400.00
+   m_Cp_kJ/K 194.616
+   dT_K -2.0553
+   U2_kJ 400.00
 
 **Pourquoi exact.** À puissances constantes, dT/dt est constant : le schéma
 d'Euler explicite n'introduit alors aucune erreur, quel que soit le pas.
@@ -506,8 +508,8 @@ Pièges
   voit la température qu'une fois par minute : elle déborde de 0,3 K sous la
   consigne et 0,5 K au-dessus, et l'on compte 6 démarrages/h au lieu de 12. À
   300 s, on lit −36,9 °C pour une chambre réglée à −39 °C.
-* **Seuils inversés** (``T_opening < T_closing``) : pas de message, le relais
-  bascule à chaque pas (120 démarrages/h). Vérifiez l'ordre des deux seuils.
+* **Ordre des seuils** : ``T_opening`` (démarrage) doit être plus chaud que
+  ``T_closing`` (arrêt). Des seuils égaux ou inversés sont refusés.
 * **Températures en kelvins** sur les objets (``T``, ``T_opening``,
   ``T_closing``, ``T_measured``) ; seul le ``df`` affiche des °C.
 * **L'ordre des deux appels compte** : régulateur d'abord (il lit ``tank.T``),

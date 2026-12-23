@@ -1,28 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Échangeur à plaques" data-iso-part="11" data-iso-ref="2516">
-  <title>ISO 14617-11 — 2516 — Échangeur à plaques</title>
-  <desc>Échangeur thermique à plaques.</desc>
-  <metadata>{&quot;standard&quot;: &quot;ISO 14617-11&quot;, &quot;ref&quot;: &quot;2516&quot;, &quot;name&quot;: &quot;Échangeur à plaques&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-n&quot;, &quot;x&quot;: 50, &quot;y&quot;: 8, &quot;dir&quot;: &quot;n&quot;, &quot;role&quot;: &quot;process&quot;}, {&quot;id&quot;: &quot;port-s&quot;, &quot;x&quot;: 50, &quot;y&quot;: 92, &quot;dir&quot;: &quot;s&quot;, &quot;role&quot;: &quot;process&quot;}, {&quot;id&quot;: &quot;port-w&quot;, &quot;x&quot;: 8, &quot;y&quot;: 50, &quot;dir&quot;: &quot;w&quot;, &quot;role&quot;: &quot;inlet&quot;}, {&quot;id&quot;: &quot;port-e&quot;, &quot;x&quot;: 92, &quot;y&quot;: 50, &quot;dir&quot;: &quot;e&quot;, &quot;role&quot;: &quot;outlet&quot;}]}</metadata>
-  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <polygon points="26,30 74,30 74,70 26,70"/>
-    <line x1="34" y1="30" x2="34" y2="70"/>
-    <line x1="40" y1="30" x2="40" y2="70"/>
-    <line x1="46" y1="30" x2="46" y2="70"/>
-    <line x1="52" y1="30" x2="52" y2="70"/>
-    <line x1="58" y1="30" x2="58" y2="70"/>
-    <line x1="64" y1="30" x2="64" y2="70"/>
-    <line x1="70" y1="30" x2="70" y2="70"/>
-    <line x1="50" y1="26" x2="50" y2="8"/>
-    <line x1="50" y1="74" x2="50" y2="92"/>
-    <line x1="26" y1="50" x2="8" y2="50"/>
-    <line x1="74" y1="50" x2="92" y2="50"/>
-  </g>
-  <g class="ports">
-    <circle class="port" cx="50" cy="8" r="2.0" fill="#000000" stroke="none" data-port="port-n" data-dir="n" data-role="process"/>
-    <circle class="port" cx="50" cy="92" r="2.0" fill="#000000" stroke="none" data-port="port-s" data-dir="s" data-role="process"/>
-    <circle class="port" cx="8" cy="50" r="2.0" fill="#000000" stroke="none" data-port="port-w" data-dir="w" data-role="inlet"/>
-    <circle class="port" cx="92" cy="50" r="2.0" fill="#000000" stroke="none" data-port="port-e" data-dir="e" data-role="outlet"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Échangeur à plaques">
+  <title>Échangeur à plaques</title>
+  <metadata>{&quot;standard&quot;: &quot;ISO 10628-2, ISO 14617&quot;, &quot;name&quot;: &quot;Échangeur à plaques&quot;, &quot;pid_id&quot;: &quot;plaques&quot;, &quot;categorie&quot;: &quot;ech&quot;, &quot;dexpi&quot;: &quot;PlateHeatExchanger&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 0, &quot;y&quot;: 16, &quot;dir&quot;: &quot;w&quot;}, {&quot;id&quot;: &quot;port-1&quot;, &quot;x&quot;: 64, &quot;y&quot;: 48, &quot;dir&quot;: &quot;e&quot;}, {&quot;id&quot;: &quot;port-2&quot;, &quot;x&quot;: 0, &quot;y&quot;: 48, &quot;dir&quot;: &quot;w&quot;}, {&quot;id&quot;: &quot;port-3&quot;, &quot;x&quot;: 64, &quot;y&quot;: 16, &quot;dir&quot;: &quot;e&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><rect x="16" y="8" width="32" height="48" rx="0" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M22 8V56M28 8V56M34 8V56M40 8V56" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M0 16H16M48 48H64M0 48H16M48 16H64" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></g>
 </svg>
-
-

@@ -871,9 +871,9 @@ Sortie réelle :
    vapeur sortie  : 1791.4 kg/h à 9.749 bar
      x =   0.0 m  P = 10.000 bar  T = 179.88 C  Q cumulé =      0 W
      x =  25.0 m  P =  9.937 bar  T = 179.61 C  Q cumulé =   1327 W
-     x =  50.0 m  P =  9.875 bar  T = 179.33 C  Q cumulé =   2651 W
-     x =  75.0 m  P =  9.812 bar  T = 179.06 C  Q cumulé =   3973 W
-     x = 100.0 m  P =  9.749 bar  T = 178.78 C  Q cumulé =   5293 W
+     x =  50.0 m  P =  9.875 bar  T = 179.33 C  Q cumulé =   2652 W
+     x =  75.0 m  P =  9.812 bar  T = 179.06 C  Q cumulé =   3974 W
+     x = 100.0 m  P =  9.749 bar  T = 178.78 C  Q cumulé =   5295 W
 
 **Lecture.** 100 m de DN80 calorifugé par 50 mm de laine (λ 0,04) perdent
 **5,29 kW** et produisent **8,59 kg/h** de condensat, que les purgeurs doivent
@@ -940,13 +940,13 @@ Sortie réelle :
 
 .. code-block:: text
 
-       0 mm :  812.6 W/m  condensat 144.24 kg/h   711.9 MWh/an
-      25 mm :   84.0 W/m  condensat  14.13 kg/h    73.6 MWh/an
-      50 mm :   52.9 W/m  condensat   8.59 kg/h    46.4 MWh/an
-     100 mm :   35.0 W/m  condensat   5.39 kg/h    30.7 MWh/an
+     0 mm :  870.6 W/m  condensat 154.59 kg/h   762.7 MWh/an
+    25 mm :   84.0 W/m  condensat  14.14 kg/h    73.6 MWh/an
+    50 mm :   52.9 W/m  condensat   8.59 kg/h    46.4 MWh/an
+   100 mm :   35.0 W/m  condensat   5.39 kg/h    30.7 MWh/an
 
-**Lecture.** Les 25 premiers millimètres font l'essentiel : de **712 à
-74 MWh/an**, près de dix fois moins. Passer de 50 à 100 mm ne gagne plus que
+**Lecture.** Les 25 premiers millimètres font l'essentiel : de **763 à
+74 MWh/an**, dix fois moins. Passer de 50 à 100 mm ne gagne plus que
 **16 MWh/an** : c'est la décroissance logarithmique de la résistance d'un
 isolant cylindrique. Le coût de l'isolant et le prix de la vapeur décident de
 l'épaisseur ; le modèle donne les MWh, pas la décision.
@@ -957,7 +957,7 @@ l'épaisseur ; le modèle donne les MWh, pas la décision.
    :width: 652px
 
    Même ligne, épaisseur de 0 à 100 mm (échelles logarithmiques). Tirets : 50 mm, l'exemple.
-   Les 10 premiers millimètres divisent déjà la perte par cinq (712 → 139 MWh/an, 144 → 27 kg/h
+   Les 10 premiers millimètres divisent déjà la perte par cinq (763 → 139 MWh/an, 155 → 27 kg/h
    de condensat) ; de 60 à 100 mm, il ne reste que 11 MWh/an à gagner.
 
 Cas limites refusés
@@ -985,11 +985,11 @@ Sortie réelle :
 .. code-block:: text
 
    SteamLineError : Ligne a deperditions : a specifier : d_hyd, d_o, L, k_pipe, T_amb_C, Inlet (fluid, P, h, F)
-   SteamLineError : segment 2 : Lockhart-Martinelli : phase liquide laminaire ou transitoire (Re_L = 219, Re_G = 543379) ; seule la correlation turbulent-turbulent (Perry eq. 6-134) est publiee sous forme d'equation. -- two_phase_policy='homogeneous' pour l'hypothese homogene declaree
+   SteamLineError : segment 2 : Lockhart-Martinelli : phase liquide laminaire ou transitoire (Re_L = 234, Re_G = 543220) ; seule la correlation turbulent-turbulent (Perry eq. 6-134) est publiee sous forme d'equation. -- two_phase_policy='homogeneous' pour l'hypothese homogene declaree
 
 Le premier refus liste **tout** ce qui manque. Le second est plus instructif :
 une ligne **nue** sans purgeurs charge la vapeur d'un condensat entraîné, et ce
-liquide coule en régime **laminaire** (Re_L = 219). La seule corrélation
+liquide coule en régime **laminaire** (Re_L = 234). La seule corrélation
 diphasique publiée sous forme d'équation (Lockhart-Martinelli, Perry éq. 6-134)
 suppose les deux phases turbulentes : le modèle refuse plutôt que d'extrapoler,
 et nomme l'option qui permet de passer (``two_phase_policy='homogeneous'``, une
@@ -997,12 +997,9 @@ hypothèse qu'il faut alors assumer).
 
 **Pièges.**
 
-* **Ligne nue : la déperdition est une borne basse.** La convection naturelle
-  extérieure prend les propriétés de l'air à l'ambiance : sur une surface à
-  ~180 °C, le coefficient est sous-estimé, jusqu'à 15 % vers 200 °C (écart documenté dans la
-  bibliothèque). Les 812 W/m de la ligne nue sont donc un minimum ; imposer
-  ``h_out`` si l'on connaît un coefficient mesuré. Calorifugée (peau < 60 °C),
-  l'effet est négligeable.
+* **Ligne nue : la perte vaut pour un air calme.** Le calcul prend la convection
+  naturelle et le rayonnement. Dehors, au vent, les 871 W/m sont un minimum :
+  imposez ``h_out`` si vous connaissez le coefficient d'échange.
 * ``d_i`` est le diamètre **intérieur** : 77,9 mm pour un DN80 (88,9 × 5,5), pas
   80 mm. Une erreur de 3 % sur ``d_i`` en fait ~15 % sur la perte de charge.
 * La perte de charge est calculée **sans** la déperdition (couplage faible : le
@@ -1092,8 +1089,8 @@ Sortie réelle :
 
    isolant 40 mm, 8 kg/s :  15.0 kW perdus, arrivée à 79.6 °C
    isolant 40 mm, 1 kg/s :  14.7 kW perdus, arrivée à 76.5 °C
-   isolant  0 mm, 8 kg/s : 152.1 kW perdus, arrivée à 75.5 °C
-   isolant  0 mm, 1 kg/s : 117.8 kW perdus, arrivée à 51.9 °C
+   isolant  0 mm, 8 kg/s : 155.6 kW perdus, arrivée à 75.4 °C
+   isolant  0 mm, 1 kg/s : 119.5 kW perdus, arrivée à 51.5 °C
 
 **Lecture.** La perte dépend peu du débit tant que l'eau reste chaude. La chute
 de température, elle, en dépend directement : à 1 kg/s, l'eau isolée perd 3,5 K ;

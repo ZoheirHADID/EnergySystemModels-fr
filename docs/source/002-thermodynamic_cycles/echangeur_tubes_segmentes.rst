@@ -200,8 +200,8 @@ Pièges
 * **Assèchement ignoré.** Dans l'évaporateur, la formule d'ébullition est appliquée jusqu'au titre 1. L'échange réel
   chute avant.
 * **``n_tubes`` compte les tubes en parallèle.** Pour un circuit de plusieurs passes, allongez ``L``.
-* **Maillage doublé automatiquement.** Si ``N_used`` est plus grand que ``N``, l'échange d'ébullition est faussé
-  (contrôle ci-dessous). Relancez avec ``N`` égal à ``N_used`` ou plus. Le défaut est signalé à la bibliothèque.
+* **Maillage doublé automatiquement.** Si ``N`` est trop petit, le modèle le double et publie le nombre retenu dans
+  ``N_used``. Le résultat est celui obtenu en saisissant directement ce nombre (contrôle ci-dessous).
 * **Kim & Mudawar ne vaut que pour les mini-canaux.** Le domaine de la base (2013) est Dh de 0,19 à 6,5 mm,
   G de 19 à 1 608 kg/(m² s), P/P_crit de 0,005 à 0,69. Hors domaine, ``KimMudawarRangeError`` (une ``ValueError``).
   Appel direct de la formule :
@@ -223,8 +223,8 @@ Pièges
 
   .. code-block:: text
 
-     Dh 2 mm  : h = 3135 W/m²K
-     Dh 12 mm : refusé : Dh = 0.012 hors de la base [0.00019 ; 0.0065] (Kim & Mudawar 2013)
+   Dh 2 mm  : h = 3135 W/m²K
+   Dh 12 mm : refusé : Dh = 0.012 hors de la base [0.00019 ; 0.0065] (Kim & Mudawar 2013)
 
   Pour un tube de 8 à 12 mm, prenez ``"gungor_winterton"``.
 * **Les formules lisent les propriétés au point de saturation, à P.** Vérifiez-les avec
@@ -245,8 +245,8 @@ Pièges
 
   .. code-block:: text
 
-     T_sat 5.00 °C, h_lv 194.7 kJ/kg
-     rho_l 1278.1, rho_v 17.13 kg/m3, Pr_l 3.77, P/Pcrit 0.086
+   T_sat 5.00 °C, h_lv 194.7 kJ/kg
+   rho_l 1278.1, rho_v 17.13 kg/m3, Pr_l 3.77, P/Pcrit 0.086
 
   P/P_crit = 0,086 est dans le domaine de Kim & Mudawar (0,005 à 0,69).
 
@@ -310,7 +310,7 @@ Sortie réelle :
    titre 0.95, 800 kg/(m².s) : publié 9403, modèle 9370 W/(m².K), -0.4 %
    puissance : modèle 4284.2 W, intégration 4284.1 W
    eau entrante : donnée 12.000 °C, retrouvée 12.000 °C
-   N =  5, 10 cellules utilisées : 4978 W, échange intérieur maximal 2936 W/(m².K)
+   N =  5, 10 cellules utilisées : 4983 W, échange intérieur maximal 3469 W/(m².K)
    N = 10, 10 cellules utilisées : 4983 W, échange intérieur maximal 3469 W/(m².K)
 
 .. admonition:: Validation : Cavallini et al. 2006, et intégration indépendante
@@ -352,8 +352,8 @@ Sortie réelle :
         - moins de 0,01 %
 
    **Ce que disent les chiffres.** La formule de condensation est bien programmée et le découpage en cellules est
-   juste. Quand le modèle double lui-même son maillage, l'échange d'ébullition maximal baisse de 15 % (2 936 au lieu
-   de 3 469). Ici, la puissance change peu, car l'évaporateur est assez long.
+   juste. Quand le modèle double lui-même son maillage (``N`` = 5 porté à 10), il rend la même puissance et le même
+   échange d'ébullition qu'avec ``N`` = 10.
 
    **Conclusion.** Le calcul est cohérent, mais aucun essai d'un échangeur complet n'a été comparé. Gardez une
    marge sur la longueur.

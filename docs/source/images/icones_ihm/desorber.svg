@@ -1,23 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Générateur (désorbeur)">
-  <title>Générateur (désorbeur)</title>
-  <desc>Générateur de machine à absorption : cuve chauffée par un serpentin, la vapeur de frigorigène sort en tête, la solution appauvrie en pied.</desc>
-  <metadata>{"standard": "pictogramme ESM", "ref": "", "name": "Générateur (désorbeur)", "ports": [{"id": "port-w", "x": 8, "y": 44, "dir": "w", "role": "inlet"}, {"id": "port-n", "x": 50, "y": 8, "dir": "n", "role": "outlet"}, {"id": "port-e", "x": 92, "y": 76, "dir": "e", "role": "outlet"}]}</metadata>
-  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="28" y="26" width="44" height="58" rx="8"/>
-    <line x1="50" y1="26" x2="50" y2="8"/>
-    <line x1="8" y1="44" x2="28" y2="44"/>
-    <line x1="72" y1="76" x2="92" y2="76"/>
-    <line x1="32" y1="52" x2="68" y2="52" stroke-dasharray="4,3"/>
-    <polyline points="34,74 38,66 42,74 46,66 50,74 54,66 58,74 62,66 66,74"/>
-    <circle cx="40" cy="44" r="2.2"/>
-    <circle cx="54" cy="40" r="2.2"/>
-    <circle cx="62" cy="45" r="2.2"/>
-    <polygon points="50,10 46.5,15.600000000000001 53.5,15.600000000000001" fill="#000000"/>
-  </g>
-  <g class="ports">
-    <circle class="port" cx="8" cy="44" r="2.0" fill="#000000" stroke="none" data-port="port-w" data-dir="w" data-role="inlet"/>
-    <circle class="port" cx="50" cy="8" r="2.0" fill="#000000" stroke="none" data-port="port-n" data-dir="n" data-role="outlet"/>
-    <circle class="port" cx="92" cy="76" r="2.0" fill="#000000" stroke="none" data-port="port-e" data-dir="e" data-role="outlet"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 52 132" width="52" height="132" role="img" aria-label="Colonne à plateaux">
+  <title>Colonne à plateaux</title>
+  <metadata>{&quot;standard&quot;: &quot;ISO 10628-2, ISO 14617&quot;, &quot;name&quot;: &quot;Colonne à plateaux&quot;, &quot;pid_id&quot;: &quot;colonne-plateaux&quot;, &quot;categorie&quot;: &quot;col&quot;, &quot;dexpi&quot;: &quot;TrayColumn&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 24, &quot;y&quot;: 4, &quot;dir&quot;: &quot;n&quot;}, {&quot;id&quot;: &quot;port-1&quot;, &quot;x&quot;: 24, &quot;y&quot;: 124, &quot;dir&quot;: &quot;s&quot;}, {&quot;id&quot;: &quot;port-2&quot;, &quot;x&quot;: 8, &quot;y&quot;: 64, &quot;dir&quot;: &quot;w&quot;}, {&quot;id&quot;: &quot;port-3&quot;, &quot;x&quot;: 40, &quot;y&quot;: 40, &quot;dir&quot;: &quot;e&quot;}, {&quot;id&quot;: &quot;port-4&quot;, &quot;x&quot;: 40, &quot;y&quot;: 90, &quot;dir&quot;: &quot;e&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><rect x="8" y="4" width="32" height="120" rx="16" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M8 30H34M14 42H40M8 54H34M14 66H40M8 78H34M14 90H40" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /></g>
 </svg>

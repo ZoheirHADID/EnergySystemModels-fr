@@ -20,7 +20,7 @@ Tuyau calorifuge et reseau thermique
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Tuyau calorifuge et reseau thermique**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : « convergence non mesurée » (une passe unique ne prouve rien).
 
-**Ce qu'on observe.** Le tuyau perd **0,588 kW** : sa surface est à 26,1 °C, et la chaleur part par convection naturelle (220 W, h = 3,18 W/m².K) et par rayonnement (367 W) vers l'ambiance à 20 °C. L'eau arrive à 79,9 °C. Le réseau thermique extérieur (deux éléments en parallèle et une limite) remplace le coefficient d'échange unique du tuyau.
+**Ce qu'on observe.** Le tuyau perd **0,588 kW** : sa surface est à 26,1 °C, et la chaleur part par convection naturelle (221 W, h = 3,20 W/m².K) et par rayonnement (367 W) vers l'ambiance à 20 °C. L'eau arrive à 79,9 °C. Le réseau thermique extérieur (deux éléments en parallèle et une limite) remplace le coefficient d'échange unique du tuyau.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
@@ -42,13 +42,13 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Température (°C) = 79.9 °C ; Pression (bar) = 2.975 bar ; Débit (kg/h) = 5400.000 kg/h
    * - Convection naturelle
      - Élément thermique
-     - Flux a → b (W) = 220.45 ; T côté a (°C) = 26.109 ; T côté b (°C) = 20.000
+     - Flux a → b (W) = 221.07 ; T côté a (°C) = 26.100 ; T côté b (°C) = 20.000
    * - Rayonnement
      - Élément thermique
-     - Flux a → b (W) = 367.46 ; T côté a (°C) = 26.109 ; T côté b (°C) = 20.000
+     - Flux a → b (W) = 366.94 ; T côté a (°C) = 26.100 ; T côté b (°C) = 20.000
    * - Ambiance 20 °C
      - Limite thermique
-     - Flux fourni au réseau (W) = -587.92 ; Température (°C) = 20.000
+     - Flux fourni au réseau (W) = -588.01 ; Température (°C) = 20.000
 
 Validation
 ----------

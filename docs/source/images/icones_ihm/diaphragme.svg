@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Diaphragme (plaque à orifice) avec prises">
+  <title>Diaphragme (plaque à orifice) avec prises</title>
+  <metadata>{&quot;standard&quot;: &quot;ISA 5.1-2022, ISO 10628-2&quot;, &quot;name&quot;: &quot;Diaphragme (plaque à orifice) avec prises&quot;, &quot;pid_id&quot;: &quot;diaphragme&quot;, &quot;categorie&quot;: &quot;prim&quot;, &quot;dexpi&quot;: &quot;FlowMeasuringElement&quot;, &quot;ports&quot;: [{&quot;id&quot;: &quot;port-0&quot;, &quot;x&quot;: 0, &quot;y&quot;: 32, &quot;dir&quot;: &quot;w&quot;}, {&quot;id&quot;: &quot;port-1&quot;, &quot;x&quot;: 64, &quot;y&quot;: 32, &quot;dir&quot;: &quot;e&quot;}], &quot;source&quot;: &quot;soberway-frontend src/components/MeteringPlan/nodes/pidLibrary.ts&quot;}</metadata>
+  <g><path d="M0 32H64" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M29 18V46M35 18V46" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M26 18V12M38 18V12" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /></g>
+</svg>

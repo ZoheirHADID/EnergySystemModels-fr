@@ -20,7 +20,7 @@ Chaine de valeur energetique
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Chaine de valeur energetique**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : « convergence non mesurée » (une passe unique ne prouve rien).
 
-**Ce qu'on observe.** Le gaz entre avec 1 057 kW sur PCS ; la chaudière en rend 900 kW à l'eau (rendement 94,5 % sur PCI, 84,5 % sur PCS) ; les 500 m de tuyauterie DN100 non isolée en perdent 70 kW ; l'usage reçoit 830 kW. **Du gaz à l'usage, 78,6 % de l'énergie arrive.** Les quatre afficheurs, reliés par des liaisons de signal, montrent chaque maillon ; la chaudière indique aussi 134 kW récupérables dans ses fumées (point de rosée 55,7 °C).
+**Ce qu'on observe.** Le gaz entre avec 1 057 kW sur PCS ; la chaudière en rend 900 kW à l'eau (rendement 94,5 % sur PCI, 84,5 % sur PCS) ; les 500 m de tuyauterie DN100 non isolée en perdent 72 kW ; l'usage reçoit 829 kW. **Du gaz à l'usage, 78,4 % de l'énergie arrive.** Les quatre afficheurs, reliés par des liaisons de signal, montrent chaque maillon ; la chaudière indique aussi 134 kW récupérables dans ses fumées (point de rosée 55,7 °C).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
@@ -48,22 +48,22 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - 900 kW ; Source = Chaudière GN.useful_heat_LHV
    * - Afficheur
      - Afficheur
-     - 70.1 kW ; Source = Tuyau droit.heat_loss_W / / 1000
+     - 71.5 kW ; Source = Tuyau droit.heat_loss_W / / 1000
    * - Heater_Cooler
      - Heater_Cooler
-     - Qth(kW) = -830.369 ; Temp. sortie (°C) = 60.00 ; Débit (kg/h) = 30926.992
+     - Qth(kW) = -828.932 ; Temp. sortie (°C) = 60.00 ; Débit (kg/h) = 30926.992
    * - Sortie
      - Sortie
      - Température (°C) = 60.0 °C ; Pression (bar) = 4.557 bar ; Débit (kg/h) = 30926.992 kg/h
    * - Afficheur
      - Afficheur
-     - 830 kW ; Source = Heater_Cooler.heat_duty_kW / x -1
+     - 829 kW ; Source = Heater_Cooler.heat_duty_kW / x -1
    * - Chaudière GN
      - Chaudière GN
      - Rendement sur PCI (%) = 94.45 ; Puissance combustible PCS (kW) = 1057.02 ; Puissance utile calculée, bilan PCI (kW) = 900.13
    * - Capteur
      - Capteur
-     - 83.1 °C
+     - 83.0 °C
    * - Capteur
      - Capteur
      - 85.0 °C
