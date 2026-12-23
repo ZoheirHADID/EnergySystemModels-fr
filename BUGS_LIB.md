@@ -1990,3 +1990,20 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Constat** : les sorties s'appellent « Aller, arrivée (de) » et « Aller, arrivée (d'eau) » ; le générateur `generate_conduites_enterrees_scenes.py` prend un mot du titre du réseau (« Réseau **de** chaleur », « Réseau **d'eau** glacée »).
 - **Attendu** : « (chaleur) » et « (eau glacée) ».
 - **Statut** : ouvert, sans effet sur le calcul.
+
+## `ThermodynamicCycles.StirredTankReactor` — échec de résolution à 440 K (2026-12-23)
+
+- **Page concernée** : `002-thermodynamic_cycles/reacteurs_cinetiques`.
+- **Constat** : exemple de l'éthylbenzène (Al-Malah 2017, ch. 15), `T = 440` au lieu de 400 K : `RuntimeError : CSTR : debit de sortie negatif (-9.53e-02)`. À 400 et 420 K, convergé.
+- **Cause probable** : `scipy.optimize.root` part d'avancements nuls et passe par des débits négatifs quand la réaction est rapide.
+- **Attendu** : continuation en volume ou en température, ou avancements bornés par les débits d'entrée.
+- **Traitement dans le guide** : piège nommé.
+- **Statut** : ouvert. Aucun résultat faux n'est rendu.
+
+## `Distillation.ActivityColumn` — convergence lente quand un constituant disparaît (2026-12-23)
+
+- **Page concernée** : `002-thermodynamic_cycles/colonne_nrtl`.
+- **Constat** : isopropanol-eau, 20 étages, alimentation 10 mol/s à 30 % à l'étage 12, reflux 20 mol/s, distillat 4 mol/s : `not_converged` (résidu 3e-3) après 27 s ; 3 mol/s converge en 10 s. À 6-12 étages, moins de 1 s. Le résultat de la colonne C2 de Luyben dépend du dernier chiffre de la pression du rebouilleur (déjà noté dans la classe).
+- **Attendu** : jacobien analytique et inconnues logarithmiques dès le départ.
+- **Traitement dans le guide** : piège nommé, exemples à 6-12 étages.
+- **Statut** : ouvert. Le statut rendu est juste.

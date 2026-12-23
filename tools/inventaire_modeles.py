@@ -191,6 +191,11 @@ def _noeuds_ihm() -> dict[str, list[str]]:
     return carte
 
 
+def _chemin_existe(module: str) -> bool:
+    base = LIB_SRC.joinpath(*module.split("."))
+    return base.with_suffix(".py").exists() or (base / "__init__.py").exists()
+
+
 def _pages_par_module() -> dict[str, list[str]]:
     """Module → pages du guide qui le citent.
 
@@ -211,7 +216,18 @@ def _pages_par_module() -> dict[str, list[str]]:
         page = chemin.relative_to(SOURCE).as_posix()
         for module in re.findall(r"\b([A-Z]\w+(?:\.\w+)+)\b", texte):
             noter(module, page)
-        for paquet, importes in re.findall(r"from\s+([\w.]+)\s+import\s+([\w, ]+)", texte):
+        # import sur une ligne, ou entre parenthèses sur plusieurs
+        imports = (re.findall(r"from\s+([\w.]+)\s+import\s+([\w, ]+)", texte)
+                   + re.findall(r"from\s+([\w.]+)\s+import\s+\(([\w,\s]+)\)", texte))
+        # classe nommée dans un titre de section (« ``A`` et ``B`` ») d'une page
+        # qui importe son paquet : elle y est documentée même sans être importée
+        titres = re.findall(r"^(.*``\w+``.*)\n[=\-~^\"]{4,}\s*$", texte, re.M)
+        nommees = {n for t in titres for n in re.findall(r"``([A-Z]\w+)``", t)}
+        for paquet in {p for p, _ in imports}:
+            for nom in nommees:
+                if _chemin_existe(f"{paquet}.{nom}"):
+                    noter(f"{paquet}.{nom}", page)
+        for paquet, importes in imports:
             noter(paquet, page)
             for nom in (n.strip() for n in importes.split(",")):
                 if nom:

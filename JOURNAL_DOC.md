@@ -4275,3 +4275,11 @@ expliqués dans la page.
 - **Réserve écrite dans la page.** Rayonnement des fumées : au-dessus de 1 100 °C, Leckner dépasse le cube du VDI de 29 % ; la page conseille les trois gaz gris.
 - **Catalogue.** 286 nœuds, 16 → 10 modèles sans page. **Cliquet.** 4 732 citations, 0 nom faux.
 - **Suivant.** Diamètre économique de conduite et épaisseur économique de calorifuge, réacteurs piston et agité, NRTL (flash triphasique, RadFrac), transport pneumatique, convoyeur, élévateur, pompe à anneau liquide.
+
+## 2026-12-23 (296) — Optimums économiques, réacteurs, mélanges NRTL : plus aucun modèle sans page
+
+- **Cinq pages neuves, toutes au cran 5** : `004-hydraulic/diametre_economique` (`EconomicPipeDiameter`), `001-heat_transfer/epaisseur_economique` (`EconomicInsulationThickness`), `002-thermodynamic_cycles/reacteurs_cinetiques` (`PlugFlowReactor`, `StirredTankReactor`), `decanteur_nrtl` (`ThreePhaseFlash`), `colonne_nrtl` (`ActivityCoefficientColumn`).
+- **Outils.** `inventaire_modeles.py` ignorait les imports entre parenthèses sur plusieurs lignes et les classes nommées dans un titre de section : quatre modèles déjà documentés (transport pneumatique, bande, élévateur, pompe à anneau liquide) étaient comptés sans page.
+- **Catalogue.** 286 nœuds, 10 → 0 modèle sans page. **Cliquet.** 0 nom faux.
+- **Bibliothèque.** Deux défauts inscrits dans `BUGS_LIB.md` : `StirredTankReactor` échoue à 440 K sur l'exemple d'Al-Malah ; `ActivityColumn` lente ou non convergée quand un constituant disparaît.
+- **Suivant.** Corriger ces deux défauts dans la bibliothèque ; fiches des scènes livrées encore décrites par la phrase générique ; scène pour l'épaisseur économique de calorifuge.

@@ -651,7 +651,7 @@ Libellé de la palette : « Hydraulique (reseau eau) » — 34 nœud(s).
        *Réglages* : Débit massique (kg/h), Température (°C), Pression pour les propriétés (bar), Longueur (m), Rugosité absolue (mm), Diamètre mini cherché (mm), Diamètre maxi cherché (mm), X, prix du tube ($/m^(1+x)), … (20 au total)
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.Hydraulic.EconomicPipeDiameter``
-     - —
+     - :doc:`../004-hydraulic/diametre_economique`
    * - |ic_540| **Coude courbe**
 
        ``curved_bend.py``
@@ -1141,7 +1141,7 @@ Libellé de la palette : « Operations de separation » — 35 nœud(s).
        *Réglages* : Constituants (noms thermo), Alimentations cumulées, constituant:kg/h, NRTL i/j: AIJ AJI BIJ BJI CIJ ; …, Température du flash (°C), Pression du flash (bar), Constituant clé de la 2e phase liquide (vide = la plus dense)
      - aucun port matière ; prise de signal
      - ``Separation.ThreePhaseFlash``
-     - —
+     - :doc:`../002-thermodynamic_cycles/decanteur_nrtl`
    * - |ic_824| **Absorbeur / stripper de Kremser**
 
        ``kremser_cascade.py``
@@ -1159,7 +1159,7 @@ Libellé de la palette : « Operations de separation » — 35 nœud(s).
        *Réglages* : Étages N (condenseur = 1, rebouilleur = N), Constituants (thermo, séparés par « ; »), Paramètres NRTL (JSON [[i, j, aij, aji, bij, bji, alpha], ...]), Antoine PLXANT (JSON {espèce: [C1..C7]}, T en K), Pression du condenseur (Pa), Pression du rebouilleur (Pa), Alimentations liquides étage:débit:z1/.../zn[:T °C] ; ..., Distillat D (unité des débits), … (11 au total)
      - aucun port matière ; prise de signal
      - ``Distillation.ActivityColumn``
-     - —
+     - :doc:`../002-thermodynamic_cycles/colonne_nrtl`
    * - |ic_827| **Séparateur de constituants (split fractions)**
 
        ``component_separator.py``
@@ -1487,7 +1487,7 @@ Libellé de la palette : « Echange thermique » — 36 nœud(s).
        *Réglages* : Diamètre extérieur du tube (mm), Conductivité de l'isolant à sa température moyenne (W/(m.K)), Température de la face chaude (°C), Température ambiante (°C), Coefficient d'échange extérieur (tabulation) (W/(m2.K)), Durée d'évaluation (heures de fonctionnement) (h), Prix de la chaleur utile (€/MWh), Épaisseurs du devis (tabulation) (mm), … (11 au total)
      - aucun port matière ; prise de signal
      - ``HeatTransfer.EconomicInsulationThickness``
-     - —
+     - :doc:`../001-heat_transfer/epaisseur_economique`
    * - |ic_796| **Conduite enterrée**
 
        ``buried_pipes.py``
@@ -1646,7 +1646,7 @@ Libellé de la palette : « Reacteurs » — 9 nœud(s).
        *Réglages* : Constituants (noms chemicals), Stœchiométrie espèce:coef, Ordres espèce:ordre, ln A (A en mol, m3, s), E/R (K), Alimentation, fractions molaires, Débit (kg/h), Température d'entrée (K), … (20 au total)
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.PlugFlowReactor.PlugFlowReactor``
-     - —
+     - :doc:`../002-thermodynamic_cycles/reacteurs_cinetiques`
    * - |ic_825| **Réacteur agité continu (liquide)**
 
        ``stirred_tank_reactor.py``
@@ -1655,7 +1655,7 @@ Libellé de la palette : « Reacteurs » — 9 nœud(s).
        *Réglages* : Constituants (noms chemicals), Alimentations espèce:kmol/s:T(K), …, Volume de liquide (m3), Température (K), Pression (bar), Stœchiométrie espèce:coef (1 réaction), Ordres espèce:ordre, A (r en mol/m3.s, C en mol/m3), … (12 au total)
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.StirredTankReactor.StirredTankReactor``
-     - —
+     - :doc:`../002-thermodynamic_cycles/reacteurs_cinetiques`
    * - |ic_940| **Gazéifieur biomasse**
 
        ``gasifier.py``
@@ -2205,7 +2205,7 @@ Libellé de la palette : « Machines tournantes » — 42 nœud(s).
        *Réglages* : Débit de solide (kg/s), Diamètres intérieurs proposés (m), Perte de charge admise (vide = surpression disponible) (Pa), Longueur de ligne (m), Hauteur de levée (m), Nombre de coudes longs à 90°, Nombre d'étages de cyclone, Nombre de filtres, … (17 au total)
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.SolidsHandling.PneumaticConveyingDesign``
-     - —
+     - :doc:`../002-thermodynamic_cycles/solides_manutention`
    * - |ic_724| **Convoyeur à vis (existant)**
 
        ``solids_handling.py``
@@ -2232,7 +2232,7 @@ Libellé de la palette : « Machines tournantes » — 42 nœud(s).
        *Réglages* : Débit de solide (kg/s), Masse volumique en vrac (kg/m3), Largeur de bande (m), Vitesse de bande (m/s), Distance horizontale (m), Hauteur de levée (m), Angle de talus en marche (°), Pente maximale de la matière (vide = non contrôlée) (°), … (9 au total)
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.SolidsHandling.BeltConveyor``
-     - —
+     - :doc:`../002-thermodynamic_cycles/solides_manutention`
    * - |ic_727| **Convoyeur à bande (dimensionnement)**
 
        ``solids_handling.py``
@@ -2250,7 +2250,7 @@ Libellé de la palette : « Machines tournantes » — 42 nœud(s).
        *Réglages* : Charge par godet plein (kg), Nombre de godets au mètre (1/m), Vitesse de la courroie (m/s), Entraxe des tambours (m), Remplissage des godets, Chargement, Matière
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.SolidsHandling.BucketElevator``
-     - —
+     - :doc:`../002-thermodynamic_cycles/solides_manutention`
    * - |ic_729| **Élévateur à godets (tension de bande)**
 
        ``solids_handling.py``
@@ -2349,7 +2349,7 @@ Libellé de la palette : « Machines tournantes » — 42 nœud(s).
        *Réglages* : Pressions d'aspiration de la courbe (Pa), Débits aspirés de la courbe (m3/h), Puissances à l'arbre de la courbe (W), Rendement isotherme (sinon : courbe de puissance), Pression absolue d'aspiration (Pa), Pression absolue de refoulement (Pa), Facteur de température du liquide (figure 1-34), Facteur de condensation (figure 1-35), … (9 au total)
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.Pump.LiquidRingVacuumPump``
-     - —
+     - :doc:`../002-thermodynamic_cycles/pompes_selection_vide`
    * - |ic_777| **Vidage d'une enceinte sous vide**
 
        ``pump_vacuum.py``

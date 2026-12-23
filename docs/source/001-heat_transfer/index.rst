@@ -10,6 +10,7 @@ Transfert de chaleur
    corps_parallelepipedique
    composite_wall_heat_transfer
    pipe_insulation_analysis
+   epaisseur_economique
    conduite_enterree
    rayonnement_fumees
    reseau_thermique

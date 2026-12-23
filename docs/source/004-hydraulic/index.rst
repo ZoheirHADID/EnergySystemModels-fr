@@ -295,6 +295,7 @@ emploie, relevés dans le fichier de la scène.
    :titlesonly:
 
    perte_pression_lineaire
+   diametre_economique
    TA_valve
    equilibrage_reseau
    valve_3_voies

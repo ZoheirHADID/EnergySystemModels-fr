@@ -41,6 +41,7 @@ Cycles thermodynamiques
    ballon_stratifie
    melangeur_flash_stockage
    cuve_discontinue_agitation
+   reacteurs_cinetiques
    solides_manutention
    centrale_vapeur
    chaudiere_recuperation
@@ -51,7 +52,9 @@ Cycles thermodynamiques
    collecteur_distributeur
    dessalement_evaporation
    distillation
+   colonne_nrtl
    separation
+   decanteur_nrtl
    separateurs_cyclones_filtres
    colonne_garnissage
    distillation_discontinue
