@@ -4297,3 +4297,9 @@ expliqués dans la page.
 - **Scènes.** 218 fiches régénérées : l'observation donne les valeurs mesurées et publiées à la place de la phrase générique. Nouvelle fiche : épaisseur économique de calorifuge (Bahadori 2014).
 - **Contrôles.** Banc 189 pages au cran 5 sur 378, sans recul. Cliquet 0 nom faux. Sphinx 0 avertissement.
 - **Version.** 202612232200.
+
+## it. 299 (23/12/2026, 22 h)
+
+- **Demande de Zoheir.** Relier une colonne d'un fichier Excel à un équipement : nouvelle section de `noeud_series_chronologiques` (choix de la colonne, formes de classeur acceptées, simulation sur toute la série).
+- **Contrôles.** Banc 189 pages au cran 5 sur 378, sans recul. Sphinx 0 avertissement.
+- **Version.** 202612232330.

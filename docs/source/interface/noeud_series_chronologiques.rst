@@ -16,6 +16,26 @@ Le nœud **Séries chronologiques** lit un fichier Excel ou CSV, le qualifie ave
 :doc:`../013-simulation-temporelle/series_chronologiques`, puis publie ses
 colonnes comme signaux au fil de la simulation.
 
+Relier une colonne du fichier à un équipement
+---------------------------------------------
+
+1. Double-cliquez sur le nœud, choisissez le fichier, cliquez sur « Lire le fichier et détecter les séries », puis sur OK.
+2. Tirez une liaison entre le raccord de signal du nœud et celui de l'équipement ou de l'afficheur.
+3. Dans « Émettre (grandeur) », choisissez la colonne. Les colonnes du fichier sont en tête de liste, sous leur nom d'origine.
+4. Rouvrez le nœud et cliquez sur **« Simuler la scène sur toute la série »**. Le bouton « Simuler » de la barre d'outils ne calcule
+   que le pas courant.
+
+**La liste est vide ?** Le message sous la liste en donne la raison. Le plus souvent, le fichier est introuvable : sur le site, un
+fichier cité par une scène de votre PC doit être rechoisi avec « Parcourir… ».
+
+Classeurs Excel acceptés (depuis la version 202612232330) : tableau dès la première ligne ou sous des lignes de titre, dates vraies ou
+écrites en texte (« 31/12/2026 14:00 »), nombres à virgule, date et heure dans deux colonnes.
+
+.. warning::
+
+   Dans une scène reliée avant cette version, vérifiez la grandeur émise : « Pas de temps » était proposée en premier, à la place de
+   la mesure. L'afficheur montre alors 3600 pour un fichier horaire.
+
 Les champs
 ----------
 
@@ -30,7 +50,7 @@ Les champs
      - Fichier ``.xlsx`` ou ``.csv``
      - ``releve_2026.csv``
    * - ``sheet``
-     - Feuille, pour un classeur Excel
+     - Feuille, pour un classeur Excel ; **vide = la première qui contient des séries**
      - ``Donnees``
    * - ``time_column``
      - Colonne de temps ; **vide = détection automatique**
