@@ -63,7 +63,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Q_evap (kW) = 18.577 ; Tevap(°C) = -5.00
    * - Référence
      - Libelle
-     - Texte = Sun 1998, Tables 4 et 5 p. 362-363 : NH3-LiNO3, Tg 100, Tc 30, Ta 25, Te -5 °C, échangeur 80 %, 1 kg/min de NH3. ; Propriétés : Infante Ferreira 1984, éq. (11), (16)-(18). Publié : X 53,51 / 38,49 %, 4,09 kg/min de solution, ; Qe 18,5974, Qc 18,4611, Qex 9,1952, Qg 29,7138, Qa 29,9067 kW. Qg et Qa de Sun portent 1 kg/min x 198,79 kJ/kg ; (NH3 pur sur la référence ASHRAE, solution sur celle d'Infante Ferreira) : la scène, cohérente, est comparée après ajout.
+     - Texte = Sun 1998, Tables 4 et 5 p. 362-363 : NH3-LiNO3, Tg 100, Tc 30, Ta 25, Te -5 °C, échangeur 80 %, 1 kg/min de NH3. ; Propriétés : Infante Ferreira 1984, éq. (11), (16)-(18). Publié : X 53,51 / 38,49 %, 4,09 kg/min de solution, ; Qe 18,5974, Qc 18,4611, Qex 9,1952, Qg 29,7138, Qa 29,9067 kW. Qg et Qa de Sun portent 1 kg/min x 198,79 kJ/kg ; (NH3 pur sur la référence ASHRAE, solution sur celle d'Infante Ferreira) : la scène, cohérente, est comparée après ajout. ; Vapeur du générateur saturée à 100 °C, convention de Sun (éq. 17). Surchauffée à P condenseur, elle donne Qc 22,28 et Qg 30,43 kW.
 
 Validation : Tables 4 et 5 p. 362-363 (propriétés : Infante Ferreira 1984 éq. 11, 16-18)
 ----------------------------------------------------------------------------------------
@@ -124,7 +124,7 @@ Validation : Tables 4 et 5 p. 362-363 (propriétés : Infante Ferreira 1984 éq.
 
 **Écart connu du modèle, déclaré.** Sun mêle deux références d'enthalpie (NH3 pur ASHRAE, b0 = 198,79 kJ/kg ; solution Infante Ferreira, 0) : Qg et Qa comparés après ajout de m1 b0. Vapeur saturée à 100 °C : CoolProp contre son polynôme, Qc -1,1 %.
 
-**Conclusion.** Relevé du 2026-12-20 : les **8 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-23 : les **8 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

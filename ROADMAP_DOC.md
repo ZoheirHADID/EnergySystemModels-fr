@@ -379,6 +379,7 @@ sans page**, traités un par tour dans cet ordre :
   `cuve_discontinue_agitation`, `comptage_mesure` et `012-electrical/moteur_variateur` pages créées (2026-12-22, it. 284 : modules VB101-105 et VB111 de la bibliothèque ; Kern 1950, Roustan 2002, ISO 5167, 31 lignes calculé/publié ; cran 5),
   `centrale_vapeur`, `secheurs` et `solides_manutention` pages créées (2026-12-23, it. 285 : modules VB99, VB100, VB105 et VB113 de la bibliothèque ; cran 5),
   `012-electrical/cables_batterie_eclairage`, `cheminee_four_economiseur` et `chauffage_eau_chaude` pages créées (2026-12-23, it. 287 : modules VB106, VB107, VB109 et VB110 de la bibliothèque ; cran 5),
+  `pompes_selection_vide`, `sechoirs_dimensionnement` et `separateurs_cyclones_filtres` pages créées (2026-12-23, it. 288 : modules VB103, VB105 et VB112 de la bibliothèque),
   `chiller` second cas (2026-12-19, it. 280 : Meunier et al. 2010 tab. 3.19, 5 fluides dont l'eau, COP à 0,015, refoulement à 0,7 K ; renvoi aux scènes Meunier 3.19 / 4.1 / 4.6),
   `valve_3_voies` (ASHRAE S&E 2024 ch. 46 éq. 2),
   `vanne_generique` (ISA ex. 1-2, +3,4 % mesuré),

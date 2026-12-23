@@ -36,14 +36,16 @@ plafonnement de l'efficacité pour ne pas dépasser la consigne ``T_target`` :
 
    \eta_{cible} = 100\,\frac{F_{dry,1}\,(T_{target} - T_{1i})}
                               {\dot m_{dry,min}\,(T_{2i} - T_{1i})}
-   \qquad \eta_T \leftarrow \max\!\big(\min(\eta_T, \eta_{cible}),\,0\big)
+   \qquad \eta_{app} = \max\!\big(\min(\eta_T, \eta_{cible}),\,0\big)
+
+:math:`\eta_{app}` est publiée dans ``T_efficiency_applied`` ; l'entrée ``T_efficiency`` n'est pas modifiée.
 
 Température de sortie de l'air neuf (l'humidité absolue reste constante,
 :math:`w_{1o} = w_{1i}`) :
 
 .. math::
 
-   T_{1o} = T_{1i} + \frac{\dot m_{dry,min}\,(\eta_T/100)\,(T_{2i} - T_{1i})}{F_{dry,1}}
+   T_{1o} = T_{1i} + \frac{\dot m_{dry,min}\,(\eta_{app}/100)\,(T_{2i} - T_{1i})}{F_{dry,1}}
    \qquad h_{1o} = \mathrm{Air\_h}(T_{1o}, w_{1i})
 
 Chaleur récupérée et efficacité enthalpique :
@@ -73,7 +75,7 @@ Si :math:`T_{dp,wet} \le T_{dp,dry}` → condensation :
 *Régime estival* (``Inlet2.T < Inlet1.T``) : l'air neuf est refroidi,
 :math:`T_{1o} = T_{1i} - \dot m_{dry,min}\,(\eta_T/100)\,(T_{1i} - T_{2i})/F_{dry,1}`,
 sans condensation modélisée (:math:`w_{2o} = w_{2i}`). Entre les deux
-(``Inlet1.T > T_target``) : aucun échange. Les débits d'air sec sont conservés.
+(``Inlet1.T > T_target``) : aucun échange, puissance et efficacité appliquée nulles, air extrait rejeté tel quel. Les débits d'air sec sont conservés.
 
 **Paramètres** (``__init__``) :
 
@@ -97,6 +99,10 @@ sans condensation modélisée (:math:`w_{2o} = w_{2i}`). Entre les deux
      - Consigne de température de l'air neuf préchauffé (plafonne l'échange)
      - °C
      - ``16``
+   * - ``T_efficiency_applied``
+     - Efficacité réellement appliquée (calculée) : réduite si ``T_target`` limite l'échange
+     - %
+     - ``None``
    * - ``h_efficiency``
      - Efficacité enthalpique (calculée)
      - %
@@ -127,8 +133,6 @@ Sortie réelle :
 
 .. code-block:: text
 
-   hiver
-   condensation
    13.22 67.04093676388445 47.39796950262319
 
 Paramètres à personnaliser
@@ -144,8 +148,8 @@ Paramètres à personnaliser
      - Unité
    * - ``T_efficiency``
      - Efficacité de température demandée ; bornée par le plafond ci-dessous.
-       **À remettre avant chaque calcul** si vous réutilisez le même objet : la valeur
-       réduite reste en mémoire (voir :doc:`composant_recuperateur_roue`, Pièges)
+       La valeur saisie est conservée d'un calcul à l'autre ; lisez l'efficacité réelle dans
+       ``T_efficiency_applied``
      - 50 à 85
      - %
    * - ``T_target``
@@ -157,6 +161,32 @@ Paramètres à personnaliser
        les débits maximise la récupération
      - selon la CTA
      - m³/h
+
+Même échangeur, plusieurs températures extérieures
+--------------------------------------------------
+
+.. code-block:: python
+
+   # variante : le même objet, de l'hiver à la mi-saison (T_target = 16 °C)
+   for T in (-5, 12, 18, -5):
+       neuf = FreshAir(); neuf.T = T; neuf.RH = 80; neuf.F_m3h = 10000; neuf.calculate()
+       hx.Inlet1 = neuf.Outlet
+       hx.calculate()
+       print(f"{T:3d} °C : demandée {hx.T_efficiency} %, appliquée {hx.T_efficiency_applied:.1f} %, "
+             f"soufflage {hx.Outlet1.T:.1f} °C, {hx.heat_transfer:.1f} kW")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    -5 °C : demandée 75 %, appliquée 75.0 %, soufflage 13.2 °C, 67.0 kW
+    12 °C : demandée 75 %, appliquée 41.5 %, soufflage 16.0 °C, 13.9 kW
+    18 °C : demandée 75 %, appliquée 0.0 %, soufflage 18.0 °C, 0.0 kW
+    -5 °C : demandée 75 %, appliquée 75.0 %, soufflage 13.2 °C, 67.0 kW
+
+À 12 °C, l'efficacité est réduite pour ne pas dépasser 16 °C. À 18 °C, l'air neuf est déjà au-dessus de la consigne : rien
+n'est échangé. Jusqu'à la version 202612230300, ``T_efficiency`` gardait la valeur réduite pour les calculs suivants, et la
+puissance du calcul précédent restait affichée quand rien n'était échangé.
 
 Variante : efficacité abaissée à 60 %
 -------------------------------------
@@ -188,8 +218,6 @@ Sortie réelle :
 
 .. code-block:: text
 
-   hiver
-   condensation
    9.57 8.84 60 53.631
 
 .. _validation_heatplate_ashrae_ex5:
@@ -238,8 +266,6 @@ Sortie réelle :
 
 .. code-block:: text
 
-   hiver
-   pas de condensation
    t2_C   6.60   (publié 6.7)
    t4_C   -1.54   (publié -1.7)
    q_kW   148.6   (publié 148)

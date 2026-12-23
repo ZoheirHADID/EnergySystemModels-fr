@@ -67,7 +67,8 @@ d'échange.
 **Paramètres** (``__init__``) : identiques à la plaque (``id`` défaut ``2``,
 ``T_efficiency`` défaut ``80`` %, ``T_target`` défaut ``16`` °C), plus les
 grandeurs calculées ``heat_transfer1/2``, ``sensible_heat_transfer1/2``,
-``delta_mw1/2`` (g H₂O/s), ``T1o`` / ``T2o``.
+``delta_mw1/2`` (g H₂O/s), ``T1o`` / ``T2o``, et la liste ``avertissements``. L'efficacité réduite par ``T_target`` est publiée
+dans ``T_efficiency_applied`` ; elle vaut 0 quand rien n'est échangé.
 
 **Exemple.**
 
@@ -150,13 +151,13 @@ Sortie réelle :
 Pièges
 ------
 
-* **Remettez** ``T_efficiency`` **à sa valeur avant chaque calcul** si vous réutilisez le même objet.
-  Quand la roue atteint ``T_target``, le modèle réduit ``T_efficiency`` et garde la valeur réduite
-  pour les calculs suivants. Dans le contrôle ci-dessous, le retour à −5 °C ne rend plus que 59 kW au
-  lieu de 113.
-* **Par grand froid, contrôlez l'humidité de l'air rejeté** (``Outlet2.RH``). Le modèle ne calcule ni
-  condensation ni givre : il peut rendre plus de 100 % sans message. Le résultat n'est alors pas
-  physique.
+* **Lisez** ``T_efficiency_applied``, **pas** ``T_efficiency``, pour connaître l'efficacité réelle. Quand la
+  roue atteint ``T_target``, le modèle réduit l'échange sans modifier votre saisie. Jusqu'à la version
+  202612230300, la valeur réduite restait en mémoire : une série calculée avec un seul objet était
+  sous-estimée.
+* **Par grand froid, lisez** ``avertissements``. Le modèle ne calcule ni condensation ni givre : l'air rejeté
+  peut dépasser 100 % d'humidité. Un ``RuntimeWarning`` le signale. L'humidité et la chaleur latente
+  sont alors surestimées.
 * **Une seule efficacité** pour la température et l'enthalpie. Une roue dont le constructeur donne deux
   valeurs différentes ne peut pas être représentée.
 * **À débits égaux en m³/h, les masses d'air diffèrent** : l'air froid est plus dense. C'est pourquoi
@@ -198,21 +199,24 @@ Contrôle : exemple publié et cas limites
    latent = r.heat_transfer2 - r.sensible_heat_transfer2
    print(f"latent     : {latent:.1f} kW (publié -10,9) ; total {r.heat_transfer2:.1f} kW")
 
-   # 2. même objet réutilisé heure après heure : l'efficacité réduite reste en mémoire
+   # 2. même objet réutilisé heure après heure : la saisie est conservée
    print("objet réutilisé :")
    r = ThermalWheel()
    r.T_efficiency = 80
    for T in (-5, 12, -5):
        calcul(r, air(T, 80, m3h=10000), air(22, 50, m3h=10000))
-       print(f"  {T:3d} °C : efficacité {r.T_efficiency:.1f} %, {r.heat_transfer1:.1f} kW")
+       print(f"  {T:3d} °C : demandée {r.T_efficiency} %, appliquée {r.T_efficiency_applied:.1f} %, {r.heat_transfer1:.1f} kW")
 
    # 3. grand froid : humidité relative de l'air rejeté
+   import warnings
+   warnings.simplefilter("ignore")                   # le message est lu dans r.avertissements
    print("air rejeté, roue à 80 % :")
    for T in (0, -5, -10, -15, -20):
        r = ThermalWheel()
        r.T_efficiency, r.T_target = 80, 30
        calcul(r, air(T, 80, m3h=10000), air(22, 50, m3h=10000))
-       print(f"  {T:3d} °C : {r.Outlet2.T:6.1f} °C, {r.Outlet2.RH:.0f} % HR")
+       print(f"  {T:3d} °C : {r.Outlet2.T:6.1f} °C, {r.Outlet2.RH:.0f} % HR{'   avertissement' if r.avertissements else ''}")
+   print(r.avertissements[0])
 
 Sortie réelle :
 
@@ -224,15 +228,16 @@ Sortie réelle :
    humidité de l'air extrait à 24 °C / 50 % : 9.30 g/kg (le livre lit 8,8)
    latent     : -14.6 kW (publié -10,9) ; total 13.2 kW
    objet réutilisé :
-      -5 °C : efficacité 80.0 %, 113.2 kW
-      12 °C : efficacité 41.5 %, 18.2 kW
-      -5 °C : efficacité 41.5 %, 58.7 kW
+      -5 °C : demandée 80 %, appliquée 80.0 %, 113.2 kW
+      12 °C : demandée 80 %, appliquée 41.5 %, 18.2 kW
+      -5 °C : demandée 80 %, appliquée 80.0 %, 113.2 kW
    air rejeté, roue à 80 % :
        0 °C :    4.5 °C, 78 % HR
       -5 °C :    0.5 °C, 82 % HR
      -10 °C :   -3.4 °C, 93 % HR
-     -15 °C :   -7.4 °C, 112 % HR
-     -20 °C :  -11.3 °C, 140 % HR
+     -15 °C :   -7.4 °C, 112 % HR   avertissement
+     -20 °C :  -11.3 °C, 140 % HR   avertissement
+   Roue de récupération : air rejeté à 140 % d'humidité relative (-11.3 °C) : condensation ou givre dans la roue, non calculés ; l'humidité et la puissance latente sont surestimées.
 
 .. admonition:: Validation : ASHRAE 2008, ch. 25, exemple 1
    :class: validation

@@ -324,7 +324,7 @@ Batterie froide avec déshumidification — ``CoolingCoil``
 **Rôle** — batterie froide qui **refroidit et déshumidifie**. Le modèle repose
 sur la **droite de saturation** : l'air non traité (bypass) se mélange à l'air
 saturé au contact de la batterie (point de rosée ``T_sat``), pondéré par
-l'efficacité ``Eff`` et son complément le **facteur de bypass** ``FB = 1 - Eff``.
+le **facteur de contact** ``Eff`` et son complément le **facteur de bypass** ``FB = 1 - Eff``.
 
 **État de la batterie** :
 
@@ -346,23 +346,25 @@ Le calcul distingue plusieurs cas selon la position de l'air d'entrée :
 
   .. math::
 
-     Eff = \frac{T_{target} - T_{sat}}{T_{in} - T_{sat}}, \quad
-     h_{out} = h_{sat} + Eff\,(h_{in} - h_{sat}), \quad
-     w_{out} = w_{sat} + Eff\,(w_{target} - w_{sat})
+     Eff = \frac{T_{in} - T_{target}}{T_{in} - T_{sat}}, \quad
+     h_{out} = h_{sat} + FB\,(h_{in} - h_{sat}), \quad
+     w_{out} = w_{sat} + FB\,(w_{in} - w_{sat})
 
+  L'air sort à ``T_target`` en perdant de l'eau, car la surface est sous son point de rosée.
 * **Refroidissement sensible** (``w_in <= w_sat`` et ``T_in >= T_target``) :
-  ``w_out = w_in``, sortie amenée à ``T_target`` (pas de condensation).
+  ``w_out = w_in``, sortie amenée à ``T_target`` (pas de condensation), même formule pour ``Eff``.
 * **Sinon** : aucune action (``Eff = 0``, ``h_out = h_in``).
 
 Puis ``Q_th = (h_out - h_in) · F_dry`` (négatif).
 
-.. warning::
+**Consigne sous la température de surface** (``T_target < T_sat``) : l'air ne peut pas l'atteindre. Le cas intermédiaire est
+refusé (``ValueError``) ; le cas sensible rend quand même ``T_target``, avec un ``RuntimeWarning``.
 
-   **N'utilisez pas** ``CoolingCoil`` **si l'air entre plus sec que** ``w_target`` (cas
-   intermédiaire). Le modèle peut **ajouter** de l'eau à l'air et manquer ``T_target`` :
-   à 20 °C / 50 % (7,26 g/kg), avec une consigne de 18 °C, il rend 16,4 °C et 7,72 g/kg. Prenez
-   ``CoolingCoil_Expert``, qui garde l'humidité et sort à 18 °C (contrôle en fin de page). Dans le
-   cas sensible, ``Eff`` est en plus négative.
+.. note::
+
+   Jusqu'à la version 202612230300, le cas intermédiaire pouvait **ajouter** de l'eau à l'air et manquer ``T_target`` : à
+   20 °C / 50 % (7,26 g/kg), avec une consigne de 18 °C, il rendait 16,4 °C et 7,72 g/kg. Il rend maintenant 18,0 °C et
+   7,10 g/kg. ``bypass_model = "legacy"`` redonne l'ancien calcul. La déshumidification n'a pas changé.
 
 **Paramètres** (``__init__``) :
 
@@ -388,7 +390,10 @@ Puis ``Q_th = (h_out - h_in) · F_dry`` (négatif).
      - **Sans effet** : le code ne le lit pas
    * - ``Eff`` / ``FB``
      - ``0.8`` / ``0.2``
-     - Efficacité / facteur de bypass : **résultats**, une valeur saisie est écrasée
+     - Facteur de contact / facteur de bypass : **résultats**, une valeur saisie est écrasée
+   * - ``bypass_model``
+     - ``"mixing_line"``
+     - ``"legacy"`` : calcul des versions jusqu'à 202612230300 quand l'air entre plus sec que ``w_target``
    * - ``P_drop``
      - ``0``
      - Perte de charge air [Pa]
@@ -462,8 +467,13 @@ Piège : ``T_target`` ne règle pas la température de l'air séché
    mi_saison.calculate()
    oubli = CoolingCoil.Object()
    Air_connect(oubli.Inlet, mi_saison.Outlet)
+   try:
+       oubli.calculate()
+   except ValueError as refus:
+       print("T_target oublié :", refus)
+   oubli.T_target = 14
    oubli.calculate()
-   print(f"T_target oublié : sortie {oubli.Outlet.T:.1f} °C   HR {oubli.Outlet.RH:.0f} %   {oubli.Q_th:.1f} kW")
+   print(f"T_target = 14 : sortie {oubli.Outlet.T:.1f} °C   {oubli.Outlet.w:.2f} g/kg   {oubli.Q_th:.1f} kW")
 
 Sortie réelle :
 
@@ -472,12 +482,14 @@ Sortie réelle :
    T_target = 14 : sortie 11.2 °C   -62.6 kW
    T_target = 20 : sortie 11.2 °C   -62.6 kW
    après réchauffe : 14.0 °C   80 %   4.4 kW
-   T_target oublié : sortie 0.4 °C   HR 144 %   -53.0 kW
+   T_target oublié : CoolingCoil : T_target = 0 °C est sous la température de surface T_sat = 7 °C : l'air ne peut pas l'atteindre. Relevez T_target ou abaissez T_sat (w_target = 8 g/kg ne commande rien ici : l'air entrant est à 7.519 g/kg).
+   T_target = 14 : sortie 14.0 °C   6.65 g/kg   -26.5 kW
 
 * **Quand la batterie sèche l'air**, ``w_target`` et ``T_sat`` fixent la sortie. Pour souffler à 14 °C, ajoutez une
   batterie chaude : ici 4,4 kW.
 * **Donnez toujours** ``T_target``. Dès que l'air entre plus sec que ``w_target``, c'est lui qui commande, et son défaut
-  est 0 °C : le modèle rend alors un état impossible (144 % d'humidité), sans message.
+  est 0 °C, sous la surface de la batterie : le calcul est refusé. Si l'air est encore plus sec (sous l'humidité de
+  saturation à ``T_sat``), vous n'avez qu'un avertissement et l'air sort à 0 °C.
 
 Batterie froide sensible (consigne T) — ``CoolingCoil_Tc``
 ----------------------------------------------------------
@@ -557,8 +569,7 @@ toujours appliquée).
 
 .. note::
    Le code affecte ``Outlet.F = Inlet.F`` (annoté « à corriger » dans la
-   source) ; le débit d'air sec ``Outlet.F_dry`` reste correct. Une trace de
-   débogage (``print``) est émise à chaque appel de ``calculate()``.
+   source) ; le débit d'air sec ``Outlet.F_dry`` reste correct.
 
 **Exemple** (refroidissement sensible 30 → 24 °C) :
 
@@ -576,7 +587,6 @@ Sortie réelle :
 
 .. code-block:: text
 
-   self.F_dry= 1.576600018107948 self.Inlet.P= 101325 self.F= 1.601891835598436
                        CoolingCoil_Sensible
    T_in (C)                          30.000
    To_target (C)                     24.000
@@ -899,7 +909,7 @@ Contrôle : six exemples publiés
        b.calculate()
        ligne(f"HeatingCoilNUT, {nom}", 62.93, b.Q_th)
 
-   # air plus sec que w_target = 8 g/kg, consigne 18 °C : CoolingCoil ajoute de l'eau
+   # air plus sec que w_target = 8 g/kg, consigne 18 °C : CoolingCoil sèche un peu, Expert garde l'humidité
    entree = air(20, ah.Air_w(T_db=20, RH=50), 1.6)
    for module in (CoolingCoil, CoolingCoil_Expert):
        b = calcul(module, entree, w_target=8, T_target=18, T_sat=7)
@@ -913,12 +923,11 @@ Sortie réelle :
    HeatingCoil                                    publié  490.0 kW  modèle  490.9 kW  +0.2 %
    CoolingCoil                                    publié  197.0 kW  modèle  199.1 kW  +1.1 %
    CoolingCoil_Expert                             publié   67.6 kW  modèle   67.5 kW  -0.2 %
-   self.F_dry= 5.04 self.Inlet.P= 101325.0 self.F= 5.04
    CoolingCoil_Sensible                           publié   27.7 kW  modèle   27.9 kW  +0.7 %
    CoolingCoil_Tc                                 publié   46.6 kW  modèle   46.8 kW  +0.5 %
    HeatingCoilNUT, options conseillées            publié   62.9 kW  modèle   62.9 kW  -0.0 %
    HeatingCoilNUT, par défaut                     publié   62.9 kW  modèle   54.9 kW  -12.7 %
-   CoolingCoil        : entrée 7.26 g/kg, sortie 16.4 °C, 7.72 g/kg
+   CoolingCoil        : entrée 7.26 g/kg, sortie 18.0 °C, 7.10 g/kg
    CoolingCoil_Expert : entrée 7.26 g/kg, sortie 18.0 °C, 7.26 g/kg
 
 .. admonition:: Validation : ASHRAE 2021, ASHRAE 2008 et Çengel 2015
@@ -982,7 +991,7 @@ Sortie réelle :
    **Conclusion.** Les puissances sont justes à environ 1 % près, sauf ``HeatingCoilNUT`` sans ses deux
    options. Pour les batteries à sortie imposée, seul le bilan d'énergie est contrôlé : elles ne
    dimensionnent pas la surface. L'exemple de Çengel donne U et S à partir du résultat ; il contrôle la
-   formule, pas la valeur de U. ``CoolingCoil`` est faux quand l'air entre plus sec que ``w_target``.
+   formule, pas la valeur de U.
 
 Voir aussi
 ----------

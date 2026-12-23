@@ -14,8 +14,10 @@ Cycles thermodynamiques
    compressor
    centrale_air_comprime
    secheurs
+   sechoirs_dimensionnement
    turbine
    pompe
+   pompes_selection_vide
    detente_distributeurs
    echangeurs
    echangeur_pincement
@@ -48,6 +50,7 @@ Cycles thermodynamiques
    dessalement_evaporation
    distillation
    separation
+   separateurs_cyclones_filtres
    geothermie_solaire
    ng_heating_value
    ng_boiler_efficiency

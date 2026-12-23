@@ -19,10 +19,9 @@ Exemple : 100 kW de froid à −10 °C
 
 .. code-block:: python
 
-   from CoolProp.CoolProp import PropsSI
    from ThermodynamicCycles.AbsorptionChiller.WorkingPairs import get_pair
 
-   couple = get_pair("NH3-LiNO3 (Infante Ferreira 1984)")
+   couple = get_pair("NH3-LiNO3")          # modèle d'Infante Ferreira 1984
 
    def machine(T_gen, T_cond, T_abs, T_evap, echangeur=0.8, froid_kW=100.0):
        """Cycle à simple effet. Températures en °C ; echangeur = efficacité de l'échangeur de solution."""
@@ -32,11 +31,9 @@ Exemple : 100 kW de froid à −10 °C
            raise ValueError(f"générateur trop froid : solution riche {riche:.3f}, pauvre {pauvre:.3f}")
        circulation = (1 - pauvre) / (riche - pauvre)                 # kg de solution riche par kg de NH3
        T_retour = echangeur * T_abs + (1 - echangeur) * T_gen        # solution pauvre après l'échangeur
-       if T_retour >= 27 and pauvre <= 0.3021 - 0.34e-3 * T_retour - 0.272e-5 * T_retour ** 2:
-           raise ValueError(f"cristallisation : solution pauvre {pauvre:.3f} à {T_retour:.0f} °C")
+       couple.verifier_solution(T_retour, pauvre, "retour vers l'absorbeur")     # refuse une solution cristallisée
        recupere = (circulation - 1) * (couple.h_sol(T_gen, pauvre) - couple.h_sol(T_retour, pauvre))
-       # vapeur surchauffée : température du générateur, pression du condenseur
-       vapeur = PropsSI("H", "T", T_gen + 273.15, "P", P_haut * 1000, "ammonia") / 1000 - couple.h_offset_coolprop_kJ
+       vapeur = couple.h_vap(T_gen, P_haut)                          # surchauffée, à la pression du condenseur
        q_gen = vapeur + (circulation - 1) * couple.h_sol(T_gen, pauvre) - circulation * couple.h_sol(T_abs, riche) - recupere
        q_froid = couple.h_vap(T_evap) - couple.h_liq_refrig(T_cond)                  # kJ par kg de NH3
        debit = froid_kW / q_froid
@@ -59,7 +56,7 @@ Sortie réelle :
 Le COP est le froid produit divisé par la chaleur fournie. La consommation de la pompe de solution est négligée.
 
 ``get_pair`` rend ici la classe ``NH3LiNO3Pair`` du module ``ThermodynamicCycles.AbsorptionChiller.WorkingPairs_NH3LiNO3``,
-avec ``model="infante_ferreira_1984"``.
+avec ``model="infante_ferreira_1984"``, le modèle par défaut.
 
 .. figure:: ../images/002_nh3_lino3_equilibre.svg
    :alt: Pression d'équilibre de la solution ammoniac-nitrate de lithium selon la température et la concentration, et fraction d'ammoniac à l'équilibre sous les pressions de l'exemple
@@ -73,8 +70,8 @@ avec ``model="infante_ferreira_1984"``.
    minimale de la variante 2. Sous 1 167 kPa, la bibliothèque ne trouve aucun équilibre à 30 °C et en dessous : elle refuse le calcul.
 
 **Dans l'interface** : exemple « Absorption NH3-LiNO3 (Sun 1998 tab. 4 et 5) », menu **File > Exemples > 2 - Froid et
-cryogenie**, décrit dans :doc:`../interface/scenes/absorption_nh3_lino3_sun_1998_tab_4_et_5`. Cette scène surestime le COP : voir
-le premier piège.
+cryogenie**, décrit dans :doc:`../interface/scenes/absorption_nh3_lino3_sun_1998_tab_4_et_5`. Cette scène garde la vapeur saturée de Sun
+(réglage « Saturée à T générateur » du désorbeur) et surestime donc le COP : voir le premier piège.
 
 Paramètres à personnaliser
 --------------------------
@@ -148,45 +145,55 @@ Cas limites refusés
        try:
            print(nom, ":", calcul())
        except Exception as exc:
-           print(f"{nom} : {str(exc)[:110]}")
+           print(f"{nom} : {exc}")
 
    essai("source à 70 °C", lambda: machine(70, 30, 30, -10))
    essai("source trop chaude", lambda: machine(138, 30, 25, -5))
    essai("pression impossible", lambda: couple.w_rich(25, 5000))
    essai("couple inconnu", lambda: get_pair("NH3-NaSCN"))
 
-   # accepté à tort par la bibliothèque : générateur à 60 °C
+   # le composant Desorber : générateur à 60 °C, puis à 100 °C avec les deux états de vapeur
    from ThermodynamicCycles.Desorber.Desorber import Object as Desorber
-   generateur = Desorber()
-   generateur.pair, generateur.T_gen_degC, generateur.P_cond_kPa = couple, 60.0, 1167.0
-   generateur.Inlet.w_refrig, generateur.Inlet.F, generateur.Inlet.T = 0.5356, 1.0, 313.15
-   generateur.calculate()
-   print(f"Desorber à 60 °C : vapeur {generateur.mdot_refrig:.3f} kg/s")
+
+   def generateur(T_gen, vapeur="superheated"):
+       g = Desorber()
+       g.pair, g.T_gen_degC, g.P_cond_kPa, g.vapor_state = couple, T_gen, 1167.0, vapeur
+       g.Inlet.w_refrig, g.Inlet.F, g.Inlet.T = 0.5356, 1.0, 343.15
+       g.calculate()
+       return f"vapeur {g.mdot_refrig:.3f} kg/s, chaleur {g.Qg_W / 1000:.0f} kW"
+
+   essai("Desorber à 60 °C", lambda: generateur(60.0))
+   essai("Desorber à 100 °C", lambda: generateur(100.0))
+   essai("Desorber à 100 °C, vapeur saturée", lambda: generateur(100.0, "saturated"))
 
 Sortie réelle :
 
 .. code-block:: text
 
    source à 70 °C : générateur trop froid : solution riche 0.483, pauvre 0.497
-   source trop chaude : cristallisation : solution pauvre 0.275 à 48 °C
-   pression impossible : NH3-LiNO3 (Infante Ferreira 1984) : aucun équilibre à 25.00 °C et 5000.00 kPa ((1-X)^3 = -0.1593 hors de [0, 1
-   couple inconnu : couple inconnu 'NH3-NaSCN' (LiBr-H2O, NH3-H2O, NH3-LiNO3, NH3-LiNO3 (Infante Ferreira 1984))
-   Desorber à 60 °C : vapeur -0.022 kg/s
+   source trop chaude : NH3-LiNO3 : cristallisation du nitrate de lithium, retour vers l'absorbeur. La solution à 0.2751 de NH3 est à 47.60 °C et cristallise sous 55.05 °C (Infante Ferreira 1984, éq. 1 à 10). Baisser la température du générateur ou l'efficacité de l'échangeur de solution.
+   pression impossible : NH3-LiNO3 (Infante Ferreira 1984) : aucun équilibre à 25.00 °C et 5000.00 kPa ((1-X)^3 = -0.1593 hors de [0, 1])
+   couple inconnu : couple inconnu 'NH3-NaSCN' (LiBr-H2O, NH3-H2O, NH3-LiNO3, NH3-LiNO3 (Infante Ferreira 1984), NH3-LiNO3 (Raoult))
+   Desorber à 60 °C : Désorbeur : générateur trop froid. À 60.00 °C et 1167.00 kPa, la solution NH3-LiNO3 (Infante Ferreira 1984) en équilibre contient 0.5458 de réfrigérant (w_poor), autant ou plus que la solution riche entrante (w_rich = 0.5356) : aucune vapeur n'est produite. Augmenter T_gen_degC ou baisser P_cond_kPa.
+   Desorber à 100 °C : vapeur 0.245 kg/s, chaleur 430 kW
+   Desorber à 100 °C, vapeur saturée : vapeur 0.245 kg/s, chaleur 370 kW
 
-Les deux premiers refus viennent de la fonction ``machine``, pas de la bibliothèque. Le composant ``Desorber`` accepte un
-générateur trop froid et rend un débit de vapeur **négatif**. Vérifiez toujours que ``mdot_refrig`` est positif.
+Le premier refus vient de la fonction ``machine``, les autres de la bibliothèque. Jusqu'à la version 202612230300, ``Desorber``
+acceptait un générateur trop froid et rendait un débit de vapeur négatif.
 
 Pièges
 ------
 
-* **Vapeur du générateur.** ``couple.h_vap(T_gen)`` donne la vapeur saturée à cette température, donc à 62 bar pour 100 °C.
-  La vraie vapeur est surchauffée, à la pression du condenseur. ``Desorber`` et l'interface emploient ``h_vap`` : aux
-  températures du contrôle, leur COP vaut 0,708 au lieu de 0,614.
-  La fonction ``machine`` fait le calcul correct.
-* **Nom du couple.** ``get_pair("NH3-LiNO3")``, sans la mention « Infante Ferreira 1984 », donne un modèle simplifié, faux
-  en valeur : 12 % d'ammoniac dans la solution riche, pour 53,5 % publiés.
-* **Cristallisation.** La bibliothèque ne la contrôle pas. ``machine`` applique l'équation (1) d'Infante Ferreira à la
-  solution pauvre après l'échangeur, à partir de 27 °C ; plus bas, rien n'est contrôlé. Gardez une marge, aussi à l'arrêt.
+* **Vapeur du générateur.** Donnez la pression : ``couple.h_vap(T_gen, P_haut)``. Sans elle, ``h_vap(T_gen)`` rend la vapeur
+  saturée à cette température, donc à 62 bar pour 100 °C : aux températures du contrôle, le COP passe de 0,614 à 0,708.
+  ``Desorber`` prend la vapeur surchauffée par défaut ; ``vapor_state = "saturated"`` redonne le calcul des versions jusqu'à
+  202612230300.
+* **Nom du couple.** ``"NH3-LiNO3"`` désigne maintenant le modèle d'Infante Ferreira 1984. L'ancien modèle simplifié s'appelle
+  ``"NH3-LiNO3 (Raoult)"`` ; il est faux en valeur : 12 % d'ammoniac dans la solution riche, pour 53,5 % publiés.
+* **Cristallisation.** ``Desorber``, ``Absorber`` et ``SolutionHEX`` refusent une solution plus froide que sa température de
+  cristallisation (Infante Ferreira 1984, équations 1 à 10). Dans vos propres calculs, appelez ``verifier_solution``, comme
+  ``machine``. Gardez une marge, aussi à l'arrêt : les équations ne se raccordent qu'à 5 K près, et le modèle Raoult n'est pas
+  contrôlé.
 * **Ammoniac.** Le fluide est toxique et sous pression. La réglementation du site peut décider avant le COP.
 
 Contrôle : Sun 1998 et Infante Ferreira 1984
@@ -226,7 +233,7 @@ Sortie réelle :
 
    **Source** : D.-W. Sun, *Comparison of the performances of NH3-H2O, NH3-LiNO3 and NH3-NaSCN absorption refrigeration
    systems*, Energy Conversion and Management 39 (1998) 357-368, tables 4 et 5 p. 362-363. C. A. Infante Ferreira, Solar
-   Energy 32 (1984) 231-236 : équations (1), (11), (16) à (18), et températures optimales p. 231.
+   Energy 32 (1984) 231-236 : équations (1) à (11), (16) à (18), et températures optimales p. 231.
    **Montage** : code ci-dessus, échangeur de solution à 80 %. Infante Ferreira ne précise pas, p. 231, l'échangeur de ses
    optimums.
 

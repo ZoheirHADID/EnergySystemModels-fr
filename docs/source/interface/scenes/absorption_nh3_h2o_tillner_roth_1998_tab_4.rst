@@ -48,13 +48,13 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - T° riche préchauffée (°C) = 71.80 ; T° pauvre refroidie (°C) = 38.43 ; Chaleur échangée (kW) = 15.406
    * - Générateur
      - Générateur (désorbeur)
-     - Fraction réfrigérant pauvre (-) = 0.1971 ; Débit réfrigérant (kg/s) = 0.01667 ; Chaleur générateur (kW) = 33.639
+     - Fraction réfrigérant pauvre (-) = 0.1971 ; Débit réfrigérant (kg/s) = 0.01667 ; Chaleur générateur (kW) = 36.582
    * - Détendeur solution
      - Détendeur de solution
      - T° sortie (°C) = 38.43 ; Écart à l'équilibre aval (K) = non évalué (couple NH3-H2O)
    * - Condenseur
      - Condenseur
-     - Q_cond (kW) = 15.633 ; Tcond(°C) = 13.55
+     - Q_cond (kW) = 18.576 ; Tcond(°C) = 13.55
    * - Détendeur réfrigérant
      - Détendeur
      - Q_exp (kW) = 0.000 ; Tcond(°C) = -25.12
@@ -94,7 +94,7 @@ Validation : Table 4 p. 79 et 82 (propriétés : Pátek & Klomfar 1995 éq. 6, 9
 
 **Écart connu du modèle, déclaré.** Pátek & Klomfar contre Tillner-Roth : T de bulle à 0,3 K (20 °C) et 0,7 K (110 °C), soit 1,9e-3 et 2,9e-3 en fraction massique.
 
-**Conclusion.** Relevé du 2026-12-20 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-23 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -4207,3 +4207,12 @@ expliqués dans la page.
 - **Bibliothèque.** Défauts trouvés en rédigeant et corrigés dans cette version : condensat de l'économiseur, cheminée (kf négatif), ventilo-convecteur (local sursaturé), résultats périmés après un refus.
 - **Banc.** Trois pages neuves au cran 5. **Cliquet.** 0 nom faux. **Build.** `sphinx -W --keep-going -q` rc 0.
 - **Suivant.** Pages des classes de VB103 (pompes, vide), VB105 (séchoirs) et VB112 (séparateurs) ; pompe volumétrique, épaisseur économique ; pages des quatorze scènes du 23/12.
+
+## 2026-12-23 (288) — Pompes et vide, séchoirs, séparateurs ; neuf pages corrigées
+
+- **Unité.** Trois pages neuves : `002-thermodynamic_cycles/pompes_selection_vide`, `sechoirs_dimensionnement`, `separateurs_cyclones_filtres` (bibliothèque `78c6d297`, version 202612230430).
+- **Corrigé.** Neuf pages dont les sorties ou les pièges décrivaient des défauts signalés le 10/12 et maintenant corrigés (VB30 à VB33, VB39, VB40, VB60, VB64) : `froid_absorption`, `absorption_froid_negatif`, `echangeur_pincement`, `pertes_cycle`, `groupe_froid_charge_partielle`, `pompe`, `composant_recuperateur_plaques`, `composant_recuperateur_roue`, `batteries`. Scènes d'absorption régénérées.
+- **Bibliothèque.** Défauts trouvés en rédigeant et corrigés dans cette version : port de sortie gardant l'ancien calcul après un refus, goutte calculée présentée comme saisie, survitesse de pompe non signalée.
+- **Banc.** Trois pages neuves mesurées, neuf pages remesurées sans recul. **Cliquet.** 4 378 citations, 0 nom faux. **Build.** `sphinx -W --keep-going -q` rc 0.
+- **Reste.** `images/002_pinch_balance_pincement.svg` tracée avec l'ancien profil (écart de moins de 1 % en puissance, dit en légende).
+- **Suivant.** Pages des quatorze scènes du 23/12 (génération complète de `scenes_exemple.py`), pompe volumétrique, épaisseur économique ; `batteries` et CTA après VB119 et VB58.

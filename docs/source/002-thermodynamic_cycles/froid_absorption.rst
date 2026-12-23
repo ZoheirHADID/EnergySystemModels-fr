@@ -109,6 +109,8 @@ et :math:`h_{vap}` provient du port vapeur (``Vapor_Inlet.h``) sinon de
 ``pair.h_vap(T_vap)``. Le titre d'équilibre initial ``w_rich`` est d'abord évalué par
 ``pair.w_rich(T_abs, P_evap)`` puis **réajusté par le bilan de masse** ci-dessus.
 
+Avec le couple ``NH3-LiNO3``, une solution cristallisée à l'entrée ou à la sortie est refusée (``ValueError``).
+
 Paramètres
 ~~~~~~~~~~
 
@@ -199,7 +201,7 @@ Connecteurs
      - solution pauvre (``.w_refrig`` = ``w_poor``, ``.T`` = ``T_gen``)
    * - ``Vapor_Outlet``
      - sortie
-     - réfrigérant vapeur à ``T_gen`` (``.F``, ``.h``)
+     - réfrigérant vapeur à ``T_gen`` et ``P_cond`` (``.F``, ``.h``)
 
 Équations
 ~~~~~~~~~
@@ -221,7 +223,10 @@ Chaleur motrice au générateur :
    Q_g = m_{refrig}\,h_{vap} + m_{poor}\,h_{poor} - m_{rich}\,h_{rich}
 
 avec :math:`h_{rich} = h_{sol}(T_{in}, w_{rich})`, :math:`h_{poor} = h_{sol}(T_{gen}, w_{poor})`
-et :math:`h_{vap} = h_{vap}(T_{gen})`.
+et :math:`h_{vap} = h_{vap}(T_{gen}, P_{cond})` : la vapeur sort surchauffée.
+
+Un générateur trop froid est refusé (``ValueError``) : si ``w_poor`` atteint ``w_rich``, aucune vapeur n'est produite. Avec le
+couple ``NH3-LiNO3``, une solution pauvre cristallisée est refusée aussi.
 
 Paramètres
 ~~~~~~~~~~
@@ -239,8 +244,12 @@ Paramètres
      - Température du générateur (chaleur motrice)
      - 90.0 °C
    * - ``P_cond_kPa``
-     - Pression du condenseur (titre d'équilibre pauvre)
+     - Pression du condenseur (titre d'équilibre pauvre, état de la vapeur)
      - None (kPa)
+   * - ``vapor_state``
+     - État de la vapeur produite. ``'saturated'`` : vapeur saturée à ``T_gen``, calcul des versions jusqu'à 202612230300 ;
+       sans effet avec LiBr-H2O
+     - ``'superheated'``
    * - ``Inlet.w_refrig``
      - Fraction massique de réfrigérant de la solution riche (**requis**)
      - — (0..1)
@@ -295,13 +304,12 @@ Absorbeur et désorbeur acceptent n'importe quel fournisseur de couple. La fabri
 
 Couples disponibles : ``LiBr-H2O`` (réfrigérant = eau, absorbant LiBr non volatil),
 ``NH3-H2O`` (réfrigérant = ammoniac, rectifieur idéal supposé, enthalpies via
-:ref:`AmmoniaWater <froid_abs_ammoniawater>`) et ``NH3-LiNO3`` (modèle simplifié
-Raoult idéal, **non quantitatif**). Pour des valeurs utilisables avec le nitrate de
-lithium, demandez ``"NH3-LiNO3 (Infante Ferreira 1984)"`` :
-voir :doc:`absorption_froid_negatif`.
+:ref:`AmmoniaWater <froid_abs_ammoniawater>`) et ``NH3-LiNO3`` (corrélations
+d'Infante Ferreira 1984, voir :doc:`absorption_froid_negatif`). L'ancien modèle simplifié du nitrate de
+lithium, **non quantitatif**, reste disponible sous le nom ``"NH3-LiNO3 (Raoult)"``.
 
-Avec un couple à l'ammoniac, ``Desorber`` sous-estime la chaleur du générateur : il prend
-la vapeur saturée au lieu de la vapeur surchauffée. La même page chiffre l'écart.
+Avec un couple à l'ammoniac, la vapeur surchauffée augmente la chaleur du générateur par rapport aux versions jusqu'à
+202612230300, qui prenaient la vapeur saturée. La page :doc:`absorption_froid_negatif` chiffre l'écart.
 
 
 .. _froid_abs_chiller:
@@ -551,10 +559,10 @@ Lecture :
   du LiBr), et le COP de 1,07 dépasse le COP ≈ 0,7 d'un simple effet rappelé
   plus haut : ``eta_II`` constant n'a plus de sens à ces températures.
 
-Cas limites : aucun n'est refusé
+Cas limites : un seul est refusé
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Le modèle ne lève aucune exception, même hors de son domaine :
+Le modèle refuse un évaporateur sous 0 °C, car l'eau gèle. Les autres cas hors domaine passent sans message :
 
 .. code-block:: python
 
@@ -562,12 +570,17 @@ Le modèle ne lève aucune exception, même hors de son domaine :
 
     cas = {"chaleur motrice 65 °C, rejet 35 °C": dict(T_gen_degC=65),
            "chaleur motrice 130 °C, rejet 30 °C": dict(T_gen_degC=130, T_cond_degC=30, T_abs_degC=30),
-           "évaporation 40 °C > condensation 35 °C": dict(T_evap_degC=40)}
+           "évaporation 40 °C > condensation 35 °C": dict(T_evap_degC=40),
+           "évaporation -5 °C": dict(T_evap_degC=-5)}
     for nom, reglage in cas.items():
         ac = AbsorptionChiller()
         for attribut, valeur in reglage.items():
             setattr(ac, attribut, valeur)
-        ac.calculate()                      # aucune exception
+        try:
+            ac.calculate()
+        except ValueError as refus:
+            print(f"{nom} : {refus}")
+            continue
         print(f"{nom:40s}: COP {ac.COP_out:6.3f}, plage {ac.degassing_range:5.1f} %, "
               f"X concentré {ac.X_concentrated:4.1f} %")
 
@@ -578,6 +591,7 @@ Sortie réelle :
    chaleur motrice 65 °C, rejet 35 °C      : COP  0.378, plage  -2.3 %, X concentré 53.3 %
    chaleur motrice 130 °C, rejet 30 °C     : COP  1.269, plage  17.1 %, X concentré 70.0 %
    évaporation 40 °C > condensation 35 °C  : COP -4.363, plage  19.7 %, X concentré 64.7 %
+   évaporation -5 °C : LiBr-H2O : évaporateur à -5.00 °C impossible, le réfrigérant est l'eau et gèle à 0 °C. Froid négatif : prendre un couple à l'ammoniac (NH3-H2O ou NH3-LiNO3).
 
 Pièges (AbsorptionChiller)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~

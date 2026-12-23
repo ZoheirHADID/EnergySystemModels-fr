@@ -177,53 +177,75 @@ Le rendement de **régime établi est inchangé** : l'option ajoute huit lignes
 Mode simulation : un profil de demande
 --------------------------------------
 
-Déduire la fréquence d'une charge **moyenne** ne suffit pas. Tognoli et al.
-(2018) le montrent : ce sont les **pics et les creux** qui cassent une
-chaudière. Une heure à 10 % du nominal fait plus de dégâts qu'un service
-régulier à 30 %.
+Une charge **moyenne** ne dit pas quand la chaudière s'arrête : 30 % toute la journée et une alternance de 90 % et de
+10 % ne donnent pas les mêmes cycles. ``simuler_profil()`` déroule un **profil** de demande et compte les arrêts et les
+redémarrages.
 
-``simuler_profil()`` déroule un **profil** et compte les arrêts et les redémarrages :
+Donnez aussi ``energie_differentiel_kWh`` : la chaleur stockée entre la pression de démarrage et la pression d'arrêt, soit la
+capacité thermique (eau et métal) multipliée par l'écart de température. Sous la première allure, c'est elle qui fixe la durée
+des cycles. Elle n'a pas de valeur par défaut.
 
 .. code-block:: python
 
+    import warnings
     from ThermodynamicCycles.Combustion.CyclingLosses import Object as Cycle
 
     # 40 min à 90 % du nominal, 40 min à 10 % (sous la 1re allure), 40 min à 90 %
     profil = [0.9] * 40 + [0.1] * 40 + [0.9] * 40
-    for regulation, inertie in ((True, 60.0), (True, 120.0), (False, 60.0), (False, 120.0)):
+
+    def simulation(**reglages):
         c = Cycle()
         c.puissance_nominale_kW, c.rendement_etabli, c.p_min_fraction = 1000.0, 0.80, 0.60
         c.profil_demande, c.pas_profil_s = profil, 60.0
-        c.regulation_pid, c.inertie_s = regulation, inertie
-        r = c.simuler_profil()
-        print(f"PID={regulation!s:5} inertie {inertie:3.0f} s : {r['temps_arret_s'] / 60:2.0f} min d'arrêt, "
-              f"{r['demarrages']} démarrage, refroidissement {r['perte_refroidissement_kWh']:4.1f} kWh, "
+        for nom, valeur in reglages.items():
+            setattr(c, nom, valeur)
+        return c.simuler_profil()
+
+    for energie in (5.0, 10.0, 20.0, 40.0):
+        r = simulation(energie_differentiel_kWh=energie)
+        print(f"{energie:2.0f} kWh : {r['demarrages']:2d} démarrages, {r['temps_arret_s'] / 60:2.0f} min d'arrêt, "
+              f"balayages {r['perte_balayages_kWh']:4.1f} kWh, refroidissement {r['perte_refroidissement_kWh']:4.1f} kWh, "
               f"rendement {100 * r['rendement_corrige']:.2f} %")
+
+    # variante : sans cette donnée, les cycles sous la 1re allure ne sont pas comptés
+    for regulation in (True, False):
+        with warnings.catch_warnings(record=True) as messages:
+            warnings.simplefilter("always")
+            r = simulation(regulation_pid=regulation)
+        print(f"sans donnée, PID={regulation!s:5} : {r['demarrages']} démarrage, {r['temps_arret_s'] / 60:.0f} min d'arrêt, "
+              f"non fourni {r['non_fournie_kWh']:.1f} kWh, rendement {100 * r['rendement_corrige']:.2f} %")
+    print(messages[0].category.__name__, ":", str(messages[0].message)[:74])
 
 Sortie réelle :
 
 .. code-block:: text
 
-    PID=True  inertie  60 s : 41 min d'arrêt, 1 démarrage, refroidissement 11.5 kWh, rendement 79.23 %
-    PID=True  inertie 120 s : 42 min d'arrêt, 1 démarrage, refroidissement 11.7 kWh, rendement 79.21 %
-    PID=False inertie  60 s : 77 min d'arrêt, 1 démarrage, refroidissement 20.5 kWh, rendement 78.78 %
-    PID=False inertie 120 s : 80 min d'arrêt, 0 démarrage, refroidissement 21.5 kWh, rendement 78.93 %
+     5 kWh : 11 démarrages, 33 min d'arrêt, balayages 43.9 kWh, refroidissement 16.1 kWh, rendement 77.08 %
+    10 kWh :  6 démarrages, 33 min d'arrêt, balayages 23.9 kWh, refroidissement 12.7 kWh, rendement 78.19 %
+    20 kWh :  3 démarrages, 33 min d'arrêt, balayages 12.0 kWh, refroidissement 10.5 kWh, rendement 78.88 %
+    40 kWh :  2 démarrages, 32 min d'arrêt, balayages  8.0 kWh, refroidissement  9.6 kWh, rendement 79.12 %
+    sans donnée, PID=True  : 1 démarrage, 42 min d'arrêt, non fourni 81.7 kWh, rendement 79.16 %
+    sans donnée, PID=False : 1 démarrage, 41 min d'arrêt, non fourni 66.7 kWh, rendement 79.18 %
+    DemandeNonFournieWarning : profil de demande : 66.7 kWh sur 1266.7 ne sont pas fournis, la chaudiere
 
-Avec la régulation PID, la chaudière s'arrête pendant les 40 min à faible demande, puis redémarre : c'est le résultat attendu.
+**Plus le stock est petit, plus la chaudière démarre.** De 40 à 5 kWh, on passe de 2 à 11 démarrages et le rendement perd
+2 points. Le même calcul sert aux deux régulations.
 
-.. warning::
+**Sans** ``energie_differentiel_kWh``, la chaudière simulée reste arrêtée pendant la demande à 10 %. La chaleur manquante est
+retirée de la chaleur utile, publiée dans ``non_fournie_kWh`` et signalée par un avertissement. Le rendement affiché paraît
+meilleur, mais il oublie les cycles : ne le retenez pas.
 
-   **N'utilisez pas** ``regulation_pid = False`` **pour l'instant.** En tout-ou-rien, la puissance simulée s'approche de la
-   première allure sans l'atteindre, et la chaudière ne redémarre pas quand la demande revient : 37 min de retard avec une
-   inertie de 60 s, aucun redémarrage avec 120 s, la valeur par défaut. L'écart avec le PID ne mesure donc pas un gain de
-   régulation. Une version précédente de cette page concluait à +0,45 point : c'était faux.
+.. admonition:: Ne comparez pas le PID et le tout-ou-rien avec ce modèle
+   :class: warning
 
-**Deux autres limites.**
+   L'écart entre les deux lignes « sans donnée » ne vient que de la minute de réponse du brûleur (``inertie_s``). Tognoli et al.
+   (2018) ne simulent que des chaudières sous PID : l'article ne chiffre pas de gain par rapport au tout-ou-rien.
 
-* **Sous la première allure, la chaudière simulée reste arrêtée.** Une vraie chaudière alterne marche et arrêt pour fournir
-  ces 10 %. Le profil ne compte pas ces cycles : relevez-les et saisissez ``cycles_par_heure``.
-* **Lisez le résultat de** ``simuler_profil()``, **pas celui de** ``calculate()``. Ce dernier reprend le nombre de démarrages du
-  profil, mais garde ``charge_moyenne_kW`` (300 par défaut) au lieu de la charge du profil.
+**Ce qui a changé.** Jusqu'à la version 202612230300, le tout-ou-rien ne redémarrait pas ou redémarrait en retard, et la chaleur
+non fournie comptait comme utile. ``methode_profil = "historique"`` redonne cet ancien calcul.
+
+``calculate()`` reprend maintenant la charge, les pertes et le rendement du profil, ramenés à la journée. ``charge_moyenne_kW``
+n'intervient plus dès qu'un profil est donné, sauf si vous imposez ``cycles_par_heure``.
 
 Les paramètres de la simulation :
 
@@ -242,13 +264,19 @@ Les paramètres de la simulation :
      - durée d'un point du profil
    * - ``regulation_pid``
      - ``True``
-     - PID sur la demande ; ``False`` = tout-ou-rien pur
+     - PID sur la demande ; ``False`` = tout-ou-rien. Sans effet si ``energie_differentiel_kWh`` est donnée
+   * - ``energie_differentiel_kWh``
+     - ``None``
+     - chaleur stockée entre démarrage et arrêt (kWh). À donner dès que le profil passe sous la première allure
+   * - ``methode_profil``
+     - ``'corrigee'``
+     - ``'historique'`` : calcul des versions jusqu'à 202612230300
    * - ``Kp_pid`` / ``Ki_pid`` / ``Kd_pid``
      - 1,5 / 2e-3 / 0
      - réglage du PID (sortie en fraction du nominal)
    * - ``inertie_s``
      - 120 s
-     - réponse du premier ordre de la puissance délivrée
+     - réponse du premier ordre de la puissance délivrée, en régulation PID seulement
    * - ``temporisation_min_s``
      - 0
      - durée minimale d'une marche (protection du brûleur)
@@ -258,12 +286,14 @@ autour de son dernier ``output`` ; la mesure qu'on lui présente est la puissanc
 **réellement délivrée**, pas la consigne. Sans cela, le régulateur garderait une
 mémoire qu'aucune chaleur ne justifie.
 
+Si le pas du profil est trop long devant l'inertie, la boucle PID oscille et crée de faux démarrages. Le modèle découpe alors le
+pas (``sous_pas`` du résultat). Au-delà de 200 sous-pas, il refuse le calcul avec une ``ValueError``.
+
 .. admonition:: Les constantes du PID sont à ajuster
    :class: warning
 
    Les valeurs par défaut sont des valeurs de départ. Un cycle de chaudière a un
-   comportement non linéaire qu'aucun PID linéaire ne décrit exactement ; Tognoli
-   et al. ajustent leurs gains sur chaque configuration. Réglez ``Kp_pid`` et
+   comportement non linéaire qu'aucun PID linéaire ne décrit exactement. Réglez ``Kp_pid`` et
    ``Ki_pid`` sur vos relevés avant de conclure sur un rendement.
 
 .. _pertes_cycle_nuit:
@@ -310,6 +340,8 @@ Sortie réelle :
      8 h/j : pertes 211.7 kWh/j, utile 2400 kWh/j, rendement 74.73 %
     nuit : 16.0 h d'arrêt, 1 démarrage, 246 kWh
     rendement de la journée, nuit comprise : 69.42 %
+
+Le calcul de la nuit signale 16,7 kWh non fournis : c'est la minute de redémarrage du matin, sans effet sur ces pertes.
 
 La nuit coûte plus que les 32 cycles de la journée : 246 kWh contre 212. Le rendement passe de 74,7 à 69,4 %.
 
@@ -373,6 +405,8 @@ Ce que le modèle ne fait pas
 - **Il ne résout pas la dynamique de pression.** Le profil est déroulé et les
   pertes de Gibbs sont appliquées aux durées d'arrêt **réelles**, mais la
   température instantanée de l'eau n'est pas calculée.
+- **Le nombre de cycles sous la première allure n'est comparé à aucune mesure publiée.** Le cycle suit la description
+  de Heselton (*Boiler Operator's Handbook*, 2005, p. 104 et 309) ; seul son bilan d'énergie est vérifié.
 - **Il ne donne pas la durée de balayage d'une installation particulière.** La
   règle « ≥ 5 renouvellements et ≥ 5 min » vient de NFPA 85 citée par
   Fabricius ; votre bureau de contrôle peut imposer autre chose. Renseignez
@@ -520,7 +554,7 @@ déplacer un résultat existant.
 
 **Conclusion.** Les pertes de cycle sont validées sur **trois règles sourcées**
 (NFPA 85 pour la durée minimale, cinq renouvellements pour le volume, Gibbs éq. 3
-pour la perte de veille) et sur **43 tests** qui couvrent aussi l'invariance du cas
+pour la perte de veille) et sur des tests qui couvrent aussi l'invariance du cas
 permanent. La règle du maximum entre durée minimale et renouvellements est celle qui
 a le plus de conséquence pratique : elle triple le balayage d'un grand foyer.
 
@@ -571,7 +605,11 @@ Ce qu'on personnalise
    * - ``profil_demande`` / ``pas_profil_s``
      - ``None`` / 60 s
      - Un profil de charge pas à pas, qui fait **simuler** le cycle au lieu de le
-       postuler.
+       postuler. Il remplace alors ``charge_moyenne_kW``.
+   * - ``energie_differentiel_kWh``
+     - ``None``
+     - La chaleur stockée entre démarrage et arrêt. Plus elle est grande, moins la chaudière démarre sous la première
+       allure.
 
 Variante exécutée : la règle du maximum entre NFPA et renouvellements
 ----------------------------------------------------------------------

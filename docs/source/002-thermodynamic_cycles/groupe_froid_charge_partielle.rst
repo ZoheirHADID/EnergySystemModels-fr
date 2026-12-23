@@ -150,7 +150,8 @@ Cas limites
    # acceptés, mais avec un avertissement à lire
    for demande in (80, 120, 1300):
        r = groupe.calculer(demande, capacite)
-       print(f"{demande} kW demandés : {r['q_froid_kW']:.0f} kW rendus, {r['w_comp_kW']:.1f} kW au compresseur")
+       print(f"{demande} kW demandés : {r['q_froid_kW']:.0f} kW rendus, {r['non_couvert_kW']:.0f} kW non couverts, "
+             f"{r['w_comp_kW']:.1f} kW au compresseur")
        print("   ", r["avertissements"][0])
 
 Sortie réelle :
@@ -160,11 +161,11 @@ Sortie réelle :
    un seul point : il faut au moins deux points (PLR, facteur) mesures : une courbe PLR ne se deduit pas, elle s'essaie (AHRI 550/590, EN 14511) ou vient du constructeur
    charge en % : les PLR doivent etre dans [0 ; 1] (recu 25.00 a 100.00)
    demande négative : demande de froid negative (-50.0) : une machine ne produit pas de chaleur par ce modele
-   80 kW demandés : 0 kW rendus, 0.0 kW au compresseur
+   80 kW demandés : 0 kW rendus, 80 kW non couverts, 0.0 kW au compresseur
        PLR = 0.080 sous le seuil de coupure 0.10 : groupe a l'arret, la demande n'est pas couverte
-   120 kW demandés : 120 kW rendus, 38.2 kW au compresseur
+   120 kW demandés : 120 kW rendus, 0 kW non couverts, 38.2 kW au compresseur
        PLR = 0.120 hors de la plage mesuree [0.15 ; 1.00] : facteur extrapole a plat
-   1300 kW demandés : 1300 kW rendus, 260.0 kW au compresseur
+   1300 kW demandés : 1000 kW rendus, 300 kW non couverts, 200.0 kW au compresseur
        PLR = 1.300 > 1 : la demande depasse la capacite, le groupe ne peut la fournir seul (appoint ou seconde machine requis)
 
 .. figure:: ../images/002_courbe_plr_facteur.svg
@@ -179,11 +180,9 @@ Sortie réelle :
    soit les 38,2 kW au compresseur pour 120 kW ci-dessus. Les 14 points de contrôle (croix) sont ceux de la
    section « Contrôle » plus bas.
 
-.. warning::
-
-   **Au-delà de la capacité, le résultat est faux.** Pour 1 300 kW demandés à un groupe de 1 000 kW, le modèle
-   rend 1 300 kW de froid. Limitez la demande avant l'appel : ``min(demande, capacite)``. Le défaut est
-   signalé à la bibliothèque.
+**Au-delà de la capacité, le groupe rend sa capacité.** Pour 1 300 kW demandés à un groupe de 1 000 kW, vous lisez 1 000 kW
+dans ``q_froid_kW`` et 300 kW dans ``non_couvert_kW``. Jusqu'à la version 202612230300, le modèle rendait 1 300 kW : refaites
+les bilans où la demande dépassait la capacité.
 
 Pièges
 ------
@@ -195,7 +194,7 @@ Pièges
 * **La courbe vaut pour ses conditions d'essai.** Celle de l'exemple suppose une eau de condenseur plus froide
   à charge réduite. À température constante, la même figure donne une puissance plus élevée.
 * **Sous le seuil, la demande n'est pas couverte.** Le modèle ne simule pas les marches-arrêts. Additionnez
-  ``q_froid_kW``, pas la demande, et lisez ``avertissements``.
+  ``q_froid_kW``, pas la demande, et contrôlez le cumul de ``non_couvert_kW`` sur la saison.
 * **Sous le premier point mesuré, l'EER est supposé constant** : la consommation est sous-estimée.
 
 Contrôle : la courbe publiée par l'ASHRAE

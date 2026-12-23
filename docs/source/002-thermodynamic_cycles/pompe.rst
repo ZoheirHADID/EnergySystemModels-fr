@@ -582,10 +582,17 @@ Pièges du NPSH
 .. code-block:: python
 
     p = pompe(20, 300, hauteur_bache=1.0, pertes=0.5)
-    try:
-        p.calculate()                        # second calcul de la même pompe
-    except ValueError as erreur:
-        print("second calcul :", erreur)
+    print(f"eau à 20 °C : disponible {p.npsh_available:.2f} m, marge {p.npsh_margin:.2f} m")
+
+    # la même pompe, eau passée à 95 °C sans rappeler calculate()
+    p.Inlet.h = PropsSI("H", "P", p.Inlet.P, "T", 95 + 273.15, "water")
+    p.compute_npsh()
+    print(f"eau à 95 °C, compute_npsh() seul : disponible {p.npsh_available:.2f} m, marge {p.npsh_margin}")
+
+    p.Inlet.F = 300 / 3600 * PropsSI("D", "P", p.Inlet.P, "T", 95 + 273.15, "water")
+    p.calculate()                            # second calcul de la même pompe
+    p.compute_npsh()
+    print(f"eau à 95 °C, calculate() rappelé : disponible {p.npsh_available:.2f} m, marge {p.npsh_margin:.2f} m, {p.cavitation_state}")
 
     p = pompe(20, 360, hauteur_bache=1.0, pertes=0.5)                        # au-delà des 350 m³/h du catalogue
     print("hors catalogue :", p.npsh_margin, p.cavitation_state)
@@ -594,11 +601,15 @@ Sortie réelle :
 
 .. code-block:: text
 
-    second calcul : Found array with dim 3, while dim <= 2 is required by PolynomialFeatures.
+    eau à 20 °C : disponible 10.61 m, marge 8.05 m
+    eau à 95 °C, compute_npsh() seul : disponible 2.27 m, marge None
+    eau à 95 °C, calculate() rappelé : disponible 2.27 m, marge -0.29 m, cavitation
     hors catalogue : None None
 
-* **Créez une nouvelle pompe pour chaque cas.** En mode courbe, un second ``calculate()`` échoue. ``compute_npsh()`` seul
-  garde la température du premier calcul. Les deux défauts sont signalés à la bibliothèque.
+* **Rappelez** ``calculate()`` **puis** ``compute_npsh()`` **quand l'aspiration change.** Une même pompe peut être recalculée.
+  ``compute_npsh()`` seul relit la température, mais pas le débit : avec un NPSH requis donné par une courbe, la marge vaut alors
+  ``None``. Jusqu'à la version 202612230300, le second ``calculate()`` échouait en mode courbe et ``compute_npsh()`` gardait
+  l'ancienne température.
 * **``'ok'`` ne suffit pas.** Le seuil de 0,5 m ne vient d'aucune norme. Crane vise un rapport disponible / requis de 1,3 dans
   l'exemple ci-dessous.
 * **Une marge nulle, c'est déjà la cavitation.** Le NPSH du catalogue est mesuré quand la hauteur a déjà chuté de 3 %.

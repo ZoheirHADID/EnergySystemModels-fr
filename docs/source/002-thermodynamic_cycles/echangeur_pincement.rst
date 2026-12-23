@@ -50,9 +50,9 @@ Sortie réelle :
 
 .. code-block:: text
 
-   chaleur récupérée  42.5 kW
-   eau                15 -> 48.9 °C
-   surface            4.6 m²
+   chaleur récupérée  42.3 kW
+   eau                15 -> 48.7 °C
+   surface            4.5 m²
    pincement          3.0 K, position : internal
 
 ``internal`` : le pincement est à l'intérieur, au point où l'ammoniac commence à condenser. L'eau sort plus chaude que les
@@ -68,10 +68,11 @@ Ce que coûte un pincement plus petit
 
    Même montage, débit d'eau porté à 0,8 kg/s, pincement variable de 0,5 à 20 K. La puissance récupérée
    (bleu, axe gauche) diminue quand le pincement augmente ; la surface avec U = 800 W/m².K (rouge, axe droit)
-   suit la même pente. Le trait pointillé marque la bascule mesurée de la position du pincement : entre 18
+   suit la même pente. Le trait pointillé marque la bascule mesurée de la position du pincement : entre 19
    et 20 K il quitte l'intérieur (``internal``) et passe en sortie chaude (``hot_outlet``) — l'ammoniac sort
-   entièrement condensé. Passer de 20 à 1 K multiplie la chaleur récupérée par 4 (20,9 → 84,7 kW), mais la
-   surface passe de 0,6 à 14,5 m² : c'est ce compromis que règle le pincement.
+   entièrement condensé. Passer de 20 à 1 K multiplie la chaleur récupérée par 4 (20,9 → 84,5 kW), mais la
+   surface passe de 0,6 à 14,3 m² : c'est ce compromis que règle le pincement. Courbes tracées avec l'ancien profil
+   (``saturation_points = False``) : la puissance y est trop haute de moins de 1 %, la surface de 12 % à 0,5 K et de 1 % à 1 K.
 
 Paramètres à personnaliser
 --------------------------
@@ -89,7 +90,10 @@ Paramètres à personnaliser
    * - ``U``
      - Coefficient d'échange (W/m².K). Il ne change que la surface, pas la puissance.
    * - ``n_segments``
-     - Nombre de points contrôlés le long de l'échangeur. 40 par défaut ; l'exemple en prend 100.
+     - Nombre de tranches de chaleur égale le long de l'échangeur. 40 par défaut ; l'exemple en prend 100.
+   * - ``saturation_points``
+     - ``True`` par défaut : les points de bulle et de rosée des deux fluides sont contrôlés en plus des tranches. ``False``
+       redonne le calcul des versions jusqu'à 202612230300.
    * - ``P_drop``, ``P_drop_2``
      - Pertes de charge (Pa), appliquées aux sorties seulement.
 
@@ -121,18 +125,18 @@ Sortie réelle :
 
 .. code-block:: text
 
-   eau 0.2 kg/s    35.3 kW   sortie 57.2 °C    3.8 m²   internal
-   eau 0.5 kg/s    56.6 kW   sortie 42.1 °C    6.4 m²   internal
-   eau 1.0 kg/s    92.3 kW   sortie 37.1 °C   11.3 m²   internal
+   eau 0.2 kg/s    35.2 kW   sortie 57.1 °C    3.7 m²   internal
+   eau 0.5 kg/s    56.5 kW   sortie 42.0 °C    6.3 m²   internal
+   eau 1.0 kg/s    92.0 kW   sortie 37.0 °C   11.2 m²   internal
    eau 3.0 kg/s   141.3 kW   sortie 26.3 °C   11.7 m²   hot_outlet
-   pincement 10 K   vapeur 435 kg/h   fumées à 164 °C   131 m²
-   pincement 20 K   vapeur 399 kg/h   fumées à 175 °C   93 m²
-   pincement 40 K   vapeur 327 kg/h   fumées à 198 °C   57 m²
+   pincement 10 K   vapeur 434 kg/h   fumées à 164 °C   130 m²
+   pincement 20 K   vapeur 398 kg/h   fumées à 175 °C   93 m²
+   pincement 40 K   vapeur 326 kg/h   fumées à 198 °C   57 m²
 
 * **Débit d'eau** : avec peu d'eau, elle sort à 57 °C, mais on récupère le quart de la chaleur obtenue à fort débit. Choisissez
   selon la température utile.
 * **Position du pincement** : à 3 kg/s, il passe à la sortie de l'ammoniac, qui est alors entièrement condensé.
-* **Vapeur** : passer le pincement de 40 à 10 K donne 33 % de vapeur en plus, pour 2,3 fois plus de surface.
+* **Vapeur** : passer le pincement de 40 à 10 K donne un tiers de vapeur en plus, pour 2,3 fois plus de surface.
 
 Cas limites
 -----------
@@ -144,7 +148,7 @@ Cas limites
            hx = calcul()
            print(f"{nom} : accepté, {hx.Q_flow / 1000:.1f} kW, {hx.A:.1f} m²")
        except Exception as exc:
-           print(f"{nom} : {str(exc)[:110]}")
+           print(f"{nom} : {exc}")
 
    eau = ("water", 3e5, 15, 1.0)
    essai("fluides inversés", lambda: echangeur(eau, gaz, 3))
@@ -164,21 +168,23 @@ Sortie réelle :
    fluides inversés : Pinch balance mode: stream 1 must be the HOT stream (T1 = 15.00 C < T2 = 110.00 C)
    pincement trop grand : Pinch balance mode infeasible: inlet temperature difference 95.000 K <= pinch 100 K
    débit nul : Pinch balance mode requires non-zero mass flow on both streams
-   pincement négatif : math domain error
-   U négatif : accepté, 92.3 kW, -11.3 m²
-   modèle sans condensation : accepté, 23.4 kW, 1.1 m²
+   pincement négatif : Échangeur sous pincement : pincement = -2 K ; une valeur positive ou nulle est attendue
+   U négatif : Échangeur sous pincement : U = -800 W/(m².K) ; un coefficient global strictement positif est attendu
+   modèle sans condensation : Pincement à cp constant : le flux chaud (ammonia, 13.5 bar) change d'état entre 110.00 °C et 18.00 °C (saturation à 35.00 °C) ; le cp d'entrée ne vaut plus. Employer TwoStreamPinchBalanceHEX (bilan d'enthalpie).
 
-Les trois premiers refus sont clairs. Le pincement négatif échoue avec un message obscur. Un ``U`` négatif est accepté et
-donne une surface négative : le défaut est signalé à la bibliothèque.
+Tous ces cas sont refusés. Le dernier message indique le bon modèle. Jusqu'à la version 202612230300, un ``U`` négatif donnait
+une surface négative et le modèle à cp constant rendait 23 kW au lieu de 92, sans avertir.
 
 Pièges
 ------
 
 * **N'employez pas ``TwoStreamPinchConstrainedDesignHEX`` ici.** Son nom est proche, mais il garde la chaleur massique de
-  l'entrée. Il ne voit pas la condensation et rend quatre fois moins de chaleur, sans avertir.
-* **Surveillez ``n_segments``.** Entre deux points contrôlés, le vrai pincement peut être plus petit, et la chaleur est
-  surestimée : +10 % avec 10 points, +0,8 % avec 40, +0,3 % avec 100. Le temps de calcul augmente avec le nombre de
-  points : comptez une à deux secondes pour 100.
+  l'entrée. Il ne convient qu'à deux fluides qui restent liquides ou gazeux, et refuse un changement d'état.
+* **Fluide proche du point critique.** La chaleur massique varie alors fortement, et un pincement peut tomber entre deux
+  points contrôlés. Augmentez ``n_segments`` et vérifiez que la puissance ne bouge plus. Loin du point critique, 10 points
+  suffisent pour la puissance (contrôle ci-dessous).
+* **Mélanges.** Si les points de bulle et de rosée ne sont pas calculables, un ``RuntimeWarning`` le dit : le pincement interne
+  peut alors être manqué.
 * **Un seul U pour tout l'échangeur.** Désurchauffe et condensation ont des coefficients très différents. La surface est un
   ordre de grandeur ; pour choisir un appareil, voir :doc:`condenseur_calandre` ou :doc:`echangeur_plaques`.
 * **Puissance maximale, pas puissance d'un appareil existant.** Pour une surface connue, voir :doc:`echangeurs`.
@@ -209,6 +215,15 @@ Contrôle : Çengel et calculs à la main
    for points in (10, 40, 100, 400):
        print(f"ammoniac, {points:3d} points  {echangeur(gaz, eau, 3, points=points).Q_flow / 1000:.2f} kW")
 
+   class AncienProfil(TwoStreamPinchBalanceHEX):          # variante : sans les points de bulle et de rosée
+       def __init__(self):
+           super().__init__()
+           self.saturation_points = False
+
+   for points in (10, 100):
+       q = echangeur(gaz, eau, 3, points=points, modele=AncienProfil).Q_flow
+       print(f"ancien profil, {points:3d} points  {q / 1000:.2f} kW")
+
    # 3. vapeur sur fumées, à la main : pincement de 20 K au début de l'ébullition
    h_air = lambda T: PropsSI("H", "P", 1.013e5, "T", T, "air")
    T_eb = PropsSI("T", "P", 8e5, "Q", 0, "water")
@@ -224,12 +239,14 @@ Sortie réelle :
    écart moyen Çengel    11.54 K
    surface Çengel        44.9 m²
    ammoniac, à la main   92.04 kW
-   ammoniac,  10 points  100.88 kW
-   ammoniac,  40 points  92.80 kW
-   ammoniac, 100 points  92.33 kW
-   ammoniac, 400 points  92.06 kW
+   ammoniac,  10 points  92.04 kW
+   ammoniac,  40 points  92.04 kW
+   ammoniac, 100 points  92.04 kW
+   ammoniac, 400 points  92.04 kW
+   ancien profil,  10 points  100.88 kW
+   ancien profil, 100 points  92.33 kW
    vapeur, à la main     398.4 kg/h
-   vapeur, modèle        398.9 kg/h
+   vapeur, modèle        398.5 kg/h
 
 .. admonition:: Validation : Çengel 11-3 et deux calculs à la main
    :class: validation
@@ -259,21 +276,18 @@ Sortie réelle :
         - 45 m²
         - 44,9 m²
         - −0,3 %
-      * - Ammoniac, 100 points
+      * - Ammoniac, de 10 à 400 points
         - 92,04 kW
-        - 92,33 kW
-        - +0,3 %
-      * - Ammoniac, 400 points
         - 92,04 kW
-        - 92,06 kW
-        - +0,02 %
+        - 0
       * - Vapeur sur fumées
         - 398,4 kg/h
-        - 398,9 kg/h
-        - +0,1 %
+        - 398,5 kg/h
+        - +0,03 %
 
    **Ce que disent les chiffres.** La surface de Çengel est retrouvée. Le pincement interne est bien placé, au point de rosée
-   de l'ammoniac comme au début de l'ébullition de l'eau. L'erreur diminue quand le nombre de points augmente.
+   de l'ammoniac comme au début de l'ébullition de l'eau. Le résultat ne dépend plus du nombre de points ;
+   avec l'ancien profil, il était trop haut de 10 % à 10 points.
 
    **Conclusion.** La puissance maximale est validée pour un contre-courant parfait. La surface ne l'est qu'avec un ``U``
    uniforme, en condensation. Aucun appareil réel n'est comparé ici.
