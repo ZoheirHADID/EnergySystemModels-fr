@@ -108,7 +108,7 @@ Paramètres possibles
 - ``F_m3h`` : Débit volumique [m³/h]
 - ``T`` : Température [°C]
 - ``RH`` : Humidité relative [%]
-- ``Inlet.P`` : Pression atmosphérique [Pa] (défaut : 101325). Le champ ``P`` est ignoré : voir
+- ``P`` : Pression atmosphérique [Pa] (défaut : 101325). À saisir en altitude : voir
   :ref:`cta_air_neuf_altitude`.
 
 **HeatingCoil (Batterie de chauffage)** :
@@ -223,8 +223,8 @@ sans erreur) — restez entre 0 et 100.
 
 .. _cta_air_neuf_altitude:
 
-Piège : en altitude, réglez ``Inlet.P`` et non ``P``
-----------------------------------------------------
+En altitude : saisissez la pression ``P``
+-----------------------------------------
 
 .. code-block:: python
 
@@ -254,17 +254,15 @@ Sortie réelle :
 .. code-block:: text
 
     niveau de la mer  : air sec 1.050 kg/s   batterie 16.0 kW   vapeur 13.9 kg/h
-    P = 84556         : air sec 1.050 kg/s   batterie 16.0 kW   vapeur 13.9 kg/h
+    P = 84556         : air sec 0.875 kg/s   batterie 13.3 kW   vapeur 8.9 kg/h
     Inlet.P = 84556   : air sec 0.875 kg/s   batterie 13.3 kW   vapeur 8.9 kg/h
 
-* **Le champ** ``P`` **est remplacé sans message** par la pression du port d'entrée. À 1 500 m, la batterie serait
-  choisie 20 % trop grande et le générateur de vapeur 57 % trop grand.
-* **Dans l'interface**, la pression du nœud « Air Supply » corrige bien le débit, mais ni l'humidité absolue ni
-  l'enthalpie : le débit de vapeur reste faux en altitude.
-* **La limite de saturation de l'humidificateur reste celle du niveau de la mer.** En altitude, il refuse certaines
-  consignes qui seraient possibles.
-
-Ces défauts sont signalés à la bibliothèque.
+* **Oublier l'altitude surdimensionne la CTA.** À 1 500 m, la batterie serait choisie 20 % trop grande et le
+  générateur de vapeur 57 % trop grand.
+* ``P`` et ``Inlet.P`` se valent. Deux valeurs différentes sont refusées (``ValueError``).
+* **Dans l'interface**, saisissez la pression du nœud « Air Supply » : elle suit l'air jusqu'à l'humidificateur, dont
+  la limite de saturation est calculée à cette pression.
+* **Jusqu'à la version 202612230430**, ``P`` était ignoré et l'humidificateur jugeait la saturation au niveau de la mer.
 
 Explication du modèle
 ----------------------
@@ -298,7 +296,7 @@ Contrôle : un chauffage et une injection de vapeur publiés
 
     # 1. Chauffage : 150 m³/min d'air à 10 °C et 80 %, porté à 30 °C sous 1 bar
     air = FreshAir.Object()
-    air.Inlet.P = 100000                                 # et non air.P : voir le piège ci-dessus
+    air.P = 100000                                       # 1 bar
     air.F_m3h, air.T, air.RH = 150 * 60, 10, 80
     air.calculate()
     batterie = HeatingCoil.Object()
@@ -310,7 +308,7 @@ Contrôle : un chauffage et une injection de vapeur publiés
 
     # 2. Vapeur : 52 kg/h à 110 °C dans 90 kg/min d'air sec à 22 °C, w = 2 g/kg
     air = FreshAir.Object()
-    air.Inlet.P, air.T = 100000, 22
+    air.P, air.T = 100000, 22
     air.RH = air_humide.Air_RH(Pv_sat=air_humide.Air_Pv_sat(22), w=2.0, P=100000)
     air.F = 90 / 60 * 1.002                              # débit humide, en kg/s
     air.calculate()

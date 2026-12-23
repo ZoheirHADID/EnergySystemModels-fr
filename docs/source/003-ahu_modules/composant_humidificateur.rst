@@ -31,8 +31,10 @@ lieu que si ``wo_target > wi`` (sinon l'air traverse sans changement,
 .. math::
 
    P_{v,sat} = \mathrm{Air\_Pv\_sat}(T_o) \;,\quad
-   w_{target} = \mathrm{Air\_w}(P_{v,sat}, RH_o, 101325) \;,\quad
+   w_{target} = \mathrm{Air\_w}(P_{v,sat}, RH_o, P_i) \;,\quad
    h_i = \mathrm{Air\_h}(T_o, w_{target})
+
+où :math:`P_i` est la pression du port d'entrée.
 
 *Vapeur* — apport d'enthalpie de la vapeur injectée (variable supplémentaire
 :math:`h_o`) :

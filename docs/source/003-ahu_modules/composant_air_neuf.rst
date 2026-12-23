@@ -73,7 +73,7 @@ Débit d'air sec :
      - m³/h
      - ``None``
    * - ``P``
-     - Pression : **sans effet**, réglez ``Inlet.P``
+     - Pression (ou ``Inlet.P``, équivalent)
      - Pa
      - ``101325``
 
@@ -119,8 +119,8 @@ Paramètres à personnaliser
      - Débit volumique ; les puissances aval lui sont proportionnelles
      - selon la CTA
      - m³/h
-   * - ``Inlet.P``
-     - Pression ; l'altitude change la masse volumique, donc ``F``. Le champ ``P`` est ignoré :
+   * - ``P``
+     - Pression ; l'altitude change la masse volumique, donc ``F`` :
        :ref:`cta_air_neuf_altitude`
      - 101 325 (défaut), 85 000 (1 500 m)
      - Pa
@@ -151,6 +151,34 @@ Sortie réelle :
 .. code-block:: text
 
    22.0 7.392 40.922 1.6537
+
+Balayage : changer une donnée et recalculer
+-------------------------------------------
+
+Un même objet se recalcule autant de fois que nécessaire : chaque résultat est celui d'un objet neuf.
+
+.. code-block:: python
+
+   # 3 000 m3/h d'air neuf à trois températures, avec un seul objet
+   from AHU.FreshAir.FreshAir import Object as FreshAir
+
+   fa = FreshAir()
+   fa.RH, fa.F_m3h = 80.0, 3000
+   for T in (-10.0, 10.0, 30.0):
+       fa.T = T
+       fa.calculate()
+       print(f"{T:5.1f} °C : {fa.Outlet.F:.3f} kg/s   {fa.Outlet.h:6.2f} kJ/kg")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   -10.0 °C : 1.117 kg/s    -6.88 kJ/kg
+    10.0 °C : 1.035 kg/s    25.40 kJ/kg
+    30.0 °C : 0.958 kg/s    85.34 kJ/kg
+
+**Piège.** Jusqu'à la version 202612230430, le débit massique du premier calcul était gardé pour tous les suivants.
+Une simulation pas à pas faite avec un seul objet est à refaire.
 
 .. _validation_freshair_ashrae_ex2:
 

@@ -4216,3 +4216,9 @@ expliqués dans la page.
 - **Banc.** Trois pages neuves mesurées, neuf pages remesurées sans recul. **Cliquet.** 4 378 citations, 0 nom faux. **Build.** `sphinx -W --keep-going -q` rc 0.
 - **Reste.** `images/002_pinch_balance_pincement.svg` tracée avec l'ancien profil (écart de moins de 1 % en puissance, dit en légende).
 - **Suivant.** Pages des quatorze scènes du 23/12 (génération complète de `scenes_exemple.py`), pompe volumétrique, épaisseur économique ; `batteries` et CTA après VB119 et VB58.
+
+## 2026-12-23 (289) — Air neuf : altitude et balayage
+
+- **Corrigé.** `003-ahu_modules/cta_air_neuf`, `composant_air_neuf`, `composant_humidificateur` : la pression `P` est prise en compte (VB58), un objet se recalcule (VB119). Exemple de balayage ajouté.
+- **Bibliothèque.** `dacad1d7`, version 202612230530.
+- **Suivant.** Page de la scène « Air chauffé dans une gaine (Moran 2003 ex. 10.2) » avec les quatorze scènes du 23/12 (génération complète de `scenes_exemple.py`) ; pompe volumétrique ; épaisseur économique.

@@ -1720,7 +1720,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Constat 2.** Nœud « Air Supply » : la pression corrige le débit massique, mais ni l'humidité absolue ni l'enthalpie.
 - **Constat 3.** `Humidifier` : saturation calculée avec P = 101 325 Pa en dur. À 84 556 Pa, 16 g/kg est refusé (« HR = 103,9 % ») alors que l'air serait à environ 86 %.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-pression-air-neuf-2026-12-10.md`.
-- **Statut.** ouvert. Après correction : reprendre la section `cta_air_neuf_altitude` et les deux tableaux de `composant_air_neuf`.
+- **Statut.** corrigé (VB58, `dacad1d7`, 202612230530), rejoué : 0,875 kg/s, 13,3 kW et 8,9 kg/h par `P` comme par `Inlet.P`. Pages refaites le 2026-12-23.
 
 ## 2026-12-10 — CTA : réglages acceptés mais sans effet
 

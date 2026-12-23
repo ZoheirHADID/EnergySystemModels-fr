@@ -968,9 +968,9 @@
    "recul": null
   },
   "docs/source/003-ahu_modules/composant_air_neuf.rst": {
-   "blocs": 3,
-   "empreinte": "53b5ae6a412a35af",
-   "mesure": "2026-12-17T08:28",
+   "blocs": 4,
+   "empreinte": "14b63a729f243c97",
+   "mesure": "2026-12-23T04:59",
    "figures": [
     "../images/schema_freshair.svg"
    ],
@@ -1026,7 +1026,7 @@
   "docs/source/003-ahu_modules/composant_humidificateur.rst": {
    "blocs": 4,
    "empreinte": "6ac0c035255dde57",
-   "mesure": "2026-12-17T08:28",
+   "mesure": "2026-12-23T04:59",
    "figures": [
     "../images/schema_humidifier.svg"
    ],
@@ -1085,8 +1085,8 @@
   },
   "docs/source/003-ahu_modules/cta_air_neuf.rst": {
    "blocs": 4,
-   "empreinte": "3812d88c95931f7c",
-   "mesure": "2026-12-17T08:28",
+   "empreinte": "f7c3bdaf6c1fbaeb",
+   "mesure": "2026-12-23T04:59",
    "figures": [
     "../images/schema_cta_air_neuf.svg",
     "../images/003_cta_air_neuf_psychrometrique.svg"
