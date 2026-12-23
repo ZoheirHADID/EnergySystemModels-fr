@@ -20,7 +20,7 @@ Cristalliseur evaporatif MgSO4, monohydrate (Seader 2011 ex. 4.17)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Cristalliseur evaporatif MgSO4, monohydrate (Seader 2011 ex. 4.17)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** eau évaporée (lb) : **3 000** (publié : 3 000) ; cristaux (lb) : 549,1 (publié : 550,0).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

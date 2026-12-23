@@ -20,7 +20,7 @@ Ventilateur puissance SFP (Merigoux 1999 BM 4500)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Ventilateur puissance SFP (Merigoux 1999 BM 4500)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** puissance à l'arbre (kW), lue sur la Fig. 39 : **3,047** (publié : 3,000) ; puissance avec transmission (kW) : 3,199 (publié : 3,150).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

@@ -20,7 +20,7 @@ Reformage du methane a l'equilibre (Haydary 2019 ex. 5.2)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Reformage du methane a l'equilibre (Haydary 2019 ex. 5.2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** fraction molaire de H2 à 900 °C (lecture Fig. 5.15) : **0,5115** (publié : 0,5020) ; fraction molaire de H2O à 900 °C (lecture Fig. 5.15) : 0,2971 (publié : 0,3030) ; fraction molaire de CO à 900 °C (lecture Fig. 5.15) : 0,1060 (publié : 0,1030). Sur les 5 grandeurs comparées ci-dessous, le plus grand écart est de 12 % (fraction molaire de CH4 à 900 °C (lecture Fig. 5.15)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

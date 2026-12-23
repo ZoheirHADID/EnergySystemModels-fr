@@ -20,7 +20,7 @@ Distributeur servovalve (Guillon 1991 TI B 6071)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Distributeur servovalve (Guillon 1991 TI B 6071)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** Δp disponible aux arêtes du tiroir (bar) : **50,00** (publié : 50,00) ; débit disponible (cm3/s) : 150,0 (publié : 150,0) ; vitesse du vérin (cm/s) : 15,00 (publié : 15,00).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

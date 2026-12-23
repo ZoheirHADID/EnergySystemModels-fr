@@ -20,7 +20,7 @@ Pouvoir calorifique du gaz naturel (Dewerdt 1984 TI A 1755)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Pouvoir calorifique du gaz naturel (Dewerdt 1984 TI A 1755)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** PCS (MJ/m3(n)) de l'exemple : **46,91** (publié : 46,92) ; facteur de compressibilité de l'exemple : 0,9961 (publié : 0,9961) ; PCS (kWh/m3(n)) du gaz de Lacq : 11,22 (publié : 11,22).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

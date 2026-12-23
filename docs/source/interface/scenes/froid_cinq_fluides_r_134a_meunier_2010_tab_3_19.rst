@@ -20,7 +20,7 @@ Froid - cinq fluides R-134a (Meunier 2010 tab. 3.19)
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - cinq fluides R-134a (Meunier 2010 tab. 3.19)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** COP : **6,212** (publié : 6,210) ; taux de compression τ : 3,231 (publié : 3,230) ; température de refoulement (°C) : 53,66 (publié : 53,00). Sur les 5 grandeurs comparées ci-dessous, le plus grand écart est de 1,2 % (température de refoulement (°C)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

@@ -20,7 +20,7 @@ Cheminee - tirage et hauteur (ASHRAE S&E 2008 ch. 34)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Cheminee - tirage et hauteur (ASHRAE S&E 2008 ch. 34)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** tirage théorique (Pa) : **131,1** (publié : 131,0) ; vitesse (m/s) : 9,013 (publié : 9,010) ; hauteur (m) : 9,432 (publié : 9,464).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

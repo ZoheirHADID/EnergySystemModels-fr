@@ -20,7 +20,7 @@ Cycle de Rankine reel (Moran 2003 ex. 8.2)
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Cycle de Rankine reel (Moran 2003 ex. 8.2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** rendement thermique : **0,3143** (publié : 0,3140) ; débit de vapeur pour 100 MW (kg/h) : 444 684 (publié : 444 900) ; chaleur fournie (MW) : 318,1 (publié : 318,2). Sur les 4 grandeurs comparées ci-dessous, le plus grand écart est de 0,11 % (rendement thermique).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

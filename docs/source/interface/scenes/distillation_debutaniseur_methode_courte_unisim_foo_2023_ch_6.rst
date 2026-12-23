@@ -20,7 +20,7 @@ Distillation - debutaniseur methode courte (UniSim, Foo 2023 ch. 6)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Distillation - debutaniseur methode courte (UniSim, Foo 2023 ch. 6)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** N_min (6,477 mesuré) : **6,480** (publié : 6,454) ; N (12,66 mesuré) : 12,66 (publié : 12,50) ; R = 1,5 R_min (1,682 mesuré) : 1,682 (publié : 1,690). Sur les 4 grandeurs comparées ci-dessous, le plus grand écart est de 1,3 % (N (12,66 mesuré)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

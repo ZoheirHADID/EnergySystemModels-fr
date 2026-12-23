@@ -20,7 +20,7 @@ Rechauffeur a paroi chaude (VDI G2 Table 2)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Rechauffeur a paroi chaude (VDI G2 Table 2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** puissance (kW) : **4,341** (publié : 4,338) ; température de sortie (°C) : 39,92 (publié : 39,90).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

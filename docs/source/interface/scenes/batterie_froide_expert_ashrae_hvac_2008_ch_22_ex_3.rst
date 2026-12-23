@@ -20,7 +20,7 @@ Batterie froide expert (ASHRAE HVAC 2008 ch. 22 ex. 3)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Batterie froide expert (ASHRAE HVAC 2008 ch. 22 ex. 3)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** puissance froide (kW), 67,6 kW publiés : **−67,45** (publié : −67,60) ; température de sortie (°C) : 13,58 (publié : 13,50).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

@@ -20,7 +20,7 @@ Pompe d'eau 1 a 6 bar (Haydary 2019 ex. 4.1 a)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Pompe d'eau 1 a 6 bar (Haydary 2019 ex. 4.1 a)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** puissance à l'arbre (kW) : **7,950** (publié : 8,000).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

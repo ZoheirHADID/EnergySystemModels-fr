@@ -20,7 +20,7 @@ Froid - CO2 transcritique echangeur interne (Meunier 2010 tab. 2.1)
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - CO2 transcritique echangeur interne (Meunier 2010 tab. 2.1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** COP : **2,281** (publié : 2,280) ; production frigorifique q0 (kJ/kg) : 182,1 (publié : 182,5) ; échange interne h1 - h6 (kJ/kg) : 60,02 (publié : 60,00). Sur les 5 grandeurs comparées ci-dessous, le plus grand écart est de 0,49 % (sortie de l'échangeur interne T4 (°C)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

@@ -20,7 +20,7 @@ Chambre de combustion (Colannino 2006 ex. 2.3)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Chambre de combustion (Colannino 2006 ex. 2.3)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** O2 des fumées sur sec (%) : **2,940** (publié : 2,950) ; facteur d'air λ : 1,150 (publié : 1,150).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

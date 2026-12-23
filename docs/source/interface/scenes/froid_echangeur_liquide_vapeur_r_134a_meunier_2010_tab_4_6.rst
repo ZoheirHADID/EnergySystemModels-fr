@@ -20,7 +20,7 @@ Froid - echangeur liquide-vapeur R-134a (Meunier 2010 tab. 4.6)
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - echangeur liquide-vapeur R-134a (Meunier 2010 tab. 4.6)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** COP sans échangeur interne : **4,029** (publié : 4,030) ; COP avec échangeur interne : 4,257 (publié : 4,250) ; échange interne h1 - h6 (kJ/kg) : 43,19 (publié : 43,20). Sur les 5 grandeurs comparées ci-dessous, le plus grand écart est de 0,17 % (COP avec échangeur interne).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

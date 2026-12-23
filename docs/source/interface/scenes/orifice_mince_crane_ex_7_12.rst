@@ -20,7 +20,7 @@ Orifice mince (Crane ex. 7-12)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Orifice mince (Crane ex. 7-12)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : « convergence non mesurée » (une passe unique ne prouve rien).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** K rapporté à la conduite (-) : **5,838** (publié : 5,840).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

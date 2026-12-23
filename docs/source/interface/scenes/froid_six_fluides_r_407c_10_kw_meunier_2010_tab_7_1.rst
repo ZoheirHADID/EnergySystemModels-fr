@@ -20,7 +20,7 @@ Froid - six fluides R-407C 10 kW (Meunier 2010 tab. 7.1)
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - six fluides R-407C 10 kW (Meunier 2010 tab. 7.1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** R-407C à 3 bar : v1 (dm3/kg) : **79,03** (publié : 79,04) ; R-407C à 3 bar : T2is (°C) : 48,35 (publié : 48,30) ; R-407C à 3 bar : taux de compression : 3,919 (publié : 3,920). Sur les 8 grandeurs comparées ci-dessous, le plus grand écart est de 0,19 % (R-407C à 1,6 bar : T2is (°C)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

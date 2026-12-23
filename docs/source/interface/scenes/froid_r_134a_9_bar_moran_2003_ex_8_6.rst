@@ -20,7 +20,7 @@ Froid R-134a 9 bar (Moran 2003 ex. 8.6)
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid R-134a 9 bar (Moran 2003 ex. 8.6)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** puissance du compresseur (kW) : **2,498** (publié : 2,480) ; puissance frigorifique (tonnes) : 3,250 (publié : 3,230) ; COP : 4,575 (publié : 4,570).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

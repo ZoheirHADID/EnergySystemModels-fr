@@ -20,7 +20,7 @@ Chaudiere biomasse (Haydary 2019 ex. 14.2)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Chaudiere biomasse (Haydary 2019 ex. 14.2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** CO2 dans les fumées (kg/h) : **28 737** (publié : 28 737) ; O2 dans les fumées (kg/h) : 9 681 (publié : 9 674) ; H2O dans les fumées (kg/h) : 9 600 (publié : 9 601).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

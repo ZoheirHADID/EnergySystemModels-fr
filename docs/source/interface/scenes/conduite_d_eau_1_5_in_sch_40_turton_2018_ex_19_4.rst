@@ -20,7 +20,7 @@ Conduite d'eau 1,5 in Sch 40 (Turton 2018 ex. 19.4)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Conduite d'eau 1,5 in Sch 40 (Turton 2018 ex. 19.4)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** Reynolds : **141 010** (publié : 141 200) ; perte de charge (Pa), f = 0,0055 du livre : 59 116 (publié : 58 696).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

@@ -20,7 +20,7 @@ Lit de grains Ergun (Towler 2022 ex. 15.4)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Lit de grains Ergun (Towler 2022 ex. 15.4)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : « convergence non mesurée » (une passe unique ne prouve rien).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** perte de charge (Pa) : **73 101** (publié : 73 027) ; vitesse en fût vide (m/s) : 1,073 (publié : 1,073).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

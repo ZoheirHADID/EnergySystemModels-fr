@@ -20,7 +20,7 @@ Decanteur acetate d'ethyle (Aspen Plus, Haydary 2019 ch. 8)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Decanteur acetate d'ethyle (Aspen Plus, Haydary 2019 ch. 8)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** ORG (kg/h) : **20 520** (publié : 20 533) ; AQUA (kg/h) : 4 242 (publié : 4 230) ; acétate dans ORG (kmol/h) : 201,0 (publié : 201,0). Sur les 4 grandeurs comparées ci-dessous, le plus grand écart est de 0,96 % (éthanol dans AQUA (kmol/h)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

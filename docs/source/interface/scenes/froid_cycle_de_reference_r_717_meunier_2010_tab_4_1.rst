@@ -20,7 +20,7 @@ Froid - cycle de reference R-717 (Meunier 2010 tab. 4.1)
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - cycle de reference R-717 (Meunier 2010 tab. 4.1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** COP : **2,899** (publié : 2,900) ; température de refoulement T2 (K) : 421,3 (publié : 421,0).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

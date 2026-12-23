@@ -20,7 +20,7 @@ Cycle de Rankine ideal (Moran 2003 ex. 8.1)
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Cycle de Rankine ideal (Moran 2003 ex. 8.1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** rendement thermique : **0,3708** (publié : 0,3710) ; débit de vapeur pour 100 MW (kg/h) : 376 759 (publié : 377 000) ; chaleur fournie (MW) : 269,7 (publié : 269,8). Sur les 4 grandeurs comparées ci-dessous, le plus grand écart est de 0,064 % (débit de vapeur pour 100 MW (kg/h)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

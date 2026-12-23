@@ -20,7 +20,7 @@ Cycle de Brayton reel (Moran 2003 ex. 9.4)
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Cycle de Brayton reel (Moran 2003 ex. 9.4)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** rendement thermique : **0,2493** (publié : 0,2490) ; rapport des travaux (bwr) : 0,6186 (publié : 0,6180) ; puissance nette (kW) : 1 254 (publié : 1 254).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

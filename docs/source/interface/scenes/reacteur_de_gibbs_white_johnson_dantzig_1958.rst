@@ -20,7 +20,7 @@ Reacteur de Gibbs (White Johnson Dantzig 1958)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Reacteur de Gibbs (White Johnson Dantzig 1958)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** moles de H2O à l'équilibre : **0,7882** (publié : 0,7832) ; moles de N2 à l'équilibre : 0,4881 (publié : 0,4852).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

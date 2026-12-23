@@ -20,7 +20,7 @@ Mise en froid d'une saumure (ASHRAE Refrigeration 2018 ch. 13)
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Mise en froid d'une saumure (ASHRAE Refrigeration 2018 ch. 13)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** énergie évacuée en 33,3 h à 104,35 kW (kWh) : **3 477** (publié : 3 475).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

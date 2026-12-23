@@ -20,7 +20,7 @@ CTA recyclage (ASHRAE Fundamentals 2021 ch. 1 ex. 4)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > CTA recyclage (ASHRAE Fundamentals 2021 ch. 1 ex. 4)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** température du mélange (°C) : **19,63** (publié : 19,50) ; taux de recyclage en volume (%) : 75,76 (publié : 75,76).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

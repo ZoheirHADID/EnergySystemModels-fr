@@ -331,7 +331,7 @@ Libellé de la palette : « Calculs et signaux » — 16 nœud(s).
        *Réglages* : Fichier (xlsx, csv…), Feuille (Excel), Colonne de temps (vide = auto), Pas d'agrégation (vide = brut), Séries et méthodes (JSON), Trous (valeurs manquantes), Bornes des pas, Horodatages en double
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.Signals.TimeSeries``
-     - :doc:`../013-simulation-temporelle/series_chronologiques`
+     - :doc:`../013-simulation-temporelle/series_chronologiques`, :doc:`../journal_erreurs`
 
 Chaîne d'air (CTA)
 ------------------
@@ -474,7 +474,7 @@ Libellé de la palette : « Modeles CTA (chaine d'air) » — 18 nœud(s).
        ``air_recycling_ahu.py``
      - CTA composite avec mélange d'air neuf et d'air repris.
 
-       *Réglages* : Consigne soufflage (°C), Consigne soufflage HR (%), Consigne antigivre (°C), Batterie antigivre, Batterie chaude, Batterie froide, Humidificateur, Type humidification, … (9 au total)
+       *Réglages* : Consigne soufflage (°C), Consigne soufflage HR (%), Consigne antigivre (°C), Antigivre : perte de charge (Pa), Batterie chaude : température de sortie (°C), Batterie chaude : perte de charge (Pa), Batterie froide : température de sortie (°C), Batterie froide : teneur en eau de sortie (g/kg), … (22 au total)
      - 2 entrée(s) / 1 sortie(s), air humide ; prise de signal
      - ``AHU.GenericAHU.AirRecyclingAHU``, ``AHU.air_humide.air_humide``
      - :doc:`../003-ahu_modules/generic_ahu`, :doc:`../002-thermodynamic_cycles/secheurs`
@@ -483,7 +483,7 @@ Libellé de la palette : « Modeles CTA (chaine d'air) » — 18 nœud(s).
        ``air_recovery_ahu.py``
      - CTA composite avec récupération de chaleur sur l'air extrait.
 
-       *Réglages* : Consigne soufflage (°C), Consigne soufflage HR (%), Consigne antigivre (°C), Efficacité récupération (%), Récupérateur, Batterie antigivre, Batterie chaude, Batterie froide, … (11 au total)
+       *Réglages* : Consigne soufflage (°C), Consigne soufflage HR (%), Consigne antigivre (°C), Efficacité récupération (%), Récupérateur : température maximale de sortie (°C), Antigivre : perte de charge (Pa), Batterie chaude : température de sortie (°C), Batterie chaude : perte de charge (Pa), … (25 au total)
      - 2 entrée(s) / 2 sortie(s), air humide ; prise de signal
      - ``AHU.GenericAHU.AirRecoveryAHU``, ``AHU.air_humide.air_humide``
      - :doc:`../003-ahu_modules/generic_ahu`, :doc:`../002-thermodynamic_cycles/secheurs`

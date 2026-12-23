@@ -20,7 +20,7 @@ Roue de recuperation (ASHRAE 2008 ch. 25 ex. 1)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Roue de recuperation (ASHRAE 2008 ch. 25 ex. 1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** t2, éq. 3a : **29,50** (publié : 29,50) ; t4, éq. 3b : 29,47 (publié : 29,50).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

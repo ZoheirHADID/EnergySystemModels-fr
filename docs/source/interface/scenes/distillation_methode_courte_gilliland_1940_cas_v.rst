@@ -20,7 +20,7 @@ Distillation - methode courte (Gilliland 1940 cas V)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Distillation - methode courte (Gilliland 1940 cas V)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** R_min (Underwood + alpha CoolProp PR : 1,0175) : **1,018** (publié : 1,000).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

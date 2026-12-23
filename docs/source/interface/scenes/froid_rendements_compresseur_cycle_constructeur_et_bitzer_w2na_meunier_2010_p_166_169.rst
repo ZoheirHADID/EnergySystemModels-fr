@@ -20,7 +20,7 @@ Froid - rendements compresseur, cycle constructeur et Bitzer W2NA (Meunier 2010 
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - rendements compresseur, cycle constructeur et Bitzer W2NA (Meunier 2010 p. 166-169)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** constructeur : Δh0 (kJ/kg) : **166,2** (publié : 166,2) ; constructeur : débit aspiré (kg/s) : 0,0878 (publié : 0,0880) ; constructeur : v1 (dm3/kg) : 116,1 (publié : 116,1). Sur les 18 grandeurs comparées ci-dessous, le plus grand écart est de 0,79 % (W2NA : rendement volumétrique).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

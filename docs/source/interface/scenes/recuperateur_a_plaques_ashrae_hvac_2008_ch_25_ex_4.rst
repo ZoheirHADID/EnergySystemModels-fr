@@ -20,7 +20,7 @@ Récupérateur à plaques (ASHRAE HVAC 2008 ch. 25 ex. 4)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Récupérateur à plaques (ASHRAE HVAC 2008 ch. 25 ex. 4)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** puissance récupérée (kW) : **148,9** (publié : 148,0) ; air neuf préchauffé (°C) : 6,600 (publié : 6,700).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

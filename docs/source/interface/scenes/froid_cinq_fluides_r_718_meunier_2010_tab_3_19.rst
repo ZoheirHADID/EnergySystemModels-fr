@@ -20,7 +20,7 @@ Froid - cinq fluides R-718 (Meunier 2010 tab. 3.19)
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - cinq fluides R-718 (Meunier 2010 tab. 3.19)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** COP : **5,695** (publié : 5,690) ; taux de compression τ : 10,46 (publié : 10,50) ; température de refoulement (°C) : 231,2 (publié : 231,5). Sur les 5 grandeurs comparées ci-dessous, le plus grand écart est de 0,38 % (taux de compression τ).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

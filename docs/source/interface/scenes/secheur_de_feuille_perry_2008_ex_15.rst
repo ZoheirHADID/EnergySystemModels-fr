@@ -20,7 +20,7 @@ Secheur de feuille (Perry 2008 ex. 15)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Secheur de feuille (Perry 2008 ex. 15)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** eau évaporée (kg/s) : **0,0053** (publié : 0,0053) ; air sortant (°C) : 106,5 (publié : 106,0).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

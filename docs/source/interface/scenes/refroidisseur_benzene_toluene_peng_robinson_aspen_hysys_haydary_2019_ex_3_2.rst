@@ -20,7 +20,7 @@ Refroidisseur benzene-toluene, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 3.2)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Refroidisseur benzene-toluene, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 3.2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** puissance (kW), impliquée par l'eau publiée : **−181,7** (publié : −175,9) ; débit d'eau (kg/h) : 15 631 (publié : 15 130).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

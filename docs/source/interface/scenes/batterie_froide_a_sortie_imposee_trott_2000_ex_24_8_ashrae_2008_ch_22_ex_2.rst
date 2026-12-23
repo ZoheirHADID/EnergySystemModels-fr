@@ -20,7 +20,7 @@ Batterie froide a sortie imposee (Trott 2000 ex. 24.8, ASHRAE 2008 ch. 22 ex. 2)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Batterie froide a sortie imposee (Trott 2000 ex. 24.8, ASHRAE 2008 ch. 22 ex. 2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** facteur de contact (10,7 °C publié arrondi : 0,7824) : **0,7824** (publié : 0,7800) ; facteur de bypass = 1 - contact : 0,2176 (publié : 0,2200) ; puissance sensible (kW), 46 600 W publié : −46,85 (publié : −46,57). Sur les 4 grandeurs comparées ci-dessous, le plus grand écart est de 1,1 % (facteur de bypass = 1 - contact).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

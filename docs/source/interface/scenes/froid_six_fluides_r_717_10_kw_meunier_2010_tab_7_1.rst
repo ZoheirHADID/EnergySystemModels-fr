@@ -20,7 +20,7 @@ Froid - six fluides R-717 10 kW (Meunier 2010 tab. 7.1)
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - six fluides R-717 10 kW (Meunier 2010 tab. 7.1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** R-717 à 3 bar : Δh0 (kJ/kg) : **1 146** (publié : 1 146) ; R-717 à 3 bar : v1 (dm3/kg) : 415,7 (publié : 415,8) ; R-717 à 3 bar : débit aspiré (m3/h) : 13,05 (publié : 13,05). Sur les 15 grandeurs comparées ci-dessous, le plus grand écart est de 0,3 % (R-717 à 3 bar : T2is (°C)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

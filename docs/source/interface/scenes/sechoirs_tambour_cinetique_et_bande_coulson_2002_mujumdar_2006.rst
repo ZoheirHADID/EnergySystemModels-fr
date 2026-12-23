@@ -20,7 +20,7 @@ Sechoirs - tambour, cinetique et bande (Coulson 2002, Mujumdar 2006)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Sechoirs - tambour, cinetique et bande (Coulson 2002, Mujumdar 2006)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** temps de séjour (s) : **5 996** (publié : 5 967) ; chaleur (W) : 1 498 900 (publié : 1 507 000) ; diamètre (m) : 1,685 (publié : 1,670). Sur les 6 grandeurs comparées ci-dessous, le plus grand écart est de 0,9 % (diamètre (m)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

@@ -20,7 +20,7 @@ Vanne 3 voies, Kv (ASHRAE HVAC 2024 ch. 46)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Vanne 3 voies, Kv (ASHRAE HVAC 2024 ch. 46)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : « convergence non mesurée » (une passe unique ne prouve rien).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** Kvs recommandé (m3/h) : **8,634** (publié : 8,630).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

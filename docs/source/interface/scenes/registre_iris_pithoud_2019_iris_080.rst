@@ -20,7 +20,7 @@ Registre iris (Pithoud 2019 IRIS 080)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Registre iris (Pithoud 2019 IRIS 080)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : « convergence non mesurée » (une passe unique ne prouve rien).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** perte de charge à 70 l/s (Pa) : **59,17** (publié : 60,00) ; perte de charge à 50 l/s (Pa) : 30,19 (publié : 30,00).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

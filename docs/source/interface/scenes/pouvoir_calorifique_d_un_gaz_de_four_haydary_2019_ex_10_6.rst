@@ -20,7 +20,7 @@ Pouvoir calorifique d'un gaz de four (Haydary 2019 ex. 10.6)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Pouvoir calorifique d'un gaz de four (Haydary 2019 ex. 10.6)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** PCI molaire (kcal/kmol) : **189 577** (publié : 188 000).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

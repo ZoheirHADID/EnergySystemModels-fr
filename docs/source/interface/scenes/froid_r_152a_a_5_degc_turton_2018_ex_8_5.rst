@@ -20,7 +20,7 @@ Froid R-152a a 5 degC (Turton 2018 ex. 8.5)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Froid R-152a a 5 degC (Turton 2018 ex. 8.5)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** puissance du compresseur (kW) : **64,03** (publié : 63,80) ; condenseur (GJ/h) : 1,231 (publié : 1,230) ; évaporateur (GJ/h) : 1,0000 (publié : 1,000).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

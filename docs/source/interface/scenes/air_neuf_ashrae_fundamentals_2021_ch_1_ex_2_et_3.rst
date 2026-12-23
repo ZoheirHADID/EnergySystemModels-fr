@@ -20,7 +20,7 @@ Air neuf (ASHRAE Fundamentals 2021 ch. 1 ex. 2 et 3)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Air neuf (ASHRAE Fundamentals 2021 ch. 1 ex. 2 et 3)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** débit d'air sec (kg/s) : **12,74** (publié : 12,74) ; enthalpie (kJ/kg) : 12,94 (publié : 13,00) ; teneur en eau (g/kg) : 13,31 (publié : 13,30). Sur les 4 grandeurs comparées ci-dessous, le plus grand écart est de 0,44 % (enthalpie (kJ/kg)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

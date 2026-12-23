@@ -20,7 +20,7 @@ Vide - debit a aspirer, pompe a anneau et vidage (Bannwarth 2005)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Vide - debit a aspirer, pompe a anneau et vidage (Bannwarth 2005)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** débit aspiré (m³/h) : **242,6** (publié : 241,8) ; rendement isotherme : 0,3990 (publié : 0,4060) ; durée (s) : 592,0 (publié : 591,6).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

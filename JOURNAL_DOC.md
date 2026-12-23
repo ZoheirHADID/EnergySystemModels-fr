@@ -4290,3 +4290,10 @@ expliqués dans la page.
 - **Contrôles.** Banc 188 pages au cran 5 sur 377, sans recul. Cliquet 0 nom faux. Sphinx 0 avertissement.
 - **Bibliothèque.** Les deux entrées de `BUGS_LIB.md` sont closes.
 - **Suivant.** Fiches de scènes à phrase générique ; scène pour l'épaisseur économique de calorifuge.
+
+## it. 298 (23/12/2026, 21 h)
+
+- **Demandes de Zoheir.** Réglages par module des CTA (`generic_ahu`), choix du pas d'agrégation (nœud et classe des séries chronologiques), nouvelle page `journal_erreurs` (retrouver les erreurs d'un calcul).
+- **Scènes.** 218 fiches régénérées : l'observation donne les valeurs mesurées et publiées à la place de la phrase générique. Nouvelle fiche : épaisseur économique de calorifuge (Bahadori 2014).
+- **Contrôles.** Banc 189 pages au cran 5 sur 378, sans recul. Cliquet 0 nom faux. Sphinx 0 avertissement.
+- **Version.** 202612232200.

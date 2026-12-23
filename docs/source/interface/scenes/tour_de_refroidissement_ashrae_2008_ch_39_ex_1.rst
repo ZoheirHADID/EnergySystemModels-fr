@@ -20,7 +20,7 @@ Tour de refroidissement (ASHRAE 2008 ch. 39 ex. 1)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Tour de refroidissement (ASHRAE 2008 ch. 39 ex. 1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** KaV/L, range 2 K (écart mesuré +0,3 à +0,6 %) : **0,3000** (publié : 0,2982) ; KaV/L, range 5 K (écart mesuré +0,3 à +0,6 %) : 0,7190 (publié : 0,7156) ; KaV/L, range 8 K (écart mesuré +0,3 à +0,6 %) : 1,082 (publié : 1,076).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

@@ -52,6 +52,7 @@ Table des matières
    quickstart
    usage
    ports_connexions
+   journal_erreurs
    gui_tools
 
 .. toctree::

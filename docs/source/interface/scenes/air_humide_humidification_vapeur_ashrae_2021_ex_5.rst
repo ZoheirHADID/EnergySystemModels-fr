@@ -20,7 +20,7 @@ Air humide - humidification vapeur (ASHRAE 2021 ex. 5)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Air humide - humidification vapeur (ASHRAE 2021 ex. 5)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** t2 : **21,02** (publié : 21,00) ; débit de vapeur (g/s) : 15,16 (publié : 15,00).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

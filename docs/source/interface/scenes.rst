@@ -5,13 +5,13 @@ Scènes d'exemple
 
 .. Page GÉNÉRÉE par tools/scenes_exemple.py — ne pas éditer à la main.
 
-La bibliothèque livre **217 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
+La bibliothèque livre **218 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
 des cycles, des machines frigorifiques, des réseaux hydrauliques et des chaînes
 de composants. Elles sont installées avec ``pip install energysystemmodels`` et
 se trouvent dans le menu **File > Exemples**, rangées en quatre dossiers. Chaque
 scène a **sa page** ci-dessous.
 
-**152 scènes sur 217 rejouent un exemple publié** (article, ouvrage ou norme) : leur
+**155 scènes sur 218 rejouent un exemple publié** (article, ouvrage ou norme) : leur
 page compare les valeurs publiées à celles que la scène affiche, avec l'écart.
 Les autres sont des scènes de démonstration, **sans validation par un cas
 publié** ; leur page le dit.
@@ -390,7 +390,7 @@ Hydraulique
 Composants et utilités
 ----------------------
 
-124 scènes, dont **102** validées par un exemple publié.
+125 scènes, dont **105** validées par un exemple publié.
 
 .. list-table::
    :header-rows: 1
@@ -526,10 +526,12 @@ Composants et utilités
      - S&E 2008 ch. 12 ex. 1 p. 12.6 ; Applications 2007 ch. 49 ex. 1 p. 49.15 — 4/4 grandeurs retrouvées
    * - :doc:`scenes/echangeur_eaux_usees_boucle_glycolee_rex_energido_arras_le_guilly_2015`
      - p. 6 (fiche Alfa Laval ALSHE SW 625) et p. 16-17 (moyennes d'octobre 2014) — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/epaisseur_economique_de_calorifuge_bahadori_2014`
+     - § 1.7, tableau 1.16 p. 55 et exemple p. 60 — 5/5 grandeurs retrouvées
    * - :doc:`scenes/etude_tarifaire_sonelgaz_12_mois_formation_auditeur_dz`
      - corrigé de la formation « Auditeur énergétique DZ » — grandeurs retrouvées
    * - :doc:`scenes/facture_sonelgaz_tarif_41_formation_auditeur_dz`
-     - aucune (scène de démonstration)
+     - corrigé de la formation « Auditeur énergétique DZ » — grandeurs retrouvées
    * - :doc:`scenes/filtre_de_cristaux_cuso4_split_fractions_aspen_plus_haydary_2019_ex_7_3`
      - ch. 7, Example 7.3 p. 162-163, Table 7.5 — 2/2 grandeurs retrouvées
    * - :doc:`scenes/filtre_sur_liquide_propre_et_colmate_han_2008`
@@ -541,7 +543,7 @@ Composants et utilités
    * - :doc:`scenes/four_a_methane_haydary_2019_ex_11_1`
      - ch. 11, Example 11.1 p. 241-242, Table 11.2 — 1/1 grandeurs retrouvées
    * - :doc:`scenes/four_industriel_air_prechauffe_trinks_2004`
-     - aucune (scène de démonstration)
+     - Trinks et al. 2004, exemples 5.1 p. 201 et 7.1 p. 316 — grandeurs retrouvées
    * - :doc:`scenes/four_industriel_bilan_bee_ch_4`
      - ch. 4 p. 99-104 — 3/3 grandeurs retrouvées
    * - :doc:`scenes/foyer_temperature_de_sortie_et_flux_vdi_2010_mullinger_2014`
@@ -714,6 +716,7 @@ Composants et utilités
    scenes/distributeur_servovalve_guillon_1991_ti_b_6071
    scenes/ecs_et_vase_d_expansion_ashrae_2007_et_2008
    scenes/echangeur_eaux_usees_boucle_glycolee_rex_energido_arras_le_guilly_2015
+   scenes/epaisseur_economique_de_calorifuge_bahadori_2014
    scenes/etude_tarifaire_sonelgaz_12_mois_formation_auditeur_dz
    scenes/facture_sonelgaz_tarif_41_formation_auditeur_dz
    scenes/filtre_de_cristaux_cuso4_split_fractions_aspen_plus_haydary_2019_ex_7_3

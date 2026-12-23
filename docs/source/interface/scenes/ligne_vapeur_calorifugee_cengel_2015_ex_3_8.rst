@@ -20,7 +20,7 @@ Ligne vapeur calorifugee (Cengel 2015 ex. 3-8)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Ligne vapeur calorifugee (Cengel 2015 ex. 3-8)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** déperdition linéique (W/m), publiée à l'unité : **120,8** (publié : 121,0).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

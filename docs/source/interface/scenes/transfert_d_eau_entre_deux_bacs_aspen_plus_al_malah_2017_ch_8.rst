@@ -20,7 +20,7 @@ Transfert d'eau entre deux bacs (Aspen Plus, Al-Malah 2017 ch. 8)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Transfert d'eau entre deux bacs (Aspen Plus, Al-Malah 2017 ch. 8)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** vitesse dans le tube (m/s) : **0,9019** (publié : 0,9019) ; Reynolds (propriétés STEAMNBS contre IAPWS-95) : 63 366 (publié : 63 331) ; perte de charge du tube 1 (Pa) : 149 698 (publié : 148 905). Sur les 9 grandeurs comparées ci-dessous, le plus grand écart est de 1,7 % (NPSH disponible (m)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

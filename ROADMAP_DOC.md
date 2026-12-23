@@ -747,3 +747,4 @@ Reste à faire, par priorité (contenu d'abord, images en dernier) :
 - `fait` (it. 295, cran 5) droite énergie-production, rentabilité, synthèse des actions, Sonelgaz électricité et gaz, rayonnement des fumées.
 - `fait` (it. 296, cran 5) diamètre et calorifuge économiques, réacteurs piston et agité, décanteur NRTL, colonne NRTL. Transport de solides et pompe à anneau liquide avaient déjà leur page. **Aucun modèle sans page.**
 - `fait` (it. 297) colonne NRTL et réacteurs repris sur la version 202612231830 : convergence corrigée dans la bibliothèque.
+- `fait` (it. 298, cran 5) journal des erreurs (nouvelle page), CTA : réglages par module, scène de calorifuge économique.

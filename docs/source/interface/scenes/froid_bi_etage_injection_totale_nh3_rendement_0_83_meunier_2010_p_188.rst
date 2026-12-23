@@ -20,7 +20,7 @@ Froid - bi-etage injection totale NH3 rendement 0,83 (Meunier 2010 p. 188)
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - bi-etage injection totale NH3 rendement 0,83 (Meunier 2010 p. 188)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** COP du bi-étagé : **2,908** (publié : 2,910) ; taux de compression BP : 3,435 (publié : 3,430) ; taux de compression HP : 2,845 (publié : 2,850).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

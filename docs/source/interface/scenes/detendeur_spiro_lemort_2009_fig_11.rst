@@ -20,7 +20,7 @@ Detendeur spiro (Lemort 2009 fig. 11)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Detendeur spiro (Lemort 2009 fig. 11)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** rendement isentropique au rapport 3 (lu sur la figure) : **0,5620** (publié : 0,5700) ; rendement isentropique au rapport 4 (lu sur la figure) : 0,6540 (publié : 0,6600) ; rendement isentropique au rapport 5 (lu sur la figure) : 0,6720 (publié : 0,6700). Sur les 5 grandeurs comparées ci-dessous, le plus grand écart est de 1,4 % (rendement isentropique au rapport 3 (lu sur la figure)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

@@ -20,7 +20,7 @@ Station de detente et desurchauffe (Turton 2018 ex. 8.6)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Station de detente et desurchauffe (Turton 2018 ex. 8.6)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** eau injectée (kg/s pour 1000 kg/h) : **0,0486** (publié : 0,0486).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

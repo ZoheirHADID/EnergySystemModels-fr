@@ -20,7 +20,7 @@ Distillation - methode courte C3-C6 (Haydary 2019 ex. 6.3)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Distillation - methode courte C3-C6 (Haydary 2019 ex. 6.3)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** N_min (mesuré 5,554, -1,7 %) : **5,550** (publié : 5,651) ; R_min (mesuré 1,496, -2,6 %) : 1,496 (publié : 1,536) ; N (mesuré 10,60, -1,3 %) : 10,60 (publié : 10,74). Sur les 6 grandeurs comparées ci-dessous, le plus grand écart est de 2,6 % (R_min (mesuré 1,496, -2,6 %)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

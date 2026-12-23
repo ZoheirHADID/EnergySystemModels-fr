@@ -20,7 +20,7 @@ Four industriel - bilan (BEE ch. 4)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Four industriel - bilan (BEE ch. 4)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** rendement direct : **0,2544** (publié : 0,2543) ; rendement indirect : 0,2442 (publié : 0,2402) ; fioul (kg/s) : 0,1055 (publié : 0,1022).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

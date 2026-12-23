@@ -20,7 +20,7 @@ Compresseur de gaz naturel, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 4.2)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Compresseur de gaz naturel, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 4.2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** T de refoulement (°C) : **62,93** (publié : 62,70) ; puissance (kW) : 643,2 (publié : 642,5).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

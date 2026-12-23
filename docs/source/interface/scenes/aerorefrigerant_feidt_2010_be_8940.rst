@@ -20,7 +20,7 @@ Aerorefrigerant (Feidt 2010 BE 8940)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Aerorefrigerant (Feidt 2010 BE 8940)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** puissance évacuée (kW) : **29 005** (publié : 29 005) ; température d'air soufflé (°C) : 90,50 (publié : 90,50) ; baies nécessaires : 1,982 (publié : 1,980). Sur les 7 grandeurs comparées ci-dessous, le plus grand écart est de 0,1 % (baies nécessaires).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

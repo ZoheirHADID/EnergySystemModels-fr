@@ -20,7 +20,7 @@ Givrage d'une plaque froide (Sahin 1994 fig. 3)
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Givrage d'une plaque froide (Sahin 1994 fig. 3)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** hauteur de givre à 100 min (mm, lue sur la figure) : **4,690** (publié : 4,310).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

@@ -20,7 +20,7 @@ Conduite vapeur surchauffee (Crane 2009 ex. 7-10)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Conduite vapeur surchauffee (Crane 2009 ex. 7-10)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : « convergence non mesurée » (une passe unique ne prouve rien).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** Reynolds publié 3,65e6 : **3 688 326** (publié : 3 650 000) ; dP conduite, méthode Crane p. 6-4 avec K = 12,5 et v de la table A-18 : 220 617 (publié : 215 864).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

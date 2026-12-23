@@ -20,7 +20,7 @@ Compensation de l'energie reactive (Hofmann 2012)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Compensation de l'energie reactive (Hofmann 2012)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** puissance active depuis I1 = 855 A publié (kW) : **385,0** (publié : 385,0) ; compensation requise (kvar) : 263,7 (publié : 264,0) ; courant après compensation I2 (A) : 617,3 (publié : 618,0). Sur les 6 grandeurs comparées ci-dessous, le plus grand écart est de 0,12 % (compensation requise (kvar)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

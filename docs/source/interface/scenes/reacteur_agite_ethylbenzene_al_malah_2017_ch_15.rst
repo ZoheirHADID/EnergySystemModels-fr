@@ -20,7 +20,7 @@ Reacteur agite ethylbenzene (Al-Malah 2017 ch. 15)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Reacteur agite ethylbenzene (Al-Malah 2017 ch. 15)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** conversion de l'éthylène (p. 415) : **0,8752** (publié : 0,8700) ; débit volumique de sortie, m3/s (Fig. 15.11) : 0,0274 (publié : 0,0280) ; puissance reçue, kW (Fig. 15.19, éq. 15.10) : −8 185 (publié : −8 083).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

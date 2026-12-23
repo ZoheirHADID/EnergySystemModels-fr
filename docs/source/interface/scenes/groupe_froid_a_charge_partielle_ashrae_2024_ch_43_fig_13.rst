@@ -20,7 +20,7 @@ Groupe froid a charge partielle (ASHRAE 2024 ch. 43 fig. 13)
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Groupe froid a charge partielle (ASHRAE 2024 ch. 43 fig. 13)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** puissance compresseur / nominale (%) à 52 % : **48,72** (publié : 48,90) ; puissance compresseur / nominale (%) à 72 % : 68,15 (publié : 68,10).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

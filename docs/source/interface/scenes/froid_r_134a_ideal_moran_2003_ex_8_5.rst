@@ -20,7 +20,7 @@ Froid R-134a ideal (Moran 2003 ex. 8.5)
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid R-134a ideal (Moran 2003 ex. 8.5)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** puissance du compresseur (kW) : **1,409** (publié : 1,400) ; puissance frigorifique (tonnes) : 3,700 (publié : 3,670) ; COP : 9,236 (publié : 9,240).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

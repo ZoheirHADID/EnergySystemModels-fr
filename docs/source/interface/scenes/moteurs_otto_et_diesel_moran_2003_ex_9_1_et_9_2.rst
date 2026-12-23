@@ -20,7 +20,7 @@ Moteurs Otto et Diesel (Moran 2003 ex. 9.1 et 9.2)
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Moteurs Otto et Diesel (Moran 2003 ex. 9.1 et 9.2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** rendement Otto (-) : **0,5120** (publié : 0,5096) ; rendement Diesel (-) : 0,5820 (publié : 0,5780) ; travail net Diesel (kJ/kg) : 618,6 (publié : 617,9).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

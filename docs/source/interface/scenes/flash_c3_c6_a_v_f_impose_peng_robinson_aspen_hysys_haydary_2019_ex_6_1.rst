@@ -20,7 +20,7 @@ Flash C3-C6 a V-F impose, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 6.1)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Flash C3-C6 a V-F impose, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 6.1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** T du flash (°C) : **97,54** (publié : 97,34) ; y n-Propane : 0,2524 (publié : 0,2500) ; y n-Butane : 0,3112 (publié : 0,3100). Sur les 9 grandeurs comparées ci-dessous, le plus grand écart est de 3,2 % (x n-Propane).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

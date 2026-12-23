@@ -20,7 +20,7 @@ Turbines vapeur de Willans (Varbanov 2004)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Turbines vapeur de Willans (Varbanov 2004)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** puissance (MW), T3, Fig. 24 (20,0 t/h) : **0,0925** (publié : 0,0920) ; puissance (MW), T3, Fig. 25 (63,6 t/h) : 4,543 (publié : 4,545) ; puissance (MW), T4, Fig. 24 (20,9 t/h) : 0,5184 (publié : 0,5200). Sur les 4 grandeurs comparées ci-dessous, le plus grand écart est de 0,54 % (puissance (MW), T3, Fig. 24 (20,0 t/h)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

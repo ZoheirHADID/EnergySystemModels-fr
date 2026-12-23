@@ -20,7 +20,7 @@ Flash du reacteur n-octane, Peng-Robinson (Aspen HYSYS, Foo 2023 ch. 13)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Flash du reacteur n-octane, Peng-Robinson (Aspen HYSYS, Foo 2023 ch. 13)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** vapeur (kmol/h) : **6,142** (publié : 6,141) ; liquide (kmol/h) : 9,443 (publié : 9,443) ; Ethylene vapeur (kmol/h) : 0,4018 (publié : 0,4020). Sur les 7 grandeurs comparées ci-dessous, le plus grand écart est de 0,43 % (n-Butane vapeur (kmol/h)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

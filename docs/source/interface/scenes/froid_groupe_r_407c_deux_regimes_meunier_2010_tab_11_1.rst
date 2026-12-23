@@ -20,7 +20,7 @@ Froid - groupe R-407C, deux regimes (Meunier 2010 tab. 11.1)
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - groupe R-407C, deux regimes (Meunier 2010 tab. 11.1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** 11.1a : h aspiration (kJ/kg) : **415,6** (publié : 415,6) ; 11.1a : h refoulement réel (kJ/kg) : 449,1 (publié : 449,1) ; 11.1a : T refoulement réel (°C) : 60,62 (publié : 60,82). Sur les 16 grandeurs comparées ci-dessous, le plus grand écart est de 0,33 % (11.1a : T refoulement réel (°C)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

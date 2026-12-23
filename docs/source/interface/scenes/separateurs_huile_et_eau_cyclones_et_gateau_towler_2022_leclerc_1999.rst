@@ -20,7 +20,7 @@ Separateurs - huile et eau, cyclones et gateau (Towler 2022, Leclerc 1999)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Separateurs - huile et eau, cyclones et gateau (Towler 2022, Leclerc 1999)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** diamètre (m) : **1,201** (publié : 1,200) ; hauteur (m) : 2,402 (publié : 2,400) ; diamètre (m) : 0,4303 (publié : 0,4200). Sur les 5 grandeurs comparées ci-dessous, le plus grand écart est de 2,5 % (diamètre (m)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

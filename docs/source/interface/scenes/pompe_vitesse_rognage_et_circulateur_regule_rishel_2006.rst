@@ -20,7 +20,7 @@ Pompe - vitesse, rognage et circulateur regule (Rishel 2006)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Pompe - vitesse, rognage et circulateur regule (Rishel 2006)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** vitesse (tr/min) : **1 598** (publié : 1 593) ; roue (m) : 0,2293 (publié : 0,2286) ; hauteur (m) : 9,363 (publié : 9,357). Sur les 4 grandeurs comparées ci-dessous, le plus grand écart est de 1,1 % (puissance (W)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

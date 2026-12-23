@@ -20,7 +20,7 @@ Diffuseur de turboreacteur (Moran 2003 ex. 9.6)
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Diffuseur de turboreacteur (Moran 2003 ex. 9.6)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** pression d'arrêt p1 (bar) : **1,368** (publié : 1,364).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

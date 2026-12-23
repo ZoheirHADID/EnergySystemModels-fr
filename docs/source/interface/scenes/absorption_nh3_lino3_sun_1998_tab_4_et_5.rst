@@ -20,7 +20,7 @@ Absorption NH3-LiNO3 (Sun 1998 tab. 4 et 5)
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Absorption NH3-LiNO3 (Sun 1998 tab. 4 et 5)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** X sortie absorbeur (5) : **0,5357** (publié : 0,5351) ; X sortie générateur (8) : 0,3845 (publié : 0,3849) ; débit de solution riche (kg/s) : 0,0679 (publié : 0,0682). Sur les 8 grandeurs comparées ci-dessous, le plus grand écart est de 3,3 % (Qex (kW) : efficacité en enthalpie (nœud) contre en température (Sun, éq. 8)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

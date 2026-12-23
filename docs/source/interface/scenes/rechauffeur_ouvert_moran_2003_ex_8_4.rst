@@ -20,7 +20,7 @@ Rechauffeur ouvert (Moran 2003 ex. 8.4)
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Rechauffeur ouvert (Moran 2003 ex. 8.4)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** enthalpie de sortie h6 (kJ/kg) : **697,2** (publié : 697,2) ; débit mélangé (kg/s) : 1,000 (publié : 1,000).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

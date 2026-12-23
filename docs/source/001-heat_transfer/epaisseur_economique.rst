@@ -188,7 +188,7 @@ Dans PyqtSimulator
 ------------------
 
 Le nœud **« Épaisseur économique de calorifuge »** (op 772) est autonome. Le devis se saisit dans ses champs, avec un point
-décimal. Aucune scène livrée ne l'utilise encore.
+décimal. Exemple livré : :doc:`../interface/scenes/epaisseur_economique_de_calorifuge_bahadori_2014`.
 
 .. admonition:: Validation : Bahadori 2014, § 1.6 à 1.7.4, p. 54-64
    :class: validation

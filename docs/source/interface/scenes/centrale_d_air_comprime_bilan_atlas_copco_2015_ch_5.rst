@@ -20,7 +20,7 @@ Centrale d'air comprime - bilan (Atlas Copco 2015 ch. 5)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Centrale d'air comprime - bilan (Atlas Copco 2015 ch. 5)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** air libre équivalent à 200 Nl/s (l/s) : **224,8** (publié : 225,0) ; idem à 2 500 m, 35 °C (l/s) : 308,9 (publié : 309,0) ; chaleur dégagée dans la salle (kW) : 179,4 (publié : 180,0). Sur les 7 grandeurs comparées ci-dessous, le plus grand écart est de 0,4 % (ventilation (kg/s)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

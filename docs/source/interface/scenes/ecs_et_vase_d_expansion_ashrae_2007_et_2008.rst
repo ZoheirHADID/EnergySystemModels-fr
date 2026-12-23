@@ -20,7 +20,7 @@ ECS et vase d'expansion (ASHRAE 2007 et 2008)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > ECS et vase d'expansion (ASHRAE 2007 et 2008)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** volume puisé (L) : **3 604** (publié : 3 604) ; ballon (L) : 5 148 (publié : 5 149) ; puissance (W) : 240 980 (publié : 240 000). Sur les 4 grandeurs comparées ci-dessous, le plus grand écart est de 0,41 % (puissance (W)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

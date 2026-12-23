@@ -20,7 +20,7 @@ Ballon melange (Kalogirou 2014 ex. 5.2)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Ballon melange (Kalogirou 2014 ex. 5.2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** température du ballon après 1 h (°C) : **38,81** (publié : 38,70).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

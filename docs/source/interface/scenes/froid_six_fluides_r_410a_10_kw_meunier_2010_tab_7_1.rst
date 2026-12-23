@@ -20,7 +20,7 @@ Froid - six fluides R-410A 10 kW (Meunier 2010 tab. 7.1)
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - six fluides R-410A 10 kW (Meunier 2010 tab. 7.1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** R-410A à 3 bar : Δh0 (kJ/kg) : **176,1** (publié : 175,4) ; R-410A à 3 bar : v1 (dm3/kg) : 88,00 (publié : 88,10) ; R-410A à 3 bar : débit aspiré (m3/h) : 17,99 (publié : 18,10). Sur les 15 grandeurs comparées ci-dessous, le plus grand écart est de 0,61 % (R-410A à 1 bar : Δh0 (kJ/kg)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

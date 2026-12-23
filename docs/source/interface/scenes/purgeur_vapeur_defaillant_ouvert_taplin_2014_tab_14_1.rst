@@ -20,7 +20,7 @@ Purgeur vapeur defaillant ouvert (Taplin 2014 tab. 14.1)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Purgeur vapeur defaillant ouvert (Taplin 2014 tab. 14.1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** coût annuel, estimation haute, 1/8 in : **3 162** (publié : 3 175) ; coût annuel, estimation basse, 1/8 in : 2 291 (publié : 2 300) ; coût annuel, estimation basse, 1/4 in : 9 164 (publié : 9 250). Sur les 5 grandeurs comparées ci-dessous, le plus grand écart est de 0,93 % (coût annuel, estimation basse, 1/4 in).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

@@ -20,7 +20,7 @@ Froid - cycle de reference R-404A (Meunier 2010 tab. 4.1)
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - cycle de reference R-404A (Meunier 2010 tab. 4.1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** COP : **2,301** (publié : 2,310) ; température de refoulement T2 (K) : 321,9 (publié : 321,0).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

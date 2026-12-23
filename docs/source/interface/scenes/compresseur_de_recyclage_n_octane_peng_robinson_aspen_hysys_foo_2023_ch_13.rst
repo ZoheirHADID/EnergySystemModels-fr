@@ -20,7 +20,7 @@ Compresseur de recyclage n-octane, Peng-Robinson (Aspen HYSYS, Foo 2023 ch. 13)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Compresseur de recyclage n-octane, Peng-Robinson (Aspen HYSYS, Foo 2023 ch. 13)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** T de refoulement (°C) : **101,4** (publié : 101,3) ; puissance Q-103 (kW) : 1,575 (publié : 1,583).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

@@ -20,7 +20,7 @@ Turbine a gaz air-standard (Moran 2003 ex. 9.3 et 9.4)
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Turbine a gaz air-standard (Moran 2003 ex. 9.3 et 9.4)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** rendement thermique, idéal : **0,4570** (publié : 0,4570) ; puissance nette, idéal (kW) : 2 483 (publié : 2 481) ; rendement thermique, 80 % : 0,2490 (publié : 0,2490). Sur les 5 grandeurs comparées ci-dessous, le plus grand écart est de 0,07 % (puissance nette, idéal (kW)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

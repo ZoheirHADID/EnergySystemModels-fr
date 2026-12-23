@@ -169,7 +169,8 @@ un bilan : 2 400 kWh et 240 m³ par jour, avec la pointe de 100 kW.
      - les heures de fonctionnement
      - ``"hours_on"``
 
-Le pas s'écrit ``"15min"``, ``"1h"``, ``"1D"`` ou ``"mois"``.
+Le pas est libre : ``"15min"``, ``"1h"``, ``"1D"``, ou en français ``"45 min"``, ``"0,5 h"``, ``"10 jours"``,
+``"2 semaines"``, ``"3 mois"``, ``"1 an"``. Un nombre seul est un nombre de secondes.
 
 Les trous
 ---------

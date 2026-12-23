@@ -20,7 +20,7 @@ Froid - cascade R-404A R-23 isentropique (Meunier 2010 p. 210)
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - cascade R-404A R-23 isentropique (Meunier 2010 p. 210)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** COP étage bas (R-23) : **2,520** (publié : 2,520) ; COP étage haut (R-404A) : 2,262 (publié : 2,260) ; COP de la cascade : 0,9858 (publié : 0,9800).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

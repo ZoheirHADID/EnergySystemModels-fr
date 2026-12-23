@@ -20,7 +20,7 @@ Manutention des solides (Couper 2010)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Manutention des solides (Couper 2010)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** énergie (kWh/t métrique) : **13,33** (publié : 13,34) ; puissance (W) : 39 401 (publié : 39 448) ; arbre (W) : 2 213 (publié : 2 215). Sur les 7 grandeurs comparées ci-dessous, le plus grand écart est de 0,12 % (puissance (W)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

@@ -20,7 +20,7 @@ Gaine spiralee (ASHRAE 2021 ch. 21 ex. 6)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Gaine spiralee (ASHRAE 2021 ch. 21 ex. 6)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : « convergence non mesurée » (une passe unique ne prouve rien).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** vitesse, publiée au dixième : **9,570** (publié : 9,600) ; résistance de la gaine (Pa) : 7,610 (publié : 7,700).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

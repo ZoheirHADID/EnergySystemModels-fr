@@ -20,7 +20,7 @@ Froid - echangeur liquide-vapeur R-717 (Meunier 2010 tab. 4.6)
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - echangeur liquide-vapeur R-717 (Meunier 2010 tab. 4.6)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** COP sans échangeur interne : **4,282** (publié : 4,290) ; COP avec échangeur interne : 3,902 (publié : 3,900).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

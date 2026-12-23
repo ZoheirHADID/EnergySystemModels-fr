@@ -20,7 +20,7 @@ Groupe frigorifique assemble (Moran 2003 ex. 8.5 a 8.7)
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Groupe frigorifique assemble (Moran 2003 ex. 8.5 a 8.7)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** puissance du compresseur (kW) : **1,409** (publié : 1,400) ; puissance frigorifique (kW, 3.67 tonnes publiées) : 13,01 (publié : 12,91) ; COP frigorifique : 9,236 (publié : 9,240). Sur les 9 grandeurs comparées ci-dessous, le plus grand écart est de 0,8 % (puissance frigorifique (kW, 3.67 tonnes publiées)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

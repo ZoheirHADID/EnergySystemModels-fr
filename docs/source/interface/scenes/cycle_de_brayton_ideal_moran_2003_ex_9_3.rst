@@ -20,7 +20,7 @@ Cycle de Brayton ideal (Moran 2003 ex. 9.3)
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Cycle de Brayton ideal (Moran 2003 ex. 9.3)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** rendement thermique : **0,4567** (publié : 0,4570) ; rapport des travaux (bwr) : 0,3959 (publié : 0,3960) ; puissance nette (kW) : 2 482 (publié : 2 481).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

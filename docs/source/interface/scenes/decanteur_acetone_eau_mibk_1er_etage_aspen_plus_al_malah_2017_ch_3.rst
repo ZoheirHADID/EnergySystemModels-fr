@@ -20,7 +20,7 @@ Decanteur acetone-eau-MIBK, 1er etage (Aspen Plus, Al-Malah 2017 ch. 3)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Decanteur acetone-eau-MIBK, 1er etage (Aspen Plus, Al-Malah 2017 ch. 3)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** FL1-H2O (kg/h) : **54,47** (publié : 54,47) ; FL1-MIBK (kg/h) : 145,5 (publié : 145,5) ; fraction massique d'eau de FL1-H2O : 0,7870 (publié : 0,7870).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

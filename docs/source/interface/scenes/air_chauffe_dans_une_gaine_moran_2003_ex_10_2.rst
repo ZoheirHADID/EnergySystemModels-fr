@@ -20,7 +20,7 @@ Air chauffe dans une gaine (Moran 2003 ex. 10.2)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Air chauffe dans une gaine (Moran 2003 ex. 10.2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** débit d'air sec (kg/s) : **3,046** (publié : 3,048) ; teneur en eau (g/kg) : 6,171 (publié : 6,160) ; puissance de chauffage (kW) : 61,98 (publié : 61,95).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

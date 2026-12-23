@@ -36,7 +36,7 @@ Les champs
      - Colonne de temps ; **vide = détection automatique**
      - ``horodatage``
    * - ``freq``
-     - Pas d'agrégation ; **vide = données brutes**
+     - Pas d'agrégation, choisi dans la liste (1 min à 1 an) ou saisi : « 2 h », « 45 min », « 10 jours » ; **vide = données brutes**
      - ``h``
    * - ``rules``
      - Séries et méthodes, en JSON

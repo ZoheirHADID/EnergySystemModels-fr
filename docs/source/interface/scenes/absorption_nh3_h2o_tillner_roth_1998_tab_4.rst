@@ -20,7 +20,7 @@ Absorption NH3-H2O (Tillner-Roth 1998 tab. 4)
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Absorption NH3-H2O (Tillner-Roth 1998 tab. 4)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** fraction massique NH3, solution riche : **0,4019** (publié : 0,4000) ; fraction massique NH3, solution pauvre : 0,1971 (publié : 0,2000).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

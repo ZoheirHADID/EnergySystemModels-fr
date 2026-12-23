@@ -1291,9 +1291,9 @@
    "recul": null
   },
   "docs/source/003-ahu_modules/generic_ahu.rst": {
-   "blocs": 5,
-   "empreinte": "c16264e7f858d69c",
-   "mesure": "2026-12-23T06:23",
+   "blocs": 6,
+   "empreinte": "79117d78d631be5d",
+   "mesure": "2026-12-23T20:48",
    "figures": [
     "../images/scene_cta_recyclage_ashrae_fundamentals_2021_ch_1_ex_4.svg",
     "../images/scene_cta_recuperation_ashrae_hvac_2008_ch_25_ex_9.svg"
@@ -2980,7 +2980,7 @@
   "docs/source/013-simulation-temporelle/series_chronologiques.rst": {
    "blocs": 9,
    "empreinte": "03b4356877ffa549",
-   "mesure": "2026-12-23T08:06",
+   "mesure": "2026-12-23T20:48",
    "figures": [
     "../images/schema_timeseries_table.svg"
    ],
@@ -5473,6 +5473,19 @@
    "cran": 0,
    "nom": "sans exemple",
    "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/journal_erreurs.rst": {
+   "blocs": 3,
+   "empreinte": "8af3930165500e0d",
+   "mesure": "2026-12-23T20:49",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
    "recul": null
   },
   "docs/source/nomenclature.rst": {

@@ -20,7 +20,7 @@ Gazeification RDF oxygene-vapeur (Haydary 2019 ex. 14.3)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Gazeification RDF oxygene-vapeur (Haydary 2019 ex. 14.3)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** CO du gaz brut (kg/h) : **11 554** (publié : 11 548) ; H2 du gaz brut (kg/h) : 939,6 (publié : 940,1) ; CO2 du gaz brut (kg/h) : 9 430 (publié : 9 441). Sur les 4 grandeurs comparées ci-dessous, le plus grand écart est de 0,11 % (CO2 du gaz brut (kg/h)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

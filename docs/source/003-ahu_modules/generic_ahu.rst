@@ -242,6 +242,81 @@ cas sans récupérateur en demandait 84 kW à l'heure 0.
    calcul sans refus, ``ahu.df["Erreur"]`` lève un ``KeyError``. Testez d'abord
    ``"Erreur" in ahu.df.columns``.
 
+.. _generic_ahu_reglages:
+
+Régler chaque module
+--------------------
+
+Sans réglage, chaque module vise les consignes de soufflage. ``reglages`` donne à un module ses propres valeurs (depuis la
+version 202612232030). Les clés sont les préfixes des colonnes de résultats :
+
+.. list-table::
+   :header-rows: 1
+   :widths: 14 30 56
+
+   * - Clé
+     - Module
+     - Réglages
+   * - ``EXC``
+     - récupérateur
+     - ``T_efficiency`` (%), ``T_target`` : température à ne pas dépasser (°C)
+   * - ``PREHC``
+     - batterie antigivre
+     - ``To_target`` (°C), ``P_drop`` (Pa)
+   * - ``HC``
+     - batterie chaude
+     - ``To_target`` (°C), ``P_drop`` (Pa)
+   * - ``CC``
+     - batterie froide
+     - ``T_target`` (°C), ``w_target`` (g/kg), ``T_sat`` : température de surface (°C, 7 par défaut), ``Outlet_RH`` (%, 90 par
+       défaut), ``P_drop`` (Pa)
+   * - ``HMD``
+     - humidificateur
+     - ``wo_target`` (g/kg), ``T_vap`` : température de la vapeur (°C, 100 par défaut), ``P_drop`` (Pa)
+   * - ``POSTHC``
+     - post-chauffage
+     - ``To_target`` (°C), ``P_drop`` (Pa)
+
+Exemple : les huit heures refusées plus haut. L'air chauffé à 18 °C est trop froid pour l'humidificateur adiabatique. On
+chauffe davantage avant lui, et on coupe la batterie froide, qui ramènerait l'air à 18 °C :
+
+.. code-block:: python
+
+   # à la suite : même CTA sans récupérateur, humidificateur adiabatique
+   for t_batterie in (18.0, 25.0, 30.0, 40.0):
+       cta = AirRecoveryAHU(config=dict(config, cooling_coil=False), data=data.head(1),
+                            reglages={"HC": {"To_target": t_batterie}})
+       try:
+           cta.calculate()
+       except RuntimeError:
+           print(f"batterie chaude à {t_batterie:.0f} °C : refusé, l'air saturerait")
+           continue
+       r = cta.df.iloc[0]
+       print(f"batterie chaude à {t_batterie:.0f} °C : {r['HC_Q_th[kW]']:.1f} + {r['POSTHC_Q_th[kW]']:.1f} kW, "
+             f"{r['HMD_F_water[kg/h]']:.1f} kg/h d'eau, soufflage {r['POSTHC_Outlet_T[°C]']:.1f} °C "
+             f"et {r['POSTHC_Outlet_RH[%]']:.0f} %")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   batterie chaude à 18 °C : refusé, l'air saturerait
+   batterie chaude à 25 °C : 110.4 + 15.1 kW, 58.0 kg/h d'eau, soufflage 18.0 °C et 50 %
+   batterie chaude à 30 °C : 128.8 + 0.0 kW, 58.0 kg/h d'eau, soufflage 18.9 °C et 47 %
+   batterie chaude à 40 °C : 165.6 + 0.0 kW, 58.0 kg/h d'eau, soufflage 28.8 °C et 26 %
+
+À 25 °C, l'humidificateur fonctionne et le post-chauffage finit le travail. Dès 30 °C, la batterie chauffe trop : la CTA
+souffle plus chaud que la consigne. Montez la température par petits pas.
+
+**Dans l'interface** (PyqtSimulator et https://www.energysystemmodels.eu), les nœuds « CTA recyclage air » et « CTA récupération
+air » montrent ces réglages sous chaque module, dès que vous le mettez sur « Oui ». Un champ vide garde la consigne de soufflage.
+
+* **Un module réglé doit être activé** dans ``config``, sinon le calcul est refusé avec un message.
+* **Batterie froide** : la teneur en eau demandée doit rester au-dessus de la saturation à ``T_sat``. Pour sécher plus, abaissez
+  ``T_sat``.
+* **Eau d'humidification** : jusqu'à la version 202612231830, la colonne ``HMD_F_water[kg/h]`` contenait des kg/s. Multipliez par
+  3 600 les valeurs relevées avant.
+
 Piège : un récupérateur mal réglé
 ---------------------------------
 

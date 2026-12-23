@@ -20,7 +20,7 @@ Froid - cinq fluides R-22 (Meunier 2010 tab. 3.19)
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - cinq fluides R-22 (Meunier 2010 tab. 3.19)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** COP : **6,125** (publié : 6,120) ; taux de compression τ : 2,887 (publié : 2,890) ; température de refoulement (°C) : 67,00 (publié : 67,30). Sur les 5 grandeurs comparées ci-dessous, le plus grand écart est de 0,45 % (température de refoulement (°C)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

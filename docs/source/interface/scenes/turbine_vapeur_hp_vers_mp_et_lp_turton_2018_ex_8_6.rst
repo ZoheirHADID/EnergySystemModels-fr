@@ -20,7 +20,7 @@ Turbine vapeur HP vers MP et LP (Turton 2018 ex. 8.6)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Turbine vapeur HP vers MP et LP (Turton 2018 ex. 8.6)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** h sortie turbine MP (kJ/kg) : **2 940** (publié : 2 940) ; travail (kWh/t) : 73,54 (publié : 73,60) ; T isentropique (°C) : 212,2 (publié : 212,0). Sur les 5 grandeurs comparées ci-dessous, le plus grand écart est de 0,11 % (travail (kWh/t)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

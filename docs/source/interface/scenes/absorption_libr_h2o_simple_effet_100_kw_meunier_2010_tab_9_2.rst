@@ -20,7 +20,7 @@ Absorption LiBr-H2O simple effet 100 kW (Meunier 2010 tab. 9.2)
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Absorption LiBr-H2O simple effet 100 kW (Meunier 2010 tab. 9.2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** fraction d'eau, solution diluée (5) : **0,4711** (publié : 0,4707) ; fraction d'eau, solution concentrée (7) : 0,3909 (publié : 0,3881) ; puissance frigorifique (kW) : 99,98 (publié : 100,0). Sur les 6 grandeurs comparées ci-dessous, le plus grand écart est de 2,7 % (débit de solution diluée m6 (kg/s) : t = 7,59 pour 7,4).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
