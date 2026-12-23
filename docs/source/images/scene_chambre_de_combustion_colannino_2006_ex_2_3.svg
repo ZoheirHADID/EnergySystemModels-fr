@@ -26,13 +26,13 @@ font-family="Helvetica" font-size="12" font-weight="400" font-style="normal"
 <g fill="none" stroke="#ffffff" stroke-opacity="0.27451" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="bevel" transform="matrix(1,0,0,1,453.5,336)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
-<path vector-effect="none" fill-rule="evenodd" d="M-349,-276 C-331,-276 -331,-233.833 -313,-233.833 "/>
+<path vector-effect="none" fill-rule="evenodd" d="M-349,-276 L-331,-276 L-331,-233.833 L-313,-233.833"/>
 </g>
 
 <g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="2" stroke-linecap="round" stroke-linejoin="bevel" transform="matrix(1,0,0,1,453.5,336)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
-<path vector-effect="none" fill-rule="evenodd" d="M-349,-276 C-331,-276 -331,-233.833 -313,-233.833 "/>
+<path vector-effect="none" fill-rule="evenodd" d="M-349,-276 L-331,-276 L-331,-233.833 L-313,-233.833"/>
 </g>
 
 <g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,453.5,336)"
@@ -48,13 +48,13 @@ font-family="Helvetica" font-size="12" font-weight="400" font-style="normal"
 <g fill="none" stroke="#ffffff" stroke-opacity="0.27451" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="bevel" transform="matrix(1,0,0,1,453.5,336)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
-<path vector-effect="none" fill-rule="evenodd" d="M-349,-179 C-331,-179 -331,-206.5 -313,-206.5 "/>
+<path vector-effect="none" fill-rule="evenodd" d="M-349,-179 L-331,-179 L-331,-206.5 L-313,-206.5"/>
 </g>
 
 <g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="2" stroke-linecap="round" stroke-linejoin="bevel" transform="matrix(1,0,0,1,453.5,336)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
-<path vector-effect="none" fill-rule="evenodd" d="M-349,-179 C-331,-179 -331,-206.5 -313,-206.5 "/>
+<path vector-effect="none" fill-rule="evenodd" d="M-349,-179 L-331,-179 L-331,-206.5 L-313,-206.5"/>
 </g>
 
 <g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,453.5,336)"

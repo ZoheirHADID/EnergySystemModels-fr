@@ -90,7 +90,7 @@ Validation : éq. (8.4) p. 77 ; § 10.3 p. 118-119 ; ch. 8 Example 1 p. 83
 
 **Écart connu du modèle, déclaré.** Le livre arrondit tan phi (1,17 ; 0,484 ; 1,33) : écarts 0,1 %. Le courant du moteur de l'Example 1 n'est pas publié : calculé à 400 V pour P = 60 kW.
 
-**Conclusion.** Relevé du 2026-12-20 : les **6 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-23 : les **6 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

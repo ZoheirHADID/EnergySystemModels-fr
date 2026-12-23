@@ -100,7 +100,7 @@ Validation : ch. 2, tableau 2.1 p. 44-46
 
 **Écart connu du modèle, déclaré.** Propriétés du livre contre CoolProp (Span-Wagner) : q0 182,1 pour 182,5 (-0,2 %), T4 23,8 pour 23,7 ; échangeur idéal rendu par 0,001 K de pincement.
 
-**Conclusion.** Relevé du 2026-12-20 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-23 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

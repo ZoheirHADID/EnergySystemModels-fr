@@ -332,6 +332,21 @@
    "cran_max": 5,
    "recul": null
   },
+  "docs/source/002-thermodynamic_cycles/colonne_garnissage.rst": {
+   "blocs": 5,
+   "empreinte": "4639b3396cec8aca",
+   "mesure": "2026-12-23T17:25",
+   "figures": [
+    "../images/scene_colonne_a_garnissage_stichlmair_1989_trambouze_1999.svg"
+   ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/002-thermodynamic_cycles/combustion_moteurs.rst": {
    "blocs": 10,
    "empreinte": "9fc40088d0ce7691",
@@ -461,6 +476,21 @@
    "mesure": "2026-12-17T08:28",
    "figures": [
     "../images/schema_distillation.svg"
+   ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/002-thermodynamic_cycles/distillation_discontinue.rst": {
+   "blocs": 4,
+   "empreinte": "25fafa0abc5fd232",
+   "mesure": "2026-12-23T17:25",
+   "figures": [
+    "../images/scene_distillation_discontinue_rayleigh_et_reflux_seader_2011_korovessi_2006.svg"
    ],
    "blocage": null,
    "motif": "",
@@ -611,6 +641,21 @@
    "cran_max": 5,
    "recul": null
   },
+  "docs/source/002-thermodynamic_cycles/foyer_rayonnant.rst": {
+   "blocs": 4,
+   "empreinte": "3658217d137fbf65",
+   "mesure": "2026-12-23T17:26",
+   "figures": [
+    "../images/scene_foyer_temperature_de_sortie_et_flux_vdi_2010_mullinger_2014.svg"
+   ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/002-thermodynamic_cycles/froid_absorption.rst": {
    "blocs": 9,
    "empreinte": "bb8a763f71f81f64",
@@ -703,6 +748,21 @@
    "cran": 0,
    "nom": "sans exemple",
    "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/002-thermodynamic_cycles/liquefaction_gaz.rst": {
+   "blocs": 5,
+   "empreinte": "31198ab1ca9addef",
+   "mesure": "2026-12-23T17:25",
+   "figures": [
+    "../images/scene_liquefaction_de_l_azote_claude_kapitza_venkatarathnam_2008.svg"
+   ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/lit_oxyde_zinc.rst": {

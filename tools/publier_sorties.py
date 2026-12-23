@@ -21,7 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import banc_doc as B  # noqa: E402
 
-LIB_SRC = Path(__file__).resolve().parent.parent.parent / "EnergySystemModels" / "src"
+LIB_SRC = B.LIB_SRC                                  # ESM_LIB_ROOT, voir banc_doc.py
 ENV = dict(os.environ, PYTHONUTF8="1", MPLBACKEND="Agg", PYTHONPATH=str(LIB_SRC))
 
 

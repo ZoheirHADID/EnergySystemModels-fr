@@ -8,7 +8,7 @@ Froid - groupe R-407C, deux regimes (Meunier 2010 tab. 11.1)
 .. figure:: ../../images/scene_froid_groupe_r_407c_deux_regimes_meunier_2010_tab_11_1.svg
    :alt: Scène Froid - groupe R-407C, deux regimes (Meunier 2010 tab. 11.1)
    :align: center
-   :width: 100%
+   :width: 545px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -164,7 +164,7 @@ Validation : ch. 11, § 11.2, tableaux 11.1a et 11.1b p. 292-293
 
 **Écart connu du modèle, déclaré.** Points d'état du livre rejoués avec CoolProp (mélange R-407C, glissement compris) ; le rendement isentropique est tiré des enthalpies publiées. Non contrôlés : coefficients d'échange KS et puissance absorbée (rendement effectif du constructeur).
 
-**Conclusion.** Relevé du 2026-12-20 : les **16 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-23 : les **16 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

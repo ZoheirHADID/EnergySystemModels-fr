@@ -79,7 +79,7 @@ Validation : p. 9 (fiche Carrier 61WG 090), p. 14, 17-18 (moyennes d'octobre 201
 
 **Écart connu du modèle, déclaré.** COP 4,45 calculé contre 3,84 mesuré (+16 %) : cycle en régime permanent à pleine charge, alors que les PAC (2 étages) ont tourné à charge partielle avec cycles marche/arrêt ; le COP mesuré inclut peut-être des auxiliaires. 144 kW chauds pour 166 : le froid est imposé par le bilan glycol mesuré (111,6 kW), et les mesures glycol, eaux usées et PAC ne se bouclent pas. DOCUMENTÉ, NON CORRIGÉ.
 
-**Conclusion.** Relevé du 2026-12-20 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-23 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -8,7 +8,7 @@ Froid - six fluides R-22 10 kW (Meunier 2010 tab. 7.1)
 .. figure:: ../../images/scene_froid_six_fluides_r_22_10_kw_meunier_2010_tab_7_1.svg
    :alt: Scène Froid - six fluides R-22 10 kW (Meunier 2010 tab. 7.1)
    :align: center
-   :width: 100%
+   :width: 528px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -171,7 +171,7 @@ Validation : ch. 7, tableau 7.1 p. 183-184
 
 **Écart connu du modèle, déclaré.** Aucun écart au-delà de 0,1 %.
 
-**Conclusion.** Relevé du 2026-12-20 : les **15 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-23 : les **15 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

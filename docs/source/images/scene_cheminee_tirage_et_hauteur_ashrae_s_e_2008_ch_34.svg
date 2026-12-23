@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="97.7194mm" height="52.9167mm"
+ viewBox="0 0 277 150"
+ xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"  version="1.2" baseProfile="tiny">
+<title>Cheminee - tirage et hauteur (ASHRAE S&E 2008 ch. 34)</title>
+<desc>Scène PyqtSimulator : Cheminee - tirage et hauteur (ASHRAE S&E 2008 ch. 34)</desc>
+<defs>
+</defs>
+<g fill="none" stroke="black" stroke-width="1" fill-rule="evenodd" stroke-linecap="square" stroke-linejoin="bevel" >
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,62.5,24)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,62.5,24)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+<image x="0" y="0" width="72" height="72" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAACXBIWXMAAA9hAAAPYQGoP6dpAAACgUlEQVR4nO2cvW4TQRSFP0OQ+AtgIwroaOEJoKOhgBKJN6GAJ6DhFXgKKt4CamroEpSChIKEYueKaMXuzI6z99ie+0mrLXzHOzk6Z3cmvjYEQRAEQbCjLMTXfw48yNR8Bz47zGXjuAucFR73RXNkT3Vh4F46fwPeDNR8BJbALeCHx6Q2iad07ng7UvMu1TxxmdF/uKS6MJ0zAA5Gauy15UjNrCgFWqXz4UiNvbYaqZmVTRCoxEFNChQRyxARyxARy7AE/gBHIzVHwCkNR+wn3TpniNNU06yDxuJlHNCwg0oFas5BC7o/euwJZhymWsl/HlQC3QQuU+6gPeDGrDMaQCVQySPekD7q1QKVRuz8GFdUApVsMwzpdkPtoIjYABGxDBGxDOGgDHEPymBxmeKg5iL2C/hdUHsCHNOYg0o3qoZsw6qM2FSBmotYyf3HsB29OwqBrtDt5qc6aD+NdUUh0JRFomG1dy54LlkUAk1ZJBqyxeK2Ocj9Rq10UI1ATTgoIpYhIpYhIpYhIpYhIpZhRb5poY81MTThoJKmhT6yJgZVxKbEy5Ds6FUOqhVo5x00pWmhj6SJwVugKU0LfSRNDN4C1SwSDcliUSVQbcTOv4cL3gLVLBINyWIxHJTBvg71Oh1z8zCdr1eMlTjIBHoGvHK87u2KMdKPoBfAVYfjA90W41HFHB+nse8rxlZjDjqj+4h3bvbTOW7SA2zdTVohUGnTQh9JE4NiHVQTL8N9R69w0LoC7bSDanfyhnsTg6dANU0LfdybGDwFWmcfZrg3MXgKtM4j3nB/1G+rg2RfsJuTl/z7sZKTysPGv/CatOePm3wBPgHX1nyfY+Dr+tMJLoS/a5OsJRhJcQ0AAAAASUVORK5CYII=" />
+</g>
+
+<g fill="none" stroke="#3c3c3c" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,62.5,24)"
+font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+>
+<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="-20.5" y="84" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+ >Cheminée 0,6 m x 30 m (ex.</text>
+<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="20.5" y="98" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+ >1)</text>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,62.5,24)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,62.5,24)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,98.5,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#dbe220" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,98.5,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+<circle cx="0" cy="0" r="4"/>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,98.5,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,169.5,24)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,169.5,24)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+<image x="0" y="0" width="72" height="72" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAACXBIWXMAAA9hAAAPYQGoP6dpAAACgUlEQVR4nO2cvW4TQRSFP0OQ+AtgIwroaOEJoKOhgBKJN6GAJ6DhFXgKKt4CamroEpSChIKEYueKaMXuzI6z99ie+0mrLXzHOzk6Z3cmvjYEQRAEQbCjLMTXfw48yNR8Bz47zGXjuAucFR73RXNkT3Vh4F46fwPeDNR8BJbALeCHx6Q2iad07ng7UvMu1TxxmdF/uKS6MJ0zAA5Gauy15UjNrCgFWqXz4UiNvbYaqZmVTRCoxEFNChQRyxARyxARy7AE/gBHIzVHwCkNR+wn3TpniNNU06yDxuJlHNCwg0oFas5BC7o/euwJZhymWsl/HlQC3QQuU+6gPeDGrDMaQCVQySPekD7q1QKVRuz8GFdUApVsMwzpdkPtoIjYABGxDBGxDOGgDHEPymBxmeKg5iL2C/hdUHsCHNOYg0o3qoZsw6qM2FSBmotYyf3HsB29OwqBrtDt5qc6aD+NdUUh0JRFomG1dy54LlkUAk1ZJBqyxeK2Ocj9Rq10UI1ATTgoIpYhIpYhIpYhIpYhIpZhRb5poY81MTThoJKmhT6yJgZVxKbEy5Ds6FUOqhVo5x00pWmhj6SJwVugKU0LfSRNDN4C1SwSDcliUSVQbcTOv4cL3gLVLBINyWIxHJTBvg71Oh1z8zCdr1eMlTjIBHoGvHK87u2KMdKPoBfAVYfjA90W41HFHB+nse8rxlZjDjqj+4h3bvbTOW7SA2zdTVohUGnTQh9JE4NiHVQTL8N9R69w0LoC7bSDanfyhnsTg6dANU0LfdybGDwFWmcfZrg3MXgKtM4j3nB/1G+rg2RfsJuTl/z7sZKTysPGv/CatOePm3wBPgHX1nyfY+Dr+tMJLoS/a5OsJRhJcQ0AAAAASUVORK5CYII=" />
+</g>
+
+<g fill="none" stroke="#3c3c3c" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,169.5,24)"
+font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+>
+<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="-18.5" y="84" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+ >Hauteur en 610 mm (ex. 2)</text>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,169.5,24)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,169.5,24)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,205.5,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="#dbe220" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,205.5,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+<circle cx="0" cy="0" r="4"/>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,205.5,60)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
+>
+</g>
+</g>
+</svg>

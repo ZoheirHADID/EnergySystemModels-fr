@@ -86,7 +86,7 @@ Validation : Trott & Welch 2000 ch. 24 Ex. 24.8 p. 249-250 ; ASHRAE S&E 2008 ch.
 
 **Écart connu du modèle, déclaré.** ASHRAE : cp arrondi à 1,0 dans l'exemple, +0,6 % sur q. Trott : la partie humide (85 % de saturation) n'est pas couverte, la classe ne déshumidifie pas.
 
-**Conclusion.** Relevé du 2026-12-20 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-23 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

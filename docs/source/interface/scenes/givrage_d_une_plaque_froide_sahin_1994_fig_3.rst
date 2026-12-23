@@ -62,7 +62,7 @@ Validation : Fig. 3 p. 109
 
 **Écart connu du modèle, déclaré.** +9 % à 100 min (+1,5 % à 60 min) ; surestimation croissante avec T paroi, documentée.
 
-**Conclusion.** Relevé du 2026-12-20 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-23 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

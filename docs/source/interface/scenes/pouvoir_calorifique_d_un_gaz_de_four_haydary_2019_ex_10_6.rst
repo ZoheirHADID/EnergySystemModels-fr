@@ -62,7 +62,7 @@ Validation : ch. 10, Example 10.6 p. 235
 
 **Écart connu du modèle, déclaré.** +0,84 % (constantes ATG 1983 du nœud, 1,8958e5 kcal/kmol) : HYSYS somme 0,9 x 1,9e5 + 0,05 x 3,4e5, valeurs arrondies. La masse publiée (1 420 kg/h pour 82,5 kmol/h) est incohérente avec la composition (1 470 kg/h).
 
-**Conclusion.** Relevé du 2026-12-20 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-23 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

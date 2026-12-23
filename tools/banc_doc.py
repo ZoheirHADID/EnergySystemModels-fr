@@ -55,8 +55,9 @@ IMAGES = SOURCE / "images"
 # reste banc_doc.json.
 STATE_FILE = Path(os.environ.get("BANC_DOC_ETAT", str(DOC_ROOT / "banc_doc.json")))
 
-# La bibliothèque documentée. Lue, jamais modifiée.
-LIB_ROOT = DOC_ROOT.parent / "EnergySystemModels"
+# La bibliothèque documentée. Lue, jamais modifiée. ESM_LIB_ROOT vise une extraction du commit publié
+# (`git archive`) quand la copie de travail porte des modifications en cours.
+LIB_ROOT = Path(os.environ.get("ESM_LIB_ROOT", str(DOC_ROOT.parent / "EnergySystemModels")))
 LIB_SRC = LIB_ROOT / "src"
 
 CRANS = {

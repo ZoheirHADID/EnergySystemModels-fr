@@ -82,7 +82,7 @@ Validation : ch. 3, Example 3.2 p. 67-69, Fig. 3.8
 
 **Écart connu du modèle, déclaré.** Q = 181,7 kW pour 175,9 kW impliqués par 15 130 kg/h d'eau : +3,3 % ; eau 15 631 kg/h (+3,3 %). Enthalpie de liquide de la cubique PR de CoolProp ; le traitement de l'eau par HYSYS n'est pas publié (PR des deux côtés : -4,2 %). DOCUMENTÉ, NON CORRIGÉ.
 
-**Conclusion.** Relevé du 2026-12-20 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-23 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

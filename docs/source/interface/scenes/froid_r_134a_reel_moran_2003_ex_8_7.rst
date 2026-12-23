@@ -8,7 +8,7 @@ Froid R-134a reel (Moran 2003 ex. 8.7)
 .. figure:: ../../images/scene_froid_r_134a_reel_moran_2003_ex_8_7.svg
    :alt: Scène Froid R-134a reel (Moran 2003 ex. 8.7)
    :align: center
-   :width: 100%
+   :width: 528px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -84,7 +84,7 @@ Validation : ch. 8, Example 8.7 p. 215-216
 
 **Écart connu du modèle, déclaré.** Tables R-134a du livre contre CoolProp ; W et Q publiés à 2 ou 3 chiffres.
 
-**Conclusion.** Relevé du 2026-12-20 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-23 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

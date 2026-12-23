@@ -62,7 +62,7 @@ Validation : ch. 7, Example 7.2 p. 160-162, Tables 7.3-7.4
 
 **Écart connu du modèle, déclaré.** 366,39 kg/h pour 412,371 (-11,1 %). La solubilité qu'Aspen applique, déduite de sa Table 7.4, vaut 120,9 g/kg d'eau à 20 °C pour 207 dans la Table 7.3 ; la base de sa donnée « concentration » n'est pas publiée. DOCUMENTÉ, NON CORRIGÉ.
 
-**Conclusion.** Relevé du 2026-12-20 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-23 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

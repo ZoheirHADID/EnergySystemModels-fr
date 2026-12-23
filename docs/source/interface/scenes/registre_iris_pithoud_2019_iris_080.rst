@@ -76,7 +76,7 @@ Validation : p. 18, abaque IRIS 80
 
 **Écart connu du modèle, déclaré.** Kt = 9,1 (valeur arrondie du cours) : 59,17 Pa pour 60 (-1,4 %) et 30,19 Pa pour 30 (+0,6 %) ; écarts de lecture de l'abaque.
 
-**Conclusion.** Relevé du 2026-12-20 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-23 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

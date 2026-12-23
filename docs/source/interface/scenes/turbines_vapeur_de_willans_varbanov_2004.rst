@@ -98,7 +98,7 @@ Validation : étude de cas, Table 9 p. 574, Fig. 24 et 25
 
 **Écart connu du modèle, déclaré.** <= 0,6 % à charge partielle, <= 0,07 % à pleine charge : delta h isentropique CoolProp (IAPWS-95) contre les tables de vapeur des auteurs.
 
-**Conclusion.** Relevé du 2026-12-20 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-23 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -8,7 +8,7 @@ Froid - mono-etage NH3 -30 +30 isentropique (Meunier 2010 p. 188)
 .. figure:: ../../images/scene_froid_mono_etage_nh3_30_30_isentropique_meunier_2010_p_188.svg
    :alt: Scène Froid - mono-etage NH3 -30 +30 isentropique (Meunier 2010 p. 188)
    :align: center
-   :width: 100%
+   :width: 528px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -79,7 +79,7 @@ Validation : ch. 7, exemple p. 188-189
 
 **Écart connu du modèle, déclaré.** CoolProp : COP 3,139 pour 3,15 (η = 1, -0,35 %, tolérance 0,015), 1,884 (η = 0,6) ; refoulement 136,0 °C pour 135 publié (+1,0 K).
 
-**Conclusion.** Relevé du 2026-12-20 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-23 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

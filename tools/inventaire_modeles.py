@@ -33,6 +33,7 @@ la main.
 from __future__ import annotations
 
 import argparse
+import os
 import ast
 import json
 import re
@@ -42,7 +43,7 @@ DOC_ROOT = Path(__file__).resolve().parent.parent
 SOURCE = DOC_ROOT / "docs" / "source"
 SORTIE = DOC_ROOT / "inventaire_modeles.json"
 
-LIB_ROOT = DOC_ROOT.parent / "EnergySystemModels"
+LIB_ROOT = Path(os.environ.get("ESM_LIB_ROOT", DOC_ROOT.parent / "EnergySystemModels"))
 LIB_SRC = LIB_ROOT / "src"
 NODES = LIB_SRC / "PyqtSimulator" / "nodes"
 

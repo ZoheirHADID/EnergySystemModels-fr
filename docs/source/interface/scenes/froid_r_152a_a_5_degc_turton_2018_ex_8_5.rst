@@ -8,7 +8,7 @@ Froid R-152a a 5 degC (Turton 2018 ex. 8.5)
 .. figure:: ../../images/scene_froid_r_152a_a_5_degc_turton_2018_ex_8_5.svg
    :alt: Scène Froid R-152a a 5 degC (Turton 2018 ex. 8.5)
    :align: center
-   :width: 100%
+   :width: 528px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -84,7 +84,7 @@ Validation : ch. 8, Example 8.5, p. 227-228, Table E8.5
 
 **Écart connu du modèle, déclaré.** Refoulement 66,5 °C pour 74,2 °C publiés (-7,7 K) ; pressions 3,148 / 10,368 bar pour 3,19 / 10,41 ; 65,93 kmol/h pour 64,87 (+1,6 %) : équation d'état de référence de CoolProp contre le modèle (non nommé) du simulateur du livre.
 
-**Conclusion.** Relevé du 2026-12-20 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-23 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

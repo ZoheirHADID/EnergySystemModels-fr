@@ -70,7 +70,7 @@ Validation : § 3.4 p. 28-29, Fig. 39
 
 **Écart connu du modèle, déclaré.** Contrôle faible : la courbe du nœud est construite pour passer par le point M publié ; seule la puissance (lue « 3 kW » sur la figure) est confrontée, +1,6 %. Le moteur ajoute 5 % de la valeur LUE dans le livre, du calculé ici.
 
-**Conclusion.** Relevé du 2026-12-20 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-23 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

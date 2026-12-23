@@ -34,7 +34,7 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 SOURCE = RACINE / "docs" / "source"
-LIB = RACINE.parent / "EnergySystemModels" / "src"
+LIB = Path(os.environ.get("ESM_LIB_ROOT", RACINE.parent / "EnergySystemModels")) / "src"
 os.environ.setdefault("MPLBACKEND", "Agg")
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 sys.path.insert(0, str(LIB))

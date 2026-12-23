@@ -8,7 +8,7 @@
 .. figure:: ../../images/scene_1_cycle_mono_etage.svg
    :alt: Scène 1 - Cycle mono-etage
    :align: center
-   :width: 100%
+   :width: 528px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les

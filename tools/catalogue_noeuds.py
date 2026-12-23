@@ -43,7 +43,7 @@ RACINE = Path(__file__).resolve().parent.parent
 SOURCE = RACINE / "docs" / "source"
 SORTIE = SOURCE / "interface" / "noeuds.rst"
 ICONES = SOURCE / "images" / "icones_ihm"
-LIB_SRC = RACINE.parent / "EnergySystemModels" / "src"
+LIB_SRC = Path(os.environ.get("ESM_LIB_ROOT", RACINE.parent / "EnergySystemModels")) / "src"
 NODES = LIB_SRC / "PyqtSimulator" / "nodes"
 
 sys.path.insert(0, str(LIB_SRC))

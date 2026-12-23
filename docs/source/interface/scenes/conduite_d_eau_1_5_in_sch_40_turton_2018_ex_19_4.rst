@@ -67,7 +67,7 @@ Validation : ch. 19, Example 19.4, p. 712-714
 
 **Écart connu du modèle, déclaré.** Eau CoolProp à 20 °C (998,2 kg/m3, 1,0016 mPa.s) pour 62,4 lb/ft3 et 1 cP ; Swamee-Jain contre f = 0,0055 arrondi : +0,7 % sur la perte de charge.
 
-**Conclusion.** Relevé du 2026-12-20 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-23 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

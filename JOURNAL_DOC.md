@@ -4259,3 +4259,11 @@ expliqués dans la page.
 - **Page périmée.** `gui_tools`, « Boucles fermées » : la bibliothèque refuse maintenant un sous-refroidissement négatif ; sortie et texte repris.
 - **Banc.** Trois pages remesurées, aucun recul ; le nombre de nœuds est retiré de l'exemple de `gui_tools`, il changeait à chaque version. **Cliquet.** 4 657 citations, 0 nom faux. **Build.** `sphinx -W --keep-going -q` rc 0.
 - **Suivant.** 23 modèles sans page (liquéfaction, colonnes à garnissage, fours et foyers, audit énergétique, tarifs Sonelgaz, puis la liste de l'it. 291) ; pages des scènes livrées sans fiche. La loop doc séparée est supprimée : la suite se fait à l'étape 4 de la loop ESM.
+
+## 2026-12-23 (294) — Garnissages, distillation discontinue, liquéfaction, foyers
+
+- **Quatre pages neuves, sept classes, toutes au cran 5** : `colonne_garnissage` (`PackedColumn`, `PackedColumnDesign`, `PackedBedHeight`), `distillation_discontinue` (`BatchDistillation`), `liquefaction_gaz` (`GasLiquefier`), `foyer_rayonnant` (`RadiantFurnace`, `RadiantFurnaceDesign`). Sorties insérées par `publier_sorties.py`.
+- **Scènes.** Fiches des cinq scènes de ces modèles ; les 217 fiches et l'index régénérés avec les liaisons à 90° de la version 202612231645.
+- **Outils.** `ESM_LIB_ROOT` désigne la bibliothèque à lire (extraction `git archive` du commit publié) dans `banc_doc`, `publier_sorties`, `scenes_exemple`, `catalogue_noeuds`, `inventaire_modeles` et `cliquet_noms` : la copie de travail peut porter les modifications d'une autre session.
+- **Catalogue.** 286 nœuds, 23 → 16 modèles sans page. **Cliquet.** 4 707 citations, 0 nom faux.
+- **Suivant.** Audit énergétique et tarifs Sonelgaz (5 nœuds), rayonnement des fumées, puis diamètre et calorifuge économiques, réacteurs piston et agité, NRTL (flash triphasique, RadFrac), transport pneumatique, convoyeur, élévateur, pompe à anneau liquide.

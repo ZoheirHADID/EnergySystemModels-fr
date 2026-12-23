@@ -33,13 +33,13 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Valeurs affichées
    * - Air neuf -5 degC
      - Air Supply
-     - Teneur en eau (g/kg as) = 1.9790 ; Enthalpie (kJ/kg as) = -0.0990 ; Débit d'air sec (kg/s) = 0.05466
+     - Teneur en eau (g/kg as) = 1.9800 ; Enthalpie (kJ/kg as) = -0.0960 ; Débit d'air sec (kg/s) = 0.05466
    * - Air repris 20 degC
      - Air Supply
-     - Teneur en eau (g/kg as) = 6.5280 ; Enthalpie (kJ/kg as) = 36.6890 ; Débit d'air sec (kg/s) = 0.04964
+     - Teneur en eau (g/kg as) = 6.5300 ; Enthalpie (kJ/kg as) = 36.6940 ; Débit d'air sec (kg/s) = 0.04964
    * - CTA double flux
      - CTA récupération air
-     - Température soufflage (°C) = 18.00 ; Humidité soufflage (%) = 15.57 ; Température rejet (°C) = 5.21
+     - Température soufflage (°C) = 18.00 ; Humidité soufflage (%) = 15.57 ; Température rejet (°C) = 5.22
    * - Batiment RC 300 m3
      - Volume de bâtiment
      - Besoin de chauffage (kW) = 6.887 ; Température de zone (°C) = 20.00 ; Pertes par l'enveloppe (kW) = 1.125

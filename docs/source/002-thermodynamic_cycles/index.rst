@@ -44,6 +44,7 @@ Cycles thermodynamiques
    solides_manutention
    centrale_vapeur
    chaudiere_recuperation
+   foyer_rayonnant
    cheminee_four_economiseur
    chauffage_eau_chaude
    raccords_fittings
@@ -52,6 +53,9 @@ Cycles thermodynamiques
    distillation
    separation
    separateurs_cyclones_filtres
+   colonne_garnissage
+   distillation_discontinue
+   liquefaction_gaz
    lit_oxyde_zinc
    geothermie_solaire
    ng_heating_value

@@ -96,9 +96,9 @@ Validation : § 3.3.10, tableaux 7 et 8, p. BE 8 940-16/-17
      - **+0,00 %**
      - ± 0
 
-**Écart connu du modèle, déclaré.** Surface ailetée 15 377 m2 pour 15 375 : la source arrondit la surface nue par faisceau à 375 m2. Propriétés imposées aux valeurs de la source (options cp / rho, référence 20 °C) ; sans elles, débit d'air 99,7 m3/s au lieu de 94,6 (écart documenté dans AirCoolerDesignHEX).
+**Écart connu du modèle, déclaré.** Surface ailetée 15 377 m2 pour 15 375 : la source arrondit la surface nue par faisceau à 375 m2. Propriétés imposées aux valeurs de la source (options cp / rho) ; référence du débit d'air 20 °C, défaut du modèle (l'ancienne référence, T ambiante minimale, donne 99,7 m3/s au lieu de 94,6).
 
-**Conclusion.** Relevé du 2026-12-20 : les **7 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-23 : les **7 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

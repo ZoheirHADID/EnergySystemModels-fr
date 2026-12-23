@@ -75,7 +75,7 @@ Validation : tableau 2 p. 3, exemple p. 6, tableau 1 p. 3
 
 **Écart connu du modèle, déclaré.** Constantes ATG 1983 : exemple à 2,4e-5 (volume molaire R T / P contre 22,41383 L du texte) ; Lacq 11,2242 pour 11,225 (-7e-5).
 
-**Conclusion.** Relevé du 2026-12-20 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-23 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -76,7 +76,7 @@ Validation : Table 1 p. 187 (essais mesurés B2 et A6)
 
 **Écart connu du modèle, déclaré.** Coefficients identifiés sur les 25 essais (pas publiés) : +0,7 % (B2) et +0,8 % (A6) ; sur les 25 essais 5,2 % rms (-11 à +7,4 %).
 
-**Conclusion.** Relevé du 2026-12-20 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-23 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

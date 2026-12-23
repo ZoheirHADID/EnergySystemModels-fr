@@ -45,7 +45,7 @@ RACINE = Path(__file__).resolve().parent.parent
 SOURCE = RACINE / "docs" / "source"
 IMAGES = SOURCE / "images"
 SORTIE = SOURCE / "interface" / "scenes.rst"
-LIB_SRC = RACINE.parent / "EnergySystemModels" / "src"
+LIB_SRC = Path(os.environ.get("ESM_LIB_ROOT", RACINE.parent / "EnergySystemModels")) / "src"
 
 sys.path.insert(0, str(LIB_SRC))
 sys.path.insert(0, str(RACINE / "docs"))
@@ -892,6 +892,47 @@ def obs_filtre_liquide(m):
             "pièges : :doc:`../004-hydraulic/filtre_liquide`.")
 
 
+def obs_linde(m):
+    t = "Liquéfacteur : Linde idéal"
+    return (f"**{fr(100 * m.v(t, 'Fraction liquéfiée (kg/kg comprimé)'))} %** du gaz comprimé est liquéfié (publié : 7,56 %), pour "
+            f"{fr(m.v(t, 'Travail net par kg liquéfié (J/kg)') / 1e3)} kJ/kg de liquide (publié : 6 193). Les deux montages, en "
+            "composants et en un seul nœud, donnent la même fraction. Réglages et pièges : "
+            ":doc:`../002-thermodynamic_cycles/liquefaction_gaz`.")
+
+
+def obs_claude(m):
+    t = "Liquéfacteur : Kapitza"
+    return (f"**{fr(100 * m.v(t, 'Fraction liquéfiée (kg/kg comprimé)'))} %** du gaz comprimé est liquéfié (publié : 16,1 %). Le "
+            f"cycle atteint {fr(100 * m.v(t, 'Rendement par rapport au minimum réversible'))} % du minimum réversible (publié : 48,0 %). "
+            "Voir :doc:`../002-thermodynamic_cycles/liquefaction_gaz`.")
+
+
+def obs_garnissage(m):
+    return (f"La colonne donnée est à **{fr(100 * m.v('Colonne donnée', _A.format('Part de l', 'engorgement')))} %** de l'engorgement et "
+            f"perd {fr(m.v('Colonne donnée', 'Perte de charge arrosée (Pa/m)'))} Pa/m (publié : 539,81). Le diamètre calculé vaut "
+            f"{fr(m.v('Diamètre', 'Diamètre (m)'))} m (publié : 2,42) et les hauteurs "
+            f"{fr(m.v('Hauteur par HETP', 'Hauteur de garnissage (m)'))} m (publié : 6,36) et "
+            f"{fr(m.v('Hauteur par NUT', 'Hauteur de garnissage (m)'))} m (publié : 3,2). "
+            "Voir :doc:`../002-thermodynamic_cycles/colonne_garnissage`.")
+
+
+def obs_discontinue(m):
+    return (f"L'alambic laisse **{fr(m.v('Rayleigh', 'Résidu (mol)') / 1e3)} kmol** après {fr(m.v('Rayleigh', 'Durée (s)') / 3600)} h "
+            f"(publié : 6,52 kmol et 9,35 h). À reflux constant, le distillat moyen est à "
+            f"{fr(m.v('Reflux constant', 'Fraction moyenne du distillat'))} (publié : 0,9001). À distillat constant, le reflux finit à "
+            f"{fr(m.v('Distillat constant', 'Reflux à la fin'))} (publié : 2,5926). "
+            "Voir :doc:`../002-thermodynamic_cycles/distillation_discontinue`.")
+
+
+def obs_foyer(m):
+    a, b, c = "Foyer 5 x 5 x 15 m, méthane 117 MW", "Taille pour sortir à 1 567 K", "Four à ciment 4 x 60 m, gaz naturel"
+    return (f"Les fumées sortent du foyer à **{fr(m.v(a, 'Fumées en sortie de foyer (°C)'))} °C** (publié : 1 294) et les parois reçoivent "
+            f"{fr(m.v(a, 'dont rayonné par le gaz (W)') / 1e6)} MW par rayonnement (publié : 28,38). Le dimensionnement retrouve une "
+            f"largeur de {fr(m.v(b, 'Largeur de la chambre (m)'))} m (publié : 5). Le four à ciment transmet "
+            f"{fr(m.v(c, 'Reçu par la surface refroidie (W)') / 1e6)} MW à la charge (publié : 21,42). "
+            "Voir :doc:`../002-thermodynamic_cycles/foyer_rayonnant`.")
+
+
 def obs_coin(m):
     n = "Débitmètre à coin, huile lourde"
     return (f"124,5 Pa lus sur la cellule donnent **{fr(1e3 * m.v(n, 'Débit-volume (m3/s)'), 3)} L/s** (publié : 2,475 L/s). Le "
@@ -1144,6 +1185,21 @@ SCENES: dict[str, tuple[str, callable]] = {
     "4 - Composants et utilites/Filtre sur liquide - propre et colmate (Han 2008).json": (
         "Une crépine de coefficient K = 20 sur une conduite de 10 cm, avec 14 L/s d'eau à 27 °C (Han 2008, p. 177). La même crépine est ensuite calculée avec 80 % de ses ouvertures bouchées, puis le filtre est dimensionné pour la même perte. La toile de 0,05 m² et la perte admissible de 50 kPa sont ajoutées à l'exemple.",
         obs_filtre_liquide),
+    "2 - Froid et cryogenie/Liquefaction de l'azote - Linde-Hampson (Dincer et Kanoglu 2010).json": (
+        "Le cycle de Linde idéal à l'azote, de 1 atm à 200 bar et 25 °C (Dincer et Kanoglu 2010, p. 231), monté deux fois : en haut avec un échangeur, une vanne, un séparateur et un bouclage, en bas avec le seul nœud « Liquéfacteur de gaz ».",
+        obs_linde),
+    "2 - Froid et cryogenie/Liquefaction de l'azote - Claude-Kapitza (Venkatarathnam 2008).json": (
+        "Le cycle de Claude, variante de Kapitza : 79,5 % de l'azote à 40 bar passe par une turbine (Venkatarathnam 2008, tableau 1.4, p. 42). Le cycle est monté en composants, puis en un seul nœud.",
+        obs_claude),
+    "4 - Composants et utilites/Colonne a garnissage (Stichlmair 1989, Trambouze 1999).json": (
+        "Quatre calculs publiés de colonnes à garnissage : l'état d'une colonne à selles de Berl (Stichlmair 1989), un diamètre et une hauteur par HETP (Trambouze 1999), une hauteur par unités de transfert (Cussler 2009).",
+        obs_garnissage),
+    "4 - Composants et utilites/Distillation discontinue - Rayleigh et reflux (Seader 2011, Korovessi 2006).json": (
+        "Trois distillations discontinues publiées : un alambic simple (Seader 2011, exemple 13.1), une colonne à reflux constant et la même colonne à distillat constant (Korovessi et Linninger 2006, exemples 5.2 et 5.3).",
+        obs_discontinue),
+    "4 - Composants et utilites/Foyer - temperature de sortie et flux (VDI 2010, Mullinger 2014).json": (
+        "Le foyer au méthane de 117 MW du VDI Heat Atlas (K5 § 3.2), le dimensionnement qui retrouve sa chambre, et le four à ciment au gaz naturel de Mullinger et Jenkins (exemple 6.1).",
+        obs_foyer),
     "4 - Composants et utilites/Debitmetre a coin - huile lourde a bas Reynolds (Hollingshead 2011).json": (
         "Un débitmètre à coin (hauteur libre de 0,4 diamètre) sur une conduite de 15,41 cm qui transporte une huile lourde. La cellule lit 1,27 cm d'eau. La viscosité et la masse volumique de l'huile sont saisies dans le débitmètre : la source ne donne que la pression.",
         obs_coin),
@@ -1392,6 +1448,16 @@ VALIDEES_AILLEURS = {
         ("ASHRAE 2024, ch. 12, exemples 9 et 10 ; ASHRAE 2013, exemple 4.7", "001-heat_transfer/conduite_enterree", "conduites_enterrees"),
     "4 - Composants et utilites/Conduite enterree - epaisseur d'isolant et temperature du sol (ASHRAE 2024).json":
         ("ASHRAE 2024, ch. 12, exemples 6 et 13", "001-heat_transfer/conduite_enterree", "conduites_enterrees"),
+    "2 - Froid et cryogenie/Liquefaction de l'azote - Linde-Hampson (Dincer et Kanoglu 2010).json":
+        ("Dincer et Kanoglu 2010, tableaux 5.1 et 5.2, p. 231", "002-thermodynamic_cycles/liquefaction_gaz", "liquefaction_garnissage"),
+    "2 - Froid et cryogenie/Liquefaction de l'azote - Claude-Kapitza (Venkatarathnam 2008).json":
+        ("Venkatarathnam 2008, tableau 1.4, p. 42", "002-thermodynamic_cycles/liquefaction_gaz", "liquefaction_garnissage"),
+    "4 - Composants et utilites/Colonne a garnissage (Stichlmair 1989, Trambouze 1999).json":
+        ("Stichlmair 1989, p. 27-28 ; Trambouze 1999, p. 79-80 ; Cussler 2009, p. 318", "002-thermodynamic_cycles/colonne_garnissage", "liquefaction_garnissage"),
+    "4 - Composants et utilites/Distillation discontinue - Rayleigh et reflux (Seader 2011, Korovessi 2006).json":
+        ("Seader 2011, ex. 13.1 ; Korovessi et Linninger 2006, ex. 5.2 et 5.3", "002-thermodynamic_cycles/distillation_discontinue", "liquefaction_garnissage"),
+    "4 - Composants et utilites/Foyer - temperature de sortie et flux (VDI 2010, Mullinger 2014).json":
+        ("VDI Heat Atlas 2010, K5 § 3.2 ; Mullinger et Jenkins 2014, ex. 6.1", "002-thermodynamic_cycles/foyer_rayonnant", "foyers"),
 }
 
 

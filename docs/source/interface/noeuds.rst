@@ -1096,7 +1096,7 @@ Libellé de la palette : « Operations de separation » — 35 nœud(s).
        *Réglages* : Haute pression (Pa), Température après compression (vide = gaz entrant) (K), Écart au bout chaud (K), Efficacité de l'échangeur (au lieu de l'écart), Fraction envoyée à la turbine (claude), Température à la turbine (claude) (K), Rendement isentropique de la turbine (claude), Rendement isotherme (isotherme), … (14 au total)
      - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.Liquefaction.GasLiquefier``
-     - —
+     - :doc:`../002-thermodynamic_cycles/liquefaction_gaz`
    * - |ic_813| **Colonne à garnissage (existante)**
 
        ``liquefaction_and_packing.py``
@@ -1105,7 +1105,7 @@ Libellé de la palette : « Operations de separation » — 35 nœud(s).
        *Réglages* : Diamètre de la colonne (m), Hauteur de garnissage (m), Débit de gaz (si entrée non reliée) (kg/s), Masse volumique du gaz (kg/m3), Viscosité du gaz (Pa.s), Débit de liquide (si entrée non reliée) (kg/s), Masse volumique du liquide (kg/m3), Viscosité du liquide (contrôle du domaine) (Pa.s), … (14 au total)
      - 2 entrée(s) / 2 sortie(s), fluide ; prise de signal
      - ``Separation.PackedColumn``
-     - —
+     - :doc:`../002-thermodynamic_cycles/colonne_garnissage`
    * - |ic_814| **Colonne à garnissage (diamètre)**
 
        ``liquefaction_and_packing.py``
@@ -1114,7 +1114,7 @@ Libellé de la palette : « Operations de separation » — 35 nœud(s).
        *Réglages* : Part de l'engorgement visée, Perte de charge maximale (stichlmair) (Pa/m), Débit de gaz (si entrée non reliée) (kg/s), Masse volumique du gaz (kg/m3), Viscosité du gaz (stichlmair) (Pa.s), Débit de liquide (si entrée non reliée) (kg/s), Masse volumique du liquide (kg/m3), Viscosité du liquide (Pa.s), … (18 au total)
      - 2 entrée(s) / 2 sortie(s), fluide ; prise de signal
      - ``Separation.PackedColumnDesign``
-     - —
+     - :doc:`../002-thermodynamic_cycles/colonne_garnissage`
    * - |ic_815| **Hauteur de garnissage (HETP, NUT)**
 
        ``liquefaction_and_packing.py``
@@ -1123,7 +1123,7 @@ Libellé de la palette : « Operations de separation » — 35 nœud(s).
        *Réglages* : Nombre d'étages théoriques (HETP), HETP donnée (HETP) (m), Tension superficielle (HETP intalox) (N/m), Viscosité du liquide (HETP intalox) (Pa.s), Débit molaire de gaz (mol/s), Débit molaire de liquide (mol/s), Pente d'équilibre m (y = m x), Fraction molaire du gaz entrant (bas), … (19 au total)
      - aucun port matière ; prise de signal
      - ``Separation.PackedBedHeight``
-     - —
+     - :doc:`../002-thermodynamic_cycles/colonne_garnissage`
    * - |ic_816| **Distillation discontinue**
 
        ``liquefaction_and_packing.py``
@@ -1132,7 +1132,7 @@ Libellé de la palette : « Operations de separation » — 35 nœud(s).
        *Réglages* : Charge (mol), Fraction molaire du léger dans la charge, Valeur du critère d'arrêt, Étages théoriques, bouilleur compris, Reflux (reflux_constant), Fraction du distillat (distillat_constant), Débit de vapeur (mol/s), Volatilité relative (volatilite), … (14 au total)
      - aucun port matière ; prise de signal
      - ``Distillation.BatchDistillation``
-     - —
+     - :doc:`../002-thermodynamic_cycles/distillation_discontinue`
    * - |ic_822| **Flash triphasique (NRTL)**
 
        ``three_phase_flash.py``
@@ -1913,7 +1913,7 @@ Libellé de la palette : « Production d'utilite » — 35 nœud(s).
        *Réglages* : Chaleur libérée par le combustible (PCI) (W), Chaleur sensible de l'air et du combustible (W), Débit de fumées (kg/s), Chaleur massique moyenne des fumées (J/(kg.K)), Ambiance et référence (°C), Surface refroidie (charge, tubes) (m2), Surface réfractaire (m2), Température de la surface refroidie (°C), … (20 au total)
      - 0 entrée(s) / 1 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.RadiantFurnace.RadiantFurnace``
-     - —
+     - :doc:`../002-thermodynamic_cycles/foyer_rayonnant`
    * - |ic_809| **Foyer de four ou de chaudière (dimensionnement)**
 
        ``radiant_furnace.py``
@@ -1922,7 +1922,7 @@ Libellé de la palette : « Production d'utilite » — 35 nœud(s).
        *Réglages* : Température visée des fumées en sortie (°C), Chaleur libérée par le combustible (PCI) (W), Chaleur sensible de l'air et du combustible (W), Débit de fumées (kg/s), Chaleur massique moyenne des fumées (J/(kg.K)), Ambiance et référence (°C), Profondeur / largeur, Hauteur / largeur, … (21 au total)
      - 0 entrée(s) / 1 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.RadiantFurnace.RadiantFurnaceDesign``
-     - —
+     - :doc:`../002-thermodynamic_cycles/foyer_rayonnant`
    * - |ic_983| **Production PV**
 
        ``pv_production.py``

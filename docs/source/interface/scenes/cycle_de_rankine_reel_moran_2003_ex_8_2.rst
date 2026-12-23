@@ -8,7 +8,7 @@ Cycle de Rankine reel (Moran 2003 ex. 8.2)
 .. figure:: ../../images/scene_cycle_de_rankine_reel_moran_2003_ex_8_2.svg
    :alt: Scène Cycle de Rankine reel (Moran 2003 ex. 8.2)
    :align: center
-   :width: 100%
+   :width: 528px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -89,7 +89,7 @@ Validation : ch. 8, Example 8.2 p. 196-197
 
 **Écart connu du modèle, déclaré.** Tables de vapeur du livre contre CoolProp (IAPWS-95) : < 0,1 %.
 
-**Conclusion.** Relevé du 2026-12-20 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-23 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------
