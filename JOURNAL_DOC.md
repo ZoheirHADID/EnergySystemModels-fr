@@ -4222,3 +4222,11 @@ expliqués dans la page.
 - **Corrigé.** `003-ahu_modules/cta_air_neuf`, `composant_air_neuf`, `composant_humidificateur` : la pression `P` est prise en compte (VB58), un objet se recalcule (VB119). Exemple de balayage ajouté.
 - **Bibliothèque.** `dacad1d7`, version 202612230530.
 - **Suivant.** Page de la scène « Air chauffé dans une gaine (Moran 2003 ex. 10.2) » avec les quatorze scènes du 23/12 (génération complète de `scenes_exemple.py`) ; pompe volumétrique ; épaisseur économique.
+
+## 2026-12-23 (290) — Treize pages remises à jour après quatorze corrections de la bibliothèque
+
+- **Corrigé.** Batteries, air neuf, CTA à récupération, air humide, aéroréfrigérant, paroi composite (option `lame_air="ashrae"`), gaines, ventilateur, osmose inverse, flash multi-constituants, composants électriques PV, facture HTA (réactif calculé), appoint spot : pièges retirés, nouveaux réglages, refus rejoués.
+- **Bibliothèque.** `1443c4e2`, version 202612230630. Une régression trouvée en rejouant la page du flash (kij par rang) et corrigée avant publication.
+- **Non rejoué.** Blocs PVGIS de `009-pv-solaire` : service en ligne indisponible au moment du contrôle ; ils n'emploient pas les classes modifiées.
+- **Banc.** Pages au cran 5, sans recul. **Cliquet.** 4 383 citations, 0 nom faux. **Build.** `sphinx -W --keep-going -q` rc 0.
+- **Suivant.** Pages des quinze scènes du 23/12 (génération complète de `scenes_exemple.py`), pompe volumétrique, épaisseur économique.

@@ -185,15 +185,15 @@ L'efficacité ε vient de NUT, de :math:`C_r` et de l'arrangement des courants.
 
 .. warning::
 
-   **Réglez toujours ces deux options** ; les valeurs par défaut donnent une puissance fausse :
+   **Jusqu'à la version 202612230530, les réglages par défaut donnaient une puissance fausse** (54,9 kW au lieu
+   de 62,9 sur l'exemple publié de Çengel). Le défaut est maintenant juste :
 
-   * ``arrangement = "crossflow_both_unmixed"`` : courants croisés, fluides non brassés (batterie
-     à ailettes courante). La formule par défaut contient un facteur NUT en trop ;
-   * ``cp_water_model = "liquid"`` : chaleur massique de l'eau liquide (4 196 J/(kg.K) à 80 °C). Par
-     défaut, le modèle prend celle de la vapeur à basse pression, 1 882 J/(kg.K).
+   * ``arrangement = "crossflow_both_unmixed"`` : courants croisés, fluides non brassés (batterie à ailettes
+     courante) ;
+   * ``cp_water_model = "liquid"`` : chaleur massique de l'eau liquide (4 196 J/(kg.K) à 80 °C).
 
-   Sur l'exemple ci-dessous, la puissance par défaut est trop faible de 20 %. Dans l'interface, nœud
-   « Batterie chaude à eau » : choisissez « croisés, deux non brassés » et « eau liquide ».
+   ``arrangement = None`` et ``cp_water_model = "cp0_legacy"`` rendent l'ancien calcul. Une scène enregistrée avec
+   les choix « historique » les garde : passez-les à « croisés, deux non brassés » et « eau liquide ».
 
 Puissance échangée puis état de sortie de l'air :
 
@@ -228,14 +228,18 @@ déduite. Si ``To_target <= T_in``, ``Q_th = 0``.
      - Coefficient d'échange global [W/m².K]
    * - ``To_target``
      - ``20``
-     - Seuil de marche [°C] : batterie à l'arrêt si l'air entre plus chaud. **Ne limite pas** la
-       température de sortie
+     - Seuil de marche [°C] : batterie à l'arrêt si l'air entre plus chaud. Ne limite la température de sortie
+       qu'avec ``limiter_a_la_consigne``
+   * - ``limiter_a_la_consigne``
+     - ``False``
+     - ``True`` : la puissance est réduite pour que l'air ne dépasse pas ``To_target``
    * - ``arrangement``
-     - ``None``
-     - Mettre ``"crossflow_both_unmixed"`` (voir l'avertissement)
+     - ``"crossflow_both_unmixed"``
+     - Circulation des deux fluides ; ``"counterflow"``, ``"crossflow_cmin_mixed"``, ``"crossflow_cmax_mixed"`` ou
+       ``None`` (ancien calcul)
    * - ``cp_water_model``
-     - ``"cp0_legacy"``
-     - Mettre ``"liquid"`` (voir l'avertissement)
+     - ``"liquid"``
+     - Chaleur massique de l'eau ; ``"cp0_legacy"`` pour l'ancien calcul
    * - ``P_drop``
      - ``0``
      - Perte de charge air [Pa]
@@ -271,8 +275,6 @@ déduite. Si ``To_target <= T_in``, ``Q_th = 0``.
    # Batterie NUT-ε
    HC = HeatingCoilNUT()
    HC.S = 10; HC.U = 50; HC.To_target = 20
-   HC.arrangement = "crossflow_both_unmixed"   # à régler toujours
-   HC.cp_water_model = "liquid"                # à régler toujours
    Air_connect(HC.Inlet, AN.Outlet)     # côté air
    HC.Water_Inlet = water.Outlet        # côté eau
    HC.calculate()
@@ -298,8 +300,22 @@ Sortie réelle (air 5 °C / 90 % HR, 5000 m³/h ; eau 80 °C, 1 m³/h ; S=10, U=
    Effectiveness (-)             0.320
    T_water_out (C)              56.000
 
-L'air sort à 20,4 °C pour 27,1 kW, et l'eau à 56,0 °C. L'air dépasse la consigne de 20 °C : le modèle
-ne module pas le débit d'eau. Réduisez ``F_m3h`` de la source d'eau pour viser une température.
+L'air sort à 20,4 °C pour 27,1 kW, et l'eau à 56,0 °C. L'air dépasse la consigne de 20 °C, car le modèle ne
+module pas la puissance par défaut. Pour tenir la consigne :
+
+.. code-block:: python
+
+   # à la suite : puissance bornée à la consigne de 18 °C
+   HC.To_target = 18
+   HC.limiter_a_la_consigne = True
+   HC.calculate()
+   print(f"air {HC.Outlet.T:.1f} °C   {HC.Q_th:.1f} kW   retour d'eau {HC.T_water_out:.1f} °C")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   air 18.0 °C   22.9 kW   retour d'eau 59.8 °C
 
 .. figure:: ../images/003_batterie_nut_debit_eau.svg
    :alt: Puissance de HeatingCoilNUT et températures de sortie d'air et d'eau selon le débit d'eau
@@ -896,8 +912,8 @@ Contrôle : six exemples publiés
    ligne("CoolingCoil_Tc", 46.6, -b.Q_th)
 
    # Çengel & Ghajar 2015, exemple 11-6 : eau 0,6 kg/s à 90 °C, air chauffé de 20 à 40 °C
-   for nom, options in (("options conseillées", ("crossflow_both_unmixed", "liquid")),
-                        ("par défaut", (None, "cp0_legacy"))):
+   for nom, options in (("par défaut", ("crossflow_both_unmixed", "liquid")),
+                        ("ancien calcul", (None, "cp0_legacy"))):
        b = HeatingCoilNUT()
        b.S, b.U, b.To_target = 0.408, 3347.0, 100
        b.arrangement, b.cp_water_model = options
@@ -925,8 +941,8 @@ Sortie réelle :
    CoolingCoil_Expert                             publié   67.6 kW  modèle   67.5 kW  -0.2 %
    CoolingCoil_Sensible                           publié   27.7 kW  modèle   27.9 kW  +0.7 %
    CoolingCoil_Tc                                 publié   46.6 kW  modèle   46.8 kW  +0.5 %
-   HeatingCoilNUT, options conseillées            publié   62.9 kW  modèle   62.9 kW  -0.0 %
-   HeatingCoilNUT, par défaut                     publié   62.9 kW  modèle   54.9 kW  -12.7 %
+   HeatingCoilNUT, par défaut                     publié   62.9 kW  modèle   62.9 kW  -0.0 %
+   HeatingCoilNUT, ancien calcul                  publié   62.9 kW  modèle   54.9 kW  -12.7 %
    CoolingCoil        : entrée 7.26 g/kg, sortie 18.0 °C, 7.10 g/kg
    CoolingCoil_Expert : entrée 7.26 g/kg, sortie 18.0 °C, 7.26 g/kg
 
@@ -973,12 +989,12 @@ Sortie réelle :
         - 46,6 kW
         - 46,8 kW
         - +0,5 %
-      * - ``HeatingCoilNUT``, options conseillées
+      * - ``HeatingCoilNUT``
         - Çengel, ex. 11-6
         - 62,93 kW
         - 62,9 kW
         - moins de 0,1 %
-      * - ``HeatingCoilNUT``, par défaut
+      * - ``HeatingCoilNUT``, ancien calcul en option
         - Çengel, ex. 11-6
         - 62,93 kW
         - 54,9 kW
@@ -988,8 +1004,8 @@ Sortie réelle :
    condensée, d'où une partie du +1,1 %. Les exemples 1 et 2 d'ASHRAE 2008 arrondissent la chaleur
    massique de l'air à 1,0 au lieu de 1,006 kJ/(kg.K).
 
-   **Conclusion.** Les puissances sont justes à environ 1 % près, sauf ``HeatingCoilNUT`` sans ses deux
-   options. Pour les batteries à sortie imposée, seul le bilan d'énergie est contrôlé : elles ne
+   **Conclusion.** Les puissances sont justes à environ 1 % près, sauf ``HeatingCoilNUT`` avec l'ancien
+   calcul. Pour les batteries à sortie imposée, seul le bilan d'énergie est contrôlé : elles ne
    dimensionnent pas la surface. L'exemple de Çengel donne U et S à partir du résultat ; il contrôle la
    formule, pas la valeur de U.
 

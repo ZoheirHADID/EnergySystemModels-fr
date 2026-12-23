@@ -131,7 +131,7 @@ chiffrer une économie, calculez deux coûts et faites la différence. Exemple :
 
    v = ventilateur(850)
    v.energy_kWh_variateur(0.80)           # d'abord l'énergie à 80 % du débit...
-   cout = v.cout_annuel(prix)             # ... puis son coût, sans redonner les heures
+   cout = v.cout_annuel(prix)             # ... puis son coût
    print(f"{'variateur, 80 % du débit':28s} {cout:5.0f} €/an   gain {reference - cout:4.0f} €/an")
 
 Sortie réelle :
@@ -157,15 +157,17 @@ Sortie réelle :
 
    v = ventilateur(850)
    v.delta_P_total = 750
-   print(f"pression changée, sans calculate() : {v.cout_annuel(prix):.0f} €/an")
-   v.calculate()
-   print(f"après calculate()                  : {v.cout_annuel(prix):.0f} €/an")
+   print(f"pression passée à 750 Pa           : {v.cout_annuel(prix):.0f} €/an")
 
    v.energy_kWh_variateur(0.80)
    print(f"variateur                          : {v.cout_annuel(prix):.0f} €/an")
    print(f"variateur, heures redonnées        : {v.cout_annuel(prix, 4000):.0f} €/an")
 
+   v.calculate()
+   print(f"calculate() : retour au plein débit : {v.cout_annuel(prix):.0f} €/an")
+
    for nom, essai in (("prix nul", lambda: v.cout_annuel(0)),
+                      ("heures négatives", lambda: v.energy_kWh_variateur(0.80, -100)),
                       ("charge de 80 au lieu de 0,80", lambda: v.energy_kWh_variateur(80))):
        try:
            essai()
@@ -176,18 +178,19 @@ Sortie réelle :
 
 .. code-block:: text
 
-   pression changée, sans calculate() : 5078 €/an
-   après calculate()                  : 4480 €/an
+   pression passée à 750 Pa           : 4480 €/an
    variateur                          : 2294 €/an
-   variateur, heures redonnées        : 4480 €/an
+   variateur, heures redonnées        : 2294 €/an
+   calculate() : retour au plein débit : 4480 €/an
    refusé, prix nul : prix_EUR_par_kWh doit etre > 0
+   refusé, heures négatives : heures_par_an doit etre > 0 (recu -100)
    refusé, charge de 80 au lieu de 0,80 : charge_moyenne doit etre dans ]0 ; 1]
 
-* **Relancez** ``calculate()`` après chaque changement de pression, de débit ou
-  de rendement. Sinon le coût reste celui de l'ancien réglage, sans message.
-* **Après** ``energy_kWh_variateur``, appelez ``cout_annuel(prix)`` sans les
-  heures. Les redonner refait le calcul à plein débit et efface le gain du
-  variateur.
+* Le coût suit toujours les réglages du moment. Avant la version 202612230630, il
+  fallait relancer ``calculate()`` après un changement, et redonner les heures
+  effaçait le gain du variateur : refaites ces chiffrages.
+* ``calculate()`` et ``energy_kWh()`` **reviennent au débit constant**. Rappelez
+  ensuite ``energy_kWh_variateur``.
 * La charge du variateur est une fraction : 0,80, pas 80.
 
 **Contrôle sur une valeur publiée** : le banc d'essai de Mérigoux (BM 4 500,

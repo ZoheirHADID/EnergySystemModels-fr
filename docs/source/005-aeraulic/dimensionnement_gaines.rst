@@ -158,11 +158,21 @@ Pièges et cas limites
 
 .. code-block:: python
 
-   # cas limite 1 : branche déclarée « terminal » -> toujours le plus petit diamètre de la série
-   g = DuctSizing.size_equal_friction([dict(s, terminal=s["id"].startswith("B")) for s in RESEAU], target_velocity=6)
-   print(f"terminal=True : B1 en Ø {1000 * g.D_norm_m['B1']:.0f} mm, {g.V_m_s['B1']:.0f} m/s, {g.delta_P_pa['B1']:.0f} Pa")
+   # raccordement terminal : diamètre de l'entrée de la boîte ou du diffuseur, donné par D_m
+   def terminaux(**donnee):
+       return [dict(s, terminal=True, **donnee) if s["id"].startswith("B") else s for s in RESEAU]
 
-   # cas limite 2 : vitesse impossible à tenir, signalée sans arrêter le calcul
+   g = DuctSizing.size_equal_friction(terminaux(D_m=0.250), target_velocity=6)
+   print(f"terminal, D_m = 0,250 : B1 en Ø {1000 * g.D_norm_m['B1']:.0f} mm, {g.V_m_s['B1']:.1f} m/s, {g.delta_P_pa['B1']:.0f} Pa")
+
+   # cas refusés : terminal sans diamètre, débit nul
+   for nom, liste in (("terminal sans D_m", terminaux()), ("débit nul", [dict(id="P1", flow_m3_s=0, length_m=5)])):
+       try:
+           DuctSizing.size_equal_friction(liste, target_velocity=6)
+       except ValueError as refus:
+           print(f"refusé, {nom} : {refus}")
+
+   # cas limite : vitesse impossible à tenir, signalée sans arrêter le calcul
    g = DuctSizing.size_equal_friction([dict(id="P1", flow_m3_s=20, length_m=5)], target_velocity=8)
    print(f"20 m3/s : Ø {1000 * g.D_norm_m['P1']:.0f} mm, {g.V_m_s['P1']:.1f} m/s ;", g.attrs["flags"][0])
 
@@ -180,15 +190,17 @@ Sortie réelle :
 
 .. code-block:: text
 
-   terminal=True : B1 en Ø 63 mm, 80 m/s, 13134 Pa
+   terminal, D_m = 0,250 : B1 en Ø 250 mm, 5.1 m/s, 36 Pa
+   refusé, terminal sans D_m : section 'B1' : raccordement terminal sans diametre. Donner D_m (m), l'entree de la boite VAV ou du diffuseur, ou choisir terminal_sizing='method' (dimensionne comme les autres sections)
+   refusé, débit nul : section 'P1' : flow_m3_s doit etre > 0 (recu 0)
    20 m3/s : Ø 1250 mm, 16.3 m/s ; section initiale : meme le plus grand diametre de la serie depasse la vitesse cible
    refusé : registre 'papillon' inconnu : attendu 'iris' ou l'un de ['CD9-1', 'CR9-1', 'CR9-3', 'CR9-4'].
    hotte à 850 l/s : Ø 225 mm, 21.4 m/s
 
-* **N'utilisez pas** ``terminal=True`` **avec la série par défaut** : la branche reçoit le plus petit diamètre, quel que soit
-  le débit, sans alerte de vitesse. Laissez la branche se dimensionner comme les autres.
-* **Contrôlez toujours la colonne** ``V_m_s`` **et** ``attrs["flags"]`` : une vitesse intenable est signalée, pas refusée. Un débit nul
-  ou négatif passe aussi.
+* **Un raccordement** ``terminal=True`` **prend le diamètre de la boîte ou du diffuseur** : saisissez ``D_m``, en mètres. Si vous
+  ne le connaissez pas, ``terminal_sizing="method"`` dimensionne la branche comme les autres. Avant la version 202612230630,
+  elle recevait le plus petit diamètre de la série, quel que soit le débit : refaites ces calculs.
+* **Contrôlez toujours la colonne** ``V_m_s`` **et** ``attrs["flags"]`` : une vitesse intenable est signalée, pas refusée.
 * **Le message « plus de 4,5 m »** de la colonne ``flags`` apparaît sur presque toutes les gaines. Il ne change pas le calcul.
 * **Dépoussiérage** : employez ``size_constant_velocity``. Une gaine trop grosse laisse retomber les poussières.
 * **``required_register_losses`` attend un dictionnaire nom → perte (Pa).** La classe ``BranchState`` (nom, ``delta_p_pa``)
@@ -286,10 +298,10 @@ Sortie réelle :
         - 247 Pa
         - −1,8 %
 
-   **Ce que disent les chiffres.** Les huit pertes de charge sont à 1,8 % près au plus. La rugosité n'est pas donnée par
-   l'exemple : 0,12 mm est la valeur qui retrouve ses pertes.
+   **Ce que disent les chiffres.** Les huit pertes de charge sont à 1,8 % près au plus. La rugosité, 0,12 mm, est donnée
+   par l'énoncé (p. 21.23).
 
    **Conclusion.** Les deux méthodes choisissent les bons diamètres de la gaine principale. Les 200 mm des antennes ne prouvent
-   rien : c'est le plus petit diamètre de la liste fournie. Le réglage des registres n'est pas contrôlé ici.
+   rien : c'est une donnée de l'exemple. Le réglage des registres n'est pas contrôlé ici.
 
 Voir aussi : :doc:`perte_pression_lineaire`, :doc:`registre_iris`, :doc:`registre_lames`, :doc:`ventilateur`.

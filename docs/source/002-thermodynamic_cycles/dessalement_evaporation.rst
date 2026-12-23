@@ -573,8 +573,8 @@ où :math:`X` est la concentration molaire (mol/m³) déduite de la salinité (g
 
 La consommation spécifique ``W_specific_kWh_per_m3`` rapporte :math:`\dot W_{comp}`
 au débit volumique de perméat. Le code **vérifie** que :math:`\Delta P > \pi_{feed}`
-(sinon l'osmose n'est pas inversée), mais pas celle de la saumure
-(:ref:`osmose_conversion`). Les flux membranaires :math:`J_e` / :math:`J_s`
+(sinon l'osmose n'est pas inversée), puis que l'écart de pression osmotique avec la
+saumure reste sous :math:`\Delta P` (:ref:`osmose_conversion`). Les flux membranaires :math:`J_e` / :math:`J_s`
 ne sont calculés que si les perméabilités ``A_perm`` / ``B_perm`` sont fournies.
 
 .. list-table:: Paramètres (``__init__``)
@@ -605,6 +605,10 @@ ne sont calculés que si les perméabilités ``A_perm`` / ``B_perm`` sont fourni
    * - ``i_vant_hoff``
      - ``2``
      - ions par molécule (NaCl → 2)
+   * - ``osmotic_method``
+     - ``'van_t_hoff'``
+     - loi de la pression osmotique ; ``'applegate'`` et ``'tds_lineaire'`` sont plus proches des mesures sur
+       l'eau de mer
    * - ``dP_bar``
      - ``65.0``
      - pression appliquée (doit dépasser :math:`\pi`)
@@ -626,7 +630,7 @@ ne sont calculés que si les perméabilités ``A_perm`` / ``B_perm`` sont fourni
 
 Sorties principales : ``pi_feed_bar``, ``pi_permeate_bar``, ``dpi_bar``,
 ``mdot_brine``, ``W_comp_kW``, ``W_specific_kWh_per_m3``, ``retention``,
-``Je_flux``, ``Js_flux``.
+``salinity_brine_g_L``, ``pi_brine_bar`` (saumure), ``Je_flux`` (m/s), ``Js_flux`` (kg/(m²·s)).
 
 .. code-block:: python
 
@@ -657,8 +661,8 @@ Choisir le taux de conversion
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Plus on tire d'eau douce de la même eau de mer, moins on pompe par m³ produit. Mais la
-saumure se concentre, et sa pression osmotique monte. **Le modèle ne contrôle que
-l'entrée** : la saumure est à vérifier à côté.
+saumure se concentre, et sa pression osmotique monte. Le modèle calcule la
+saumure et refuse une conversion que la pompe ne peut pas tenir.
 
 .. code-block:: python
 
@@ -673,32 +677,29 @@ l'entrée** : la saumure est à vérifier à côté.
         ro.calculate()
         return ro
 
-    def saumure(ro):
-        """Salinité (g/L) et pression osmotique (bar) du concentrat, par bilan de sel."""
-        s = (ro.salinity_feed_g_L - ro.recovery * ro.salinity_permeate_g_L) / (1 - ro.recovery)
-        return s, ReverseOsmosis.osmotic_pressure(s, ro.T_degC, ro.i_vant_hoff) / 1e5
-
     for conversion in (0.1, 0.3, 0.4, 0.5, 0.6):
-        ro = osmose(conversion)
-        s, pi = saumure(ro)
+        try:
+            ro = osmose(conversion)
+        except ValueError as refus:
+            print(f"{100 * conversion:.0f} % refusé : {refus}")
+            continue
         turbine_kW = 0.80 * ro.dP_bar * 1e5 * ro.mdot_brine / ro.rho / 1000      # détente du concentrat, rendement 80 %
         net = (ro.W_comp_kW - turbine_kW) / 3.6
-        verdict = "possible" if pi < ro.dP_bar else "IMPOSSIBLE"
         print(f"{100 * conversion:.0f} % : {ro.W_specific_kWh_per_m3:5.2f} kWh/m3, {net:4.2f} avec turbine ; "
-              f"saumure {s:2.0f} g/L, {pi:2.0f} bar : {verdict}")
+              f"saumure {ro.salinity_brine_g_L:2.0f} g/L, {ro.pi_brine_bar:2.0f} bar")
 
 Sortie réelle :
 
 .. code-block:: text
 
-    10 % : 20.72 kWh/m3, 8.04 avec turbine ; saumure 39 g/L, 33 bar : possible
-    30 % :  6.91 kWh/m3, 3.62 avec turbine ; saumure 50 g/L, 42 bar : possible
-    40 % :  5.18 kWh/m3, 3.07 avec turbine ; saumure 58 g/L, 49 bar : possible
-    50 % :  4.14 kWh/m3, 2.74 avec turbine ; saumure 70 g/L, 59 bar : possible
-    60 % :  3.45 kWh/m3, 2.51 avec turbine ; saumure 87 g/L, 74 bar : IMPOSSIBLE
+    10 % : 20.72 kWh/m3, 8.04 avec turbine ; saumure 39 g/L, 33 bar
+    30 % :  6.91 kWh/m3, 3.62 avec turbine ; saumure 50 g/L, 42 bar
+    40 % :  5.18 kWh/m3, 3.07 avec turbine ; saumure 58 g/L, 49 bar
+    50 % :  4.14 kWh/m3, 2.74 avec turbine ; saumure 70 g/L, 59 bar
+    60 % refusé : ReverseOsmosis: dP (65.0 bar) ne depasse pas l'ecart de pression osmotique en sortie (73.17 bar) : a la conversion 0.6, la saumure atteint 86.8 g/L. Baisser recovery ou augmenter dP_bar.
 
-* **À 60 %, le modèle rend 3,45 kWh/m³ sans message, alors que l'installation ne peut pas
-  fonctionner** : la saumure demande 74 bar, la pompe en donne 65.
+* **À 60 %, l'installation ne peut pas fonctionner** : la saumure demande 73 bar d'écart, la pompe en
+  donne 65. Avant la version 202612230630, le modèle rendait 3,45 kWh/m³ sans message.
 * De 40 à 50 %, on gagne 1,0 kWh/m³ sans turbine, 0,3 avec. La turbine pèse plus que le
   taux de conversion.
 * Le modèle ne calcule pas la turbine : le bloc l'ajoute, avec un rendement supposé de 80 %.
@@ -729,8 +730,7 @@ Variante : surface de membrane et pressions de sortie
     PERMEABILITE = 1.1e-5 * 0.01 / 101325                                        # g/(cm2.s.atm) -> m/s/Pa
     for dP in (65.0, 80.0):
         ro = osmose(0.4, dP_bar=dP, A_perm=PERMEABILITE)
-        _, pi_saumure = saumure(ro)
-        pi_moyen = (ro.pi_feed_bar + pi_saumure) / 2 - ro.pi_permeate_bar
+        pi_moyen = (ro.pi_feed_bar + ro.pi_brine_bar) / 2 - ro.pi_permeate_bar
         flux_moyen = PERMEABILITE * (dP - pi_moyen) * 1e5                        # m/s
         print(f"{dP:.0f} bar : {ro.W_specific_kWh_per_m3:.2f} kWh/m3 ; {0.001 / ro.Je_flux:.0f} m2 au flux d'entrée, "
               f"{0.001 / flux_moyen:.0f} m2 au flux moyen")
@@ -792,11 +792,18 @@ Contrôle : l'exemple 14.11 de Seader
     ro.dP_bar = 64.6 * 1.01325                                                   # atm -> bar
     ro.A_perm, ro.B_perm = PERMEABILITE, 16e-6 * 0.01                            # m/s/Pa, m/s
     ro.calculate()
-    sel = ro.Js_flux * 1000 / 0.05844 / 1e4                                      # Js_flux x 1000 = kg/(m2.s) -> mol/(cm2.s)
+    sel = ro.Js_flux / 0.05844 / 1e4                                             # kg/(m2.s) -> mol/(cm2.s)
     print(f"pression osmotique : {ro.pi_feed_bar / 1.01325:.1f} atm (livre 14.2)")
     print(f"flux d'eau         : {ro.Je_flux * 100:.6f} cm/s (livre 0.000559)")
     print(f"flux de sel        : {1e9 * sel:.2f}e-9 mol/(cm2.s) (livre 4.86e-9)")
     print(f"eau à 35 g/L       : {ReverseOsmosis.osmotic_pressure(35.0) / 1e5:.1f} bar (Stoughton et Lietzke, cité p. 532 : {368 * 0.0689476:.1f})")
+
+    # avec la loi du livre (éq. 14-92)
+    ro.osmotic_method = "applegate"
+    ro.calculate()
+    print(f"loi applegate      : {ro.pi_feed_bar / 1.01325:.1f} atm, {ro.Je_flux * 100:.6f} cm/s")
+    for loi in ReverseOsmosis.OSMOTIC_METHODS:
+        print(f"35 g/L, {loi:12s} : {ReverseOsmosis.osmotic_pressure(35.0, method=loi) / 1e5:.1f} bar")
 
 Sortie réelle :
 
@@ -806,6 +813,10 @@ Sortie réelle :
     flux d'eau         : 0.000547 cm/s (livre 0.000559)
     flux de sel        : 4.87e-9 mol/(cm2.s) (livre 4.86e-9)
     eau à 35 g/L       : 29.7 bar (Stoughton et Lietzke, cité p. 532 : 25.4)
+    loi applegate      : 14.2 atm, 0.000558 cm/s
+    35 g/L, van_t_hoff   : 29.7 bar
+    35 g/L, applegate    : 27.6 bar
+    35 g/L, tds_lineaire : 26.5 bar
 
 .. admonition:: Validation : flux à travers une membrane, Seader 2011
    :class: validation
@@ -821,7 +832,7 @@ Sortie réelle :
 
       * - Grandeur
         - Attendu
-        - Modèle
+        - Modèle, par défaut
         - Écart
       * - Pression osmotique, côté salé
         - 14,2 atm
@@ -844,12 +855,13 @@ Sortie réelle :
    osmotique. Le livre emploie un coefficient plus faible de 7 % (1,12 au lieu de 1,21). Sur
    l'eau de mer, l'écart à la valeur de Stoughton et Lietzke atteint 4,3 bar.
 
-   **Conclusion.** Les flux conviennent pour un avant-projet, du côté prudent. Pour caler
-   l'eau de mer sur 25,4 bar, saisir ``i_vant_hoff = 1.71``. La puissance, le concentrat et
+   **Conclusion.** Les flux conviennent pour un avant-projet, du côté prudent. Avec
+   ``osmotic_method = "applegate"``, l'exemple est retrouvé : 14,2 atm et 5,58·10⁻⁴ cm/s. Sur l'eau de mer,
+   ``"tds_lineaire"`` (El-Dessouky et Ettouney 2002, p. 415) est la plus proche : 26,5 bar pour 25,4. La puissance, le concentrat et
    la concentration du sel contre la membrane ne sont pas contrôlés ici.
 
-**Piège d'unité.** ``Js_flux`` n'est pas en kg/(m²·s) : multiplier par 1 000, comme dans le
-contrôle. ``Je_flux`` est en m/s, soit des m³ d'eau par m² et par seconde.
+**Unités.** ``Js_flux`` est en kg/(m²·s). Avant la version 202612230630, sa valeur était mille fois trop
+petite : retirez le facteur 1 000 de vos scripts. ``Je_flux`` est en m/s, soit des m³ d'eau par m² et par seconde.
 
 MSF (dessalement flash multi-étage)
 -----------------------------------

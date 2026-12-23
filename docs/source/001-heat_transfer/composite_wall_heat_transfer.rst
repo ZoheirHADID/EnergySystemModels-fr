@@ -341,13 +341,23 @@ pas davantage.
        except ValueError as refus:
            print("refusé :", refus)
 
-   # pour ces cas : résistance lue dans une table, saisie comme une couche d'épaisseur e et de conductivité e / R
-   R_table = 0.17                                                     # ASHRAE 2021, vertical, 20 mm, émissivité 0,82
-   v = CompositeWall.Object(he=25, hi=7.7, Ti=20, Te=0, A=1)
-   for e, lam in ((0.004, 1.0), (0.020, 0.020 / R_table), (0.004, 1.0)):
-       v.add_layer(e, conductivity=lam)
-   v.calculate()
-   print(f"double vitrage 4/20/4, lame d'après la table : U {1 / v.R_total:.2f} W/m2K")
+   # pour ces cas : lame_air="ashrae", résistances mesurées de la table 3 d'ASHRAE 2021 ; pas de hauteur à donner
+   for nom, faces in (("verre ordinaire", (0.84, 0.84)), ("une face peu émissive", (0.84, 0.05))):
+       v = CompositeWall.Object(he=25, hi=7.7, Ti=20, Te=0, A=1)
+       v.add_layer(0.004, conductivity=1.0)
+       v.add_layer(0.016, material="Air", lame_air="ashrae", emissivites=faces)
+       v.add_layer(0.004, conductivity=1.0)
+       v.calculate()
+       print(f"vitrage 4/16/4, {nom:21s} : R lame {v.layers[1]['resistance']:.2f} m2K/W, U {1 / v.R_total:.2f} W/m2K")
+
+   # cas refusé : derrière un isolant, l'écart entre les faces de la lame sort de la table
+   p = CompositeWall.Object(he=25, hi=7.7, Ti=20, Te=0, A=1)
+   p.add_layer(0.10, conductivity=0.035)
+   p.add_layer(0.020, material="Air", lame_air="ashrae", emissivites=(0.9, 0.9))
+   try:
+       p.calculate()
+   except ValueError as refus:
+       print("refusé :", refus)
 
 Sortie réelle :
 
@@ -358,12 +368,17 @@ Sortie réelle :
    plancher, chaleur vers le bas : R lame 1.13 m2K/W, calcul converged
    refusé : lame d'air verticale : H/L = 75.0 > 40 et Ra·Pr/(0,2+Pr) = 4.17e+03 > 1e3, hors des éq. 9-52 à 9-55 (ElSherbiny et al. 1982, non détenu, couvrirait ce cas).
    refusé : lame d'air verticale en cavité : 'hauteur' requise (rapport d'aspect H/L des corrélations).
-   double vitrage 4/20/4, lame d'après la table : U 2.87 W/m2K
+   vitrage 4/16/4, verre ordinaire       : R lame 0.19 m2K/W, U 2.75 W/m2K
+   vitrage 4/16/4, une face peu émissive : R lame 0.47 m2K/W, U 1.54 W/m2K
+   refusé : lame d'air ASHRAE : écart 1.055 K hors de la table 3 ([5,6 ; 12.37] K à 18.66 °C).
 
 * **Le sens compte** : la même lame résiste trois fois plus en plancher qu'en plafond.
 * **Vitrages courants refusés.** À la verticale, une lame de 12 à 30 mm est presque toujours hors du domaine des formules.
-  Au-delà, la hauteur ne doit pas dépasser 40 fois l'épaisseur. Prenez alors la résistance dans une
-  table, comme ci-dessus.
+  Au-delà, la hauteur ne doit pas dépasser 40 fois l'épaisseur. Prenez alors ``lame_air="ashrae"``.
+* **Domaine de** ``"ashrae"`` : lame de 143 mm au plus, −46 à 32 °C de moyenne, 5,6 à 16,7 K d'écart entre les faces selon la
+  température. Elle connaît aussi les lames inclinées à 45° (``inclinee_45_flux_montant``, ``inclinee_45_flux_descendant``).
+  Entre 13 et 90 mm, l'interpolation sur l'épaisseur est une hypothèse du modèle.
+* **Face réfléchissante : préférez** ``"ashrae"``. ``"cavite"`` surestime alors la résistance, jusqu'à 34 % (contrôle ci-dessous).
 * **La poussière et l'oxydation** font remonter l'émissivité. Ne retenez 0,05 que si la face reste propre.
 * **Lame ventilée** : non traitée. L'air extérieur qui y circule annule l'essentiel du gain.
 

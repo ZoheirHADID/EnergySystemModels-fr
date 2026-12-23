@@ -3,8 +3,8 @@
  "pages": {
   "docs/source/001-heat_transfer/composite_wall_heat_transfer.rst": {
    "blocs": 11,
-   "empreinte": "dc43849f915b9d4c",
-   "mesure": "2026-12-17T08:28",
+   "empreinte": "17d9a60869ecaf10",
+   "mesure": "2026-12-23T06:22",
    "figures": [
     "../images/schema_mur_composite.svg"
    ],
@@ -126,8 +126,8 @@
   },
   "docs/source/002-thermodynamic_cycles/aerorefrigerant.rst": {
    "blocs": 8,
-   "empreinte": "6cc8d9fe398efb1d",
-   "mesure": "2026-12-17T08:28",
+   "empreinte": "61c711bcd8997f64",
+   "mesure": "2026-12-23T06:22",
    "figures": [
     "../images/schema_aerorefrigerant_geometrie.svg",
     "../images/schema_aerorefrigerant_connexions.svg",
@@ -392,8 +392,8 @@
   },
   "docs/source/002-thermodynamic_cycles/dessalement_evaporation.rst": {
    "blocs": 14,
-   "empreinte": "6e7e269879f549da",
-   "mesure": "2026-12-17T08:28",
+   "empreinte": "f8be9656159891cc",
+   "mesure": "2026-12-23T06:22",
    "figures": [
     "../images/002_evaporateur_multi_effets.svg",
     "../images/002_mvr_releve.svg",
@@ -677,8 +677,8 @@
   },
   "docs/source/002-thermodynamic_cycles/melangeur_flash_stockage.rst": {
    "blocs": 15,
-   "empreinte": "6fb5d677d52d3ca9",
-   "mesure": "2026-12-17T08:28",
+   "empreinte": "aa8f91616130a6a1",
+   "mesure": "2026-12-23T06:22",
    "figures": [
     "../images/schema_flowsheet_primitives.svg"
    ],
@@ -936,7 +936,7 @@
   "docs/source/003-ahu_modules/air_humide.rst": {
    "blocs": 5,
    "empreinte": "aa7d93969c4eb970",
-   "mesure": "2026-12-17T08:28",
+   "mesure": "2026-12-23T06:23",
    "figures": [
     "../images/003_air_humide_psychrometrie.svg"
    ],
@@ -949,9 +949,9 @@
    "recul": null
   },
   "docs/source/003-ahu_modules/batteries.rst": {
-   "blocs": 11,
-   "empreinte": "08b308c83a343b74",
-   "mesure": "2026-12-23T03:59",
+   "blocs": 12,
+   "empreinte": "800de525c74bc4d7",
+   "mesure": "2026-12-23T06:23",
    "figures": [
     "../images/schema_heatingcoil.svg",
     "../images/003_batterie_nut_debit_eau.svg",
@@ -1086,7 +1086,7 @@
   "docs/source/003-ahu_modules/cta_air_neuf.rst": {
    "blocs": 4,
    "empreinte": "f7c3bdaf6c1fbaeb",
-   "mesure": "2026-12-23T04:59",
+   "mesure": "2026-12-23T06:23",
    "figures": [
     "../images/schema_cta_air_neuf.svg",
     "../images/003_cta_air_neuf_psychrometrique.svg"
@@ -1101,8 +1101,8 @@
   },
   "docs/source/003-ahu_modules/generic_ahu.rst": {
    "blocs": 5,
-   "empreinte": "ad8cb88688f8d050",
-   "mesure": "2026-12-17T08:28",
+   "empreinte": "c16264e7f858d69c",
+   "mesure": "2026-12-23T06:23",
    "figures": [
     "../images/scene_cta_recyclage_ashrae_fundamentals_2021_ch_1_ex_4.svg",
     "../images/scene_cta_recuperation_ashrae_hvac_2008_ch_25_ex_9.svg"
@@ -1734,8 +1734,8 @@
   },
   "docs/source/005-aeraulic/dimensionnement_gaines.rst": {
    "blocs": 6,
-   "empreinte": "76fe6aafb826b7c3",
-   "mesure": "2026-12-17T08:28",
+   "empreinte": "8555a2ab7c1d7976",
+   "mesure": "2026-12-23T06:23",
    "figures": [
     "../images/005_registres_branches_equilibrage.svg"
    ],
@@ -1867,8 +1867,8 @@
   },
   "docs/source/005-aeraulic/ventilateur.rst": {
    "blocs": 8,
-   "empreinte": "dfc111827b838142",
-   "mesure": "2026-12-17T08:28",
+   "empreinte": "cd4b1940b9d7a7bf",
+   "mesure": "2026-12-23T06:23",
    "figures": [
     "../images/schema_fanpower.svg"
    ],
@@ -2153,8 +2153,8 @@
   },
   "docs/source/009-pv-solaire/index.rst": {
    "blocs": 19,
-   "empreinte": "34f4aaf1895777c6",
-   "mesure": "2026-12-17T08:28",
+   "empreinte": "4e0751c50304aece",
+   "mesure": "2026-12-23T06:28",
    "figures": [
     "/images/schema_pv_installation.svg",
     "/009-pv-solaire/figures/009_pv_plot_production.png",
@@ -2171,8 +2171,8 @@
   },
   "docs/source/010-achat-energie/appoint_electrique_spot.rst": {
    "blocs": 5,
-   "empreinte": "2e948e458664baec",
-   "mesure": "2026-12-17T08:28",
+   "empreinte": "415e8778a3f15c2b",
+   "mesure": "2026-12-23T06:23",
    "figures": [
     "../images/schema_appoint_spot.svg"
    ],
@@ -2342,8 +2342,8 @@
   },
   "docs/source/010-achat-energie/guide_audit_facture.rst": {
    "blocs": 12,
-   "empreinte": "e6f132aaed20be53",
-   "mesure": "2026-12-17T08:28",
+   "empreinte": "462b932bd18d15b5",
+   "mesure": "2026-12-23T06:24",
    "figures": [
     "../images/schema_audit_facture.svg"
    ],

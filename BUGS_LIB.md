@@ -1028,12 +1028,12 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 ## AHU.FreshAir : `RH` > 100 % accepté sans erreur (relevé le 2026-11-22)
 - `FreshAir.Object()` avec `RH = 120` calcule sans lever d'exception (sortie : T 20,2 °C, w cohérent avec une HR non physique).
 - Attendu : `ValueError` hors de 0-100 %, comme le fait `Humidifier` pour une consigne au-delà de la saturation.
-- Traitement dans le guide : piège nommé dans `003-ahu_modules/cta_air_neuf.rst`.
+- Statut : ✅ CORRIGÉ (`1443c4e2`, 202612230630) (VB120), phrase de `cta_air_neuf` corrigée.
 
 ## AHU.air_humide : entrées hors domaine non contrôlées, `T_sat` en échec (relevé le 2026-11-22)
 - `Air_w(RH=120, T_db=25)` -> 24.255 ; `Air_w(RH=-5, T_db=25)` -> -0.971 ; `Air_w(RH=50, T_db=300)` -> `None`. Attendu : `ValueError`.
 - `ah.T_sat(8)` -> `UnboundLocalError: cannot access local variable 'w'`.
-- Traitement dans le guide : section « Pièges » de `003-ahu_modules/air_humide.rst` ; note `T_sat` conservée.
+- Statut : `T_sat` ✅ CORRIGÉ (`1443c4e2`, 202612230630). `Air_w` reste non contrôlée hors domaine (les solveurs l'appellent ainsi) : pièges d'`air_humide` conservés.
 
 ## HeatTransfer.ParallelepipedicBody : dimensions négatives acceptées (relevé le 2026-11-22)
 - `Object(L=-1, W=0.8, H=1.5, Ta=25, faces_config=…)` avec six faces à 60 °C calcule sans erreur : `get_total_heat_transfer()` = -789.57 W. Attendu : `ValueError` pour `L`, `W`, `H` <= 0.
@@ -1558,7 +1558,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Constat 1.** `CoolingCoil`, air plus sec que `w_target` : 7,26 g/kg en entrée, 7,72 en sortie ; 16,4 °C pour une consigne de 18. `Eff` négative dans le cas sensible.
 - **Constat 2.** `HeatingCoilNUT` par défaut : −12,7 % sur Çengel 2015 ex. 11-6, −20 % sur l'exemple du guide. Juste avec `arrangement` et `cp_water_model`.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-batteries-2026-12-10.md`.
-- **Statut.** ouvert. Après correction : retirer les deux avertissements, rejouer la page.
+- **Statut.** ✅ CORRIGÉ : constat 1 (VB30, `78c6d297`), constat 2 (`1443c4e2`, 202612230630). Page rejouée.
 
 ## 2026-12-10 — Récupérateurs d'air : `T_efficiency` écrasée par `calculate()`
 
@@ -1729,7 +1729,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Constat 2.** `CoolingCoil.T_target` vaut 0 °C par défaut : air à 28 °C et 32 %, sortie à 0,4 °C et 144 % d'humidité.
 - **Constat 3.** Jamais lus : `CoolingCoil.Déshutype`, `CoolingCoil_Tc.Déshutype`, `CoolingCoil_Tc.w_target`, `Humidifier.RH_out_target`.
 - **Demande.** `EnergySystemModels/sprint/demande-loop-doc-fr-reglages-sans-effet-cta-2026-12-10.md`.
-- **Statut.** ouvert. Après correction : reprendre les deux sections « Piège » et les tableaux.
+- **Statut.** Constat 1 ✅ CORRIGÉ (`1443c4e2`, 202612230630) (VB59), `RH_out_target` retiré de l'interface. Constat 2 : `CoolingCoil` avertit seulement. `Déshutype` reste sans effet.
 
 ## 2026-12-10 — `Frost.FrostedFinnedTubeHEX` : frigoporteur sans effet, résultat dépendant du pas de temps
 
@@ -1762,7 +1762,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Phase.** `stability_test` nomme « liquid » tout mélange dont la cubique n'a qu'une racine : gaz naturel à 20 °C et 1 bar (Z = 0,997 ; 0,8 kg/m³).
 - **Contournement écrit.** `melangeur_flash_stockage`, pièges : `stability_check = True`, `max_iter=2000`, phase à ne pas lire.
 - **Demande.** `sprint/demande-loop-doc-fr-flash-convergence-2026-12-10.md`.
-- **Statut.** ouvert.
+- **Statut.** ✅ CORRIGÉ (VB63, `1443c4e2`, 202612230630) : `converged` et `residual` publiés, refus sans point fixe, phase nommée ou `None`. Pages rejouées.
 
 ## `Combustion.CyclingLosses` — la chaudière simulée en tout-ou-rien ne redémarre pas (2026-12-10)
 
@@ -1789,7 +1789,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Constat 3.** van't Hoff idéal : 29,7 bar à 35 g/L contre 25,4 (Stoughton et Lietzke, cité par Seader 2011 p. 532).
 - **Traitement dans le guide.** `dessalement_evaporation`, sections `osmose_conversion` et `validation_osmose_inverse`.
 - **Demande.** `sprint/demande-loop-doc-fr-osmose-inverse-2026-12-10.md`.
-- **Statut.** ouvert.
+- **Statut.** ✅ CORRIGÉ (VB67, `1443c4e2`, 202612230630) : Saumure calculée et contrôlée, `Js_flux` en kg/(m²·s), deux lois de pression osmotique en option. Pages rejouées.
 
 ## `HEX.AirCoolerDesignHEX` — l'hiver compté deux fois dans les ventilateurs, par défaut (2026-12-10)
 
@@ -1797,7 +1797,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Effet.** Eau 20 kg/s, 85 → 45 °C, air à 30 °C, hiver à 5 °C : moteurs de 20 kW au lieu de 15. Exemple de Feidt : 99,7 m³/s au lieu de 94,6.
 - **Traitement dans le guide.** `aerorefrigerant`, section `aerorefrigerant_ventilateurs` : saisir 20.
 - **Demande.** `sprint/demande-loop-doc-fr-aerorefrigerant-ventilateur-2026-12-10.md`.
-- **Statut.** ouvert.
+- **Statut.** ✅ CORRIGÉ (VB68, `1443c4e2`, 202612230630) : référence 20 °C par défaut, ancien calcul avec `None`. Pages rejouées.
 
 ## `FluidPort` — 73 fluides CoolProp sur 135 refusés faute de conductivité thermique (2026-12-10)
 
@@ -1814,7 +1814,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Constat 3.** `Onduleur` sans puissance maximale (dit dans la docstring).
 - **Traitement dans le guide.** `009-pv-solaire`, section `pv_composants_chaine`.
 - **Demande.** `sprint/demande-loop-doc-fr-pv-composants-electriques-2026-12-10.md`.
-- **Statut.** ouvert.
+- **Statut.** ✅ CORRIGÉ (VB69, `1443c4e2`, 202612230630) : P et Q additionnés séparément, module plafonné, puissance maximale d'onduleur en option. Pages rejouées.
 
 ## `Facture.EnergyBill`, famille TURPE — saisies ignorées sans message, réactif non calculé (2026-12-10)
 
@@ -1823,7 +1823,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Constat 3.** Puissances souscrites décroissantes acceptées (500 kW en pointe, 450 ensuite), contre la règle Pi+1 ≥ Pi (CRE 2025-78, p. 150).
 - **Traitement dans le guide.** `guide_audit_facture`, section `facture_hta_complete`.
 - **Demande.** `sprint/demande-loop-doc-fr-facture-turpe-saisies-ignorees-2026-12-10.md`.
-- **Statut.** ouvert.
+- **Statut.** ✅ CORRIGÉ (VB71, VB45, `1443c4e2`, 202612230630) : saisies non lues refusées, `kvarh_pointe_HPH` ajouté, puissances décroissantes refusées. Pages rejouées.
 
 ## `Facture.HybridHeatDispatch` — facture de gaz modifiée non relue (2026-12-10)
 
@@ -1831,7 +1831,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Constat 2.** `turpe_variable` donnée sans `domaine_tension` : le contrôle l'accepte, puis la part puissance échoue sur « Aucune grille TURPE None ».
 - **Traitement dans le guide.** `appoint_electrique_spot`, section `appoint_prix_gaz`.
 - **Demande.** `sprint/demande-loop-doc-fr-dispatch-facture-gaz-2026-12-10.md`.
-- **Statut.** ouvert.
+- **Statut.** ✅ CORRIGÉ (VB72, `1443c4e2`, 202612230630) : facture relue à chaque calcul, champs manquants nommés. Pages rejouées.
 
 ## `Facture.ATR_Transport_Distribution` — accise d'août 2026 et coefficient de CTA 2021-2022 (2026-12-10)
 
@@ -1849,7 +1849,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Constat 3.** La table par défaut, dite non sourcée, a une source détenue équivalente : cette même table 3.
 - **Traitement dans le guide.** `composite_wall_heat_transfer`, section `paroi_lame_air` : écarts dits, saisie de la valeur de table.
 - **Demande.** `sprint/demande-loop-doc-fr-lames-air-ashrae-2026-12-10.md`.
-- **Statut.** ouvert.
+- **Statut.** ✅ CORRIGÉ (VB76, `1443c4e2`, 202612230630) : option `lame_air='ashrae'` (table 3) ; écart de `'cavite'` documenté. Pages rejouées.
 
 ## `Aeraulic.DuctSizing` — branche terminale au plus petit diamètre, débits non vérifiés (2026-12-10)
 
@@ -1858,7 +1858,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Constat 3.** `Balancing.verify_balance` recalcule les débits comme si chaque chemin était indépendant, même avec un tronçon commun dans les pertes.
 - **Traitement dans le guide.** `005-aeraulic/dimensionnement_gaines`.
 - **Demande.** `sprint/demande-loop-doc-fr-dimensionnement-gaines-2026-12-10.md`.
-- **Statut.** ouvert.
+- **Statut.** ✅ CORRIGÉ (VB77, `1443c4e2`, 202612230630) : `D_m` obligatoire pour un raccordement terminal, débits et parents contrôlés. Pages rejouées.
 
 ## `Aeraulic.FanPower` — coût d'un ancien réglage, variateur perdu, heures négatives (2026-12-10)
 
@@ -1868,7 +1868,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Contrôlé juste.** Mérigoux BM 4 500 § 3.4 p. 28-29 : 3,05 kW pour 3 lus, 3,20 kW pour 3,15.
 - **Traitement dans le guide.** `005-aeraulic/ventilateur`, section `ventilateur_cout`.
 - **Demande.** `sprint/demande-loop-doc-fr-fanpower-cout-2026-12-10.md`.
-- **Statut.** ouvert.
+- **Statut.** ✅ CORRIGÉ (VB79, `1443c4e2`, 202612230630) : coût relu sur les réglages courants, variateur conservé, heures contrôlées. Pages rejouées.
 
 ## `Facture.SpotPriceFR` — gain d'un équipement flexible sous-estimé, deux saisies non contrôlées (2026-12-10)
 

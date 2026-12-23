@@ -985,33 +985,35 @@ Sortie réelle :
 Pièges (flash multi-constituants)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-- **Près du point critique, activez** ``stability_check``. Le calcul s'arrête après 50 itérations, même s'il n'a pas
-  convergé, et ne le dit pas :
+- **Près du point critique, le calcul est long, puis refusé.** Jusqu'à 2 000 itérations ; ``converged`` et ``residual``
+  disent si l'équilibre est atteint :
 
   .. code-block:: python
 
-      melange = {"Methane": 0.75, "n-Propane": 0.25}                      # 270 K, 101 bar : près du point critique
-      for controle in (False, True):
+      melange = {"Methane": 0.75, "n-Propane": 0.25}                      # 270 K : point critique proche
+      for P_bar in (80, 98, 101):
           ballon = MulticomponentFlash.Object()
           ballon.Inlet.set_composition(melange, basis="mole")
-          ballon.F_mol, ballon.T, ballon.P = 1.0, 270.0, 101e5
-          ballon.eos, ballon.stability_check = CoolPropEOS(list(melange)), controle
+          ballon.F_mol, ballon.T, ballon.P = 1.0, 270.0, P_bar * 1e5
+          ballon.eos, ballon.stability_check = CoolPropEOS(list(melange)), True
           try:
               ballon.calculate()
-              print(f"stability_check = {controle} : Psi = {ballon.psi:.3f} en {ballon.iterations} itérations")
-          except SinglePhaseError:
-              print(f"stability_check = {controle} : refusé, une seule phase")
+              print(f"{P_bar} bar : Psi = {ballon.psi:.3f} en {ballon.iterations} itérations, convergé : {ballon.converged}")
+          except SinglePhaseError as refus:
+              print(f"{P_bar} bar : refusé, une seule phase, nom : {refus.phase}")
 
   Sortie réelle :
 
   .. code-block:: text
 
-      stability_check = False : Psi = 0.527 en 50 itérations
-      stability_check = True : refusé, une seule phase
+      80 bar : Psi = 0.684 en 41 itérations, convergé : True
+      98 bar : Psi = 0.532 en 437 itérations, convergé : True
+      101 bar : refusé, une seule phase, nom : None
 
-  Si ``iterations`` vaut 50, relancez avec ``calculate(max_iter=2000)``.
-- **Avec** ``stability_check``, **ne vous fiez pas à la phase annoncée** (``erreur.phase``). Un gaz naturel à 20 °C et 1 bar est
-  refusé à juste titre, mais nommé « liquid ».
+  Avant la version 202612230630, le calcul s'arrêtait à 50 itérations sans le dire : 0,543 au lieu de 0,532 à 98 bar.
+  Refaites les flashs proches du point critique.
+- **Activez** ``stability_check`` **pour connaître la phase d'un mélange non partagé.** ``erreur.phase`` vaut ``None`` quand le fluide est
+  trop dense pour être nommé gaz ou liquide. Sans ce contrôle, le nom donné n'a pas de valeur près du point critique.
 - **Tout est en moles** : :math:`\Psi` est un rapport de débits molaires. En
   masse, la vapeur ne pèse ici que 10,3 % du débit (0,2074 sur 2,0042 kg/s),
   pas 12,19 %.

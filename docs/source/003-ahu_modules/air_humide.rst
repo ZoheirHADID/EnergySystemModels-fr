@@ -150,9 +150,8 @@ température à partir de deux grandeurs quelconques (ici ``w`` et ``h``).
 
 .. note::
 
-   La fonction ``T_sat(w_target)`` (température de saturation pour une humidité
-   absolue cible) lève actuellement une erreur interne et n'est donc pas
-   présentée ici.
+   ``T_sat(w_target)`` donne la température à laquelle l'air saturé contient ``w_target`` g/kg :
+   10,7 °C pour 8 g/kg. C'est la température de surface à viser pour déshumidifier jusqu'à cette valeur.
 
 Notes
 -----

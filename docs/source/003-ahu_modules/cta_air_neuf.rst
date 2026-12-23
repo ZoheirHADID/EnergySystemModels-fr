@@ -218,8 +218,8 @@ baisser ``wo_target``.
 
 Deux autres pièges, mesurés : une consigne ``wo_target`` **inférieure** à
 l'humidité de l'air entrant n'humidifie rien (``F_water = 0``, l'air traverse
-inchangé) ; et ``RH`` n'est **pas contrôlé** à l'entrée (120 % est accepté
-sans erreur) — restez entre 0 et 100.
+inchangé) ; et une humidité relative ``RH`` hors de 0-100 % est refusée
+(``ValueError``).
 
 .. _cta_air_neuf_altitude:
 

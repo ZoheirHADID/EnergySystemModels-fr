@@ -192,9 +192,9 @@ Sortie réelle :
    Chaleur par baie       : 4027.2 kW
    Baies                  : 0.834 calculées -> 1 retenue(s)
    Surface au sol         : 36 m²
-   Ventilateurs           : 2 x 3.03 m, 194040 m³/h chacun
+   Ventilateurs           : 2 x 3.03 m, 184320 m³/h chacun
    Débit d'air (sortie)   : 115.3 kg/s
-   Puissance électrique   : 40 kW
+   Puissance électrique   : 30 kW
 
 Lecture :
 
@@ -291,13 +291,13 @@ Paramètres à personnaliser
      - 0,5 à 0,75 / 0,9 à 0,98
    * - ``TminAmb``
      - ``5``
-     - température d'air minimale (°C) : dimensionne le débit volumique et la
-       puissance des ventilateurs (air plus dense l'hiver)
+     - température d'air minimale (°C) : dimensionne la puissance des moteurs
+       de ventilateur (air plus dense l'hiver)
      - −10 à 10 °C
    * - ``airflow_reference_degC``
-     - ``None`` → ``TminAmb``
-     - température de référence du débit par ventilateur ; **saisir 20**, voir
-       :ref:`aerorefrigerant_ventilateurs`
+     - ``20``
+     - température de référence du débit par ventilateur ; ``None`` : ancien
+       calcul, à ``TminAmb``, voir :ref:`aerorefrigerant_ventilateurs`
      - 20 °C
 
 Variante : un été à 33 °C
@@ -341,14 +341,15 @@ pas sur une moyenne.
 Variante : choisir les ventilateurs
 -----------------------------------
 
-**Saisissez** ``airflow_reference_degC = 20``. La vitesse d'air du barème est donnée à 20 °C
-(Feidt, éq. 23). Par défaut, le modèle la ramène à ``TminAmb`` : le froid de l'hiver est
-alors compté deux fois, dans le débit puis dans la puissance. À la suite de l'exemple :
+La vitesse d'air du barème est donnée à 20 °C (Feidt, éq. 23) : c'est le défaut de
+``airflow_reference_degC``. Avant la version 202612230630, le modèle la ramenait à ``TminAmb`` et
+comptait l'hiver deux fois, dans le débit puis dans la puissance. ``None`` rend cet ancien calcul.
+À la suite de l'exemple :
 
 .. code-block:: python
 
    def ventilation(T_hiver, reference, P_air_bar=1.01325, **options):
-       """Aéroréfrigérant de l'exemple ; reference = None (défaut) ou 20 (Feidt)."""
+       """Aéroréfrigérant de l'exemple ; reference = 20 (défaut, Feidt) ou None (ancien calcul)."""
        ext = Source.Object()
        ext.fluid, ext.Ti_degC, ext.Pi_bar, ext.F = "air", 30, P_air_bar, 100.0
        ext.calculate()
@@ -359,8 +360,7 @@ alors compté deux fois, dans le débit puis dans la puissance. À la suite de l
        for nom, valeur in options.items():
            setattr(a, nom, valeur)
        a.calculate()
-       # puissance avant l'arrondi aux 5 kW supérieurs (Feidt, éq. 25 et 26), pour tous les ventilateurs
-       a.P_ete_kW = a.nb_vent * a.F_vent_m3s * a.Pression_statique_ventilateur / (0.6 * 0.95) / 1000
+       a.P_ete_kW = a.P_elec_design_W / 1000      # tous les ventilateurs, avant l'arrondi aux 5 kW supérieurs
        return a
 
    for T_hiver in (5, -15):
@@ -379,10 +379,10 @@ Sortie réelle :
    hiver -15 °C, référence 20   : 51.2 m³/s par ventilateur, moteurs 2 x 20 kW, absorbé à 30 °C 26.9 kW
 
 * Avec la référence à 20 °C, le débit ne dépend plus de l'hiver. Seul le moteur en dépend.
-* Pour un hiver à 5 °C, le réglage par défaut fait passer les moteurs de 15 à 20 kW.
+* Pour un hiver à 5 °C, l'ancien calcul faisait passer les moteurs de 15 à 20 kW.
 * ``P_elec`` est la puissance des **moteurs à installer** : calculée par temps froid, puis
   arrondie aux 5 kW supérieurs. Ce n'est pas une consommation. Pour un bilan annuel, partez
-  de la puissance absorbée (26,9 kW ici), à diviser encore par le rendement du moteur.
+  de ``P_elec_design_W`` (26,9 kW ici), à diviser encore par le rendement du moteur.
 
 **En altitude**, l'air est moins dense. Saisissez la pression réelle dans la source d'air :
 
@@ -425,7 +425,7 @@ Sortie réelle :
 
 .. code-block:: text
 
-   L_tube = 12 m : baies 0.417 -> 1, 2 ventilateurs de 4.28 m, 70 kW
+   L_tube = 12 m : baies 0.417 -> 1, 2 ventilateurs de 4.28 m, 60 kW
    L_tube =  3 m : baies 1.669 -> 2, 4 ventilateurs de 2.14 m, 40 kW
 
 La marge de surface qui résulte de la majoration (ici 140 % à 12 m, 20 % à 3 m)
@@ -589,20 +589,20 @@ Sortie réelle :
    t2 = 90.5 C, R2 = 0.4678, q = 14631783 W
    2 baies, 120 m2, 4 ventilateurs de 3.91 m, 120 kW
 
-Le débit d'air publié demande en plus la référence à 20 °C :
+Débit d'air et puissance d'un ventilateur, avant arrondi :
 
 .. code-block:: python
 
    # données de Feidt : 180 kg/s d'hydrocarbure, 165 -> 95 °C, air à 25 °C, hiver à 5 °C
-   ac.airflow_reference_degC = 20.0
-   ac.calculate()
    print(f"débit par ventilateur : {ac.F_vent_m3s:.1f} m³/s, moteurs de {ac.P_vent / 1000:.0f} kW")
+   print(f"puissance à 25 °C : {ac.P_vent_design_W:.0f} W (publié 24 895), à 5 °C : {ac.P_vent_winter_W:.0f} W (publié 26 685)")
 
 Sortie réelle :
 
 .. code-block:: text
 
    débit par ventilateur : 94.6 m³/s, moteurs de 30 kW
+   puissance à 25 °C : 24895 W (publié 24 895), à 5 °C : 26685 W (publié 26 685)
 
 .. list-table:: Tableau 8 de l'article, contre le calcul
    :header-rows: 1
@@ -642,8 +642,8 @@ Sortie réelle :
      - **0**
    * - Débit par ventilateur, référence 20 °C
      - **94,6 m³/s**
-     - **94,6 m³/s** (99,7 par défaut)
-     - **0** (+5,4 % par défaut)
+     - **94,6 m³/s** (99,7 avec l'ancien calcul)
+     - **0**
    * - Diamètre de ventilateur
      - 3,962 m (13 ft normalisé)
      - 3,91 m (minimum calculé)

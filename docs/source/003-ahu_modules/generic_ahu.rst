@@ -242,23 +242,28 @@ cas sans récupérateur en demandait 84 kW à l'heure 0.
    calcul sans refus, ``ahu.df["Erreur"]`` lève un ``KeyError``. Testez d'abord
    ``"Erreur" in ahu.df.columns``.
 
-Piège : un récupérateur mal nommé est ignoré sans message
----------------------------------------------------------
+Piège : un récupérateur mal réglé
+---------------------------------
 
 .. code-block:: python
 
    # à la suite : première heure, humidificateur à vapeur, échangeur à plaques demandé de cinq façons
-   import contextlib, io
+   import warnings
 
    def batterie_chaude(efficacite=75, **reglage):
        config = {"pre_heating_coil": False, "heating_coil": True, "cooling_coil": True,
                  "humidifier": True, "humidifier_type": "vapeur", "post_heating_coil": True, **reglage}
        heure = data.head(1).copy()
        heure["Heat exchanger efficiency [%]"] = efficacite
-       cta = AirRecoveryAHU(config=config, data=heure)
-       with contextlib.redirect_stdout(io.StringIO()):      # l'échangeur affiche des messages de suivi
-           cta.calculate()
-       return f"{cta.df['HC_Q_th[kW]'].iloc[0]:.1f} kW"
+       try:
+           with warnings.catch_warnings(record=True) as messages:
+               warnings.simplefilter("always")
+               cta = AirRecoveryAHU(config=config, data=heure)
+       except ValueError as err:
+           return f"refusé : {err}"
+       cta.calculate()
+       avis = " (avertissement : sans récupérateur)" if messages else ""
+       return f"{cta.df['HC_Q_th[kW]'].iloc[0]:.1f} kW{avis}"
 
    plaques = "heat plate exchanger"
    print("nom exact, 75 %            :", batterie_chaude(exchange_type=plaques, heat_exchanger=True))
@@ -273,16 +278,16 @@ Sortie réelle :
 .. code-block:: text
 
    nom exact, 75 %            : 22.0 kW
-   majuscule en trop          : 84.7 kW
-   heat_exchanger oublié      : 84.7 kW
-   50 % écrits dans config    : 22.0 kW
+   majuscule en trop          : refusé : AirRecoveryAHU : exchange_type = 'Heat plate exchanger' inconnu ; admis : 'none', 'heat plate exchanger', 'energy wheel exchanger'
+   heat_exchanger oublié      : 84.7 kW (avertissement : sans récupérateur)
+   50 % écrits dans config    : refusé : AirRecoveryAHU : clé(s) de config inconnue(s) 'heat_exchanger_efficiency' ; admises : cooling_coil, exchange_type, heat_exchanger, heating_coil, humidifier, humidifier_type, post_heating_coil, pre_heating_coil, recycling
    50 % écrits dans data      : 42.9 kW
 
-* **Recopiez le nom exact** : ``"heat plate exchanger"`` ou ``"energy wheel exchanger"``, en minuscules, avec
-  ``heat_exchanger=True``. Sinon la CTA est calculée sans récupérateur, et la batterie chaude presque quatre fois trop
-  grande.
-* **L'efficacité se donne dans** ``data``, colonne ``Heat exchanger efficiency [%]``. La clé
-  ``heat_exchanger_efficiency`` de ``config`` n'est pas lue.
+* **Deux réglages vont ensemble** : ``exchange_type`` et ``heat_exchanger=True``. Sans le second, un avertissement
+  s'affiche, la CTA est calculée sans récupérateur et la batterie chaude est presque quatre fois trop grande.
+* **L'efficacité se donne dans** ``data``, colonne ``Heat exchanger efficiency [%]``, pas dans ``config``.
+* **Un nom ou une clé inconnus sont refusés.** Jusqu'à la version 202612230530, ils étaient ignorés sans message :
+  relisez les configurations écrites avant.
 
 Colonnes de résultats
 ---------------------

@@ -145,7 +145,7 @@ le signe). Les deux protections et les câbles restent hors du modèle : c'est
      - Onduleur
      - ``Onduleur`` — rendement constant saisi
      - Onduleur (990)
-     - ``S_dc`` → ``S_ac``, pertes
+     - ``S_entree_kVA`` → ``S_sortie_kVA``, pertes, ``ecrete``
    * - 5
      - Stockage
      - ``StockageBatterie`` — capacité, SOC, puissance, rendement aller-retour
@@ -950,7 +950,8 @@ Entre parenthèses, ce qui a limité la batterie. À midi et le soir, c'est sa *
    * - Réglage
      - Ce qu'il change
    * - ``GenerateurPV`` : ``s_dispo_kVA``
-     - Puissance disponible à cet instant. **À saisir toujours**, voir les pièges
+     - Puissance disponible à cet instant. Avec ``depuis_module``, le défaut est la puissance crête ; saisissez
+       celle de l'heure étudiée
    * - ``GenerateurPV`` : ``resistance_module_ohm``
      - Chute de tension par module. ``depuis_module`` la déduit de la fiche
    * - ``StockageBatterie`` : ``capacite_kWh``, ``soc``, ``soc_min``, ``soc_max``
@@ -969,39 +970,34 @@ compteur baisse donc, sans qu'aucun appareil du site ait changé.
 .. code-block:: python
 
    # variante : atelier de 100 kW à cos φ = 0,80 ; l'onduleur ne fournit que de la puissance active
-   import math
    from PV.Electrique import NoeudElectrique
 
-   def livraison(P_site, cos_phi, P_pv):
-       """Puissances active (kW), réactive (kvar) et apparente (kVA) au point de livraison."""
-       P, Q = P_site - P_pv, P_site * math.tan(math.acos(cos_phi))
-       return P, Q, math.hypot(P, Q)
-
    for P_pv in (0, 40, 60, 80):
-       P, Q, S = livraison(100, 0.80, P_pv)
+       atelier = Utilisation(100, facteur_puissance=0.80)
+       atelier.calculate()
        noeud = NoeudElectrique()
-       noeud.brancher("onduleur", P_pv)
-       noeud.brancher("atelier", Utilisation(100, facteur_puissance=0.80).calculate(), aval=True)
+       noeud.brancher("onduleur", p_kW=P_pv, q_kvar=0)
+       noeud.brancher("atelier", p_kW=atelier.P_kW, q_kvar=atelier.Q_kvar, aval=True)
+       S, P, Q = -noeud.calculate(), -noeud.P_kW, -noeud.Q_kvar      # signe + : fourni par le réseau
        print(f"PV {P_pv:2d} kW : réseau {P:3.0f} kW, {Q:.0f} kvar, {S:3.0f} kVA, cos φ {P / S:.2f}, "
-             f"tan φ {Q / P:.2f} ; nœud de la bibliothèque {-noeud.calculate():3.0f} kVA ; "
-             f"condensateurs pour tan φ = 0,4 : {Q - 0.4 * P:.0f} kvar")
+             f"tan φ {Q / P:.2f} ; condensateurs pour tan φ = 0,4 : {Q - 0.4 * P:.0f} kvar")
 
 Sortie réelle :
 
 .. code-block:: text
 
-   PV  0 kW : réseau 100 kW, 75 kvar, 125 kVA, cos φ 0.80, tan φ 0.75 ; nœud de la bibliothèque 125 kVA ; condensateurs pour tan φ = 0,4 : 35 kvar
-   PV 40 kW : réseau  60 kW, 75 kvar,  96 kVA, cos φ 0.62, tan φ 1.25 ; nœud de la bibliothèque  85 kVA ; condensateurs pour tan φ = 0,4 : 51 kvar
-   PV 60 kW : réseau  40 kW, 75 kvar,  85 kVA, cos φ 0.47, tan φ 1.87 ; nœud de la bibliothèque  65 kVA ; condensateurs pour tan φ = 0,4 : 59 kvar
-   PV 80 kW : réseau  20 kW, 75 kvar,  78 kVA, cos φ 0.26, tan φ 3.75 ; nœud de la bibliothèque  45 kVA ; condensateurs pour tan φ = 0,4 : 67 kvar
+   PV  0 kW : réseau 100 kW, 75 kvar, 125 kVA, cos φ 0.80, tan φ 0.75 ; condensateurs pour tan φ = 0,4 : 35 kvar
+   PV 40 kW : réseau  60 kW, 75 kvar,  96 kVA, cos φ 0.62, tan φ 1.25 ; condensateurs pour tan φ = 0,4 : 51 kvar
+   PV 60 kW : réseau  40 kW, 75 kvar,  85 kVA, cos φ 0.47, tan φ 1.87 ; condensateurs pour tan φ = 0,4 : 59 kvar
+   PV 80 kW : réseau  20 kW, 75 kvar,  78 kVA, cos φ 0.26, tan φ 3.75 ; condensateurs pour tan φ = 0,4 : 67 kvar
 
 * **Avec 60 kW de panneaux, le cos φ tombe de 0,80 à 0,47.** La puissance apparente ne baisse que
   de 125 à 85 kVA. Ne réduisez pas la puissance souscrite de 60.
 * **Les condensateurs sont à revoir** : 59 kvar au lieu de 35 pour tenir un tan φ de 0,4. Ce seuil
   est celui de l'exemple ; prenez celui de votre contrat.
-* **Le nœud de la bibliothèque se trompe ici** : il annonce 65 kVA au lieu de 85. Il additionne
-  les kVA comme des kW, ce qui n'est juste que si tous les cos φ sont égaux. Employez
-  ``livraison``.
+* **Donnez toujours** ``p_kW`` **et** ``q_kvar`` **au nœud quand les cos φ diffèrent.** Un seul nombre par branche,
+  ``brancher("atelier", 125)``, additionne des kVA : 65 au lieu de 85 avec 60 kW de panneaux. Mélanger les
+  deux écritures est refusé.
 
 **Source du principe** : Hofmann, Schlabbach et Just, *Reactive Power Compensation*, Wiley, 2012,
 ch. 16, p. 189-193. La figure 16.2 p. 192 montre un site dont le cos φ passe de 0,73 à 0,23 quand
@@ -1018,7 +1014,7 @@ Pièges de ces composants
        g = GenerateurPV.depuis_module(module)
        try:
            g.calculate(demande)
-           print(f"{1000 * demande:.0f} W demandés : {1000 * g.S_sortie_kVA:.0f} W rendus, {g.U_V:.1f} V, {g.I_A:.2f} A")
+           print(f"{1000 * demande:.0f} W demandés : {1000 * g.S_sortie_kVA:.0f} W rendus, {g.U_V:.1f} V, {g.I_A:.2f} A, limité : {g.limite}")
        except ValueError as e:
            print("refusé :", e)
 
@@ -1026,16 +1022,18 @@ Sortie réelle :
 
 .. code-block:: text
 
-   200 W demandés : 200 W rendus, 49.5 V, 4.04 A
-   220 W demandés : 220 W rendus, 48.3 V, 4.55 A
-   300 W demandés : 300 W rendus, 42.1 V, 7.12 A
-   350 W demandés : 350 W rendus, 35.6 V, 9.84 A
-   refusé : courant_serie : la puissance demandée (400.0 W) dépasse ce que la maille peut fournir (U0²/4R = 364.7 W) : aucune solution.
+   200 W demandés : 200 W rendus, 49.5 V, 4.04 A, limité : False
+   220 W demandés : 220 W rendus, 48.3 V, 4.55 A, limité : True
+   300 W demandés : 220 W rendus, 48.3 V, 4.55 A, limité : True
+   350 W demandés : 220 W rendus, 48.3 V, 4.55 A, limité : True
+   400 W demandés : 220 W rendus, 48.3 V, 4.55 A, limité : True
 
-* **Un module de 220 Wc livre 350 W sans message** si ``s_dispo_kVA`` n'est pas saisie. La droite
-  tension-courant n'est juste qu'entre le point à vide et le point de puissance maximale.
-* **L'onduleur n'a pas de puissance maximale.** À midi, il rend 16,2 kW, alors que celui de
-  l'étape 2 est limité à 15. Plafonnez vous-même, ou employez ``SolarSystem``.
+* **Le module est plafonné à sa puissance crête**, 219,7 W ici, et ``limite`` le signale. C'est la puissance aux
+  conditions d'essai : pour une heure réelle, saisissez ``s_dispo_kVA``. Avant la version 202612230630, le module
+  de 220 Wc livrait jusqu'à 350 W sans message.
+* **L'onduleur n'a pas de puissance maximale par défaut.** À midi, il rend 16,2 kW, alors que celui de
+  l'étape 2 est limité à 15. Saisissez ``Onduleur(rendement, puissance_max_kW=15)`` : ``ecrete`` et
+  ``P_ecretee_kW`` donnent la part perdue.
 
 Paramètres à personnaliser
 ==========================

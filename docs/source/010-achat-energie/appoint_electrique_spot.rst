@@ -344,16 +344,13 @@ Sortie réelle :
 * **Le temps de retour ne porte que sur** ``connection_cost_EUR``. Ajoutez-y le prix de la chaudière
   électrique.
 
-Trois erreurs à éviter :
+Changer le prix du gaz, et deux erreurs à éviter :
 
 .. code-block:: python
 
-   g.gas_price_EUR_kWh = 0.025                           # prix changé sans recalculer la facture
+   g.gas_price_EUR_kWh = 0.025                           # prix changé : la facture est relue à chaque calcul
    essai.calculate()
-   print(f"facture non recalculée : {essai.net_gain_EUR:.0f} EUR/an")
-   g.calculate()
-   essai.calculate()
-   print(f"facture recalculée     : {essai.net_gain_EUR:.0f} EUR/an")
+   print(f"molécule à 25 EUR/MWh  : {essai.net_gain_EUR:.0f} EUR/an")
 
    essai.subscription_options = [PERIODS]                # une seule option : souscrire partout
    essai.calculate()
@@ -368,12 +365,12 @@ Sortie réelle :
 
 .. code-block:: text
 
-   facture non recalculée : 40376 EUR/an
-   facture recalculée     : 1778 EUR/an
+   molécule à 25 EUR/MWh  : 1778 EUR/an
    souscription imposée   : P+HPH+HCH+HPE+HCE, -18942 EUR/an
    refusé : Puissances souscrites non croissantes (P ≤ HPH ≤ HCH ≤ HPE ≤ HCE exigé par le TURPE) : {'P': 250.0, 'HPH': 250.0, 'HCH': 250.0, 'HPE': 1250.0, 'HCE': 250.0}.
 
-* **Facture modifiée : relancez son** ``calculate()``. Sinon l'ancien prix est gardé, sans message.
+* **La facture de gaz est recalculée à chaque fois.** Avant la version 202612230630, un prix changé sans relancer
+  son ``calculate()`` était ignoré sans message : refaites ces comparaisons.
 * **Gardez l'option** ``()`` dans ``subscription_options``. Sans elle, la classe retient la moins
   mauvaise, même perdante.
 * **Les puissances doivent croître** de la pointe aux heures creuses d'été : ajouter de la puissance en
