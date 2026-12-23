@@ -1998,7 +1998,7 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Cause probable** : `scipy.optimize.root` part d'avancements nuls et passe par des débits négatifs quand la réaction est rapide.
 - **Attendu** : continuation en volume ou en température, ou avancements bornés par les débits d'entrée.
 - **Traitement dans le guide** : piège nommé.
-- **Statut** : ouvert. Aucun résultat faux n'est rendu.
+- **Statut** : corrigé, version 202612231830.
 
 ## `Distillation.ActivityColumn` — convergence lente quand un constituant disparaît (2026-12-23)
 
@@ -2006,4 +2006,4 @@ Les entrées « relevé le 2026-11-22 » à « 2026-11-24 » ci-dessous ont ét�
 - **Constat** : isopropanol-eau, 20 étages, alimentation 10 mol/s à 30 % à l'étage 12, reflux 20 mol/s, distillat 4 mol/s : `not_converged` (résidu 3e-3) après 27 s ; 3 mol/s converge en 10 s. À 6-12 étages, moins de 1 s. Le résultat de la colonne C2 de Luyben dépend du dernier chiffre de la pression du rebouilleur (déjà noté dans la classe).
 - **Attendu** : jacobien analytique et inconnues logarithmiques dès le départ.
 - **Traitement dans le guide** : piège nommé, exemples à 6-12 étages.
-- **Statut** : ouvert. Le statut rendu est juste.
+- **Statut** : corrigé, version 202612231830.

@@ -188,7 +188,7 @@ Variante : volume et température de la cuve
    # variante : une grandeur à la fois
    for volume in (45.0, 60.0, 120.0, 240.0):
        print(f"{volume:4.0f} m3 : conversion {100*agiter(volume=volume).conversion:.1f} %")
-   for T in (400.0, 420.0):
+   for T in (400.0, 420.0, 440.0):
        print(f"{T:.0f} K  : conversion {100*agiter(T=T).conversion:.1f} %")
 
 Sortie réelle :
@@ -201,6 +201,7 @@ Sortie réelle :
     240 m3 : conversion 96.4 %
    400 K  : conversion 87.5 %
    420 K  : conversion 94.6 %
+   440 K  : conversion 97.6 %
 
 Vingt degrés de plus font mieux qu'un volume doublé.
 
@@ -243,8 +244,8 @@ Pièges
   m³/(kmol.s) se divise par 1 000.
 * **Pas de perte de charge** dans le réacteur piston.
 * **Réacteur agité isotherme.** La température est imposée ; l'emballement thermique n'est pas étudié.
-* **Convergence.** Loin des conditions de l'exemple (440 K, par exemple), le calcul du réacteur agité peut échouer. Il
-  s'arrête alors avec un message, sans rendre de résultat.
+* **Avant la version 202612231830**, le réacteur agité échouait quand la réaction était rapide (440 K dans cet exemple). Mettez
+  la bibliothèque à jour.
 
 Dans PyqtSimulator
 ------------------

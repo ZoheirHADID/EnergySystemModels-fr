@@ -4283,3 +4283,10 @@ expliqués dans la page.
 - **Catalogue.** 286 nœuds, 10 → 0 modèle sans page. **Cliquet.** 0 nom faux.
 - **Bibliothèque.** Deux défauts inscrits dans `BUGS_LIB.md` : `StirredTankReactor` échoue à 440 K sur l'exemple d'Al-Malah ; `ActivityColumn` lente ou non convergée quand un constituant disparaît.
 - **Suivant.** Corriger ces deux défauts dans la bibliothèque ; fiches des scènes livrées encore décrites par la phrase générique ; scène pour l'épaisseur économique de calorifuge.
+
+## it. 297 (23/12/2026, 19 h)
+
+- **Pages reprises.** `colonne_nrtl` (exemple à 20 étages et pied d'eau pure, temps de calcul) et `reacteurs_cinetiques` (440 K ajouté) : les deux limites signalées à l'it. 296 sont levées par la version 202612231830. Sorties republiées sur cette version.
+- **Contrôles.** Banc 188 pages au cran 5 sur 377, sans recul. Cliquet 0 nom faux. Sphinx 0 avertissement.
+- **Bibliothèque.** Les deux entrées de `BUGS_LIB.md` sont closes.
+- **Suivant.** Fiches de scènes à phrase générique ; scène pour l'épaisseur économique de calorifuge.

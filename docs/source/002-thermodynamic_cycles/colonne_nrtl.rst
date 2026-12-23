@@ -162,6 +162,22 @@ Sortie réelle :
 
 De 2 à 4 mol/s, on récupère presque deux fois plus d'alcool pour 25 % de chaleur en plus.
 
+Pour tout récupérer, il faut plus d'étages, plus de reflux et un distillat plus grand :
+
+.. code-block:: python
+
+   c = distiller(etages=20, plateau=12, distillat=5.0, reflux=20.0)
+   print(f"tête {100*c.x_D[0]:.1f} %, pied {100*c.x_B[0]:.4f} %, rebouilleur {c.QR/1e3:.0f} kW ({c.status})")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   tête 60.0 %, pied 0.0000 %, rebouilleur 1013 kW (converged)
+
+Le pied est de l'eau pure. La tête s'appauvrit parce qu'on tire plus que nécessaire : à 4,3 mol/s, elle remonte à 68,7 %, tout
+près de l'azéotrope, et le pied garde 0,8 % d'isopropanol.
+
 Cas refusés
 -----------
 
@@ -200,8 +216,9 @@ Pièges
 ------
 
 * **Lisez toujours** ``status``. Une colonne non convergée rend quand même des nombres. N'utilisez que ``'converged'``.
-* **Produits presque purs.** Quand un constituant disparaît à une extrémité, le calcul devient lent et peut ne pas
-  converger. Réduisez le nombre d'étages ou le distillat, puis avancez par petits pas.
+* **Temps de calcul.** Comptez moins d'une seconde pour 10 étages et une dizaine de secondes pour 20 étages quand un produit
+  est presque pur.
+* **Avant la version 202612231830**, ces colonnes à produit presque pur ne convergeaient pas. Mettez la bibliothèque à jour.
 * **Étages théoriques.** Une vraie colonne demande plus de plateaux : divisez par l'efficacité.
 * **Paramètres NRTL et Antoine** : prenez-les dans la même source, qui couvre vos températures.
 * **Vapeur idéale** : à réserver aux faibles pressions.
