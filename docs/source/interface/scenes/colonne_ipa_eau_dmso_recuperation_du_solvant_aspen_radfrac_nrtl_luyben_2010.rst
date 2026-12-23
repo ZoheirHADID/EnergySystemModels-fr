@@ -20,7 +20,7 @@ Colonne IPA-eau-DMSO, recuperation du solvant (Aspen RadFrac NRTL, Luyben 2010)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Colonne IPA-eau-DMSO, recuperation du solvant (Aspen RadFrac NRTL, Luyben 2010)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** fraction molaire d'eau du distillat D2 (mesuré 0,998992) : **0,9990** (publié : 0,9990) ; fraction molaire d'IPA du distillat D2 (mesuré 1,006e-3) : 0,0010 (publié : 0,0010) ; fraction molaire de DMSO du résidu B2 : 1,0000 (publié : 1,0000). Sur les 7 grandeurs comparées ci-dessous, le plus grand écart est de 4,7 % (puissance du rebouilleur (kW), mesuré 1 083,47).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
@@ -33,7 +33,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Valeurs affichées
    * - Colonne C2 de récupération du DMSO (NRTL)
      - Colonne rigoureuse NRTL (RadFrac)
-     - x distillat (ordre des constituants) = 0.00100582016 / 0.998992435 / 1.74527393e-06 ; x résidu (ordre des constituants) = 0 / 1.64403338e-07 / 0.999999836 ; T condenseur / T rebouilleur (°C) = 99.413 / 196.610
+     - x distillat (ordre des constituants) = 0.00100582016 / 0.998992435 / 1.74527393e-06 ; x résidu (ordre des constituants) = 3.13712748e-20 / 1.64403338e-07 / 0.999999836 ; T condenseur / T rebouilleur (°C) = 99.413 / 196.610
    * - Référence
      - Libelle
      - Texte = Luyben & Chien, Design and Control of Distillation Systems for Separating Azeotropes, Wiley 2010, ; ch. 10, Tables 10.1-10.2 p. 302 (NRTL, Antoine), Fig. 10.14 p. 312 : F2 = 2 542,50 mol/min liquide à sa bulle, ; N2 = 24, NF2 = 9, D2 = 834,17 mol/min, reflux 371,77 mol/min, condenseur à 1 atm ; P rebouilleur déduite de T(B2) 196,61 °C. ; Publié : x_D eau 0,999 ; Q_C -820,89 kW ; Q_R 1 034,71 kW. Ici : 0,998992 ; -817,91 kW (-0,36 %) ; 1 083,47 kW (+4,7 %).

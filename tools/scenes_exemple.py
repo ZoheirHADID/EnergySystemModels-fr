@@ -1036,7 +1036,64 @@ def obs_isolant_enterre(m):
             ":doc:`../001-heat_transfer/conduite_enterree`.")
 
 
+def obs_r290(m):
+    w = m.v("e-compresseur scroll", "Puissance arbre (kW)")
+    qa, qb = m.v("Chiller habitacle", "Q_evap (kW)"), m.v("Chiller batterie", "Q_evap (kW)")
+    return (f"Les deux chillers absorbent **{fr(qa + qb, 2)} kW** : {fr(qa, 2)} pour l'habitacle, {fr(qb, 2)} pour la batterie. Le "
+            f"compresseur prend {fr(w, 2)} kW à l'arbre et refoule à {fr(m.v('e-compresseur scroll', 'T° refoulement (°C)'), 0)} °C ; le "
+            f"condenseur rejette {fr(m.v('Condenseur a eau', 'Q_cond (kW)'), 2)} kW. Le COP froid vaut {fr((qa + qb) / w, 2)} à l'arbre, "
+            f"{fr((qa + qb) / (w / 0.90), 2)} avec un moteur de rendement 0,90 (cahier des charges : 4,16). Le bouclage converge en "
+            f"{m.s('Bouclage', 'Itérations')} itérations.")
+
+
+def obs_facture_sonelgaz(m):
+    t = "Facture de janvier, tarif 41"
+    ht, tva = m.v(t, "Total hors TVA"), m.v(t, "TVA")
+    total = m.v(t, "Total facture")
+    return (f"La facture vaut **{fr(total, 2)} DA** (corrigé : 166 108,83). Le total hors TVA est de {fr(ht, 2)} DA et la TVA de "
+            f"{fr(tva, 2)} DA ; le soutien de l'État retire ensuite 43 807,64 DA, ce qui explique un total plus bas que le hors-taxes. "
+            "Voir :doc:`../010-achat-energie/etudes_tarifaires_sonelgaz`.")
+
+
+def obs_four_trinks(m):
+    a, b = "Four de craquage, air à 400 °F", "Four à sole mobile, air ambiant"
+    p, e = "Puissance des brûleurs (PCS) (W)", "Rendement (PCS)"
+    return (f"Le four à air préchauffé demande **{fr(m.v(a, p) / 1e6, 2)} MW** aux brûleurs (publié : 25,29), avec un rendement de "
+            f"{fr(100 * m.v(a, e))} %. Le four à air ambiant en demande {fr(m.v(b, p) / 1e6, 2)} (publié : 3,107), à {fr(100 * m.v(b, e))} %. "
+            "Les fumées sortent très chaudes dans les deux cas : sans préchauffage, les deux tiers du combustible partent à la cheminée ou "
+            "dans les pertes.")
+
+
+def obs_mesuree(controles) -> str:
+    """Observation d'une scène validée sans texte propre : ses grandeurs publiées, lues dans la scène."""
+    lus = [(c, lu) for c, lu, _ in controles if lu is not None]
+    if not lus:
+        return "aucune grandeur publiée n'a pu être lue dans la scène : voir la section *Validation* ci-dessous."
+    def nom(c):
+        return _cellule(c.libelle or f"{c.noeud}, {c.cle}")
+    L = [f"{nom(c)} : {'**' if i == 0 else ''}{_nb(lu)}{'**' if i == 0 else ''} (publié : {_nb(c.publie)})"
+         for i, (c, lu) in enumerate(lus[:3])]
+    texte = " ; ".join(L) + "."
+    if len(lus) > 3:
+        relatifs = [(abs(lu / c.publie - 1), c) for c, lu in lus if c.publie]
+        if relatifs:
+            pire, c = max(relatifs, key=lambda x: x[0])
+            ecart = "moins de 0,01 %" if pire < 1e-4 else f"{100 * pire:.2g} %".replace(".", ",")
+            texte += f" Sur les {len(lus)} grandeurs comparées ci-dessous, le plus grand écart est de {ecart} ({nom(c)})."
+    return texte
+
+
 SCENES: dict[str, tuple[str, callable]] = {
+    "2 - Froid et cryogenie/Module frigorifique R290 de vehicule electrique.json": (
+        "Le circuit au propane d'un véhicule électrique, à son point de conception : un compresseur scroll de 18 cm³/tour à "
+        "6 000 tr/min, un condenseur à eau à 35 °C et deux évaporateurs en parallèle à 0 °C, l'un pour l'habitacle (60 % du débit), "
+        "l'autre pour la batterie. Un nœud *Bouclage* referme le cycle.", obs_r290),
+    "4 - Composants et utilites/Facture Sonelgaz - tarif 41 (formation Auditeur DZ).json": (
+        "La facture d'électricité HTA d'un site algérien en janvier 2025, au tarif 41 : trois postes horaires, énergie réactive, "
+        "taxes et soutien de l'État.", obs_facture_sonelgaz),
+    "4 - Composants et utilites/Four industriel - air prechauffe (Trinks 2004).json": (
+        "Deux fours au gaz naturel. Le premier brûle avec de l'air préchauffé à 204 °C (400 °F), le second avec de l'air ambiant. Le "
+        "nœud part de la chaleur utile et des pertes, et trouve la puissance des brûleurs.", obs_four_trinks),
     # 1 - Cycles thermodynamiques
     "1 - Cycles thermodynamiques/Brayton - turbine a gaz.json": (
         "Le cycle de Joule-Brayton d'une turbine à gaz, sous sa forme la plus simple : 1 kg/s "
@@ -1498,6 +1555,10 @@ def _nb(x: float) -> str:
 
 #: Scènes à valeurs publiées contrôlées par un test propre, hors du catalogue ``validation_publications``
 VALIDEES_AILLEURS = {
+    "4 - Composants et utilites/Four industriel - air prechauffe (Trinks 2004).json":
+        ("Trinks et al. 2004, exemples 5.1 p. 201 et 7.1 p. 316", "002-thermodynamic_cycles/cheminee_four_economiseur", "foyers"),
+    "4 - Composants et utilites/Facture Sonelgaz - tarif 41 (formation Auditeur DZ).json":
+        ("corrigé de la formation « Auditeur énergétique DZ »", "010-achat-energie/etudes_tarifaires_sonelgaz", "sonelgaz"),
     "4 - Composants et utilites/Soupape de surete - vapeur, gaz et liquide (Crosby 1997).json":
         ("Crosby 1997, p. 6-6, 6-7 et 7-10", "004-hydraulic/soupape_surete", "soupape_detendeur"),
     "4 - Composants et utilites/Detendeur autonome - Kv et laminage (ISA 75.01.01 et BREF 2009).json":
@@ -1717,8 +1778,7 @@ def ecrire(mesures: dict, images: dict, cas_par_scene: dict, controles: dict) ->
                 obs = observer(mesures[r])
             elif cas is not None:
                 montre = cas.enonce
-                obs = ("les valeurs publiées et celles que la scène affiche sont comparées "
-                       "dans la section *Validation* ci-dessous.")
+                obs = obs_mesuree(controles.get(r, []))
             else:
                 montre = "scène livrée dont la description reste à rédiger."
                 obs = "voir les valeurs affichées ci-dessous."

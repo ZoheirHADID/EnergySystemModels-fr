@@ -20,7 +20,7 @@ Diametre economique de conduite (Aspen Plus, Al-Malah 2017 ch. 9)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Diametre economique de conduite (Aspen Plus, Al-Malah 2017 ch. 9)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** diamètre optimal (mm) : **285,0** (publié : 283,4) ; coût annuel total ($/an) : 92 744 (publié : 92 729).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

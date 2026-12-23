@@ -14,13 +14,13 @@ Facture Sonelgaz - tarif 41 (formation Auditeur DZ)
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** La facture d'électricité HTA d'un site algérien en janvier 2025, au tarif 41 : trois postes horaires, énergie réactive, taxes et soutien de l'État.
 
 **Nœuds employés** (2 nœuds, 0 liaisons) : Facture d'énergie, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Facture Sonelgaz - tarif 41 (formation Auditeur DZ)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** La facture vaut **166 108,83 DA** (corrigé : 166 108,83). Le total hors TVA est de 175 230,56 DA et la TVA de 33 293,81 DA ; le soutien de l'État retire ensuite 43 807,64 DA, ce qui explique un total plus bas que le hors-taxes. Voir :doc:`../../010-achat-energie/etudes_tarifaires_sonelgaz`.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
@@ -41,12 +41,10 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 Validation
 ----------
 
-**Aucun exemple publié n'est rejoué dans cette scène.** Elle montre le
-fonctionnement des nœuds qu'elle assemble ; ses valeurs ne sont confrontées à
-aucun article ni à aucun exemple résolu. Les modèles qu'elle emploie peuvent
-l'être séparément : voir l'encadré *Validation* de leur page. Une scène de
-validation par un cas publié reste **à construire** pour cette configuration
-(demande du 08/12/2026, suivie dans la feuille de route du guide).
+**Exemples publiés rejoués : corrigé de la formation « Auditeur énergétique DZ ».** Les valeurs publiées et celles de la scène sont
+données dans *Ce qu'on observe* ; tous les cas et leurs écarts sont dans
+:doc:`../../010-achat-energie/etudes_tarifaires_sonelgaz`. Vérifié à chaque exécution de la suite de la bibliothèque par
+``test/PyqtSimulator/test_scenes_sonelgaz.py``.
 
 Voir aussi
 ----------

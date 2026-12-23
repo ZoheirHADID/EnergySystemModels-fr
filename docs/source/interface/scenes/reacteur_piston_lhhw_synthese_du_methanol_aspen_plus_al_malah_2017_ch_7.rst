@@ -20,7 +20,7 @@ Reacteur piston LHHW, synthese du methanol (Aspen Plus, Al-Malah 2017 ch. 7)
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Reacteur piston LHHW, synthese du methanol (Aspen Plus, Al-Malah 2017 ch. 7)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** les valeurs publiées et celles que la scène affiche sont comparées dans la section *Validation* ci-dessous.
+**Ce qu'on observe.** methanol en sortie (kmol/h) : **3 678** (publié : 3 678) ; water en sortie (kmol/h) : 846,8 (publié : 846,9) ; carbon monoxide en sortie (kmol/h) : 1 234 (publié : 1 234). Sur les 5 grandeurs comparées ci-dessous, le plus grand écart est de moins de 0,01 % (water en sortie (kmol/h)).
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

@@ -14,13 +14,13 @@ Module frigorifique R290 de vehicule electrique
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** Le circuit au propane d'un véhicule électrique, à son point de conception : un compresseur scroll de 18 cm³/tour à 6 000 tr/min, un condenseur à eau à 35 °C et deux évaporateurs en parallèle à 0 °C, l'un pour l'habitacle (60 % du débit), l'autre pour la batterie. Un nœud *Bouclage* referme le cycle.
 
 **Nœuds employés** (10 nœuds, 10 liaisons) : Détendeur ×2, Evaporateur ×2, Bouclage (recyclage), Compresseur volumétrique, Condenseur, Diviseur, Mélangeur fluides, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Module frigorifique R290 de vehicule electrique**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** Les deux chillers absorbent **5,00 kW** : 3,00 pour l'habitacle, 2,00 pour la batterie. Le compresseur prend 1,08 kW à l'arbre et refoule à 53 °C ; le condenseur rejette 6,08 kW. Le COP froid vaut 4,62 à l'arbre, 4,16 avec un moteur de rendement 0,90 (cahier des charges : 4,16). Le bouclage converge en 4 itérations.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 

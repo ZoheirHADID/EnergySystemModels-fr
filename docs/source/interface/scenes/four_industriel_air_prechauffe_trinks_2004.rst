@@ -14,13 +14,13 @@ Four industriel - air prechauffe (Trinks 2004)
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** Deux fours au gaz naturel. Le premier brûle avec de l'air préchauffé à 204 °C (400 °F), le second avec de l'air ambiant. Le nœud part de la chaleur utile et des pertes, et trouve la puissance des brûleurs.
 
 **Nœuds employés** (3 nœuds, 0 liaisons) : Four industriel (puissance des brûleurs) ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Four industriel - air prechauffe (Trinks 2004)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** Le four à air préchauffé demande **25,09 MW** aux brûleurs (publié : 25,29), avec un rendement de 46,7 %. Le four à air ambiant en demande 3,02 (publié : 3,107), à 32,0 %. Les fumées sortent très chaudes dans les deux cas : sans préchauffage, les deux tiers du combustible partent à la cheminée ou dans les pertes.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
@@ -44,12 +44,10 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 Validation
 ----------
 
-**Aucun exemple publié n'est rejoué dans cette scène.** Elle montre le
-fonctionnement des nœuds qu'elle assemble ; ses valeurs ne sont confrontées à
-aucun article ni à aucun exemple résolu. Les modèles qu'elle emploie peuvent
-l'être séparément : voir l'encadré *Validation* de leur page. Une scène de
-validation par un cas publié reste **à construire** pour cette configuration
-(demande du 08/12/2026, suivie dans la feuille de route du guide).
+**Exemples publiés rejoués : Trinks et al. 2004, exemples 5.1 p. 201 et 7.1 p. 316.** Les valeurs publiées et celles de la scène sont
+données dans *Ce qu'on observe* ; tous les cas et leurs écarts sont dans
+:doc:`../../002-thermodynamic_cycles/cheminee_four_economiseur`. Vérifié à chaque exécution de la suite de la bibliothèque par
+``test/PyqtSimulator/test_scenes_foyers.py``.
 
 Voir aussi
 ----------
