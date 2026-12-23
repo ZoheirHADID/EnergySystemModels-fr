@@ -4250,3 +4250,12 @@ expliqués dans la page.
 - **Banc.** 358 → 364 pages, 169 → 175 au cran 5, aucun recul. **Cliquet.** 4 641 citations, 0 nom faux. **Build.** `sphinx -W --keep-going -q` rc 0.
 - **Reste.** Réducteur à engrenages parallèles : débit d'huile sans cas publié. Quinze scènes livrées n'ont pas encore de page (203 livrées, 188 documentées). État par classe non régénéré.
 - **Suivant.** Dix nœuds sans page (liste de l'it. 291) ; pages des quinze scènes ; pompe volumétrique.
+
+## 2026-12-23 (293) — Résultats complets, signaux vers les afficheurs, version web
+
+- **Unité.** `gui_tools` : version web https://www.energysystemmodels.eu, « Lire tous les résultats d'un composant » (`.df`, résultats du nœud, autres grandeurs). `signaux_operations` : grandeurs qu'un composant peut émettre, exemple exécuté sur la pompe d'une scène livrée. `creer_un_noeud` : publier `_model` ou `_signal_model`. Bibliothèque `3a125a8b`, version 202612231645.
+- **Nœuds.** `interface/noeuds` régénérée sur la version **publiée** : 273 → 286 (`LIB_SRC` pointé sur l'extrait du commit : la copie de travail contenait 21 nœuds non publiés).
+- **Bibliothèque.** Défaut trouvé et corrigé : le `.df` de `TwoStreamSteadyHEX` sortait sans libellés.
+- **Page périmée.** `gui_tools`, « Boucles fermées » : la bibliothèque refuse maintenant un sous-refroidissement négatif ; sortie et texte repris.
+- **Banc.** Trois pages remesurées, aucun recul ; le nombre de nœuds est retiré de l'exemple de `gui_tools`, il changeait à chaque version. **Cliquet.** 4 657 citations, 0 nom faux. **Build.** `sphinx -W --keep-going -q` rc 0.
+- **Suivant.** 23 modèles sans page (liquéfaction, colonnes à garnissage, fours et foyers, audit énergétique, tarifs Sonelgaz, puis la liste de l'it. 291) ; pages des scènes livrées sans fiche. La loop doc séparée est supprimée : la suite se fait à l'étape 4 de la loop ESM.

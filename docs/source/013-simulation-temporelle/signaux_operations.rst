@@ -156,6 +156,53 @@ Sortie réelle :
 - **Substract** et le **Mélangeur** refusent aussi deux fluides ou deux compositions
   différents (depuis la version 202612100003 ; avant, eau et air donnaient de l'« eau »).
 
+Quelles grandeurs un composant peut-il émettre ?
+------------------------------------------------
+
+La fenêtre « Liaison de signal » propose les grandeurs du modèle **et** les résultats
+affichés sur le nœud (depuis la version 202612231645). Un composant sans aucune grandeur
+proposée n'a pas encore été calculé : cliquer d'abord sur **Simuler**.
+
+La liste s'obtient aussi par script. Ici, la pompe d'un exemple livré :
+
+.. code-block:: python
+
+   import os
+   os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")   # aucun écran nécessaire
+
+   import json
+   from pathlib import Path
+
+   import PyqtSimulator
+   from PyQt5.QtWidgets import QApplication
+   from PyqtSimulator.calc_sub_window import CalculatorSubWindow
+   from PyqtSimulator.nodes.signal_bus import emitted_signals, node_signal_labels
+
+   app = QApplication.instance() or QApplication([])
+   exemples = Path(PyqtSimulator.__file__).parent / "json"
+   fenetre = CalculatorSubWindow()
+   fenetre.scene.deserialize(json.loads(
+       (exemples / "3 - Hydraulique" / "Pompe et vanne d equilibrage.json").read_text(encoding="utf-8")))
+   fenetre.simulate()
+
+   pompe = next(n for n in fenetre.scene.nodes if n.op_title == "Pompe")
+   libelles = node_signal_labels(pompe)
+   for attribut, valeur in emitted_signals(pompe).items():
+       print(f"{attribut:8} {valeur:>8.3f}  {libelles.get(attribut, '')}".rstrip())
+
+Sortie réelle :
+
+.. code-block:: text
+
+   flowop     20.175  Débit de fonctionnement (m³/h)
+   q           2.057  Puissance à l'arbre (kW)
+   hmt        30.380  HMT (m)
+   eta         0.811  Rendement (-)
+   pref        3.990  P refoulement (bar)
+   npsha      10.170  NPSH disponible (m)
+
+Remplacer le nom du fichier et ``"Pompe"`` pour interroger un autre composant.
+
 L'afficheur
 -----------
 
@@ -184,6 +231,11 @@ Ses champs de mise en forme, lus dans ``nodes/signal_display.py`` :
    * - Nombre de decimales
      - 2
      - Borné entre 0 et 12 ; les zéros de fin sont retirés.
+
+Quand on relie un composant à un afficheur, l'afficheur est proposé comme récepteur, quel
+que soit le sens du tracé. Le champ « Information affichée » de la liaison
+(``libellé|unité|décimales|facteur``) l'emporte sur les champs du nœud ; vide, il laisse le
+nœud décider.
 
 Le badge rappelle la source (« Capteur.volume_flow_m3h | x 3600 »). La liaison
 de signal elle-même — quelle grandeur d'un nœud va dans quel attribut d'un

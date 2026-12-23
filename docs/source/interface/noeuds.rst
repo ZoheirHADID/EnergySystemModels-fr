@@ -11,9 +11,9 @@ champs. Derrière presque chaque nœud se trouve un modèle Python de la
 bibliothèque, celui qu'on appellerait soi-même dans un script. Cette page les
 recense **tous**, famille par famille, dans l'ordre de la palette.
 
-Relevé du 2026-12-23 : **273 nœuds** enregistrés dans
+Relevé du 2026-12-23 : **286 nœuds** enregistrés dans
 ``CALC_NODES``, répartis en **15 familles**.
-262 enveloppent un modèle de la bibliothèque ; 11 sont des
+274 enveloppent un modèle de la bibliothèque ; 12 sont des
 outils propres à l'IHM (sources, sorties, capteurs, signaux, annotations).
 
 Comment lire les tableaux
@@ -57,13 +57,13 @@ Familles de la palette :
    * - Hydraulique
      - 34
    * - Séparation
-     - 30
+     - 35
    * - Échange thermique
      - 36
    * - Réacteurs
      - 9
    * - Production d'utilité
-     - 32
+     - 35
    * - Machines tournantes
      - 42
    * - Éjecteur
@@ -73,7 +73,7 @@ Familles de la palette :
    * - Équipements de transfert
      - 15
    * - Utilitaires et outils
-     - 8
+     - 13
    * - Autres modèles
      - 9
 
@@ -312,8 +312,8 @@ Libellé de la palette : « Calculs et signaux » — 16 nœud(s).
 
        *Réglages* : Lignes (attribut\|libellé\|unité\|décimales\|facteur ; …)
      - aucun port matière ; prise de signal
-     - ``ThermodynamicCycles.Signals.Signals``
-     - :doc:`../013-simulation-temporelle/signaux_operations`, :doc:`../002-thermodynamic_cycles/capteur_signaux`
+     - outil de l'IHM
+     - :doc:`../013-simulation-temporelle/signaux_operations`
    * - |ic_939| **Libelle**
 
        ``text_note.py``
@@ -917,7 +917,7 @@ Libellé de la palette : « Hydraulique (reseau eau) » — 34 nœud(s).
 Séparation
 ----------
 
-Libellé de la palette : « Operations de separation » — 30 nœud(s).
+Libellé de la palette : « Operations de separation » — 35 nœud(s).
 
 .. list-table::
    :header-rows: 1
@@ -1088,6 +1088,51 @@ Libellé de la palette : « Operations de separation » — 30 nœud(s).
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.MSF.MSF``
      - :doc:`../002-thermodynamic_cycles/dessalement_evaporation`
+   * - |ic_812| **Liquéfacteur de gaz (Linde, Claude)**
+
+       ``liquefaction_and_packing.py``
+     - Liquéfacteur de gaz, cycles de Linde-Hampson et de Claude (BILAN à consignes).
+
+       *Réglages* : Haute pression (Pa), Température après compression (vide = gaz entrant) (K), Écart au bout chaud (K), Efficacité de l'échangeur (au lieu de l'écart), Fraction envoyée à la turbine (claude), Température à la turbine (claude) (K), Rendement isentropique de la turbine (claude), Rendement isotherme (isotherme), … (14 au total)
+     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Liquefaction.GasLiquefier``
+     - —
+   * - |ic_813| **Colonne à garnissage (existante)**
+
+       ``liquefaction_and_packing.py``
+     - Colonne à garnissage donnée : engorgement, perte de charge et rétention (COMPORTEMENT).
+
+       *Réglages* : Diamètre de la colonne (m), Hauteur de garnissage (m), Débit de gaz (si entrée non reliée) (kg/s), Masse volumique du gaz (kg/m3), Viscosité du gaz (Pa.s), Débit de liquide (si entrée non reliée) (kg/s), Masse volumique du liquide (kg/m3), Viscosité du liquide (contrôle du domaine) (Pa.s), … (14 au total)
+     - 2 entrée(s) / 2 sortie(s), fluide ; prise de signal
+     - ``Separation.PackedColumn``
+     - —
+   * - |ic_814| **Colonne à garnissage (diamètre)**
+
+       ``liquefaction_and_packing.py``
+     - Diamètre d'une colonne à garnissage (DIMENSIONNEMENT).
+
+       *Réglages* : Part de l'engorgement visée, Perte de charge maximale (stichlmair) (Pa/m), Débit de gaz (si entrée non reliée) (kg/s), Masse volumique du gaz (kg/m3), Viscosité du gaz (stichlmair) (Pa.s), Débit de liquide (si entrée non reliée) (kg/s), Masse volumique du liquide (kg/m3), Viscosité du liquide (Pa.s), … (18 au total)
+     - 2 entrée(s) / 2 sortie(s), fluide ; prise de signal
+     - ``Separation.PackedColumnDesign``
+     - —
+   * - |ic_815| **Hauteur de garnissage (HETP, NUT)**
+
+       ``liquefaction_and_packing.py``
+     - Hauteur de garnissage, par HETP ou par unités de transfert (DIMENSIONNEMENT).
+
+       *Réglages* : Nombre d'étages théoriques (HETP), HETP donnée (HETP) (m), Tension superficielle (HETP intalox) (N/m), Viscosité du liquide (HETP intalox) (Pa.s), Débit molaire de gaz (mol/s), Débit molaire de liquide (mol/s), Pente d'équilibre m (y = m x), Fraction molaire du gaz entrant (bas), … (19 au total)
+     - aucun port matière ; prise de signal
+     - ``Separation.PackedBedHeight``
+     - —
+   * - |ic_816| **Distillation discontinue**
+
+       ``liquefaction_and_packing.py``
+     - Distillation discontinue d'un mélange binaire : Rayleigh, reflux constant, distillat constant.
+
+       *Réglages* : Charge (mol), Fraction molaire du léger dans la charge, Valeur du critère d'arrêt, Étages théoriques, bouilleur compris, Reflux (reflux_constant), Fraction du distillat (distillat_constant), Débit de vapeur (mol/s), Volatilité relative (volatilite), … (14 au total)
+     - aucun port matière ; prise de signal
+     - ``Distillation.BatchDistillation``
+     - —
    * - |ic_822| **Flash triphasique (NRTL)**
 
        ``three_phase_flash.py``
@@ -1633,7 +1678,7 @@ Libellé de la palette : « Reacteurs » — 9 nœud(s).
 Production d'utilité
 --------------------
 
-Libellé de la palette : « Production d'utilite » — 32 nœud(s).
+Libellé de la palette : « Production d'utilite » — 35 nœud(s).
 
 .. list-table::
    :header-rows: 1
@@ -1739,7 +1784,7 @@ Libellé de la palette : « Production d'utilite » — 32 nœud(s).
        ``thermal_equipment_design.py``
      - Four industriel à combustible (COMPORTEMENT) : rendements direct et indirect d'après des mesures.
 
-       *Réglages* : Débit de combustible mesuré (kg/s), Débit de charge (kg/s), Chaleur massique moyenne de la charge (J/(kg.K)), Charge à l'entrée (°C), Charge à la sortie (°C), Pouvoir calorifique supérieur (J/kg), Air théorique par kg de combustible (kg/kg), Hydrogène du combustible (kg/kg), … (16 au total)
+       *Réglages* : Débit de combustible mesuré (kg/s), Débit de charge (kg/s), Chaleur massique moyenne de la charge (J/(kg.K)), Charge à l'entrée (°C), Charge à la sortie (°C), Pouvoir calorifique supérieur (J/kg), Air théorique par kg de combustible (kg/kg), Hydrogène du combustible (kg/kg), … (22 au total)
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.IndustrialFurnace.IndustrialFurnace``
      - :doc:`../002-thermodynamic_cycles/cheminee_four_economiseur`
@@ -1748,7 +1793,7 @@ Libellé de la palette : « Production d'utilite » — 32 nœud(s).
        ``thermal_equipment_design.py``
      - Four industriel (DESIGN) : production visée -> débit de combustible et puissance des brûleurs.
 
-       *Réglages* : Débit de charge (kg/s), Chaleur massique moyenne de la charge (J/(kg.K)), Charge à l'entrée (°C), Charge à la sortie (°C), Pouvoir calorifique supérieur (J/kg), Air théorique par kg de combustible (kg/kg), Hydrogène du combustible (kg/kg), Eau du combustible (kg/kg), … (15 au total)
+       *Réglages* : Débit de charge (kg/s), Chaleur massique moyenne de la charge (J/(kg.K)), Charge à l'entrée (°C), Charge à la sortie (°C), Pouvoir calorifique supérieur (J/kg), Air théorique par kg de combustible (kg/kg), Hydrogène du combustible (kg/kg), Eau du combustible (kg/kg), … (21 au total)
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.IndustrialFurnace.IndustrialFurnaceDesign``
      - :doc:`../002-thermodynamic_cycles/cheminee_four_economiseur`
@@ -1851,6 +1896,33 @@ Libellé de la palette : « Production d'utilite » — 32 nœud(s).
      - 2 entrée(s) / 3 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.WasteHeatBoiler.WasteHeatBoilerDesign``
      - :doc:`../002-thermodynamic_cycles/chaudiere_recuperation`
+   * - |ic_807| **Rayonnement des fumées (CO2, H2O)**
+
+       ``radiant_furnace.py``
+     - Rayonnement des fumées : émissivité, absorptivité et flux net vers une paroi (COMPORTEMENT).
+
+       *Réglages* : CO2 des fumées humides (mol/mol), H2O des fumées humides (mol/mol), Pression absolue (Pa), Température des fumées (°C), Température de la paroi (°C), Émissivité de la paroi, Dimension de la forme choisie (m), Volume de gaz (forme quelconque) (m3), … (11 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.FlueGasRadiation.FlueGasRadiation``
+     - —
+   * - |ic_808| **Foyer de four ou de chaudière (existant)**
+
+       ``radiant_furnace.py``
+     - Foyer existant (four ou chaudière) : température des gaz en sortie et flux aux parois (COMPORTEMENT).
+
+       *Réglages* : Chaleur libérée par le combustible (PCI) (W), Chaleur sensible de l'air et du combustible (W), Débit de fumées (kg/s), Chaleur massique moyenne des fumées (J/(kg.K)), Ambiance et référence (°C), Surface refroidie (charge, tubes) (m2), Surface réfractaire (m2), Température de la surface refroidie (°C), … (20 au total)
+     - 0 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.RadiantFurnace.RadiantFurnace``
+     - —
+   * - |ic_809| **Foyer de four ou de chaudière (dimensionnement)**
+
+       ``radiant_furnace.py``
+     - Foyer (DESIGN) : température de sortie visée -> surface, dimensions et flux d'une chambre à section rectangulaire.
+
+       *Réglages* : Température visée des fumées en sortie (°C), Chaleur libérée par le combustible (PCI) (W), Chaleur sensible de l'air et du combustible (W), Débit de fumées (kg/s), Chaleur massique moyenne des fumées (J/(kg.K)), Ambiance et référence (°C), Profondeur / largeur, Hauteur / largeur, … (21 au total)
+     - 0 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.RadiantFurnace.RadiantFurnaceDesign``
+     - —
    * - |ic_983| **Production PV**
 
        ``pv_production.py``
@@ -2557,7 +2629,7 @@ Libellé de la palette : « Equipements de transfert » — 15 nœud(s).
 Utilitaires et outils
 ---------------------
 
-Libellé de la palette : « Utilitaires et outils » — 8 nœud(s).
+Libellé de la palette : « Utilitaires et outils » — 13 nœud(s).
 
 .. list-table::
    :header-rows: 1
@@ -2604,6 +2676,51 @@ Libellé de la palette : « Utilitaires et outils » — 8 nœud(s).
      - aucun port matière ; prise de signal
      - ``Facture.SpotPriceFR``
      - :doc:`../010-achat-energie/prix_spot_prevision`, :doc:`../010-achat-energie/index`
+   * - |ic_802| **Étude tarifaire Sonelgaz (Algérie)**
+
+       ``sonelgaz_studies.py``
+     - Étude tarifaire Sonelgaz d'un site HTA sur 12 mois : option de tarif, PMD, réactif, heures de pointe.
+
+       *Réglages* : Année des factures, Énergie de nuit, 12 mois (kWh), Énergie de pointe, 12 mois (kWh), Énergie en heures pleines, 12 mois (kWh), Énergie réactive, 12 mois (kvarh), Puissance maximale absorbée, 12 mois (kW), Puissance mise à disposition actuelle (kW), Cos phi visé (vide = sans compensation), … (11 au total)
+     - aucun port matière ; prise de signal
+     - ``Facture.SonalgazTariffStudy``
+     - —
+   * - |ic_803| **Gaz Sonelgaz (Algérie) : T21 / T22**
+
+       ``sonelgaz_studies.py``
+     - Étude tarifaire du gaz Sonelgaz en moyenne pression : T21 contre T22 et seuil d'indifférence.
+
+       *Réglages* : Année des factures, Gaz consommé, 12 mois (th), Débit mis à disposition (th/h), Tarif actuel
+     - aucun port matière ; prise de signal
+     - ``Facture.SonalgazGasTariffStudy``
+     - —
+   * - |ic_804| **Droite énergie-production**
+
+       ``energy_audit.py``
+     - Droite énergie-production : consommation d'un site expliquée par une ou plusieurs variables.
+
+       *Réglages* : Consommations [liste, une par période] (énergie), Variables {'nom': [liste], …} ou [liste], Périodes de référence, en tête de série (vide = toutes), Production totale [liste] (vide = variable unique), Constante imposée (vide = estimée) (énergie), Unité d'énergie (libellé), Niveau de confiance de l'économie
+     - aucun port matière ; prise de signal
+     - ``IPMVP.EnergyProductionLine``
+     - —
+   * - |ic_805| **Rentabilité (retour, VAN, TRI)**
+
+       ``energy_audit.py``
+     - Rentabilité d'une action : temps de retour simple, VAN et TRI.
+
+       *Réglages* : Investissement (monnaie), Gain annuel net (monnaie/an), Durée (ans), Taux d'actualisation (0,05 = 5 %), Ou flux nets [année 0, 1, …] (monnaie), Monnaie (libellé)
+     - aucun port matière ; prise de signal
+     - ``Facture.ProjectProfitability``
+     - —
+   * - |ic_806| **Synthèse des actions d'audit**
+
+       ``energy_audit.py``
+     - Synthèse des actions d'un audit : retour de chaque action, prix implicite de l'énergie, total.
+
+       *Réglages* : Actions [('nom', énergie/an, gain/an, investissement), …], Consommation du site (facultatif) (énergie/an), Économie annoncée par l'audit (facultatif) (énergie/an), Écart signalé, prix et bouclage (0,05 = 5 %), Unité d'énergie (libellé), Monnaie (libellé)
+     - aucun port matière ; prise de signal
+     - ``Facture.ActionPlanSummary``
+     - —
    * - |ic_960| **Étude de pincement**
 
        ``pinch_study.py``
@@ -2953,6 +3070,16 @@ Voir aussi
    :width: 28px
 .. |ic_810| image:: ../images/icones_ihm/msf.svg
    :width: 28px
+.. |ic_812| image:: ../images/icones_ihm/iso_liquefacteur_gaz.svg
+   :width: 28px
+.. |ic_813| image:: ../images/icones_ihm/colonne-garnie.svg
+   :width: 28px
+.. |ic_814| image:: ../images/icones_ihm/colonne-garnie.svg
+   :width: 28px
+.. |ic_815| image:: ../images/icones_ihm/iso_hauteur_garnissage.svg
+   :width: 28px
+.. |ic_816| image:: ../images/icones_ihm/iso_distillation_discontinue.svg
+   :width: 28px
 .. |ic_822| image:: ../images/icones_ihm/three_phase_flash.svg
    :width: 28px
 .. |ic_824| image:: ../images/icones_ihm/kremser_cascade.svg
@@ -3113,6 +3240,12 @@ Voir aussi
    :width: 28px
 .. |ic_792| image:: ../images/icones_ihm/iso_chaudiere_recuperation_dim.svg
    :width: 28px
+.. |ic_807| image:: ../images/icones_ihm/iso_rayonnement_fumees.svg
+   :width: 28px
+.. |ic_808| image:: ../images/icones_ihm/four.svg
+   :width: 28px
+.. |ic_809| image:: ../images/icones_ihm/four.svg
+   :width: 28px
 .. |ic_983| image:: ../images/icones_ihm/pv_production.svg
    :width: 28px
 .. |ic_989| image:: ../images/icones_ihm/pv_generateur.svg
@@ -3264,6 +3397,16 @@ Voir aussi
 .. |ic_660| image:: ../images/icones_ihm/cold_storage_bang_bang.svg
    :width: 28px
 .. |ic_717| image:: ../images/icones_ihm/spot_price_fr.svg
+   :width: 28px
+.. |ic_802| image:: ../images/icones_ihm/etude_tarif_sonelgaz.svg
+   :width: 28px
+.. |ic_803| image:: ../images/icones_ihm/etude_tarif_gaz_sonelgaz.svg
+   :width: 28px
+.. |ic_804| image:: ../images/icones_ihm/droite_energie_production.svg
+   :width: 28px
+.. |ic_805| image:: ../images/icones_ihm/rentabilite_action.svg
+   :width: 28px
+.. |ic_806| image:: ../images/icones_ihm/synthese_actions.svg
    :width: 28px
 .. |ic_960| image:: ../images/icones_ihm/pinch_study.svg
    :width: 28px

@@ -1,6 +1,7 @@
 # Feuille de route du guide — état déclaré
 
-> Source de vérité de la boucle `/ESM_fr_loop`. L'état **mesuré** vit dans
+> Source de vérité de la documentation, étape 4 de `/loop-energysystemmodels` (loop séparée
+> supprimée le 23/12/2026). L'état **mesuré** vit dans
 > `banc_doc.json` (`py -3.12 tools/banc_doc.py --resume`). **Quand les deux
 > divergent, le banc a raison.**
 >

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Droite énergie-production">
+  <title>Droite énergie-production</title>
+  <desc>Nuage de points, droite ajustée et talon.</desc>
+  <metadata>{"standard": "pictogramme ESM", "name": "Droite énergie-production", "ports": []}</metadata>
+  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="2" width="60" height="60" rx="8"/>
+    <path d="M14 10 V52 H54"/>
+    <path d="M14 42 L52 16" stroke="#2f7fd7" stroke-width="3"/>
+    <path d="M8 42 H14" stroke="#d7a12f" stroke-width="3"/>
+    <g fill="#000000" stroke="none"><circle cx="21" cy="41" r="2.2"/><circle cx="27" cy="29" r="2.2"/><circle cx="34" cy="33" r="2.2"/><circle cx="40" cy="20" r="2.2"/><circle cx="48" cy="23" r="2.2"/></g>
+  </g>
+</svg>

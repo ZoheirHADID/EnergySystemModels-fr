@@ -17,8 +17,8 @@ modèle Python décrit dans ce guide.
    interface/noeud_series_chronologiques
    interface/creer_un_noeud
 
-* :doc:`interface/scenes` : les 117 exemples livrés, ce que chacun montre et calcule.
-* :doc:`interface/noeuds` : les 194 éléments de la palette, avec leur modèle.
+* :doc:`interface/scenes` : les exemples livrés, ce que chacun montre et calcule.
+* :doc:`interface/noeuds` : les 286 éléments de la palette, avec leur modèle.
 * :doc:`interface/creer_un_noeud` : ajouter son propre modèle à la palette.
 
 .. figure:: images/schema_ihm_architecture.svg
@@ -29,6 +29,18 @@ modèle Python décrit dans ce guide.
    Architecture générale : la fenêtre PyQt héberge une scène NodeEditor, les
    nœuds enregistrés appellent les modèles EnergySystemModels, puis les valeurs
    sont affichées ou sauvegardées.
+
+Sans rien installer : la version web
+------------------------------------
+
+**EnergySystemModels GUI**, https://www.energysystemmodels.eu, est PyqtSimulator dans le
+navigateur : mêmes nœuds, mêmes exemples, mêmes calculs, faits sur le serveur par la
+bibliothèque. Elle convient aux postes où l'on ne peut pas installer Python.
+
+* Les fichiers ``.json`` passent d'une version à l'autre dans les deux sens.
+* L'import d'une scène depuis un PDF ou une image n'existe que sur le bureau.
+* Un calcul est limité à 300 s : lancer les scènes plus longues sur le bureau.
+* Usage **non commercial** uniquement ; les conditions s'affichent à l'ouverture.
 
 Installation et lancement
 -------------------------
@@ -129,7 +141,6 @@ Le même calcul par script, sans ouvrir de fenêtre :
 
    app = QApplication.instance() or QApplication([])
    PALETTE = {classe.op_title: classe for classe in CALC_NODES.values()}
-   print(len(PALETTE), "éléments dans la palette")
 
    def simuler(fenetre):
        """Clique sur « Simuler » et rend le statut publié."""
@@ -164,7 +175,6 @@ Sortie :
 
 .. code-block:: text
 
-   194 éléments dans la palette
    statut converged ; sortie 31.96 °C
    à la main : 31.96 °C
 
@@ -202,10 +212,24 @@ Lire le statut
      - jaune
      - les valeurs affichées sont **les anciennes** : cliquer sur **Simuler**
 
-Sur les 117 exemples livrés, simulés le 10/12/2026 : 19 « Terminé ✓ », 87 stables
+Sur les 117 exemples livrés au 10/12/2026, simulés ce jour-là : 19 « Terminé ✓ », 87 stables
 sans contrôle physique, 10 non mesurés, 1 non convergé. Le gris est donc le cas courant.
 Le non convergé est le compresseur d'air à vitesse variable : son régulateur n'a de sens
 que dans le temps (:ref:`scene_air_comprime_compresseur_a_vitesse_variable_ballon_et_purge`).
+
+Lire tous les résultats d'un composant
+--------------------------------------
+
+Double-cliquer sur un composant, onglet **Résultats**. La fenêtre montre, dans cet ordre
+(depuis la version 202612231645) :
+
+1. le tableau ``.df`` de la classe de calcul, le même que dans un script Python ;
+2. « Résultats du nœud » : les valeurs affichées sur le composant ;
+3. « Autres grandeurs du modèle » : ce que la classe a calculé et que son ``.df`` ne porte
+   pas, sous le nom de l'attribut Python et dans l'unité de la classe (Pa, K, W, J/kg).
+
+Pompes, tuyaux et vannes résolus en réseau n'ont que la partie 2 : le solveur nodal calcule
+tout le réseau d'un coup, sans objet par composant.
 
 Boucles fermées : le nœud « Bouclage »
 --------------------------------------
@@ -276,35 +300,52 @@ Sortie :
        Boucles fermées NON convergées après 1 itération(s), résidu 5.18e-02.
    liaison oubliée -> failed
        2 nœud(s) restent invalide(s) apres la passe.
+       • Détendeur : Connect all inputs
+       • Evaporateur : Entrée amont indisponible : le nœud amont n'est pas calculé (erreur en amont, entrée non connectée ou réseau maillé — utiliser « Forcer le solveur nodal »).
        Analyse de la scène :
        • « Detendeur BP » : entrée de fluide n°1 non reliée.
        [Detendeur BP] Entrée de fluide n°1 non reliée : relier un courant amont.
        [Evaporateur] Entrée amont indisponible : le nœud amont n'est pas calculé (e
    texte dans un champ -> failed
        3 nœud(s) restent invalide(s) apres la passe.
+       • Condenseur : Champ « subcooling » : « deux » n'est pas un nombre.
+       • Détendeur : Entrée amont indisponible : le nœud amont n'est pas calculé (erreur en amont, entrée non connectée ou réseau maillé — utiliser « Forcer le solveur nodal »).
+       • Evaporateur : Entrée amont indisponible : le nœud amont n'est pas calculé (erreur en amont, entrée non connectée ou réseau maillé — utiliser « Forcer le solveur nodal »).
        [Condenseur] Champ « subcooling » : « deux » n'est pas un nombre.
        [Detendeur BP] Entrée amont indisponible : le nœud amont n'est pas calculé (e
        [Evaporateur] Entrée amont indisponible : le nœud amont n'est pas calculé (e
    détendeur à 25 bar, condenseur à 18,7 -> failed
        2 nœud(s) restent invalide(s) apres la passe.
+       • Détendeur : pression de sortie 25 bar supérieure à l'entrée 18.7 bar.
+       • Evaporateur : Entrée amont indisponible : le nœud amont n'est pas calculé (erreur en amont, entrée non connectée ou réseau maillé — utiliser « Forcer le solveur nodal »).
        [Detendeur BP] Détendeur : pression de sortie 25 bar supérieure à l'entrée 18
        [Evaporateur] Entrée amont indisponible : le nœud amont n'est pas calculé (e
    rendement de compresseur de 1,6 -> failed
        4 nœud(s) restent invalide(s) apres la passe.
+       • Compresseur : rendement isentropique eta_is = 1.6, attendu entre 0 (exclu) et 1 (0.75 pour 75 %).
+       • Condenseur : Entrée amont indisponible : le nœud amont n'est pas calculé (erreur en amont, entrée non connectée ou réseau maillé — utiliser « Forcer le solveur nodal »).
+       • Détendeur : Entrée amont indisponible : le nœud amont n'est pas calculé (erreur en amont, entrée non connectée ou réseau maillé — utiliser « Forcer le solveur nodal »).
+       • … et 1 autre(s)
        [Compresseur] Compresseur : rendement isentropique eta_is = 1.6, attendu ent
        [Condenseur] Entrée amont indisponible : le nœud amont n'est pas calculé (e
        [Detendeur BP] Entrée amont indisponible : le nœud amont n'est pas calculé (e
        [Evaporateur] Entrée amont indisponible : le nœud amont n'est pas calculé (e
-   sous-refroidissement de -5 K -> converged
-       Boucles fermées : point fixe atteint en 1 itération(s), résidu 0.00e+00.
+   sous-refroidissement de -5 K -> failed
+       3 nœud(s) restent invalide(s) apres la passe.
+       • Condenseur : Condenser : subcooling = -5.0 K, sous-refroidissement >= 0 attendu
+       • Détendeur : Entrée amont indisponible : le nœud amont n'est pas calculé (erreur en amont, entrée non connectée ou réseau maillé — utiliser « Forcer le solveur nodal »).
+       • Evaporateur : Entrée amont indisponible : le nœud amont n'est pas calculé (erreur en amont, entrée non connectée ou réseau maillé — utiliser « Forcer le solveur nodal »).
+       [Condenseur] Condenser : subcooling = -5.0 K, sous-refroidissement >= 0 att
+       [Detendeur BP] Entrée amont indisponible : le nœud amont n'est pas calculé (e
+       [Evaporateur] Entrée amont indisponible : le nœud amont n'est pas calculé (e
 
 * **Une estimation fausse n'empêche pas le calcul** : deux itérations suffisent ici.
 * **Corrigez le nœud en erreur le plus en amont.** Les suivants ne font que répéter
   qu'ils n'ont rien reçu.
-* **« Convergé » ne veut pas dire « juste ».** Un détendeur qui *remonte* la pression
-  et un rendement de 1,6 sont refusés depuis le 10/12/2026, mais un
-  sous-refroidissement négatif passe encore sans message. Le statut dit que le calcul
-  s'est stabilisé, rien de plus.
+* **« Convergé » ne veut pas dire « juste ».** Les saisies impossibles sont refusées : un
+  détendeur qui *remonte* la pression, un rendement de 1,6, un sous-refroidissement négatif.
+  Une valeur possible mais fausse passe sans message : le statut dit que le calcul s'est
+  stabilisé, rien de plus.
 * **Le débit de la boucle est celui du nœud Bouclage** : rien d'autre ne le fixe dans
   ce cycle. Réglez-le pour obtenir la puissance voulue.
 

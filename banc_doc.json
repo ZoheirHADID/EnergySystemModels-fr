@@ -2800,9 +2800,9 @@
    "recul": null
   },
   "docs/source/013-simulation-temporelle/signaux_operations.rst": {
-   "blocs": 5,
-   "empreinte": "4caa420d338cbc34",
-   "mesure": "2026-12-23T08:06",
+   "blocs": 6,
+   "empreinte": "007c3bc85bbeb040",
+   "mesure": "2026-12-23T16:30",
    "figures": [
     "../images/sim_signaux.png"
    ],
@@ -2872,8 +2872,8 @@
   },
   "docs/source/gui_tools.rst": {
    "blocs": 2,
-   "empreinte": "4e7f8e46571aec8b",
-   "mesure": "2026-12-17T08:28",
+   "empreinte": "320480fe83a5cc33",
+   "mesure": "2026-12-23T16:32",
    "figures": [
     "images/schema_ihm_architecture.svg",
     "images/schema_ihm_rechauffeur.svg",
@@ -2904,7 +2904,7 @@
   "docs/source/interface/creer_un_noeud.rst": {
    "blocs": 3,
    "empreinte": "f75570de3d05e489",
-   "mesure": "2026-12-17T08:28",
+   "mesure": "2026-12-23T16:30",
    "figures": [
     "../images/schema_ihm_evaluation.svg"
    ],

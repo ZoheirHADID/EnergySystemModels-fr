@@ -170,6 +170,10 @@ Ce qu'il faut y lire :
 * **Les unités se convertissent dans le nœud.** Le champ affiché est en bar,
   le modèle attend des pascals : d'où ``1e5 * self.num("pdrop")``. La consigne
   ``To_target`` est déjà en °C et ``Q_th`` déjà en kW : aucun facteur.
+* **Publier le modèle** : ``self._model = HEATING_COIL``. C'est lui qui remplit l'onglet
+  Résultats (son ``.df``) et la liste des grandeurs à envoyer vers un afficheur. Si
+  ``_model`` sert déjà à autre chose, ou ne doit pas être relevé par l'étude de pincement,
+  écrire ``self._signal_model = <modèle>`` après le dernier ``calculate()``.
 * Le titre affiché dans la palette est ``op_title`` — ici « Heating Coil ».
 
 Enregistrer le nœud dans la palette
