@@ -788,6 +788,30 @@ il reste 445 W, soit 30 %. Un retour plus froid de 5 K coûte 7 à 31 % : plus l
 régime est bas, plus le retour pèse. Pour passer un réseau en basse température,
 comptez les radiateurs à ajouter avec ``puissance_a``, retour par retour.
 
+**Relier le radiateur au réseau d'eau.** ``alimenter`` lit le départ et le débit sur un ``FluidPort`` ; ``retour`` rend l'eau
+sortante, refroidie de la puissance émise :
+
+.. code-block:: python
+
+   from Building.emetteur import RadiateurEauChaude
+   from ThermodynamicCycles.FluidPort.FluidPort import FluidPort
+
+   eau = FluidPort("water", P=2e5, T=273.15 + 70, F=0.05)
+   r = RadiateurEauChaude(puissance_nominale_W=2000, t_depart_nom_C=75, t_retour_nom_C=65, t_ambiante_nom_C=20,
+                          exposant_n=1.3, t_depart_C=70, debit_m3h=1, t_ambiante_C=20).alimenter(eau)
+   r.calculer()
+   print("émis  :", round(r.puissance_chauffage_W, 1), "W")
+   print("retour :", round(r.retour().T - 273.15, 2), "°C")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   émis  : 1782.7 W
+   retour : 61.49 °C
+
+Dans PyqtSimulator, le nœud « Émetteur de chauffage » a les mêmes raccords (version 202612241800).
+
 .. list-table::
    :header-rows: 1
    :widths: 34 66

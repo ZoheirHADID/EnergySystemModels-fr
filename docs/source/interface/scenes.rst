@@ -5,13 +5,13 @@ Scènes d'exemple
 
 .. Page GÉNÉRÉE par tools/scenes_exemple.py — ne pas éditer à la main.
 
-La bibliothèque livre **245 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
+La bibliothèque livre **246 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
 des cycles, des machines frigorifiques, des réseaux hydrauliques et des chaînes
 de composants. Elles sont installées avec ``pip install energysystemmodels`` et
 se trouvent dans le menu **File > Exemples**, rangées en quatre dossiers. Chaque
 scène a **sa page** ci-dessous.
 
-**155 scènes sur 245 rejouent un exemple publié** (article, ouvrage ou norme) : leur
+**155 scènes sur 246 rejouent un exemple publié** (article, ouvrage ou norme) : leur
 page compare les valeurs publiées à celles que la scène affiche, avec l'écart.
 Les autres sont des scènes de démonstration, **sans validation par un cas
 publié** ; leur page le dit.
@@ -390,7 +390,7 @@ Hydraulique
 Composants et utilités
 ----------------------
 
-152 scènes, dont **105** validées par un exemple publié.
+153 scènes, dont **105** validées par un exemple publié.
 
 .. list-table::
    :header-rows: 1
@@ -634,6 +634,8 @@ Composants et utilités
      - tableau 2 p. 3, exemple p. 6, tableau 1 p. 3 — 3/3 grandeurs retrouvées
    * - :doc:`scenes/prix_spot_france_prevu_appoint_electrique_d_une_chaufferie_gaz`
      - aucune (scène de démonstration)
+   * - :doc:`scenes/procede_courants_a_constituants_relies_al_malah_2017_haydary_2019`
+     - aucune (scène de démonstration)
    * - :doc:`scenes/purgeur_vapeur_defaillant_ouvert_taplin_2014_tab_14_1`
      - ch. 14, Tableau 14.1 p. 265 — 5/5 grandeurs retrouvées
    * - :doc:`scenes/rayonnement_des_fumees_four_cylindrique_et_cube_cengel_2015_vdi_2010`
@@ -824,6 +826,7 @@ Composants et utilités
    scenes/pouvoir_calorifique_d_un_gaz_de_four_haydary_2019_ex_10_6
    scenes/pouvoir_calorifique_du_gaz_naturel_dewerdt_1984_ti_a_1755
    scenes/prix_spot_france_prevu_appoint_electrique_d_une_chaufferie_gaz
+   scenes/procede_courants_a_constituants_relies_al_malah_2017_haydary_2019
    scenes/purgeur_vapeur_defaillant_ouvert_taplin_2014_tab_14_1
    scenes/rayonnement_des_fumees_four_cylindrique_et_cube_cengel_2015_vdi_2010
    scenes/reacteur_agite_ethylbenzene_al_malah_2017_ch_15

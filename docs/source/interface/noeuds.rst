@@ -588,7 +588,7 @@ Libellé de la palette : « Aeraulique (reseau air) » — 8 nœud(s).
        ``fan_system_effect.py``
      - Nœud Effet de système ventilateur (ASHRAE 2001 SI, ch.34, familles 7).
 
-       *Réglages* : Section au ventilateur Ao (m²), Vitesse au ventilateur Vo (m/s), Masse volumique (kg/m³), Longueur réelle du raccordement L (m), l/Do (-, 0 = sans objet), r/Do (-, 0 = sans objet), ab/Ao (-, 0 = sans objet), Rapport de sections A1/Ao (SR7-2) (-, 0 = sans objet), … (11 au total)
+       *Réglages* : Section au ventilateur Ao (m²), Vitesse au ventilateur Vo (m/s), Masse volumique (kg/m³), Longueur réelle du raccordement L (m), l/Do (-, 0 = sans longueur droite), r/Do (-, 0 = sans objet), ab/Ao (-, 0 = sans objet), Rapport de sections A1/Ao (SR7-2) (-, 0 = sans objet), … (11 au total)
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.Aeraulic.FanSystemEffect``
      - :doc:`../005-aeraulic/effet_systeme`
@@ -1139,7 +1139,7 @@ Libellé de la palette : « Operations de separation » — 35 nœud(s).
      - Nœud Flash triphasique (NRTL) : décanteur liquide-liquide-vapeur à T et P imposées, équivalent du bloc « Flash3 » d'Aspen Plus.
 
        *Réglages* : Constituants (noms thermo), Alimentations cumulées, constituant:kg/h, NRTL i/j: AIJ AJI BIJ BJI CIJ ; …, Température du flash (°C), Pression du flash (bar), Constituant clé de la 2e phase liquide (vide = la plus dense)
-     - aucun port matière ; prise de signal
+     - 1 entrée(s) / 3 sortie(s), fluide ; prise de signal
      - ``Separation.ThreePhaseFlash``
      - :doc:`../002-thermodynamic_cycles/decanteur_nrtl`
    * - |ic_824| **Absorbeur / stripper de Kremser**
@@ -1148,7 +1148,7 @@ Libellé de la palette : « Operations de separation » — 35 nœud(s).
      - Nœud Absorbeur / stripper de Kremser : cascade à contre-courant à UNE section, N étages d'équilibre, méthode de groupe (équivalent de l'« Absorber » simplifié des simulateurs de procédés).
 
        *Réglages* : Étages d'équilibre N, Vapeur entrante en pied, espèce:débit molaire, Liquide entrant en tête, espèce:débit molaire, K-values espèce:K (mode Saisies), T moyenne des entrées, flash PR (°C), P moyenne, flash PR (kPa), K-values
-     - aucun port matière ; prise de signal
+     - 2 entrée(s) / 2 sortie(s), fluide ; prise de signal
      - ``Separation.KremserCascade``
      - :doc:`../002-thermodynamic_cycles/separation`
    * - |ic_826| **Colonne rigoureuse NRTL (RadFrac)**
@@ -1175,7 +1175,7 @@ Libellé de la palette : « Operations de separation » — 35 nœud(s).
      - Nœud Cristalliseur évaporatif : bilan matière d'un cristalliseur à un sel, éventuellement hydraté (équivalent du bloc « Crystallizer » d'Aspen Plus en spécification de solubilité).
 
        *Réglages* : Solution entrante (masse, unité libre), Titre en sel anhydre (fraction massique), Fraction de l'eau entrante évaporée (0-1), Solubilité à T de marche (g sel anhydre / kg d'eau), Molécules d'eau de l'hydrate (0 = anhydre), Masse molaire du sel anhydre (g/mol), Masse molaire de l'eau (g/mol)
-     - aucun port matière ; prise de signal
+     - 1 entrée(s) / 3 sortie(s), fluide ; prise de signal
      - ``Separation.EvaporativeCrystallizer``
      - :doc:`../002-thermodynamic_cycles/separation`
    * - |ic_880| **Générateur (désorbeur)**
@@ -1644,7 +1644,7 @@ Libellé de la palette : « Reacteurs » — 9 nœud(s).
      - Nœud Réacteur piston (gaz) : équivalent du bloc RPlug pour UNE réaction en loi de puissance (k = exp(ln A - (E/R)/T)), gaz parfait, pression constante, adiabatique ou refroidi à température imposée.
 
        *Réglages* : Constituants (noms chemicals), Stœchiométrie espèce:coef, Ordres espèce:ordre, ln A (A en mol, m3, s), E/R (K), Alimentation, fractions molaires, Débit (kg/h), Température d'entrée (K), … (20 au total)
-     - aucun port matière ; prise de signal
+     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.PlugFlowReactor.PlugFlowReactor``
      - :doc:`../002-thermodynamic_cycles/reacteurs_cinetiques`
    * - |ic_825| **Réacteur agité continu (liquide)**
@@ -1653,7 +1653,7 @@ Libellé de la palette : « Reacteurs » — 9 nœud(s).
      - Nœud Réacteur agité continu (liquide) : équivalent du bloc RCSTR (T et P imposées, phase « liquide seule », volume de réaction imposé), réactions en loi de puissance.
 
        *Réglages* : Constituants (noms chemicals), Alimentations espèce:kmol/s:T(K), …, Volume de liquide (m3), Température (K), Pression (bar), Stœchiométrie espèce:coef (1 réaction), Ordres espèce:ordre, A (r en mol/m3.s, C en mol/m3), … (12 au total)
-     - aucun port matière ; prise de signal
+     - 2 entrée(s) / 1 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.StirredTankReactor.StirredTankReactor``
      - :doc:`../002-thermodynamic_cycles/reacteurs_cinetiques`
    * - |ic_940| **Gazéifieur biomasse**
@@ -2924,7 +2924,7 @@ Libellé de la palette : « Autres modeles » — 10 nœud(s).
      - Nœud Séchage par atomisation — tour de séchage air chaud / produit pulvérisé.
 
        *Réglages* : Produit liquide entrant (kg/s), Matière sèche entrée (-), Matière sèche poudre (-), T° produit entrée (°C), Air sec (kg/s), Humidité absolue entrée (kg/kg), T° air entrée (°C), Pression (bar), … (9 au total)
-     - aucun port matière ; prise de signal
+     - 2 entrée(s) / 1 sortie(s), air humide ; prise de signal
      - ``ThermodynamicCycles.SprayDryer.SprayDryer``
      - :doc:`../002-thermodynamic_cycles/dessalement_evaporation`
    * - |ic_995| **Volume de bâtiment**
@@ -2951,7 +2951,7 @@ Libellé de la palette : « Autres modeles » — 10 nœud(s).
      - Nœud « Émetteur de chauffage » : terminal qui chauffe le nœud d'air.
 
        *Réglages* : Puissance nominale (W), Suivre la demande reçue (1 = oui, 0 = pleine capacité), Radiateur : départ nominal (°C, fiche), Radiateur : retour nominal (°C, fiche), Radiateur : ambiance nominale (°C, fiche), Radiateur : exposant n (fiche constructeur, à saisir), Radiateur : température de départ (°C), Radiateur : température de retour (°C ; 0 = calculée), … (11 au total)
-     - aucun port matière ; prise de signal
+     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
      - ``Building.emetteur``
      - :doc:`../003-batiment/buildingrc`, :doc:`../003-batiment/index`
    * - |ic_40| **Mélangeur**

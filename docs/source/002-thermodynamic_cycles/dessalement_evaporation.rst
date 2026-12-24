@@ -979,6 +979,10 @@ final est **solide** (humidité < ~3 %). Propriétés d'air humide via ``HAProps
 
 Ports : ``Air_Inlet``, ``Product_Inlet``, ``Air_Outlet``, ``Powder_Outlet``.
 
+Pour partir de courants existants, ``alimenter(air=..., produit=...)`` lit un ``AirPort`` (air chaud) et un ``FluidPort``
+(produit ; la matière sèche vient de sa composition). ``air_sortant()`` rend l'air humide à relier en aval. Dans
+PyqtSimulator, le nœud « Séchage par atomisation » a les mêmes raccords depuis la version 202612241800.
+
 **Bilan de matière** — conservation du soluté :
 
 .. math::

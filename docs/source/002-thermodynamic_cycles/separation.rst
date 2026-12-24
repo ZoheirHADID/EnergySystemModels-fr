@@ -257,6 +257,36 @@ main du cas anhydre : 1 000 lb d'eau restent, la solution saturée en dissout
 sans ``masse_molaire_sel``, les masses sont justes mais la pression de marche
 est refusée — ``pression()`` passe par la fraction molaire.
 
+**Depuis un courant.** ``lire_courant`` tire le sel, le débit et le titre d'un ``FluidPort`` ; ``courants`` rend les trois
+sorties. Cas de Haydary 2019, exemple 7.2 :
+
+.. code-block:: python
+
+   from Separation import EvaporativeCrystallizer
+   from ThermodynamicCycles.FluidPort.FluidPort import FluidPort
+
+   solution = FluidPort()
+   solution.set_composition({"copper sulfate": 0.06, "water": 0.94}, basis="mass", P=1e5, F=5000 / 3600)
+   sel, debit, titre = EvaporativeCrystallizer.lire_courant(solution)
+   r = EvaporativeCrystallizer(debit, titre, 1 - 450 / 4700, 207 / 1207, moles_eau_hydrate=5,
+                               masse_molaire_sel=159.6086).calculate()
+   for nom, port in zip(("vapeur", "cristaux", "solution mère"), r.courants(sel, P=1e5)):
+       print(f"{nom:14s}: {3600 * port.F:7.1f} kg/h")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   vapeur        :  4250.0 kg/h
+   cristaux      :   366.4 kg/h
+   solution mère :   383.6 kg/h
+
+Le courant doit contenir **un** sel et de l'eau. La température n'est pas portée : ce modèle est un bilan matière.
+
+Dans PyqtSimulator, les nœuds « Cristalliseur évaporatif » et « Absorbeur / stripper de Kremser » acceptent des courants
+reliés depuis la version 202612241800 (en kg/h pour le premier, en kmol/h pour le second). Scène :
+:doc:`../interface/scenes/procede_courants_a_constituants_relies_al_malah_2017_haydary_2019`.
+
 Extraction liquide-liquide — ``ExtractionCascade``
 --------------------------------------------------
 

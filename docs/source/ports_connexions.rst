@@ -248,6 +248,43 @@ composition portée **comme donnée**, sans aucun modèle de propriétés. C'est
 mode des bilans matière, pour des espèces qu'aucune équation d'état détenue ne
 connaît — honnête plutôt que faux.
 
+Débits par espèce d'un courant
+------------------------------
+
+Un réacteur ou un flash calcule espèce par espèce ; un port porte un débit massique total et des
+fractions. ``FluidPort.debits_especes`` fait le passage, en masse ou en moles :
+
+.. code-block:: python
+
+   from ThermodynamicCycles.FluidPort.FluidPort import FluidPort
+   from ThermodynamicCycles.FluidPort.debits_especes import debits_massiques, debits_molaires, porter_debits_molaires
+
+   gaz = FluidPort()
+   gaz.set_composition({"CH4": 0.9, "Ethane": 0.1}, basis="mole", P=5e5, F=1.0)
+   print("masse :", {e: round(m, 4) for e, m in debits_massiques(gaz).items()}, "kg/s")
+   mol = debits_molaires(gaz, ["methane", "ethane"])       # rangés sous les noms du modèle
+   print("moles :", {e: round(n, 2) for e, n in mol.items()}, "mol/s")
+
+   sortie = porter_debits_molaires(FluidPort(), {"methane": 30.0, "ethane": 5.0}, P=5e5, T=310.0)
+   print("sortie :", round(sortie.F, 4), "kg/s,", sortie.composition_basis, sortie.T, "K")
+   try:
+       debits_molaires(gaz, ["methane"])
+   except ValueError as erreur:
+       print("refusé :", erreur)
+
+Sortie réelle :
+
+.. code-block:: text
+
+   masse : {'CH4': 0.8276, 'Ethane': 0.1724} kg/s
+   moles : {'methane': 51.59, 'ethane': 5.73} mol/s
+   sortie : 0.6316 kg/s, mole 310.0 K
+   refusé : le courant apporte 'Ethane', absent des constituants du modèle (methane).
+
+* ``CH4`` et ``methane`` sont reconnus comme le même corps, par leur numéro CAS.
+* Une espèce absente du modèle est refusée. Elle n'est jamais ignorée.
+* La température voyage avec le courant : aucune équation d'état ne peut la déduire de l'enthalpie ici.
+
 Eau glycolée
 ------------
 

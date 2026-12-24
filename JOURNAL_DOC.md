@@ -4351,3 +4351,10 @@ expliqués dans la page.
 - **Scènes.** 245 fiches relues, sans changement. Catalogue : 298 nœuds, 0 modèle sans page.
 - **Contrôles.** Banc : 391 pages mesurées. Cliquet 0 nom faux. Sphinx 0 avertissement.
 - **Versions.** 202612241500 et 202612241600.
+
+## 2026-12-24 15:30 — it. 307 : courants reliés sur les nœuds de procédé
+
+- **Demande SIE.** `ports_connexions` : raccords facultatifs, débits par espèce (`FluidPort.debits_especes`), courant à constituants affiché par la Sortie. Exemples reliés exécutés dans `reacteurs_cinetiques`, `decanteur_nrtl`, `separation`, `dessalement_evaporation` et `buildingrc` (radiateur à eau).
+- **Scènes.** 246 fiches, dont une nouvelle : `procede_courants_a_constituants_relies_al_malah_2017_haydary_2019`. Images refaites pour les nœuds qui ont reçu des raccords.
+- **Contrôles.** Banc 202 pages au cran 5 sur 391, sans recul. Cliquet 0 nom faux. Sphinx 0 avertissement.
+- **Version.** 202612241800.

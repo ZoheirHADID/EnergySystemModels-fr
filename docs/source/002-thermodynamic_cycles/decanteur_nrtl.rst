@@ -170,7 +170,9 @@ Pièges
 Dans PyqtSimulator
 ------------------
 
-Le nœud **« Flash triphasique (NRTL) »** est autonome. Les alimentations se saisissent en kg/h par constituant.
+Dans le nœud **« Flash triphasique (NRTL) »**, les alimentations se saisissent en kg/h par constituant. Depuis la version
+202612241800, vous pouvez aussi relier un courant à l'entrée : il remplace ce champ. Trois sorties : vapeur, première et
+seconde phases liquides. T et P restent celles du nœud.
 
 Scènes livrées :
 

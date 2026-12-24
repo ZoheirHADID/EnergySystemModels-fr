@@ -250,13 +250,21 @@ Pièges
 Dans PyqtSimulator
 ------------------
 
-Deux nœuds autonomes : **« Réacteur piston (gaz) »** (op 823) et **« Réacteur agité continu (liquide) »** (op 825).
+Deux nœuds : **« Réacteur piston (gaz) »** (op 823) et **« Réacteur agité continu (liquide) »** (op 825).
+
+* **Sans liaison**, ils calculent avec leurs champs.
+* **Reliés** (version 202612241800 et suivantes), ils lisent la composition, le débit, T et P du courant : une entrée pour
+  le réacteur piston, deux pour le réacteur agité. La sortie porte le mélange calculé.
+
+Saisissez la composition sur la source, par exemple ``ethylene:1`` en base ``mole``. Une espèce absente des constituants du
+réacteur est refusée.
 
 Scènes livrées :
 
 * :doc:`../interface/scenes/reacteur_piston_craquage_de_l_acetone_aspen_plus_al_malah_2017_ch_6` ;
 * :doc:`../interface/scenes/reacteur_piston_lhhw_synthese_du_methanol_aspen_plus_al_malah_2017_ch_7` ;
-* :doc:`../interface/scenes/reacteur_agite_ethylbenzene_al_malah_2017_ch_15`.
+* :doc:`../interface/scenes/reacteur_agite_ethylbenzene_al_malah_2017_ch_15` ;
+* :doc:`../interface/scenes/procede_courants_a_constituants_relies_al_malah_2017_haydary_2019`.
 
 .. admonition:: Validation : Al-Malah 2017, *Aspen Plus*, chapitres 6, 7 et 15
    :class: validation
