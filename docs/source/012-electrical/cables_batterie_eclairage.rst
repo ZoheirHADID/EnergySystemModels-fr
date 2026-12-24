@@ -110,6 +110,18 @@ Paramètres à personnaliser
    * - ``UF`` ou ``table_UF``, ``MF``
      - éclairage
      - facteur d'utilisation du fabricant ; facteur de maintenance
+   * - ``lumiere_du_jour``
+     - ``Lighting``
+     - ``"Non"`` (défaut) ou ``"Oui"`` : gradation selon la lumière du jour
+   * - ``ville``, ou ``coefficient_a`` et ``coefficient_b``
+     - ``Lighting``
+     - climat : ville de la table de Krarti, ou vos coefficients
+   * - ``transmission_vitrage``, ``surface_vitree_m2``
+     - ``Lighting``
+     - transmission lumineuse (0 à 1) et surface des vitrages
+   * - ``surface_peripherie_m2``
+     - ``Lighting``
+     - surface au sol dont les lampes sont graduées
 
 Intensités admissibles : ``intensites_admissibles(metal, methode, isolant, conducteurs)``
 
@@ -262,6 +274,71 @@ Sortie réelle :
 
 Le flux demanderait 18 luminaires ; l'écartement maximal du fabricant en impose 20.
 
+Variante : gradation selon la lumière du jour
+---------------------------------------------
+
+Pour estimer ce que rapporte une gradation des lampes proches des vitrages, avant une étude d'éclairage. Passez
+``lumiere_du_jour`` à ``"Oui"`` et saisissez :
+
+- la **ville**, ou les coefficients ``a`` et ``b`` de votre climat ;
+- la **transmission lumineuse** du vitrage, de 0 à 1 (fiche du vitrage) ;
+- la **surface vitrée** ;
+- la **surface au sol dont les lampes sont graduées**, celle que la lumière du jour atteint.
+
+.. math::
+
+   \text{économie (\%)} = b \left[1 - \exp\left(-a \, \tau \, \frac{A_{vitrée}}{A_{graduée}}\right)\right]
+   \frac{A_{graduée}}{A_{éclairée}}
+
+.. code-block:: python
+
+   from Electrical.Lighting import LUMIERE_DU_JOUR, Lighting
+
+   # Krarti (2011), exemple 5.4 : bureaux de 4 500 m² à Denver, 10 W/m², 2 000 h par an
+   def bureaux(ville, surface_vitree=360.0, transmission=0.41):
+       e = Lighting()
+       e.longueur_m, e.largeur_m, e.hauteur_utile_m = 100.0, 45.0, 2.0
+       e.n_luminaires, e.flux_luminaire_lm, e.UF, e.MF = 450, 10000.0, 0.6, 0.8
+       e.P_luminaire_W, e.heures_an = 100.0, 2000.0
+       e.lumiere_du_jour, e.ville = "Oui", ville
+       e.transmission_vitrage, e.surface_vitree_m2 = transmission, surface_vitree
+       e.surface_peripherie_m2 = 2100.0             # lampes graduées
+       e.calculate()
+       return e
+
+   e = bureaux("Denver")
+   print(f"Denver : {e.economie_jour_pct:.1f} %, {e.economie_jour_kWh_an:.0f} kWh/an, "
+         f"reste {e.energie_apres_kWh_an:.0f} kWh/an")
+
+   # variante : autre climat, deux fois plus de vitrage, vitrage plus clair
+   for titre, cas in (("Francfort", bureaux("Frankfurt")), ("Tunis", bureaux("Tunis")),
+                      ("Denver, 720 m² vitrés", bureaux("Denver", surface_vitree=720.0)),
+                      ("Denver, transmission 0,70", bureaux("Denver", transmission=0.70))):
+       print(f"{titre:26s} {cas.economie_jour_pct:.1f} %")
+   print(len(LUMIERE_DU_JOUR), "villes")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Denver : 25.3 %, 22753 kWh/an, reste 67247 kWh/an
+   Francfort                  21.4 %
+   Tunis                      28.7 %
+   Denver, 720 m² vitrés      31.8 %
+   Denver, transmission 0,70  30.7 %
+   43 villes
+
+Le livre publie 25,3 % et 22 753 kWh/an. Doubler le vitrage n'ajoute que 6,5 points : l'économie plafonne à ``b``, environ 70 %
+de la zone graduée.
+
+Limites de l'option :
+
+- **Ville absente** : aucune ville de France dans la table. Prenez un climat proche, ou saisissez ``coefficient_a`` et
+  ``coefficient_b`` avec ``ville = "Coefficients saisis"``.
+- **Moyenne annuelle** pour une gradation continue. Ni orientation, ni masques, ni stores.
+- **Éclairage seulement** : la baisse de chaleur des lampes, qui change le chauffage et la climatisation, n'est pas comptée.
+- **Éclairement affiché** : toujours celui des lampes seules, à pleine puissance.
+
 Pièges
 ------
 
@@ -280,12 +357,14 @@ Pièges
   bien moins que sa capacité nominale. Prenez la valeur du fabricant à votre régime.
 - **Température et vieillissement** de la batterie ne sont pas comptés : réduisez
   ``C_bloc_Ah``.
-- **Éclairement moyen seulement.** Ni uniformité, ni éblouissement, ni lumière du jour.
+- **Éclairement moyen seulement.** Ni uniformité, ni éblouissement.
+- **Saisies de lumière du jour sans effet** tant que ``lumiere_du_jour`` vaut ``"Non"`` : ``message`` le signale.
 
 Validation
 ----------
 
-Test ``test/Reference/test_vb110_electrique.py`` de la bibliothèque.
+Tests ``test/Reference/test_vb110_electrique.py`` et ``test_vb164_combustion_et_eclairage.py`` (lumière du jour) de la
+bibliothèque.
 
 .. list-table::
    :header-rows: 1
@@ -327,6 +406,10 @@ Test ``test/Reference/test_vb110_electrique.py`` de la bibliothèque.
      - économie d'éclairage
      - 32 000 kWh/an
      - 32 000 kWh/an
+   * - Krarti 2011, ex. 5.4 p. 121 du PDF
+     - économie par la lumière du jour
+     - 25,28 % ; 22 753 kWh/an
+     - 25,3 % ; 22 753 kWh/an
 
 **Non validé** : jeu de barres et batterie de secours de quelques minutes (aucun exemple
 publié trouvé). Les intensités admissibles viennent d'un article de 1993 qui
@@ -340,6 +423,9 @@ Six nœuds reprennent ces classes, préremplis avec les cas publiés : « Câble
 de tension) », « Section de câble », « Batterie de condensateurs (répartition) »,
 « Batterie stationnaire (dimensionnement) », « Éclairage (installation existante) » et
 « Éclairage (nombre de luminaires) ».
+
+Lumière du jour : scène « Audit - lumiere du jour, moteur et ventilateurs (Krarti, Turner, Rossiter, Thumann) », dans
+**Exemples > 10 - Audit, comptage et tarifs > Suivi et rentabilité**.
 
 Voir aussi
 ----------

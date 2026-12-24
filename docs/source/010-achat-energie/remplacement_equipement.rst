@@ -66,6 +66,50 @@ Sortie réelle :
 
 Sans prix ni investissement, l'économie est calculée et le temps de retour reste vide.
 
+Puissance utile différente après travaux
+----------------------------------------
+
+Un moteur à haut rendement glisse moins : il tourne plus vite, et sa pompe ou son ventilateur demande plus. À l'inverse, un
+variateur ou une roue rognée baisse la puissance à l'arbre. Dans ces cas, saisissez aussi ``useful_power_after``.
+
+Pour un moteur neuf, il faut les deux vitesses en charge. La puissance d'une pompe ou d'un ventilateur suit le cube de la vitesse.
+
+.. code-block:: python
+
+    # Turner (2005), p. 315 : moteur de 100 hp, 1 775 puis 1 790 tr/min, 0,08 $/kWh
+    def moteur(puissance_apres=None):
+        m = Remplacement()
+        m.useful_power, m.hours = 100 * 0.746, 4000
+        m.useful_power_after = puissance_apres
+        m.efficiency_before, m.efficiency_after = 0.917, 0.95
+        m.energy_price, m.currency = 0.08, "$"
+        m.calculate()
+        return m
+
+    print(f"Même puissance : {moteur().annual_gain:.0f} $/an")
+    print(f"Plus rapide    : {moteur(100 * 0.746 * (1790 / 1775) ** 3).annual_gain:.0f} $/an")
+
+    # Rossiter (2015), p. 226 : 1 096 kW, 75 % avec un registre, 30 % en vitesse variable
+    v = Remplacement()
+    v.useful_power, v.useful_power_after, v.hours = 1096 * 0.75, 1096 * 0.30, 8760
+    v.efficiency_before = v.efficiency_after = 1          # puissances électriques
+    v.energy_price = 0.08
+    v.calculate()
+    print(f"Vitesse variable : {v.savings / 8760:.0f} kW, {v.annual_gain:.0f} $/an")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Même puissance : 904 $/an
+   Plus rapide    : 262 $/an
+   Vitesse variable : 493 kW, 345635 $/an
+
+Turner publie 262 $/an. Sans l'option, vous annonceriez 904 $/an : 15 tr/min de plus enlèvent 71 % du gain. Rossiter publie 493 kW et 345 500 $/an.
+
+L'option va avec ``useful_power`` et ``hours``. Elle est refusée avec ``use_before``. Les heures et le taux de charge restent les
+mêmes après travaux. Pour un débit qui varie dans l'année, utilisez :doc:`../012-electrical/debit_variable`.
+
 Paramètres à personnaliser
 --------------------------
 
@@ -79,6 +123,9 @@ Paramètres à personnaliser
    * - ``useful_power``
      - vide
      - Puissance utile en kW : arbre, froid ou chaleur
+   * - ``useful_power_after``
+     - vide
+     - Puissance utile après travaux, en kW ; vide = inchangée
    * - ``hours``
      - vide
      - Heures de marche par an
@@ -87,7 +134,7 @@ Paramètres à personnaliser
      - Taux de charge moyen, de 0 à 1
    * - ``use_before``
      - vide
-     - Consommation annuelle constatée, à la place des trois lignes précédentes
+     - Consommation annuelle constatée, à la place des quatre lignes précédentes
    * - ``efficiency_before``, ``efficiency_after``
      - vide
      - Rendements (0,85) ou COP (3,5) avant et après
@@ -125,44 +172,65 @@ Sortie réelle :
 Limites
 -------
 
-- **Même besoin avant et après.** Si le nouvel équipement change les heures ou la charge, faites deux calculs.
-- **Rendement moyen annuel**, pas le rendement nominal de la plaque.
+- **Mêmes heures et même taux de charge avant et après.** S'ils changent, faites deux calculs. Si seule la puissance utile
+  change, saisissez ``useful_power_after``.
+- **Rendement moyen annuel**, pas le rendement nominal de la plaque. Pour un moteur neuf sans catalogue, partez du minimum
+  IE2 ou IE3 : :doc:`../012-electrical/rendement_moteur_ue`.
 - **Temps de retour simple.** Pour la VAN et le TRI, reprenez le gain dans :doc:`rentabilite_actions`.
 
 Dans PyqtSimulator et sur le site
 ---------------------------------
 
-Nœud « Remplacement d'équipement (économie) ». Les scènes sont dans **Exemples > 10 - Audit, comptage et tarifs > Économies d'énergie**.
-Chacune rejoue des exemples résolus d'un livre d'audit et note l'écart avec la valeur publiée.
+Nœud « Remplacement d'équipement (économie) ». Les scènes sont dans **Exemples > 10 - Audit, comptage et tarifs**,
+en trois sous-menus : « Économies : moteurs, pompes et électricité », « Économies : froid et bâtiment » et
+« Économies : chaleur et vapeur ». Chacune rejoue des exemples résolus d'un livre d'audit et note l'écart avec la valeur publiée.
 
 .. list-table::
    :header-rows: 1
-   :widths: 48 52
+   :widths: 38 24 38
 
    * - Scène
+     - Sous-menu « Économies : … »
      - Cas rejoués
    * - Remplacements à meilleur rendement (Krarti 2011)
+     - moteurs, pompes et électricité
      - moteur, transformateur, chaudière, groupe froid, eau glacée
    * - Électricité, avant et après (Krarti 2011)
+     - moteurs, pompes et électricité
      - condensateurs, éclairage, section de câble
    * - Groupe froid, courroie, moteur et pompe (Desai)
+     - moteurs, pompes et électricité
      - exemples 9.2, 11.3, 11.4 et 12.A.3
    * - Vitesse variable et rognage de roue (Desai)
+     - moteurs, pompes et électricité
      - exemples 9.1, 12.A.1, 12.A.2 et 12.A.4
-   * - Chaudières, rendement et excès d'air (Desai)
-     - exemples 4.1 et 4.3
-   * - Conduites de vapeur et calorifuge (Desai)
-     - exemples 7.2, 7.3, 15.1 et 15.2
-   * - Échangeurs et tour de refroidissement (Desai)
-     - exemples 16.1 à 16.3 et 12.C.1
-   * - Enveloppe, consigne et portes (Doty)
-     - température d'équilibre, consigne, sas, cheminée
-   * - Ventilateurs, froid, eau et air neuf (Doty)
-     - gaine, froid d'une chaleur interne, osmose, hotte
+   * - Transformateurs en parallèle et classe de moteur
+     - moteurs, pompes et électricité
+     - un ou deux transformateurs, moteur de 37 kW remplacé par un IE3 (:doc:`../012-electrical/rendement_moteur_ue`)
    * - Sidérurgie, actions et pont roulant (Dutta)
+     - moteurs, pompes et électricité
      - quatre actions d'aciérie, résistances rotoriques
    * - Four à induction et six actions (Ashok Kumar)
+     - moteurs, pompes et électricité
      - four à induction, temps de retour publiés
+   * - Enveloppe, consigne et portes (Doty)
+     - froid et bâtiment
+     - température d'équilibre, consigne, sas, cheminée
+   * - Ventilateurs, froid, eau et air neuf (Doty)
+     - froid et bâtiment
+     - gaine, froid d'une chaleur interne, osmose, hotte
+   * - Chaudières, rendement et excès d'air (Desai)
+     - chaleur et vapeur
+     - exemples 4.1 et 4.3
+   * - Conduites de vapeur et calorifuge (Desai)
+     - chaleur et vapeur
+     - exemples 7.2, 7.3, 15.1 et 15.2
+   * - Échangeurs et tour de refroidissement (Desai)
+     - chaleur et vapeur
+     - exemples 16.1 à 16.3 et 12.C.1
+
+La scène « Audit - lumiere du jour, moteur et ventilateurs (Krarti, Turner, Rossiter, Thumann) » est dans le sous-menu
+**Suivi et rentabilité** : moteur plus rapide, registre ou vitesse variable, aubages ou variateur, horloge.
 
 .. warning::
 
@@ -174,5 +242,8 @@ Validation
 
 - **M. Krarti**, *Energy Audit of Building Systems*, 2e éd., CRC Press, 2011, exemples 5.2, 5.5, 8.2, 9.2 et 9.3.
 - **S. Desai**, *Handbook of Energy Audit*, McGraw Hill Education (India), 2015, exemples 9.2 et 11.4 : écart de 0,1 % au plus.
-- Tests : ``test/Reference/test_vb164_livres_audit.py``, ``test_vb164_desai_electricite.py``, ``test_vb164_desai_thermique.py``,
+- **W. Turner**, *Energy Management Handbook*, 5e éd., 2005, p. 315 du PDF, puissance utile après travaux : 261,8 $/an pour 262.
+- **A. P. Rossiter et B. P. Jones**, *Energy Management and Efficiency for the Process Industries*, Wiley, 2015, p. 226 du PDF :
+  493,2 kW pour 493, 345 635 $/an pour 345 500. Page 214, vanne ou vitesse : 41,6 kW, comme le livre.
+- Tests : ``test/Reference/test_vb164_combustion_et_eclairage.py``, ``test_vb164_livres_audit.py``, ``test_vb164_desai_electricite.py``, ``test_vb164_desai_thermique.py``,
   ``test_vb164_doty_et_industries.py``.

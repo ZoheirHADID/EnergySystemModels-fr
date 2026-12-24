@@ -4,7 +4,7 @@
   "docs/source/001-heat_transfer/bain_chaud_ouvert.rst": {
    "blocs": 3,
    "empreinte": "c3f21cd883c3f9d1",
-   "mesure": "2026-12-24T05:35",
+   "mesure": "2026-12-24T07:36",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -197,6 +197,19 @@
    "cran_max": 5,
    "recul": null
   },
+  "docs/source/002-thermodynamic_cycles/analyse_fumees.rst": {
+   "blocs": 5,
+   "empreinte": "5946ce45b1fdf5f5",
+   "mesure": "2026-12-24T07:46",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/002-thermodynamic_cycles/ballon_stratifie.rst": {
    "blocs": 3,
    "empreinte": "616cd1b6eaf9f55f",
@@ -255,9 +268,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/chaudiere_biomasse.rst": {
-   "blocs": 3,
-   "empreinte": "7bdeddc72e85a7a1",
-   "mesure": "2026-12-17T08:28",
+   "blocs": 4,
+   "empreinte": "903d9d76c0c5c2b2",
+   "mesure": "2026-12-24T07:47",
    "figures": [
     "../images/002_chaudiere_biomasse_bilan.svg"
    ],
@@ -285,9 +298,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/chaudiere_fioul.rst": {
-   "blocs": 4,
-   "empreinte": "6f277c63d47c00dc",
-   "mesure": "2026-12-17T08:28",
+   "blocs": 5,
+   "empreinte": "77b01fa769d1d5bb",
+   "mesure": "2026-12-24T07:47",
    "figures": [
     "../images/002_chaudiere_fioul_bilan.svg"
    ],
@@ -574,7 +587,7 @@
   "docs/source/002-thermodynamic_cycles/eau_tour_refroidissement.rst": {
    "blocs": 3,
    "empreinte": "df3f26b675bee43e",
-   "mesure": "2026-12-24T06:04",
+   "mesure": "2026-12-24T07:36",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -742,8 +755,8 @@
   },
   "docs/source/002-thermodynamic_cycles/free_cooling_eau.rst": {
    "blocs": 5,
-   "empreinte": "961257cf5fe1f188",
-   "mesure": "2026-12-24T06:05",
+   "empreinte": "ad3ba9b8e98e8c04",
+   "mesure": "2026-12-24T07:36",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -893,9 +906,9 @@
    "recul": null
   },
   "docs/source/002-thermodynamic_cycles/ng_boiler_efficiency.rst": {
-   "blocs": 11,
-   "empreinte": "0c44754a07eb1b13",
-   "mesure": "2026-12-17T08:28",
+   "blocs": 12,
+   "empreinte": "e5861eb509070438",
+   "mesure": "2026-12-24T07:47",
    "figures": [
     "../images/schema_ng_boiler_efficiency.svg"
    ],
@@ -1432,7 +1445,7 @@
   "docs/source/003-batiment/chauffage_degres_jours.rst": {
    "blocs": 4,
    "empreinte": "df73481e96b6c4b8",
-   "mesure": "2026-12-24T05:35",
+   "mesure": "2026-12-24T07:36",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -1473,7 +1486,7 @@
   "docs/source/003-batiment/infiltration_tirage_thermique.rst": {
    "blocs": 3,
    "empreinte": "7372db921a66bad5",
-   "mesure": "2026-12-24T05:35",
+   "mesure": "2026-12-24T07:36",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -2531,7 +2544,7 @@
   "docs/source/010-achat-energie/bilan_cogeneration.rst": {
    "blocs": 4,
    "empreinte": "727ee5f8d4ffb16b",
-   "mesure": "2026-12-24T05:35",
+   "mesure": "2026-12-24T07:36",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -2769,9 +2782,9 @@
    "recul": null
   },
   "docs/source/010-achat-energie/remplacement_equipement.rst": {
-   "blocs": 3,
-   "empreinte": "3a06b2a1b70d05cd",
-   "mesure": "2026-12-24T04:08",
+   "blocs": 4,
+   "empreinte": "cff76f207bb75e5c",
+   "mesure": "2026-12-24T07:44",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -2945,9 +2958,9 @@
    "recul": null
   },
   "docs/source/012-electrical/cables_batterie_eclairage.rst": {
-   "blocs": 5,
-   "empreinte": "e0a35e464bcaee82",
-   "mesure": "2026-12-23T01:34",
+   "blocs": 6,
+   "empreinte": "1597c95b254d64c6",
+   "mesure": "2026-12-24T07:44",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -2960,7 +2973,7 @@
   "docs/source/012-electrical/charge_moteur_mesuree.rst": {
    "blocs": 3,
    "empreinte": "6867fa892a7a4323",
-   "mesure": "2026-12-24T05:35",
+   "mesure": "2026-12-24T07:36",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -2973,7 +2986,7 @@
   "docs/source/012-electrical/debit_variable.rst": {
    "blocs": 5,
    "empreinte": "637e4da328bef152",
-   "mesure": "2026-12-24T06:01",
+   "mesure": "2026-12-24T07:35",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -2984,9 +2997,9 @@
    "recul": null
   },
   "docs/source/012-electrical/index.rst": {
-   "blocs": 7,
-   "empreinte": "d60448e565db8e98",
-   "mesure": "2026-12-23T08:06",
+   "blocs": 9,
+   "empreinte": "d11e4018c036ac3c",
+   "mesure": "2026-12-24T07:35",
    "figures": [
     "/images/schema_electrique_compensation.svg",
     "/images/schema_electrique_transfo.svg"
@@ -3002,7 +3015,20 @@
   "docs/source/012-electrical/moteur_variateur.rst": {
    "blocs": 3,
    "empreinte": "e90aa514836ae028",
-   "mesure": "2026-12-22T23:35",
+   "mesure": "2026-12-24T07:36",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/012-electrical/rendement_moteur_ue.rst": {
+   "blocs": 5,
+   "empreinte": "6cf287e5c3ac3a43",
+   "mesure": "2026-12-24T07:35",
    "figures": [],
    "blocage": null,
    "motif": "",

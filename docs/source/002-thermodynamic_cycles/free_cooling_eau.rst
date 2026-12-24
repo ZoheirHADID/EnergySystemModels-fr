@@ -287,8 +287,8 @@ Dans PyqtSimulator et sur le site
 ---------------------------------
 
 Nœud « Free-cooling à eau » (852). Scène « Audit - free-cooling a eau (Doty 2016) », dans
-**Exemples > 10 - Audit, comptage et tarifs > Économies d'énergie** : six cas de Doty, dont la limite annoncée et la limite
-réellement comptée côte à côte.
+**Exemples > 10 - Audit, comptage et tarifs > Économies : froid et bâtiment** : six cas de Doty, dont la limite annoncée
+et la limite réellement comptée côte à côte.
 
 Validation
 ----------

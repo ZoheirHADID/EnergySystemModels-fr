@@ -11,9 +11,9 @@ champs. Derrière presque chaque nœud se trouve un modèle Python de la
 bibliothèque, celui qu'on appellerait soi-même dans un script. Cette page les
 recense **tous**, famille par famille, dans l'ordre de la palette.
 
-Relevé du 2026-12-24 : **297 nœuds** enregistrés dans
+Relevé du 2026-12-24 : **298 nœuds** enregistrés dans
 ``CALC_NODES``, répartis en **15 familles**.
-285 enveloppent un modèle de la bibliothèque ; 12 sont des
+286 enveloppent un modèle de la bibliothèque ; 12 sont des
 outils propres à l'IHM (sources, sorties, capteurs, signaux, annotations).
 
 Comment lire les tableaux
@@ -73,7 +73,7 @@ Familles de la palette :
    * - Équipements de transfert
      - 15
    * - Utilitaires et outils
-     - 24
+     - 25
    * - Autres modèles
      - 9
 
@@ -1694,10 +1694,10 @@ Libellé de la palette : « Production d'utilite » — 35 nœud(s).
        ``ng_boiler.py``
      - Nœud Chaudière gaz naturel (EN12952/EN12953).
 
-       *Réglages* : T° sortie eau (°C), T° fumées (°C), O2 mesuré sec (%), CO fumées (ppm), Débit GN (Nm3/h, 0=auto), T° ambiante (°C), Humidité relative (%), Pression atm (mbar), … (14 au total)
+       *Réglages* : T° sortie eau (°C), T° fumées (°C), O2 mesuré sec (%), CO fumées (ppm), Débit GN (Nm3/h, 0=auto), T° ambiante (°C), Humidité relative (%), Pression atm (mbar), … (22 au total)
      - 1 entrée(s) / 2 sortie(s), fluide ; prise de signal
-     - ``ThermodynamicCycles.Combustion.NG_Boiler_Efficiency_EN1295X``
-     - :doc:`../002-thermodynamic_cycles/ng_boiler_efficiency`, :doc:`../002-thermodynamic_cycles/pertes_cycle`
+     - ``ThermodynamicCycles.Combustion.FlueGasAnalysis``, ``ThermodynamicCycles.Combustion.NG_Boiler_Efficiency_EN1295X``
+     - :doc:`../002-thermodynamic_cycles/analyse_fumees`, :doc:`../002-thermodynamic_cycles/ng_boiler_efficiency`
    * - |ic_511| **Chaudière électrique**
 
        ``electric_boiler.py``
@@ -1721,7 +1721,7 @@ Libellé de la palette : « Production d'utilite » — 35 nœud(s).
        ``transformer_balance.py``
      - Nœud « Pertes de transformateur » (op 702, autonome, sans port).
 
-       *Réglages* : Puissance nominale S_n (kVA), Pertes à vide P0 (kW), Pertes en charge Pcc (kW), Tension de court-circuit Ucc (%), Courant à vide I0 (%), Charge totale S_ch (kVA), Transformateurs en parallèle (-), Heures en charge par an (h), … (12 au total)
+       *Réglages* : Puissance nominale S_n (kVA), Pertes à vide P0 (kW), Pertes en charge Pcc (kW), Tension de court-circuit Ucc (%), Courant à vide I0 (%), Charge totale S_ch (kVA), Transformateurs en parallèle (-), Heures en charge par an (h), … (13 au total)
      - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
      - ``Electrical.TransformerEnergyBalance``
      - :doc:`../012-electrical/index`
@@ -1865,7 +1865,7 @@ Libellé de la palette : « Production d'utilite » — 35 nœud(s).
        ``electrical_design.py``
      - Éclairage intérieur d'un local rectangulaire (COMPORTEMENT, méthode du flux).
 
-       *Réglages* : Longueur du local (m), Largeur du local (m), Hauteur du luminaire au-dessus du plan utile (m), Nombre de luminaires, Flux des lampes d'un luminaire (lm), Facteur d'utilisation (vide si table), Table du fabricant {K: UF}, Facteur de maintenance, … (10 au total)
+       *Réglages* : Longueur du local (m), Largeur du local (m), Hauteur du luminaire au-dessus du plan utile (m), Nombre de luminaires, Flux des lampes d'un luminaire (lm), Facteur d'utilisation (vide si table), Table du fabricant {K: UF}, Facteur de maintenance, … (17 au total)
      - aucun port matière ; prise de signal
      - ``Electrical.Lighting``
      - :doc:`../012-electrical/cables_batterie_eclairage`
@@ -2629,7 +2629,7 @@ Libellé de la palette : « Equipements de transfert » — 15 nœud(s).
 Utilitaires et outils
 ---------------------
 
-Libellé de la palette : « Utilitaires et outils » — 24 nœud(s).
+Libellé de la palette : « Utilitaires et outils » — 25 nœud(s).
 
 .. list-table::
    :header-rows: 1
@@ -2726,10 +2726,10 @@ Libellé de la palette : « Utilitaires et outils » — 24 nœud(s).
        ``energy_audit.py``
      - Remplacement ou réglage d'un équipement : économie due au meilleur rendement, gain et temps de retour.
 
-       *Réglages* : Puissance utile (arbre, froid, chaleur) (kW), Heures de marche par an (h), Taux de charge moyen (0 à 1), Ou consommation annuelle constatée (unité/an), Rendement ou COP avant, Rendement ou COP après, Prix de l'énergie (vide = non chiffré) (monnaie/unité), Surcoût ou investissement (vide = non chiffré) (monnaie), … (10 au total)
+       *Réglages* : Puissance utile (arbre, froid, chaleur) (kW), Puissance utile après travaux (vide = inchangée) (kW), Heures de marche par an (h), Taux de charge moyen (0 à 1), Ou consommation annuelle constatée (unité/an), Rendement ou COP avant, Rendement ou COP après, Prix de l'énergie (vide = non chiffré) (monnaie/unité), … (11 au total)
      - aucun port matière ; prise de signal
      - ``Facture.EquipmentReplacement``
-     - :doc:`../010-achat-energie/remplacement_equipement`, :doc:`../010-achat-energie/index`
+     - :doc:`../010-achat-energie/remplacement_equipement`, :doc:`../012-electrical/rendement_moteur_ue`
    * - |ic_841| **Charge d'un moteur (audit)**
 
        ``audit_measurements.py``
@@ -2820,6 +2820,15 @@ Libellé de la palette : « Utilitaires et outils » — 24 nœud(s).
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.CoolingTower.WatersideEconomizer``
      - :doc:`../002-thermodynamic_cycles/free_cooling_eau`
+   * - |ic_853| **Rendement minimal d'un moteur (UE)**
+
+       ``audit_electricity.py``
+     - UNION EUROPÉENNE : rendement minimal des moteurs IE2 et IE3 exigé par le règlement (CE) n° 640/2009, à 50 Hz.
+
+       *Réglages* : Puissance nominale à l'arbre (kW), Nombre de pôles, Classe de rendement
+     - aucun port matière ; prise de signal
+     - ``Electrical.MotorEfficiencyRequirementEU``
+     - :doc:`../012-electrical/rendement_moteur_ue`
    * - |ic_960| **Étude de pincement**
 
        ``pinch_study.py``
@@ -3528,6 +3537,8 @@ Voir aussi
 .. |ic_851| image:: ../images/icones_ihm/debit_variable.svg
    :width: 28px
 .. |ic_852| image:: ../images/icones_ihm/free_cooling_eau.svg
+   :width: 28px
+.. |ic_853| image:: ../images/icones_ihm/rendement_moteur_ue.svg
    :width: 28px
 .. |ic_960| image:: ../images/icones_ihm/pinch_study.svg
    :width: 28px

@@ -250,6 +250,28 @@ Paramètres à personnaliser
    * - ``design_useful_heat_kW``
      - puissance utile nominale de la chaudière
      - Sert à la perte par rayonnement.
+   * - ``CO_ppm``
+     - CO de l'analyseur, en ppm sur fumées sèches ; 0 par défaut
+     - Perte par imbrûlés.
+   * - ``air_temperature_C``
+     - air comburant préchauffé ; vide = air ambiant
+     - Lire ``efficiency_fuel_LHV`` : ``efficiency_LHV`` compte la chaleur de
+       l'air au dénominateur et ne bouge presque pas.
+   * - ``CO2_measured``
+     - CO₂ sur fumées sèches, en fraction (0,098 = 9,8 %) ; vide par défaut
+     - Contrôle l'O₂. Avec ``O2_measured=None``, fixe l'excès d'air.
+   * - ``CO2_tolerance``
+     - 0,005 par défaut, soit 0,5 point de CO₂
+     - Écart à partir duquel ``message`` signale une contradiction.
+   * - ``excess_air_entered_pct``
+     - excès d'air relevé par ailleurs, en % ; vide par défaut
+     - Contrôle seulement : ne change pas le bilan.
+   * - ``siegert_fuel``, ``siegert_coefficient``
+     - ``Aucun`` par défaut ; gaz du BREF, ou ``Coefficient saisi`` et sa valeur
+     - Ajoute les pertes et le rendement de Siegert, à côté du bilan.
+   * - ``CO_in_excess_air``
+     - ``True`` si le CO est élevé ; ``False`` par défaut
+     - Corrige l'excès d'air du CO mesuré.
 
 Variante exécutée : économiseur ou condenseur sur les fumées
 ------------------------------------------------------------
@@ -331,8 +353,42 @@ Sortie réelle :
 
 Lecture : à 180 °C de fumées, ramener l'O₂ de 7 à 3,5 % gagne 1,5 point de
 rendement (300 kW sur cette chaudière) ; descendre sous 2 % suppose une
-régulation O₂ et une surveillance du CO, que ce calcul ne modélise pas (la
-perte par CO reste nulle).
+régulation O₂ et une surveillance du CO. Le calcul ne prévoit pas le CO : la
+perte reste nulle tant que vous ne saisissez pas ``CO_ppm``.
+
+Option : exploiter un relevé d'analyseur
+----------------------------------------
+
+Pour comparer au rendement affiché par l'analyseur, partir du CO₂ au lieu de l'O₂, ou contrôler un relevé douteux : ajoutez
+les options d'analyse des fumées. Il faut la température des fumées, et l'O₂ ou le CO₂ des fumées **sèches**.
+
+.. code-block:: python
+
+    # à la suite : le relevé donne 180 °C, CO2 10 %, et un excès d'air de 38 % calculé sur les débits
+    from ThermodynamicCycles.Combustion import FlueGasAnalysis as F
+
+    r = NG_Boiler_Efficiency(gas_composition=gas, ng_flow_Nm3h=2000, design_useful_heat_kW=22000,
+                             flue_gas_temperature_C=180, O2_measured=None, CO2_measured=0.10,
+                             excess_air_entered_pct=38, siegert_fuel=F.GAZ_HAUT)
+    r.calculate()
+    print(f"excès d'air d'après le CO2 : {r.excess_air_pct:.1f} %")
+    print(f"pertes de Siegert {r.siegert_loss_pct:.2f} %, rendement de Siegert {r.siegert_efficiency_pct:.1f} %")
+    print(f"bilan complet : {r.efficiency_fuel_LHV:.1%} du PCI du gaz")
+    print(r.message)
+
+Sortie réelle :
+
+.. code-block:: text
+
+   excès d'air d'après le CO2 : 18.0 %
+   pertes de Siegert 7.38 %, rendement de Siegert 92.6 %
+   bilan complet : 92.1% du PCI du gaz
+   Excès d'air relevé et le CO2 mesuré se contredisent : avec 38 % d'excès d'air, le CO2 devrait être 8,44 % et non 10 % (18 % d'excès d'air).
+
+Le message dit qu'une des deux saisies est fausse. Le calcul garde le CO₂, qui fixe ici l'excès d'air. Siegert ne compte pas
+les pertes par les parois : son rendement dépasse celui du bilan complet.
+
+Choix du coefficient, correction du CO, air préchauffé, limites et validation : :doc:`analyse_fumees`.
 
 Variante exécutée : récupération sur les fumées d'un four de 500 kW
 -------------------------------------------------------------------
@@ -449,31 +505,37 @@ Pièges
 
 .. code-block:: python
 
-    # des saisies hors domaine qui passent sans message
+    # des saisies hors domaine : avertissement, refus, ou rien
+    import warnings
     for nom, reglage in [("fumées à 10 °C", dict(flue_gas_temperature_C=10)),
                          ("O2 négatif", dict(O2_measured=-0.01)),
                          ("composition à 50 %", dict(gas_composition={'CH4': 0.5}))]:
         d = dict(gas_composition=gas, ng_flow_Nm3h=2000, flue_gas_temperature_C=180,
                  O2_measured=0.035, boiler_type='water_tube', design_useful_heat_kW=22000)
         d.update(reglage)
-        b = NG_Boiler_Efficiency(**d)
-        b.calculate()
-        print(f"{nom:20s}: rendement PCI {b.efficiency_LHV:6.2%}")
+        with warnings.catch_warnings(record=True) as avis:
+            warnings.simplefilter("always")
+            try:
+                b = NG_Boiler_Efficiency(**d)
+                b.calculate()
+                print(f"{nom:20s}: rendement PCI {b.efficiency_LHV:6.2%}, {len(avis)} avertissement")
+            except ValueError as e:
+                print(f"{nom:20s}: refusé, {e}")
 
 Sortie réelle :
 
 .. code-block:: text
 
-   fumées à 10 °C      : rendement PCI 111.98%
-   O2 négatif          : rendement PCI 93.31%
-   composition à 50 %  : rendement PCI 91.58%
+   fumées à 10 °C      : rendement PCI 111.98%, 1 avertissement
+   O2 négatif          : refusé, NG_Boiler_Efficiency : O2_measured = -0.01, fraction entre 0 et 0.2095 (teneur de l'air) attendue ; 0.035 pour 3,5 %
+   composition à 50 %  : rendement PCI 91.58%, 1 avertissement
 
 * **Des fumées plus froides que l'ambiance** donnent un rendement PCI de 112 %
-  sans message : vérifiez que ``flue_gas_temperature_C`` est bien la
-  température au carneau.
-* **Un O₂ négatif et une composition qui ne somme pas à 1** passent : relisez
-  la saisie, le modèle ne la contrôle pas. Un O₂ absurde (25 %) finit, lui, en
-  ``ValueError: Pressure out of range`` venue de CoolProp.
+  avec un simple avertissement : vérifiez que ``flue_gas_temperature_C`` est
+  bien la température au carneau.
+* **Une composition qui ne somme pas à 1** donne un avertissement, au-delà
+  de 1 % d'écart : le résultat est faux, corrigez la somme.
+* **Un O₂ négatif, ou au-dessus de celui de l'air**, est refusé.
 * **O2_measured est une fraction**, pas un pourcentage : 3,5 % s'écrit
   ``0.035``.
 * **Le point de rosée et le condensat** reposent sur une formule de pression

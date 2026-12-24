@@ -14,11 +14,10 @@ autres schémas du guide (``generate_param_diagrams``) :
   barres, ``n`` transformateurs identiques en parallèle, leurs pertes fer
   (permanentes, dès la mise sous tension) et cuivre (en ``S²``), et la charge
   de bascule entre ``n`` et ``n+1`` appareils, ``S* = S_n·√(n(n+1)·P0/Pcc)``,
-  que la bibliothèque ne calcule pas (elle compare des cas donnés).
+  que la bibliothèque calcule avec l'option ``n_installed``.
 
-Les noms portés sont ceux du code, relevés dans ``src/Electrical``. Aucun de
-ces deux modèles n'a de nœud ``PyqtSimulator`` : la figure n'emploie donc pas
-d'icône de la palette et le dit dans sa légende.
+Les noms portés sont ceux du code, relevés dans ``src/Electrical``. Les figures
+montrent le calcul, pas l'interface : elles n'emploient pas d'icône de la palette.
 
     py -3.12 docs/schemas_electrical.py
 
@@ -48,7 +47,12 @@ REACTIF = "#8e44ad"        # puissance réactive
 ACTIF = "#c0392b"          # puissance active
 
 L, H = 1200.0, 760.0
-BUS = 210.0                # axe du jeu de barres
+
+
+def _fleche_bas(x, y1, y2, couleur, epaisseur):
+    """Flèche verticale vers le bas : la pointe est dessinée, le marqueur commun ne s'oriente pas."""
+    return [_ligne(x, y1, x, y2 - 9, couleur, epaisseur),
+            f'<polygon points="{x - 5:.1f},{y2 - 10:.1f} {x + 5:.1f},{y2 - 10:.1f} {x:.1f},{y2:.1f}" fill="{couleur}"/>']
 
 
 def _pastille(x, y, n, couleur):
@@ -75,65 +79,50 @@ def _moteur(cx, cy, r=34.0):
             _texte(cx, cy + 8, "M", 22, TRAIT, "middle", gras=True)]
 
 
-def _centrer(morceaux, x):
-    """Recentre sur ``x`` les libellés d'une boîte dessinée à ``x - w/2``."""
-    return morceaux
-
-
-def _condensateur(x, y):
-    """Symbole de condensateur (deux traits parallèles) sur une dérivation."""
-    return [_ligne(x, y - 16, x, y - 4, REACTIF, 2.4),
-            _ligne(x, y + 4, x, y + 16, REACTIF, 2.4),
-            _texte(x + 10, y + 4, "C", 12, REACTIF, "start", MONO, gras=True)]
-
-
-
 def compensation(nom="schema_electrique_compensation.svg") -> Path:
     """Compensation du facteur de puissance d'un moteur : triangle P-Q-S."""
-    s = _entete(L, 700.0, "Compensation d'un moteur : ce que calcule "
+    s = _entete(L, 600.0, "Compensation d'un moteur : ce que calcule "
                           "Electrical.MotorPFCompensation")
     s.append(_texte(24, 32, "Compensation du facteur de puissance d'un moteur — "
                             "plaque, limite, batterie retenue",
                     16, TRAIT, gras=True))
 
     # --- la ligne d'alimentation et le moteur -------------------------------
-    s += [_polyligne([(20, BUS), (150, BUS)], ACTIF, 3.2)]
-    s += _pastille(36, BUS - 24, 1, ENTREE)
-    s.append(_texte(96, BUS - 12, "ligne 400 V", 11, AXE, "middle"))
-    s += _moteur(190, BUS)
-    s.append(_texte(190, BUS + 62, "Moteur", 13, TRAIT, "middle", gras=True))
-    s.append(_texte(190, BUS + 78, "I, cos φ (plaque)", 11, AXE, "middle"))
-    s += _pastille(224, BUS - 34, 2, ENTREE)
+    bus = 150
+    s.append(_ligne(40, bus, 336, bus, ACTIF, 3.2))
+    s += _pastille(38, bus - 26, 1, ENTREE)
+    s.append(_texte(58, bus - 22, "ligne 400 V", 12, TRAIT))
+    s += _moteur(370, bus)
+    s += _pastille(404, bus - 34, 2, ENTREE)
+    s.append(_texte(370, bus + 56, "Moteur", 13, TRAIT, "middle", gras=True))
+    s.append(_texte(370, bus + 72, "I, cos φ (plaque)", 11, AXE, "middle"))
 
     # --- la batterie, en dérivation sous la ligne ---------------------------
-    s += [_polyligne([(150, BUS), (150, BUS + 120), (250, BUS + 120)], REACTIF, 2.6,
-                     pointille="6 4")]
-    s += _condensateur(196, BUS + 120)
-    s += _boite(268, BUS + 82, 250, 76, "absent", "Batterie de condensateurs",
-                "gamme normalisée : 5, 10, 15, 20, 25… kVAr")
-    s += _pastille(268, BUS + 82, 3, ABSENT)
-    s.append(_texte(393, BUS + 196, "Qc_normalise_kVAr", 11, ABSENT, "middle", MONO))
+    x = 160
+    s += [_ligne(x, bus, x, bus + 60, REACTIF, 2.6), _ligne(x, bus + 72, x, bus + 130, REACTIF, 2.6),
+          _ligne(x - 18, bus + 60, x + 18, bus + 60, REACTIF, 2.8),
+          _ligne(x - 18, bus + 72, x + 18, bus + 72, REACTIF, 2.8),
+          _texte(x + 26, bus + 71, "Qc", 12, REACTIF, "start", MONO, gras=True)]
+    s += _cadre(40, bus + 130, 300, 84, "absent", "Batterie de condensateurs",
+                "gamme normalisée : 5, 10, 15, 20, 25… kVAr", "Qc_normalise_kVAr")
+    s += _pastille(40, bus + 130, 3, ABSENT)
 
-    # --- le triangle des puissances, à droite ------------------------------
-    x0, y0 = 700, BUS + 150           # sommet bas-gauche
-    dx, dy = 230.0, 110.0             # P horizontal, Q vertical
-    s += [_polyligne([(x0, y0), (x0 + dx, y0), (x0 + dx, y0 - dy), (x0, y0)],
-                     TRAIT, 2)]
-    s.append(_texte(x0 + dx / 2, y0 + 20, "P (kW)", 12, ACTIF, "middle", MONO, gras=True))
-    s.append(_texte(x0 + dx + 8, y0 - dy / 2, "Q (kVAr)", 12, REACTIF, "start", MONO,
-                    gras=True))
-    s.append(_texte(x0 + dx / 2 + 30, y0 - dy / 2 - 8, "S", 12, TRAIT, "middle", MONO))
-    # limite de facturation : tan φ = 0,5 -> Q_limite = 0,5 P
-    y_lim = y0 - dy * 0.5
-    s += [_ligne(x0, y_lim, x0 + dx, y_lim, CALCUL, 1.6, pointille="5 4")]
-    s.append(_texte(x0 + dx + 8, y_lim + 4, "Q_limite = 0,5 P", 11, CALCUL, "start",
-                    MONO))
-    # réactif retiré par la batterie : flèche verticale vers le bas
-    s += [_ligne(x0 + dx - 26, y0 - dy, x0 + dx - 26, y0 - dy * 0.32, ABSENT, 2.4,
-                 marqueurs=' marker-end="url(#fleche)"')]
-    s.append(_texte(x0 + dx - 20, y0 - dy * 0.7, "Qc", 12, ABSENT, "start", MONO,
-                    gras=True))
-    s += _pastille(x0 - 16, y0 - 16, 4, CALCUL)
+    # --- le triangle des puissances, même échelle pour P et Q ---
+    x0, y0, dx, dy = 600.0, 350.0, 250.0, 215.0      # tan φ = 0,86, soit cos φ = 0,76
+    y_lim = y0 - 0.5 * dx                             # limite de facturation : tan φ = 0,5
+    x1 = x0 + dx
+    s += [_polyligne([(x0, y0), (x1, y0), (x1, y0 - dy), (x0, y0)], TRAIT, 2),
+          _ligne(x0, y0, x1, y_lim, CALCUL, 2),
+          _ligne(x0, y_lim, x1 + 14, y_lim, CALCUL, 1.4, pointille="5 4"),
+          *_fleche_bas(x1 + 14, y0 - dy, y_lim, REACTIF, 2.4),
+          _texte(x0 + dx / 2, y0 + 20, "P (kW)", 12, ACTIF, "middle", MONO, gras=True),
+          _texte(x1 + 10, y0 - 40, "Q_new (kVAr)", 12, CALCUL, "start", MONO, gras=True),
+          _texte(x1 + 24, (y0 - dy + y_lim) / 2 + 4, "Qc", 12, REACTIF, "start", MONO, gras=True),
+          _texte(x1 + 20, y_lim + 4, "Q_limite = 0,5 P", 11, CALCUL, "start", MONO),
+          _texte(x1 + 20, y0 - dy + 4, "Q avant (kVAr)", 12, TRAIT, "start", MONO, gras=True),
+          _texte(x0 + 0.55 * dx, y0 - 0.55 * dy - 12, "S avant", 12, TRAIT, "end", MONO),
+          _texte(x0 + 0.62 * dx, y0 - 0.31 * dx + 22, "S après", 12, CALCUL, "start", MONO)]
+    s += _pastille(x0 - 18, y0 - 4, 4, CALCUL)
 
     # --- ce que la bibliothèque calcule ------------------------------------
     lignes = (
@@ -144,13 +133,13 @@ def compensation(nom="schema_electrique_compensation.svg") -> Path:
         (4, CALCUL, "Nouvel état", "Q_new = Q − Qc ; cos φ_new ; I_new ; "
                                    "gain_I ; gain_pertes = 1 − (I_new/I)²"),
     )
-    y = 560
+    y = 470
     for n, couleur, nom_c, texte in lignes:
         s += _pastille(38, y, n, couleur)
         s.append(_texte(58, y + 4.5, nom_c, 12, TRAIT, gras=True))
         s.append(_texte(200, y + 4.5, texte, 11.5,
                         couleur if couleur != ABSENT else TRAIT, "start", MONO))
-        y += 27
+        y += 30
 
     fautes = _verifier_debordements(nom, s, L)
     if fautes:
@@ -158,47 +147,44 @@ def compensation(nom="schema_electrique_compensation.svg") -> Path:
     return _ecrire(nom, s)
 
 
+def _cadre(x, y, w, h, statut, *lignes):
+    """Cadre avec ses lignes de texte à l'intérieur, centrées ; la première en gras."""
+    m = [_boite(x, y, w, h, statut, "")[0]]
+    haut = y + h / 2 - 8 * (len(lignes) - 1) + 4
+    for k, ligne in enumerate(lignes):
+        m.append(_texte(x + w / 2, haut + 16 * k, ligne, 11 if k else 13, AXE if k else TRAIT, "middle", gras=not k))
+    return m
+
+
 def transfo(nom="schema_electrique_transfo.svg") -> Path:
     """Pertes d'un jeu de ``n`` transformateurs : fer, cuivre, charge de bascule."""
-    s = _entete(L, 700.0, "Pertes d'un transformateur : ce que calcule "
+    s = _entete(L, 640.0, "Pertes d'un transformateur : ce que calcule "
                           "Electrical.TransformerEnergyBalance")
     s.append(_texte(24, 32, "Pertes d'un jeu de transformateurs — plaque, pertes fer "
                             "et cuivre, nombre en service", 16, TRAIT, gras=True))
 
     # --- jeu de barres et appareils en parallèle --------------------------
-    s += [_polyligne([(40, BUS), (40, BUS + 130)], ACTIF, 3.2)]
-    s += _pastille(24, BUS - 20, 1, ENTREE)
-    s.append(_texte(56, BUS - 8, "S_ch (kVA) : charge totale du jeu de barres", 11,
-                    AXE, "start"))
-    s += [_ligne(40, BUS, 470, BUS, ACTIF, 3.2)]
-    for k, x in enumerate((150, 300, 450)):
-        s += [_ligne(x, BUS, x, BUS + 40, ACTIF, 2.6)]
-        s += _centrer(_boite(x - 52, BUS + 40, 104, 54,
-                             "entree" if k == 0 else "calcul",
-                             "Transformateur", "n = %d" % (k + 1)), x)
-        s += _pastille(x - 52, BUS + 40, 2, ENTREE if k == 0 else CALCUL)
-    s.append(_texte(300, BUS + 124, "① plaque : S_n, P0, Pcc, Ucc, I0",
-                    11, ENTREE, "middle", MONO))
-    s.append(_texte(300, BUS + 142, "② n appareils identiques en parallèle",
-                    11, CALCUL, "middle", MONO))
+    bus = 150
+    s += _pastille(38, bus - 26, 2, CALCUL)
+    s.append(_texte(58, bus - 22, "S_ch (kVA) : charge totale du jeu de barres", 12, TRAIT))
+    s.append(_ligne(40, bus, 470, bus, ACTIF, 3.2))
+    for k, x in enumerate((105, 255, 405)):
+        s.append(_ligne(x, bus, x, bus + 40, ACTIF, 2.6))
+        s += _cadre(x - 62, bus + 40, 124, 58, "entree", "Transformateur", "n = %d" % (k + 1))
+    s += _pastille(38, bus + 130, 1, ENTREE)
+    s.append(_texte(58, bus + 134, "n appareils identiques en parallèle", 12, TRAIT))
+    s += _cadre(60, bus + 170, 390, 84, "calcul", "Charge de bascule n → n+1",
+                "S* = S_n · √(n(n+1)·P0/Pcc)", "option n_installed ; formule à durées égales")
 
     # --- décomposition des pertes ------------------------------------------
-    x, y, w, h = 560, 120, 300, 66
-    s += _boite(x, y, w, h, "entree", "Pertes fer", "P0 à U nominal — dès la mise "
-                                                    "sous tension")
-    s += _boite(x, y + 120, w, h, "calcul", "Pertes cuivre", "Pcc · (S_ch / (n·S_n))²")
-    s += _boite(x, y + 240, w, h, "calcul", "Énergie et coût",
-                "P0 · hours_noload + cuivre · hours_load, × prix du kWh")
-    s += [_ligne(x + w / 2, y + h, x + w / 2, y + 120, TRAIT, 1.6,
-                 marqueurs=' marker-end="url(#fleche)"'),
-          _ligne(x + w / 2, y + 120 + h, x + w / 2, y + 240, TRAIT, 1.6,
-                 marqueurs=' marker-end="url(#fleche)"')]
-
-    # --- charge de bascule (calcul du guide, pas de la bibliothèque) -------
-    s += _boite(x + 40, y + 380, 220, 58, "absent", "Charge de bascule n → n+1",
-                "S* = S_n · √(n(n+1)·P0/Pcc)")
-    s.append(_texte(x + 150, y + 486, "calcul du guide (non fourni)", 11, ABSENT,
-                    "middle"))
+    x, y, w, h = 540, 96, 330, 66
+    for k, (statut, titre, detail) in enumerate((
+            ("entree", "Pertes fer", "P0 à U nominal, dès la mise sous tension"),
+            ("calcul", "Pertes cuivre", "Pcc · (S_ch / (n·S_n))²"),
+            ("calcul", "Énergie et coût", "P0·hours_noload + cuivre·hours_load, × prix"))):
+        s += _cadre(x, y + 121 * k, w, h, statut, titre, detail)
+        if k:
+            s += _fleche_bas(x + w / 2, y + 121 * k - 55, y + 121 * k, TRAIT, 1.6)
 
     # --- ce que la bibliothèque calcule ------------------------------------
     lignes = (
@@ -211,13 +197,13 @@ def transfo(nom="schema_electrique_transfo.svg") -> Path:
         (4, CALCUL, "Coût", "energie_*_perdue_kWh × prix ; balance_transformers "
                             "compare plusieurs (n, S_ch)"),
     )
-    y2 = 560
+    y2 = 500
     for n, couleur, nom_c, texte in lignes:
         s += _pastille(38, y2, n, couleur)
         s.append(_texte(58, y2 + 4.5, nom_c, 12, TRAIT, gras=True))
         s.append(_texte(200, y2 + 4.5, texte, 11.5,
                         couleur if couleur != ABSENT else TRAIT, "start", MONO))
-        y2 += 27
+        y2 += 30
 
     fautes = _verifier_debordements(nom, s, L)
     if fautes:

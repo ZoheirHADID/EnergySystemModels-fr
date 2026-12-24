@@ -5,13 +5,13 @@ Scènes d'exemple
 
 .. Page GÉNÉRÉE par tools/scenes_exemple.py — ne pas éditer à la main.
 
-La bibliothèque livre **242 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
+La bibliothèque livre **245 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
 des cycles, des machines frigorifiques, des réseaux hydrauliques et des chaînes
 de composants. Elles sont installées avec ``pip install energysystemmodels`` et
 se trouvent dans le menu **File > Exemples**, rangées en quatre dossiers. Chaque
 scène a **sa page** ci-dessous.
 
-**155 scènes sur 242 rejouent un exemple publié** (article, ouvrage ou norme) : leur
+**155 scènes sur 245 rejouent un exemple publié** (article, ouvrage ou norme) : leur
 page compare les valeurs publiées à celles que la scène affiche, avec l'écart.
 Les autres sont des scènes de démonstration, **sans validation par un cas
 publié** ; leur page le dit.
@@ -390,7 +390,7 @@ Hydraulique
 Composants et utilités
 ----------------------
 
-149 scènes, dont **105** validées par un exemple publié.
+152 scènes, dont **105** validées par un exemple publié.
 
 .. list-table::
    :header-rows: 1
@@ -424,6 +424,8 @@ Composants et utilités
      - aucune (scène de démonstration)
    * - :doc:`scenes/audit_chaudieres_rendement_et_exces_d_air_desai`
      - aucune (scène de démonstration)
+   * - :doc:`scenes/audit_combustion_siegert_et_exces_d_air_bref_2009`
+     - aucune (scène de démonstration)
    * - :doc:`scenes/audit_conduites_de_vapeur_et_calorifuge_desai`
      - aucune (scène de démonstration)
    * - :doc:`scenes/audit_debit_variable_ventilateur_et_pompe_krarti_et_beggs`
@@ -446,6 +448,8 @@ Composants et utilités
      - aucune (scène de démonstration)
    * - :doc:`scenes/audit_groupe_froid_courroie_moteur_et_pompe_desai`
      - aucune (scène de démonstration)
+   * - :doc:`scenes/audit_lumiere_du_jour_moteur_et_ventilateurs_krarti_turner_rossiter_thumann`
+     - aucune (scène de démonstration)
    * - :doc:`scenes/audit_parois_toiture_et_vitrage_beggs_et_krarti`
      - aucune (scène de démonstration)
    * - :doc:`scenes/audit_recuperation_de_chaleur_beggs`
@@ -467,6 +471,8 @@ Composants et utilités
    * - :doc:`scenes/audit_tarif_electrique_et_stockage_de_glace`
      - aucune (scène de démonstration)
    * - :doc:`scenes/audit_tirage_thermique_et_bain_ouvert`
+     - aucune (scène de démonstration)
+   * - :doc:`scenes/audit_transformateurs_en_parallele_et_classe_de_moteur`
      - aucune (scène de démonstration)
    * - :doc:`scenes/audit_ventilateur_moteur_eclairage_et_condensats_beggs_et_capehart`
      - aucune (scène de démonstration)
@@ -713,6 +719,7 @@ Composants et utilités
    scenes/audit_calorifuge_tube_conduite_et_cuve_beggs_et_capehart
    scenes/audit_charge_d_un_moteur_et_eau_de_tour
    scenes/audit_chaudieres_rendement_et_exces_d_air_desai
+   scenes/audit_combustion_siegert_et_exces_d_air_bref_2009
    scenes/audit_conduites_de_vapeur_et_calorifuge_desai
    scenes/audit_debit_variable_ventilateur_et_pompe_krarti_et_beggs
    scenes/audit_degres_jours_et_cogeneration_beggs_et_krarti
@@ -724,6 +731,7 @@ Composants et utilités
    scenes/audit_four_a_induction_et_six_actions_ashok_kumar
    scenes/audit_free_cooling_a_eau_doty_2016
    scenes/audit_groupe_froid_courroie_moteur_et_pompe_desai
+   scenes/audit_lumiere_du_jour_moteur_et_ventilateurs_krarti_turner_rossiter_thumann
    scenes/audit_parois_toiture_et_vitrage_beggs_et_krarti
    scenes/audit_recuperation_de_chaleur_beggs
    scenes/audit_remplacements_a_meilleur_rendement_krarti_2011
@@ -735,6 +743,7 @@ Composants et utilités
    scenes/audit_synthese_de_huit_actions_donnees_algerie_da
    scenes/audit_tarif_electrique_et_stockage_de_glace
    scenes/audit_tirage_thermique_et_bain_ouvert
+   scenes/audit_transformateurs_en_parallele_et_classe_de_moteur
    scenes/audit_ventilateur_moteur_eclairage_et_condensats_beggs_et_capehart
    scenes/audit_ventilateurs_froid_eau_et_air_neuf_doty
    scenes/audit_vitesse_variable_et_rognage_de_roue_desai

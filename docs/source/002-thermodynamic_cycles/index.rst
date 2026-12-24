@@ -68,6 +68,7 @@ Cycles thermodynamiques
    ng_boiler_efficiency
    chaudiere_fioul
    chaudiere_biomasse
+   analyse_fumees
    pertes_cycle
    reducteur_paliers
    chaudiere_electrique

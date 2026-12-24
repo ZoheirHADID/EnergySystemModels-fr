@@ -188,6 +188,23 @@ Paramètres à personnaliser
    * - ``CO_ppm``
      - 0
      - CO des fumées en ppm sur sec ; la perte reste faible sous 100 ppm.
+   * - ``CO2_measured``
+     - ``None``
+     - CO₂ sur fumées sèches, en **fraction** (0,12 = 12 %). Contrôle l'O₂ ; avec
+       ``O2_measured=None``, fixe l'excès d'air.
+   * - ``CO2_tolerance``
+     - 0,005
+     - Écart de CO₂ signalé par ``message`` (0,005 = 0,5 point).
+   * - ``excess_air_entered_pct``
+     - ``None``
+     - Excès d'air relevé par ailleurs, en % : contrôle seulement.
+   * - ``siegert_fuel``, ``siegert_coefficient``
+     - ``'Aucun'``, ``None``
+     - Pertes de Siegert à côté du bilan : ``'Fioul lourd'``, ``'Petrol (BREF)'``
+       ou ``'Coefficient saisi'`` et sa valeur.
+   * - ``CO_in_excess_air``
+     - ``False``
+     - Corrige l'excès d'air du CO mesuré. Utile quand le CO est élevé.
    * - ``ambient_temperature_C``, ``ambient_RH``, ``ambient_pressure_mbar``
      - 25, 0,5, 1013,25
      - Air de chaufferie (référence des pertes, humidité de l'air comburant).
@@ -259,6 +276,48 @@ Lecture :
   Raisonnez alors sur PCS (94,7 %) ;
 * le rayonnement (10,9 kW) ne bouge pas : il ne dépend que de la puissance
   nominale et du type de chaudière.
+
+Option : exploiter un relevé d'analyseur
+----------------------------------------
+
+Pour obtenir les pertes de Siegert, partir du CO₂ au lieu de l'O₂, ou contrôler un relevé qui donne les deux : saisissez-les
+sur fumées **sèches**, en fraction.
+
+.. code-block:: python
+
+    # à la suite : la chaudière de 2 MW, relevé à 220 °C, O2 5 % et CO2 10 %
+    from ThermodynamicCycles.Combustion import FlueGasAnalysis as F
+
+    def releve(**mesures):
+        b = FuelOil_Boiler_Efficiency(
+            fuel_composition=FIOUL, fuel_LHV_kWh_kg=11.818, fuel_flow_l_h=200, fuel_density_kg_l=0.845,
+            flue_gas_temperature_C=220, boiler_type='fire_tube', design_useful_heat_kW=2000, **mesures)
+        b.calculate()
+        return b
+
+    b = releve(O2_measured=0.05, CO2_measured=0.10)
+    print(b.message)
+
+    b = releve(O2_measured=0.05, siegert_fuel=F.FIOUL_LOURD)      # CO2 non mesuré : calculé depuis l'O2
+    print(f"CO2 calculé {b.CO2_dry_pct:.1f} %, pertes de Siegert {b.siegert_loss_pct:.1f} %, "
+          f"bilan complet {100 * b.flue_gas_loss / b.Q_fuel_LHV:.1f} %")
+
+    b = releve(O2_measured=None, CO2_measured=0.105)              # Kreider 2001, fioul n° 2 : 40 % publiés
+    print(f"CO2 10,5 % seul : excès d'air {b.excess_air_pct:.1f} %")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   CO2 et O2 mesurés se contredisent : avec O2 = 5 %, le CO2 devrait être 11,6 % et non 10 % (48,6 % d'excès d'air). Vérifier les mesures et la composition du combustible.
+   CO2 calculé 11.6 %, pertes de Siegert 10.5 %, bilan complet 9.9 %
+   CO2 10,5 % seul : excès d'air 41.8 %
+
+Le message porte sur les mesures : l'O₂ fait foi, le bilan n'utilise pas le CO₂. Siegert prend ici le coefficient du fioul
+**lourd**, faute de coefficient publié pour le fioul domestique : il s'écarte de 6 % du bilan complet. Gardez alors le bilan.
+
+Avec un réchauffeur d'air, lisez ``efficiency_fuel_LHV`` : il rapporte la chaleur utile au PCI du seul fioul.
+Détail des options, limites et validation : :doc:`analyse_fumees`.
 
 Cas limites que le modèle refuse
 --------------------------------
@@ -380,6 +439,7 @@ Voir aussi
 
 * :doc:`ng_boiler_efficiency` — même méthode pour une chaudière gaz naturel,
   avec récupération sur fumées et réglage d'excès d'air ;
+* :doc:`analyse_fumees` — Siegert, excès d'air par le CO₂, cohérence des mesures ;
 * :doc:`chaudiere_biomasse` — le modèle parent, pour le bois et le charbon
   (humidité, cendres, imbrûlés) ;
 * :doc:`ng_heating_value` — PCI / PCS d'un gaz ;

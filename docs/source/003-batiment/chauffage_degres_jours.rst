@@ -214,7 +214,7 @@ Dans PyqtSimulator et sur le site
 ---------------------------------
 
 Nœud « Chauffage par degrés-jours » (845). Scène « Audit - degres-jours et cogeneration (Beggs et Krarti) », dans
-**Exemples > 10 - Audit, comptage et tarifs > Économies d'énergie** : bureaux avec et sans apports, toiture isolée,
+**Exemples > 10 - Audit, comptage et tarifs > Économies : froid et bâtiment** : bureaux avec et sans apports, toiture isolée,
 infiltrations réduites. La même scène contient les cas de :doc:`../010-achat-energie/bilan_cogeneration`.
 
 Validation

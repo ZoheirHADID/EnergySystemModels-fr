@@ -319,8 +319,8 @@ Dans PyqtSimulator et sur le site
 ---------------------------------
 
 Nœud « Débit variable (ventilateur, pompe) » (851). Scène « Audit - debit variable, ventilateur et pompe (Krarti et Beggs) »,
-dans **Exemples > 10 - Audit, comptage et tarifs > Économies d'énergie** : les quatre réglages de Krarti, le parking, le
-ventilateur de Beggs, la pompe d'Emadi et le ventilateur de Turner.
+dans **Exemples > 10 - Audit, comptage et tarifs > Économies : moteurs, pompes et électricité** : les quatre réglages de
+Krarti, le parking, le ventilateur de Beggs, la pompe d'Emadi et le ventilateur de Turner.
 
 Validation
 ----------
@@ -407,5 +407,6 @@ Voir aussi
 - :doc:`moteur_variateur` : rendement du moteur et du variateur à un point de marche ;
 - :doc:`../005-aeraulic/ventilateur` : puissance d'un ventilateur à partir du débit et de la pression ;
 - :doc:`../002-thermodynamic_cycles/pompe` : puissance à l'arbre d'une pompe ;
+- :doc:`rendement_moteur_ue` : rendement minimal d'un moteur neuf, IE2 ou IE3 ;
 - :doc:`charge_moteur_mesuree` : estimer la charge du moteur en place ;
 - :doc:`../010-achat-energie/rentabilite_actions` : VAN et TRI de l'économie obtenue.

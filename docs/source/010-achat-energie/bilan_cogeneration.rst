@@ -219,8 +219,8 @@ Dans PyqtSimulator et sur le site
 ---------------------------------
 
 Nœud « Cogénération ou production séparée » (846). Scène « Audit - degres-jours et cogeneration (Beggs et Krarti) », dans
-**Exemples > 10 - Audit, comptage et tarifs > Économies d'énergie** : moteur de 80 kW, machine calée sur l'électricité puis
-sur la chaleur, hôpital de 60 kW. La même scène contient les cas de :doc:`../003-batiment/chauffage_degres_jours`.
+**Exemples > 10 - Audit, comptage et tarifs > Économies : froid et bâtiment** : moteur de 80 kW, machine calée sur
+l'électricité puis sur la chaleur, hôpital de 60 kW. La même scène contient les cas de :doc:`../003-batiment/chauffage_degres_jours`.
 
 Validation
 ----------

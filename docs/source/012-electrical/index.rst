@@ -10,13 +10,14 @@ seules données de **plaque signalétique** :
   réactif sous la limite facturée, et ce qu'on gagne en courant et en pertes
   en ligne (``MotorPFCompensation``) ;
 * **combien coûtent les pertes** d'un transformateur à son point de charge, et
-  s'il vaut mieux un ou deux transformateurs en service
+  combien de transformateurs laisser en service
   (``TransformerEnergyBalance``).
 
 Pour un moteur à charge partielle ou alimenté par un variateur de vitesse, voir
 :doc:`moteur_variateur`. Pour estimer la charge d'un moteur en service avec un tachymètre ou une
 pince, voir :doc:`charge_moteur_mesuree`. Pour chiffrer un variateur sur un ventilateur ou une
-pompe, voir :doc:`debit_variable`. Pour un câble, une batterie de condensateurs, une batterie de
+pompe, voir :doc:`debit_variable`. Pour le rendement minimal d'un moteur neuf IE2 ou IE3, voir
+:doc:`rendement_moteur_ue`. Pour un câble, une batterie de condensateurs, une batterie de
 secours ou un éclairage, voir :doc:`cables_batterie_eclairage`. Pour les pertes et le
 refroidissement d'un alternateur, voir :doc:`alternateur`.
 
@@ -26,6 +27,7 @@ refroidissement d'un alternateur, voir :doc:`alternateur`.
    moteur_variateur
    charge_moteur_mesuree
    debit_variable
+   rendement_moteur_ue
    cables_batterie_eclairage
    alternateur
 
@@ -50,9 +52,9 @@ Les deux modèles, figure et fiche
    :alt: Pertes d'un jeu de transformateurs : jeu de barres, appareils en
          parallèle, pertes fer et cuivre, charge de bascule
 
-   Schéma produit par ``docs/schemas_electrical.py``. Le calcul de la charge de
-   bascule ``S*`` est un calcul **du guide** : la bibliothèque compare des cas
-   donnés, elle ne choisit pas le nombre d'appareils.
+   Schéma produit par ``docs/schemas_electrical.py``. Avec ``n_installed``, la
+   bibliothèque calcule la charge de bascule ``S*`` et le nombre économique
+   d'appareils en service.
 
 .. list-table::
    :widths: 26 34 40
@@ -72,7 +74,8 @@ Les deux modèles, figure et fiche
    * - ``TransformerEnergyBalance(S_n, P0, Pcc, Ucc, I0, S_ch, n, ...)``
      - ``taux_charge``, pertes actives (``P0`` + ``Pcc·(S_ch/(n·S_n))²``) et
        réactives (``I0`` + ``Ucc``), énergie perdue, coût si les prix sont donnés ;
-       ``balance_transformers`` compare plusieurs cas
+       ``balance_transformers`` compare plusieurs cas ; ``n_installed`` donne le
+       nombre économique en service
      - Données de plaque, durée sous tension, prix du kWh ; la tenue thermique en
        surcharge et le vieillissement ne sont pas évalués (surcharge = alerte)
 
@@ -506,6 +509,11 @@ Paramètres à personnaliser
        (``TransformerOverloadWarning``), ``"raise"`` refuse (``ValueError``)
      - ``"warn"`` ou ``"raise"``
      - ``"warn"``
+   * - ``n_installed``
+     - Nombre de transformateurs identiques installés, au moins ``n`` : active l'étude
+       du nombre économique (:ref:`electrical-nombre-economique`)
+     - 2 à 4
+     - ``None``
 
 Variante : un ou deux transformateurs en service ?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -552,8 +560,155 @@ coupler le second double les pertes fer pour un gain cuivre négligeable. **À
 1300 kVA, c'est l'inverse** : deux transformateurs divisent les pertes cuivre par
 deux et économisent 37 000 kWh/an. Des formules ci-dessus se déduit la charge de
 bascule entre :math:`n` et :math:`n+1` transformateurs,
-:math:`S^* = S_n\sqrt{n(n+1)\,P_0/P_{cc}}`, soit 458 kVA ici (calcul du guide, non
-fourni par la bibliothèque).
+:math:`S^* = S_n\sqrt{n(n+1)\,P_0/P_{cc}}`, soit 458 kVA pour des durées égales. L'option
+``n_installed`` la calcule avec vos durées et vos prix : section suivante.
+
+.. _electrical-nombre-economique:
+
+Combien de transformateurs laisser en service ?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Donnez ``n_installed``, le nombre d'appareils **identiques** installés. ``n`` reste le nombre en service
+aujourd'hui. Le calcul ajoute :
+
+- ``n_economic`` : le nombre à laisser sous tension pour la charge ``S_ch`` ;
+- ``switching_loads`` : les charges, en kVA, où il faut coupler le deuxième appareil, puis le troisième ;
+- ``dP_energy_saving`` et ``cost_saving`` : le gain annuel en passant de ``n`` à ``n_economic``.
+
+.. math::
+
+   S_{k \to k+1} = S_n \sqrt{k(k+1)\,\frac{a_0}{a_c}}, \qquad
+   a_0 = \left(P_0\, c_a + \frac{I_0}{100} S_n\, c_r\right) T_0, \qquad
+   a_c = \left(P_{cc}\, c_a + \frac{U_{cc}}{100} S_n\, c_r\right) T_{ch}
+
+``c_a`` et ``c_r`` sont les prix du kWh et du kvarh. Sans prix du kWh, le critère est l'énergie active seule. Si le seuil
+dépasse la puissance des appareils en service, le couplage est imposé plus tôt, à :math:`k \cdot S_n`.
+
+.. code-block:: python
+
+   from Electrical.TransformerEnergyBalance import TransformerEnergyBalance
+
+   # trois transformateurs de 1000 kVA, tous sous tension aujourd'hui
+   poste = dict(S_n=1000, P0=1.1, Pcc=10.5, Ucc=6.0, I0=1.1, n=3, n_installed=3,
+                hours_load=8760, hours_noload=8760)
+   for S_ch in (300, 700, 1300):
+       t = TransformerEnergyBalance(S_ch=S_ch, **poste)
+       t.calculate()
+       print(f"{S_ch:4d} kVA : {t.n_economic} en service, {t.dP_energy_saving:.0f} kWh/an gagnés")
+   print("Seuils de couplage (kVA) :", t.switching_loads)
+
+   avec_prix = TransformerEnergyBalance(S_ch=700, cost_active=0.16, cost_reactive=0.02, currency="EUR", **poste)
+   avec_prix.calculate()
+   print("Avec les prix (kVA)      :", avec_prix.switching_loads)
+   print(f"{avec_prix.message} Gain : {avec_prix.cost_saving:.0f} EUR/an")
+
+Sortie réelle :
+
+.. code-block:: text
+
+    300 kVA : 1 en service, 13753 kWh/an gagnés
+    700 kVA : 2 en service, 2124 kWh/an gagnés
+   1300 kVA : 3 en service, 0 kWh/an gagnés
+   Seuils de couplage (kVA) : [457.738, 792.825]
+   Avec les prix (kVA)      : [524.404, 908.295]
+   Nombre économique en service : 2 sur 3. Gain : 1409 EUR/an
+
+Couplez le deuxième appareil à 458 kVA et le troisième à 793 kVA. Compter le réactif relève ici les seuils de 15 %.
+
+**Limites.** Appareils identiques, charge constante pendant ``hours_load``. L'appareil arrêté est supposé hors tension.
+La réserve en cas de panne, l'usure des disjoncteurs et l'appel de courant à la remise sous tension ne sont pas comptés :
+vérifiez-les avant de découpler.
+
+Vérifier la plaque : 100·Pcc/Sn contre Ucc
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La chute ohmique à pleine charge, ``u_R = 100·Pcc/S_n`` en %, est une partie de la tension de court-circuit :
+:math:`U_{cc}^2 = u_R^2 + u_X^2`. Elle ne peut donc pas dépasser ``Ucc``. Sinon, une donnée est fausse, le plus souvent
+``Pcc``. Le calcul continue, avec un ``TransformerImpedanceWarning`` et un texte dans ``message``.
+
+Une seule donnée fausse peut inverser la conclusion. Cet exercice d'une formation d'audit (Algérie) donne
+78,8 kW de pertes en charge pour 1000 kVA ; 10,5 kW est la valeur d'un appareil courant.
+
+.. code-block:: python
+
+   import warnings
+   from Electrical.TransformerEnergyBalance import TransformerImpedanceWarning
+
+   # 777,75 kVA sur un ou deux transformateurs de 1000 kVA ; prix en dinars
+   cas = dict(S_n=1000, P0=2.7, Ucc=5.8, I0=2.7, S_ch=777.75, n_installed=2, hours_load=5280,
+              hours_noload=8760, cost_active=2.78253, cost_reactive=0.4553, currency="DA")
+   for Pcc in (78.8, 10.5):
+       with warnings.catch_warnings(record=True) as alertes:
+           warnings.simplefilter("always")
+           couts = []
+           for n in (1, 2):
+               t = TransformerEnergyBalance(Pcc=Pcc, n=n, **cas)
+               t.calculate()
+               couts.append(t.Cet)
+       alerte = any(issubclass(a.category, TransformerImpedanceWarning) for a in alertes)
+       print(f"Pcc {Pcc} kW : {couts[0]:.0f} DA/an à un, {couts[1]:.0f} à deux ; économique : {t.n_economic}")
+       print(f"   100·Pcc/Sn = {t.u_R:.2f} %, avertissement : {'oui' if alerte else 'non'}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Pcc 78.8 kW : 958135 DA/an à un, 739317 à deux ; économique : 2
+      100·Pcc/Sn = 7.88 %, avertissement : oui
+   Pcc 10.5 kW : 351154 DA/an à un, 435827 à deux ; économique : 1
+      100·Pcc/Sn = 1.05 %, avertissement : non
+
+Avec la donnée impossible, deux appareils semblent économiser 218 818 DA/an. Avec une plaque plausible, le second
+coûte 84 673 DA/an de plus.
+
+**Dans PyqtSimulator et sur le site** : nœud « Pertes de transformateur » (702). Scène « Audit - transformateurs en parallele
+et classe de moteur », dans **Exemples > 10 - Audit, comptage et tarifs > Économies : moteurs, pompes et électricité**.
+
+.. list-table:: Validation (pages du PDF)
+   :header-rows: 1
+   :widths: 50 20 20 10
+
+   * - Cas
+     - Publié
+     - Calculé
+     - Écart
+   * - Hughes 32.6, p. 683-684, 500 kVA, cos φ 0,8 : pertes à pleine charge et à demi-charge
+     - 6,74 ; 3,86 kW
+     - 6,74 ; 3,86 kW
+     - nul
+   * - Hughes 32.7, p. 685 : charge de rendement maximal (``S_max_efficiency``)
+     - 433 kVA
+     - 434,7 kVA
+     - +0,4 %
+   * - Hofmann, p. 49, 500 kVA, 300 kW : pertes à cos φ 0,7 et 1
+     - 5 558 ; 3 310 W
+     - 5 558 ; 3 310 W
+     - nul
+   * - Hofmann, p. 55, 2 500 kVA : ``u_R`` ; ``u_X``
+     - 0,96 ; 5,92 %
+     - 0,96 ; 5,92 %
+     - nul
+   * - Krarti 5.5, p. 127-128, 500 kVA, 99 → 99,5 % : économie pour 2 500 et 4 800 h
+     - 5 710 ; 10 964 kWh/an
+     - 5 710 ; 10 964 kWh/an
+     - nul
+
+Aucun de ces livres ne publie d'exemple chiffré du **seuil de couplage**. Il se déduit des pertes ; le test vérifie qu'à ce
+seuil, ``k`` et ``k + 1`` appareils perdent autant.
+
+- **E. Hughes et al.**, *Electrical and Electronic Technology*, 11e éd., Pearson, 2012, exemples 32.6 et 32.7.
+- **W. Hofmann, J. Schlabbach et W. Just**, *Reactive Power Compensation*, Wiley, 2012, table 3.1.
+- **M. Krarti**, *Energy Audit of Building Systems*, 2e éd., CRC Press, 2011, exemple 5.5.
+- Test : ``test/Reference/test_vb164_transformateurs_moteurs.py``.
+
+.. warning::
+
+   Deux erreurs relevées dans les livres :
+
+   - **Hughes, exemple 32.7** : 3,86 kW de pertes en charge au lieu de 3,84. C'est le total à demi-charge de l'exemple 32.6,
+     recopié. Le reste de l'écart, de 433,4 à 433 kVA, est un arrondi.
+   - **Hofmann, table 3.1, 160 kVA** : ``u_R`` imprimé 1,43 %. Les 2,35 kW de la même ligne donnent 1,47 %, la seule valeur
+     qui redonne le ``u_X`` imprimé.
 
 Contrôle sur des cas publiés
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -669,11 +824,14 @@ Sortie réelle :
    modèle redonne 41,2 et 26,5 kvar.
 
    **Conclusion** : pertes actives validées. Pertes réactives par excès de 3 à 4 % sur ces deux
-   appareils. Les coûts et la marche en parallèle ne sont pas contrôlés par un cas publié.
+   appareils. Les coûts et le seuil de couplage ne sont pas contrôlés par un cas publié.
 
 Pièges
 ~~~~~~
 
+* **Plaque impossible** : si ``100·Pcc/S_n`` dépasse ``Ucc``, un
+  ``TransformerImpedanceWarning`` s'affiche mais le calcul continue. Corrigez ``Pcc``
+  avant de lire les coûts.
 * **Surcharge** : la ligne « 1 Tr pour 1300 kVA » (130 % de charge) est calculée,
   mais émet un ``TransformerOverloadWarning`` (sur la sortie d'erreur) et porte
   ``surcharge = True`` dans le bilan : les pertes cuivre y sont extrapolées au

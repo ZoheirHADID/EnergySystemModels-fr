@@ -174,7 +174,7 @@ Dans PyqtSimulator et sur le site
 ---------------------------------
 
 Nœud « Infiltration par tirage thermique » (843). Scène « Audit - tirage thermique et bain ouvert », dans
-**Exemples > 10 - Audit, comptage et tarifs > Économies d'énergie**.
+**Exemples > 10 - Audit, comptage et tarifs > Économies : chaleur et vapeur**.
 Elle rejoue la cheminée, les deux ouvertures égales et la porte de quai à deux températures.
 
 .. warning::

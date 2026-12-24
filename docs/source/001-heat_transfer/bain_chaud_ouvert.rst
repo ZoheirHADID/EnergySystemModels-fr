@@ -172,7 +172,7 @@ Dans PyqtSimulator et sur le site
 ---------------------------------
 
 Nœud « Pertes d'un bain chaud ouvert » (844). Scène « Audit - tirage thermique et bain ouvert », dans
-**Exemples > 10 - Audit, comptage et tarifs > Économies d'énergie**.
+**Exemples > 10 - Audit, comptage et tarifs > Économies : chaleur et vapeur**.
 Elle rejoue le bain de Çengel, le même avec des boules flottantes, et le bain ventilé de Doty.
 
 .. warning::

@@ -239,6 +239,23 @@ Paramètres à personnaliser
    * - ``CO_mg_Nm3_dry``
      - 0
      - CO des fumées en **mg/Nm³ sur sec** (pas en ppm, contrairement au fioul).
+   * - ``CO2_measured``
+     - ``None``
+     - CO₂ sur fumées sèches, en **fraction** (0,12 = 12 %). Contrôle l'O₂ ; avec
+       ``O2_measured=None``, fixe l'excès d'air.
+   * - ``CO2_tolerance``
+     - 0,005
+     - Écart de CO₂ signalé par ``message`` (0,005 = 0,5 point).
+   * - ``excess_air_entered_pct``
+     - ``None``
+     - Excès d'air relevé par ailleurs, en % : contrôle seulement.
+   * - ``siegert_fuel``, ``siegert_coefficient``
+     - ``'Aucun'``, ``None``
+     - Pertes de Siegert à côté du bilan : ``'Anthracite'``, ou
+       ``'Coefficient saisi'`` et sa valeur.
+   * - ``CO_in_excess_air``
+     - ``False``
+     - Corrige l'excès d'air du CO mesuré. Utile quand le CO est élevé.
    * - ``air_streams`` / ``air_temperature_C``
      - ``None`` / ``None``
      - Liste ``[(fraction, T_C), …]`` des entrées d'air (somme des fractions 1) ;
@@ -332,6 +349,43 @@ Lecture :
   **hors condensation** : la récupération s'y ajoute ;
 * 329 kg/h de condensat à traiter et à évacuer : c'est la contrepartie.
 
+Option : exploiter un relevé d'analyseur
+----------------------------------------
+
+Pour contrôler un relevé, partir du CO₂ au lieu de l'O₂, ou retrouver le rendement de Siegert d'un analyseur : saisissez le
+CO₂ sur fumées **sèches**, en fraction. Pour Siegert, saisissez aussi votre coefficient : le BREF n'en publie pas pour le bois.
+La librairie connaît celui de l'anthracite.
+
+.. code-block:: python
+
+    # à la suite : la chaufferie de 3 MW, plaquette à 30 % d'humidité, fumées à 160 °C
+    def releve_bois(**mesures):
+        b = SolidFuel_Boiler_Efficiency(
+            fuel_composition_dry=BOIS_SEC, fuel_moisture=0.30, fuel_LHV_ar_kJ_kg=12000, flue_gas_temperature_C=160,
+            radiation_constant='fire_tube_solid_fuel', design_useful_heat_kW=3000, useful_heat_kW=2500, **mesures)
+        b.calculate()
+        return b
+
+    print(releve_bois(O2_measured=0.07, CO2_measured=0.10).message)
+
+    b = releve_bois(O2_measured=None, CO2_measured=0.12)
+    pertes = 100 * b.flue_gas_loss / b.Q_fuel_LHV
+    print(f"CO2 12 % seul : excès d'air {b.excess_air_pct:.0f} %, pertes par les fumées {pertes:.1f} % du PCI")
+    print(f"coefficient de Siegert équivalent : {pertes * 12 / (160 - 25):.2f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   CO2 et O2 mesurés se contredisent : avec O2 = 7 %, le CO2 devrait être 13,3 % et non 10 % (99,5 % d'excès d'air). Vérifier les mesures et la composition du combustible.
+   CO2 12 % seul : excès d'air 66 %, pertes par les fumées 9.3 % du PCI
+   coefficient de Siegert équivalent : 0.83
+
+La dernière ligne retourne la formule de Siegert sur le bilan complet. Ce coefficient ne vaut que pour ce bois : il monte avec
+l'humidité, comme les pertes. Refaites-le si la livraison change.
+
+Détail des options, limites et validation : :doc:`analyse_fumees`.
+
 Cas limites que le modèle refuse
 --------------------------------
 
@@ -401,6 +455,7 @@ Voir aussi
 ----------
 
 * :doc:`chaudiere_fioul` — même méthode pour le fioul (sans humidité ni cendres) ;
+* :doc:`analyse_fumees` — Siegert, excès d'air par le CO₂, cohérence des mesures ;
 * :doc:`ng_boiler_efficiency` — même méthode pour le gaz naturel, avec
   récupération sur fumées et réglage d'excès d'air ;
 * :doc:`../ports_connexions` — les ports eau et fumées (``FluidPort``, mélange de

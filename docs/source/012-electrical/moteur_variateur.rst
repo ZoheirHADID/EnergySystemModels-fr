@@ -277,9 +277,9 @@ dans la classe.
 - **le variateur à débit réduit** (75 et 50 %) : le livre ne publie ni la vitesse
   ni les pertes à vide correspondantes. Le point à 80 % de vitesse ci-dessus
   illustre le calcul, il ne le valide pas ;
-- **les classes de rendement IE** : la norme CEI 60034-30-1 n'est pas dans la
-  bibliothèque documentaire, donc aucune table IE n'est fournie. Saisissez le
-  rendement de la plaque.
+- **les classes de rendement IE** : ces classes ne les emploient pas. Saisissez le
+  rendement de la plaque. S'il manque, :doc:`rendement_moteur_ue` donne les minimaux
+  IE2 et IE3 d'un règlement européen de 2009, remplacé depuis ; IE4 n'y est pas.
 
 Dans PyqtSimulator
 ------------------
@@ -291,6 +291,7 @@ Voir aussi
 ----------
 
 - :doc:`charge_moteur_mesuree` — estimer la charge d'un moteur en service (vitesse ou courant) ;
+- :doc:`rendement_moteur_ue` — rendement minimal IE2 ou IE3 d'un moteur neuf (Union européenne) ;
 - :doc:`debit_variable` — énergie annuelle et gain d'un variateur, selon le profil de débit ;
 - :doc:`index` — compensation du réactif d'un moteur et pertes de transformateur ;
 - :doc:`../002-thermodynamic_cycles/pompe` — puissance à l'arbre d'une pompe ;

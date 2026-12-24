@@ -4327,3 +4327,11 @@ expliqués dans la page.
 - **Scènes.** 242 fiches, dont trois nouvelles. Catalogue : 297 nœuds, 0 modèle sans page.
 - **Contrôles.** Banc 200 pages au cran 5 sur 389, sans recul. Cliquet 0 nom faux. Sphinx 0 avertissement.
 - **Version.** 202612240900.
+
+## 2026-12-24 09:00 — it. 303 : transformateurs, moteurs, fumées, lumière du jour
+
+- **Demande de Zoheir.** Livres d'audit énergétique : deux pages neuves au cran 5, `analyse_fumees` et `rendement_moteur_ue` ; complétées : les trois chaudières, `cables_batterie_eclairage`, `moteur_variateur`, `charge_moteur_mesuree`, `debit_variable`, `remplacement_equipement`. Deux schémas électriques redessinés.
+- **Bibliothèque.** Défauts trouvés en documentant et corrigés avant publication : coefficient de Siegert d'un autre combustible accepté sans message ; composition de gaz différente de 100 % passée sous silence.
+- **Scènes.** 245 fiches, dont trois nouvelles. Catalogue : 298 nœuds, 0 modèle sans page.
+- **Contrôles.** Banc 202 pages au cran 5 sur 391, sans recul. Cliquet 0 nom faux. Sphinx 0 avertissement.
+- **Version.** 202612241100.

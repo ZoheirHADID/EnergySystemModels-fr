@@ -170,7 +170,7 @@ Dans PyqtSimulator et sur le site
 ---------------------------------
 
 Nœud « Eau d'une tour de refroidissement » (842). Scène « Audit - charge d'un moteur et eau de tour », dans
-**Exemples > 10 - Audit, comptage et tarifs > Économies d'énergie**.
+**Exemples > 10 - Audit, comptage et tarifs > Économies : moteurs, pompes et électricité**.
 Elle rejoue les deux cas de Doty ci-dessus et le passage de 2 à 4 cycles d'Ashok Kumar.
 
 .. warning::

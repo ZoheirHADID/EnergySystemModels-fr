@@ -180,7 +180,7 @@ Dans PyqtSimulator et sur le site
 ---------------------------------
 
 Nœud « Charge d'un moteur (audit) » (841). Scène « Audit - charge d'un moteur et eau de tour », dans
-**Exemples > 10 - Audit, comptage et tarifs > Économies d'énergie**.
+**Exemples > 10 - Audit, comptage et tarifs > Économies : moteurs, pompes et électricité**.
 Elle rejoue les deux exemples de Desai et le moteur d'Emadi à demi-charge.
 
 Validation
@@ -235,5 +235,6 @@ Voir aussi
 ----------
 
 - :doc:`moteur_variateur` — rendement à charge partielle et variateur ;
+- :doc:`rendement_moteur_ue` — rendement minimal d'un moteur neuf, IE2 ou IE3 (Union européenne) ;
 - :doc:`debit_variable` — gain d'un variateur sur un ventilateur ou une pompe ;
 - :doc:`../010-achat-energie/remplacement_equipement` — chiffrer un moteur plus petit ou plus efficace.
