@@ -1208,8 +1208,8 @@ font-family="Helvetica" font-size="12" font-weight="400" font-style="normal"
 <g fill="none" stroke="#3c3c3c" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.9987,0,0,0.9987,1012.18,129.498)"
 font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
 >
-<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="64" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
- >Melange aspiration HP</text>
+<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="-5.5" y="64" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+ >Mélangeur - aspiration HP</text>
 </g>
 
 <g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.9987,0,0,0.9987,1012.18,129.498)"
@@ -1376,8 +1376,10 @@ font-family="Helvetica" font-size="12" font-weight="400" font-style="normal"
 <g fill="none" stroke="#3c3c3c" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.9987,0,0,0.9987,1119.04,97.5397)"
 font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
 >
-<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="-3.5" y="64" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
- >Injection de desurchauffe</text>
+<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="-3" y="64" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+ >Mélangeur - injection de</text>
+<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="16" y="78" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+ >désurchauffe</text>
 </g>
 
 <g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.9987,0,0,0.9987,1119.04,97.5397)"

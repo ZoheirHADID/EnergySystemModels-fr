@@ -37,7 +37,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Compresseur BP
      - Compresseur
      - Q_comp(kW) = 32.572 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 24.73
-   * - Bouteille flash (inj.)
+   * - Mélangeur - injection bouteille flash
      - Mélangeur fluides
      - T° sortie (°C) = 5.03 ; Débit mélangé (kg/s) = 2.4119 ; Enthalpie sortie (kJ/kg) = 320.777
    * - Separateur 3.5 bar

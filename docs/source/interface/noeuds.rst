@@ -13,7 +13,7 @@ recense **tous**, famille par famille, dans l'ordre de la palette.
 
 Relevé du 2026-12-24 : **298 nœuds** enregistrés dans
 ``CALC_NODES``, répartis en **15 familles**.
-286 enveloppent un modèle de la bibliothèque ; 12 sont des
+288 enveloppent un modèle de la bibliothèque ; 10 sont des
 outils propres à l'IHM (sources, sorties, capteurs, signaux, annotations).
 
 Comment lire les tableaux
@@ -69,13 +69,13 @@ Familles de la palette :
    * - Éjecteur
      - 4
    * - Mélange et division
-     - 2
+     - 1
    * - Équipements de transfert
      - 15
    * - Utilitaires et outils
      - 25
    * - Autres modèles
-     - 9
+     - 10
 
 Courants et mesures
 -------------------
@@ -201,8 +201,8 @@ Libellé de la palette : « Calculs et signaux » — 16 nœud(s).
        ``operations.py``
      - Additionne deux scalaires, ou mélange deux courants du même fluide (bilan du Mélangeur : débits sommés, pression minimale, enthalpie pondérée) ; toute autre combinaison lève ValueError.
      - 2 entrée(s) / 1 sortie(s), scalaire ou liste fluide ; prise de signal
-     - outil de l'IHM
-     - :doc:`../gui_tools`
+     - ``ThermodynamicCycles.Mixer.Mixer``
+     - :doc:`../002-thermodynamic_cycles/melangeur_flash_stockage`
    * - |ic_60| **Substract**
 
        ``operations.py``
@@ -2450,7 +2450,7 @@ Libellé de la palette : « Ejecteur (tuyere, chambre, diffuseur) » — 4 nœud
 Mélange et division
 -------------------
 
-Libellé de la palette : « Melange et division » — 2 nœud(s).
+Libellé de la palette : « Melange et division » — 1 nœud(s).
 
 .. list-table::
    :header-rows: 1
@@ -2461,19 +2461,12 @@ Libellé de la palette : « Melange et division » — 2 nœud(s).
      - Ports
      - Modèle enveloppé
      - Documenté dans
-   * - |ic_40| **Mélangeur**
-
-       ``operations.py``
-     - Mélange adiabatique de deux courants de même fluide : débits additionnés, pression minimale, enthalpie moyenne pondérée par le débit.
-     - 2 entrée(s) / 1 sortie(s), fluide ; prise de signal
-     - outil de l'IHM
-     - :doc:`../gui_tools`
    * - |ic_330| **Mélangeur fluides**
 
        ``mixer.py``
-     - Nœud Mélangeur (Mixer) : deux flux fluides -> un flux mélangé.
+     - Réunit deux courants : débits additionnés, enthalpie moyenne pondérée par les débits, sans perte de chaleur.
 
-       *Réglages* : P sortie imposée (bar, vide = la plus faible ; bilan par constituant), Modèle
+       *Réglages* : P sortie imposée (bar, vide = la plus faible ; bilan par constituant), Modèle, Nombre d'entrées
      - 2 entrée(s) / 1 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.Fittings.Mixer``, ``ThermodynamicCycles.Mixer.Mixer``
      - :doc:`../002-thermodynamic_cycles/raccords_fittings`, :doc:`../002-thermodynamic_cycles/melangeur_flash_stockage`
@@ -2869,7 +2862,7 @@ Libellé de la palette : « Utilitaires et outils » — 25 nœud(s).
 Autres modèles
 --------------
 
-Libellé de la palette : « Autres modeles » — 9 nœud(s).
+Libellé de la palette : « Autres modeles » — 10 nœud(s).
 
 .. list-table::
    :header-rows: 1
@@ -2961,6 +2954,13 @@ Libellé de la palette : « Autres modeles » — 9 nœud(s).
      - aucun port matière ; prise de signal
      - ``Building.emetteur``
      - :doc:`../003-batiment/buildingrc`, :doc:`../003-batiment/index`
+   * - |ic_40| **Mélangeur**
+
+       ``operations.py``
+     - Mélange adiabatique de deux courants de même fluide : débits additionnés, pression minimale, enthalpie moyenne pondérée par le débit.
+     - 2 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Mixer.Mixer``
+     - :doc:`../002-thermodynamic_cycles/melangeur_flash_stockage`
 
 Voir aussi
 ----------
@@ -3464,8 +3464,6 @@ Voir aussi
    :width: 28px
 .. |ic_350| image:: ../images/icones_ihm/ejector.svg
    :width: 28px
-.. |ic_40| image:: ../images/icones_ihm/operations.png
-   :width: 28px
 .. |ic_330| image:: ../images/icones_ihm/mixer.svg
    :width: 28px
 .. |ic_737| image:: ../images/icones_ihm/vase-expansion.svg
@@ -3565,4 +3563,6 @@ Voir aussi
 .. |ic_996| image:: ../images/icones_ihm/outdoor_temperature.svg
    :width: 28px
 .. |ic_997| image:: ../images/icones_ihm/heating_terminal.svg
+   :width: 28px
+.. |ic_40| image:: ../images/icones_ihm/operations.png
    :width: 28px

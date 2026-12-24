@@ -52,7 +52,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Compresseur BP
      - Compresseur
      - Q_comp(kW) = 35.112 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 15.96
-   * - Injection de desurchauffe
+   * - Mélangeur - injection de désurchauffe
      - Mélangeur fluides
      - T° sortie (°C) = 2.07 ; Débit mélangé (kg/s) = 1.2404 ; Enthalpie sortie (kJ/kg) = 365.460
    * - Compresseur HP

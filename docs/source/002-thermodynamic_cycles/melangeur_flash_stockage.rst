@@ -141,6 +141,10 @@ Paramètres
    * - ``Po_bar``
      - ``None``
      - pression de sortie imposée (bar) ; sinon min des entrées
+   * - ``pressure_rule``
+     - ``"min"``
+     - ``"min"`` : pression la plus faible des entrées ; ``"inlet_a"`` :
+       pression de la première entrée. Sans effet si ``Po_bar`` est donné
    * - ``Timestamp``
      - ``None``
      - horodatage reporté dans ``df``
@@ -180,6 +184,87 @@ Sortie réelle :
 
    Débit total : 1.5 kg/s
    T mélange   : 40.02 °C
+
+.. _injection_est_un_melangeur:
+
+Injection, port d'économiseur, aspiration commune : le même mélangeur
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Dans un cycle frigorifique, une injection est un mélangeur.** Le bilan ne
+change pas : débits additionnés, enthalpies pondérées. La librairie n'a donc
+qu'un seul calcul, et PyqtSimulator un seul nœud, « Mélangeur fluides » (2 ou
+3 entrées).
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 33 33
+
+   * - Rôle dans le cycle
+     - Entrée 1
+     - Entrée 2
+   * - Injection de désurchauffe
+     - refoulement de l'étage BP
+     - liquide détendu à la pression intermédiaire
+   * - Port d'économiseur
+     - vapeur en cours de compression
+     - vapeur de l'économiseur
+   * - Barbotage dans la bouteille
+     - refoulement de l'étage BP
+     - liquide et vapeur détendus
+   * - Aspiration commune
+     - sortie du premier évaporateur
+     - sortie du second
+
+Exemple : désurchauffe entre deux étages au R134a, à 4 bar.
+
+.. code-block:: python
+
+   from ThermodynamicCycles.Mixer import Mixer
+   from CoolProp.CoolProp import PropsSI
+
+   fluide, P = "R134a", 4.0e5
+   mel = Mixer.Object()
+   mel.pressure_rule = "inlet_a"          # pression du refoulement BP
+
+   # Refoulement du compresseur BP : vapeur à 45 °C
+   mel.Inlet1.fluid, mel.Inlet1.P, mel.Inlet1.F = fluide, P, 1.0
+   mel.Inlet1.h = PropsSI("H", "P", P, "T", 45 + 273.15, fluide)
+
+   # Injection : liquide pris au condenseur (40 °C, saturé), détendu à 4 bar
+   mel.Inlet2.fluid, mel.Inlet2.P, mel.Inlet2.F = fluide, P, 0.15
+   mel.Inlet2.h = PropsSI("H", "T", 40 + 273.15, "Q", 0, fluide)
+
+   mel.calculate()
+   Tsat = PropsSI("T", "P", P, "Q", 1, fluide) - 273.15
+   print(f"Débit aspiré par l'étage HP : {mel.Outlet.F:.2f} kg/s")
+   print(f"Température d'aspiration HP : {mel.To:.1f} °C")
+   print(f"Surchauffe restante         : {mel.To - Tsat:.1f} K")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Débit aspiré par l'étage HP : 1.15 kg/s
+   Température d'aspiration HP : 19.5 °C
+   Surchauffe restante         : 10.5 K
+
+Augmentez ``mel.Inlet2.F`` pour refroidir davantage. Gardez une surchauffe
+positive : à 0 K, le compresseur aspire du liquide.
+
+Scènes livrées : :ref:`injection de désurchauffe et sous-refroidissement
+<scene_3_bi_etage_inj_partielle_sous_refroid_et_desurchauffe>`.
+
+**Ce qui n'est pas ce mélangeur**, parce que le calcul est différent :
+
+- l'éjecteur, qui conserve la quantité de mouvement ;
+- le té, qui ajoute une perte de charge ;
+- la bouteille flash, qui sépare liquide et vapeur ;
+- le mélange d'air humide, qui suit aussi la teneur en eau.
+
+.. note::
+   Une entrée non reliée compte pour un débit nul. Avant la version
+   202612241300, un mélangeur de PyqtSimulator relié par sa seule première
+   entrée comptait ce courant deux fois.
 
 .. _flashtank:
 

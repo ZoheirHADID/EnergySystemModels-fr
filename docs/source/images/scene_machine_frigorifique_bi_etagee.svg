@@ -410,8 +410,10 @@ font-family="Helvetica" font-size="12" font-weight="400" font-style="normal"
 <g fill="none" stroke="#3c3c3c" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1.00056,0,0,1.00056,238.133,72.5407)"
 font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
 >
-<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="5.5" y="64" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
- >Bouteille flash (inj.)</text>
+<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="2" y="64" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+ >Mélangeur - injection</text>
+<text fill="#3c3c3c" fill-opacity="1" stroke="none" xml:space="preserve" x="13.5" y="78" font-family="Segoe UI" font-size="7" font-weight="400" font-style="normal" 
+ >bouteille flash</text>
 </g>
 
 <g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1.00056,0,0,1.00056,238.133,72.5407)"

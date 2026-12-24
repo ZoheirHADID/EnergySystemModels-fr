@@ -49,7 +49,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Séparateur (Kapitza)
      - Ballon de flash
      - Fraction vapeur (-) = 0.2153 ; T° flash (°C) = -195.91 ; Chaleur latente (kW) = 8.798
-   * - Mélange
+   * - Mélangeur - vapeur et sortie turbine
      - Mélangeur fluides
      - T° sortie (°C) = -194.39 ; Débit mélangé (kg/s) = 0.8391 ; Enthalpie sortie (kJ/kg) = 78.770
    * - Azote liquide (Kapitza)

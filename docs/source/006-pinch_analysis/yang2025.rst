@@ -206,6 +206,10 @@ Ce qu'on personnalise
    * - ``extreme_utility={"H1": "CW"}``, ``extreme_utility_gene=True``
      - Utilité en bout de courant, imposée ou laissée au GA
      - —
+   * - ``idle_extreme="enforced"`` / ``"released"``
+     - Pincement de l'utilité en bout de courant : toujours imposé, ou
+       seulement si l'appareil sert (:ref:`pincement_utilite_extreme`)
+     - ``"enforced"``
    * - ``n_split``, ``n_split_heat``, ``n_split_cool``
      - Budgets de branches ``Scr``, ``Scu``, ``Shu`` de la Table 1 de Yang
        et al. (division des courants procédé, refroidisseurs, chauffeurs)
@@ -220,6 +224,52 @@ Ce qu'on personnalise
    * - Colonne ``h`` [kW/(m²·K)]
      - Coefficient de film par courant
      - ``2·u_process``
+
+.. _pincement_utilite_extreme:
+
+Quand un refroidisseur inutile bride la récupération
+----------------------------------------------------
+
+**Regardez** ``result.extreme_approach_active``. Un nom dans cette liste veut
+dire que l'utilité placée en bout de ce courant plafonne la récupération.
+Relancez alors avec ``idle_extreme="released"``.
+
+La cause : la superstructure met une utilité au bout de chaque courant et
+impose l'écart ``dt_min`` à sa sortie, même si elle ne sert pas. Avec une eau
+qui sort à 22 °C et 5 K d'écart, le procédé ne peut pas refroidir le courant
+sous 27 °C, même si la cible est 20 °C.
+
+.. code-block:: python
+
+   from PinchAnalysis.HEN.streams import ColdStream, ColdUtility, HotStream, HotUtility
+   from PinchAnalysis.HEN.yang_hybrid import Topology, solve_inner_nlp
+
+   # courant : nom, entrée °C, cible °C, m·Cp kW/K, coefficient d'échange kW/(m²·K)
+   H1 = HotStream("H1", 60.0, 20.0, 10.0, 1.0)
+   C1 = ColdStream("C1", 10.0, 60.0, 12.0, 1.0)
+   vapeur = HotUtility("vapeur", 150.0, 149.0, 100.0, 5.0)
+   eau = ColdUtility("eau", 12.0, 22.0, 10.0, 1.0)
+   reseau = Topology(proc=frozenset({("H1", "C1", 1)}))
+
+   for regle in ("enforced", "released"):
+       r = solve_inner_nlp([H1], [C1], [vapeur], [eau], 1, reseau, dt_min=5.0,
+                           area_coef=100.0, annual=0.2, fixed_cost=1000.0, idle_extreme=regle)
+       recup = sum(e.q_kW for e in r.exchangers if e.kind == "process")
+       print(f"{regle} : {recup:.0f} kW récupérés, bridé par {r.extreme_approach_active}, "
+             f"utilité retirée {r.released_extremes}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   enforced : 330 kW récupérés, bridé par ['H1'], utilité retirée []
+   released : 400 kW récupérés, bridé par [], utilité retirée ['H1']
+
+Contrôle à la main : 10 kW/K × (60 − 27) = 330 kW, et 10 × (60 − 20) = 400 kW.
+
+Avec ``"released"``, les deux réseaux sont résolus, avec et sans l'utilité, et
+le moins cher est rendu. Le calcul est un peu plus long, seulement pour les
+réseaux bridés. Le défaut ne change aucun résultat existant.
 
 Pièges
 ------

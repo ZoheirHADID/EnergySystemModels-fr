@@ -43,7 +43,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Flash 2 (0.931 bar)
      - Ballon de flash
      - Fraction vapeur (-) = 0.1155 ; T° flash (°C) = 97.62 ; Chaleur latente (kW) = 168105.624
-   * - Melange vapeurs
+   * - Mélangeur - vapeurs
      - Mélangeur fluides
      - T° sortie (°C) = 97.62 ; Débit mélangé (kg/s) = 190.8269 ; Enthalpie sortie (kJ/kg) = 2559.504
    * - Turbine BP

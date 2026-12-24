@@ -4335,3 +4335,11 @@ expliqués dans la page.
 - **Scènes.** 245 fiches, dont trois nouvelles. Catalogue : 298 nœuds, 0 modèle sans page.
 - **Contrôles.** Banc 202 pages au cran 5 sur 391, sans recul. Cliquet 0 nom faux. Sphinx 0 avertissement.
 - **Version.** 202612241100.
+
+## 2026-12-24 11:00 — it. 304 : un seul mélangeur, options du réseau d'échangeurs
+
+- **Demande de Zoheir.** Les injections des cycles frigorifiques sont un seul modèle : section « Injection, port d'économiseur, aspiration commune : le même mélangeur » dans `melangeur_flash_stockage`, exemple R134a exécuté ; renvoi dans `raccords_fittings` ; fiches et images de 13 scènes refaites.
+- **Demande de la loop article.** `yang2025` : pincement d'une utilité inutile (`idle_extreme`), exemple 330 → 400 kW vérifié à la main ; `implantation` : `utility_line_side`, `emissivity`.
+- **Outil.** `catalogue_noeuds.py` n'attribue plus le mélangeur aux nœuds Substract, Multiply et Divide.
+- **Contrôles.** Banc 202 pages au cran 5 sur 391, sans recul. Cliquet 0 nom faux. Sphinx 0 avertissement. 298 nœuds, 245 fiches de scène.
+- **Version.** 202612241300.

@@ -55,7 +55,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Chiller batterie
      - Evaporateur
      - Q_evap (kW) = 1.999 ; Tevap(°C) = -0.00
-   * - Aspiration commune
+   * - Mélangeur - aspiration commune
      - Mélangeur fluides
      - T° sortie (°C) = 5.00 ; Débit mélangé (kg/s) = 0.0167 ; Enthalpie sortie (kJ/kg) = 583.573
    * - Reference

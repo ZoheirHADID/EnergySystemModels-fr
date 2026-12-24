@@ -46,7 +46,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Compresseur BP
      - Compresseur
      - Q_comp(kW) = 198.275 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 65.21
-   * - Bouteille - barbotage BP
+   * - Mélangeur - barbotage BP
      - Mélangeur fluides
      - T° sortie (°C) = -1.22 ; Débit mélangé (kg/s) = 2.2756 ; Enthalpie sortie (kJ/kg) = 1049.747
    * - Bouteille intermédiaire

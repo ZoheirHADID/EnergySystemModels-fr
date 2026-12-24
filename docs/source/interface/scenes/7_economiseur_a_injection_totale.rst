@@ -52,7 +52,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Vis - troncon aspiration
      - Compresseur
      - Q_comp(kW) = 21.027 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 15.96
-   * - Vis - port economiseur
+   * - Mélangeur - port économiseur
      - Mélangeur fluides
      - T° sortie (°C) = 8.95 ; Débit mélangé (kg/s) = 1.0474 ; Enthalpie sortie (kJ/kg) = 372.087
    * - Vis - troncon refoulement

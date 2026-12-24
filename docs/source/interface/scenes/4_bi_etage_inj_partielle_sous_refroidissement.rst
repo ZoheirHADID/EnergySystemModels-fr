@@ -55,7 +55,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Compresseur BP
      - Compresseur
      - Q_comp(kW) = 22.042 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 15.96
-   * - Melange aspiration HP
+   * - Mélangeur - aspiration HP
      - Mélangeur fluides
      - T° sortie (°C) = 9.87 ; Débit mélangé (kg/s) = 1.0482 ; Enthalpie sortie (kJ/kg) = 372.962
    * - Compresseur HP

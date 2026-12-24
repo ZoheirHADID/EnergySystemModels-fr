@@ -180,6 +180,17 @@ Ce qu'on personnalise
        CoolProp, 20 bar), déperditions par isolant réel (40 mm de laine
        minérale, Cengel & Ghajar 2015) ; ``u_loss`` y est refusé
      - ``"article"``
+   * - ``utility_line_side="max"`` / ``"process"``
+     - Courant porté par la ligne d'un chauffeur ou d'un refroidisseur.
+       ``"max"`` : le plus gros des deux débits. ``"process"`` : le courant
+       procédé, l'appareil étant au collecteur d'utilité. Prenez
+       ``"process"`` si l'utilité est saisie avec 1 K d'écart : son débit
+       ``Q / 1 K`` est fictif et grossit la ligne
+     - ``"max"``
+   * - ``emissivity``
+     - Émissivité de la surface isolée, avec ``physics="esm"`` ; 0,9 pour un
+       revêtement peint ou non métallique
+     - ``None`` (0,01, presque aucun rayonnement)
    * - ``routing=``
      - Tracé : Manhattan 3D, ``HEN.ImposedPaths`` (chemin relevé),
        ``HEN.RackGraph`` (racks), ``HEN.DistanceMatrix``,

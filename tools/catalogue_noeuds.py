@@ -313,6 +313,8 @@ def relever() -> list[dict]:
             shutil.copyfile(icone, ICONES / image)
 
         modeles = [modele.__module__] if modele is not None else _imports_modeles(fichier)
+        if op_code in (60, 70, 80):   # Substract, Multiply, Divide : même fichier que le mélangeur
+            modeles = []
         pages = []
         for m in modeles:
             for p in _pages_du_modele(carte, m):

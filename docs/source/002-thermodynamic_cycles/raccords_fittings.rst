@@ -58,7 +58,8 @@ Mixer -- mélangeur 2 entrées / 1 sortie
 ---------------------------------------
 
 Mélange deux flux (``Inlet_a``, ``Inlet_b``) en une sortie ``Outlet``, sans
-perte de charge.
+perte de charge. Le calcul est celui de :ref:`ThermodynamicCycles.Mixer
+<melangeur>`, avec la pression de l'entrée a.
 
 **Équations** (d'après ``Fittings.Mixer`` Modelica) :
 

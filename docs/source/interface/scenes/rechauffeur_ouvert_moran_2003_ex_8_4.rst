@@ -8,7 +8,7 @@ Rechauffeur ouvert (Moran 2003 ex. 8.4)
 .. figure:: ../../images/scene_rechauffeur_ouvert_moran_2003_ex_8_4.svg
    :alt: Scène Rechauffeur ouvert (Moran 2003 ex. 8.4)
    :align: center
-   :width: 385px
+   :width: 375px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -31,7 +31,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Nœud
      - Type
      - Valeurs affichées
-   * - Réchauffeur ouvert 0,7 MPa
+   * - Mélangeur - réchauffeur ouvert 0,7 MPa
      - Mélangeur fluides
      - T° sortie (°C) = 164.95 ; Débit mélangé (kg/s) = 1.0000 ; Enthalpie sortie (kJ/kg) = 697.202
    * - Référence
