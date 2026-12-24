@@ -85,7 +85,7 @@ Validation : ch. 9, Ex. 9.3 p. 238-240 et 9.4 p. 242-243
 
 **Écart connu du modèle, déclaré.** W_net +0,07 % (idéal) : air réel CoolProp contre table A-22 de l'ouvrage.
 
-**Conclusion.** Relevé du 2026-12-23 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-24 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

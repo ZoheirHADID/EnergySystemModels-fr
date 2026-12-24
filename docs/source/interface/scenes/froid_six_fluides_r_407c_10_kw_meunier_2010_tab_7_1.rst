@@ -136,7 +136,7 @@ Validation : ch. 7, tableau 7.1 p. 183-184
 
 **Écart connu du modèle, déclaré.** Le R-407C de CoolProp (mélange prédéfini) donne Δh0 +5,2 à +5,6 % au-dessus du livre et donc un débit aspiré -4 à -5 % : Δh0 et débit non contrôlés ; v1 à 1,6 bar 143,8 pour 148,8 publié (+3,4 %, alors que 3 et 1 bar collent), non contrôlé. T2is, τ et v1 à 3 et 1 bar contrôlés.
 
-**Conclusion.** Relevé du 2026-12-23 : les **8 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-24 : les **8 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

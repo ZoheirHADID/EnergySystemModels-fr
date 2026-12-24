@@ -85,7 +85,7 @@ Validation : § 1.7, tableau 1.16 p. 55 et exemple p. 60
 
 **Écart connu du modèle, déclaré.** Pertes et coût total : moins de 1 % à 210 mm. L'éq. 1.36 imprimée annonce d'autres prix que ceux qui redonnent son résultat (0,76 centime/MJ et 465 par m³).
 
-**Conclusion.** Relevé du 2026-12-23 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-24 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

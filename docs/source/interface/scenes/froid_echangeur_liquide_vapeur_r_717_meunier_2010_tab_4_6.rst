@@ -100,7 +100,7 @@ Validation : ch. 4, tableau 4.6 p. 138-140
 
 **Écart connu du modèle, déclaré.** Échangeur idéal rendu par un pincement de 0,001 K (nœud 964). CoolProp : COP 4,257 / 4,029 (R-134a), 3,902 / 4,282 (R-717) ; l'échangeur interne DÉGRADE le COP de l'ammoniac, comme le livre.
 
-**Conclusion.** Relevé du 2026-12-23 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

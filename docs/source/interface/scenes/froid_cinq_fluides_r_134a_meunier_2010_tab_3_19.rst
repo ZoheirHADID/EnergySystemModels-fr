@@ -94,7 +94,7 @@ Validation : ch. 3, tableau 3.19 p. 114-115
 
 **Écart connu du modèle, déclaré.** Propriétés du livre contre CoolProp, valeurs publiées arrondies ; écart maximal sur q0 volumique du R-600a (1 262 kJ/m³ pour 1 280, -1,4 %) et q0 massique du R-600a (289,8 pour 292, -0,8 %).
 
-**Conclusion.** Relevé du 2026-12-23 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-24 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

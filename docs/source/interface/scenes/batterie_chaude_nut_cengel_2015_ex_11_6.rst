@@ -70,7 +70,7 @@ Validation : Example 11-6 p. 671
 
 **Écart connu du modèle, déclaré.** Q < 0,01 % ; le défaut historique (formule à un NUT de trop) donne 37,4 kW.
 
-**Conclusion.** Relevé du 2026-12-23 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

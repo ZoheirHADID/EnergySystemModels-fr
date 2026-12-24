@@ -95,7 +95,7 @@ Validation : ch. 5 p. 114-122 (§ 5.3, 5.4.1, 5.4.2, 5.5, 5.7)
 
 **Écart connu du modèle, déclaré.** Salle 179,38 kW (le livre arrondit à 180 puis divise : 17,9 kg/s ; exact 17,83). Condensats 7,72 g/s pour 7,6 publié (+1,5 % sur f1 : table du livre 0,030078 g/l à 30 °C, CoolProp 0,030415), non contrôlés ici, verrouillés dans test/Reference/test_atlas_copco_2015_centrale_air.py.
 
-**Conclusion.** Relevé du 2026-12-23 : les **7 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-24 : les **7 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

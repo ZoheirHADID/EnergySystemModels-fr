@@ -72,7 +72,7 @@ Validation : Example 14.2, Table 14.5 p. 330-331 (Table 14.3 p. 322)
 
 **Écart connu du modèle, déclaré.** NO 135,5 kg/h pour 145,27 (−6,7 %) : données de Gibbs de NO (NASA gri30 contre banque Aspen). S et Cl absents de gri30 : O de SO2 et H de HCl publiés retirés de l'alimentation. Débit d'eau chauffée +2,1 % (Δh IAPWS contre IDEAL d'Aspen), voir test_haydary_ch12_15_combustion_biomasse.py.
 
-**Conclusion.** Relevé du 2026-12-23 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-24 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

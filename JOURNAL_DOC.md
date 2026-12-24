@@ -4303,3 +4303,11 @@ expliqués dans la page.
 - **Demande de Zoheir.** Relier une colonne d'un fichier Excel à un équipement : nouvelle section de `noeud_series_chronologiques` (choix de la colonne, formes de classeur acceptées, simulation sur toute la série).
 - **Contrôles.** Banc 189 pages au cran 5 sur 378, sans recul. Sphinx 0 avertissement.
 - **Version.** 202612232330.
+
+## it. 300 (24/12/2026, 4 h)
+
+- **Demandes de Zoheir.** Tableau `df` complet des échangeurs (section `echangeurs-tableau` de `echangeurs`) ; livres d'audit énergétique : nouvelle page `remplacement_equipement` (cran 5) avec la liste des douze scènes rejouées.
+- **Scènes.** 230 fiches régénérées, dont douze nouvelles (Krarti, Desai, Doty, Dutta, Ashok Kumar). Catalogue : 287 nœuds, 0 modèle sans page.
+- **Contrôles.** Banc 190 pages au cran 5 sur 379, sans recul. Cliquet 0 nom faux. Sphinx 0 avertissement.
+- **Version.** 202612240400.
+- **Suivant.** Charge d'un moteur, eau de tour, tirage thermique, bain ouvert, et les scènes de Beggs et Capehart.

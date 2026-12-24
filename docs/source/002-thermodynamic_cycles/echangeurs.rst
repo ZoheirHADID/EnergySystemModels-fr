@@ -220,6 +220,59 @@ Sortie réelle :
 
    NUT = 1.1950141358690467  eff = 0.5448707182655325  Qth = 136786.0099501253 W
 
+.. _echangeurs-tableau:
+
+Lire tous les résultats : le tableau ``df``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Chaque échangeur range ses résultats dans ``df``. Pour chaque côté, vous y trouvez le fluide, le débit, les températures,
+pressions et enthalpies d'entrée et de sortie, et le débit capacitif ``m·Cp``. La fenêtre **Résultats** du nœud montre
+le même tableau.
+
+.. code-block:: python
+
+    print(hex.df.iloc[1:, 0].to_string())
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Mode                                      ntu
+   Puissance échangée (W)           136786.00995
+   UA (W/K)                               5000.0
+   Sortie côté 1, T (°C)               47.333346
+   Sortie côté 2, T (°C)               52.720112
+   Efficacité (-)                       0.544871
+   NUT (-)                              1.195014
+   Fluide côté 1                           water
+   Débit côté 1 (kg/s)                       1.0
+   Entrée côté 1, T (°C)                    80.0
+   Entrée côté 1, P (bar)                1.01325
+   Entrée côté 1, h (kJ/kg)           335.055264
+   Sortie côté 1, P (bar)                1.01325
+   Sortie côté 1, h (kJ/kg)           198.269254
+   m·Cp côté 1 (W/K)                 4196.753264
+   Cp côté 1 (J/(kg·K))              4196.753264
+   Fluide côté 2                           water
+   Débit côté 2 (kg/s)                       1.0
+   Entrée côté 2, T (°C)                    20.0
+   Entrée côté 2, P (bar)                1.01325
+   Entrée côté 2, h (kJ/kg)            84.007301
+   Sortie côté 2, P (bar)                1.01325
+   Sortie côté 2, h (kJ/kg)           220.793311
+   m·Cp côté 2 (W/K)                 4184.050925
+   Cp côté 2 (J/(kg·K))              4184.050925
+   Cmin (W/K)                        4184.050925
+   Rapport Cmin/Cmax (-)                0.996973
+   Écart entrée 1 - sortie 2 (K)       27.279888
+   Écart sortie 1 - entrée 2 (K)       27.333346
+   DTLM à contre-courant (K)           27.306609
+
+- ``m·Cp`` est celui de la méthode quand elle en calcule un, sinon la moyenne :math:`|Q| / |\Delta T|`.
+- Un fluide qui bout ou condense à température constante n'a pas de ``m·Cp`` fini : la ligne porte « infini (température constante) ».
+- Les noms de côté suivent le modèle : « côté 1 » et « côté 2 », « tubes » et « calandre », « fluide » et « air »,
+  « solution riche » et « solution pauvre », « frigorigène » et « secondaire ».
+
 .. _validation_ntu_shah:
 
 Validation chiffrée : Shah & Sekulic, Example 3.2

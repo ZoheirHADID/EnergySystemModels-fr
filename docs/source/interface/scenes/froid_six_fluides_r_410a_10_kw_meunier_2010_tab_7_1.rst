@@ -171,7 +171,7 @@ Validation : ch. 7, tableau 7.1 p. 183-184
 
 **Écart connu du modèle, déclaré.** Δh0 +0,4 à +0,6 %, débit aspiré -0,6 %, v1 à 3 bar 88,00 pour 88,1 ; τ 6,28 / 11,77 / 18,83 pour 6,26 / 11,74 / 18,78.
 
-**Conclusion.** Relevé du 2026-12-23 : les **15 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-24 : les **15 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

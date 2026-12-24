@@ -81,7 +81,7 @@ Validation : ch. 11, Fig. 11.1 p. 288, Fig. 11.5 p. 291
 
 **Écart connu du modèle, déclaré.** Qdesurch -0,8 % et -2,0 % : enthalpies de vapeur surchauffée de Thermoptim 0,2 à 0,4 kJ/kg au-dessus de CoolProp à la même (P, T).
 
-**Conclusion.** Relevé du 2026-12-23 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-24 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

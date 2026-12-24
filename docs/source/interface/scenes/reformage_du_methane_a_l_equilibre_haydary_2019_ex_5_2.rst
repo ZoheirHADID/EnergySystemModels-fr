@@ -82,7 +82,7 @@ Validation : ch. 5, Example 5.2 p. 108-109, Fig. 5.15 p. 111
 
 **Écart connu du modèle, déclaré.** Valeurs publiées lues sur un graphique (± 0,01). Ke du reformage à 900 °C : 1 491 bar² (NASA/Cantera) contre 1 202 (HYSYS, corrélation extrapolée au-delà de 426,85 °C).
 
-**Conclusion.** Relevé du 2026-12-23 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-24 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

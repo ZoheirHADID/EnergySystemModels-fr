@@ -91,7 +91,7 @@ Validation : ex. 16.4 p. 607 et ex. 18.2 p. 771 ; Leclerc 1999 § 4.2 p. 14
 
 **Écart connu du modèle, déclaré.** Cyclones : rendement 90,3 % contre 88,7 publié ; perte de charge 497 Pa contre 640 (rayon tangent).
 
-**Conclusion.** Relevé du 2026-12-23 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-24 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -77,7 +77,7 @@ Validation : ch. 8 Table 8.7 p. 192 ; NRTL Fig. 2.27 p. 34 ; MW Table 8.1 p. 183
 
 **Écart connu du modèle, déclaré.** Débits par constituant à ≤ 0,18 kmol/h (éthanol ORG −0,45 %, AQUA +1 %), totaux −0,07 % et +0,30 % : arrondi des courants d'alimentation et recycles non convergés exactement dans le livre. Mêmes paramètres NRTL ; HOC sans objet (pas de vapeur). test_haydary_ch7_9_decanteur_acetate_ethyle.py.
 
-**Conclusion.** Relevé du 2026-12-23 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-24 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

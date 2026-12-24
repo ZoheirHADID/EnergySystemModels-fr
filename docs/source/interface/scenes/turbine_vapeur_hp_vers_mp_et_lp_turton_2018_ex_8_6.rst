@@ -91,7 +91,7 @@ Validation : ch. 8, Example 8.6, p. 231-233
 
 **Écart connu du modèle, déclaré.** Tables de vapeur du livre contre IAPWS-95 : < 0,4 kJ/kg. Le livre écrit 0,75 x 98,14 pour 98,08 kWh isentropiques (coquille sans effet sur 73,6).
 
-**Conclusion.** Relevé du 2026-12-23 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-24 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

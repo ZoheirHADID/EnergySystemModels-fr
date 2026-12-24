@@ -68,6 +68,9 @@ Les calculateurs du paquet ``Facture``
    * - ``Facture.ProjectProfitability``, ``Facture.ActionPlanSummary``
      - Rentabilité d'une action (retour, VAN, TRI) et synthèse d'un plan d'actions
      - :doc:`rentabilite_actions`
+   * - ``Facture.EquipmentReplacement``
+     - Économie et temps de retour d'un équipement plus efficace
+     - :doc:`remplacement_equipement`
    * - ``Facture.df_utils``
      - Mise en forme des tableaux auditables
      - :doc:`guide_audit_facture`, section 10.3.5
@@ -86,6 +89,7 @@ calcule pas. Les périodes couvertes sont données page par page.
    guide_audit_facture
    etudes_tarifaires_sonelgaz
    rentabilite_actions
+   remplacement_equipement
    appoint_electrique_spot
    prix_spot_prevision
 

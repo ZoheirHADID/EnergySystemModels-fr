@@ -11,9 +11,9 @@ champs. Derrière presque chaque nœud se trouve un modèle Python de la
 bibliothèque, celui qu'on appellerait soi-même dans un script. Cette page les
 recense **tous**, famille par famille, dans l'ordre de la palette.
 
-Relevé du 2026-12-23 : **286 nœuds** enregistrés dans
+Relevé du 2026-12-24 : **287 nœuds** enregistrés dans
 ``CALC_NODES``, répartis en **15 familles**.
-274 enveloppent un modèle de la bibliothèque ; 12 sont des
+275 enveloppent un modèle de la bibliothèque ; 12 sont des
 outils propres à l'IHM (sources, sorties, capteurs, signaux, annotations).
 
 Comment lire les tableaux
@@ -73,7 +73,7 @@ Familles de la palette :
    * - Équipements de transfert
      - 15
    * - Utilitaires et outils
-     - 13
+     - 14
    * - Autres modèles
      - 9
 
@@ -2629,7 +2629,7 @@ Libellé de la palette : « Equipements de transfert » — 15 nœud(s).
 Utilitaires et outils
 ---------------------
 
-Libellé de la palette : « Utilitaires et outils » — 13 nœud(s).
+Libellé de la palette : « Utilitaires et outils » — 14 nœud(s).
 
 .. list-table::
    :header-rows: 1
@@ -2721,6 +2721,15 @@ Libellé de la palette : « Utilitaires et outils » — 13 nœud(s).
      - aucun port matière ; prise de signal
      - ``Facture.ActionPlanSummary``
      - :doc:`../010-achat-energie/rentabilite_actions`, :doc:`../010-achat-energie/index`
+   * - |ic_829| **Remplacement d'équipement (économie)**
+
+       ``energy_audit.py``
+     - Remplacement ou réglage d'un équipement : économie due au meilleur rendement, gain et temps de retour.
+
+       *Réglages* : Puissance utile (arbre, froid, chaleur) (kW), Heures de marche par an (h), Taux de charge moyen (0 à 1), Ou consommation annuelle constatée (unité/an), Rendement ou COP avant, Rendement ou COP après, Prix de l'énergie (vide = non chiffré) (monnaie/unité), Surcoût ou investissement (vide = non chiffré) (monnaie), … (10 au total)
+     - aucun port matière ; prise de signal
+     - ``Facture.EquipmentReplacement``
+     - :doc:`../010-achat-energie/remplacement_equipement`, :doc:`../010-achat-energie/index`
    * - |ic_960| **Étude de pincement**
 
        ``pinch_study.py``
@@ -3407,6 +3416,8 @@ Voir aussi
 .. |ic_805| image:: ../images/icones_ihm/rentabilite_action.svg
    :width: 28px
 .. |ic_806| image:: ../images/icones_ihm/synthese_actions.svg
+   :width: 28px
+.. |ic_829| image:: ../images/icones_ihm/remplacement_equipement.svg
    :width: 28px
 .. |ic_960| image:: ../images/icones_ihm/pinch_study.svg
    :width: 28px

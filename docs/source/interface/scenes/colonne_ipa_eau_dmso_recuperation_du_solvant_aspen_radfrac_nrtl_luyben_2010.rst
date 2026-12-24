@@ -92,7 +92,7 @@ Validation : ch. 10, Tables 10.1-10.2 p. 302, Fig. 10.14 p. 312
 
 **Écart connu du modèle, déclaré.** Cp gaz parfait et ΔH_vap de thermo, pas ceux de la banque d'Aspen : Q_C -0,36 %, Q_R +4,7 % ; profil de pression non publié (pied déduit de T(B2), linéaire) : trace de DMSO en tête 1,7e-6 pour 8,91e-8, non reproduite. DOCUMENTÉ, NON CORRIGÉ.
 
-**Conclusion.** Relevé du 2026-12-23 : les **7 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-24 : les **7 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

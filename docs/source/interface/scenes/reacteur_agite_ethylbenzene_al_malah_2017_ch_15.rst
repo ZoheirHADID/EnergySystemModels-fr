@@ -72,7 +72,7 @@ Validation : ch. 15, Fig. 15.11 p. 416 et Fig. 15.19 p. 420
 
 **Écart connu du modèle, déclaré.** SRK (kij = 0) au lieu du PSRK d'Aspen (UNIFAC, Mathias-Copeman, paramètres non publiés) : éthylène 0,01248 kmol/s pour 0,013 (-4 %), Qv -2,2 %, Q +1,3 % (enthalpie du benzène liquide d'alimentation +0,5 %). DOCUMENTÉ, NON CORRIGÉ.
 
-**Conclusion.** Relevé du 2026-12-23 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-24 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

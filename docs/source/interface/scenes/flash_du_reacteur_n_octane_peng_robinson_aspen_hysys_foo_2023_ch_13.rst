@@ -95,7 +95,7 @@ Validation : ch. 13, Table 13.4 p. 290 (courants 2 et 3)
 
 **Écart connu du modèle, déclaré.** V 6,1424 contre 6,141 (+0,02 %) ; n-octane vapeur 2,549 contre 2,538 (+0,4 %), n-butane 2,098 contre 2,107 (-0,4 %) : PR de CoolProp, kij = 0, constantes critiques de la banque HYSYS non publiées.
 
-**Conclusion.** Relevé du 2026-12-23 : les **7 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-24 : les **7 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

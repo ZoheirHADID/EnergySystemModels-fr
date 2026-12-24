@@ -70,7 +70,7 @@ Validation : ch. 43, Fig. 13 p. 43.15
 
 **Écart connu du modèle, déclaré.** Interpolation linéaire du facteur d'EER entre les 9 points relevés : 48,72 % pour 48,9 et 68,15 % pour 68,1 (lecture de la figure à ~0,3 point).
 
-**Conclusion.** Relevé du 2026-12-23 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

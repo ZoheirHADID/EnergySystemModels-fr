@@ -75,7 +75,7 @@ Validation : ch. 4 p. 99-104
 
 **Écart connu du modèle, déclaré.** Pertes par les ouvertures 5,09 % contre 5,56 : la source lit 36 kcal/(cm²·h) sur une figure, Stefan-Boltzmann donne 33,0 à 1340 °C.
 
-**Conclusion.** Relevé du 2026-12-23 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-24 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

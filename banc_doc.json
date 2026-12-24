@@ -2664,6 +2664,19 @@
    "cran_max": 5,
    "recul": null
   },
+  "docs/source/010-achat-energie/remplacement_equipement.rst": {
+   "blocs": 3,
+   "empreinte": "3a06b2a1b70d05cd",
+   "mesure": "2026-12-24T04:08",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/010-achat-energie/rentabilite_actions.rst": {
    "blocs": 5,
    "empreinte": "a4a11d0906f88822",
@@ -3126,8 +3139,8 @@
   },
   "docs/source/interface/noeud_series_chronologiques.rst": {
    "blocs": 0,
-   "empreinte": "4f8bfab8275a0015",
-   "mesure": "2026-12-17T08:28",
+   "empreinte": "dd5abea59e97b36e",
+   "mesure": "2026-12-23T21:42",
    "figures": [
     "../images/schema_noeud_series.svg"
    ],
