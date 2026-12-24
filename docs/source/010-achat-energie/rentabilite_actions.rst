@@ -272,4 +272,5 @@ Voir aussi
 
 * :doc:`../007-ipmvp/droite_energie_production` : prouver l'économie après travaux ;
 * :doc:`etudes_tarifaires_sonelgaz` : gains tarifaires en Algérie ;
-* :doc:`guide_audit_facture` : contrôler les factures avant de chiffrer un gain.
+* :doc:`guide_audit_facture` : contrôler les factures avant de chiffrer un gain ;
+* :doc:`bilan_cogeneration` et :doc:`facture_generique` : gain annuel d'une cogénération, d'une pointe écrêtée.

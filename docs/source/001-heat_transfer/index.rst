@@ -8,6 +8,7 @@ Transfert de chaleur
    :titlesonly:
 
    corps_parallelepipedique
+   bain_chaud_ouvert
    composite_wall_heat_transfer
    pipe_insulation_analysis
    epaisseur_economique

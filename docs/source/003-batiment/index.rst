@@ -13,12 +13,16 @@ classe ``BuildingRC``, et tout ce qu'elle demande.
    buildingrc
    avant_projet
    enveloppe_orientee
+   infiltration_tirage_thermique
+   chauffage_degres_jours
 
 La première page couvre le modèle de bout en bout : les équations, le besoin de
 chauffage, la question inverse, la simulation annuelle et le nœud
 ``PyqtSimulator`` *Volume de bâtiment* avec ses ports d'air. Pour estimer les
 besoins annuels d'un bâtiment à partir de ses surfaces et d'une météo, commencez
-par :doc:`avant_projet`.
+par :doc:`avant_projet`. Pour l'air qui passe par une ouverture ou une porte de quai,
+voir :doc:`infiltration_tirage_thermique`. Pour un bilan annuel de chauffage sans simulation,
+à partir des degrés-jours, voir :doc:`chauffage_degres_jours`.
 
 Il n'existe **aucun autre modèle de thermique du bâtiment** dans la
 bibliothèque. Les émetteurs (``Building.emetteur``) fournissent la puissance ;

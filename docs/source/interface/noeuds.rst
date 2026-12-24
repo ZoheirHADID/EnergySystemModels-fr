@@ -11,9 +11,9 @@ champs. Derrière presque chaque nœud se trouve un modèle Python de la
 bibliothèque, celui qu'on appellerait soi-même dans un script. Cette page les
 recense **tous**, famille par famille, dans l'ordre de la palette.
 
-Relevé du 2026-12-24 : **287 nœuds** enregistrés dans
+Relevé du 2026-12-24 : **295 nœuds** enregistrés dans
 ``CALC_NODES``, répartis en **15 familles**.
-275 enveloppent un modèle de la bibliothèque ; 12 sont des
+283 enveloppent un modèle de la bibliothèque ; 12 sont des
 outils propres à l'IHM (sources, sorties, capteurs, signaux, annotations).
 
 Comment lire les tableaux
@@ -73,7 +73,7 @@ Familles de la palette :
    * - Équipements de transfert
      - 15
    * - Utilitaires et outils
-     - 14
+     - 22
    * - Autres modèles
      - 9
 
@@ -2295,7 +2295,7 @@ Libellé de la palette : « Machines tournantes » — 42 nœud(s).
        *Réglages* : Puissance nominale à l'arbre (kW), Rendement nominal, Puissance absorbée à vide (kW), Puissance à l'arbre (kW), Facteur de puissance nominal, Puissance réactive à vide (kvar), Tension entre phases (V), Charge maximale admise
      - aucun port matière ; prise de signal
      - ``Electrical.InductionMotor``
-     - :doc:`../012-electrical/moteur_variateur`
+     - :doc:`../012-electrical/moteur_variateur`, :doc:`../012-electrical/charge_moteur_mesuree`
    * - |ic_768| **Moteur (circuit équivalent)**
 
        ``electrical_design.py``
@@ -2304,7 +2304,7 @@ Libellé de la palette : « Machines tournantes » — 42 nœud(s).
        *Réglages* : Tension entre phases (V), Fréquence (Hz), Paires de pôles, Résistance du stator (ohm), Réactance de fuite du stator (ohm), Résistance du rotor ramenée (ohm), Réactance de fuite du rotor ramenée (ohm), Réactance magnétisante (ohm), … (13 au total)
      - aucun port matière ; prise de signal
      - ``Electrical.InductionMotor``
-     - :doc:`../012-electrical/moteur_variateur`
+     - :doc:`../012-electrical/moteur_variateur`, :doc:`../012-electrical/charge_moteur_mesuree`
    * - |ic_769| **Moteur avec variateur**
 
        ``electrical_design.py``
@@ -2629,7 +2629,7 @@ Libellé de la palette : « Equipements de transfert » — 15 nœud(s).
 Utilitaires et outils
 ---------------------
 
-Libellé de la palette : « Utilitaires et outils » — 14 nœud(s).
+Libellé de la palette : « Utilitaires et outils » — 22 nœud(s).
 
 .. list-table::
    :header-rows: 1
@@ -2730,6 +2730,78 @@ Libellé de la palette : « Utilitaires et outils » — 14 nœud(s).
      - aucun port matière ; prise de signal
      - ``Facture.EquipmentReplacement``
      - :doc:`../010-achat-energie/remplacement_equipement`, :doc:`../010-achat-energie/index`
+   * - |ic_841| **Charge d'un moteur (audit)**
+
+       ``audit_measurements.py``
+     - Taux de charge d'un moteur asynchrone en service, estimé par le glissement ou par le courant (audit).
+
+       *Réglages* : Puissance nominale à l'arbre (kW), Puissance absorbée mesurée (vide = sans rendement) (kW), Vitesse mesurée (tr/min), Vitesse nominale (plaque) (tr/min), Vitesse de synchronisme (tr/min), Tension mesurée (vide = nominale) (V), Tension nominale (V), Courant mesuré en charge (A), … (11 au total)
+     - aucun port matière ; prise de signal
+     - ``Electrical.MotorLoadEstimate``
+     - :doc:`../012-electrical/charge_moteur_mesuree`
+   * - |ic_842| **Eau d'une tour de refroidissement**
+
+       ``audit_measurements.py``
+     - Eau d'une tour de refroidissement : évaporation, entraînement, purge, appoint, coût, effet des cycles.
+
+       *Réglages* : Puissance rejetée (kW), Part rejetée par évaporation (0 à 1), Température de l'eau (°C), Ou évaporation mesurée (m³/h), Cycles de concentration, Ou sels de l'eau d'appoint (mg/L), et sels admis dans l'eau en circulation (mg/L), Cycles après l'action (vide = aucune), … (16 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.CoolingTower.CoolingTowerWaterBalance``
+     - :doc:`../002-thermodynamic_cycles/eau_tour_refroidissement`
+   * - |ic_843| **Infiltration par tirage thermique**
+
+       ``audit_measurements.py``
+     - Air qui traverse un bâtiment par tirage thermique, et chaleur perdue : deux ouvertures, ou une grande porte.
+
+       *Réglages* : Température intérieure (°C), Température extérieure (°C), Section de l'ouverture (ou de la porte) (m²), Hauteur entre ouvertures (ou de la porte) (m), Section de la seconde ouverture (vide = bien plus grande) (m²), Coefficient de débit (vide = calculé), Porte : part efficace de la section, Porte : part efficace de la hauteur, … (14 au total)
+     - aucun port matière ; prise de signal
+     - ``Building.StackInfiltration``
+     - :doc:`../003-batiment/infiltration_tirage_thermique`
+   * - |ic_844| **Pertes d'un bain chaud ouvert**
+
+       ``audit_measurements.py``
+     - Pertes de la surface d'un bain d'eau chaude ouvert (évaporation, convection, rayonnement) et gain d'une couverture.
+
+       *Réglages* : Température du bain (°C), Longueur de la surface (m), Largeur de la surface (m), Température de l'air (°C), Humidité relative de l'air (0 à 1), Température des parois (vide = celle de l'air) (°C), Vitesse d'air sur le bain (modèle vitesse d'air) (m/s), Émissivité de l'eau, … (17 au total)
+     - aucun port matière ; prise de signal
+     - ``HeatTransfer.OpenTankLoss``
+     - :doc:`../001-heat_transfer/bain_chaud_ouvert`
+   * - |ic_845| **Chauffage par degrés-jours**
+
+       ``audit_balances.py``
+     - Consommation annuelle de chauffage par les degrés-jours, et économie avant / après.
+
+       *Réglages* : Coefficient de pertes K (parois et air) (W/K), Ou puissance de dimensionnement (kW), Température extérieure de base (°C), Température intérieure (°C), Degrés-jours (une seule base) (K.j/an), Base de ces degrés-jours (°C), Ou table {base °C: degrés-jours}, Apports gratuits moyens (avec la table) (kW), … (20 au total)
+     - aucun port matière ; prise de signal
+     - ``Building.DegreeDayHeating``
+     - :doc:`../003-batiment/chauffage_degres_jours`
+   * - |ic_846| **Cogénération ou production séparée**
+
+       ``audit_balances.py``
+     - Cogénération comparée à la production séparée (chaudière et réseau) : énergie, énergie primaire, gain, retour.
+
+       *Réglages* : Puissance électrique (kW), Puissance de chaleur récupérée (kW), Rendement du moteur (ou électrique), Rendement de l'alternateur (1 = déjà compris), Part récupérée de la chaleur perdue, Ou rendement global, Heures de marche (h/an), Besoin d'électricité (vide = tout consommé) (kWh/an), … (17 au total)
+     - aucun port matière ; prise de signal
+     - ``Facture.CogenerationBalance``
+     - :doc:`../010-achat-energie/bilan_cogeneration`, :doc:`../010-achat-energie/index`
+   * - |ic_847| **Facture d'électricité générique**
+
+       ``audit_tariffs.py``
+     - Facture d'électricité générique : énergie, prime de puissance, facteur de puissance, taxe ; facteur de charge, économie.
+
+       *Réglages* : Énergie (nombre, ou liste par poste) (kWh), Prix de l'énergie (nombre ou liste) (monnaie/kWh), Largeur des tranches d'énergie (liste) (kWh), Ajustement par kWh (monnaie/kWh), Puissance de pointe mesurée (kW), Prime de puissance (nombre ou liste) (monnaie/kW), Largeur des tranches de puissance (liste) (kW), Pointe antérieure, déjà corrigée (kW), … (25 au total)
+     - aucun port matière ; prise de signal
+     - ``Facture.GenericTariff``
+     - :doc:`../010-achat-energie/facture_generique`, :doc:`../010-achat-energie/index`
+   * - |ic_848| **Stockage de glace**
+
+       ``audit_tariffs.py``
+     - Stockage de glace : taille du groupe froid et du stock, énergie, coût et gain, à partir de 24 charges horaires.
+
+       *Réglages* : Charge froide horaire (liste de 24) (kW), Début des heures creuses (h), Fin des heures creuses (h), COP en froid direct, COP en production de glace, Part de la puissance nominale en glace, Rendement du stock (1 = sans perte), Volume du bac (m³/kWh), … (16 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.Refrigeration.IceStorageStrategy``
+     - :doc:`../002-thermodynamic_cycles/stockage_glace`
    * - |ic_960| **Étude de pincement**
 
        ``pinch_study.py``
@@ -3418,6 +3490,22 @@ Voir aussi
 .. |ic_806| image:: ../images/icones_ihm/synthese_actions.svg
    :width: 28px
 .. |ic_829| image:: ../images/icones_ihm/remplacement_equipement.svg
+   :width: 28px
+.. |ic_841| image:: ../images/icones_ihm/charge_moteur.svg
+   :width: 28px
+.. |ic_842| image:: ../images/icones_ihm/eau_tour_refroidissement.svg
+   :width: 28px
+.. |ic_843| image:: ../images/icones_ihm/tirage_thermique.svg
+   :width: 28px
+.. |ic_844| image:: ../images/icones_ihm/bain_ouvert.svg
+   :width: 28px
+.. |ic_845| image:: ../images/icones_ihm/degres_jours.svg
+   :width: 28px
+.. |ic_846| image:: ../images/icones_ihm/cogeneration.svg
+   :width: 28px
+.. |ic_847| image:: ../images/icones_ihm/facture_generique.svg
+   :width: 28px
+.. |ic_848| image:: ../images/icones_ihm/stockage_glace.svg
    :width: 28px
 .. |ic_960| image:: ../images/icones_ihm/pinch_study.svg
    :width: 28px

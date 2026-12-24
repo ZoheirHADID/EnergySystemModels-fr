@@ -410,6 +410,8 @@ Deux modes de calcul :
 * **RATING** (hors-conception) : ``tower_C`` imposé (caractéristique disponible)
   → résout ``To_degC`` par bissection.
 
+Pour l'eau consommée (évaporation, purge, appoint et coût), voir :doc:`eau_tour_refroidissement`.
+
 .. figure:: ../images/scene_tour_de_refroidissement_ashrae_2008_ch_39_ex_1.svg
    :alt: Trois sources d'eau chaude alimentant chacune une tour de refroidissement
    :align: center

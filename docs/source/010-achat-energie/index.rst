@@ -71,6 +71,12 @@ Les calculateurs du paquet ``Facture``
    * - ``Facture.EquipmentReplacement``
      - Économie et temps de retour d'un équipement plus efficace
      - :doc:`remplacement_equipement`
+   * - ``Facture.CogenerationBalance``
+     - Cogénération contre réseau et chaudière : énergie primaire, gain, temps de retour
+     - :doc:`bilan_cogeneration`
+   * - ``Facture.GenericTariff``
+     - Tout pays, prix saisis : tranches, postes, prime de puissance, cos φ, seconde situation
+     - :doc:`facture_generique`
    * - ``Facture.df_utils``
      - Mise en forme des tableaux auditables
      - :doc:`guide_audit_facture`, section 10.3.5
@@ -90,6 +96,8 @@ calcule pas. Les périodes couvertes sont données page par page.
    etudes_tarifaires_sonelgaz
    rentabilite_actions
    remplacement_equipement
+   bilan_cogeneration
+   facture_generique
    appoint_electrique_spot
    prix_spot_prevision
 

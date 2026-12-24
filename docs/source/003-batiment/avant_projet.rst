@@ -311,4 +311,6 @@ Voir aussi
 
 - :doc:`enveloppe_orientee` — décrire chaque paroi séparément ;
 - :doc:`buildingrc` — les équations et les réglages avancés ;
+- :doc:`infiltration_tirage_thermique` — l'air perdu par une ouverture ou une grande porte ;
+- :doc:`chauffage_degres_jours` — un bilan annuel de chauffage, sans calcul horaire ;
 - :doc:`../008-meteo/index` — les données météo.

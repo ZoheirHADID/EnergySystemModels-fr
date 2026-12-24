@@ -4311,3 +4311,11 @@ expliqués dans la page.
 - **Contrôles.** Banc 190 pages au cran 5 sur 379, sans recul. Cliquet 0 nom faux. Sphinx 0 avertissement.
 - **Version.** 202612240400.
 - **Suivant.** Charge d'un moteur, eau de tour, tirage thermique, bain ouvert, et les scènes de Beggs et Capehart.
+
+## it. 301 (24/12/2026, 6 h)
+
+- **Demande de Zoheir.** Livres d'audit énergétique : huit pages neuves, toutes au cran 5 : `charge_moteur_mesuree`, `eau_tour_refroidissement`, `infiltration_tirage_thermique`, `bain_chaud_ouvert`, `chauffage_degres_jours`, `bilan_cogeneration`, `facture_generique`, `stockage_glace`.
+- **Bibliothèque.** Sept défauts trouvés en documentant : six corrigés avant publication (vitesse d'air ignorée sans message, traitement plus cher non déduit, prime oubliée, profil NumPy refusé, changement d'énergie) ; reste : `IceStorageStrategy` exige les données de glace même sans stockage (dit dans la page).
+- **Scènes.** 239 fiches, dont neuf nouvelles. Catalogue : 295 nœuds, 0 modèle sans page.
+- **Contrôles.** Banc 198 pages au cran 5 sur 387, sans recul. Cliquet 0 nom faux. Sphinx 0 avertissement.
+- **Version.** 202612240700.

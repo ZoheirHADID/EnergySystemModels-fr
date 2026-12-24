@@ -252,5 +252,7 @@ Renvois
 - :doc:`meteociel` — ``MeteoCiel_histoScraping`` applique ``DJU_costic`` à chaque
   jour et somme les colonnes ``DJU_Chauffage`` et ``DJU_Rafraichissement`` par
   mois (``df_month``) et par année (``df_year``).
+- :doc:`../003-batiment/chauffage_degres_jours` — passer des degrés-jours à la
+  consommation annuelle de chauffage et à l'économie d'une isolation.
 - :doc:`../007-ipmvp/index` — les DJU comme variable explicative du modèle de
   référence.

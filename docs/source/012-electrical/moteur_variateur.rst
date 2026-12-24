@@ -289,6 +289,7 @@ Trois nœuds reprennent ces classes : « Moteur à charge partielle », « Moteu
 Voir aussi
 ----------
 
+- :doc:`charge_moteur_mesuree` — estimer la charge d'un moteur en service (vitesse ou courant) ;
 - :doc:`index` — compensation du réactif d'un moteur et pertes de transformateur ;
 - :doc:`../002-thermodynamic_cycles/pompe` — puissance à l'arbre d'une pompe ;
 - :doc:`../005-aeraulic/index` — ventilateurs et réseaux d'air ;

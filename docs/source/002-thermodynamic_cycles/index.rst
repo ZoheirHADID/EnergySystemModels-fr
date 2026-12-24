@@ -28,6 +28,7 @@ Cycles thermodynamiques
    aerorefrigerant
    chiller
    groupe_froid_charge_partielle
+   stockage_glace
    condenseur_evaporateur
    echangeur_tubes_segmentes
    givrage
@@ -36,6 +37,7 @@ Cycles thermodynamiques
    froid_absorption
    absorption_froid_negatif
    ejecteur_tour_refroidissement
+   eau_tour_refroidissement
    combustion_moteurs
    hydrogene_piles
    ballon_stratifie

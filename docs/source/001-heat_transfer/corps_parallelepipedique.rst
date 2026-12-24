@@ -139,6 +139,7 @@ Pièges d'usage
   froide que l'ambiance, par exemple une cuve froide) fait échouer le calcul avec
   ``TypeError: type complex doesn't define __round__ method`` : le modèle ne
   traite que la perte d'un corps plus chaud que l'air.
+- **Bain ouvert** : l'évaporation à la surface n'est pas comptée ici. Voir :doc:`bain_chaud_ouvert`.
 
 Explication du modèle
 ----------------------

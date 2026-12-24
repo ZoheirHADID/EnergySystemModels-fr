@@ -1,6 +1,19 @@
 {
  "version": 1,
  "pages": {
+  "docs/source/001-heat_transfer/bain_chaud_ouvert.rst": {
+   "blocs": 3,
+   "empreinte": "c3f21cd883c3f9d1",
+   "mesure": "2026-12-24T05:35",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/001-heat_transfer/composite_wall_heat_transfer.rst": {
    "blocs": 11,
    "empreinte": "5fcee3c0c8d363aa",
@@ -550,6 +563,19 @@
    "figures": [
     "../images/scene_distillation_discontinue_rayleigh_et_reflux_seader_2011_korovessi_2006.svg"
    ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/002-thermodynamic_cycles/eau_tour_refroidissement.rst": {
+   "blocs": 3,
+   "empreinte": "df3f26b675bee43e",
+   "mesure": "2026-12-24T05:35",
+   "figures": [],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -1109,6 +1135,19 @@
    "cran_max": 5,
    "recul": null
   },
+  "docs/source/002-thermodynamic_cycles/stockage_glace.rst": {
+   "blocs": 4,
+   "empreinte": "34093634c5d34dca",
+   "mesure": "2026-12-24T05:36",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/002-thermodynamic_cycles/turbine.rst": {
    "blocs": 7,
    "empreinte": "ed1557a89f08ea58",
@@ -1377,6 +1416,19 @@
    "cran_max": 5,
    "recul": null
   },
+  "docs/source/003-batiment/chauffage_degres_jours.rst": {
+   "blocs": 4,
+   "empreinte": "df73481e96b6c4b8",
+   "mesure": "2026-12-24T05:35",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/003-batiment/enveloppe_orientee.rst": {
    "blocs": 6,
    "empreinte": "c1e61abe205d44bd",
@@ -1403,6 +1455,19 @@
    "cran": 0,
    "nom": "sans exemple",
    "cran_max": 0,
+   "recul": null
+  },
+  "docs/source/003-batiment/infiltration_tirage_thermique.rst": {
+   "blocs": 3,
+   "empreinte": "7372db921a66bad5",
+   "mesure": "2026-12-24T05:35",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
    "recul": null
   },
   "docs/source/004-hydraulic/TA_valve.rst": {
@@ -2450,6 +2515,19 @@
    "cran_max": 5,
    "recul": null
   },
+  "docs/source/010-achat-energie/bilan_cogeneration.rst": {
+   "blocs": 4,
+   "empreinte": "727ee5f8d4ffb16b",
+   "mesure": "2026-12-24T05:35",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/010-achat-energie/contrat_electricite.rst": {
    "blocs": 14,
    "empreinte": "7e9733dc608403dc",
@@ -2598,6 +2676,19 @@
     "../../images/010_turpe_hta_lu_pm_plot.svg",
     "../../images/010_turpe_hta_lu_pm_plot_detail.svg"
    ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/010-achat-energie/facture_generique.rst": {
+   "blocs": 4,
+   "empreinte": "25ee3988cadbfd31",
+   "mesure": "2026-12-24T05:36",
+   "figures": [],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -2844,6 +2935,19 @@
    "blocs": 5,
    "empreinte": "e0a35e464bcaee82",
    "mesure": "2026-12-23T01:34",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/012-electrical/charge_moteur_mesuree.rst": {
+   "blocs": 3,
+   "empreinte": "6867fa892a7a4323",
+   "mesure": "2026-12-24T05:35",
    "figures": [],
    "blocage": null,
    "motif": "",

@@ -14,7 +14,8 @@ seules données de **plaque signalétique** :
   (``TransformerEnergyBalance``).
 
 Pour un moteur à charge partielle ou alimenté par un variateur de vitesse, voir
-:doc:`moteur_variateur`. Pour un câble, une batterie de condensateurs, une batterie de
+:doc:`moteur_variateur`. Pour estimer la charge d'un moteur en service avec un tachymètre ou une
+pince, voir :doc:`charge_moteur_mesuree`. Pour un câble, une batterie de condensateurs, une batterie de
 secours ou un éclairage, voir :doc:`cables_batterie_eclairage`. Pour les pertes et le
 refroidissement d'un alternateur, voir :doc:`alternateur`.
 
@@ -22,6 +23,7 @@ refroidissement d'un alternateur, voir :doc:`alternateur`.
    :maxdepth: 1
 
    moteur_variateur
+   charge_moteur_mesuree
    cables_batterie_eclairage
    alternateur
 

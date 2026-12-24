@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Stockage de glace">
+  <title>Stockage de glace</title>
+  <desc>Bac isolé, cristal de glace et lune des heures creuses.</desc>
+  <metadata>{"standard": "pictogramme ESM", "name": "Stockage de glace", "ports": []}</metadata>
+  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="2" width="60" height="60" rx="8"/>
+    <path d="M10 24 V56 H54 V24 M10 30 H54"/>
+    <path d="M32 33 V53 M23.3 38 L40.7 48 M40.7 38 L23.3 48" stroke="#2f7fd7"/>
+    <path d="M29 35 L32 38 L35 35 M29 51 L32 48 L35 51" stroke="#2f7fd7"/>
+    <path d="M47 8 A8 8 0 1 0 55 18 A7 7 0 0 1 47 8 Z" stroke="#e08a00"/>
+  </g>
+</svg>

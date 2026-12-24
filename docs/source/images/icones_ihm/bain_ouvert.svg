@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Bain chaud ouvert">
+  <title>Bain chaud ouvert</title>
+  <desc>Cuve ouverte, vapeur et boules flottantes.</desc>
+  <metadata>{"standard": "pictogramme ESM", "name": "Bain chaud ouvert", "ports": []}</metadata>
+  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="2" width="60" height="60" rx="8"/>
+    <path d="M10 28 V54 H54 V28"/>
+    <path d="M10 38 H30" stroke="#2f7fd7" stroke-width="3"/>
+    <circle cx="35" cy="37" r="4" stroke="#2e9e5b"/>
+    <circle cx="43" cy="37" r="4" stroke="#2e9e5b"/>
+    <circle cx="50" cy="37" r="3" stroke="#2e9e5b"/>
+    <path d="M16 31 C12 25 20 22 16 14 M25 31 C21 25 29 22 25 14" stroke="#c0392b"/>
+    <path d="M18 48 H46" stroke="#d7a12f" stroke-width="3"/>
+  </g>
+</svg>

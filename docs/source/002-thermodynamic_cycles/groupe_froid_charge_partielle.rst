@@ -274,4 +274,5 @@ Voir aussi
 ----------
 
 - :doc:`chiller` — le cycle au point nominal, et le modèle de Gordon & Ng qui tient compte des températures d'eau ;
-- :doc:`compressor` — le rendement d'un compresseur à charge partielle.
+- :doc:`compressor` — le rendement d'un compresseur à charge partielle ;
+- :doc:`stockage_glace` — produire la glace la nuit pour réduire le groupe et la pointe.
