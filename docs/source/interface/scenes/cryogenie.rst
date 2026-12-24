@@ -16,7 +16,7 @@ Cryogenie
 
 **Ce qu'elle montre.** La liquéfaction du méthane par le procédé de Linde le plus simple : compression à 100 bar, refroidissement à 210 K (−63 °C), détente de Joule-Thomson à 1 bar, séparation du liquide et de la vapeur (qui serait recyclée).
 
-**Nœuds employés** (11 nœuds, 10 liaisons) : Compresseur ×3, Heater_Cooler ×3, Sortie ×2, Source, Détendeur, Ballon de flash.
+**Nœuds employés** (20 nœuds, 19 liaisons) : Capteur ×9, Compresseur ×3, Heater_Cooler ×3, Sortie ×2, Source, Détendeur, Ballon de flash.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Cryogenie**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -64,6 +64,18 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Methane liquide
      - Sortie
      - Température (°C) = -161.6 °C ; Pression (bar) = 1.000 bar ; Débit (kg/h) = 661.319 kg/h
+   * - Sortie : Compression 5 bar
+     - Capteur
+     - 127.6 °C ; 5.00 bar
+   * - Sortie : Refroid. 280K (1)
+     - Capteur
+     - 6.9 °C ; 5.00 bar
+   * - Sortie : Compression 25 bar
+     - Capteur
+     - 129.5 °C ; 25.00 bar
+   * - …
+     - 
+     - 6 autres nœuds non reproduits
 
 Validation
 ----------

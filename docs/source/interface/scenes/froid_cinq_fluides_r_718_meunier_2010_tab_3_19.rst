@@ -8,7 +8,7 @@ Froid - cinq fluides R-718 (Meunier 2010 tab. 3.19)
 .. figure:: ../../images/scene_froid_cinq_fluides_r_718_meunier_2010_tab_3_19.svg
    :alt: Scène Froid - cinq fluides R-718 (Meunier 2010 tab. 3.19)
    :align: center
-   :width: 528px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Froid - cinq fluides R-718 (Meunier 2010 tab. 3.19)
 
 **Ce qu'elle montre.** R-718, évaporation 2 °C, condensation 40 °C, sous-refroidissement 5 K, surchauffe 10 K, compression isentropique
 
-**Nœuds employés** (6 nœuds, 5 liaisons) : Bouclage (recyclage), Compresseur, Condenseur, Détendeur, Evaporateur, Libelle.
+**Nœuds employés** (10 nœuds, 9 liaisons) : Capteur ×4, Bouclage (recyclage), Compresseur, Condenseur, Détendeur, Evaporateur, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - cinq fluides R-718 (Meunier 2010 tab. 3.19)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -49,6 +49,18 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Meunier, Rivet et al., Froid industriel, 2e éd. (Dunod 2010), tableau 3.19 p. 114-115 ; R-718 : évaporation 2 °C, condensation 40 °C, sous-refroidissement 5 K, surchauffe 10 K, ; compression isentropique. Publié : COP 5.69 ; τ 10.5 ; refoulement 231.5 °C ; ; q0 2377 kJ/kg ; 12.75 kJ/m³.
+   * - Sortie : Compresseur
+     - Capteur
+     - 231.2 °C ; 0.07 bar
+   * - Sortie : Condenseur
+     - Capteur
+     - 35.0 °C ; 0.07 bar
+   * - Sortie : Détendeur
+     - Capteur
+     - 2.0 °C ; 0.01 bar
+   * - Sortie : Évaporateur
+     - Capteur
+     - 12.0 °C ; 0.01 bar
 
 Validation : ch. 3, tableau 3.19 p. 114-115
 -------------------------------------------

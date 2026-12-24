@@ -16,7 +16,7 @@
 
 **Ce qu'elle montre.** Deux étages au R507A avec deux piquages : l'un sous-refroidit le liquide dans un échangeur avant le détendeur BP, l'autre désurchauffe le refoulement BP par injection.
 
-**Nœuds employés** (14 nœuds, 16 liaisons) : Détendeur ×3, Diviseur ×2, Compresseur ×2, Mélangeur fluides ×2, Bouclage (recyclage), Condenseur, Évapocondenseur, Evaporateur, Libelle.
+**Nœuds employés** (25 nœuds, 27 liaisons) : Capteur ×11, Détendeur ×3, Diviseur ×2, Compresseur ×2, Mélangeur fluides ×2, Bouclage (recyclage), Condenseur, Évapocondenseur, Evaporateur, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Cycles frigorifiques > 3 - Bi-etage inj. partielle - sous-refroid. et desurchauffe**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -31,48 +31,39 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Nœud
      - Type
      - Valeurs affichées
-   * - Bouclage - Refoulement HP
-     - Bouclage (recyclage)
-     - Résidu relatif (-) = 3.93e-11 ; Itérations = 1 ; Statut = convergé
-   * - Condenseur
-     - Condenseur
-     - Q_cond (kW) = 157.806 ; Tcond(°C) = 40.00
-   * - Piquage desurchauffe
-     - Diviseur
-     - Débit sortie 1 (kg/s) = 0.1372 ; Débit sortie 2 (kg/s) = 1.0356
-   * - Detendeur de desurchauffe
-     - Détendeur
-     - Q_exp (kW) = 0.000 ; Tcond(°C) = -2.95
-   * - Piquage sous-refroidisseur
-     - Diviseur
-     - Débit sortie 1 (kg/s) = 0.3417 ; Débit sortie 2 (kg/s) = 0.6939
-   * - Detendeur sous-refroidisseur
-     - Détendeur
-     - Q_exp (kW) = 0.000 ; Tcond(°C) = -2.95
-   * - Sous-refroidisseur
-     - Évapocondenseur
-     - Puissance (kW) = 37.223 ; T° sortie chaud (°C) = 2.05 ; T° sortie froid (°C) = 2.07
-   * - Detendeur BP
-     - Détendeur
-     - Q_exp (kW) = 0.000 ; Tcond(°C) = -35.00
-   * - Evaporateur
-     - Evaporateur
-     - Q_evap (kW) = 100.000 ; Tevap(°C) = -35.00
-   * - Compresseur BP
-     - Compresseur
-     - Q_comp(kW) = 22.042 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 15.96
-   * - Mélangeur - aspiration HP
-     - Mélangeur fluides
-     - T° sortie (°C) = 11.35 ; Débit mélangé (kg/s) = 1.0356 ; Enthalpie sortie (kJ/kg) = 374.383
-   * - Compresseur HP
-     - Compresseur
-     - Q_comp(kW) = 35.764 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 50.76
-   * - Mélangeur - injection de désurchauffe
-     - Mélangeur fluides
-     - T° sortie (°C) = -2.93 ; Débit mélangé (kg/s) = 1.1728 ; Enthalpie sortie (kJ/kg) = 360.598
-   * - Description
-     - Libelle
-     - Texte = Bi-etage injection partielle, sous-refroidissement + desurchauffe R507A ; Point de conception : Q0 = 100.0 kW, W = 57.8 kW, COP = 1.73
+   * - Sortie : Condenseur
+     - Capteur
+     - 38.0 °C ; 18.70 bar
+   * - Sortie : Detendeur de desurchauffe
+     - Capteur
+     - -2.9 °C ; 5.68 bar
+   * - Sortie : Detendeur sous-refroidisseur
+     - Capteur
+     - -2.9 °C ; 5.68 bar
+   * - Sortie : Sous-refroidisseur
+     - Capteur
+     - 2.1 °C ; 18.70 bar
+   * - Sortie : Sous-refroidisseur
+     - Capteur
+     - 2.1 °C ; 5.68 bar
+   * - Sortie : Detendeur BP
+     - Capteur
+     - -35.0 °C ; 1.73 bar
+   * - Sortie : Evaporateur
+     - Capteur
+     - -30.0 °C ; 1.73 bar
+   * - Sortie : Compresseur BP
+     - Capteur
+     - 16.0 °C ; 5.68 bar
+   * - Sortie : Mélangeur
+     - Capteur
+     - 11.4 °C ; 5.68 bar
+   * - Sortie : Compresseur HP
+     - Capteur
+     - 50.8 °C ; 18.70 bar
+   * - Sortie : Mélangeur
+     - Capteur
+     - -2.9 °C ; 5.68 bar
 
 Validation
 ----------

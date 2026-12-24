@@ -16,7 +16,7 @@ Turbine a gaz - modele detaille
 
 **Ce qu'elle montre.** Une turbine à gaz détaillée : air comprimé, injection d'un débit de combustible par un mélangeur, chambre de combustion (réchauffeur à 1065 °C), turbine, avec des nœuds *Sortie* intermédiaires.
 
-**Nœuds employés** (10 nœuds, 9 liaisons) : Sortie ×4, Source ×2, Compresseur, Heater_Cooler, Mélangeur, Turbine.
+**Nœuds employés** (14 nœuds, 13 liaisons) : Sortie ×4, Capteur ×4, Source ×2, Compresseur, Heater_Cooler, Mélangeur, Turbine.
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Turbine a gaz - modele detaille**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -58,6 +58,18 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Output
      - Sortie
      - Température (°C) = 424.1 °C ; Pression (bar) = 1.000 bar ; Débit (kg/h) = 3780.000 kg/h
+   * - Sortie : Compresseur
+     - Capteur
+     - 413.2 °C ; 16.00 bar
+   * - Sortie : Heater_Cooler
+     - Capteur
+     - 1065.0 °C ; 16.00 bar
+   * - Sortie : Mélangeur
+     - Capteur
+     - 394.7 °C ; 16.00 bar
+   * - Sortie : Turbine
+     - Capteur
+     - 424.1 °C ; 1.00 bar
 
 Validation
 ----------

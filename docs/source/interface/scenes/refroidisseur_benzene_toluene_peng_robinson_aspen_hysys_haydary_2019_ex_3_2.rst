@@ -8,7 +8,7 @@ Refroidisseur benzene-toluene, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 3.2)
 .. figure:: ../../images/scene_refroidisseur_benzene_toluene_peng_robinson_aspen_hysys_haydary_2019_ex_3_2.svg
    :alt: Scène Refroidisseur benzene-toluene, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 3.2)
    :align: center
-   :width: 501px
+   :width: 584px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Refroidisseur benzene-toluene, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 3.2)
 
 **Ce qu'elle montre.** 6 000 kg/h de benzène-toluène (44 % mol) du point de bulle à 101 kPa jusqu'à 30 °C
 
-**Nœuds employés** (7 nœuds, 4 liaisons) : Source ×2, Heater_Cooler ×2, Sortie ×2, Libelle.
+**Nœuds employés** (9 nœuds, 6 liaisons) : Source ×2, Heater_Cooler ×2, Sortie ×2, Capteur ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Refroidisseur benzene-toluene, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 3.2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -52,6 +52,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Haydary 2019, ch. 3, Example 3.2 p. 67-69, Fig. 3.8 (HYSYS, Peng-Robinson) ; Publié : 15 130 kg/h d'eau 15 -> 25 °C, soit 175,9 kW (enthalpie de l'eau IAPWS). ; Côté eau : puissance du côté chaud reportée (181.686 kW), débit calculé.
+   * - Sortie : Refroidisseur, bulle -> 30 °C
+     - Capteur
+     - 30.0 °C ; 1.01 bar
+   * - Sortie : Eau de refroidissement, 15 -> 25 °C
+     - Capteur
+     - 25.0 °C ; 1.01 bar
 
 Validation : ch. 3, Example 3.2 p. 67-69, Fig. 3.8
 --------------------------------------------------

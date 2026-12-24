@@ -8,7 +8,7 @@ Compresseur de gaz naturel, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 4.2)
 .. figure:: ../../images/scene_compresseur_de_gaz_naturel_peng_robinson_aspen_hysys_haydary_2019_ex_4_2.svg
    :alt: Scène Compresseur de gaz naturel, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 4.2)
    :align: center
-   :width: 497px
+   :width: 564px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Compresseur de gaz naturel, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 4.2)
 
 **Ce qu'elle montre.** 10^6 Nm3/j de gaz naturel à 25 °C, 55 -> 82,5 bar, rendement polytropique 0,76
 
-**Nœuds employés** (4 nœuds, 2 liaisons) : Source, Compresseur, Sortie, Libelle.
+**Nœuds employés** (5 nœuds, 3 liaisons) : Source, Compresseur, Sortie, Libelle, Capteur.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Compresseur de gaz naturel, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 4.2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -43,6 +43,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Haydary 2019, ch. 4, Example 4.2 p. 89-92, Table 4.2 (HYSYS, Peng-Robinson) ; CH4 92 / C2H6 3 / C3H8 2 / N2 2,5 / CO2 0,5 % mol ; rapport 1,5 ; rendement polytropique 0,76. ; Publié : 62,7 °C en sortie, 642,5 kW.
+   * - Sortie : Compresseur centrifuge, 55 -> 82,5 bar
+     - Capteur
+     - 62.9 °C ; 82.50 bar
 
 Validation : ch. 4, Example 4.2 p. 89-92, Table 4.2, Fig. 4.10
 --------------------------------------------------------------

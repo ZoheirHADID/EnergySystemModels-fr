@@ -8,7 +8,7 @@ Air humide - melange adiabatique (ASHRAE 2021 ex. 4)
 .. figure:: ../../images/scene_air_humide_melange_adiabatique_ashrae_2021_ex_4.svg
    :alt: Scène Air humide - melange adiabatique (ASHRAE 2021 ex. 4)
    :align: center
-   :width: 469px
+   :width: 517px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les

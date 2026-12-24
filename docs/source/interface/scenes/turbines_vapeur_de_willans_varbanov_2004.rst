@@ -8,7 +8,7 @@ Turbines vapeur de Willans (Varbanov 2004)
 .. figure:: ../../images/scene_turbines_vapeur_de_willans_varbanov_2004.svg
    :alt: Scène Turbines vapeur de Willans (Varbanov 2004)
    :align: center
-   :width: 379px
+   :width: 561px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Turbines vapeur de Willans (Varbanov 2004)
 
 **Ce qu'elle montre.** HP 42 bara / 400 °C -> MP 9,6 bara, turbines T3 et T4
 
-**Nœuds employés** (9 nœuds, 4 liaisons) : Source ×4, Turbine vapeur (Willans) ×4, Libelle.
+**Nœuds employés** (13 nœuds, 8 liaisons) : Source ×4, Turbine vapeur (Willans) ×4, Capteur ×4, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Turbines vapeur de Willans (Varbanov 2004)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -58,6 +58,18 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Varbanov, Doyle & Smith, Chem. Eng. Res. Des. 82 (2004) 561, étude de cas : ; Table 9 p. 574 (L, B, A = 0), Fig. 24 et 25 : HP 42 bara / 400 °C -> MP 9,6 bara. ; Publié : T3 0,092 / 4,545 MW ; T4 0,520 / 4,686 MW.
+   * - Sortie : Turbine T3, Fig. 24 (20,0 t/h)
+     - Capteur
+     - 366.6 °C ; 9.60 bar
+   * - Sortie : Turbine T3, Fig. 25 (63,6 t/h)
+     - Capteur
+     - 253.5 °C ; 9.60 bar
+   * - Sortie : Turbine T4, Fig. 24 (20,9 t/h)
+     - Capteur
+     - 332.2 °C ; 9.60 bar
+   * - Sortie : Turbine T4, Fig. 25 (67,4 t/h)
+     - Capteur
+     - 256.7 °C ; 9.60 bar
 
 Validation : étude de cas, Table 9 p. 574, Fig. 24 et 25
 --------------------------------------------------------

@@ -8,7 +8,7 @@ Reseau enterre - aller et retour, caniveau (ASHRAE 2024 et 2013)
 .. figure:: ../../images/scene_reseau_enterre_aller_et_retour_caniveau_ashrae_2024_et_2013.svg
    :alt: Scène Reseau enterre - aller et retour, caniveau (ASHRAE 2024 et 2013)
    :align: center
-   :width: 508px
+   :width: 636px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Reseau enterre - aller et retour, caniveau (ASHRAE 2024 et 2013)
 
 **Ce qu'elle montre.** Trois réseaux enterrés : aller et retour de chaleur à 120 et 65 °C, aller et retour d'eau glacée à 4,4 et 12,8 °C, et deux conduites à 160 et 100 °C dans un caniveau. L'aller et le retour circulent à contre-courant.
 
-**Nœuds employés** (12 nœuds, 8 liaisons) : Source_P_h ×4, Sortie ×4, Conduites enterrées : aller et retour ×2, Conduites en caniveau ou en fourreau, Libelle.
+**Nœuds employés** (16 nœuds, 12 liaisons) : Source_P_h ×4, Sortie ×4, Capteur ×4, Conduites enterrées : aller et retour ×2, Conduites en caniveau ou en fourreau, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Reseau enterre - aller et retour, caniveau (ASHRAE 2024 et 2013)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -34,19 +34,19 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Réseau de chaleur 120 / 65 °C
      - Conduites enterrées : aller et retour
      - Perte linéique 1 aux températures d'entrée (W/m) = 25.704 ; Perte linéique 2 aux températures d'entrée (W/m) = 11.575 ; Perte linéique des deux conduites (W/m) = 37.279
-   * - Aller, arrivée (de)
+   * - Aller, arrivée (chaleur)
      - Sortie
      - Température (°C) = 118.8 °C ; Pression (bar) = 6.000 bar ; Débit (kg/h) = 18000.000 kg/h
-   * - Retour, arrivée (de)
+   * - Retour, arrivée (chaleur)
      - Sortie
      - Température (°C) = 64.5 °C ; Pression (bar) = 6.000 bar ; Débit (kg/h) = 18000.000 kg/h
    * - Réseau d'eau glacée 40 / 55 °F, 1000 ft
      - Conduites enterrées : aller et retour
      - Perte linéique 1 aux températures d'entrée (W/m) = -6.6093 ; Perte linéique 2 aux températures d'entrée (W/m) = -4.6417 ; Perte linéique des deux conduites (W/m) = -11.251
-   * - Aller, arrivée (d'eau)
+   * - Aller, arrivée (eau glacée)
      - Sortie
      - Température (°C) = 4.6 °C ; Pression (bar) = 6.000 bar ; Débit (kg/h) = 9071.847 kg/h
-   * - Retour, arrivée (d'eau)
+   * - Retour, arrivée (eau glacée)
      - Sortie
      - Température (°C) = 12.9 °C ; Pression (bar) = 6.000 bar ; Débit (kg/h) = 9071.847 kg/h
    * - Caniveau 1 x 0,7 m, 160 / 100 °C
@@ -55,6 +55,18 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = ASHRAE HVAC Systems and Equipment 2024 (SI), ch. 12 : exemple 9 p. 12.23, 25,7 et 11,5 W/m ; ; exemple 10 p. 12.24 (caniveau, températures saisies), 79,3 W/m. Débit de 5 kg/s et longueur de 1000 m : choisis, ; non publiés, sans effet sur les pertes linéiques aux températures d'entrée. ; ASHRAE District Cooling Guide 2013, exemple 4.7 p. 4.39 à 4.41 : -6,9 et -4,8 Btu/(h.ft), l'aller se ; réchauffe de 0,35 °F sur 1000 ft (0,34 ici : la source garde le flux d'entrée sur toute la longueur).
+   * - Sortie : Réseau de chaleur 120 / 65 °C
+     - Capteur
+     - 118.8 °C ; 6.00 bar
+   * - Sortie : Réseau de chaleur 120 / 65 °C
+     - Capteur
+     - 64.5 °C ; 6.00 bar
+   * - Sortie : Réseau d'eau glacée 40 / 55 °F, 1000 ft
+     - Capteur
+     - 4.6 °C ; 6.00 bar
+   * - Sortie : Réseau d'eau glacée 40 / 55 °F, 1000 ft
+     - Capteur
+     - 12.9 °C ; 6.00 bar
 
 Validation
 ----------

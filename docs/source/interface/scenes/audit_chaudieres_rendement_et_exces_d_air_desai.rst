@@ -22,7 +22,7 @@ Audit - chaudieres, rendement et exces d'air (Desai)
 - 4.3 : 58 GJ/h, 78,2 puis 83,1 %. Publié 3 000 ₹/h ; calculé 3 010 ₹/h.
 - 4.3 par les pertes, à vapeur égale : 4,7 % et non 5,9 %. Air 25 °C, eau 105 °C supposés.
 
-**Nœuds employés** (19 nœuds, 10 liaisons) : Libelle ×5, Afficheur multi-signaux ×4, Source ×3, Chaudière vapeur à tubes d'eau ×3, Sortie ×3, Remplacement d'équipement (économie).
+**Nœuds employés** (25 nœuds, 16 liaisons) : Capteur ×6, Libelle ×5, Afficheur multi-signaux ×4, Source ×3, Chaudière vapeur à tubes d'eau ×3, Sortie ×3, Remplacement d'équipement (économie).
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Audit - chaudieres, rendement et exces d'air (Desai)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,51 +37,24 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Nœud
      - Type
      - Valeurs affichées
-   * - Eau 105 °C (1)
-     - Source
-     - Temp. effective (°C) = 105.000 ; Pression effective (bar) = 15.000
-   * - Rendement direct (ex. 4.1)
-     - Chaudière vapeur à tubes d'eau
-     - Mode de calcul (A vapeur, B combustible, C audit) = C ; Débit de vapeur (kg/s) = 2.7778 ; Débit de purge (kg/s) = 0
-   * - Vapeur (1)
-     - Sortie
-     - Température (°C) = 240.0 °C ; Pression (bar) = 15.000 bar ; Débit (kg/h) = 10000.001 kg/h
-   * - Afficheur
-     - Afficheur multi-signaux
-     - Fioul (4.1), rendement : 69.4 % PCS ; Puissance utile : 6830 kW ; Combustible : 9842 kW PCS ; Valeurs = 69.4 ; 6830 ; 9842 ; Source = Chaudière vapeur à tubes d'eau
-   * - Eau 105 °C (2)
-     - Source
-     - Temp. effective (°C) = 105.000 ; Pression effective (bar) = 10.000
-   * - Gaz : O2 7 %, fumées 200 °C
-     - Chaudière vapeur à tubes d'eau
-     - Mode de calcul (A vapeur, B combustible, C audit) = A ; Débit de vapeur (kg/s) = 5.5637 ; Débit de purge (kg/s) = 0
-   * - Vapeur (2)
-     - Sortie
-     - Température (°C) = 180.0 °C ; Pression (bar) = 10.000 bar ; Débit (kg/h) = 20029.320 kg/h
-   * - Afficheur
-     - Afficheur multi-signaux
-     - Gaz, avant réglage, rendement : 80.8 % PCS ; Combustible : 58.00 GJ/h PCS ; Excès d'air : 44.9 % ; Valeurs = 80.8 ; 58.00 ; 44.9 ; Source = Chaudière vapeur à tubes d'eau
-   * - Eau 105 °C (3)
-     - Source
-     - Temp. effective (°C) = 105.000 ; Pression effective (bar) = 10.000
-   * - Gaz : O2 2 %, fumées 150 °C
-     - Chaudière vapeur à tubes d'eau
-     - Mode de calcul (A vapeur, B combustible, C audit) = A ; Débit de vapeur (kg/s) = 5.5637 ; Débit de purge (kg/s) = 0
-   * - Vapeur (3)
-     - Sortie
-     - Température (°C) = 180.0 °C ; Pression (bar) = 10.000 bar ; Débit (kg/h) = 20029.320 kg/h
-   * - Afficheur
-     - Afficheur multi-signaux
-     - Gaz, après réglage, rendement : 84.7 % PCS ; Combustible : 55.30 GJ/h PCS ; Excès d'air : 9.5 % ; Valeurs = 84.7 ; 55.30 ; 9.5 ; Source = Chaudière vapeur à tubes d'eau
-   * - Réglage, rendements du livre (ex. 4.3)
-     - Remplacement d'équipement (économie)
-     - Consommation avant (unité/an) = 4.64e+05 ; Consommation après (unité/an) = 4.3664e+05 ; Économie (unité/an) = 27360
-   * - Afficheur
-     - Afficheur multi-signaux
-     - Selon le livre, gaz économisé : 27360 GJ/an ; Soit : 5.90 % ; Gain : 24.08 millions ₹/an ; Valeurs = 27360 ; 5.90 ; 24.08 ; Source = Remplacement d'équipement (économie)
-   * - …
-     - 
-     - 5 autres nœuds non reproduits
+   * - Sortie : Rendement direct (ex. 4.1)
+     - Capteur
+     - 240.0 °C ; 15.00 bar
+   * - Sortie : Rendement direct (ex. 4.1)
+     - Capteur
+     - 198.3 °C ; 15.00 bar
+   * - Sortie : Gaz : O2 7 %, fumées 200 °C
+     - Capteur
+     - 180.0 °C ; 10.00 bar
+   * - Sortie : Gaz : O2 7 %, fumées 200 °C
+     - Capteur
+     - 179.9 °C ; 10.00 bar
+   * - Sortie : Gaz : O2 2 %, fumées 150 °C
+     - Capteur
+     - 180.0 °C ; 10.00 bar
+   * - Sortie : Gaz : O2 2 %, fumées 150 °C
+     - Capteur
+     - 179.9 °C ; 10.00 bar
 
 Validation
 ----------

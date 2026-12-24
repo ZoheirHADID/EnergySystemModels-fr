@@ -4366,3 +4366,12 @@ expliqués dans la page.
 - **Outil.** Refaire quelques fiches (`scenes_exemple.py "morceau de nom"`) complète aussi l'index : une minute au lieu de vingt.
 - **Contrôles.** Banc 205 pages au cran 5 sur 394, sans recul. Cliquet 0 nom faux. Sphinx 0 avertissement.
 - **Version.** 202612242000.
+
+## 2026-12-24 23:30 — it. 309 : capteurs et noms dans les exemples, cycles de Linde complets, lots VB142 à VB154
+
+- **Fiches de scène.** 263 fiches (247 avant), refaites avec les capteurs et les noms affichés. 199 scènes validées par un exemple publié sur 263 (183 sur 247 avant).
+- **Défaut corrigé dans l'outil.** Les 16 fiches des scènes neuves disaient « aucun exemple publié n'est rejoué » : c'était faux. `tools/scenes_exemple.py` lit maintenant le dictionnaire `SCENES` de tous les générateurs de la bibliothèque (froid et séchage, utilités, cryogénie de Gicquel), plus seulement `generate_audit_*.py`, et sait lire l'état d'un courant (débit, température, titre). Un générateur sans `SCENES` n'est pas importé : plusieurs écrivent leur scène dès l'import.
+- **Pages neuves** (déjà poussées à 21 h 44) : 16 pages des lots VB142, VB144, VB145 et VB154, 81 blocs exécutés.
+- **Catalogue.** 322 nœuds, aucun modèle sans page.
+- **Contrôles.** Banc 205 pages au cran 5 sur 394, sans recul. Cliquet 0 nom faux. Sphinx 0 avertissement.
+- **Version.** 202612250800. Le site reste en 202612242000 : un exemple d'air comprimé sort « non convergé » sous Linux, corrigé à l'itération 310.

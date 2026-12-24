@@ -8,7 +8,7 @@ Froid - mono-etage NH3 -30 +30 rendement 0,6 (Meunier 2010 p. 188)
 .. figure:: ../../images/scene_froid_mono_etage_nh3_30_30_rendement_0_6_meunier_2010_p_188.svg
    :alt: Scène Froid - mono-etage NH3 -30 +30 rendement 0,6 (Meunier 2010 p. 188)
    :align: center
-   :width: 528px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Froid - mono-etage NH3 -30 +30 rendement 0,6 (Meunier 2010 p. 188)
 
 **Ce qu'elle montre.** mono-étagé R-717, -30 / +30 °C, vapeur et liquide saturés, rendement 0.6
 
-**Nœuds employés** (6 nœuds, 5 liaisons) : Bouclage (recyclage), Compresseur, Condenseur, Détendeur, Evaporateur, Libelle.
+**Nœuds employés** (10 nœuds, 9 liaisons) : Capteur ×4, Bouclage (recyclage), Compresseur, Condenseur, Détendeur, Evaporateur, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - mono-etage NH3 -30 +30 rendement 0,6 (Meunier 2010 p. 188)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -49,6 +49,18 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Meunier, Rivet et al., Froid industriel, 2e éd. (Dunod 2010), exemple p. 188-189 ; Mono-étagé jumeau du bi-étagé à injection totale : R-717, -30 / +30 °C, ; vapeur et liquide saturés, rendement 0.6. Publié : COP 1.89 ; ; refoulement isentropique 135 °C.
+   * - Sortie : Compresseur
+     - Capteur
+     - 228.0 °C ; 11.67 bar
+   * - Sortie : Condenseur
+     - Capteur
+     - 30.0 °C ; 11.67 bar
+   * - Sortie : Détendeur
+     - Capteur
+     - -30.0 °C ; 1.19 bar
+   * - Sortie : Évaporateur
+     - Capteur
+     - -30.0 °C ; 1.19 bar
 
 Validation : ch. 7, exemple p. 188-189
 --------------------------------------

@@ -16,7 +16,7 @@ Froid - bi-etage injection totale NH3 rendement 0,83 (Meunier 2010 p. 188)
 
 **Ce qu'elle montre.** bi-étagé à injection totale R-717, -30 / +30 °C, pression intermédiaire 4,1 bar, rendement 0.83 par étage
 
-**Nœuds employés** (11 nœuds, 11 liaisons) : Bouclage (recyclage) ×2, Détendeur ×2, Compresseur ×2, Condenseur, Mélangeur fluides, Ballon de flash, Evaporateur, Libelle.
+**Nœuds employés** (20 nœuds, 20 liaisons) : Capteur ×9, Bouclage (recyclage) ×2, Détendeur ×2, Compresseur ×2, Condenseur, Mélangeur fluides, Ballon de flash, Evaporateur, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - bi-etage injection totale NH3 rendement 0,83 (Meunier 2010 p. 188)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -64,6 +64,18 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Meunier, Rivet et al., Froid industriel, 2e éd. (Dunod 2010), § 7.1.2, fig. 7.4-7.7 p. 186-189 ; Bi-étagé à injection totale, R-717, -30 / +30 °C, pression intermédiaire 4,1 bar, ; vapeur et liquide saturés, rendement 0.83 par étage. Publié : COP 2.91 ; ; taux 3,43 / 2,85 ; refoulement isentropique HP 72 °C.
+   * - Sortie : Condenseur
+     - Capteur
+     - 30.0 °C ; 11.67 bar
+   * - Sortie : Détendeur HP
+     - Capteur
+     - -1.2 °C ; 4.10 bar
+   * - Sortie : Compresseur BP
+     - Capteur
+     - 65.2 °C ; 4.10 bar
+   * - …
+     - 
+     - 6 autres nœuds non reproduits
 
 Validation : ch. 7, § 7.1.2, exemple p. 188-189
 -----------------------------------------------

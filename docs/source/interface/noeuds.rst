@@ -11,9 +11,9 @@ champs. Derrière presque chaque nœud se trouve un modèle Python de la
 bibliothèque, celui qu'on appellerait soi-même dans un script. Cette page les
 recense **tous**, famille par famille, dans l'ordre de la palette.
 
-Relevé du 2026-12-24 : **301 nœuds** enregistrés dans
+Relevé du 2026-12-24 : **322 nœuds** enregistrés dans
 ``CALC_NODES``, répartis en **15 familles**.
-291 enveloppent un modèle de la bibliothèque ; 10 sont des
+312 enveloppent un modèle de la bibliothèque ; 10 sont des
 outils propres à l'IHM (sources, sorties, capteurs, signaux, annotations).
 
 Comment lire les tableaux
@@ -57,15 +57,15 @@ Familles de la palette :
    * - Hydraulique
      - 34
    * - Séparation
-     - 35
+     - 39
    * - Échange thermique
-     - 36
+     - 47
    * - Réacteurs
      - 9
    * - Production d'utilité
      - 35
    * - Machines tournantes
-     - 42
+     - 44
    * - Éjecteur
      - 4
    * - Mélange et division
@@ -73,7 +73,7 @@ Familles de la palette :
    * - Équipements de transfert
      - 15
    * - Utilitaires et outils
-     - 28
+     - 32
    * - Autres modèles
      - 10
 
@@ -125,8 +125,8 @@ Libellé de la palette : « Courants et Mesures » — 10 nœud(s).
 
        *Réglages* : Température normale (°C), Pression normale (bar abs), Décimales affichées, Constante de temps (s, 0 = instantané), Grandeur mesurée, Unité affichée
      - 1 entrée(s) / 0 sortie(s), fluide ; prise de signal
-     - ``ThermodynamicCycles.Sensor.Sensor``
-     - :doc:`../002-thermodynamic_cycles/capteur_signaux`
+     - ``ThermodynamicCycles.AbsorptionChiller.WorkingPairs``, ``ThermodynamicCycles.Sensor.Sensor``
+     - :doc:`../002-thermodynamic_cycles/absorption_froid_negatif`, :doc:`../002-thermodynamic_cycles/froid_absorption`
    * - |ic_746| **Débitmètre à organe déprimogène**
 
        ``process_utilities.py``
@@ -371,7 +371,7 @@ Libellé de la palette : « Modeles CTA (chaine d'air) » — 18 nœud(s).
      - Nœud AirOutput : puits terminal d'air humide (affiche l'état du flux).
      - 1 entrée(s) / 0 sortie(s), fluide ; prise de signal
      - ``AHU.air_humide.air_humide``
-     - :doc:`../002-thermodynamic_cycles/secheurs`, :doc:`../003-ahu_modules/cta_air_neuf`
+     - :doc:`../002-thermodynamic_cycles/secheurs`, :doc:`../002-thermodynamic_cycles/sechage_lit_epais`
    * - |ic_200| **Heating Coil**
 
        ``heating_coil.py``
@@ -459,7 +459,7 @@ Libellé de la palette : « Modeles CTA (chaine d'air) » — 18 nœud(s).
        *Réglages* : Efficacité température (%), T° cible (°C)
      - 2 entrée(s) / 2 sortie(s), air humide ; prise de signal
      - ``AHU.HeatRecovery.Thermal_wheel_exchanger``
-     - :doc:`../003-ahu_modules/composant_recuperateur_roue`
+     - :doc:`../003-ahu_modules/composant_recuperateur_roue`, :doc:`../002-thermodynamic_cycles/roue_thermique_ntu`
    * - |ic_500| **Batterie chaude à eau**
 
        ``heating_coil_nut.py``
@@ -528,7 +528,7 @@ Libellé de la palette : « Aeraulique (reseau air) » — 8 nœud(s).
        *Réglages* : Diamètre hydraulique (mm), Longueur (m), Rugosité absolue (mm), Loi de frottement
      - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
      - ``AHU.air_humide.air_humide``, ``ThermodynamicCycles.Aeraulic.StraightPipe``
-     - :doc:`../002-thermodynamic_cycles/secheurs`, :doc:`../003-ahu_modules/cta_air_neuf`
+     - :doc:`../002-thermodynamic_cycles/secheurs`, :doc:`../002-thermodynamic_cycles/sechage_lit_epais`
    * - |ic_946| **Coude aéraulique**
 
        ``aeraulic_bend.py``
@@ -917,7 +917,7 @@ Libellé de la palette : « Hydraulique (reseau eau) » — 34 nœud(s).
 Séparation
 ----------
 
-Libellé de la palette : « Operations de separation » — 35 nœud(s).
+Libellé de la palette : « Operations de separation » — 39 nœud(s).
 
 .. list-table::
    :header-rows: 1
@@ -1178,6 +1178,42 @@ Libellé de la palette : « Operations de separation » — 35 nœud(s).
      - 1 entrée(s) / 3 sortie(s), fluide ; prise de signal
      - ``Separation.EvaporativeCrystallizer``
      - :doc:`../002-thermodynamic_cycles/separation`
+   * - |ic_834| **Séchage en lit épais (grains)**
+
+       ``cold_drying_adsorption.py``
+     - Séchage en lit épais fixe (grains, granulés) traversé par l'air chaud (COMPORTEMENT, modèle logarithmique).
+
+       *Réglages* : Section du lit (m2), Profondeur du lit (m), Masse de solide sec par volume de lit (kg/m3), Teneur en eau initiale (kg/kg sec), Teneur en eau d'équilibre (kg/kg sec), Constante de séchage en couche mince (1/s), Chaleur de vaporisation de l'eau du grain (J/kg), Température d'équilibre de l'air dans le grain humide (°C), … (15 au total)
+     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.ProcessDryer.DeepBedDryer``
+     - :doc:`../002-thermodynamic_cycles/sechage_lit_epais`
+   * - |ic_835| **Séchage par diffusion interne**
+
+       ``cold_drying_adsorption.py``
+     - Séchage limité par la diffusion interne de l'eau (COMPORTEMENT) : durée, ou teneur en eau après une durée.
+
+       *Réglages* : Épaisseur ou diamètre (m), Deuxième dimension, ou hauteur du cylindre fini (m), Troisième dimension (m), Diffusivité dans la direction 1 (m2/s), Diffusivité dans la direction 2 (vide = direction 1) (m2/s), Diffusivité dans la direction 3 (vide = direction 1) (m2/s), Coefficient de transfert de masse (vide = surface à l'équilibre) (m/s), Teneur en eau initiale (kg/kg sec), … (15 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.ProcessDryer.DiffusionDrying``
+     - :doc:`../002-thermodynamic_cycles/sechage_diffusion_interne`
+   * - |ic_836| **Lit d'adsorption (existant)**
+
+       ``cold_drying_adsorption.py``
+     - Lit fixe d'adsorption EXISTANT : courbe de percée, durée avant percée et part du lit utilisée (COMPORTEMENT).
+
+       *Réglages* : Diamètre du lit (m), Longueur du lit (m), Porosité du lit, Masse d'adsorbant par volume de lit (kg/m3), Débit de gaz (sans effet si relié) (m3/s), Teneur du gaz à l'entrée (kg/m3), Teneur admise en sortie sur entrée, Charge d'équilibre à la teneur d'entrée (kg/kg), … (13 au total)
+     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Separation.AdsorptionBed``
+     - :doc:`../002-thermodynamic_cycles/adsorption_lit_percee`
+   * - |ic_837| **Lit d'adsorption (dimensionnement)**
+
+       ``cold_drying_adsorption.py``
+     - Lit d'adsorption : longueur et masse d'adsorbant pour une durée de service donnée (DIMENSIONNEMENT).
+
+       *Réglages* : Durée de service avant percée (s), Diamètre du lit (vide = par la vitesse) (m), Vitesse superficielle (m/s), Porosité du lit, Masse d'adsorbant par volume de lit (kg/m3), Débit de gaz (sans effet si relié) (m3/s), Teneur du gaz à l'entrée (kg/m3), Teneur admise en sortie sur entrée, … (14 au total)
+     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Separation.AdsorptionBedDesign``
+     - :doc:`../002-thermodynamic_cycles/adsorption_lit_percee`
    * - |ic_880| **Générateur (désorbeur)**
 
        ``desorber.py``
@@ -1245,7 +1281,7 @@ Libellé de la palette : « Operations de separation » — 35 nœud(s).
 Échange thermique
 -----------------
 
-Libellé de la palette : « Echange thermique » — 36 nœud(s).
+Libellé de la palette : « Echange thermique » — 47 nœud(s).
 
 .. list-table::
    :header-rows: 1
@@ -1326,6 +1362,96 @@ Libellé de la palette : « Echange thermique » — 36 nœud(s).
      - 2 entrée(s) / 2 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.HEX``
      - :doc:`../002-thermodynamic_cycles/echangeur_pincement`, :doc:`../002-thermodynamic_cycles/echangeurs`
+   * - |ic_481| **Conduite de gaz longue distance**
+
+       ``gas_and_refrigerant_lines.py``
+     - Longue conduite de gaz, régime permanent isotherme (COMPORTEMENT : D, L donnés).
+
+       *Réglages* : Diamètre intérieur (m), Longueur (m), Pression de sortie imposée (debit, P_entree) (Pa), Efficacité de la conduite E, Densité par rapport à l'air (vide : fluide de l'entrée), Température moyenne (vide : celle de l'entrée) (°C), Facteur Z donné, Température de base (°C), … (15 au total)
+     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Hydraulic.GasPipeline``
+     - :doc:`../004-hydraulic/conduite_gaz`
+   * - |ic_482| **Diamètre d'une conduite de gaz**
+
+       ``gas_and_refrigerant_lines.py``
+     - Diamètre d'une longue conduite de gaz (DIMENSIONNEMENT : débit, P1 et P2 donnés).
+
+       *Réglages* : Longueur (m), Pression de sortie (Pa), Efficacité de la conduite E, Densité par rapport à l'air (vide : fluide de l'entrée), Température moyenne (vide : celle de l'entrée) (°C), Facteur Z donné, Température de base (°C), Pression de base (Pa), … (14 au total)
+     - 1 entrée(s) / 0 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Hydraulic.GasPipelineDesign``
+     - :doc:`../004-hydraulic/conduite_gaz`
+   * - |ic_483| **Conduite adiabatique avec frottement (Fanno)**
+
+       ``gas_and_refrigerant_lines.py``
+     - Conduite adiabatique avec frottement alimentée par un réservoir : écoulement de Fanno (COMPORTEMENT).
+
+       *Réglages* : Diamètre intérieur (m), Longueur (m), Contre-pression (debit ; vide : écoulement bloqué) (Pa), Coefficient de frottement de Darcy donné, Rugosité (m), Rapport des chaleurs massiques donné, Masse molaire donnée (kg/mol), Grandeur calculée
+     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Hydraulic.FannoPipe``
+     - :doc:`../004-hydraulic/conduite_fanno`
+   * - |ic_484| **Conduite gaz-liquide**
+
+       ``gas_and_refrigerant_lines.py``
+     - Conduite gaz-liquide SANS changement de phase : air et eau, gaz et huile (COMPORTEMENT).
+
+       *Réglages* : Diamètre intérieur (m), Longueur (m), Pente (90 : vertical montant) (°), Rugosité (m), Constante C de Chisholm donnée, Débit de gaz (sans raccord) (kg/s), Masse volumique du gaz (sans raccord) (kg/m3), Viscosité du gaz (sans raccord) (Pa.s), … (14 au total)
+     - 2 entrée(s) / 2 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Hydraulic.TwoPhasePipe``
+     - :doc:`../004-hydraulic/conduite_gaz_liquide`
+   * - |ic_485| **Tuyauterie frigorifique**
+
+       ``gas_and_refrigerant_lines.py``
+     - Tuyauterie frigorifique : aspiration, refoulement ou liquide, chute de température de saturation (COMPORTEMENT).
+
+       *Réglages* : Diamètre intérieur (m), Longueur droite (m), Longueur équivalente des raccords (m), Dénivelé montant (m), Rugosité (cuivre 1,5e-6) (m), Gradient minimal de retour d'huile (Pa/m)
+     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Hydraulic.RefrigerantLine``
+     - :doc:`../004-hydraulic/tuyauterie_frigorifique`
+   * - |ic_486| **Diamètre d'une tuyauterie frigorifique**
+
+       ``gas_and_refrigerant_lines.py``
+     - Diamètre d'une tuyauterie frigorifique en cuivre (DIMENSIONNEMENT).
+
+       *Réglages* : Longueur droite (m), Longueur équivalente des raccords (m), Dénivelé montant (m), Chute de température de saturation maximale (K), Vitesse maximale (m/s), Vitesse minimale (m/s), Gradient minimal de retour d'huile (Pa/m), Rugosité (cuivre 1,5e-6) (m)
+     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Hydraulic.RefrigerantLineDesign``
+     - :doc:`../004-hydraulic/tuyauterie_frigorifique`
+   * - |ic_489| **Purge de chaudière : économie**
+
+       ``utility_savings.py``
+     - Purge de déconcentration d'une chaudière : économie avant/après (BILAN).
+
+       *Réglages* : Vapeur produite (sans raccord) (kg/s), Pression absolue de chaudière (sans raccord) (Pa), Taux de purge avant, Taux de purge après, Salinité de l'eau alimentaire (remplace les taux) (mg/l), Salinité en chaudière avant (mg/l), Salinité en chaudière après (mg/l), Température de l'eau d'appoint (°C), … (13 au total)
+     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.FlashTank.BlowdownSavings``
+     - :doc:`../002-thermodynamic_cycles/purge_condensats_economies`
+   * - |ic_491| **Retour de condensats : économie**
+
+       ``utility_savings.py``
+     - Retour de condensats et vapeur de détente : économie avant/après (BILAN).
+
+       *Réglages* : Débit de condensats (sans raccord) (kg/s), Pression absolue du procédé (sans raccord) (Pa), Pression absolue de la bâche (Pa), Part de condensats rendue, avant, Part de condensats rendue, après, Part de vapeur de détente utilisée, avant, Part de vapeur de détente utilisée, après, Température de retour (vide : saturation de la bâche) (°C), … (11 au total)
+     - 1 entrée(s) / 2 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.FlashTank.CondensateReturnSavings``
+     - :doc:`../002-thermodynamic_cycles/purge_condensats_economies`
+   * - |ic_492| **Relevé de purgeurs**
+
+       ``utility_savings.py``
+     - Relevé de purgeurs, un par un : vapeur perdue et économie après réparation (BILAN).
+
+       *Réglages* : Purgeurs (repère, D mm, P amont, P aval bar abs, état, service, h/an), Coefficient de débit (isentropique), Température de l'eau d'appoint (°C), Rendement de la chaudière, Débit de vapeur perdue
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.Hydraulic.SteamTrapSurvey``
+     - :doc:`../004-hydraulic/releve_purgeurs`
+   * - |ic_493| **Vannes et brides nues**
+
+       ``utility_savings.py``
+     - Vannes et brides nues : chaleur économisée par une housse isolante (BILAN).
+
+       *Réglages* : Température du fluide (sans raccord) (°C), Diamètre nominal (mm), Nombre de vannes ou de brides, Longueur de tube nu équivalente à une pièce (m), Épaisseur d'isolant (longueur_equivalente) (m), Émissivité de la surface nue (longueur_equivalente), Température ambiante (longueur_equivalente) (°C), Rendement de la chaudière, … (10 au total)
+     - 1 entrée(s) / 0 sortie(s), fluide ; prise de signal
+     - ``HeatTransfer.BareFittingLoss``
+     - :doc:`../001-heat_transfer/vannes_brides_nues`
    * - |ic_495| **Echangeur discretise**
 
        ``discretized_hex.py``
@@ -1533,6 +1659,15 @@ Libellé de la palette : « Echange thermique » — 36 nœud(s).
      - aucun port matière ; prise de signal
      - ``HeatTransfer.BuriedPipeDesign``
      - :doc:`../001-heat_transfer/conduite_enterree`
+   * - |ic_839| **Roue thermique (efficacité-NTU)**
+
+       ``cold_drying_adsorption.py``
+     - Roue thermique (régénérateur rotatif à contre-courant) : efficacité par sa géométrie et sa vitesse (COMPORTEMENT).
+
+       *Réglages* : Diamètre de la roue (m), Diamètre du moyeu (m), Épaisseur de matrice (dans le sens des gaz) (m), Roues en parallèle, Vitesse de rotation (tr/min), Compacité (surface d'échange par volume) (m2/m3), Porosité de la matrice, Masse volumique du matériau (kg/m3), … (17 au total)
+     - 2 entrée(s) / 2 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.HEX.RotaryRegenerator``
+     - :doc:`../002-thermodynamic_cycles/roue_thermique_ntu`
    * - |ic_900| **Échangeur de solution (SHE)**
 
        ``solution_hex.py``
@@ -2006,7 +2141,7 @@ Libellé de la palette : « Production d'utilite » — 35 nœud(s).
 Machines tournantes
 -------------------
 
-Libellé de la palette : « Machines tournantes » — 42 nœud(s).
+Libellé de la palette : « Machines tournantes » — 44 nœud(s).
 
 .. list-table::
    :header-rows: 1
@@ -2098,6 +2233,24 @@ Libellé de la palette : « Machines tournantes » — 42 nœud(s).
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.Chiller``
      - :doc:`../002-thermodynamic_cycles/chiller`, :doc:`../002-thermodynamic_cycles/compressor`
+   * - |ic_487| **Fuite d'air comprimé**
+
+       ``utility_savings.py``
+     - Fuite d'air comprimé par orifice, puissance et énergie perdues au compresseur (BILAN).
+
+       *Réglages* : Pression absolue du réseau (sans raccord) (Pa), Température du réseau (sans raccord) (°C), Diamètre d'un orifice (m), Nombre d'orifices, Coefficient de débit, Débit de fuite mesuré, air libre (remplace l'orifice) (m3/h), Pression atmosphérique (Pa), Température d'aspiration du compresseur (°C), … (13 au total)
+     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Compressor.CompressedAirLeak``
+     - :doc:`../002-thermodynamic_cycles/fuites_air_comprime`
+   * - |ic_488| **Essai de fuites d'air comprimé**
+
+       ``utility_savings.py``
+     - Essai de fuites d'un réseau d'air comprimé, sans consommateur en service (BILAN d'une mesure).
+
+       *Réglages* : Durée totale en marche (marche_arret) (s), Durée totale à l'arrêt (marche_arret) (s), Débit du compresseur, air libre (m3/h), Volume du réseau et des réservoirs (chute_pression) (m3), Pression absolue initiale (chute_pression) (Pa), Pression absolue finale (chute_pression) (Pa), Durée de la chute (chute_pression) (s), Facteur de retour à la pression de service, … (12 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.Compressor.CompressedAirLeakTest``
+     - :doc:`../002-thermodynamic_cycles/fuites_air_comprime`
    * - |ic_620| **Turbine à aubes**
 
        ``turbine_blade.py``
@@ -2622,7 +2775,7 @@ Libellé de la palette : « Equipements de transfert » — 15 nœud(s).
 Utilitaires et outils
 ---------------------
 
-Libellé de la palette : « Utilitaires et outils » — 28 nœud(s).
+Libellé de la palette : « Utilitaires et outils » — 32 nœud(s).
 
 .. list-table::
    :header-rows: 1
@@ -2723,6 +2876,42 @@ Libellé de la palette : « Utilitaires et outils » — 28 nœud(s).
      - aucun port matière ; prise de signal
      - ``Facture.EquipmentReplacement``
      - :doc:`../010-achat-energie/remplacement_equipement`, :doc:`../012-electrical/rendement_moteur_ue`
+   * - |ic_831| **Refroidissement d'un aliment (durée)**
+
+       ``cold_drying_adsorption.py``
+     - Durée de refroidissement d'un aliment sans congélation, et froid à fournir (COMPORTEMENT).
+
+       *Réglages* : Épaisseur ou diamètre (m), Deuxième dimension, ou hauteur du cylindre fini (m), Plus grande dimension (m), Température initiale (°C), Température finale (°C), Température du milieu (sans effet si un courant est relié) (°C), Coefficient d'échange en surface (W/m2/K), Épaisseur de l'emballage (m), … (16 au total)
+     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Refrigeration.FoodCoolingTime``
+     - :doc:`../002-thermodynamic_cycles/refroidissement_aliments`
+   * - |ic_832| **Congélation d'un aliment (durée)**
+
+       ``cold_drying_adsorption.py``
+     - Durée de congélation d'un aliment et froid à fournir (COMPORTEMENT).
+
+       *Réglages* : Épaisseur ou diamètre (m), Deuxième dimension, ou hauteur du cylindre fini (m), Plus grande dimension (m), Température initiale (sans effet pour plank) (°C), Température de début de congélation (°C), Température finale au centre (sans effet pour plank) (°C), Température du milieu (sans effet si un courant est relié) (°C), Coefficient d'échange en surface (W/m2/K), … (21 au total)
+     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Refrigeration.FoodFreezingTime``
+     - :doc:`../002-thermodynamic_cycles/congelation_aliments`
+   * - |ic_833| **Chambre froide (bilan frigorifique)**
+
+       ``cold_drying_adsorption.py``
+     - Bilan frigorifique d'une chambre froide (BILAN) : parois, produits, air neuf ou portes, apports internes, dégivrage.
+
+       *Réglages* : Longueur intérieure (m), Largeur intérieure (m), Hauteur intérieure (m), Surface d'enveloppe (vide = six faces) (m2), Température de la chambre (°C), Humidité relative de la chambre (%), Température extérieure (°C), Humidité relative extérieure (%), … (48 au total)
+     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Refrigeration.ColdRoomLoad``
+     - :doc:`../002-thermodynamic_cycles/chambre_froide`
+   * - |ic_838| **Stockage par nodules (dimensionnement)**
+
+       ``cold_drying_adsorption.py``
+     - Stockage de froid (ou de chaud) par changement de phase en nodules : groupe et volume de cuve (DIMENSIONNEMENT).
+
+       *Réglages* : Puissances appelées, 24 valeurs horaires (kW), Début de charge (h), Fin de charge (h), Départ du groupe en production directe (°C), Retour des utilisations (°C), Départ du groupe en charge (°C), Baisse de puissance par degré d'évaporation (1/K), Température de changement de phase (autre) (°C), … (14 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.Tank.NoduleStorageDesign``
+     - :doc:`../002-thermodynamic_cycles/stockage_nodules`
    * - |ic_841| **Charge d'un moteur (audit)**
 
        ``audit_measurements.py``
@@ -3225,6 +3414,14 @@ Voir aussi
    :width: 28px
 .. |ic_828| image:: ../images/icones_ihm/evaporative_crystallizer.svg
    :width: 28px
+.. |ic_834| image:: ../images/icones_ihm/secheur.svg
+   :width: 28px
+.. |ic_835| image:: ../images/icones_ihm/iso_sechage_diffusion.svg
+   :width: 28px
+.. |ic_836| image:: ../images/icones_ihm/lit-fixe.svg
+   :width: 28px
+.. |ic_837| image:: ../images/icones_ihm/lit-fixe.svg
+   :width: 28px
 .. |ic_880| image:: ../images/icones_ihm/desorber.svg
    :width: 28px
 .. |ic_890| image:: ../images/icones_ihm/absorber.svg
@@ -3254,6 +3451,26 @@ Voir aussi
 .. |ic_400| image:: ../images/icones_ihm/dtlm_hex.svg
    :width: 28px
 .. |ic_410| image:: ../images/icones_ihm/pinch_hex.svg
+   :width: 28px
+.. |ic_481| image:: ../images/icones_ihm/iso_conduite_gaz.svg
+   :width: 28px
+.. |ic_482| image:: ../images/icones_ihm/iso_conduite_gaz_dim.svg
+   :width: 28px
+.. |ic_483| image:: ../images/icones_ihm/iso_conduite_fanno.svg
+   :width: 28px
+.. |ic_484| image:: ../images/icones_ihm/iso_conduite_gaz_liquide.svg
+   :width: 28px
+.. |ic_485| image:: ../images/icones_ihm/iso_tuyauterie_frigorifique.svg
+   :width: 28px
+.. |ic_486| image:: ../images/icones_ihm/iso_tuyauterie_frigorifique_dim.svg
+   :width: 28px
+.. |ic_489| image:: ../images/icones_ihm/iso_purge_chaudiere_economie.svg
+   :width: 28px
+.. |ic_491| image:: ../images/icones_ihm/iso_retour_condensats_economie.svg
+   :width: 28px
+.. |ic_492| image:: ../images/icones_ihm/iso_releve_purgeurs.svg
+   :width: 28px
+.. |ic_493| image:: ../images/icones_ihm/iso_vannes_nues.svg
    :width: 28px
 .. |ic_495| image:: ../images/icones_ihm/discretized_hex.svg
    :width: 28px
@@ -3300,6 +3517,8 @@ Voir aussi
 .. |ic_799| image:: ../images/icones_ihm/iso_conduite_enterree_temperature_sol.svg
    :width: 28px
 .. |ic_801| image:: ../images/icones_ihm/iso_conduite_enterree_dim.svg
+   :width: 28px
+.. |ic_839| image:: ../images/icones_ihm/roue.svg
    :width: 28px
 .. |ic_900| image:: ../images/icones_ihm/solution_hex.svg
    :width: 28px
@@ -3416,6 +3635,10 @@ Voir aussi
 .. |ic_440| image:: ../images/icones_ihm/gas_turbine.svg
    :width: 28px
 .. |ic_450| image:: ../images/icones_ihm/chiller.svg
+   :width: 28px
+.. |ic_487| image:: ../images/icones_ihm/iso_fuite_air_comprime.svg
+   :width: 28px
+.. |ic_488| image:: ../images/icones_ihm/iso_essai_fuites_air.svg
    :width: 28px
 .. |ic_620| image:: ../images/icones_ihm/turbine_blade.svg
    :width: 28px
@@ -3542,6 +3765,14 @@ Voir aussi
 .. |ic_806| image:: ../images/icones_ihm/synthese_actions.svg
    :width: 28px
 .. |ic_829| image:: ../images/icones_ihm/remplacement_equipement.svg
+   :width: 28px
+.. |ic_831| image:: ../images/icones_ihm/iso_refroidissement_aliment.svg
+   :width: 28px
+.. |ic_832| image:: ../images/icones_ihm/iso_congelation_aliment.svg
+   :width: 28px
+.. |ic_833| image:: ../images/icones_ihm/iso_chambre_froide.svg
+   :width: 28px
+.. |ic_838| image:: ../images/icones_ihm/iso_stockage_nodules.svg
    :width: 28px
 .. |ic_841| image:: ../images/icones_ihm/charge_moteur.svg
    :width: 28px

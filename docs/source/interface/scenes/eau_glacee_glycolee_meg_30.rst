@@ -16,7 +16,7 @@ Eau glacee glycolee MEG 30
 
 **Ce qu'elle montre.** Un réseau d'eau glacée en eau glycolée (éthylène glycol à 30 %) : évaporateur, pompe, deux batteries de CTA avec vanne 2 voies et vanne d'équilibrage.
 
-**Nœuds employés** (15 nœuds, 15 liaisons) : Vanne générique (Kv) ×3, Tuyau droit ×3, Vanne TA ×2, Capteur ×2, Source, Pompe, Té divergent, Té convergent, Sortie.
+**Nœuds employés** (16 nœuds, 16 liaisons) : Vanne générique (Kv) ×3, Tuyau droit ×3, Capteur ×3, Vanne TA ×2, Source, Pompe, Té divergent, Té convergent, Sortie.
 
 **Ouvrir.** Menu **File > Exemples > 3 - Hydraulique > Fluides > Eau glacee glycolee MEG 30**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -67,6 +67,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Q batterie 2
      - Capteur
      - 4.4 m³/h
+   * - Sortie : Pompe eau glacée
+     - Capteur
+     - 7.0 °C
 
 Validation
 ----------

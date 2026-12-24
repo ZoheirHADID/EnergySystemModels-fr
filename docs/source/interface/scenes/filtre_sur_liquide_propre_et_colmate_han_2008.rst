@@ -8,7 +8,7 @@ Filtre sur liquide - propre et colmate (Han 2008)
 .. figure:: ../../images/scene_filtre_sur_liquide_propre_et_colmate_han_2008.svg
    :alt: Scène Filtre sur liquide - propre et colmate (Han 2008)
    :align: center
-   :width: 344px
+   :width: 560px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Filtre sur liquide - propre et colmate (Han 2008)
 
 **Ce qu'elle montre.** Une crépine de coefficient K = 20 sur une conduite de 10 cm, avec 14 L/s d'eau à 27 °C (Han 2008, p. 177). La même crépine est ensuite calculée avec 80 % de ses ouvertures bouchées, puis le filtre est dimensionné pour la même perte. La toile de 0,05 m² et la perte admissible de 50 kPa sont ajoutées à l'exemple.
 
-**Nœuds employés** (7 nœuds, 3 liaisons) : Source_P_h ×3, Filtre sur liquide (existant) ×2, Filtre sur liquide (dimensionnement), Libelle.
+**Nœuds employés** (10 nœuds, 6 liaisons) : Source_P_h ×3, Capteur ×3, Filtre sur liquide (existant) ×2, Filtre sur liquide (dimensionnement), Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Filtre sur liquide - propre et colmate (Han 2008)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -43,6 +43,15 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = D. Han, Concise Hydraulics (2008), p. 177 : crépine K = 20, conduite de 10 cm, 14 L/s : 3,24 m d'eau. ; Idel'chik, Handbook of Hydraulic Resistance (2008), p. 598 : zeta = 82,0 pour une fraction ouverte de 0,10, ; celle d'une toile ouverte à 50 % et bouchée à 80 %. Toile de 0,05 m² et perte admissible de 50 kPa ajoutées.
+   * - Sortie : Crépine K = 20, propre
+     - Capteur
+     - 27.0 °C ; 2.68 bar
+   * - Sortie : Même crépine, toile bouchée à 80 %
+     - Capteur
+     - 27.0 °C ; 2.65 bar
+   * - Sortie : Kv et surface de toile
+     - Capteur
+     - 27.0 °C ; 2.50 bar
 
 Validation
 ----------

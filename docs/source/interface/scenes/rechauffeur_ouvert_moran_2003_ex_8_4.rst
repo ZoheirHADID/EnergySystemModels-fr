@@ -8,7 +8,7 @@ Rechauffeur ouvert (Moran 2003 ex. 8.4)
 .. figure:: ../../images/scene_rechauffeur_ouvert_moran_2003_ex_8_4.svg
    :alt: Scène Rechauffeur ouvert (Moran 2003 ex. 8.4)
    :align: center
-   :width: 375px
+   :width: 522px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Rechauffeur ouvert (Moran 2003 ex. 8.4)
 
 **Ce qu'elle montre.** réchauffeur ouvert 0,7 MPa, soutirage y = 0,1966
 
-**Nœuds employés** (4 nœuds, 2 liaisons) : Source_P_h ×2, Mélangeur fluides, Libelle.
+**Nœuds employés** (5 nœuds, 3 liaisons) : Source_P_h ×2, Mélangeur fluides, Libelle, Capteur.
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Rechauffeur ouvert (Moran 2003 ex. 8.4)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Moran et al., Introduction to Thermal Systems Engineering (2003), Example 8.4 p. 204-206 ; Réchauffeur ouvert à 0,7 MPa : y = 0,1966 à 2832,8 kJ/kg + 0,8034 à 174,6 kJ/kg. ; Publié : liquide saturé en sortie, h6 = 697,22 kJ/kg.
+   * - Sortie : Mélangeur
+     - Capteur
+     - 164.9 °C ; 7.00 bar
 
 Validation : ch. 8, Example 8.4 p. 204-206
 ------------------------------------------

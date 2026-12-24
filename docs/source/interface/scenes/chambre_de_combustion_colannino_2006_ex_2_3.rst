@@ -8,7 +8,7 @@ Chambre de combustion (Colannino 2006 ex. 2.3)
 .. figure:: ../../images/scene_chambre_de_combustion_colannino_2006_ex_2_3.svg
    :alt: Scène Chambre de combustion (Colannino 2006 ex. 2.3)
    :align: center
-   :width: 340px
+   :width: 560px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Chambre de combustion (Colannino 2006 ex. 2.3)
 
 **Ce qu'elle montre.** CH2,5 à 15 % d'excès d'air
 
-**Nœuds employés** (4 nœuds, 2 liaisons) : Source_P_h ×2, Combusteur, Libelle.
+**Nœuds employés** (5 nœuds, 3 liaisons) : Source_P_h ×2, Combusteur, Libelle, Capteur.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Chambre de combustion (Colannino 2006 ex. 2.3)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Colannino, Modeling of Combustion Systems (2006), Example 2.3 p. 136, Table 2.2 ; Combustible CH2,5 (= 1/3 n-C6H14 + 2/3 C3H8), 15 % d'excès d'air. ; Publié : O2 2,95 % sur sec (2,56 % humide), H2O 13,1 %. ; La température de sortie n'est pas validée (propriétés de l'air).
+   * - Sortie : Chambre CH2,5 (ex. 2.3)
+     - Capteur
+     - 1994.8 °C ; 1.00 bar
 
 Validation : ch. 2, Example 2.3 p. 136
 --------------------------------------

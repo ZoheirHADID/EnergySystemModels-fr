@@ -23,11 +23,45 @@ Audit - recuperation de chaleur (Beggs)
 - 11.5 : batteries de 5 et 18 kW/K. Publié 0,494, 569,1 kW et 77,9 °C. L'air tient lieu de fumées.
 - 11.6 : efficacité 0,797 imposée, calculée par le livre avec la masse de la roue. Publié 176,46 kW et 23,6 °C.
 
-**Nœuds employés** (44 nœuds, 33 liaisons) : Afficheur multi-signaux ×13, Source ×8, Sortie ×8, Libelle ×6, Échangeur ε-NUT ×3, Air Supply ×2, AirOutput ×2, Échangeur DTLM, Roue enthalpique.
+**Nœuds employés** (54 nœuds, 43 liaisons) : Afficheur multi-signaux ×13, Source ×8, Sortie ×8, Capteur ×8, Libelle ×6, Échangeur ε-NUT ×3, Air Supply ×2, AirOutput ×2, Capteur air humide ×2, Échangeur DTLM, Roue enthalpique.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Audit - recuperation de chaleur (Beggs)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
 **Ce qu'on observe.** les valeurs affichées sous chaque nœud se comparent aux valeurs publiées citées dans les notes.
+
+Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
+
+.. list-table::
+   :header-rows: 1
+   :widths: 26 16 58
+
+   * - Nœud
+     - Type
+     - Valeurs affichées
+   * - Sortie : Effluent, surface à prévoir
+     - Capteur
+     - 47.1 °C ; 3.00 bar
+   * - Sortie : Effluent, surface à prévoir
+     - Capteur
+     - 50.0 °C ; 3.00 bar
+   * - Sortie : Eau chaude rejetée
+     - Capteur
+     - 44.5 °C ; 3.00 bar
+   * - Sortie : Eau chaude rejetée
+     - Capteur
+     - 40.4 °C ; 3.00 bar
+   * - Sortie : Boucle air extrait, air neuf
+     - Capteur
+     - 10.5 °C ; 3.00 bar
+   * - Sortie : Boucle air extrait, air neuf
+     - Capteur
+     - 8.5 °C ; 3.00 bar
+   * - Sortie : Boucle fumées, eau
+     - Capteur
+     - 130.3 °C ; 3.00 bar
+   * - Sortie : Boucle fumées, eau
+     - Capteur
+     - 78.0 °C ; 3.00 bar
 
 Validation
 ----------

@@ -8,7 +8,7 @@ Cycle de Brayton reel (Moran 2003 ex. 9.4)
 .. figure:: ../../images/scene_cycle_de_brayton_reel_moran_2003_ex_9_4.svg
    :alt: Scène Cycle de Brayton reel (Moran 2003 ex. 9.4)
    :align: center
-   :width: 623px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Cycle de Brayton reel (Moran 2003 ex. 9.4)
 
 **Ce qu'elle montre.** idem 9.3, compresseur et turbine à 80 %
 
-**Nœuds employés** (5 nœuds, 3 liaisons) : Source, Compresseur, Heater_Cooler, Turbine, Libelle.
+**Nœuds employés** (8 nœuds, 6 liaisons) : Capteur ×3, Source, Compresseur, Heater_Cooler, Turbine, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Cycle de Brayton reel (Moran 2003 ex. 9.4)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -46,6 +46,15 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Moran & Shapiro 2003, Example 9.4 p. 242-243 : idem 9.3, ; rendements isentropiques du compresseur et de la turbine 80 %. ; Publié : rendement 24,9 % ; bwr 0,618 ; W net 1 254 kW.
+   * - Sortie : Compresseur
+     - Capteur
+     - 367.6 °C ; 10.00 bar
+   * - Sortie : Chambre
+     - Capteur
+     - 1126.8 °C ; 10.00 bar
+   * - Sortie : Turbine
+     - Capteur
+     - 642.0 °C ; 1.00 bar
 
 Validation : ch. 9, Example 9.4 p. 242-243
 ------------------------------------------

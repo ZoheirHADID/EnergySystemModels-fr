@@ -8,7 +8,7 @@ Air chauffe dans une gaine (Moran 2003 ex. 10.2)
 .. figure:: ../../images/scene_air_chauffe_dans_une_gaine_moran_2003_ex_10_2.svg
    :alt: Scène Air chauffe dans une gaine (Moran 2003 ex. 10.2)
    :align: center
-   :width: 483px
+   :width: 563px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Air chauffe dans une gaine (Moran 2003 ex. 10.2)
 
 **Ce qu'elle montre.** 150 m3/min d'air à 10 °C, 80 % HR, 1 bar, chauffés à 30 °C
 
-**Nœuds employés** (4 nœuds, 2 liaisons) : Air Supply, Heating Coil, AirOutput, Libelle.
+**Nœuds employés** (5 nœuds, 3 liaisons) : Air Supply, Heating Coil, AirOutput, Libelle, Capteur air humide.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Air chauffe dans une gaine (Moran 2003 ex. 10.2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -43,6 +43,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Moran et al., Introduction to Thermal Systems Engineering (2003), § 10.5.2, Example 10.2 ; 150 m3/min d'air à 10 °C et 80 % HR sous 1 bar, chauffés à 30 °C sans apport d'eau. ; Publié : 182,9 kg/min d'air sec, 0,00616 kg/kg, 3 717 kJ/min (61,95 kW), 23,1 % HR en sortie. ; La pression saisie sert à la masse volumique et à l'humidité absolue.
+   * - Sortie : Gaine chauffée à 30 °C (Moran 10.2)
+     - Capteur air humide
+     - 30.0 °C ; 23 % HR
 
 Validation : § 10.5.2, Example 10.2 (p. 330-332 du PDF)
 -------------------------------------------------------

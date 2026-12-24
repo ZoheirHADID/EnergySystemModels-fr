@@ -8,7 +8,7 @@ Papillon rectangulaire (Idelchik diagramme 9.18)
 .. figure:: ../../images/scene_papillon_rectangulaire_idelchik_diagramme_9_18.svg
    :alt: Scène Papillon rectangulaire (Idelchik diagramme 9.18)
    :align: center
-   :width: 344px
+   :width: 521px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Papillon rectangulaire (Idelchik diagramme 9.18)
 
 **Ce qu'elle montre.** clapet plan mince, courbe 1, delta 40 deg
 
-**Nœuds employés** (3 nœuds, 1 liaisons) : Source_P_h, Papillon rectangulaire, Libelle.
+**Nœuds employés** (4 nœuds, 2 liaisons) : Source_P_h, Papillon rectangulaire, Libelle, Capteur.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Papillon rectangulaire (Idelchik diagramme 9.18)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : « convergence non mesurée » (une passe unique ne prouve rien).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Idel'chik, Handbook of Hydraulic Resistance 4e éd. (2008), Diagram 9.18 p. 647 ; zeta = 120/Re [1 + 0,5(1 + sin d)]/(1 - sin d)^2 + (1 - 50/Re) zeta_quad ; Clapet plan mince, a0/b0 0,5-1,0 (courbe 1), delta 40 deg. ; Publié : zeta_quad = 8,00.
+   * - Sortie : Papillon 40 deg (Idelchik 9.18)
+     - Capteur
+     - 20.0 °C ; 3.00 bar
 
 Validation : Diagram 9.18 p. 647, tableau des zeta_quad
 -------------------------------------------------------

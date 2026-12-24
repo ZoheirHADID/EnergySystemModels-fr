@@ -16,7 +16,7 @@ Volume de batiment - CTA et echangeur EC
 
 **Ce qu'elle montre.** Un bureau de 300 m³ en hiver, par −5 °C. Une CTA récupère la chaleur de l'air repris pour préchauffer 600 m³/h d'air neuf, puis une batterie à eau chaude à 70 °C termine le chauffage. Le nœud *Volume de bâtiment* donne ce qu'il reste à fournir dans la pièce.
 
-**Nœuds employés** (9 nœuds, 8 liaisons) : Air Supply ×2, CTA récupération air, Batterie chaude à eau, Volume de bâtiment, Afficheur, Source, Vanne générique (Kv), Sortie.
+**Nœuds employés** (13 nœuds, 12 liaisons) : Capteur air humide ×3, Air Supply ×2, CTA récupération air, Batterie chaude à eau, Volume de bâtiment, Afficheur, Source, Vanne générique (Kv), Sortie, Capteur.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Volume de batiment - CTA et echangeur EC**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : « convergence non mesurée » (une passe unique ne prouve rien).
 
@@ -62,6 +62,18 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Retour EC
      - Sortie
      - Température (°C) = 60.3 °C ; Pression (bar) = 3.787 bar ; Débit (kg/h) = 180.000 kg/h
+   * - Sortie : CTA recuperation
+     - Capteur air humide
+     - 9.8 °C ; 27 % HR
+   * - Sortie : CTA recuperation
+     - Capteur air humide
+     - 4.0 °C ; 100 % HR
+   * - Sortie : Batterie chaude a eau
+     - Capteur air humide
+     - 19.0 °C ; 15 % HR
+   * - Sortie : Batterie chaude a eau
+     - Capteur
+     - 60.3 °C ; 3.79 bar
 
 Validation
 ----------

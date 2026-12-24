@@ -16,7 +16,7 @@ Brayton - turbine a gaz
 
 **Ce qu'elle montre.** Le cycle de Joule-Brayton d'une turbine à gaz, sous sa forme la plus simple : 1 kg/s d'air à 25 °C et 1 bar est comprimé à 16 bar (rendement 0,85), chauffé à 1065 °C (la combustion est représentée par un réchauffeur), détendu à 1 bar dans la turbine, puis ramené à 25 °C pour fermer le cycle.
 
-**Nœuds employés** (8 nœuds, 7 liaisons) : Heater_Cooler ×2, Source, Compresseur, Turbine, Sortie, Afficheur multi-signaux, Capteur.
+**Nœuds employés** (11 nœuds, 10 liaisons) : Capteur ×4, Heater_Cooler ×2, Source, Compresseur, Turbine, Sortie, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Brayton - turbine a gaz**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -55,6 +55,15 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Capteur
      - Capteur
      - 1065.0 °C
+   * - Sortie : Compresseur 16 bar
+     - Capteur
+     - 435.4 °C ; 16.00 bar
+   * - Sortie : Turbine 1 bar
+     - Capteur
+     - 495.3 °C ; 1.00 bar
+   * - Sortie : Refroidisseur -> 25C
+     - Capteur
+     - 25.0 °C ; 1.00 bar
 
 Validation
 ----------

@@ -8,7 +8,7 @@ Récupérateur à plaques (ASHRAE HVAC 2008 ch. 25 ex. 4)
 .. figure:: ../../images/scene_recuperateur_a_plaques_ashrae_hvac_2008_ch_25_ex_4.svg
    :alt: Scène Récupérateur à plaques (ASHRAE HVAC 2008 ch. 25 ex. 4)
    :align: center
-   :width: 500px
+   :width: 612px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Récupérateur à plaques (ASHRAE HVAC 2008 ch. 25 ex. 4)
 
 **Ce qu'elle montre.** récupération sensible en hiver, efficacité 60 %
 
-**Nœuds employés** (6 nœuds, 4 liaisons) : Air Supply ×2, AirOutput ×2, Récupérateur à plaques, Libelle.
+**Nœuds employés** (8 nœuds, 6 liaisons) : Air Supply ×2, AirOutput ×2, Capteur air humide ×2, Récupérateur à plaques, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Récupérateur à plaques (ASHRAE HVAC 2008 ch. 25 ex. 4)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -49,6 +49,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = ASHRAE HVAC Systems and Equipment (SI) 2008, ch. 25, Example 4 p. 25.18 ; Efficacité 60 %, débits égaux : q = 148 kW, air neuf 6,7 °C, air rejeté -1,7 °C (cp = 1 du livre).
+   * - Sortie : Récupérateur à plaques
+     - Capteur air humide
+     - 6.6 °C ; 8 % HR
+   * - Sortie : Récupérateur à plaques
+     - Capteur air humide
+     - -1.5 °C ; 52 % HR
 
 Validation : ch. 25, Example 4 p. 25.18
 ---------------------------------------

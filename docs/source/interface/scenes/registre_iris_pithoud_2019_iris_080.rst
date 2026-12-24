@@ -8,7 +8,7 @@ Registre iris (Pithoud 2019 IRIS 080)
 .. figure:: ../../images/scene_registre_iris_pithoud_2019_iris_080.svg
    :alt: Scène Registre iris (Pithoud 2019 IRIS 080)
    :align: center
-   :width: 346px
+   :width: 542px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Registre iris (Pithoud 2019 IRIS 080)
 
 **Ce qu'elle montre.** IRIS 080 position 1, Kt 9,1 ; 70 et 50 l/s
 
-**Nœuds employés** (5 nœuds, 2 liaisons) : Source ×2, Registre iris ×2, Libelle.
+**Nœuds employés** (7 nœuds, 4 liaisons) : Source ×2, Registre iris ×2, Capteur ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Registre iris (Pithoud 2019 IRIS 080)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : « convergence non mesurée » (une passe unique ne prouve rien).
 
@@ -46,6 +46,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Pithoud, Mécanique des fluides ch. 2 Distribution de l'air, BTS FED 2 (2019/20), p. 18 ; Registre IRIS 080 (STIK Industrie), position 1 : Kt = qv / √Δpt ≈ 70/√60 ≈ 50/√30 ≈ 9,1. ; Publié (abaque IRIS 80) : 70 l/s sous 60 Pa, 50 l/s sous 30 Pa.
+   * - Sortie : IRIS 080 position 1, 70 l/s
+     - Capteur
+     - 20.0 °C ; 1.01 bar
+   * - Sortie : IRIS 080 position 1, 50 l/s
+     - Capteur
+     - 20.0 °C ; 1.01 bar
 
 Validation : p. 18, abaque IRIS 80
 ----------------------------------

@@ -8,7 +8,7 @@ Froid - rendements compresseur, cycle constructeur et Bitzer W2NA (Meunier 2010 
 .. figure:: ../../images/scene_froid_rendements_compresseur_cycle_constructeur_et_bitzer_w2na_meunier_2010_p_166_169.svg
    :alt: Scène Froid - rendements compresseur, cycle constructeur et Bitzer W2NA (Meunier 2010 p. 166-169)
    :align: center
-   :width: 535px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Froid - rendements compresseur, cycle constructeur et Bitzer W2NA (Meunier 2010 
 
 **Ce qu'elle montre.** R-134a −10 / 40 °C (constructeur, aspiration 25 °C ; utilisateur, surchauffe 8 K) et NH3 0 / 50 °C (Bitzer W2NA, 28 m3/h, 6,50 kW arbre) : débits aspirés, rendements volumétrique et effectif
 
-**Nœuds employés** (16 nœuds, 15 liaisons) : Bouclage (recyclage) ×3, Compresseur ×3, Condenseur ×3, Détendeur ×3, Evaporateur ×3, Libelle.
+**Nœuds employés** (28 nœuds, 27 liaisons) : Capteur ×12, Bouclage (recyclage) ×3, Compresseur ×3, Condenseur ×3, Détendeur ×3, Evaporateur ×3, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - rendements compresseur, cycle constructeur et Bitzer W2NA (Meunier 2010 p. 166-169)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -31,51 +31,42 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Nœud
      - Type
      - Valeurs affichées
-   * - Bouclage - constructeur
-     - Bouclage (recyclage)
-     - Résidu relatif (-) = 0.00e+00 ; Itérations = 2 ; Statut = convergé
-   * - Compresseur - constructeur
-     - Compresseur
-     - Q_comp(kW) = 3.490 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 80.24
-   * - Condenseur - constructeur
-     - Condenseur
-     - Q_cond (kW) = 18.080 ; Tcond(°C) = 40.00
-   * - Détendeur - constructeur
-     - Détendeur
-     - Q_exp (kW) = 0.000 ; Tcond(°C) = -10.00
-   * - Évaporateur - constructeur
-     - Evaporateur
-     - Q_evap (kW) = 14.590 ; Tevap(°C) = -10.00
-   * - Bouclage - utilisateur
-     - Bouclage (recyclage)
-     - Résidu relatif (-) = 0.00e+00 ; Itérations = 2 ; Statut = convergé
-   * - Compresseur - utilisateur
-     - Compresseur
-     - Q_comp(kW) = 3.586 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 53.89
-   * - Condenseur - utilisateur
-     - Condenseur
-     - Q_cond (kW) = 18.145 ; Tcond(°C) = 40.00
-   * - Détendeur - utilisateur
-     - Détendeur
-     - Q_exp (kW) = 0.000 ; Tcond(°C) = -10.00
-   * - Évaporateur - utilisateur
-     - Evaporateur
-     - Q_evap (kW) = 14.558 ; Tevap(°C) = -10.00
-   * - Bouclage - Bitzer W2NA
-     - Bouclage (recyclage)
-     - Résidu relatif (-) = 0.00e+00 ; Itérations = 2 ; Statut = convergé
-   * - Compresseur - Bitzer W2NA
-     - Compresseur
-     - Q_comp(kW) = 5.119 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 129.69
-   * - Condenseur - Bitzer W2NA
-     - Condenseur
-     - Q_cond (kW) = 27.319 ; Tcond(°C) = 50.00
-   * - Détendeur - Bitzer W2NA
-     - Détendeur
-     - Q_exp (kW) = 0.000 ; Tcond(°C) = -0.00
-   * - …
-     - 
-     - 2 autres nœuds non reproduits
+   * - Sortie : Compresseur - constructeur
+     - Capteur
+     - 80.2 °C ; 10.17 bar
+   * - Sortie : Condenseur - constructeur
+     - Capteur
+     - 40.0 °C ; 10.17 bar
+   * - Sortie : Détendeur - constructeur
+     - Capteur
+     - -10.0 °C ; 2.01 bar
+   * - Sortie : Évaporateur - constructeur
+     - Capteur
+     - 25.0 °C ; 2.01 bar
+   * - Sortie : Compresseur - utilisateur
+     - Capteur
+     - 53.9 °C ; 10.17 bar
+   * - Sortie : Condenseur - utilisateur
+     - Capteur
+     - 40.0 °C ; 10.17 bar
+   * - Sortie : Détendeur - utilisateur
+     - Capteur
+     - -10.0 °C ; 2.01 bar
+   * - Sortie : Évaporateur - utilisateur
+     - Capteur
+     - -2.0 °C ; 2.01 bar
+   * - Sortie : Compresseur - Bitzer W2NA
+     - Capteur
+     - 129.7 °C ; 20.33 bar
+   * - Sortie : Condenseur - Bitzer W2NA
+     - Capteur
+     - 50.0 °C ; 20.33 bar
+   * - Sortie : Détendeur - Bitzer W2NA
+     - Capteur
+     - -0.0 °C ; 4.29 bar
+   * - Sortie : Évaporateur - Bitzer W2NA
+     - Capteur
+     - 10.0 °C ; 4.29 bar
 
 Validation : ch. 6, § 6.2.1-6.2.2, tableaux 6.1-6.4 p. 166-169
 --------------------------------------------------------------

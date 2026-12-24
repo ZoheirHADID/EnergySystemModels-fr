@@ -16,7 +16,7 @@ Air comprime - compresseur tout-ou-rien, ballon dimensionne et purge
 
 **Ce qu'elle montre.** Un compresseur d'air de 0,05 kg/s en marche/arrêt entre 8,0 et 8,5 bar absolus, son refroidisseur final à 40 °C et un ballon de 2,72 m³ dont le condensat est purgé. Le ballon est dimensionné pour un démarrage toutes les 120 s au plus (Atlas Copco, *Compressed Air Manual*, 2015, § 5.3.3 p. 116), avec un appel d'air égal à la moitié du débit du compresseur, le cas le plus défavorable. L'appel est synthétique.
 
-**Nœuds employés** (7 nœuds, 10 liaisons) : Sortie ×2, Séries chronologiques, Régulateur tout-ou-rien, Source, Compresseur, Ballon tampon (dynamique).
+**Nœuds employés** (10 nœuds, 13 liaisons) : Capteur ×3, Sortie ×2, Séries chronologiques, Régulateur tout-ou-rien, Source, Compresseur, Ballon tampon (dynamique).
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Air comprime - compresseur tout-ou-rien, ballon dimensionne et purge**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -52,6 +52,15 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Purge condensat
      - Sortie
      - Température (°C) = 39.9 °C ; Pression (bar) = 8.111 bar ; Débit (kg/h) = 0.000 kg/h
+   * - Sortie : Compresseur + refroidisseur final
+     - Capteur
+     - 39.1 °C ; 8.11 bar
+   * - Sortie : Ballon tampon dimensionne
+     - Capteur
+     - 40.1 °C ; 8.11 bar
+   * - Sortie : Ballon tampon dimensionne
+     - Capteur
+     - 39.9 °C ; 8.11 bar
 
 Validation
 ----------

@@ -8,7 +8,7 @@ Ballon de flash R134a (Gicquel 2021 fig. 11.5)
 .. figure:: ../../images/scene_ballon_de_flash_r134a_gicquel_2021_fig_11_5.svg
    :alt: Scène Ballon de flash R134a (Gicquel 2021 fig. 11.5)
    :align: center
-   :width: 486px
+   :width: 624px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Ballon de flash R134a (Gicquel 2021 fig. 11.5)
 
 **Ce qu'elle montre.** liquide R134a 12 bar, 251,05 kJ/kg, détendu à 3,5 bar
 
-**Nœuds employés** (3 nœuds, 1 liaisons) : Source_P_h, Ballon de flash, Libelle.
+**Nœuds employés** (5 nœuds, 3 liaisons) : Capteur ×2, Source_P_h, Ballon de flash, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Ballon de flash R134a (Gicquel 2021 fig. 11.5)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Gicquel, Energy Systems, 2e éd. (2021), ch. 11, Fig. 11.5 p. 291 (injection totale) ; Liquide R134a à 12 bar, 36,33 °C, 251,05 kJ/kg, 1,41 kg/s, détendu à 3,5 bar. ; Publié : x = 0,2271 ; 5,04 °C.
+   * - Sortie : Ballon de flash 3,5 bar (fig. 11.5)
+     - Capteur
+     - 5.0 °C ; 3.50 bar
+   * - Sortie : Ballon de flash 3,5 bar (fig. 11.5)
+     - Capteur
+     - 5.0 °C ; 3.50 bar
 
 Validation : ch. 11, Fig. 11.5 p. 291
 -------------------------------------

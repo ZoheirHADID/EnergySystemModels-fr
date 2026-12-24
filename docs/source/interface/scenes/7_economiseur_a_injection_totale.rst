@@ -16,7 +16,7 @@
 
 **Ce qu'elle montre.** Le compresseur à vis à port économiseur, cette fois avec une bouteille flash : le liquide y est détendu à la pression intermédiaire, la vapeur de flash entre au port économiseur.
 
-**Nœuds employés** (10 nœuds, 10 liaisons) : Détendeur ×2, Compresseur ×2, Bouclage (recyclage), Condenseur, Ballon de flash, Evaporateur, Mélangeur fluides, Libelle.
+**Nœuds employés** (19 nœuds, 19 liaisons) : Capteur ×9, Détendeur ×2, Compresseur ×2, Bouclage (recyclage), Condenseur, Ballon de flash, Evaporateur, Mélangeur fluides, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Cycles frigorifiques > 7 - Economiseur a injection totale**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -61,6 +61,21 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Description
      - Libelle
      - Texte = Economiseur a injection totale (bouteille flash) R507A ; Point de conception : Q0 = 100.0 kW, W = 55.7 kW, COP = 1.80
+   * - Sortie : Condenseur
+     - Capteur
+     - 38.0 °C ; 18.70 bar
+   * - Sortie : Detendeur HP
+     - Capteur
+     - -2.9 °C ; 5.68 bar
+   * - Sortie : Bouteille flash economiseur
+     - Capteur
+     - -2.9 °C ; 5.68 bar
+   * - Sortie : Bouteille flash economiseur
+     - Capteur
+     - -3.0 °C ; 5.68 bar
+   * - …
+     - 
+     - 5 autres nœuds non reproduits
 
 Validation
 ----------

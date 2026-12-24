@@ -8,7 +8,7 @@
 .. figure:: ../../images/scene_1_cycle_mono_etage.svg
    :alt: Scène 1 - Cycle mono-etage
    :align: center
-   :width: 528px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@
 
 **Ce qu'elle montre.** Le cycle frigorifique de référence du dossier : un étage de compression au R507A, évaporation à −35 °C, condensation à +40 °C, 100 kW de froid ; la boucle est fermée par un nœud *Bouclage* à l'aspiration.
 
-**Nœuds employés** (6 nœuds, 5 liaisons) : Bouclage (recyclage), Compresseur, Condenseur, Détendeur, Evaporateur, Libelle.
+**Nœuds employés** (10 nœuds, 9 liaisons) : Capteur ×4, Bouclage (recyclage), Compresseur, Condenseur, Détendeur, Evaporateur, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Cycles frigorifiques > 1 - Cycle mono-etage**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -49,6 +49,18 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Description
      - Libelle
      - Texte = Cycle mono-etage R507A (-35 / +40 C) ; Point de conception : Q0 = 100.0 kW, W = 71.4 kW, COP = 1.40
+   * - Sortie : Compresseur
+     - Capteur
+     - 67.6 °C ; 18.70 bar
+   * - Sortie : Condenseur
+     - Capteur
+     - 38.0 °C ; 18.70 bar
+   * - Sortie : Detendeur BP
+     - Capteur
+     - -35.0 °C ; 1.73 bar
+   * - Sortie : Evaporateur
+     - Capteur
+     - -30.0 °C ; 1.73 bar
 
 Validation
 ----------

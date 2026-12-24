@@ -8,7 +8,7 @@ Rechauffeur a paroi chaude (VDI G2 Table 2)
 .. figure:: ../../images/scene_rechauffeur_a_paroi_chaude_vdi_g2_table_2.svg
    :alt: Scène Rechauffeur a paroi chaude (VDI G2 Table 2)
    :align: center
-   :width: 360px
+   :width: 549px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Rechauffeur a paroi chaude (VDI G2 Table 2)
 
 **Ce qu'elle montre.** décane 0,05 kg/s, paroi 100 °C, alpha 46,9 W/m2.K, l = 18,8 m
 
-**Nœuds employés** (3 nœuds, 1 liaisons) : Source_P_h, Échangeur mono-canal, Libelle.
+**Nœuds employés** (4 nœuds, 2 liaisons) : Source_P_h, Échangeur mono-canal, Libelle, Capteur.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Rechauffeur a paroi chaude (VDI G2 Table 2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = VDI Heat Atlas (2010), G2 § 7, Table 2 p. 706, cas (a), 3e itération ; Décane 0,05 kg/s de 0 °C, paroi intérieure à 100 °C, d = 20 mm, l = 18,8 m. ; U = alpha = 46,9 W/m2.K, A = pi d l = 1,1812 m2. ; Publié : Q = 4 337,8 W, T sortie 39,9 °C.
+   * - Sortie : Paroi à 100 °C, l = 18,8 m (G2)
+     - Capteur
+     - 39.9 °C ; 1.00 bar
 
 Validation : G2 § 7, Table 2 p. 706
 -----------------------------------

@@ -8,7 +8,7 @@ Batterie chaude NUT (Çengel 2015 ex. 11-6)
 .. figure:: ../../images/scene_batterie_chaude_nut_cengel_2015_ex_11_6.svg
    :alt: Scène Batterie chaude NUT (Çengel 2015 ex. 11-6)
    :align: center
-   :width: 377px
+   :width: 616px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Batterie chaude NUT (Çengel 2015 ex. 11-6)
 
 **Ce qu'elle montre.** radiateur croisé non brassé, eau 0,6 kg/s 90 °C, air 20 °C, UA 1 366 W/K
 
-**Nœuds employés** (4 nœuds, 2 liaisons) : Air Supply, Source_P_h, Batterie chaude à eau, Libelle.
+**Nœuds employés** (6 nœuds, 4 liaisons) : Air Supply, Source_P_h, Batterie chaude à eau, Libelle, Capteur air humide, Capteur.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Batterie chaude NUT (Çengel 2015 ex. 11-6)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -40,6 +40,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Çengel & Ghajar, Heat and Mass Transfer 5e éd. (2015), Example 11-6 p. 671 ; Radiateur à courants croisés, deux fluides non brassés. ; Eau 0,6 kg/s 90 -> 65 °C, air 20 -> 40 °C, Ui 3 347 W/m2.K sur 0,408 m2. ; Publié : Q = 62,93 kW. Consigne 100 °C : la batterie n'est pas bridée.
+   * - Sortie : Radiateur, UA = 1 366 W/K (Çengel 11-6)
+     - Capteur air humide
+     - 40.0 °C ; 0 % HR
+   * - Sortie : Radiateur, UA = 1 366 W/K (Çengel 11-6)
+     - Capteur
+     - 65.0 °C ; 3.00 bar
 
 Validation : Example 11-6 p. 671
 --------------------------------

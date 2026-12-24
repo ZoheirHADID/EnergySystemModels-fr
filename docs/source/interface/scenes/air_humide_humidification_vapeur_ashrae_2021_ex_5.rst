@@ -8,7 +8,7 @@ Air humide - humidification vapeur (ASHRAE 2021 ex. 5)
 .. figure:: ../../images/scene_air_humide_humidification_vapeur_ashrae_2021_ex_5.svg
    :alt: Scène Air humide - humidification vapeur (ASHRAE 2021 ex. 5)
    :align: center
-   :width: 468px
+   :width: 510px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les

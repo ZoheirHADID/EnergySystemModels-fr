@@ -16,7 +16,7 @@ Absorption a simple effet
 
 **Ce qu'elle montre.** Une machine frigorifique à absorption LiBr-H₂O simple effet, assemblée organe par organe : absorbeur, pompe de solution, échangeur de solution, générateur, détendeur de solution ; condenseur, détendeur de réfrigérant, évaporateur.
 
-**Nœuds employés** (10 nœuds, 12 liaisons) : Bouclage solution ×2, Absorbeur, Pompe de solution, Échangeur de solution (SHE), Générateur (désorbeur), Détendeur de solution, Condenseur, Détendeur, Evaporateur.
+**Nœuds employés** (20 nœuds, 22 liaisons) : Capteur ×10, Bouclage solution ×2, Absorbeur, Pompe de solution, Échangeur de solution (SHE), Générateur (désorbeur), Détendeur de solution, Condenseur, Détendeur, Evaporateur.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Absorption a simple effet**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -61,6 +61,21 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Évaporateur
      - Evaporateur
      - Q_evap (kW) = 17.601 ; Tevap(°C) = 4.96
+   * - Sortie : Absorbeur
+     - Capteur
+     - 35.0 °C ; 0.01 bar
+   * - Sortie : Pompe solution
+     - Capteur
+     - 35.0 °C ; 0.06 bar
+   * - Sortie : Échangeur de solution
+     - Capteur
+     - 63.9 °C ; 0.06 bar
+   * - Sortie : Échangeur de solution
+     - Capteur
+     - 51.5 °C ; 0.06 bar
+   * - …
+     - 
+     - 6 autres nœuds non reproduits
 
 Validation
 ----------

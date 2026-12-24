@@ -8,7 +8,7 @@ Comptage - diaphragme et energie (Cengel 2013 et 2015)
 .. figure:: ../../images/scene_comptage_diaphragme_et_energie_cengel_2013_et_2015.svg
    :alt: Scène Comptage - diaphragme et energie (Cengel 2013 et 2015)
    :align: center
-   :width: 440px
+   :width: 567px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Comptage - diaphragme et energie (Cengel 2013 et 2015)
 
 **Ce qu'elle montre.** eau, 0,4 m³/s ; 1,2 kg/s de 20 à 80 °C
 
-**Nœuds employés** (8 nœuds, 4 liaisons) : Source_P_h ×4, Débitmètre à organe déprimogène, Diaphragme (dimensionnement), Compteur d'énergie thermique, Libelle.
+**Nœuds employés** (9 nœuds, 5 liaisons) : Source_P_h ×4, Débitmètre à organe déprimogène, Diaphragme (dimensionnement), Compteur d'énergie thermique, Libelle, Capteur.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Comptage - diaphragme et energie (Cengel 2013 et 2015)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -43,6 +43,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Çengel et Cimbala, Fluid Mechanics, corrigé 2013, 8-113 p. 8-86 : 0,4 m³/s, C = 0,61. ; Publié : 40 250 Pa pour un orifice de 30 cm. ; Çengel et Ghajar 2015, ex. 11-4 p. 668 : 1,2 kg/s d'eau entre 20 et 80 °C. Publié : 301 kW.
+   * - Sortie : Diaphragme 600/300 mm
+     - Capteur
+     - 20.0 °C ; 4.71 bar
 
 Validation : 8-113 p. 8-86 ; Çengel et Ghajar 2015 ex. 11-4 p. 668
 ------------------------------------------------------------------

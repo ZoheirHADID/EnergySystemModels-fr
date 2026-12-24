@@ -8,7 +8,7 @@ Secheur de feuille (Perry 2008 ex. 15)
 .. figure:: ../../images/scene_secheur_de_feuille_perry_2008_ex_15.svg
    :alt: Scène Secheur de feuille (Perry 2008 ex. 15)
    :align: center
-   :width: 339px
+   :width: 549px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Secheur de feuille (Perry 2008 ex. 15)
 
 **Ce qu'elle montre.** 100 kg/h de 20 à 1 % d'eau, air à 170 °C
 
-**Nœuds employés** (3 nœuds, 1 liaisons) : Air Supply, Séchoir convectif, Libelle.
+**Nœuds employés** (4 nœuds, 2 liaisons) : Air Supply, Séchoir convectif, Libelle, Capteur air humide.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Secheur de feuille (Perry 2008 ex. 15)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -40,6 +40,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Perry et Green, 8e éd. (2008), § 12, ex. 15 p. 12-26 à 12-28 : 100 kg/h de 20 à 1 % d'eau, ; air à 170 °C. Publié : 19,2 kg/h évaporés, air sortant à 106 °C.
+   * - Sortie : Sécheur de feuille
+     - Capteur air humide
+     - 106.5 °C ; 4 % HR
 
 Validation : § 12, ex. 15 p. 12-26 à 12-28
 ------------------------------------------

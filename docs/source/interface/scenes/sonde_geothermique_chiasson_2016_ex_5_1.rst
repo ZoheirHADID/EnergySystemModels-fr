@@ -8,7 +8,7 @@ Sonde geothermique (Chiasson 2016 ex. 5.1)
 .. figure:: ../../images/scene_sonde_geothermique_chiasson_2016_ex_5_1.svg
    :alt: Scène Sonde geothermique (Chiasson 2016 ex. 5.1)
    :align: center
-   :width: 349px
+   :width: 543px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Sonde geothermique (Chiasson 2016 ex. 5.1)
 
 **Ce qu'elle montre.** sonde 100 m, -5 000 W, 50 h, Tf = 1,21 °C
 
-**Nœuds employés** (3 nœuds, 1 liaisons) : Source, Sonde géothermique, Libelle.
+**Nœuds employés** (4 nœuds, 2 liaisons) : Source, Sonde géothermique, Libelle, Capteur.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Sonde geothermique (Chiasson 2016 ex. 5.1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -40,6 +40,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Chiasson, Geothermal Heat Pump and Heat Engine Systems (Wiley 2016), Ex. 5.1 p. 150-151 ; Sonde 100 m, 125 mm, k 2,0 W/m.K, α 0,8 mm²/s, Tg 15 °C, Rb 0,1 m.K/W, -5 000 W pendant 50 h. ; Publié : fluide moyen 1,21 °C -> en dimensionnement à cette limite, la longueur doit redonner 100 m.
+   * - Sortie : Sonde de Chiasson Ex. 5.1
+     - Capteur
+     - 3.2 °C ; 2.00 bar
 
 Validation : Ex. 5.1 p. 150-151
 -------------------------------

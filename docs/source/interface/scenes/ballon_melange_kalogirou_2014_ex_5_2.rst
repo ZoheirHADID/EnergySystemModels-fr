@@ -8,7 +8,7 @@ Ballon melange (Kalogirou 2014 ex. 5.2)
 .. figure:: ../../images/scene_ballon_melange_kalogirou_2014_ex_5_2.svg
    :alt: Scène Ballon melange (Kalogirou 2014 ex. 5.2)
    :align: center
-   :width: 421px
+   :width: 560px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Ballon melange (Kalogirou 2014 ex. 5.2)
 
 **Ce qu'elle montre.** ballon 500 kg, UA 12 W/K, 1re heure (Qu 0, Ql 12 MJ)
 
-**Nœuds employés** (3 nœuds, 1 liaisons) : Source_P_h, Ballon de stockage, Libelle.
+**Nœuds employés** (4 nœuds, 2 liaisons) : Source_P_h, Ballon de stockage, Libelle, Capteur.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Ballon melange (Kalogirou 2014 ex. 5.2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Kalogirou, Solar Energy Engineering 2e éd. (2014), Example 5.2 p. 286-287 ; Ballon mélangé 500 kg, UA 12 W/K, local 20 °C, 45 °C au départ. ; 1re heure : Qu = 0, Ql = 12 MJ -> Q_in = -3 333,3 W. ; Publié (Euler horaire) : 38,7 °C ; solution exacte de la classe : 38,81 °C.
+   * - Sortie : Ballon 500 kg, 5 h (Kalogirou 5.2)
+     - Capteur
+     - 38.8 °C ; 2.00 bar
 
 Validation : Example 5.2 p. 286-287, Table 5.3
 ----------------------------------------------

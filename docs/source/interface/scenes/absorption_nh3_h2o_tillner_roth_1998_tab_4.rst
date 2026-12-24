@@ -16,7 +16,7 @@ Absorption NH3-H2O (Tillner-Roth 1998 tab. 4)
 
 **Ce qu'elle montre.** NH3-H2O, absorbeur 20 °C / 150,56 kPa, générateur 110 °C / 693,71 kPa, échangeur 80 %, 1 kg/min de NH3
 
-**Nœuds employés** (11 nœuds, 12 liaisons) : Bouclage solution ×2, Absorbeur, Pompe de solution, Échangeur de solution (SHE), Générateur (désorbeur), Détendeur de solution, Condenseur, Détendeur, Evaporateur, Libelle.
+**Nœuds employés** (21 nœuds, 22 liaisons) : Capteur ×10, Bouclage solution ×2, Absorbeur, Pompe de solution, Échangeur de solution (SHE), Générateur (désorbeur), Détendeur de solution, Condenseur, Détendeur, Evaporateur, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Absorption NH3-H2O (Tillner-Roth 1998 tab. 4)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -31,39 +31,36 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Nœud
      - Type
      - Valeurs affichées
-   * - Absorbeur
-     - Absorbeur
-     - Fraction réfrigérant riche (-) = 0.4019 ; Débit solution riche (kg/s) = 0.06534 ; Chaleur absorbeur (kW) = 37.494
-   * - Bouclage solution
-     - Bouclage solution
-     - Résidu relatif (-) = 0.00e+00 ; Itérations = 1 ; Statut = convergé
-   * - Bouclage solution pauvre
-     - Bouclage solution
-     - Résidu relatif (-) = 0.00e+00 ; Itérations = 1 ; Statut = convergé
-   * - Pompe solution
-     - Pompe de solution
-     - Puissance (kW, majorant) = 0.03556 ; Échauffement (K) = 0.1228
-   * - Échangeur de solution
-     - Échangeur de solution (SHE)
-     - T° riche préchauffée (°C) = 71.80 ; T° pauvre refroidie (°C) = 38.43 ; Chaleur échangée (kW) = 15.406
-   * - Générateur
-     - Générateur (désorbeur)
-     - Fraction réfrigérant pauvre (-) = 0.1971 ; Débit réfrigérant (kg/s) = 0.01667 ; Chaleur générateur (kW) = 36.582
-   * - Détendeur solution
-     - Détendeur de solution
-     - T° sortie (°C) = 38.43 ; Écart à l'équilibre aval (K) = non évalué (couple NH3-H2O)
-   * - Condenseur
-     - Condenseur
-     - Q_cond (kW) = 18.576 ; Tcond(°C) = 13.55
-   * - Détendeur réfrigérant
-     - Détendeur
-     - Q_exp (kW) = 0.000 ; Tcond(°C) = -25.12
-   * - Évaporateur
-     - Evaporateur
-     - Q_evap (kW) = 19.453 ; Tevap(°C) = -25.12
-   * - Référence
-     - Libelle
-     - Texte = Tillner-Roth & Friend 1998, Table 4 p. 79 et 82 : bulle de xi = 0,4 a 20 C sous 150,56 kPa, de xi = 0,2 a 110 C sous 693,71 kPa. ; Couple NH3-H2O : Patek & Klomfar 1995 (eq. 6, 9, 10). La scene retrouve les deux fractions a 3e-3 pres. ; Ecart connu : vapeur sur la reference de Patek & Klomfar, condenseur et evaporateur sur celle de CoolProp (puissances non comparees).
+   * - Sortie : Échangeur de solution
+     - Capteur
+     - 71.8 °C ; 6.94 bar
+   * - Sortie : Échangeur de solution
+     - Capteur
+     - 38.4 °C ; 6.94 bar
+   * - Sortie : Générateur
+     - Capteur
+     - 110.0 °C ; 6.94 bar
+   * - Sortie : Générateur
+     - Capteur
+     - 13.5 °C ; 6.94 bar
+   * - Sortie : Détendeur solution
+     - Capteur
+     - 38.4 °C ; 1.51 bar
+   * - Sortie : Condenseur
+     - Capteur
+     - 13.5 °C ; 6.94 bar
+   * - Sortie : Détendeur réfrigérant
+     - Capteur
+     - -25.1 °C ; 1.51 bar
+   * - Sortie : Évaporateur
+     - Capteur
+     - -25.1 °C ; 1.51 bar
+   * - Sortie : Absorbeur
+     - Capteur
+     - 20.0 °C ; 1.51 bar
+   * - Sortie : Pompe solution
+     - Capteur
+     - 20.1 °C ; 6.94 bar
 
 Validation : Table 4 p. 79 et 82 (propriétés : Pátek & Klomfar 1995 éq. 6, 9, 10)
 ---------------------------------------------------------------------------------

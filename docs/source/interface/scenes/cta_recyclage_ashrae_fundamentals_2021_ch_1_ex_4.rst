@@ -8,7 +8,7 @@ CTA recyclage (ASHRAE Fundamentals 2021 ch. 1 ex. 4)
 .. figure:: ../../images/scene_cta_recyclage_ashrae_fundamentals_2021_ch_1_ex_4.svg
    :alt: Scène CTA recyclage (ASHRAE Fundamentals 2021 ch. 1 ex. 4)
    :align: center
-   :width: 498px
+   :width: 580px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ CTA recyclage (ASHRAE Fundamentals 2021 ch. 1 ex. 4)
 
 **Ce qu'elle montre.** mélange de 2 m3/s d'air neuf et 6,25 m3/s d'air recyclé
 
-**Nœuds employés** (5 nœuds, 3 liaisons) : Air Supply ×2, CTA recyclage air, AirOutput, Libelle.
+**Nœuds employés** (6 nœuds, 4 liaisons) : Air Supply ×2, CTA recyclage air, AirOutput, Libelle, Capteur air humide.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > CTA recyclage (ASHRAE Fundamentals 2021 ch. 1 ex. 4)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -46,6 +46,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = ASHRAE Fundamentals (SI) 2021, ch. 1, Example 4 p. 1.14 (mélange adiabatique) ; Publiés, lus à la règle sur le diagramme : t3 = 19,5 °C, t3\* = 14,6 °C ; rapport 0,742.
+   * - Sortie : Caisson de mélange
+     - Capteur air humide
+     - 19.6 °C ; 58 % HR
 
 Validation : ch. 1, Example 4 p. 1.14
 -------------------------------------

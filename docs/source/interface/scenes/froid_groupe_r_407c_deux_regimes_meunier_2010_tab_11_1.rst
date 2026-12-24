@@ -8,7 +8,7 @@ Froid - groupe R-407C, deux regimes (Meunier 2010 tab. 11.1)
 .. figure:: ../../images/scene_froid_groupe_r_407c_deux_regimes_meunier_2010_tab_11_1.svg
    :alt: Scène Froid - groupe R-407C, deux regimes (Meunier 2010 tab. 11.1)
    :align: center
-   :width: 545px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Froid - groupe R-407C, deux regimes (Meunier 2010 tab. 11.1)
 
 **Ce qu'elle montre.** groupe refroidisseur de liquide R-407C : 3 / 40 °C à 0,0417 kg/s et 3,5 / 47 °C à 0,0410 kg/s, surchauffe 5 K, sous-refroidissement 3 K
 
-**Nœuds employés** (11 nœuds, 10 liaisons) : Bouclage (recyclage) ×2, Compresseur ×2, Condenseur ×2, Détendeur ×2, Evaporateur ×2, Libelle.
+**Nœuds employés** (19 nœuds, 18 liaisons) : Capteur ×8, Bouclage (recyclage) ×2, Compresseur ×2, Condenseur ×2, Détendeur ×2, Evaporateur ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - groupe R-407C, deux regimes (Meunier 2010 tab. 11.1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -64,6 +64,18 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Meunier, Rivet et al., Froid industriel, 2e éd. (Dunod 2010), tableaux 11.1a et 11.1b p. 292-293 ; Groupe refroidisseur R-407C (glissement ~5 K) : surchauffe 5 K, sous-refroidissement 3 K sous la bulle. ; 11.1a : évaporation 3 °C (rosée), condensation 40 °C (rosée), 0,0417 kg/s ; 11.1b : 3,5 / 47 °C, 0,0410 kg/s. ; Rendement isentropique tiré des enthalpies publiées (0,823 et 0,850).
+   * - Sortie : Compresseur - 11.1a nominal
+     - Capteur
+     - 60.6 °C ; 15.41 bar
+   * - Sortie : Condenseur - 11.1a nominal
+     - Capteur
+     - 31.9 °C ; 15.41 bar
+   * - Sortie : Détendeur - 11.1a nominal
+     - Capteur
+     - -1.7 °C ; 5.11 bar
+   * - …
+     - 
+     - 5 autres nœuds non reproduits
 
 Validation : ch. 11, § 11.2, tableaux 11.1a et 11.1b p. 292-293
 ---------------------------------------------------------------

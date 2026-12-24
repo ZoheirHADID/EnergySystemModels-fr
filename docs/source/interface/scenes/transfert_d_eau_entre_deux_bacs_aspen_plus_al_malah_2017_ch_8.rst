@@ -16,7 +16,7 @@ Transfert d'eau entre deux bacs (Aspen Plus, Al-Malah 2017 ch. 8)
 
 **Ce qu'elle montre.** eau 10 000 kg/h, 25 °C, 2 atm ; vanne Cv 103 ; 1 km de 2,5 in 40S ; pompe à 3 bar
 
-**Nœuds employés** (7 nœuds, 5 liaisons) : Vanne générique (Kv) ×2, Source, Tuyau droit, Pompe, Sortie, Libelle.
+**Nœuds employés** (8 nœuds, 6 liaisons) : Vanne générique (Kv) ×2, Source, Tuyau droit, Pompe, Sortie, Libelle, Capteur.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Transfert d'eau entre deux bacs (Aspen Plus, Al-Malah 2017 ch. 8)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -46,6 +46,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Al-Malah 2017, Aspen Plus: Chemical Engineering Applications, ch. 8 p. 229-245 ; Aspen (STEAMNBS) : tube 1,48905 bar, Re 63 330,7 ; vanne 1 2,01382 bar, blocage 0,651329 ; ; pompe NPSH disp. 4,80222 m, HMT 25,5558 m, 1,65186 kW (rendement Aspen 0,421437 saisi).
+   * - Sortie : PUMP
+     - Capteur
+     - 25.0 °C
 
 Validation : ch. 8, Fig. 8.13-8.17 p. 237-240
 ---------------------------------------------

@@ -8,7 +8,7 @@ Pompe a chaleur sur eaux usees (REX Energido Arras, Le Guilly 2015)
 .. figure:: ../../images/scene_pompe_a_chaleur_sur_eaux_usees_rex_energido_arras_le_guilly_2015.svg
    :alt: Scène Pompe a chaleur sur eaux usees (REX Energido Arras, Le Guilly 2015)
    :align: center
-   :width: 497px
+   :width: 626px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Pompe a chaleur sur eaux usees (REX Energido Arras, Le Guilly 2015)
 
 **Ce qu'elle montre.** Les deux pompes à chaleur Carrier 61WG 090 (R410A) d'Arras, vues comme une seule machine. Elles prennent la chaleur de la boucle glycolée, qui passe de 11,9 à 9,5 °C, et chauffent l'eau des bassins, qui arrive à 42,3 °C. Le rendement isentropique est calé sur la fiche Carrier.
 
-**Nœuds employés** (6 nœuds, 4 liaisons) : Source ×2, Sortie ×2, Groupe froid raccordé (eau / air), Libelle.
+**Nœuds employés** (8 nœuds, 6 liaisons) : Source ×2, Sortie ×2, Capteur ×2, Groupe froid raccordé (eau / air), Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Pompe a chaleur sur eaux usees (REX Energido Arras, Le Guilly 2015)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -49,6 +49,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Le Guilly (Veolia), REX Energido Arras, dec. 2015, p. 9, 14, 17-18 ; Octobre 2014 : 166 kW, COP 3,84 ; glycol 11,9 -> 9,5 C ; chauffage 42,3 -> 46,6 C. ; eta_is 0,7373 cale sur la fiche Carrier 61WG 090 (109 kW, COP 4,31).
+   * - Sortie : 2 PAC Carrier 61WG 090
+     - Capteur
+     - 9.5 °C ; 2.00 bar
+   * - Sortie : 2 PAC Carrier 61WG 090
+     - Capteur
+     - 46.0 °C ; 2.00 bar
 
 Validation : p. 9 (fiche Carrier 61WG 090), p. 14, 17-18 (moyennes d'octobre 2014)
 ----------------------------------------------------------------------------------

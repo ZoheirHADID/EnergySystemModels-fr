@@ -16,7 +16,7 @@ CO2 supercritique
 
 **Ce qu'elle montre.** Un cycle de Brayton au CO₂ supercritique : 3000 kg/s de CO₂ pris à 32,5 °C et 77 bar, juste au-dessus du point critique, comprimés à 200 bar, réchauffés dans un régénérateur puis chauffés à 650 °C, détendus à 77 bar et refroidis ; un nœud *Bouclage* ferme le cycle.
 
-**Nœuds employés** (8 nœuds, 8 liaisons) : Heater_Cooler ×2, Source, Compresseur, Echangeur discretise, Turbine, Bouclage (recyclage), Sortie.
+**Nœuds employés** (14 nœuds, 14 liaisons) : Capteur ×6, Heater_Cooler ×2, Source, Compresseur, Echangeur discretise, Turbine, Bouclage (recyclage), Sortie.
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > CO2 supercritique**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -55,6 +55,24 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Retour etat initial
      - Sortie
      - Température (°C) = 32.5 °C ; Pression (bar) = 77.000 bar ; Débit (kg/h) = 10800000.000 kg/h
+   * - Sortie : Compresseur 200 bar
+     - Capteur
+     - 65.3 °C ; 200.00 bar
+   * - Sortie : Regenerateur
+     - Capteur
+     - 361.4 °C ; 200.00 bar
+   * - Sortie : Regenerateur
+     - Capteur
+     - 124.6 °C ; 77.00 bar
+   * - Sortie : Reacteur 650C
+     - Capteur
+     - 650.0 °C ; 200.00 bar
+   * - Sortie : Turbine 77 bar
+     - Capteur
+     - 527.9 °C ; 77.00 bar
+   * - Sortie : Refroidisseur -> 32.5C
+     - Capteur
+     - 32.5 °C ; 77.00 bar
 
 Validation
 ----------

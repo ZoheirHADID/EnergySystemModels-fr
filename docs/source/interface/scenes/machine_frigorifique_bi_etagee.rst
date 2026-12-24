@@ -16,7 +16,7 @@ Machine frigorifique bi-etagee
 
 **Ce qu'elle montre.** Une machine frigorifique R134a à deux étages de compression avec bouteille intermédiaire à injection (3,5 bar) : l'étage BP aspire à 1 bar, l'étage HP refoule à 12 bar ; la boucle HP est ouverte par une source de coupure.
 
-**Nœuds employés** (12 nœuds, 11 liaisons) : Compresseur ×2, Détendeur ×2, Sortie ×2, Source, Mélangeur fluides, Ballon de flash, Condenseur, Evaporateur, Source_P_h.
+**Nœuds employés** (21 nœuds, 20 liaisons) : Capteur ×9, Compresseur ×2, Détendeur ×2, Sortie ×2, Source, Mélangeur fluides, Ballon de flash, Condenseur, Evaporateur, Source_P_h.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Machine frigorifique bi-etagee**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -31,39 +31,33 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Nœud
      - Type
      - Valeurs affichées
-   * - R134a vap BP
-     - Source
-     - Temp. effective (°C) = -21.000 ; Pression effective (bar) = 1.000
-   * - Compresseur BP
-     - Compresseur
-     - Q_comp(kW) = 32.572 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 24.73
-   * - Mélangeur - injection bouteille flash
-     - Mélangeur fluides
-     - T° sortie (°C) = 5.03 ; Débit mélangé (kg/s) = 2.4119 ; Enthalpie sortie (kJ/kg) = 320.777
-   * - Separateur 3.5 bar
-     - Ballon de flash
-     - Fraction vapeur (-) = 0.5854 ; T° flash (°C) = 5.03 ; Chaleur latente (kW) = 274.926
-   * - Compresseur HP
-     - Compresseur
-     - Q_comp(kW) = 45.159 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 56.17
-   * - Condenseur 12 bar
-     - Condenseur
-     - Q_cond (kW) = 257.795 ; Tcond(°C) = 46.31
-   * - Detente HP -> 3.5 bar
-     - Détendeur
-     - Q_exp (kW) = 0.000 ; Tcond(°C) = 5.03
-   * - Detente BP -> 1 bar
-     - Détendeur
-     - Q_exp (kW) = 0.000 ; Tcond(°C) = -26.36
-   * - Evaporateur
-     - Evaporateur
-     - Q_evap (kW) = 179.777 ; Tevap(°C) = -26.36
-   * - Retour detente HP (controle de coupure)
-     - Sortie
-     - Température (°C) = 5.0 °C ; Pression (bar) = 3.500 bar ; Débit (kg/h) = 5082.904 kg/h
-   * - Sortie evaporateur
-     - Sortie
-     - Température (°C) = -21.4 °C ; Pression (bar) = 1.000 bar ; Débit (kg/h) = 3600.000 kg/h
+   * - Sortie : Compresseur BP
+     - Capteur
+     - 24.7 °C ; 3.50 bar
+   * - Sortie : Mélangeur
+     - Capteur
+     - 5.0 °C ; 3.50 bar
+   * - Sortie : Separateur 3.5 bar
+     - Capteur
+     - 5.0 °C ; 3.50 bar
+   * - Sortie : Separateur 3.5 bar
+     - Capteur
+     - 5.0 °C ; 3.50 bar
+   * - Sortie : Compresseur HP
+     - Capteur
+     - 56.2 °C ; 12.00 bar
+   * - Sortie : Condenseur 12 bar
+     - Capteur
+     - 36.3 °C ; 12.00 bar
+   * - Sortie : Detente HP -> 3.5 bar
+     - Capteur
+     - 5.0 °C ; 3.50 bar
+   * - Sortie : Detente BP -> 1 bar
+     - Capteur
+     - -26.4 °C ; 1.00 bar
+   * - Sortie : Evaporateur
+     - Capteur
+     - -21.4 °C ; 1.00 bar
 
 Validation
 ----------

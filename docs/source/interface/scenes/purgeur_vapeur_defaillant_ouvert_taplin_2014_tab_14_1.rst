@@ -8,7 +8,7 @@ Purgeur vapeur defaillant ouvert (Taplin 2014 tab. 14.1)
 .. figure:: ../../images/scene_purgeur_vapeur_defaillant_ouvert_taplin_2014_tab_14_1.svg
    :alt: Scène Purgeur vapeur defaillant ouvert (Taplin 2014 tab. 14.1)
    :align: center
-   :width: 360px
+   :width: 622px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Purgeur vapeur defaillant ouvert (Taplin 2014 tab. 14.1)
 
 **Ce qu'elle montre.** vapeur 100 psi, purgeur ouvert, orifices 1/8, 1/4 et 1/2 in, 5 $/1000 lb, 8 760 h
 
-**Nœuds employés** (13 nœuds, 6 liaisons) : Source ×6, Purgeur de vapeur ×6, Libelle.
+**Nœuds employés** (25 nœuds, 18 liaisons) : Capteur ×12, Source ×6, Purgeur de vapeur ×6, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Purgeur vapeur defaillant ouvert (Taplin 2014 tab. 14.1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -31,45 +31,42 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Nœud
      - Type
      - Valeurs affichées
-   * - Vapeur saturée 100 psi (1)
-     - Source
-     - Temp. effective (°C) = 169.938 ; Pression effective (bar) = 7.908
-   * - Purgeur ouvert 1/8 in, estimation haute
-     - Purgeur de vapeur
-     - Condensat purgé (kg/h) = 0.00 ; Fuite de vapeur vive (kg/h) = 32.74 ; Coût annuel de la fuite (€/an) = 3162
-   * - Vapeur saturée 100 psi (2)
-     - Source
-     - Temp. effective (°C) = 169.938 ; Pression effective (bar) = 7.908
-   * - Purgeur ouvert 1/8 in, estimation basse
-     - Purgeur de vapeur
-     - Condensat purgé (kg/h) = 0.00 ; Fuite de vapeur vive (kg/h) = 23.73 ; Coût annuel de la fuite (€/an) = 2291
-   * - Vapeur saturée 100 psi (3)
-     - Source
-     - Temp. effective (°C) = 169.938 ; Pression effective (bar) = 7.908
-   * - Purgeur ouvert 1/4 in, estimation haute
-     - Purgeur de vapeur
-     - Condensat purgé (kg/h) = 0.00 ; Fuite de vapeur vive (kg/h) = 130.97 ; Coût annuel de la fuite (€/an) = 12647
-   * - Vapeur saturée 100 psi (4)
-     - Source
-     - Temp. effective (°C) = 169.938 ; Pression effective (bar) = 7.908
-   * - Purgeur ouvert 1/4 in, estimation basse
-     - Purgeur de vapeur
-     - Condensat purgé (kg/h) = 0.00 ; Fuite de vapeur vive (kg/h) = 94.91 ; Coût annuel de la fuite (€/an) = 9164
-   * - Vapeur saturée 100 psi (5)
-     - Source
-     - Temp. effective (°C) = 169.938 ; Pression effective (bar) = 7.908
-   * - Purgeur ouvert 1/2 in, estimation haute
-     - Purgeur de vapeur
-     - Condensat purgé (kg/h) = 0.00 ; Fuite de vapeur vive (kg/h) = 523.88 ; Coût annuel de la fuite (€/an) = 50587
-   * - Vapeur saturée 100 psi (6)
-     - Source
-     - Temp. effective (°C) = 169.938 ; Pression effective (bar) = 7.908
-   * - Purgeur ouvert 1/2 in, estimation basse
-     - Purgeur de vapeur
-     - Condensat purgé (kg/h) = 0.00 ; Fuite de vapeur vive (kg/h) = 379.62 ; Coût annuel de la fuite (€/an) = 36658
-   * - Référence
-     - Libelle
-     - Texte = Taplin, Boiler Plant and Distribution System Optimization Manual 3e éd. (2014), ; ch. 14, Tableau 14.1 p. 265 : vapeur 100 psi, 5 $/1000 lb, 8 760 h. ; Publié (haute / basse, $/an) : 1/8 in 3 175 / 2 300 ; 1/4 in 16 600 / 9 250 ; 1/2 in 51 000 / 37 000.
+   * - Sortie : Purgeur ouvert 1/8 in, estimation haute
+     - Capteur
+     - 169.9 °C ; 7.91 bar
+   * - Sortie : Purgeur ouvert 1/8 in, estimation haute
+     - Capteur
+     - 145.6 °C ; 1.01 bar
+   * - Sortie : Purgeur ouvert 1/8 in, estimation basse
+     - Capteur
+     - 169.9 °C ; 7.91 bar
+   * - Sortie : Purgeur ouvert 1/8 in, estimation basse
+     - Capteur
+     - 145.6 °C ; 1.01 bar
+   * - Sortie : Purgeur ouvert 1/4 in, estimation haute
+     - Capteur
+     - 169.9 °C ; 7.91 bar
+   * - Sortie : Purgeur ouvert 1/4 in, estimation haute
+     - Capteur
+     - 145.6 °C ; 1.01 bar
+   * - Sortie : Purgeur ouvert 1/4 in, estimation basse
+     - Capteur
+     - 169.9 °C ; 7.91 bar
+   * - Sortie : Purgeur ouvert 1/4 in, estimation basse
+     - Capteur
+     - 145.6 °C ; 1.01 bar
+   * - Sortie : Purgeur ouvert 1/2 in, estimation haute
+     - Capteur
+     - 169.9 °C ; 7.91 bar
+   * - Sortie : Purgeur ouvert 1/2 in, estimation haute
+     - Capteur
+     - 145.6 °C ; 1.01 bar
+   * - Sortie : Purgeur ouvert 1/2 in, estimation basse
+     - Capteur
+     - 169.9 °C ; 7.91 bar
+   * - Sortie : Purgeur ouvert 1/2 in, estimation basse
+     - Capteur
+     - 145.6 °C ; 1.01 bar
 
 Validation : ch. 14, Tableau 14.1 p. 265
 ----------------------------------------

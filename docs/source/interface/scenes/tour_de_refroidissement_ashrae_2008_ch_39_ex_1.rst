@@ -8,7 +8,7 @@ Tour de refroidissement (ASHRAE 2008 ch. 39 ex. 1)
 .. figure:: ../../images/scene_tour_de_refroidissement_ashrae_2008_ch_39_ex_1.svg
    :alt: Scène Tour de refroidissement (ASHRAE 2008 ch. 39 ex. 1)
    :align: center
-   :width: 346px
+   :width: 546px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Tour de refroidissement (ASHRAE 2008 ch. 39 ex. 1)
 
 **Ce qu'elle montre.** bulbe humide 24 °C, eau froide 30 °C, L/G = 1,2, ranges 2 / 5 / 8 K
 
-**Nœuds employés** (7 nœuds, 3 liaisons) : Source ×3, Tour de refroidissement ×3, Libelle.
+**Nœuds employés** (10 nœuds, 6 liaisons) : Source ×3, Tour de refroidissement ×3, Capteur ×3, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Tour de refroidissement (ASHRAE 2008 ch. 39 ex. 1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -52,6 +52,15 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = ASHRAE HVAC Systems and Equipment 2008 (SI), ch. 39, p. 39.16, ; Example 1 et Table 2 : bulbe humide 24 °C, eau froide 30 °C, L/G = 1,2. ; Publié : KaV/L = 0,2982 / 0,7156 / 1,0764 pour 2 / 5 / 8 K.
+   * - Sortie : Tour, range 2 K
+     - Capteur
+     - 30.0 °C ; 1.01 bar
+   * - Sortie : Tour, range 5 K
+     - Capteur
+     - 30.0 °C ; 1.01 bar
+   * - Sortie : Tour, range 8 K
+     - Capteur
+     - 30.0 °C ; 1.01 bar
 
 Validation : ch. 39, p. 39.16, Example 1, Table 2
 -------------------------------------------------

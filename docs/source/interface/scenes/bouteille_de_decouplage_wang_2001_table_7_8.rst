@@ -8,7 +8,7 @@ Bouteille de decouplage (Wang 2001 table 7.8)
 .. figure:: ../../images/scene_bouteille_de_decouplage_wang_2001_table_7_8.svg
    :alt: Scène Bouteille de decouplage (Wang 2001 table 7.8)
    :align: center
-   :width: 374px
+   :width: 584px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Bouteille de decouplage (Wang 2001 table 7.8)
 
 **Ce qu'elle montre.** primaire 350 gpm à 40 °F, secondaire 170 gpm à 76 °F
 
-**Nœuds employés** (4 nœuds, 2 liaisons) : Source_P_h ×2, Bouteille de découplage, Libelle.
+**Nœuds employés** (6 nœuds, 4 liaisons) : Source_P_h ×2, Capteur ×2, Bouteille de découplage, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Bouteille de decouplage (Wang 2001 table 7.8)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Wang, Handbook of Air Conditioning and Refrigeration, 2e éd. (2001), table 7.8 p. 7.42, ; charge 30 %, un groupe. Publié : 180 gpm dans la bouteille, retour groupe 57,5 °F.
+   * - Sortie : Bouteille de découplage
+     - Capteur
+     - 4.4 °C ; 3.00 bar
+   * - Sortie : Bouteille de découplage
+     - Capteur
+     - 14.1 °C ; 3.00 bar
 
 Validation : table 7.8 p. 7.42
 ------------------------------

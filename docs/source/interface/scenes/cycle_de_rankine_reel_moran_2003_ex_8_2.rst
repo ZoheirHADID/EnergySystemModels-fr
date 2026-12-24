@@ -8,7 +8,7 @@ Cycle de Rankine reel (Moran 2003 ex. 8.2)
 .. figure:: ../../images/scene_cycle_de_rankine_reel_moran_2003_ex_8_2.svg
    :alt: Scène Cycle de Rankine reel (Moran 2003 ex. 8.2)
    :align: center
-   :width: 528px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Cycle de Rankine reel (Moran 2003 ex. 8.2)
 
 **Ce qu'elle montre.** idem 8.1, rendements isentropiques de la turbine et de la pompe 85 %
 
-**Nœuds employés** (6 nœuds, 5 liaisons) : Bouclage (recyclage), Pompe, Evaporateur, Turbine, Condenseur, Libelle.
+**Nœuds employés** (10 nœuds, 9 liaisons) : Capteur ×4, Bouclage (recyclage), Pompe, Evaporateur, Turbine, Condenseur, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Cycle de Rankine reel (Moran 2003 ex. 8.2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -49,6 +49,18 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Moran & Shapiro, Fundamentals of Engineering Thermodynamics 5e éd. (2003), ; Example 8.2 p. 196-197 : turbine et pompe à 85 %, vapeur saturée 8 MPa, condenseur 0,008 MPa, 100 MW nets. ; Publié : rendement 31,4 % ; 4,449e5 kg/h ; Q fourni 318,2 MW ; Q cédé 218,2 MW.
+   * - Sortie : Pompe
+     - Capteur
+     - 42.1 °C ; 80.00 bar
+   * - Sortie : Chaudière
+     - Capteur
+     - 295.0 °C ; 80.00 bar
+   * - Sortie : Turbine
+     - Capteur
+     - 41.5 °C ; 0.08 bar
+   * - Sortie : Condenseur
+     - Capteur
+     - 41.5 °C ; 0.08 bar
 
 Validation : ch. 8, Example 8.2 p. 196-197
 ------------------------------------------

@@ -8,7 +8,7 @@ Audit - ventilateur, moteur, eclairage et condensats (Beggs et Capehart)
 .. figure:: ../../images/scene_audit_ventilateur_moteur_eclairage_et_condensats_beggs_et_capehart.svg
    :alt: Scène Audit - ventilateur, moteur, eclairage et condensats (Beggs et Capehart)
    :align: center
-   :width: 680px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -23,11 +23,33 @@ Audit - ventilateur, moteur, eclairage et condensats (Beggs et Capehart)
 - BEE : condensat ramené à la pression atmosphérique. Publié 13,4 %.
 - 8-2 : 250 kg/h, de 14 à 0,3 bar. Erreur du livre : 7,1 %, avec les enthalpies de la vapeur. Juste : 23,2 %.
 
-**Nœuds employés** (28 nœuds, 14 liaisons) : Afficheur multi-signaux ×8, Libelle ×6, Sortie ×4, Ventilateur (puissance, SFP) ×3, Remplacement d'équipement (économie) ×2, Source ×2, Ballon de flash ×2, Volume de bâtiment.
+**Nœuds employés** (32 nœuds, 18 liaisons) : Afficheur multi-signaux ×8, Libelle ×6, Sortie ×4, Capteur ×4, Ventilateur (puissance, SFP) ×3, Remplacement d'équipement (économie) ×2, Source ×2, Ballon de flash ×2, Volume de bâtiment.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Audit - ventilateur, moteur, eclairage et condensats (Beggs et Capehart)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
 **Ce qu'on observe.** les valeurs affichées sous chaque nœud se comparent aux valeurs publiées citées dans les notes.
+
+Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
+
+.. list-table::
+   :header-rows: 1
+   :widths: 26 16 58
+
+   * - Nœud
+     - Type
+     - Valeurs affichées
+   * - Sortie : Détente (BEE)
+     - Capteur
+     - 100.0 °C ; 1.01 bar
+   * - Sortie : Détente (BEE)
+     - Capteur
+     - 100.0 °C ; 1.01 bar
+   * - Sortie : Détente (8-2)
+     - Capteur
+     - 69.1 °C ; 0.30 bar
+   * - Sortie : Détente (8-2)
+     - Capteur
+     - 69.1 °C ; 0.30 bar
 
 Validation
 ----------

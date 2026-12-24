@@ -16,7 +16,7 @@ Batiment - CTA double flux et radiateurs
 
 **Ce qu'elle montre.** Un bureau de 300 m³ en hiver, par -5 °C : 120 m² de mur en brique, 15 m² de fenêtres, une dalle de 80 m². Une CTA double flux (efficacité 70 %, batterie chaude) souffle 150 m³/h à 18 °C, et des radiateurs à eau chaude couvrent le besoin que le bâtiment leur transmet par signal.
 
-**Nœuds employés** (7 nœuds, 8 liaisons) : Air Supply ×2, Afficheur multi-signaux ×2, CTA récupération air, Volume de bâtiment, Émetteur de chauffage (terminal).
+**Nœuds employés** (9 nœuds, 10 liaisons) : Air Supply ×2, Afficheur multi-signaux ×2, Capteur air humide ×2, CTA récupération air, Volume de bâtiment, Émetteur de chauffage (terminal).
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Batiment - CTA double flux et radiateurs**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -52,6 +52,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Radiateurs
      - Afficheur multi-signaux
      - Puissance radiateurs : 6887 W ; Capacite : 7840 W ; Charge : 0.88 - ; Retour eau : 60.0 °C ; Valeurs = 6887 ; 7840 ; 0.88 ; 60.0 ; Source = Émetteur de chauffage (terminal)
+   * - Sortie : CTA double flux
+     - Capteur air humide
+     - 18.0 °C ; 16 % HR
+   * - Sortie : CTA double flux
+     - Capteur air humide
+     - 5.2 °C ; 100 % HR
 
 Validation
 ----------

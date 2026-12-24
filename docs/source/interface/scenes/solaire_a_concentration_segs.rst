@@ -16,7 +16,7 @@ Solaire a concentration (SEGS)
 
 **Ce qu'elle montre.** Le cycle vapeur d'une centrale solaire à concentration de type SEGS : 1 kg/s de condensat à 41 °C sous 0,082 bar, pompe à 100 bar, « chaudière solaire » (champ de capteurs cylindro-paraboliques) à 371 °C, turbine, condenseur à 42 °C.
 
-**Nœuds employés** (6 nœuds, 5 liaisons) : Source, Pompe, Heater_Cooler, Turbine, Condenseur, Sortie.
+**Nœuds employés** (10 nœuds, 9 liaisons) : Capteur ×4, Source, Pompe, Heater_Cooler, Turbine, Condenseur, Sortie.
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Solaire a concentration (SEGS)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -49,6 +49,18 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie
      - Sortie
      - Température (°C) = 42.0 °C ; Pression (bar) = 0.082 bar ; Débit (kg/h) = 3600.000 kg/h
+   * - Sortie : Pompe -> 100 bar
+     - Capteur
+     - 42.3 °C ; 100.00 bar
+   * - Sortie : Chaudiere solaire 371C
+     - Capteur
+     - 371.0 °C ; 100.00 bar
+   * - Sortie : Turbine
+     - Capteur
+     - 42.0 °C ; 0.08 bar
+   * - Sortie : Condenseur 42C
+     - Capteur
+     - 42.0 °C ; 0.08 bar
 
 Validation
 ----------

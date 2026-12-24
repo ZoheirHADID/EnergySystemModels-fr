@@ -8,7 +8,7 @@ Foyer - temperature de sortie et flux (VDI 2010, Mullinger 2014)
 .. figure:: ../../images/scene_foyer_temperature_de_sortie_et_flux_vdi_2010_mullinger_2014.svg
    :alt: Scène Foyer - temperature de sortie et flux (VDI 2010, Mullinger 2014)
    :align: center
-   :width: 543px
+   :width: 655px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Foyer - temperature de sortie et flux (VDI 2010, Mullinger 2014)
 
 **Ce qu'elle montre.** Le foyer au méthane de 117 MW du VDI Heat Atlas (K5 § 3.2), le dimensionnement qui retrouve sa chambre, et le four à ciment au gaz naturel de Mullinger et Jenkins (exemple 6.1).
 
-**Nœuds employés** (4 nœuds, 0 liaisons) : Foyer de four ou de chaudière (existant) ×2, Foyer de four ou de chaudière (dimensionnement), Libelle.
+**Nœuds employés** (6 nœuds, 2 liaisons) : Foyer de four ou de chaudière (existant) ×2, Capteur ×2, Foyer de four ou de chaudière (dimensionnement), Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Foyer - temperature de sortie et flux (VDI 2010, Mullinger 2014)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -43,6 +43,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = VDI Heat Atlas (2010), K5 § 3.2 p. 1010-1011 : sortie 1 567 K (1 293,85 °C), 28,378 MW rayonnés, rendement 0,2576 ; ; le dimensionnement retrouve la chambre de 5 x 5 x 15 m, 350 m². ; Mullinger et Jenkins, Industrial and Process Furnaces (2014), exemple 6.1 p. 225-226 : gaz à 1 744 K, ; pertes 3,96 MW, 21,42 MW à la charge.
+   * - Sortie : Foyer 5 x 5 x 15 m, méthane 117 MW
+     - Capteur
+     - 1293.8 °C ; 1.00 bar
+   * - Sortie : Taille pour sortir à 1 567 K
+     - Capteur
+     - 1293.9 °C ; 1.00 bar
 
 Validation
 ----------

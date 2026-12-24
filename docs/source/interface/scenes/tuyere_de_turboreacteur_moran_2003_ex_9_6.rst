@@ -8,7 +8,7 @@ Tuyere de turboreacteur (Moran 2003 ex. 9.6)
 .. figure:: ../../images/scene_tuyere_de_turboreacteur_moran_2003_ex_9_6.svg
    :alt: Scène Tuyere de turboreacteur (Moran 2003 ex. 9.6)
    :align: center
-   :width: 357px
+   :width: 564px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Tuyere de turboreacteur (Moran 2003 ex. 9.6)
 
 **Ce qu'elle montre.** air 77,2 -> 11,8 lbf/in2, tuyère isentrope, entrée au repos
 
-**Nœuds employés** (3 nœuds, 1 liaisons) : Source, Tuyère, Libelle.
+**Nœuds employés** (4 nœuds, 2 liaisons) : Source, Tuyère, Libelle, Capteur.
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Tuyere de turboreacteur (Moran 2003 ex. 9.6)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -40,6 +40,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Moran et al., Introduction to Thermal Systems Engineering (2003), Example 9.6 p. 313-315 ; Tuyère isentrope 77,2 -> 11,8 lbf/in2 ; h4 = 449,5, h5 = 265,8 Btu/lb. ; Publié : V5 = 3034 ft/s (924,8 m/s).
+   * - Sortie : Tuyère isentrope (Ex. 9.6)
+     - Capteur
+     - 337.4 °C ; 0.81 bar
 
 Validation : ch. 9, Example 9.6 p. 313-315
 ------------------------------------------

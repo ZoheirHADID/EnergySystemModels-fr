@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Tuyauterie frigorifique">
+  <title>Tuyauterie frigorifique</title>
+  <metadata>{&quot;standard&quot;: &quot;ISO 14617&quot;, &quot;name&quot;: &quot;Tuyauterie frigorifique&quot;, &quot;pid_id&quot;: &quot;equip-generique&quot;}</metadata>
+  <g><path d="M4 40H28V12H60M4 52H40V24H60M53 36V56M45 41L61 51M61 41L45 51" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></g>
+</svg>

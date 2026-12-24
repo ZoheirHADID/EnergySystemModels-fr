@@ -8,7 +8,7 @@ Turbine vapeur HP vers MP et LP (Turton 2018 ex. 8.6)
 .. figure:: ../../images/scene_turbine_vapeur_hp_vers_mp_et_lp_turton_2018_ex_8_6.svg
    :alt: Scène Turbine vapeur HP vers MP et LP (Turton 2018 ex. 8.6)
    :align: center
-   :width: 382px
+   :width: 570px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Turbine vapeur HP vers MP et LP (Turton 2018 ex. 8.6)
 
 **Ce qu'elle montre.** 1000 kg/h à 44,3 barg et 400 °C, turbine à 75 % vers 10 barg et vers 6,2 bar.
 
-**Nœuds employés** (5 nœuds, 2 liaisons) : Source ×2, Turbine ×2, Libelle.
+**Nœuds employés** (7 nœuds, 4 liaisons) : Source ×2, Turbine ×2, Capteur ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Turbine vapeur HP vers MP et LP (Turton 2018 ex. 8.6)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -46,6 +46,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Turton et al. 2018, ch. 8, Example 8.6 p. 231-233 : 1000 kg/h de vapeur à 44,3 barg, ; 400 °C, turbine à 75 % vers 10 barg et vers 160 °C saturé (6,2 bar). ; Publié : 2940,2 kJ/kg et 73,6 kWh ; 2854,8 kJ/kg, 202,4 °C et 97,3 kWh.
+   * - Sortie : Turbine HP -> MP 10 barg
+     - Capteur
+     - 250.4 °C ; 11.01 bar
+   * - Sortie : Turbine HP -> LP 160 °C
+     - Capteur
+     - 202.2 °C ; 6.18 bar
 
 Validation : ch. 8, Example 8.6, p. 231-233
 -------------------------------------------

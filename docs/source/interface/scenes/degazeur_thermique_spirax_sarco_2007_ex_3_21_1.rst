@@ -8,7 +8,7 @@ Degazeur thermique (Spirax Sarco 2007 ex. 3.21.1)
 .. figure:: ../../images/scene_degazeur_thermique_spirax_sarco_2007_ex_3_21_1.svg
    :alt: Scène Degazeur thermique (Spirax Sarco 2007 ex. 3.21.1)
    :align: center
-   :width: 353px
+   :width: 622px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Degazeur thermique (Spirax Sarco 2007 ex. 3.21.1)
 
 **Ce qu'elle montre.** 9311 kg/h à 85 °C, vapeur saturée 10 bar eff.
 
-**Nœuds employés** (4 nœuds, 2 liaisons) : Source_P_h ×2, Dégazeur thermique, Libelle.
+**Nœuds employés** (6 nœuds, 4 liaisons) : Source_P_h ×2, Capteur ×2, Dégazeur thermique, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Degazeur thermique (Spirax Sarco 2007 ex. 3.21.1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Spirax Sarco, The Steam and Condensate Loop (2007), ex. 3.21.1 p. 3.21.8-3.21.9. ; Publié : 334 kg/h de vapeur. Le débit de la source de vapeur est ignoré : le dégazeur ; calcule celui dont il a besoin.
+   * - Sortie : Dégazeur à 105 °C
+     - Capteur
+     - 105.0 °C ; 1.21 bar
+   * - Sortie : Dégazeur à 105 °C
+     - Capteur
+     - 105.0 °C ; 1.21 bar
 
 Validation : ex. 3.21.1 p. 3.21.8
 ---------------------------------

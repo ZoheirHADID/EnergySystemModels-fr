@@ -16,7 +16,7 @@
 
 **Ce qu'elle montre.** Deux étages au R507A ; un piquage détendu à la pression intermédiaire sous-refroidit le liquide principal dans un échangeur, et sa vapeur rejoint l'aspiration HP.
 
-**Nœuds employés** (11 nœuds, 12 liaisons) : Détendeur ×2, Compresseur ×2, Bouclage (recyclage), Condenseur, Diviseur, Évapocondenseur, Evaporateur, Mélangeur fluides, Libelle.
+**Nœuds employés** (20 nœuds, 21 liaisons) : Capteur ×9, Détendeur ×2, Compresseur ×2, Bouclage (recyclage), Condenseur, Diviseur, Évapocondenseur, Evaporateur, Mélangeur fluides, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Cycles frigorifiques > 4 - Bi-etage inj. partielle - sous-refroidissement**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -64,6 +64,18 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Description
      - Libelle
      - Texte = Bi-etage injection partielle, sous-refroidissement R507A ; Point de conception : Q0 = 100.0 kW, W = 57.0 kW, COP = 1.76
+   * - Sortie : Condenseur
+     - Capteur
+     - 38.0 °C ; 18.70 bar
+   * - Sortie : Detendeur sous-refroidisseur
+     - Capteur
+     - -2.9 °C ; 5.68 bar
+   * - Sortie : Sous-refroidisseur
+     - Capteur
+     - 2.1 °C ; 18.70 bar
+   * - …
+     - 
+     - 6 autres nœuds non reproduits
 
 Validation
 ----------

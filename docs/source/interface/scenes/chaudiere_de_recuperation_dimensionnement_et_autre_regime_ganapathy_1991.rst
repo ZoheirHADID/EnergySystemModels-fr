@@ -8,7 +8,7 @@ Chaudiere de recuperation - dimensionnement et autre regime (Ganapathy 1991)
 .. figure:: ../../images/scene_chaudiere_de_recuperation_dimensionnement_et_autre_regime_ganapathy_1991.svg
    :alt: Scène Chaudiere de recuperation - dimensionnement et autre regime (Ganapathy 1991)
    :align: center
-   :width: 365px
+   :width: 664px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Chaudiere de recuperation - dimensionnement et autre regime (Ganapathy 1991)
 
 **Ce qu'elle montre.** Une chaudière de récupération est dimensionnée sur 68 t/h de gaz à 482 °C (pincement 11,1 K, approche 5,6 K, vapeur à 32 bar et 343 °C). La même chaudière reçoit ensuite 75 t/h de gaz à 449 °C. C'est l'exemple 1 de Ganapathy (1991, p. 215 et 219).
 
-**Nœuds employés** (7 nœuds, 4 liaisons) : Source_P_h ×4, Chaudière de récupération (dimensionnement), Chaudière de récupération (existante), Libelle.
+**Nœuds employés** (13 nœuds, 10 liaisons) : Capteur ×6, Source_P_h ×4, Chaudière de récupération (dimensionnement), Chaudière de récupération (existante), Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Chaudiere de recuperation - dimensionnement et autre regime (Ganapathy 1991)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -40,6 +40,24 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = V. Ganapathy, Waste Heat Boiler Deskbook (1991), exemple 1, figures 4-2 (p. 215) et 4-3 (p. 219). ; Vapeur 450 psig, 650 °F ; pincement 20 °F, approche 10 °F, purge 2 %, pertes 1 %. ; Publié : 18 610 lb/h (2,345 kg/s) au dimensionnement ; 17 822 lb/h (2,246 kg/s) à 634 °F, cheminée à ; 381 °F, avec plus de gaz moins chaud. Le débit d'eau est un résultat, celui des sources n'est pas lu.
+   * - Sortie : Dimensionnement (150 000 lb/h, 900 °F)
+     - Capteur
+     - 188.9 °C ; 1.01 bar
+   * - Sortie : Dimensionnement (150 000 lb/h, 900 °F)
+     - Capteur
+     - 343.3 °C ; 32.04 bar
+   * - Sortie : Dimensionnement (150 000 lb/h, 900 °F)
+     - Capteur
+     - 238.4 °C ; 32.52 bar
+   * - Sortie : Même chaudière (165 000 lb/h, 840 °F)
+     - Capteur
+     - 194.3 °C ; 1.01 bar
+   * - Sortie : Même chaudière (165 000 lb/h, 840 °F)
+     - Capteur
+     - 334.0 °C ; 32.04 bar
+   * - Sortie : Même chaudière (165 000 lb/h, 840 °F)
+     - Capteur
+     - 238.3 °C ; 32.45 bar
 
 Validation
 ----------

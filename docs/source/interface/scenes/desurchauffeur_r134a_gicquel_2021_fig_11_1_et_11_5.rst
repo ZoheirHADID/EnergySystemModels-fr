@@ -8,7 +8,7 @@ Desurchauffeur R134a (Gicquel 2021 fig. 11.1 et 11.5)
 .. figure:: ../../images/scene_desurchauffeur_r134a_gicquel_2021_fig_11_1_et_11_5.svg
    :alt: Scène Desurchauffeur R134a (Gicquel 2021 fig. 11.1 et 11.5)
    :align: center
-   :width: 367px
+   :width: 568px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Desurchauffeur R134a (Gicquel 2021 fig. 11.1 et 11.5)
 
 **Ce qu'elle montre.** R134a 12 bar, 73,7 °C (1 kg/s) et 55,36 °C (1,41 kg/s)
 
-**Nœuds employés** (5 nœuds, 2 liaisons) : Source ×2, Désurchauffeur ×2, Libelle.
+**Nœuds employés** (7 nœuds, 4 liaisons) : Source ×2, Désurchauffeur ×2, Capteur ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Desurchauffeur R134a (Gicquel 2021 fig. 11.1 et 11.5)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -46,6 +46,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Gicquel, Energy Systems, 2e éd. (2021), ch. 11, Fig. 11.1 p. 288 et Fig. 11.5 p. 291 ; R134a à 12 bar ; état 3a publié : 46,33 °C, 422,21 kJ/kg. ; Publié : m dH = -31 kW (1 kg/s, 73,7 °C) et -15 kW (1,41 kg/s, 55,36 °C).
+   * - Sortie : Désurchauffeur fig. 11.1
+     - Capteur
+     - 46.3 °C ; 12.00 bar
+   * - Sortie : Désurchauffeur fig. 11.5
+     - Capteur
+     - 46.3 °C ; 12.00 bar
 
 Validation : ch. 11, Fig. 11.1 p. 288, Fig. 11.5 p. 291
 -------------------------------------------------------

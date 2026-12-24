@@ -8,7 +8,7 @@ Froid - six fluides R-410A 10 kW (Meunier 2010 tab. 7.1)
 .. figure:: ../../images/scene_froid_six_fluides_r_410a_10_kw_meunier_2010_tab_7_1.svg
    :alt: Scène Froid - six fluides R-410A 10 kW (Meunier 2010 tab. 7.1)
    :align: center
-   :width: 528px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Froid - six fluides R-410A 10 kW (Meunier 2010 tab. 7.1)
 
 **Ce qu'elle montre.** R-410A, cycle parfait 10 kW, condensation 30 °C, évaporation 3 / 1,6 / 1 bar, surchauffe et sous-refroidissement 5 K
 
-**Nœuds employés** (16 nœuds, 15 liaisons) : Bouclage (recyclage) ×3, Compresseur ×3, Condenseur ×3, Détendeur ×3, Evaporateur ×3, Libelle.
+**Nœuds employés** (28 nœuds, 27 liaisons) : Capteur ×12, Bouclage (recyclage) ×3, Compresseur ×3, Condenseur ×3, Détendeur ×3, Evaporateur ×3, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - six fluides R-410A 10 kW (Meunier 2010 tab. 7.1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -31,51 +31,42 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Nœud
      - Type
      - Valeurs affichées
-   * - Bouclage 3 bar
-     - Bouclage (recyclage)
-     - Résidu relatif (-) = 0.00e+00 ; Itérations = 2 ; Statut = convergé
-   * - Compresseur 3 bar
-     - Compresseur
-     - Q_comp(kW) = 3.067 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 64.22
-   * - Condenseur 3 bar
-     - Condenseur
-     - Q_cond (kW) = 13.067 ; Tcond(°C) = 29.88
-   * - Détendeur 3 bar
-     - Détendeur
-     - Q_exp (kW) = 0.000 ; Tcond(°C) = -27.41
-   * - Évaporateur 3 bar
-     - Evaporateur
-     - Q_evap (kW) = 10.000 ; Tevap(°C) = -27.44
-   * - Bouclage 1,6 bar
-     - Bouclage (recyclage)
-     - Résidu relatif (-) = 0.00e+00 ; Itérations = 2 ; Statut = convergé
-   * - Compresseur 1,6 bar
-     - Compresseur
-     - Q_comp(kW) = 4.389 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 75.84
-   * - Condenseur 1,6 bar
-     - Condenseur
-     - Q_cond (kW) = 14.389 ; Tcond(°C) = 29.88
-   * - Détendeur 1,6 bar
-     - Détendeur
-     - Q_exp (kW) = 0.000 ; Tcond(°C) = -41.99
-   * - Évaporateur 1,6 bar
-     - Evaporateur
-     - Q_evap (kW) = 10.000 ; Tevap(°C) = -42.02
-   * - Bouclage 1 bar
-     - Bouclage (recyclage)
-     - Résidu relatif (-) = 0.00e+00 ; Itérations = 2 ; Statut = convergé
-   * - Compresseur 1 bar
-     - Compresseur
-     - Q_comp(kW) = 5.470 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 85.36
-   * - Condenseur 1 bar
-     - Condenseur
-     - Q_cond (kW) = 15.470 ; Tcond(°C) = 29.88
-   * - Détendeur 1 bar
-     - Détendeur
-     - Q_exp (kW) = 0.000 ; Tcond(°C) = -51.67
-   * - …
-     - 
-     - 2 autres nœuds non reproduits
+   * - Sortie : Compresseur 3 bar
+     - Capteur
+     - 64.2 °C ; 18.83 bar
+   * - Sortie : Condenseur 3 bar
+     - Capteur
+     - 24.9 °C ; 18.83 bar
+   * - Sortie : Détendeur 3 bar
+     - Capteur
+     - -27.4 °C ; 3.00 bar
+   * - Sortie : Évaporateur 3 bar
+     - Capteur
+     - -22.4 °C ; 3.00 bar
+   * - Sortie : Compresseur 1,6 bar
+     - Capteur
+     - 75.8 °C ; 18.83 bar
+   * - Sortie : Condenseur 1,6 bar
+     - Capteur
+     - 24.9 °C ; 18.83 bar
+   * - Sortie : Détendeur 1,6 bar
+     - Capteur
+     - -42.0 °C ; 1.60 bar
+   * - Sortie : Évaporateur 1,6 bar
+     - Capteur
+     - -36.9 °C ; 1.60 bar
+   * - Sortie : Compresseur 1 bar
+     - Capteur
+     - 85.4 °C ; 18.83 bar
+   * - Sortie : Condenseur 1 bar
+     - Capteur
+     - 24.9 °C ; 18.83 bar
+   * - Sortie : Détendeur 1 bar
+     - Capteur
+     - -51.7 °C ; 1.00 bar
+   * - Sortie : Évaporateur 1 bar
+     - Capteur
+     - -46.6 °C ; 1.00 bar
 
 Validation : ch. 7, tableau 7.1 p. 183-184
 ------------------------------------------

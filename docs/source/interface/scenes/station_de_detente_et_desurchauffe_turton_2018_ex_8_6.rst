@@ -8,7 +8,7 @@ Station de detente et desurchauffe (Turton 2018 ex. 8.6)
 .. figure:: ../../images/scene_station_de_detente_et_desurchauffe_turton_2018_ex_8_6.svg
    :alt: Scène Station de detente et desurchauffe (Turton 2018 ex. 8.6)
    :align: center
-   :width: 357px
+   :width: 571px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Station de detente et desurchauffe (Turton 2018 ex. 8.6)
 
 **Ce qu'elle montre.** Vapeur 44,3 barg / 400 °C désurchauffée à 41 barg saturé par de l'eau à 115 °C.
 
-**Nœuds employés** (4 nœuds, 2 liaisons) : Source ×2, Station de détente vapeur, Libelle.
+**Nœuds employés** (5 nœuds, 3 liaisons) : Source ×2, Station de détente vapeur, Libelle, Capteur.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Station de detente et desurchauffe (Turton 2018 ex. 8.6)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -43,6 +43,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Turton et al. 2018, ch. 8, Example 8.6 p. 230, Fig. E8.6 : 1000 kg de vapeur à 44,3 barg, ; 400 °C, désurchauffée à saturation (41 barg) par de l'eau à 115 °C. ; Publié : 1174,8 kg de vapeur saturée, soit 174,8 kg d'eau injectée.
+   * - Sortie : Station HP 41 barg
+     - Capteur
+     - 253.3 °C ; 42.01 bar
 
 Validation : ch. 8, Example 8.6, p. 230, Fig. E8.6
 --------------------------------------------------

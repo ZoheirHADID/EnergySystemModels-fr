@@ -8,7 +8,7 @@ Froid - cycle de reference R-717 (Meunier 2010 tab. 4.1)
 .. figure:: ../../images/scene_froid_cycle_de_reference_r_717_meunier_2010_tab_4_1.svg
    :alt: Scène Froid - cycle de reference R-717 (Meunier 2010 tab. 4.1)
    :align: center
-   :width: 528px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Froid - cycle de reference R-717 (Meunier 2010 tab. 4.1)
 
 **Ce qu'elle montre.** R-717, évaporation -25 °C, condensation +40 °C, cycle de référence (compression isentropique)
 
-**Nœuds employés** (6 nœuds, 5 liaisons) : Bouclage (recyclage), Compresseur, Condenseur, Détendeur, Evaporateur, Libelle.
+**Nœuds employés** (10 nœuds, 9 liaisons) : Capteur ×4, Bouclage (recyclage), Compresseur, Condenseur, Détendeur, Evaporateur, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - cycle de reference R-717 (Meunier 2010 tab. 4.1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -49,6 +49,18 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Meunier, Rivet et al., Froid industriel, 2e éd. (Dunod 2010), tableau 4.1 p. 125-126 ; R-717 : évaporation -25 °C, condensation +40 °C, sans surchauffe ni sous-refroidissement, ; compression isentropique. Publié : COP = 2.90 ; T2 = 421 K.
+   * - Sortie : Compresseur
+     - Capteur
+     - 148.2 °C ; 15.55 bar
+   * - Sortie : Condenseur
+     - Capteur
+     - 40.0 °C ; 15.55 bar
+   * - Sortie : Détendeur
+     - Capteur
+     - -25.0 °C ; 1.51 bar
+   * - Sortie : Évaporateur
+     - Capteur
+     - -25.0 °C ; 1.51 bar
 
 Validation : ch. 4, tableau 4.1 p. 125-126
 ------------------------------------------

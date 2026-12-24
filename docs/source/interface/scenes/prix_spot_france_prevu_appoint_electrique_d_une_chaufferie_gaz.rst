@@ -16,7 +16,7 @@ Prix spot France prevu - appoint electrique d'une chaufferie gaz
 
 **Ce qu'elle montre.** La même chaufferie gaz avec appoint électrique de 1 MW, mais le prix spot vient du nœud « Prix spot France (prévision) » (op 717) au lieu du fichier : prix de 2026 prévus heure par heure, transmis au dispatch par une liaison de signal. Un afficheur montre le prix de l'heure courante.
 
-**Nœuds employés** (7 nœuds, 6 liaisons) : Prix spot France (prévision), Séries chronologiques, Source, Chaudière électrique, Sortie, Appoint électrique : dispatch (France), Afficheur.
+**Nœuds employés** (8 nœuds, 7 liaisons) : Prix spot France (prévision), Séries chronologiques, Source, Chaudière électrique, Sortie, Appoint électrique : dispatch (France), Afficheur, Capteur.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Prix spot France prevu - appoint electrique d'une chaufferie gaz**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -52,6 +52,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Prix a 12 h
      - Afficheur
      - 115.59 EUR/MWh ; Source = Prix spot France (prévision).spot_EUR_MWh
+   * - Sortie : Chaudiere electrique 1 MW
+     - Capteur
+     - 80.0 °C ; 3.00 bar
 
 Validation
 ----------

@@ -16,7 +16,7 @@ Montage en injection
 
 **Ce qu'elle montre.** Vanne 3 voies en montage **en injection** : deux pompes, primaire et secondaire.
 
-**Nœuds employés** (17 nœuds, 18 liaisons) : Tuyau droit ×6, Pompe ×2, Té divergent ×2, Capteur ×2, Source, Vanne 3 voies, Té convergent, Vanne TA, Sortie.
+**Nœuds employés** (18 nœuds, 19 liaisons) : Tuyau droit ×6, Capteur ×3, Pompe ×2, Té divergent ×2, Source, Vanne 3 voies, Té convergent, Vanne TA, Sortie.
 
 **Ouvrir.** Menu **File > Exemples > 3 - Hydraulique > Vanne 3 voies > Montage en injection**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -76,6 +76,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Q secondaire
      - Capteur
      - 8.4 m³/h
+   * - Sortie : Pompe primaire
+     - Capteur
+     - 70.1 °C
 
 Validation
 ----------

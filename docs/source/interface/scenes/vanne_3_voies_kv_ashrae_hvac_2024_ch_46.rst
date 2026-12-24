@@ -8,7 +8,7 @@ Vanne 3 voies, Kv (ASHRAE HVAC 2024 ch. 46)
 .. figure:: ../../images/scene_vanne_3_voies_kv_ashrae_hvac_2024_ch_46.svg
    :alt: Scène Vanne 3 voies, Kv (ASHRAE HVAC 2024 ch. 46)
    :align: center
-   :width: 358px
+   :width: 487px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les

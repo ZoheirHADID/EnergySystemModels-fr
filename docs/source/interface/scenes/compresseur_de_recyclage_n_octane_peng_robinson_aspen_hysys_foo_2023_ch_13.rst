@@ -8,7 +8,7 @@ Compresseur de recyclage n-octane, Peng-Robinson (Aspen HYSYS, Foo 2023 ch. 13)
 .. figure:: ../../images/scene_compresseur_de_recyclage_n_octane_peng_robinson_aspen_hysys_foo_2023_ch_13.svg
    :alt: Scène Compresseur de recyclage n-octane, Peng-Robinson (Aspen HYSYS, Foo 2023 ch. 13)
    :align: center
-   :width: 494px
+   :width: 574px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Compresseur de recyclage n-octane, Peng-Robinson (Aspen HYSYS, Foo 2023 ch. 13)
 
 **Ce qu'elle montre.** vapeur recyclée 92,4 °C, 15 -> 20 psia, rendement isentropique 0,75 (défaut HYSYS)
 
-**Nœuds employés** (4 nœuds, 2 liaisons) : Source, Compresseur, Sortie, Libelle.
+**Nœuds employés** (5 nœuds, 3 liaisons) : Source, Compresseur, Sortie, Libelle, Capteur.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Compresseur de recyclage n-octane, Peng-Robinson (Aspen HYSYS, Foo 2023 ch. 13)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -43,6 +43,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Foo (éd.) 2023, ch. 13, Table 13.4 p. 290 et Table 13.2 p. 281 (Aspen HYSYS, Peng-Robinson) ; Rendement isentropique 0,75 : défaut de HYSYS, non écrit dans l'ouvrage (hypothèse déclarée). ; Publié : 101,3 °C au refoulement, Q-103 = 5,7 MJ/h.
+   * - Sortie : Compresseur K-100, 15 -> 20 psia
+     - Capteur
+     - 101.4 °C ; 1.38 bar
 
 Validation : ch. 13, Table 13.4 p. 290, Table 13.2 p. 281
 ---------------------------------------------------------

@@ -8,7 +8,7 @@ Orifice mince (Crane ex. 7-12)
 .. figure:: ../../images/scene_orifice_mince_crane_ex_7_12.svg
    :alt: Scène Orifice mince (Crane ex. 7-12)
    :align: center
-   :width: 346px
+   :width: 531px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Orifice mince (Crane ex. 7-12)
 
 **Ce qu'elle montre.** orifice mince beta 0,67, Cd 0,6094, conduite 12 in Sch. 40
 
-**Nœuds employés** (3 nœuds, 1 liaisons) : Source_P_h, Orifice, Libelle.
+**Nœuds employés** (4 nœuds, 2 liaisons) : Source_P_h, Orifice, Libelle, Capteur.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Orifice mince (Crane ex. 7-12)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : « convergence non mesurée » (une passe unique ne prouve rien).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Crane TP-410 (2009), Example 7-12 p. 7-7, étapes 7 et 10 ; Conduite 12 in Sch. 40 (11,938 in), orifice mince centré, beta = 0,67. ; Cd = C sqrt(1 - beta^4) = 0,6094 (C = 0,682, abaque A-21). ; Publié : K orifice = 5,84 (rapporté à la vitesse en conduite).
+   * - Sortie : Orifice beta 0,67 (Crane 7-12)
+     - Capteur
+     - 15.6 °C ; 1.73 bar
 
 Validation : Example 7-12 p. 7-7, étapes 7 à 10
 -----------------------------------------------

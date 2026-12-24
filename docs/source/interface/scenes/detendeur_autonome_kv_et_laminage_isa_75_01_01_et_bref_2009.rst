@@ -8,7 +8,7 @@ Detendeur autonome - Kv et laminage (ISA 75.01.01 et BREF 2009)
 .. figure:: ../../images/scene_detendeur_autonome_kv_et_laminage_isa_75_01_01_et_bref_2009.svg
    :alt: Scène Detendeur autonome - Kv et laminage (ISA 75.01.01 et BREF 2009)
    :align: center
-   :width: 371px
+   :width: 581px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Detendeur autonome - Kv et laminage (ISA 75.01.01 et BREF 2009)
 
 **Ce qu'elle montre.** Deux exemples publiés : le Kv d'un détendeur de CO₂ de 680 à 310 kPa (ANSI/ISA-75.01.01-2002, exemple 3 p. 59-60), et la température de la vapeur détendue de 40 à 8 kg/cm² (BREF Efficacité énergétique 2009, p. 339-340).
 
-**Nœuds employés** (5 nœuds, 2 liaisons) : Source_P_h ×2, Détendeur autonome (dimensionnement), Détendeur autonome (existant), Libelle.
+**Nœuds employés** (7 nœuds, 4 liaisons) : Source_P_h ×2, Capteur ×2, Détendeur autonome (dimensionnement), Détendeur autonome (existant), Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Detendeur autonome - Kv et laminage (ISA 75.01.01 et BREF 2009)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -40,6 +40,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = ANSI/ISA-75.01.01-2002, exemple 3 p. 59-60 : Kv publié 62,7 m³/h (sans raccords). ; Commission européenne, BREF Efficacité énergétique (2009), p. 339-340 : 319 °C en aval, publié. ; Kvs = 160 et xT = 0,72 du second détendeur sont ajoutés (la source ne donne pas de vanne).
+   * - Sortie : CO2 680 -> 310 kPa, Kv
+     - Capteur
+     - 158.2 °C ; 3.10 bar
+   * - Sortie : Vapeur 40 -> 8 kg/cm²
+     - Capteur
+     - 318.0 °C ; 7.85 bar
 
 Validation
 ----------

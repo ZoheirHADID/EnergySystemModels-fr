@@ -16,7 +16,7 @@ Pompes en serie (surpression)
 
 **Ce qu'elle montre.** Deux pompes en série : une pompe de gavage suivie d'une pompe de surpression.
 
-**Nœuds employés** (12 nœuds, 11 liaisons) : Tuyau droit ×4, Pompe ×2, Coude courbe ×2, Source, Vanne TA, Sortie, Capteur.
+**Nœuds employés** (14 nœuds, 13 liaisons) : Tuyau droit ×4, Capteur ×3, Pompe ×2, Coude courbe ×2, Source, Vanne TA, Sortie.
 
 **Ouvrir.** Menu **File > Exemples > 3 - Hydraulique > Pompes > Pompes en serie (surpression)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -61,6 +61,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Q réseau
      - Capteur
      - 16.6 m³/h
+   * - Sortie : Pompe 1 (gavage)
+     - Capteur
+     - 20.0 °C
+   * - Sortie : Pompe 2 (surpression)
+     - Capteur
+     - 20.1 °C
 
 Validation
 ----------

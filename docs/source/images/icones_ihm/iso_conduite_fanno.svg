@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Conduite adiabatique avec frottement (Fanno)">
+  <title>Conduite adiabatique avec frottement (Fanno)</title>
+  <metadata>{&quot;standard&quot;: &quot;ISO 14617&quot;, &quot;name&quot;: &quot;Conduite adiabatique avec frottement (Fanno)&quot;, &quot;pid_id&quot;: &quot;equip-generique&quot;}</metadata>
+  <g><path d="M4 12C14 12 14 24 22 24H60M4 52C14 52 14 40 22 40H60M54 24L48 32L54 40M26 32H42M37 28L42 32L37 36" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></g>
+</svg>

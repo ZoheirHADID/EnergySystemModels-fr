@@ -8,7 +8,7 @@ Capteur solaire plan (Kalogirou 2014 ex. 4.2)
 .. figure:: ../../images/scene_capteur_solaire_plan_kalogirou_2014_ex_4_2.svg
    :alt: Scène Capteur solaire plan (Kalogirou 2014 ex. 4.2)
    :align: center
-   :width: 356px
+   :width: 547px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Capteur solaire plan (Kalogirou 2014 ex. 4.2)
 
 **Ce qu'elle montre.** capteur plan 2 m2, base Ti, 12 h solaire
 
-**Nœuds employés** (3 nœuds, 1 liaisons) : Source_P_h, Capteur solaire thermique, Libelle.
+**Nœuds employés** (4 nœuds, 2 liaisons) : Source_P_h, Capteur solaire thermique, Libelle, Capteur.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Capteur solaire plan (Kalogirou 2014 ex. 4.2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Kalogirou, Solar Energy Engineering 2e éd. (2014), Example 4.2 p. 244-245 ; eta = 0,76 Ktheta - 5,6 (Ti - Ta)/Gt, base Ti (ISO 9806-1), 2 m2, Ti 50 °C. ; 12 h solaire : Ta 35 °C, Gt 950 W/m2, Ktheta 0,976 (Table 4.4). ; Publié : 4 460,8 kJ dans l'heure (1,2391 kW ; DT/Gt arrondi à 0,016).
+   * - Sortie : Capteur plan 2 m2, 12 h (Kalogirou 4.2)
+     - Capteur
+     - 59.9 °C ; 2.00 bar
 
 Validation : Example 4.2 p. 244-245, Table 4.4
 ----------------------------------------------

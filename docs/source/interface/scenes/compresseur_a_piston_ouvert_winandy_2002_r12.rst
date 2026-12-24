@@ -8,7 +8,7 @@ Compresseur a piston ouvert (Winandy 2002 R12)
 .. figure:: ../../images/scene_compresseur_a_piston_ouvert_winandy_2002_r12.svg
    :alt: Scène Compresseur a piston ouvert (Winandy 2002 R12)
    :align: center
-   :width: 357px
+   :width: 560px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Compresseur a piston ouvert (Winandy 2002 R12)
 
 **Ce qu'elle montre.** compresseur ouvert 680 cm3, R12, 495 et 366 tr/min
 
-**Nœuds employés** (5 nœuds, 2 liaisons) : Source ×2, Compresseur volumetrique ×2, Libelle.
+**Nœuds employés** (7 nœuds, 4 liaisons) : Source ×2, Compresseur volumetrique ×2, Capteur ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Compresseur a piston ouvert (Winandy 2002 R12)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -46,6 +46,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Winandy, Saavedra & Lebrun, Int. J. Therm. Sci. 41 (2002) 183, Table 1 p. 187 ; Compresseur ouvert 2 cylindres, 680 cm3, R12 ; coefficients identifiés sur les 25 essais ; (option coefficients='winandy_2002_r12'). Mesuré : W_sh 3 331 W (B2), 1 542 W (A6).
+   * - Sortie : Compresseur essai B2
+     - Capteur
+     - 121.0 °C ; 12.60 bar
+   * - Sortie : Compresseur essai A6
+     - Capteur
+     - 136.3 °C ; 10.20 bar
 
 Validation : Table 1 p. 187 (essais mesurés B2 et A6)
 -----------------------------------------------------

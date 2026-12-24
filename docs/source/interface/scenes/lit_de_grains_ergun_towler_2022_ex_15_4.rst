@@ -8,7 +8,7 @@ Lit de grains Ergun (Towler 2022 ex. 15.4)
 .. figure:: ../../images/scene_lit_de_grains_ergun_towler_2022_ex_15_4.svg
    :alt: Scène Lit de grains Ergun (Towler 2022 ex. 15.4)
    :align: center
-   :width: 370px
+   :width: 574px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Lit de grains Ergun (Towler 2022 ex. 15.4)
 
 **Ce qu'elle montre.** lit R150 : billes 1,588 mm, eps 0,4, L 1,262 m, D 1,829 m
 
-**Nœuds employés** (3 nœuds, 1 liaisons) : Source_P_h, Lit de grains (Ergun), Libelle.
+**Nœuds employés** (4 nœuds, 2 liaisons) : Source_P_h, Lit de grains (Ergun), Libelle, Capteur.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Lit de grains Ergun (Towler 2022 ex. 15.4)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : « convergence non mesurée » (une passe unique ne prouve rien).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Towler & Sinnott (2022), Example 15.4, lit R150, p. 552 (éq. 15.28, Ergun 1952) ; Billes 1,588 mm, eps 0,4, lit 1,262 m, diamètre 1,829 m, 10 151 m3/h. ; rho 4,37 kg/m3, mu 1,65e-5 Pa.s (Table 15.8) : hydrogène de substitution ; à 723,9 K et 135,3 bar (mêmes rho et mu). A = 300, B' = 3,5 : forme d'Ergun. ; Publié : u = 1,073 m/s, dP = 73 027 Pa.
+   * - Sortie : Lit R150 (Ergun 150 / 1,75)
+     - Capteur
+     - 450.8 °C ; 134.56 bar
 
 Validation : Example 15.4 p. 552, éq. 15.28
 -------------------------------------------

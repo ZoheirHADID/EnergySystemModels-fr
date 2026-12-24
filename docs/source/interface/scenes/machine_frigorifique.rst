@@ -16,7 +16,7 @@ Machine frigorifique
 
 **Ce qu'elle montre.** Le cycle frigorifique à compression de vapeur de base, au R134a : compression de 1 à 12 bar, condenseur (sous-refroidissement 10 K), détendeur à 1 bar, évaporateur (surchauffe 5 K).
 
-**Nœuds employés** (6 nœuds, 5 liaisons) : Source, Compresseur, Condenseur, Détendeur, Evaporateur, Sortie.
+**Nœuds employés** (10 nœuds, 9 liaisons) : Capteur ×4, Source, Compresseur, Condenseur, Détendeur, Evaporateur, Sortie.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Machine frigorifique**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -49,6 +49,18 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie
      - Sortie
      - Température (°C) = -21.4 °C ; Pression (bar) = 1.000 bar ; Débit (kg/h) = 3600.000 kg/h
+   * - Sortie : Compresseur 12 bar
+     - Capteur
+     - 74.2 °C ; 12.00 bar
+   * - Sortie : Condenseur
+     - Capteur
+     - 36.3 °C ; 12.00 bar
+   * - Sortie : Detendeur 1 bar
+     - Capteur
+     - -26.4 °C ; 1.00 bar
+   * - Sortie : Evaporateur
+     - Capteur
+     - -21.4 °C ; 1.00 bar
 
 Validation
 ----------

@@ -8,7 +8,7 @@ Debitmetre a coin - huile lourde a bas Reynolds (Hollingshead 2011)
 .. figure:: ../../images/scene_debitmetre_a_coin_huile_lourde_a_bas_reynolds_hollingshead_2011.svg
    :alt: Scène Debitmetre a coin - huile lourde a bas Reynolds (Hollingshead 2011)
    :align: center
-   :width: 364px
+   :width: 560px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Debitmetre a coin - huile lourde a bas Reynolds (Hollingshead 2011)
 
 **Ce qu'elle montre.** Un débitmètre à coin (hauteur libre de 0,4 diamètre) sur une conduite de 15,41 cm qui transporte une huile lourde. La cellule lit 1,27 cm d'eau. La viscosité et la masse volumique de l'huile sont saisies dans le débitmètre : la source ne donne que la pression.
 
-**Nœuds employés** (3 nœuds, 1 liaisons) : Source_P_h, Débitmètre à dP, bas Reynolds, Libelle.
+**Nœuds employés** (4 nœuds, 2 liaisons) : Source_P_h, Débitmètre à dP, bas Reynolds, Libelle, Capteur.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Debitmetre a coin - huile lourde a bas Reynolds (Hollingshead 2011)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Hollingshead et al., J. Petroleum Science and Engineering 78 (2011), p. 565 : coin H/D = 0,4, ; huile à 2,64e-4 m²/s, 1,27 cm d'eau : 2,475 L/s publié. La viscosité et la masse volumique (1 000 kg/m³) ; sont saisies dans le débitmètre ; la source ne porte que la pression. Perte permanente non publiée : ; la dP mesurée est saisie, c'est son maximum.
+   * - Sortie : Débitmètre à coin, huile lourde
+     - Capteur
+     - 20.0 °C ; 3.00 bar
 
 Validation
 ----------

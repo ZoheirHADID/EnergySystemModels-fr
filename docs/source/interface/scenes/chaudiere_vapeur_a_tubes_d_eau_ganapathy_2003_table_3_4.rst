@@ -8,7 +8,7 @@ Chaudiere vapeur a tubes d'eau (Ganapathy 2003 table 3.4)
 .. figure:: ../../images/scene_chaudiere_vapeur_a_tubes_d_eau_ganapathy_2003_table_3_4.svg
    :alt: Scène Chaudiere vapeur a tubes d'eau (Ganapathy 2003 table 3.4)
    :align: center
-   :width: 353px
+   :width: 606px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Chaudiere vapeur a tubes d'eau (Ganapathy 2003 table 3.4)
 
 **Ce qu'elle montre.** 100 000 lb/h, 500 psig, 750 °F, gaz naturel
 
-**Nœuds employés** (3 nœuds, 1 liaisons) : Source_P_h, Chaudière vapeur à tubes d'eau, Libelle.
+**Nœuds employés** (5 nœuds, 3 liaisons) : Capteur ×2, Source_P_h, Chaudière vapeur à tubes d'eau, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Chaudiere vapeur a tubes d'eau (Ganapathy 2003 table 3.4)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Ganapathy, Industrial Boilers and Heat Recovery Steam Generators (2003), table 3.4, ; pleine charge : 500 psig, 750 °F, purge 1 %. Publié : 118,71 MMBtu/h utiles, ; rendement 83,66 % sur PCS et 92,73 % sur PCI.
+   * - Sortie : Chaudière 100 000 lb/h
+     - Capteur
+     - 398.9 °C ; 35.49 bar
+   * - Sortie : Chaudière 100 000 lb/h
+     - Capteur
+     - 243.4 °C ; 35.49 bar
 
 Validation : ch. 3, table 3.4
 -----------------------------

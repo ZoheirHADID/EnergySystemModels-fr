@@ -16,7 +16,7 @@ Geothermie
 
 **Ce qu'elle montre.** Une centrale géothermique à **double flash** : 760 kg/s d'eau de puits à 230 °C et 28 bar sont détendus dans un premier ballon à 6 bar ; la vapeur alimente une turbine HP, le liquide est de nouveau vaporisé à 0,931 bar ; les deux vapeurs sont mélangées et détendues dans une turbine BP jusqu'au condenseur à 0,123 bar.
 
-**Nœuds employés** (7 nœuds, 7 liaisons) : Ballon de flash ×2, Turbine ×2, Source, Mélangeur fluides, Sortie.
+**Nœuds employés** (14 nœuds, 14 liaisons) : Capteur ×7, Ballon de flash ×2, Turbine ×2, Source, Mélangeur fluides, Sortie.
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Geothermie**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -52,6 +52,27 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Condenseur
      - Sortie
      - Température (°C) = 49.9 °C ; Pression (bar) = 0.123 bar ; Débit (kg/h) = 686976.989 kg/h
+   * - Sortie : Flash 1 (6 bar)
+     - Capteur
+     - 158.8 °C ; 6.00 bar
+   * - Sortie : Flash 1 (6 bar)
+     - Capteur
+     - 158.8 °C ; 6.00 bar
+   * - Sortie : Turbine HP
+     - Capteur
+     - 97.6 °C ; 0.93 bar
+   * - Sortie : Flash 2 (0.931 bar)
+     - Capteur
+     - 97.6 °C ; 0.93 bar
+   * - Sortie : Flash 2 (0.931 bar)
+     - Capteur
+     - 97.6 °C ; 0.93 bar
+   * - Sortie : Mélangeur
+     - Capteur
+     - 97.6 °C ; 0.93 bar
+   * - Sortie : Turbine BP
+     - Capteur
+     - 49.9 °C ; 0.12 bar
 
 Validation
 ----------

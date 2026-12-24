@@ -8,7 +8,7 @@ Soupape de surete - vapeur, gaz et liquide (Crosby 1997)
 .. figure:: ../../images/scene_soupape_de_surete_vapeur_gaz_et_liquide_crosby_1997.svg
    :alt: Scène Soupape de surete - vapeur, gaz et liquide (Crosby 1997)
    :align: center
-   :width: 360px
+   :width: 580px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Soupape de surete - vapeur, gaz et liquide (Crosby 1997)
 
 **Ce qu'elle montre.** Trois exemples du manuel Crosby de 1997 : la section d'une soupape pour 9 750 kg/h de vapeur saturée (p. 6-6), le débit d'une soupape G sur du gaz naturel (p. 7-10), et la section d'une soupape équilibrée pour 475 l/min de liquide (p. 6-7).
 
-**Nœuds employés** (7 nœuds, 3 liaisons) : Source_P_h ×3, Soupape de sûreté (dimensionnement) ×2, Soupape de sûreté (existante), Libelle.
+**Nœuds employés** (10 nœuds, 6 liaisons) : Source_P_h ×3, Capteur ×3, Soupape de sûreté (dimensionnement) ×2, Soupape de sûreté (existante), Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Soupape de surete - vapeur, gaz et liquide (Crosby 1997)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -43,6 +43,15 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Crosby, Pressure Relief Valve Engineering Handbook, TP-V300 (1997). ; Publié : vapeur saturée à 1 550 kPa, 1 054 mm², orifice K (p. 6-6, ex. 1) ; gaz naturel, orifice G, ; 7 502 lb/h soit 0,9452 kg/s (p. 7-10) ; liquide de densité 1,23, 412 mm², orifice H (p. 6-7, ex. 1).
+   * - Sortie : Vapeur 9 750 kg/h, section
+     - Capteur
+     - 159.8 °C ; 1.01 bar
+   * - Sortie : Gaz naturel, orifice G
+     - Capteur
+     - 44.4 °C ; 4.46 bar
+   * - Sortie : Liquide 475 l/min, section
+     - Capteur
+     - 16.1 °C ; 3.08 bar
 
 Validation
 ----------

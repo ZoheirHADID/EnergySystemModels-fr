@@ -8,7 +8,7 @@ Froid - cascade R-404A R-23 isentropique (Meunier 2010 p. 210)
 .. figure:: ../../images/scene_froid_cascade_r_404a_r_23_isentropique_meunier_2010_p_210.svg
    :alt: Scène Froid - cascade R-404A R-23 isentropique (Meunier 2010 p. 210)
    :align: center
-   :width: 528px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Froid - cascade R-404A R-23 isentropique (Meunier 2010 p. 210)
 
 **Ce qu'elle montre.** cascade R-404A (+30 / -40 °C) / R-23 (-35 / -90 °C), pincement 5 K, surchauffe 10 K, sous-refroidissement 5 K, rendement 1
 
-**Nœuds employés** (11 nœuds, 10 liaisons) : Bouclage (recyclage) ×2, Compresseur ×2, Condenseur ×2, Détendeur ×2, Evaporateur ×2, Libelle.
+**Nœuds employés** (19 nœuds, 18 liaisons) : Capteur ×8, Bouclage (recyclage) ×2, Compresseur ×2, Condenseur ×2, Détendeur ×2, Evaporateur ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - cascade R-404A R-23 isentropique (Meunier 2010 p. 210)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -64,6 +64,18 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Meunier, Rivet et al., Froid industriel, 2e éd. (Dunod 2010), cascade fig. 7.45-7.47 p. 208-210 ; BT R-23 -90 / -35 °C (en haut), HT R-404A -40 / +30 °C (en bas), pincement 5 K, ; surchauffe 10 K, sous-refroidissement 5 K, rendement 1. Débit HT = bilan du ; condenseur-évaporateur (2.2758 kg/s par kg/s de R-23). Publié : COP BT 2.52, ; HT 2.26, cascade 0.98.
+   * - Sortie : Compresseur BT (R-23)
+     - Capteur
+     - 39.7 °C ; 8.47 bar
+   * - Sortie : Condenseur BT (R-23)
+     - Capteur
+     - -40.0 °C ; 8.47 bar
+   * - Sortie : Détendeur BT (R-23)
+     - Capteur
+     - -90.0 °C ; 0.62 bar
+   * - …
+     - 
+     - 5 autres nœuds non reproduits
 
 Validation : ch. 7, cascade fig. 7.45-7.47 p. 208-210
 -----------------------------------------------------

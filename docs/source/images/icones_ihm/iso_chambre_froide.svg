@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Chambre froide">
+  <title>Chambre froide</title>
+  <metadata>{&quot;standard&quot;: &quot;ISO 14617&quot;, &quot;name&quot;: &quot;Chambre froide&quot;, &quot;pid_id&quot;: &quot;equip-generique&quot;}</metadata>
+  <g><path d="M0 32H6M58 32H64 M6 6H58V58H6Z M11 11H53V53H11Z M38 53V27H49V53 M41 40V43 M22 17V33M15 21L29 29M29 21L15 29 M16 45H32" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></g>
+</svg>

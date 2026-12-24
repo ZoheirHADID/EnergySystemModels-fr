@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Conduite gaz-liquide">
+  <title>Conduite gaz-liquide</title>
+  <metadata>{&quot;standard&quot;: &quot;ISO 14617&quot;, &quot;name&quot;: &quot;Conduite gaz-liquide&quot;, &quot;pid_id&quot;: &quot;equip-generique&quot;}</metadata>
+  <g><path d="M4 18H60M4 46H60M4 34C12 28 20 40 28 34S44 28 52 34L60 34M16 25H22M34 24H40M46 27H50" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></g>
+</svg>

@@ -8,7 +8,7 @@ CTA récupération (ASHRAE HVAC 2008 ch. 25 ex. 9)
 .. figure:: ../../images/scene_cta_recuperation_ashrae_hvac_2008_ch_25_ex_9.svg
    :alt: Scène CTA récupération (ASHRAE HVAC 2008 ch. 25 ex. 9)
    :align: center
-   :width: 493px
+   :width: 630px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ CTA récupération (ASHRAE HVAC 2008 ch. 25 ex. 9)
 
 **Ce qu'elle montre.** prérefroidisseur-réchauffeur, efficacité 58,4 %
 
-**Nœuds employés** (6 nœuds, 4 liaisons) : Air Supply ×2, AirOutput ×2, CTA récupération air, Libelle.
+**Nœuds employés** (8 nœuds, 6 liaisons) : Air Supply ×2, AirOutput ×2, Capteur air humide ×2, CTA récupération air, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > CTA récupération (ASHRAE HVAC 2008 ch. 25 ex. 9)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -49,6 +49,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = ASHRAE HVAC Systems and Equipment (SI) 2008, ch. 25, Example 9 p. 25.22 ; Efficacité sensible 58,4 %, débits massiques égaux : air réchauffé 25,1 °C, q 24,7 kW. ; Écart documenté : l'air prérefroidi sort sursaturé (pas de condensation côté air neuf).
+   * - Sortie : Prérefroidisseur-réchauffeur
+     - Capteur air humide
+     - 21.1 °C ; 122 % HR
+   * - Sortie : Prérefroidisseur-réchauffeur
+     - Capteur air humide
+     - 25.2 °C ; 40 % HR
 
 Validation : ch. 25, Example 9 p. 25.22
 ---------------------------------------

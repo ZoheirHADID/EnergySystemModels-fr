@@ -8,7 +8,7 @@ Froid R-152a a 5 degC (Turton 2018 ex. 8.5)
 .. figure:: ../../images/scene_froid_r_152a_a_5_degc_turton_2018_ex_8_5.svg
    :alt: Scène Froid R-152a a 5 degC (Turton 2018 ex. 8.5)
    :align: center
-   :width: 528px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Froid R-152a a 5 degC (Turton 2018 ex. 8.5)
 
 **Ce qu'elle montre.** Cycle simple au R-152a, 5 °C / 45 °C, compresseur 75 %, 1 GJ/h à l'évaporateur.
 
-**Nœuds employés** (6 nœuds, 5 liaisons) : Bouclage (recyclage), Compresseur, Condenseur, Détendeur, Evaporateur, Libelle.
+**Nœuds employés** (10 nœuds, 9 liaisons) : Capteur ×4, Bouclage (recyclage), Compresseur, Condenseur, Détendeur, Evaporateur, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Froid R-152a a 5 degC (Turton 2018 ex. 8.5)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -49,6 +49,18 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Turton et al. 2018, 5e éd., ch. 8, Example 8.5 p. 227-228, Table E8.5 : ; R-152a, évaporation 5 °C, condensation 45 °C, compresseur 75 %, 1 GJ/h froid. ; Publié : W = 63,8 kW ; condenseur 1,23 GJ/h ; refoulement 74,2 °C.
+   * - Sortie : Compresseur
+     - Capteur
+     - 66.5 °C ; 10.37 bar
+   * - Sortie : Condenseur
+     - Capteur
+     - 45.0 °C ; 10.37 bar
+   * - Sortie : Détendeur
+     - Capteur
+     - 5.0 °C ; 3.15 bar
+   * - Sortie : Évaporateur
+     - Capteur
+     - 5.0 °C ; 3.15 bar
 
 Validation : ch. 8, Example 8.5, p. 227-228, Table E8.5
 -------------------------------------------------------

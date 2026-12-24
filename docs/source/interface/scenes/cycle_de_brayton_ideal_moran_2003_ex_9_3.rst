@@ -8,7 +8,7 @@ Cycle de Brayton ideal (Moran 2003 ex. 9.3)
 .. figure:: ../../images/scene_cycle_de_brayton_ideal_moran_2003_ex_9_3.svg
    :alt: Scène Cycle de Brayton ideal (Moran 2003 ex. 9.3)
    :align: center
-   :width: 623px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Cycle de Brayton ideal (Moran 2003 ex. 9.3)
 
 **Ce qu'elle montre.** air 100 kPa / 300 K, 5 m3/s, rapport 10, 1 400 K
 
-**Nœuds employés** (5 nœuds, 3 liaisons) : Source, Compresseur, Heater_Cooler, Turbine, Libelle.
+**Nœuds employés** (8 nœuds, 6 liaisons) : Capteur ×3, Source, Compresseur, Heater_Cooler, Turbine, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Cycle de Brayton ideal (Moran 2003 ex. 9.3)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -46,6 +46,15 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Moran & Shapiro 2003, Example 9.3 p. 238-240 : air-standard idéal, ; 100 kPa, 300 K, 5 m3/s, rapport de pression 10, entrée turbine 1 400 K. ; Publié : rendement 45,7 % ; bwr 0,396 ; W net 2 481 kW.
+   * - Sortie : Compresseur
+     - Capteur
+     - 301.3 °C ; 10.00 bar
+   * - Sortie : Chambre
+     - Capteur
+     - 1126.8 °C ; 10.00 bar
+   * - Sortie : Turbine
+     - Capteur
+     - 514.6 °C ; 1.00 bar
 
 Validation : ch. 9, Example 9.3 p. 238-240
 ------------------------------------------

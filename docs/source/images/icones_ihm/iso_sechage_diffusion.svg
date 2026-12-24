@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="68" height="68" role="img" aria-label="Séchage par diffusion interne">
+  <title>Séchage par diffusion interne</title>
+  <metadata>{&quot;standard&quot;: &quot;ISO 14617&quot;, &quot;name&quot;: &quot;Séchage par diffusion interne&quot;, &quot;pid_id&quot;: &quot;equip-generique&quot;}</metadata>
+  <g><path d="M20 6H44V58H20Z M32 6V58 M30 20H12M12 20L16 17M12 20L16 23 M34 20H52M52 20L48 17M52 20L48 23 M30 44H12M12 44L16 41M12 44L16 47 M34 44H52M52 44L48 41M52 44L48 47 M20 38C24 28 40 28 44 38" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></g>
+</svg>

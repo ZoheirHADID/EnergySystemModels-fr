@@ -16,7 +16,7 @@ Froid - echangeur liquide-vapeur R-134a (Meunier 2010 tab. 4.6)
 
 **Ce qu'elle montre.** R-134a, évaporation -10 °C, condensation 40 °C, compression isentropique, avec et sans échangeur liquide-vapeur idéal
 
-**Nœuds employés** (13 nœuds, 13 liaisons) : Bouclage (recyclage) ×3, Compresseur ×2, Condenseur ×2, Détendeur ×2, Evaporateur ×2, Évapocondenseur, Libelle.
+**Nœuds employés** (23 nœuds, 23 liaisons) : Capteur ×10, Bouclage (recyclage) ×3, Compresseur ×2, Condenseur ×2, Détendeur ×2, Evaporateur ×2, Évapocondenseur, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - echangeur liquide-vapeur R-134a (Meunier 2010 tab. 4.6)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -31,45 +31,36 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Nœud
      - Type
      - Valeurs affichées
-   * - Bouclage
-     - Bouclage (recyclage)
-     - Résidu relatif (-) = 0.00e+00 ; Itérations = 2 ; Statut = convergé
-   * - Compresseur
-     - Compresseur
-     - Q_comp(kW) = 33.815 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 46.29
-   * - Condenseur
-     - Condenseur
-     - Q_cond (kW) = 170.070 ; Tcond(°C) = 40.00
-   * - Détendeur
-     - Détendeur
-     - Q_exp (kW) = 0.000 ; Tcond(°C) = -10.00
-   * - Évaporateur
-     - Evaporateur
-     - Q_evap (kW) = 136.256 ; Tevap(°C) = -10.00
-   * - Bouclage (échangeur interne)
-     - Bouclage (recyclage)
-     - Résidu relatif (-) = 0.00e+00 ; Itérations = 2 ; Statut = convergé
-   * - Échangeur interne
-     - Évapocondenseur
-     - Puissance (kW) = 43.191 ; T° sortie chaud (°C) = 9.66 ; T° sortie froid (°C) = 40.00
-   * - Compresseur (échangeur interne)
-     - Compresseur
-     - Q_comp(kW) = 42.151 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 95.20
-   * - Condenseur (échangeur interne)
-     - Condenseur
-     - Q_cond (kW) = 221.597 ; Tcond(°C) = 40.00
-   * - Détendeur (échangeur interne)
-     - Détendeur
-     - Q_exp (kW) = 0.000 ; Tcond(°C) = -10.00
-   * - Évaporateur (échangeur interne)
-     - Evaporateur
-     - Q_evap (kW) = 179.447 ; Tevap(°C) = -10.00
-   * - Bouclage liquide (échangeur interne)
-     - Bouclage (recyclage)
-     - Résidu relatif (-) = 0.00e+00 ; Itérations = 2 ; Statut = convergé
-   * - Référence
-     - Libelle
-     - Texte = Meunier, Rivet et al., Froid industriel, 2e éd. (Dunod 2010), tableau 4.6 p. 138-140 ; R-134a : évaporation -10 °C, condensation 40 °C, compression adiabatique réversible. ; En haut sans échangeur interne (COP publié 4.03), en bas avec échangeur ; liquide-vapeur idéal, T1 = T3 = 40 °C (COP publié 4.25).
+   * - Sortie : Compresseur
+     - Capteur
+     - 46.3 °C ; 10.17 bar
+   * - Sortie : Condenseur
+     - Capteur
+     - 40.0 °C ; 10.17 bar
+   * - Sortie : Détendeur
+     - Capteur
+     - -10.0 °C ; 2.01 bar
+   * - Sortie : Évaporateur
+     - Capteur
+     - -10.0 °C ; 2.01 bar
+   * - Sortie : Échangeur interne
+     - Capteur
+     - 9.7 °C ; 10.17 bar
+   * - Sortie : Échangeur interne
+     - Capteur
+     - 40.0 °C ; 2.01 bar
+   * - Sortie : Compresseur (échangeur interne)
+     - Capteur
+     - 95.2 °C ; 10.17 bar
+   * - Sortie : Condenseur (échangeur interne)
+     - Capteur
+     - 40.0 °C ; 10.17 bar
+   * - Sortie : Détendeur (échangeur interne)
+     - Capteur
+     - -10.0 °C ; 2.01 bar
+   * - Sortie : Évaporateur (échangeur interne)
+     - Capteur
+     - -10.0 °C ; 2.01 bar
 
 Validation : ch. 4, tableau 4.6 p. 138-140
 ------------------------------------------

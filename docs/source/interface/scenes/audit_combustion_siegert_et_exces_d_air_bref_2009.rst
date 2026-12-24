@@ -8,7 +8,7 @@ Audit - combustion, Siegert et exces d'air (BREF 2009)
 .. figure:: ../../images/scene_audit_combustion_siegert_et_exces_d_air_bref_2009.svg
    :alt: Scène Audit - combustion, Siegert et exces d'air (BREF 2009)
    :align: center
-   :width: 692px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -23,11 +23,45 @@ Audit - combustion, Siegert et exces d'air (BREF 2009)
 - Lire le message dans la configuration du nœud. Coefficient 0,47 saisi : 88,81 %, valeur du cours.
 - Méthane, 15 % d'excès d'air, 6 % du carbone en CO : sans l'option CO, l'O2 donnerait 16,7 %.
 
-**Nœuds employés** (22 nœuds, 12 liaisons) : Libelle ×6, Source ×4, Chaudière GN ×4, Sortie ×4, Afficheur multi-signaux ×4.
+**Nœuds employés** (30 nœuds, 20 liaisons) : Capteur ×8, Libelle ×6, Source ×4, Chaudière GN ×4, Sortie ×4, Afficheur multi-signaux ×4.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Audit - combustion, Siegert et exces d'air (BREF 2009)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
 **Ce qu'on observe.** les valeurs affichées sous chaque nœud se comparent aux valeurs publiées citées dans les notes.
+
+Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
+
+.. list-table::
+   :header-rows: 1
+   :widths: 26 16 58
+
+   * - Nœud
+     - Type
+     - Valeurs affichées
+   * - Sortie : Air à 10 °C
+     - Capteur
+     - 80.0 °C ; 3.00 bar
+   * - Sortie : Air à 10 °C
+     - Capteur
+     - 243.3 °C ; 1.01 bar
+   * - Sortie : Air préchauffé à 30 °C
+     - Capteur
+     - 80.0 °C ; 3.00 bar
+   * - Sortie : Air préchauffé à 30 °C
+     - Capteur
+     - 243.3 °C ; 1.01 bar
+   * - Sortie : CO2 contre excès d'air
+     - Capteur
+     - 80.0 °C ; 3.00 bar
+   * - Sortie : CO2 contre excès d'air
+     - Capteur
+     - 274.6 °C ; 1.01 bar
+   * - Sortie : CO mesuré
+     - Capteur
+     - 80.0 °C ; 3.00 bar
+   * - Sortie : CO mesuré
+     - Capteur
+     - 181.4 °C ; 1.01 bar
 
 Validation
 ----------

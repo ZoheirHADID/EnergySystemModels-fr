@@ -5,13 +5,13 @@ Scènes d'exemple
 
 .. Page GÉNÉRÉE par tools/scenes_exemple.py — ne pas éditer à la main.
 
-La bibliothèque livre **247 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
+La bibliothèque livre **263 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
 des cycles, des machines frigorifiques, des réseaux hydrauliques et des chaînes
 de composants. Elles sont installées avec ``pip install energysystemmodels`` et
 se trouvent dans le menu **File > Exemples**, rangées en quatre dossiers. Chaque
 scène a **sa page** ci-dessous.
 
-**183 scènes sur 247 rejouent un exemple publié** (article, ouvrage ou norme) : leur
+**199 scènes sur 263 rejouent un exemple publié** (article, ouvrage ou norme) : leur
 page compare les valeurs publiées à celles que la scène affiche, avec l'écart.
 Les autres sont des scènes de démonstration, **sans validation par un cas
 publié** ; leur page le dit.
@@ -34,6 +34,10 @@ Ouvrir et lancer une scène
 4. Après une modification, cliquer de nouveau sur **Simuler**.
 5. **Double-cliquer sur un nœud** ouvre sa fenêtre : onglet *Résultats* (ce que le
    nœud a calculé) et onglet *Configuration* (ses réglages).
+
+Chaque équipement porte son nom, et un capteur (température et pression) est posé à chacune de ses sorties. Dans un
+cycle frigorifique, le condenseur est en haut, l'évaporateur en bas, le compresseur à droite et le détendeur à gauche :
+le fluide tourne dans le sens contraire des aiguilles d'une montre.
 
 La barre d'outils affiche un statut après chaque calcul. « Convergé » veut dire que
 le calcul s'est stabilisé, pas que le résultat est juste. Le sens de chaque statut
@@ -133,7 +137,7 @@ Cycles thermodynamiques
 Froid et cryogénie
 ------------------
 
-56 scènes, dont **41** validées par un exemple publié.
+63 scènes, dont **48** validées par un exemple publié.
 
 .. list-table::
    :header-rows: 1
@@ -151,6 +155,10 @@ Froid et cryogénie
      - aucune (scène de démonstration)
    * - :doc:`scenes/ballon_de_flash_r134a_gicquel_2021_fig_11_5`
      - ch. 11, Fig. 11.5 p. 291 — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/brayton_inverse_a_helium_gicquel_2021_fig_11_38`
+     - cas des notes de la scène — 5/5 grandeurs retrouvées
+   * - :doc:`scenes/claude_liquefaction_de_l_azote_gicquel_2021_fig_11_40`
+     - cas des notes de la scène — 6/6 grandeurs retrouvées
    * - :doc:`scenes/cryogenie`
      - aucune (scène de démonstration)
    * - :doc:`scenes/1_cycle_mono_etage`
@@ -181,6 +189,8 @@ Froid et cryogénie
      - ch. 7, cascade fig. 7.45-7.47 p. 208-210 — 3/3 grandeurs retrouvées
    * - :doc:`scenes/froid_cascade_r_404a_r_23_rendement_0_5_meunier_2010_p_210`
      - ch. 7, cascade fig. 7.45-7.47 p. 208-210 — 3/3 grandeurs retrouvées
+   * - :doc:`scenes/froid_chambre_froide_dincer_2003`
+     - cas des notes de la scène — 4/4 grandeurs retrouvées
    * - :doc:`scenes/froid_cinq_fluides_r_134a_meunier_2010_tab_3_19`
      - ch. 3, tableau 3.19 p. 114-115 — 5/5 grandeurs retrouvées
    * - :doc:`scenes/froid_cinq_fluides_r_22_meunier_2010_tab_3_19`
@@ -207,6 +217,8 @@ Froid et cryogénie
      - ch. 7, exemple p. 188-189 — 2/2 grandeurs retrouvées
    * - :doc:`scenes/froid_mono_etage_nh3_30_30_rendement_0_6_meunier_2010_p_188`
      - ch. 7, exemple p. 188-189 — 1/1 grandeurs retrouvées
+   * - :doc:`scenes/froid_refroidissement_et_congelation_des_aliments_ashrae_2018_sun_2012`
+     - cas des notes de la scène — 6/6 grandeurs retrouvées
    * - :doc:`scenes/froid_rendements_compresseur_cycle_constructeur_et_bitzer_w2na_meunier_2010_p_166_169`
      - ch. 6, § 6.2.1-6.2.2, tableaux 6.1-6.4 p. 166-169 — 18/18 grandeurs retrouvées
    * - :doc:`scenes/froid_six_fluides_r_134a_10_kw_meunier_2010_tab_7_1`
@@ -235,6 +247,10 @@ Froid et cryogénie
      - ch. 43, Fig. 13 p. 43.15 — 2/2 grandeurs retrouvées
    * - :doc:`scenes/groupe_froid_raccorde_eau_glacee_et_condenseur_a_eau`
      - aucune (scène de démonstration)
+   * - :doc:`scenes/linde_liquefaction_de_l_azote_gicquel_2021_fig_11_36`
+     - cas des notes de la scène — 6/6 grandeurs retrouvées
+   * - :doc:`scenes/linde_liquefaction_du_methane_gicquel_2021_fig_11_33`
+     - cas des notes de la scène — 9/9 grandeurs retrouvées
    * - :doc:`scenes/liquefaction_de_l_azote_claude_kapitza_venkatarathnam_2008`
      - Venkatarathnam 2008, tableau 1.4, p. 42 — grandeurs retrouvées
    * - :doc:`scenes/liquefaction_de_l_azote_linde_hampson_dincer_et_kanoglu_2010`
@@ -253,6 +269,8 @@ Froid et cryogénie
      - p. 9 (fiche Carrier 61WG 090), p. 14, 17-18 (moyennes d'octobre 2014) — 2/2 grandeurs retrouvées
    * - :doc:`scenes/separateur_r134a_gicquel_2021_fig_11_5`
      - ch. 11, Fig. 11.5 p. 291 — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/stockage_par_nodules_climatisation_desmons_2009`
+     - cas des notes de la scène — 4/4 grandeurs retrouvées
 
 .. toctree::
    :hidden:
@@ -262,6 +280,8 @@ Froid et cryogénie
    scenes/absorption_nh3_lino3_sun_1998_tab_4_et_5
    scenes/absorption_a_simple_effet
    scenes/ballon_de_flash_r134a_gicquel_2021_fig_11_5
+   scenes/brayton_inverse_a_helium_gicquel_2021_fig_11_38
+   scenes/claude_liquefaction_de_l_azote_gicquel_2021_fig_11_40
    scenes/cryogenie
    scenes/1_cycle_mono_etage
    scenes/2_bi_etage_inj_partielle_desurchauffe_par_detendeur
@@ -277,6 +297,7 @@ Froid et cryogénie
    scenes/froid_bi_etage_injection_totale_nh3_rendement_0_83_meunier_2010_p_188
    scenes/froid_cascade_r_404a_r_23_isentropique_meunier_2010_p_210
    scenes/froid_cascade_r_404a_r_23_rendement_0_5_meunier_2010_p_210
+   scenes/froid_chambre_froide_dincer_2003
    scenes/froid_cinq_fluides_r_134a_meunier_2010_tab_3_19
    scenes/froid_cinq_fluides_r_22_meunier_2010_tab_3_19
    scenes/froid_cinq_fluides_r_600a_meunier_2010_tab_3_19
@@ -290,6 +311,7 @@ Froid et cryogénie
    scenes/froid_groupe_r_407c_deux_regimes_meunier_2010_tab_11_1
    scenes/froid_mono_etage_nh3_30_30_isentropique_meunier_2010_p_188
    scenes/froid_mono_etage_nh3_30_30_rendement_0_6_meunier_2010_p_188
+   scenes/froid_refroidissement_et_congelation_des_aliments_ashrae_2018_sun_2012
    scenes/froid_rendements_compresseur_cycle_constructeur_et_bitzer_w2na_meunier_2010_p_166_169
    scenes/froid_six_fluides_r_134a_10_kw_meunier_2010_tab_7_1
    scenes/froid_six_fluides_r_22_10_kw_meunier_2010_tab_7_1
@@ -304,6 +326,8 @@ Froid et cryogénie
    scenes/groupe_frigorifique_assemble_moran_2003_ex_8_5_a_8_7
    scenes/groupe_froid_a_charge_partielle_ashrae_2024_ch_43_fig_13
    scenes/groupe_froid_raccorde_eau_glacee_et_condenseur_a_eau
+   scenes/linde_liquefaction_de_l_azote_gicquel_2021_fig_11_36
+   scenes/linde_liquefaction_du_methane_gicquel_2021_fig_11_33
    scenes/liquefaction_de_l_azote_claude_kapitza_venkatarathnam_2008
    scenes/liquefaction_de_l_azote_linde_hampson_dincer_et_kanoglu_2010
    scenes/liquefaction_simple
@@ -313,6 +337,7 @@ Froid et cryogénie
    scenes/module_frigorifique_r290_de_vehicule_electrique
    scenes/pompe_a_chaleur_sur_eaux_usees_rex_energido_arras_le_guilly_2015
    scenes/separateur_r134a_gicquel_2021_fig_11_5
+   scenes/stockage_par_nodules_climatisation_desmons_2009
 
 Hydraulique
 -----------
@@ -390,7 +415,7 @@ Hydraulique
 Composants et utilités
 ----------------------
 
-154 scènes, dont **133** validées par un exemple publié.
+163 scènes, dont **142** validées par un exemple publié.
 
 .. list-table::
    :header-rows: 1
@@ -400,6 +425,8 @@ Composants et utilités
      - Validation
    * - :doc:`scenes/absorbeur_a_l_huile_methode_de_kremser_aspen_hysys_haydary_2019_ex_6_8`
      - Example 6.8 p. 145-148, Tables 6.7 et 6.8 — 4/4 grandeurs retrouvées
+   * - :doc:`scenes/adsorption_percee_et_dimensionnement_seader_2011_tan_2014`
+     - cas des notes de la scène — 5/5 grandeurs retrouvées
    * - :doc:`scenes/aerorefrigerant_feidt_2010_be_8940`
      - § 3.3.10, tableaux 7 et 8, p. BE 8 940-16/-17 — 7/7 grandeurs retrouvées
    * - :doc:`scenes/air_chauffe_dans_une_gaine_moran_2003_ex_10_2`
@@ -408,6 +435,8 @@ Composants et utilités
      - aucune (scène de démonstration)
    * - :doc:`scenes/air_comprime_compresseur_tout_ou_rien_ballon_dimensionne_et_purge`
      - aucune (scène de démonstration)
+   * - :doc:`scenes/air_comprime_fuites_et_essai_de_fuites_saidur_2010_wang_2009_bref_2009`
+     - cas des notes de la scène — 3/3 grandeurs retrouvées
    * - :doc:`scenes/air_humide_humidification_vapeur_ashrae_2021_ex_5`
      - ch. 1, Example 5 p. 1.15 — 2/2 grandeurs retrouvées
    * - :doc:`scenes/air_humide_melange_adiabatique_ashrae_2021_ex_4`
@@ -540,10 +569,16 @@ Composants et utilités
      - 8-113 p. 8-86 ; Çengel et Ghajar 2015 ex. 11-4 p. 668 — 3/3 grandeurs retrouvées
    * - :doc:`scenes/condenseur_de_surface_cengel_2015_ex_11_3`
      - ex. 11-3 p. 667-668 — 5/5 grandeurs retrouvées
+   * - :doc:`scenes/conduite_adiabatique_bloquee_fanno_babu_2015`
+     - cas des notes de la scène — 5/5 grandeurs retrouvées
    * - :doc:`scenes/conduite_d_eau_1_5_in_sch_40_turton_2018_ex_19_4`
      - ch. 19, Example 19.4, p. 712-714 — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/conduite_de_gaz_diametre_et_pression_d_arrivee_menon_2004`
+     - cas des notes de la scène — 3/3 grandeurs retrouvées
    * - :doc:`scenes/conduite_enterree_epaisseur_d_isolant_et_temperature_du_sol_ashrae_2024`
      - ASHRAE 2024, ch. 12, exemples 6 et 13 — grandeurs retrouvées
+   * - :doc:`scenes/conduite_gaz_liquide_taux_de_vide_et_perte_de_charge_vdi_2010`
+     - cas des notes de la scène — 4/4 grandeurs retrouvées
    * - :doc:`scenes/conduite_vapeur_surchauffee_crane_2009_ex_7_10`
      - ch. 7, Example 7-10 p. 7-6 ; table A-18 p. A-18 — 2/2 grandeurs retrouvées
    * - :doc:`scenes/cristalliseur_cuso4_pentahydrate_aspen_plus_haydary_2019_ex_7_2`
@@ -666,8 +701,12 @@ Composants et utilités
      - aucune (scène de démonstration)
    * - :doc:`scenes/roue_de_recuperation_ashrae_2008_ch_25_ex_1`
      - ch. 25, Example 1 p. 25.3-25.4 — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/roue_thermique_efficacite_et_ntu_shah_et_sekulic_2003`
+     - cas des notes de la scène — 3/3 grandeurs retrouvées
    * - :doc:`scenes/recuperateur_a_plaques_ashrae_hvac_2008_ch_25_ex_4`
      - ch. 25, Example 4 p. 25.18 — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/sechage_lit_epais_et_diffusion_bala_2017_seader_2011`
+     - cas des notes de la scène — 4/4 grandeurs retrouvées
    * - :doc:`scenes/secheur_de_feuille_perry_2008_ex_15`
      - § 12, ex. 15 p. 12-26 à 12-28 — 2/2 grandeurs retrouvées
    * - :doc:`scenes/sechoirs_tambour_cinetique_et_bande_coulson_2002_mujumdar_2006`
@@ -696,8 +735,12 @@ Composants et utilités
      - étude de cas, Table 9 p. 574, Fig. 24 et 25 — 4/4 grandeurs retrouvées
    * - :doc:`scenes/tuyau_calorifuge_et_reseau_thermique`
      - aucune (scène de démonstration)
+   * - :doc:`scenes/tuyauterie_frigorifique_aspiration_et_liquide_mcquay_ag_31_011`
+     - cas des notes de la scène — 5/5 grandeurs retrouvées
    * - :doc:`scenes/vanne_3_voies_kv_ashrae_hvac_2024_ch_46`
      - ch. 46 Valves, éq. (1)-(2) p. 46.10 — 1/1 grandeurs retrouvées
+   * - :doc:`scenes/vapeur_purge_condensats_purgeurs_et_vannes_nues_bref_2009`
+     - cas des notes de la scène — 7/7 grandeurs retrouvées
    * - :doc:`scenes/ventilateur_a_courbe_merigoux_1999_bm_4500`
      - § 3.4 p. 28-29, Fig. 39 — 2/2 grandeurs retrouvées
    * - :doc:`scenes/ventilateur_puissance_sfp_merigoux_1999_bm_4500`
@@ -711,10 +754,12 @@ Composants et utilités
    :hidden:
 
    scenes/absorbeur_a_l_huile_methode_de_kremser_aspen_hysys_haydary_2019_ex_6_8
+   scenes/adsorption_percee_et_dimensionnement_seader_2011_tan_2014
    scenes/aerorefrigerant_feidt_2010_be_8940
    scenes/air_chauffe_dans_une_gaine_moran_2003_ex_10_2
    scenes/air_comprime_compresseur_a_vitesse_variable_ballon_et_purge
    scenes/air_comprime_compresseur_tout_ou_rien_ballon_dimensionne_et_purge
+   scenes/air_comprime_fuites_et_essai_de_fuites_saidur_2010_wang_2009_bref_2009
    scenes/air_humide_humidification_vapeur_ashrae_2021_ex_5
    scenes/air_humide_melange_adiabatique_ashrae_2021_ex_4
    scenes/air_neuf_ashrae_fundamentals_2021_ch_1_ex_2_et_3
@@ -781,8 +826,11 @@ Composants et utilités
    scenes/compresseur
    scenes/comptage_diaphragme_et_energie_cengel_2013_et_2015
    scenes/condenseur_de_surface_cengel_2015_ex_11_3
+   scenes/conduite_adiabatique_bloquee_fanno_babu_2015
    scenes/conduite_d_eau_1_5_in_sch_40_turton_2018_ex_19_4
+   scenes/conduite_de_gaz_diametre_et_pression_d_arrivee_menon_2004
    scenes/conduite_enterree_epaisseur_d_isolant_et_temperature_du_sol_ashrae_2024
+   scenes/conduite_gaz_liquide_taux_de_vide_et_perte_de_charge_vdi_2010
    scenes/conduite_vapeur_surchauffee_crane_2009_ex_7_10
    scenes/cristalliseur_cuso4_pentahydrate_aspen_plus_haydary_2019_ex_7_2
    scenes/cristalliseur_evaporatif_mgso4_monohydrate_seader_2011_ex_4_17
@@ -844,7 +892,9 @@ Composants et utilités
    scenes/reseau_enterre_aller_et_retour_caniveau_ashrae_2024_et_2013
    scenes/reseau_vapeur_ligne_calorifugee_et_antenne_nue
    scenes/roue_de_recuperation_ashrae_2008_ch_25_ex_1
+   scenes/roue_thermique_efficacite_et_ntu_shah_et_sekulic_2003
    scenes/recuperateur_a_plaques_ashrae_hvac_2008_ch_25_ex_4
+   scenes/sechage_lit_epais_et_diffusion_bala_2017_seader_2011
    scenes/secheur_de_feuille_perry_2008_ex_15
    scenes/sechoirs_tambour_cinetique_et_bande_coulson_2002_mujumdar_2006
    scenes/separateurs_huile_et_eau_cyclones_et_gateau_towler_2022_leclerc_1999
@@ -859,7 +909,9 @@ Composants et utilités
    scenes/turbine_vapeur_hp_vers_mp_et_lp_turton_2018_ex_8_6
    scenes/turbines_vapeur_de_willans_varbanov_2004
    scenes/tuyau_calorifuge_et_reseau_thermique
+   scenes/tuyauterie_frigorifique_aspiration_et_liquide_mcquay_ag_31_011
    scenes/vanne_3_voies_kv_ashrae_hvac_2024_ch_46
+   scenes/vapeur_purge_condensats_purgeurs_et_vannes_nues_bref_2009
    scenes/ventilateur_a_courbe_merigoux_1999_bm_4500
    scenes/ventilateur_puissance_sfp_merigoux_1999_bm_4500
    scenes/vide_debit_a_aspirer_pompe_a_anneau_et_vidage_bannwarth_2005

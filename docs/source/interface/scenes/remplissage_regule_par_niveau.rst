@@ -16,7 +16,7 @@ Remplissage regule par niveau
 
 **Ce qu'elle montre.** Une bâche de stockage remplie par une pompe (avec clapet) et vidée par un usage (vanne Kv 4) : la base d'une régulation de niveau.
 
-**Nœuds employés** (10 nœuds, 9 liaisons) : Tuyau droit ×2, Capteur ×2, Source, Pompe, Clapet anti-retour, Bâche (niveau variable), Vanne générique (Kv), Sortie.
+**Nœuds employés** (11 nœuds, 10 liaisons) : Capteur ×3, Tuyau droit ×2, Source, Pompe, Clapet anti-retour, Bâche (niveau variable), Vanne générique (Kv), Sortie.
 
 **Ouvrir.** Menu **File > Exemples > 3 - Hydraulique > Baches > Remplissage regule par niveau**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -55,6 +55,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Q usage
      - Capteur
      - 2.0 m³/h
+   * - Sortie : Pompe de remplissage
+     - Capteur
+     - 20.0 °C
 
 Validation
 ----------

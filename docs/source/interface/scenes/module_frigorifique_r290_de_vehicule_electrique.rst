@@ -16,7 +16,7 @@ Module frigorifique R290 de vehicule electrique
 
 **Ce qu'elle montre.** Le circuit au propane d'un véhicule électrique, à son point de conception : un compresseur scroll de 18 cm³/tour à 6 000 tr/min, un condenseur à eau à 35 °C et deux évaporateurs en parallèle à 0 °C, l'un pour l'habitacle (60 % du débit), l'autre pour la batterie. Un nœud *Bouclage* referme le cycle.
 
-**Nœuds employés** (10 nœuds, 10 liaisons) : Détendeur ×2, Evaporateur ×2, Bouclage (recyclage), Compresseur volumétrique, Condenseur, Diviseur, Mélangeur fluides, Libelle.
+**Nœuds employés** (17 nœuds, 17 liaisons) : Capteur ×7, Détendeur ×2, Evaporateur ×2, Bouclage (recyclage), Compresseur volumétrique, Condenseur, Diviseur, Mélangeur fluides, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Module frigorifique R290 de vehicule electrique**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -61,6 +61,21 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Reference
      - Libelle
      - Texte = Module frigorifique R290 de vehicule electrique - point de conception ; (cahier des charges de Zoheir, 10/12/2026). 18 cm3/tour, 6000 tr/min, ; evap. 0 degC, cond. 35 degC, surchauffe 5 K, sous-refr. 3 K, eta_v 0,92, eta_is 0,70. ; Annonce : 16,7 g/s ; 1,20 kW elec. (moteur 0,90) ; COP 4,16 ; 53 degC ; 6,08 kW. ; Non modelise ici : plaques en volumes finis, charge, bouteille, PID, transitoires.
+   * - Sortie : e-compresseur scroll
+     - Capteur
+     - 53.0 °C ; 12.18 bar
+   * - Sortie : Condenseur a eau
+     - Capteur
+     - 32.0 °C ; 12.18 bar
+   * - Sortie : Detendeur habitacle
+     - Capteur
+     - -0.0 °C ; 4.74 bar
+   * - Sortie : Chiller habitacle
+     - Capteur
+     - 5.0 °C ; 4.74 bar
+   * - …
+     - 
+     - 3 autres nœuds non reproduits
 
 Validation
 ----------

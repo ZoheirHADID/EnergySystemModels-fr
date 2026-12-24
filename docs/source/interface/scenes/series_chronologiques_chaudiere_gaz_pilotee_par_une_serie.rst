@@ -8,7 +8,7 @@ Series chronologiques - chaudiere gaz pilotee par une serie
 .. figure:: ../../images/scene_series_chronologiques_chaudiere_gaz_pilotee_par_une_serie.svg
    :alt: Scène Series chronologiques - chaudiere gaz pilotee par une serie
    :align: center
-   :width: 675px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Series chronologiques - chaudiere gaz pilotee par une serie
 
 **Ce qu'elle montre.** Une chaudière gaz de 1 MW chauffe l'eau d'un réseau de 60 à 80 °C. Un fichier donne le débit et la température de retour sur deux jours, au pas horaire. Ce profil est synthétique : nuit à 10 % de charge, pointe à 7 h, plateau l'après-midi.
 
-**Nœuds employés** (4 nœuds, 4 liaisons) : Séries chronologiques, Source, Chaudière GN, Sortie.
+**Nœuds employés** (6 nœuds, 6 liaisons) : Capteur ×2, Séries chronologiques, Source, Chaudière GN, Sortie.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Series chronologiques - chaudiere gaz pilotee par une serie**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -43,6 +43,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Depart reseau
      - Sortie
      - Température (°C) = 80.0 °C ; Pression (bar) = 3.000 bar ; Débit (kg/h) = 4295.880 kg/h
+   * - Sortie : Chaudiere gaz 1 MW
+     - Capteur
+     - 80.0 °C ; 3.00 bar
+   * - Sortie : Chaudiere gaz 1 MW
+     - Capteur
+     - 181.4 °C ; 1.01 bar
 
 Validation
 ----------

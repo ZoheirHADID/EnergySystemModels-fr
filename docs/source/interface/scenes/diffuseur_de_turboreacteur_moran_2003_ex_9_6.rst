@@ -8,7 +8,7 @@ Diffuseur de turboreacteur (Moran 2003 ex. 9.6)
 .. figure:: ../../images/scene_diffuseur_de_turboreacteur_moran_2003_ex_9_6.svg
    :alt: Scène Diffuseur de turboreacteur (Moran 2003 ex. 9.6)
    :align: center
-   :width: 372px
+   :width: 561px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Diffuseur de turboreacteur (Moran 2003 ex. 9.6)
 
 **Ce qu'elle montre.** air 11,8 lbf/in2, 430 degR, 909,3 ft/s, diffuseur isentrope jusqu'au repos
 
-**Nœuds employés** (3 nœuds, 1 liaisons) : Source, Diffuseur, Libelle.
+**Nœuds employés** (4 nœuds, 2 liaisons) : Source, Diffuseur, Libelle, Capteur.
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Diffuseur de turboreacteur (Moran 2003 ex. 9.6)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -40,6 +40,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Moran et al., Introduction to Thermal Systems Engineering (2003), Example 9.6 p. 313-314 ; Air à 11,8 lbf/in2, 430 degR, 909,3 ft/s ralenti jusqu'au repos, isentrope. ; Publié : p1 = 19,79 lbf/in2 (1,3645 bar) ; h1 - ha = 16,5 Btu/lb.
+   * - Sortie : Diffuseur isentrope (Ex. 9.6)
+     - Capteur
+     - 4.1 °C ; 1.37 bar
 
 Validation : ch. 9, Example 9.6 p. 313-314
 ------------------------------------------

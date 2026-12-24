@@ -22,11 +22,48 @@ Audit - echangeurs et tour de refroidissement (Desai)
 - 16.3 : publié 0,452 et 0,501. Retrouvé. Huile réelle 2 à 3 K plus froide (cp variable).
 - 12.C.1 : 150 m³/h de 37 à 32 °C, air humide à 29 °C. Publié 870,83 kW ; calculé 870,7 kW.
 
-**Nœuds employés** (41 nœuds, 31 liaisons) : Afficheur multi-signaux ×13, Source ×9, Sortie ×9, Libelle ×5, Échangeur ε-NUT ×3, Échangeur DTLM, Tour de refroidissement.
+**Nœuds employés** (50 nœuds, 40 liaisons) : Afficheur multi-signaux ×13, Source ×9, Sortie ×9, Capteur ×9, Libelle ×5, Échangeur ε-NUT ×3, Échangeur DTLM, Tour de refroidissement.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Audit - echangeurs et tour de refroidissement (Desai)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
 **Ce qu'on observe.** les valeurs affichées sous chaque nœud se comparent aux valeurs publiées citées dans les notes.
+
+Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
+
+.. list-table::
+   :header-rows: 1
+   :widths: 26 16 58
+
+   * - Nœud
+     - Type
+     - Valeurs affichées
+   * - Sortie : DTLM (ex. 16.1)
+     - Capteur
+     - 75.0 °C ; 3.00 bar
+   * - Sortie : DTLM (ex. 16.1)
+     - Capteur
+     - 70.0 °C ; 3.00 bar
+   * - Sortie : Calandre 1-2 (ex. 16.2)
+     - Capteur
+     - 74.8 °C ; 3.00 bar
+   * - Sortie : Calandre 1-2 (ex. 16.2)
+     - Capteur
+     - 70.2 °C ; 3.00 bar
+   * - Sortie : Co-courant (ex. 16.3)
+     - Capteur
+     - 107.5 °C ; 3.00 bar
+   * - Sortie : Co-courant (ex. 16.3)
+     - Capteur
+     - 78.0 °C ; 3.00 bar
+   * - Sortie : Contre-courant (ex. 16.3)
+     - Capteur
+     - 99.3 °C ; 3.00 bar
+   * - Sortie : Contre-courant (ex. 16.3)
+     - Capteur
+     - 83.8 °C ; 3.00 bar
+   * - Sortie : Tour de refroidissement (ex. 12.C.1)
+     - Capteur
+     - 32.0 °C ; 1.01 bar
 
 Validation
 ----------

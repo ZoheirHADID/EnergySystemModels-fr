@@ -16,7 +16,7 @@ Pompes en parallele avec clapets
 
 **Ce qu'elle montre.** Deux pompes en parallèle, chacune avec son clapet anti-retour.
 
-**Nœuds employés** (17 nœuds, 17 liaisons) : Tuyau droit ×3, Capteur ×3, Pompe ×2, Clapet anti-retour ×2, Coude courbe ×2, Source, Té divergent, Té convergent, Vanne TA, Sortie.
+**Nœuds employés** (19 nœuds, 19 liaisons) : Capteur ×5, Tuyau droit ×3, Pompe ×2, Clapet anti-retour ×2, Coude courbe ×2, Source, Té divergent, Té convergent, Vanne TA, Sortie.
 
 **Ouvrir.** Menu **File > Exemples > 3 - Hydraulique > Pompes > Pompes en parallele avec clapets**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -79,6 +79,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Q total
      - Capteur
      - 24.5 m³/h
+   * - …
+     - 
+     - 2 autres nœuds non reproduits
 
 Validation
 ----------

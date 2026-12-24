@@ -16,7 +16,7 @@ Rankine - cycle vapeur
 
 **Ce qu'elle montre.** Le cycle de Rankine d'une centrale à vapeur, repris de Gicquel : 1 kg/s de condensat à 19 °C et 0,023 bar, pompe à 165 bar, chaudière à 560 °C, turbine (rendement 0,85) jusqu'à 0,023 bar, condenseur.
 
-**Nœuds employés** (6 nœuds, 5 liaisons) : Source, Pompe, Heater_Cooler, Turbine, Condenseur, Sortie.
+**Nœuds employés** (10 nœuds, 9 liaisons) : Capteur ×4, Source, Pompe, Heater_Cooler, Turbine, Condenseur, Sortie.
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Rankine - cycle vapeur**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -49,6 +49,18 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie
      - Sortie
      - Température (°C) = 19.7 °C ; Pression (bar) = 0.023 bar ; Débit (kg/h) = 3600.000 kg/h
+   * - Sortie : Pompe -> 165 bar
+     - Capteur
+     - 19.9 °C ; 165.00 bar
+   * - Sortie : Chaudiere 560C
+     - Capteur
+     - 560.0 °C ; 165.00 bar
+   * - Sortie : Turbine 0.023 bar
+     - Capteur
+     - 19.7 °C ; 0.02 bar
+   * - Sortie : Condenseur
+     - Capteur
+     - 19.7 °C ; 0.02 bar
 
 Validation
 ----------

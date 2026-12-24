@@ -8,7 +8,7 @@ Froid R-134a 9 bar (Moran 2003 ex. 8.6)
 .. figure:: ../../images/scene_froid_r_134a_9_bar_moran_2003_ex_8_6.svg
    :alt: Scène Froid R-134a 9 bar (Moran 2003 ex. 8.6)
    :align: center
-   :width: 528px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Froid R-134a 9 bar (Moran 2003 ex. 8.6)
 
 **Ce qu'elle montre.** R-134a, 0,08 kg/s, évaporation -10 °C
 
-**Nœuds employés** (6 nœuds, 5 liaisons) : Bouclage (recyclage), Compresseur, Condenseur, Détendeur, Evaporateur, Libelle.
+**Nœuds employés** (10 nœuds, 9 liaisons) : Capteur ×4, Bouclage (recyclage), Compresseur, Condenseur, Détendeur, Evaporateur, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid R-134a 9 bar (Moran 2003 ex. 8.6)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -49,6 +49,18 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Moran & Shapiro 2003, Example 8.6 p. 214-215 : R-134a, 0,08 kg/s, évaporation -10 °C, ; condenseur 9 bar. ; Publié : W = 2.48 kW ; Q = 3.23 tonnes ; COP = 4.57.
+   * - Sortie : Compresseur
+     - Capteur
+     - 41.5 °C ; 9.00 bar
+   * - Sortie : Condenseur
+     - Capteur
+     - 35.5 °C ; 9.00 bar
+   * - Sortie : Détendeur
+     - Capteur
+     - -10.0 °C ; 2.01 bar
+   * - Sortie : Évaporateur
+     - Capteur
+     - -10.0 °C ; 2.01 bar
 
 Validation : ch. 8, Example 8.6 p. 214-215
 ------------------------------------------

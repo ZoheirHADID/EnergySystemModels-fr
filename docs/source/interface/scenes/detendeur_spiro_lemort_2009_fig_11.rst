@@ -8,7 +8,7 @@ Detendeur spiro (Lemort 2009 fig. 11)
 .. figure:: ../../images/scene_detendeur_spiro_lemort_2009_fig_11.svg
    :alt: Scène Detendeur spiro (Lemort 2009 fig. 11)
    :align: center
-   :width: 363px
+   :width: 567px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Detendeur spiro (Lemort 2009 fig. 11)
 
 **Ce qu'elle montre.** R-123 10,03 bar / 142 °C, 2 296 tr/min, rapports de pression 3 à 10
 
-**Nœuds employés** (11 nœuds, 5 liaisons) : Source ×5, Détendeur spiro ORC (Lemort) ×5, Libelle.
+**Nœuds employés** (16 nœuds, 10 liaisons) : Source ×5, Détendeur spiro ORC (Lemort) ×5, Capteur ×5, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Detendeur spiro (Lemort 2009 fig. 11)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -64,6 +64,18 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Lemort, Quoilin, Cuevas & Lebrun, Appl. Therm. Eng. 29 (2009) 3094, Fig. 11 p. 3101 ; Paramètres Table 3 p. 3100 ; 2 296 tr/min ; R-123 à 10,03 bar / 142 °C. ; Rendement isentropique LU sur la courbe « + leakage » (+-0,01) : 0,57 / 0,66 / 0,67 / 0,66 / 0,625.
+   * - Sortie : Détendeur, rapport de pression 3
+     - Capteur
+     - 108.5 °C ; 3.34 bar
+   * - Sortie : Détendeur, rapport de pression 4
+     - Capteur
+     - 100.4 °C ; 2.51 bar
+   * - Sortie : Détendeur, rapport de pression 5
+     - Capteur
+     - 95.5 °C ; 2.01 bar
+   * - …
+     - 
+     - 2 autres nœuds non reproduits
 
 Validation : Fig. 11 p. 3101, Table 3 p. 3100
 ---------------------------------------------

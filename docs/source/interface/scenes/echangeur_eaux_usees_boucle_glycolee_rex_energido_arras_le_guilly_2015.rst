@@ -8,7 +8,7 @@ Echangeur eaux usees - boucle glycolee (REX Energido Arras, Le Guilly 2015)
 .. figure:: ../../images/scene_echangeur_eaux_usees_boucle_glycolee_rex_energido_arras_le_guilly_2015.svg
    :alt: Scène Echangeur eaux usees - boucle glycolee (REX Energido Arras, Le Guilly 2015)
    :align: center
-   :width: 494px
+   :width: 616px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Echangeur eaux usees - boucle glycolee (REX Energido Arras, Le Guilly 2015)
 
 **Ce qu'elle montre.** La récupération de chaleur sur les eaux usées d'Arras (Energido, Veolia), qui chauffe les bassins du centre aquatique Aquarena. Un échangeur spiralé Alfa Laval reçoit 26 m³/h d'eaux usées à 15,5 °C et 40 m³/h de boucle glycolée à 9,5 °C. Ce sont les moyennes d'octobre 2014.
 
-**Nœuds employés** (6 nœuds, 4 liaisons) : Source ×2, Sortie ×2, Échangeur ε-NUT, Libelle.
+**Nœuds employés** (8 nœuds, 6 liaisons) : Source ×2, Sortie ×2, Capteur ×2, Échangeur ε-NUT, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Echangeur eaux usees - boucle glycolee (REX Energido Arras, Le Guilly 2015)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -49,6 +49,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Le Guilly (Veolia), REX Energido Arras, dec. 2015, p. 6 et 16-17 ; Moyennes d'octobre 2014 : EU 15,5 -> 12,5 C (26 m3/h) ; EG 9,5 -> 11,9 C (40 m3/h). ; UA 25,7 kW/K deduit de la fiche Alfa Laval (130 kW, pincement 4,6 K).
+   * - Sortie : Echangeur spirale ALSHE SW 625
+     - Capteur
+     - 12.5 °C ; 2.00 bar
+   * - Sortie : Echangeur spirale ALSHE SW 625
+     - Capteur
+     - 11.4 °C ; 2.00 bar
 
 Validation : p. 6 (fiche Alfa Laval ALSHE SW 625) et p. 16-17 (moyennes d'octobre 2014)
 ---------------------------------------------------------------------------------------

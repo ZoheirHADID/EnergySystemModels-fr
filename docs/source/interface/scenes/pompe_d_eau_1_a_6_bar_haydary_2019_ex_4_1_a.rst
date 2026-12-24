@@ -8,7 +8,7 @@ Pompe d'eau 1 a 6 bar (Haydary 2019 ex. 4.1 a)
 .. figure:: ../../images/scene_pompe_d_eau_1_a_6_bar_haydary_2019_ex_4_1_a.svg
    :alt: Scène Pompe d'eau 1 a 6 bar (Haydary 2019 ex. 4.1 a)
    :align: center
-   :width: 342px
+   :width: 554px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Pompe d'eau 1 a 6 bar (Haydary 2019 ex. 4.1 a)
 
 **Ce qu'elle montre.** 40 t/h d'eau à 20 °C, 1 -> 6 bar, rendement 70 % : puissance à l'arbre.
 
-**Nœuds employés** (3 nœuds, 1 liaisons) : Source, Pompe, Libelle.
+**Nœuds employés** (4 nœuds, 2 liaisons) : Source, Pompe, Libelle, Capteur.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Pompe d'eau 1 a 6 bar (Haydary 2019 ex. 4.1 a)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -40,6 +40,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Haydary 2019, Chemical Process Design and Simulation, ch. 4, Example 4.1 a p. 86 ; Aspen Plus : 40 t/h d'eau 20 °C, 1 -> 6 bar, rendement 0,70. ; Publié (Fig. 4.4) : puissance à l'arbre « around 8 kW ».
+   * - Sortie : Pompe 1 -> 6 bar, rendement 70 %
+     - Capteur
+     - 20.1 °C ; 6.00 bar
 
 Validation : ch. 4, Example 4.1 a, p. 86, Fig. 4.4
 --------------------------------------------------

@@ -1514,11 +1514,16 @@ AUDIT: dict[str, tuple] = {}
 
 
 def _cas_audit() -> dict:
-    """{scène: (contrôles, fichier de test)} des générateurs ``generate_audit_*.py`` de la bibliothèque."""
+    """{scène: (contrôles, fichier de test)} des générateurs de la bibliothèque qui déclarent un
+    dictionnaire ``SCENES`` (``generate_audit_*.py``, puis depuis le 24/12/2026 tous les autres :
+    froid et séchage, utilités, cryogénie de Gicquel…). Un générateur sans ``SCENES`` n'est PAS
+    importé : plusieurs écrivent leur scène dès l'import."""
     import importlib
     import validation_publications as vp
     out = {}
-    for f in sorted(CATALOGUE_CAS.glob("generate_audit_*.py")):
+    for f in sorted(CATALOGUE_CAS.glob("generate_*.py")):
+        if not re.search(r"^SCENES\s*[:=]", f.read_text(encoding="utf-8"), re.M):
+            continue
         tests = [t.name for t in sorted(CATALOGUE_CAS.glob("test_*.py"))
                  if re.search(rf"^(from|import) {f.stem}\b", t.read_text(encoding="utf-8"), re.M)]
         for scene, contenu in importlib.import_module(f.stem).SCENES.items():
@@ -1530,7 +1535,24 @@ def _controles_audit(fenetre, attendus) -> list[tuple]:
     """(nœud, libellé du résultat, attendu, tolérance relative, valeur lue ou None)."""
     par_titre = {n.title: n for n in fenetre.scene.nodes}
     out = []
-    for titre, cle, attendu, tol in attendus:
+    for controle in attendus:
+        if len(controle) == 5:      # (nœud, sortie, F | T | x, publié, tolérance absolue) : état d'un courant
+            titre, sortie, nom, attendu, tol_abs = controle
+            libelle = {"F": "Débit (kg/s)", "T": "Température (°C)", "x": "Titre"}.get(nom, nom)
+            try:
+                from CoolProp.CoolProp import PropsSI
+                v = par_titre[titre].value
+                v = v[sortie] if isinstance(v[0], (list, tuple)) else v
+                if nom == "F":
+                    lu = float(v[1])
+                else:
+                    lu = PropsSI("T" if nom == "T" else "Q", "P", v[2] * 1e5, "H", v[3] * 1e3, v[0])
+                    lu = lu - 273.15 if nom == "T" else lu
+            except Exception:
+                lu = None
+            out.append((titre, libelle, float(attendu), float(tol_abs) / max(abs(float(attendu)), 1e-12), lu))
+            continue
+        titre, cle, attendu, tol = controle
         n = par_titre[titre]
         libelle = dict(getattr(n, "RESULTS", None) or []).get(cle, cle)
         try:

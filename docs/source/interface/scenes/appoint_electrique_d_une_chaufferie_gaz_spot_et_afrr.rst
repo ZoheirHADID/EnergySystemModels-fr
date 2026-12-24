@@ -8,7 +8,7 @@ Appoint electrique d'une chaufferie gaz - spot et aFRR
 .. figure:: ../../images/scene_appoint_electrique_d_une_chaufferie_gaz_spot_et_afrr.svg
    :alt: Scène Appoint electrique d'une chaufferie gaz - spot et aFRR
    :align: center
-   :width: 652px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Appoint electrique d'une chaufferie gaz - spot et aFRR
 
 **Ce qu'elle montre.** Une chaudière électrique de 1 MW en appoint d'une chaufferie gaz, pilotée sur une année de prix spot et de charge thermique synthétiques, avec participation à la réserve aFRR de RTE ; un afficheur multi-signaux résume le bilan.
 
-**Nœuds employés** (6 nœuds, 5 liaisons) : Séries chronologiques, Source, Chaudière électrique, Sortie, Appoint électrique : dispatch (France), Afficheur multi-signaux.
+**Nœuds employés** (7 nœuds, 6 liaisons) : Séries chronologiques, Source, Chaudière électrique, Sortie, Appoint électrique : dispatch (France), Afficheur multi-signaux, Capteur.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Appoint electrique d'une chaufferie gaz - spot et aFRR**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -49,6 +49,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Resultats
      - Afficheur multi-signaux
      - Gain net : 157076 EUR/an ; PS souscrite : à partir de HPH ; Part electrique : 28.9 % ; Economie energie : 103272 EUR ; Revenus aFRR : 86104 EUR ; Surcout PS : 32300 EUR ; Valeurs = 157076 ; à partir de HPH ; 28.9 ; 103272 ; 86104 ; 32300 ; Source = Appoint électrique : dispatch (France)
+   * - Sortie : Chaudiere electrique 1 MW
+     - Capteur
+     - 80.0 °C ; 3.00 bar
 
 Validation
 ----------

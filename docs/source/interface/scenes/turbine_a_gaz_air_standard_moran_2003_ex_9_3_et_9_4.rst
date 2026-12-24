@@ -8,7 +8,7 @@ Turbine a gaz air-standard (Moran 2003 ex. 9.3 et 9.4)
 .. figure:: ../../images/scene_turbine_a_gaz_air_standard_moran_2003_ex_9_3_et_9_4.svg
    :alt: Scène Turbine a gaz air-standard (Moran 2003 ex. 9.3 et 9.4)
    :align: center
-   :width: 356px
+   :width: 549px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Turbine a gaz air-standard (Moran 2003 ex. 9.3 et 9.4)
 
 **Ce qu'elle montre.** Brayton air-standard, rapport 10, 1400 K, 5,807 kg/s
 
-**Nœuds employés** (5 nœuds, 2 liaisons) : Source_P_h ×2, Turbine à gaz ×2, Libelle.
+**Nœuds employés** (7 nœuds, 4 liaisons) : Source_P_h ×2, Turbine à gaz ×2, Capteur ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Turbine a gaz air-standard (Moran 2003 ex. 9.3 et 9.4)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -40,6 +40,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Moran et al., Introduction to Thermal Systems Engineering (2003), Ex. 9.3 p. 238-240 et 9.4 p. 242-243 ; Brayton air-standard : 100 kPa, 300 K, rapport 10, 1400 K, 5 m3/s (V_s 0,1 m3 à 50 Hz). ; Apport de chaleur air-standard : combustible négligeable (1e-6 kg/s), PCI = m (h3 - h2). ; Publié : rendement 0,457 et 2 481 kW (idéal) ; 0,249 et 1 254 kW (80 %).
+   * - Sortie : Turbine à gaz idéale (ex. 9.3)
+     - Capteur
+     - 514.6 °C ; 1.00 bar
+   * - Sortie : Turbine à gaz 80 % (ex. 9.4)
+     - Capteur
+     - 642.0 °C ; 1.00 bar
 
 Validation : ch. 9, Ex. 9.3 p. 238-240 et 9.4 p. 242-243
 --------------------------------------------------------

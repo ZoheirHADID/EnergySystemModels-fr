@@ -8,7 +8,7 @@ Roue de recuperation (ASHRAE 2008 ch. 25 ex. 1)
 .. figure:: ../../images/scene_roue_de_recuperation_ashrae_2008_ch_25_ex_1.svg
    :alt: Scène Roue de recuperation (ASHRAE 2008 ch. 25 ex. 1)
    :align: center
-   :width: 503px
+   :width: 633px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les

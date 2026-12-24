@@ -8,7 +8,7 @@ Pompe - vitesse, rognage et circulateur regule (Rishel 2006)
 .. figure:: ../../images/scene_pompe_vitesse_rognage_et_circulateur_regule_rishel_2006.svg
    :alt: Scène Pompe - vitesse, rognage et circulateur regule (Rishel 2006)
    :align: center
-   :width: 360px
+   :width: 552px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Pompe - vitesse, rognage et circulateur regule (Rishel 2006)
 
 **Ce qu'elle montre.** 800 gpm à 85 ft ; circulateur à 900 gpm
 
-**Nœuds employés** (5 nœuds, 1 liaisons) : Adaptation de pompe (vitesse ou rognage) ×2, Source_P_h, Circulateur à pression régulée, Libelle.
+**Nœuds employés** (6 nœuds, 2 liaisons) : Adaptation de pompe (vitesse ou rognage) ×2, Source_P_h, Circulateur à pression régulée, Libelle, Capteur.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Pompe - vitesse, rognage et circulateur regule (Rishel 2006)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -43,6 +43,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Rishel, Durkin et Kincaid, HVAC Pump Handbook (2006), p. 602-604 : 800 gpm à 85 ft avec une pompe ; de 1770 tr/min, roue 10 in. Publié : 1593 tr/min, ou roue de 9,0 in (similitude seule). ; Table 10.1 p. 285, 900 gpm par pompe. Publié : 30,7 ft, 1001 tr/min, 8,2 hp.
+   * - Sortie : Circulateur régulé (table 10.1)
+     - Capteur
+     - 15.0 °C ; 3.92 bar
 
 Validation : p. 602-604 et table 10.1 p. 285
 --------------------------------------------

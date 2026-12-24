@@ -8,7 +8,7 @@ Refroidisseur evaporatif indirect (ASHRAE 2008 ch. 40 fig. 5)
 .. figure:: ../../images/scene_refroidisseur_evaporatif_indirect_ashrae_2008_ch_40_fig_5.svg
    :alt: Scène Refroidisseur evaporatif indirect (ASHRAE 2008 ch. 40 fig. 5)
    :align: center
-   :width: 480px
+   :width: 539px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les

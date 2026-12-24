@@ -16,7 +16,7 @@ Froid - CO2 transcritique echangeur interne (Meunier 2010 tab. 2.1)
 
 **Ce qu'elle montre.** CO2 transcritique, évaporation -10 °C, 100 bar, refroidisseur de gaz 40 °C, échangeur interne idéal, compression isentropique
 
-**Nœuds employés** (8 nœuds, 8 liaisons) : Bouclage (recyclage) ×2, Évapocondenseur, Compresseur, Heater_Cooler, Détendeur, Evaporateur, Libelle.
+**Nœuds employés** (14 nœuds, 14 liaisons) : Capteur ×6, Bouclage (recyclage) ×2, Évapocondenseur, Compresseur, Heater_Cooler, Détendeur, Evaporateur, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - CO2 transcritique echangeur interne (Meunier 2010 tab. 2.1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -55,6 +55,24 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Meunier, Rivet et al., Froid industriel, 2e éd. (Dunod 2010), tableau 2.1 p. 44-46 ; CO2 transcritique : évaporation -10 °C, haute pression 100 bar, sortie du refroidisseur ; de gaz 40 °C, échangeur interne idéal, compression isentropique. Publié : COP 2,28 ; ; T2 152,38 °C ; T4 23,7 °C ; q0 182,5 kJ/kg ; h1 - h6 = 60 kJ/kg.
+   * - Sortie : Échangeur interne
+     - Capteur
+     - 23.8 °C ; 100.00 bar
+   * - Sortie : Échangeur interne
+     - Capteur
+     - 40.0 °C ; 26.49 bar
+   * - Sortie : Compresseur
+     - Capteur
+     - 152.4 °C ; 100.00 bar
+   * - Sortie : Refroidisseur de gaz
+     - Capteur
+     - 40.0 °C ; 100.00 bar
+   * - Sortie : Détendeur
+     - Capteur
+     - -10.0 °C ; 26.49 bar
+   * - Sortie : Évaporateur
+     - Capteur
+     - -10.0 °C ; 26.49 bar
 
 Validation : ch. 2, tableau 2.1 p. 44-46
 ----------------------------------------

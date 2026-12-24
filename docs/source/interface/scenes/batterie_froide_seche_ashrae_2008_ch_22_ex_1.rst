@@ -8,7 +8,7 @@ Batterie froide seche (ASHRAE 2008 ch. 22 ex. 1)
 .. figure:: ../../images/scene_batterie_froide_seche_ashrae_2008_ch_22_ex_1.svg
    :alt: Scène Batterie froide seche (ASHRAE 2008 ch. 22 ex. 1)
    :align: center
-   :width: 375px
+   :width: 575px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Batterie froide seche (ASHRAE 2008 ch. 22 ex. 1)
 
 **Ce qu'elle montre.** air standard 4,2 m3/s refroidi de 29,5 à 24 °C, batterie sèche
 
-**Nœuds employés** (3 nœuds, 1 liaisons) : Air Supply, Cooling Coil Sensible, Libelle.
+**Nœuds employés** (4 nœuds, 2 liaisons) : Air Supply, Cooling Coil Sensible, Libelle, Capteur air humide.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Batterie froide seche (ASHRAE 2008 ch. 22 ex. 1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -40,6 +40,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = ASHRAE HVAC Systems and Equipment 2008 (SI), ch. 22, Example 1 p. 22.8 ; Air standard 4,2 m3/s (1,20 kg/m3) refroidi de 29,5 à 24 °C, sans déshumidification. ; Publié : q_td = 1000 x 1,20 x 1,4 x 3 x 1,0 x 5,5 = 27 700 W.
+   * - Sortie : Batterie froide sèche -> 24 °C
+     - Capteur air humide
+     - 24.0 °C ; 0 % HR
 
 Validation : ch. 22, Example 1 p. 22.8
 --------------------------------------

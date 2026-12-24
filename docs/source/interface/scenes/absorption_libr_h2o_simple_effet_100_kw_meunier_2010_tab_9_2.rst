@@ -16,7 +16,7 @@ Absorption LiBr-H2O simple effet 100 kW (Meunier 2010 tab. 9.2)
 
 **Ce qu'elle montre.** LiBr-H2O, évaporateur 5 °C, condenseur 30 °C, régénération 75 °C, absorption 30 °C, échangeur de solution 0,65, 100 kW de froid
 
-**Nœuds employés** (11 nœuds, 12 liaisons) : Bouclage solution ×2, Absorbeur, Pompe de solution, Échangeur de solution (SHE), Générateur (désorbeur), Détendeur de solution, Condenseur, Détendeur, Evaporateur, Libelle.
+**Nœuds employés** (21 nœuds, 22 liaisons) : Capteur ×10, Bouclage solution ×2, Absorbeur, Pompe de solution, Échangeur de solution (SHE), Générateur (désorbeur), Détendeur de solution, Condenseur, Détendeur, Evaporateur, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Absorption LiBr-H2O simple effet 100 kW (Meunier 2010 tab. 9.2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -31,39 +31,36 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Nœud
      - Type
      - Valeurs affichées
-   * - Absorbeur
-     - Absorbeur
-     - Fraction réfrigérant riche (-) = 0.4711 ; Débit solution riche (kg/s) = 0.31829 ; Chaleur absorbeur (kW) = 120.452
-   * - Bouclage solution
-     - Bouclage solution
-     - Résidu relatif (-) = 0.00e+00 ; Itérations = 1 ; Statut = convergé
-   * - Bouclage solution pauvre
-     - Bouclage solution
-     - Résidu relatif (-) = 0.00e+00 ; Itérations = 1 ; Statut = convergé
-   * - Pompe solution
-     - Pompe de solution
-     - Puissance (kW, majorant) = 0.00108 ; Échauffement (K) = 0.0016
-   * - Échangeur de solution
-     - Échangeur de solution (SHE)
-     - T° riche préchauffée (°C) = 52.71 ; T° pauvre refroidie (°C) = 45.76 ; Chaleur échangée (kW) = 15.184
-   * - Générateur
-     - Générateur (désorbeur)
-     - Fraction réfrigérant pauvre (-) = 0.3909 ; Débit réfrigérant (kg/s) = 0.04193 ; Chaleur générateur (kW) = 125.983
-   * - Détendeur solution
-     - Détendeur de solution
-     - T° sortie (°C) = 45.76 ; Écart à l'équilibre aval (K) = 0.47 -- flash NON modélisé
-   * - Condenseur
-     - Condenseur
-     - Q_cond (kW) = 105.512 ; Tcond(°C) = 30.00
-   * - Détendeur réfrigérant
-     - Détendeur
-     - Q_exp (kW) = 0.000 ; Tcond(°C) = 5.00
-   * - Évaporateur
-     - Evaporateur
-     - Q_evap (kW) = 99.979 ; Tevap(°C) = 5.00
-   * - Référence
-     - Libelle
-     - Texte = Meunier, Rivet et al., Froid industriel, 2e éd. (Dunod 2010), § 9.1 p. 251-252, tableau 9.2 : ; LiBr-H2O simple effet, évaporateur 5 °C, condenseur 30 °C, régénération 75 °C, absorption 30 °C, ; échangeur de solution 0,65, 100 kW. Publié : x 52,93 / 61,19 %, t = 7,4, 0,0419 kg/s de vapeur, ; 0,31 / 0,269 kg/s de solution, Q régénérateur 125,9 kW. Couple : ASHRAE (référence eau à 0 °C).
+   * - Sortie : Absorbeur
+     - Capteur
+     - 30.0 °C ; 0.01 bar
+   * - Sortie : Pompe solution
+     - Capteur
+     - 30.0 °C ; 0.04 bar
+   * - Sortie : Échangeur de solution
+     - Capteur
+     - 52.7 °C ; 0.04 bar
+   * - Sortie : Échangeur de solution
+     - Capteur
+     - 45.8 °C ; 0.04 bar
+   * - Sortie : Générateur
+     - Capteur
+     - 75.0 °C ; 0.04 bar
+   * - Sortie : Générateur
+     - Capteur
+     - 75.6 °C ; 0.04 bar
+   * - Sortie : Détendeur solution
+     - Capteur
+     - 45.8 °C ; 0.01 bar
+   * - Sortie : Condenseur
+     - Capteur
+     - 30.0 °C ; 0.04 bar
+   * - Sortie : Détendeur réfrigérant
+     - Capteur
+     - 5.0 °C ; 0.01 bar
+   * - Sortie : Évaporateur
+     - Capteur
+     - 5.0 °C ; 0.01 bar
 
 Validation : ch. 9, § 9.1, tableau 9.2 p. 251-252
 -------------------------------------------------
