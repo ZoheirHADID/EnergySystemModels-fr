@@ -38,9 +38,26 @@ navigateur : mêmes nœuds, mêmes exemples, mêmes calculs, faits sur le serveu
 bibliothèque. Elle convient aux postes où l'on ne peut pas installer Python.
 
 * Les fichiers ``.json`` passent d'une version à l'autre dans les deux sens.
-* L'import d'une scène depuis un PDF ou une image n'existe que sur le bureau.
+* Les données d'un classeur Excel ou CSV sont **enregistrées dans la scène** : elle se rouvre partout,
+  sans le fichier d'origine.
+* Chaque commande du bureau existe sur le site ; un test le contrôle à chaque version.
 * Un calcul est limité à 300 s : lancer les scènes plus longues sur le bureau.
 * Usage **non commercial** uniquement ; les conditions s'affichent à l'ouverture.
+
+.. _scene_depuis_schema:
+
+Partir d'un schéma existant (PDF, SVG, image)
+---------------------------------------------
+
+1. Menu **Fichier > Proposer une scène depuis un schéma…**, puis choisissez le fichier.
+2. Vérifiez les équipements reconnus : cadre vert, type trouvé ; cadre orange, type à choisir dans la liste.
+3. Contrôlez les liaisons et leur sens, puis cliquez sur **Créer la scène**.
+4. Complétez les réglages signalés, puis **Simuler**. La scène s'ouvre sans calcul : ce qui n'a pas été lu garde
+   la valeur par défaut du nœud.
+
+Un équipement est reconnu par son nom, son repère (P-101) ou son symbole P&ID. Les textes d'un SVG ou d'un PDF sont lus
+dans le fichier ; ceux d'une image passent par une reconnaissance optique, à relire. Au bureau, tout se fait sur le poste.
+Sur le site, le schéma est envoyé au serveur le temps de la lecture et n'y est pas conservé.
 
 Installation et lancement
 -------------------------

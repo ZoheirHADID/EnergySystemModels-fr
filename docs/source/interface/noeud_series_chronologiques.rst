@@ -25,8 +25,19 @@ Relier une colonne du fichier à un équipement
 4. Rouvrez le nœud et cliquez sur **« Simuler la scène sur toute la série »**. Le bouton « Simuler » de la barre d'outils ne calcule
    que le pas courant.
 
-**La liste est vide ?** Le message sous la liste en donne la raison. Le plus souvent, le fichier est introuvable : sur le site, un
-fichier cité par une scène de votre PC doit être rechoisi avec « Parcourir… ».
+**Dans « Recevoir dans »**, tout nœud propose ses champs numériques, sous la forme « Champ « … » », même s'il n'a jamais été
+calculé (depuis la version 202612241500). Pendant le calcul, le champ vaut la valeur reçue ; votre saisie n'est pas modifiée.
+Le nœud Séries chronologiques émet toujours, quel que soit le sens dans lequel vous tirez la liaison.
+
+**Simuler une partie du fichier, ou avec un autre pas :** utilisez **Simuler ▾ > Simulation temporelle…**, avec la durée et le pas
+voulus (:doc:`../013-simulation-temporelle/simulation_temporelle`).
+
+**La liste est vide ?** Le message sous la liste en donne la raison. Si aucun fichier n'est choisi, le site propose de le choisir
+dans cette même fenêtre.
+
+**Déplacer ou envoyer la scène.** Les données du classeur sont enregistrées dans le ``.json`` (25 Mo au plus par fichier). Si le
+fichier d'origine existe encore à son emplacement, c'est lui qui est lu : une mesure ajoutée est donc prise en compte. Une scène
+enregistrée avant la version 202612241500 ne contient que le nom du fichier : choisissez-le une fois, puis enregistrez.
 
 Classeurs Excel acceptés (depuis la version 202612232330) : tableau dès la première ligne ou sous des lignes de titre, dates vraies ou
 écrites en texte (« 31/12/2026 14:00 »), nombres à virgule, date et heure dans deux colonnes.

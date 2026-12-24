@@ -669,6 +669,9 @@ les trois diamètres.
    fuite calculée supérieure au débit de vapeur disponible — chaque cas lève
    ``SteamTrapError`` (sous-classe de ``ValueError``).
 
+**Condensat seul à l'entrée** (échangeur qui condense toute la vapeur) : tout part par ``Drain`` à l'enthalpie
+d'entrée, ``Outlet.F`` et ``leak_flow`` valent 0, même si le purgeur est déclaré défaillant.
+
 Le nœud correspondant dans ``PyqtSimulator`` est le **nœud 709** ; pour la
 séparation seule, voir le séparateur ci-dessus ; pour la détente **et** la
 séparation, la :ref:`bouteille flash <flashtank>`.

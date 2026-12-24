@@ -40,8 +40,12 @@ Ce que le bouton simule, et ce qu'il ne simule pas :
    * - Nœud « PID » relié à un capteur et à une vanne
      - **Simulation temporelle**
      - :doc:`regulation_pid`
-   * - Ballon stratifié
-     - sa propre horloge (temps réel, dans le nœud)
+   * - Tout équipement relié à un nœud « Séries chronologiques »
+     - **Simulation temporelle**, pas à pas
+     - :doc:`../interface/noeud_series_chronologiques`
+   * - Ballon, batterie, sonde à constante de temps, tuyau à retard
+     - **Simulation temporelle**, pas à pas ; le ballon stratifié a aussi sa
+       propre horloge, dans le nœud
      - :doc:`ballon_stratifie_temps`
    * - Chambre froide bang-bang
      - sa propre boucle (durée saisie dans le nœud)
@@ -50,9 +54,20 @@ Ce que le bouton simule, et ce qu'il ne simule pas :
      - **Simuler ▾ > Coup de bélier…**
      - :doc:`coup_de_belier`
 
-Une scène qui ne contient ni bâche ni PID câblé est refusée : « la scene ne
-contient aucune bache (noeud « Bâche (niveau variable) ») ni regulateur PID
-relie a un capteur et a une vanne ».
+Le mode est choisi par la scène :
+
+* **réseau hydraulique avec bâche ou PID** : le réseau est intégré par
+  ``HydraulicNetwork.simulate`` ;
+* **toute autre scène** (depuis la version 202612241600) : elle est calculée pas
+  à pas. À chaque pas, les séries prennent la valeur de l'instant, les
+  équipements à mémoire avancent du pas, les autres sont en régime permanent.
+
+En mode pas à pas, le pas choisi se compare à celui du fichier : plus petit, la
+valeur est tenue ; plus grand, le fichier est agrégé avec les méthodes choisies
+dans le nœud. La simulation s'arrête à la fin du fichier.
+
+Une scène où rien ne varie dans le temps est refusée, avec la raison : série non
+reliée, ou aucun équipement à mémoire.
 
 ----
 
@@ -61,17 +76,22 @@ Dans l'IHM
 
 1. Ouvrir ou construire la scène, puis cliquer **Simulation temporelle** dans
    la barre d'outils.
-2. Première question : **Durée simulée (min)**. Proposé : 2 min si la scène
-   contient un PID (une régulation se joue en secondes), 360 min sinon (une
-   bâche se vide en heures).
-3. Seconde question : **Pas de temps (s)**. Proposé : 1 s avec un PID, 60 s
-   sinon. Il ne peut pas dépasser le « Pas PID » d'un régulateur (voir
+2. Saisir la **durée simulée** et choisir son unité : secondes, minutes, heures,
+   jours ou semaines (un an au plus). Proposé : 2 minutes si la scène contient
+   un PID (une régulation se joue en secondes), 6 heures sinon (une bâche se
+   vide en heures). Votre dernière saisie reste sur le poste et revient à
+   l'ouverture suivante.
+3. Saisir le **pas de temps**, avec sa propre unité (de 0,01 s à 1 jour).
+   Proposé : 1 seconde avec un PID, 1 minute sinon. Le nombre de pas s'affiche
+   dessous. Le pas ne peut pas dépasser le « Pas PID » d'un régulateur (voir
    :doc:`regulation_pid`).
 4. La fenêtre **Simulation temporelle** s'ouvre : courbes (niveaux des bâches,
    puissance des pompes, mesure/consigne et ouverture de chaque PID) et, en
    dessous, un résumé — durée, nombre de pas, « terminée » ou « INTERROMPUE »,
    énergie de chaque pompe, événements (⚠ bâche vide, débordement, régime non
    convergé).
+   En mode pas à pas : un graphique par unité, avec les grandeurs qui varient, et
+   l'export CSV de toutes les valeurs.
 5. La fenêtre n'est pas bloquante : fermez-la, le bouton **Résultats
    temporels** la rouvre.
 

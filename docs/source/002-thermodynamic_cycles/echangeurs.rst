@@ -152,7 +152,8 @@ Les pertes de charge sont imposées : ``P_drop`` pour le flux 1, ``P_drop_2`` po
 .. warning::
 
    Si un fluide condense, bout ou passe près de son point critique, réglez ``property_model = "segmented"``.
-   Sinon la puissance peut être fausse d'un facteur 2 à 4, sans message : :ref:`ntu_segments`.
+   Sinon la puissance peut être fausse d'un facteur 2 à 10 : un avertissement le dit quand un fluide change d'état
+   (``phase_change_warning``). Voir :ref:`ntu_segments`.
 
 Le profil ci-dessous est celui que le modèle produit pour le cas de l'exemple
 suivant (eau 80 °C et 20 °C, 1 kg/s de part et d'autre, ``UA = 5000 W/K``) :
@@ -888,6 +889,8 @@ Sortie réelle :
 * **Ne vous fiez pas à ``Eff``.** Elle vaut 1 alors que la puissance est fausse. Lisez ``Eff_enthalpy`` : la puissance
   divisée par le maximum possible entre les deux entrées.
 * **Autre arrangement que le contre-courant** : le mode par segments est refusé (``UnsupportedArrangementError``).
+* **Échange à sa limite** : quand l'UA est très grand, la puissance ne bouge plus et ``segmented_at_limit`` vaut ``True``.
+  Vapeur saturée à 2 bar (0,21 kg/s) contre eau à 20 °C : 550,64 kW à 15 000 W/K, 550,65 kW à 40 000 W/K.
 
 Contrôle : condenseur de Çengel
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

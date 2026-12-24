@@ -21,10 +21,9 @@ liquide. Selon les paramètres fournis, il fonctionne dans **deux modes** distin
   par régression polynomiale (scikit-learn) sur la courbe HMT / rendement de la
   pompe et son intersection avec la caractéristique du réseau.
 
-Dans les deux cas la pompe est traitée comme **isotherme** côté fluide : une pompe
-liquide n'échauffe/ne refroidit pas de façon significative, la **température
-d'aspiration est conservée** et l'enthalpie de refoulement est **recalculée à la
-pression de refoulement** (voir plus bas).
+Dans les deux cas le **bilan d'énergie se ferme** : le fluide reçoit toute la
+puissance à l'arbre, pertes comprises, et sort un peu plus chaud
+(:ref:`pompe_refoulement`).
 
 La classe s'instancie via ``ThermodynamicCycles.Pump.Pump.Object()``.
 
@@ -149,13 +148,60 @@ son point de fonctionnement** via ``calculate_from_network_pressure()`` :
    ``L-BFGS-B`` — c'est l'**intersection courbe pompe ∩ courbe réseau** ;
 3. la **masse** est propagée : ``Inlet.F = F_m3s·ρ``, ``Outlet.F = Inlet.F`` (et
    le callback amont ``Inlet.callback`` est appelé si présent) ;
-4. **isotherme** : la température d'aspiration est conservée, l'enthalpie de
-   refoulement est recalculée à la pression réseau
-   ``Outlet.h = ThermoPropsSI('H','P',Outlet.P,'T',Ti_degC+273.15,fluid)`` ;
-5. le rendement est réévalué par ``calculate_eta()``.
+4. le rendement est réévalué par ``calculate_eta()``, puis la puissance,
+   l'enthalpie de refoulement et le tableau ``df``.
 
 Des garde-fous (attributs ``_calculating`` / ``_calculating_inverse``) évitent les
 boucles infinies pendant les phases de calcul.
+
+.. _pompe_refoulement:
+
+Température de refoulement et rendement hors courbe
+---------------------------------------------------
+
+En mode courbe, le fluide reçoit la puissance à l'arbre :
+
+.. math::
+
+   h_2 = h_1 + \frac{\Delta P}{\rho_1\,\eta}
+   \qquad
+   \dot m\,(h_2 - h_1) = W_{pump}
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Pump import Pump
+    from ThermodynamicCycles.FluidPort.FluidPort import ThermoPropsSI
+
+    def pompe(debit_kg_s, X_F, Y_eta, etat="energy_balance"):
+        p = Pump.Object()
+        p.Inlet.fluid, p.Inlet.F = "water", debit_kg_s
+        p.Inlet.h = ThermoPropsSI("H", "P", 3e5, "T", 60 + 273.15, "water")
+        p.Inlet.P = 3e5
+        p.X_F, p.Y_hmt, p.Y_eta = X_F, [480, 450, 380], Y_eta
+        p.outlet_state = etat
+        p.calculate()
+        return p
+
+    for etat in ("energy_balance", "isothermal"):
+        p = pompe(5, [0, 40, 80], [0.1, 0.7, 0.6], etat)
+        recu = p.Inlet.F * (p.Outlet.h - p.Inlet.h) / 1000
+        print(f"{etat:15s} arbre {p.W_pump/1000:5.1f} kW, reçu par l'eau {recu:5.1f} kW, sortie {p.To-273.15:.2f} °C")
+
+    p = pompe(10, [0, 10, 20], [0.4, 0.7, 0.3])
+    print("rendement :", p.eta, "; lu sur la courbe :", round(p.eta_curve, 2))
+
+.. code-block:: text
+
+   energy_balance  arbre  50.1 kW, reçu par l'eau  50.1 kW, sortie 61.49 °C
+   isothermal      arbre  50.1 kW, reçu par l'eau  19.1 kW, sortie 60.00 °C
+   rendement : nan ; lu sur la courbe : -1.91
+
+* **``outlet_state = "isothermal"``** redonne le calcul d'avant la version 202612241500 : l'eau sortait à la
+  température d'aspiration et les pertes disparaissaient du bilan. L'écart est inférieur à 0,1 K sous 5 bar ; il
+  compte sur une pompe alimentaire de chaudière.
+* **Rendement impossible.** Hors des points de la courbe, le polynôme peut donner un rendement négatif ou supérieur
+  à 1. ``eta`` et ``W_pump`` valent alors ``nan``, et ``eta_warning`` dit pourquoi. Ajoutez des points de courbe
+  jusqu'au débit calculé.
 
 Paramètres configurables
 ------------------------
@@ -191,6 +237,9 @@ Paramètres configurables
    * - ``Y_eta``
      - ``[0.5,0.7,0.5,0.4]``
      - points de rendement (-)
+   * - ``outlet_state``
+     - ``"energy_balance"``
+     - mode courbe : ``"energy_balance"`` (pertes rendues au fluide) ou ``"isothermal"`` (ancien calcul)
    * - ``Timestamp``
      - ``None``
      - horodatage propagé dans le DataFrame résultat
@@ -199,7 +248,8 @@ Sorties principales
 -------------------
 
 - ``df`` : DataFrame de synthèse. En **mode courbe** : ``pump_F_kgs``,
-  ``pump_F_m3h``, ``hmt(m)``, ``delta_p (Pa)``, ``Qpump(KW)``, ``self.eta``. En
+  ``pump_F_m3h``, ``hmt(m)``, ``delta_p (Pa)``, ``Qpump(KW)``, ``self.eta``,
+  ``T_refoulement_degC``. En
   **mode thermodynamique** : ``P_aspiration_bar``, ``P_refoulement_bar``,
   ``T_refoulement_degC``, ``eta_is``, ``W_pump_kW``.
 - ``F_m3h`` / ``F_m3s`` : débit volumique au point de fonctionnement.
@@ -251,6 +301,7 @@ Sortie réelle :
    delta_p (Pa)                    300000.0
    Qpump(KW)                       2.751426
    self.eta                        0.626011
+   T_refoulement_degC             20.047287
 
 Les deux premières lignes sont imprimées par la bibliothèque elle-même : la
 pompe a recalé le débit de la source (5 → 5,731 kg/s) sur le point de

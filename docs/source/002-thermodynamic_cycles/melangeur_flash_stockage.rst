@@ -331,10 +331,11 @@ Débits séparés et chaleur latente libérée par la vapeur produite :
    Q_{flash} = F_v\,(h_v - h_l)
 
 .. note::
-   Cas limites gérés par bornage : entrée surchauffée (:math:`h_a > h_v`)
-   → :math:`x = 1` (tout vapeur) ; entrée sous-refroidie (:math:`h_a < h_l`)
-   → :math:`x = 0` (pas de flash). Si :math:`h_v \le h_l` (hors domaine
-   diphasique), :math:`x = 0`.
+   **Entrée hors de la cloche : rien ne se sépare.** Un liquide sous-refroidi
+   (:math:`h_a < h_l`) sort entièrement par ``Outlet_liquid``, une vapeur surchauffée
+   (:math:`h_a > h_v`) par ``Outlet_vapor``, **à l'enthalpie d'entrée** ; ``phase`` vaut
+   ``"liquide"`` ou ``"vapeur"`` au lieu de ``"diphasique"``. Avant la version 202612241500, la
+   sortie était rendue saturée : 1 kg/s d'eau à 20 °C et 3 bar gagnait 477 kW sans source.
 
 Paramètres
 ~~~~~~~~~~
@@ -354,7 +355,7 @@ Paramètres
      - horodatage reporté dans ``df``
 
 Sorties : ``x`` (fraction vapeur), ``h_vapor`` / ``h_liquid`` (J/kg),
-``T_flash_degC``, ``Q_flash_W``, les ports ``Outlet_vapor`` / ``Outlet_liquid``,
+``T_flash_degC`` (contenu du ballon), ``T_sat_degC``, ``phase``, ``Q_flash_W``, les ports ``Outlet_vapor`` / ``Outlet_liquid``,
 et ``df`` (dont ``F_vapor_kgs``, ``F_liquid_kgs``, ``Q_flash_kW``).
 
 Exemple

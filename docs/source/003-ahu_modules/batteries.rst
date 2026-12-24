@@ -96,7 +96,7 @@ que la consigne, la batterie reste inactive (``Q_th = 0``).
    Q_{th} = (h_{out} - h_{in}) \cdot \dot m_{dry}, \qquad
    RH_{out} = f\big(P_{v,sat}(T_{o,target}),\, w_{in},\, P_{out}\big)
 
-Si ``To_target <= T_in`` : ``h_out = h_in`` et ``Q_th = 0``.
+Si ``To_target <= T_in`` : ``h_out = h_in``, ``Q_th = 0`` et ``RH_out`` reste celle de l'air entrant.
 
 **Paramètres** (``__init__``) :
 

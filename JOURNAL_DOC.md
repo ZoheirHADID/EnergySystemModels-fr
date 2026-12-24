@@ -4343,3 +4343,11 @@ expliqués dans la page.
 - **Outil.** `catalogue_noeuds.py` n'attribue plus le mélangeur aux nœuds Substract, Multiply et Divide.
 - **Contrôles.** Banc 202 pages au cran 5 sur 391, sans recul. Cliquet 0 nom faux. Sphinx 0 avertissement. 298 nœuds, 245 fiches de scène.
 - **Version.** 202612241300.
+
+## 2026-12-24 13:00 — it. 305 : bilans, signaux vers tout composant, simulation temporelle de toute scène
+
+- **Demandes de Zoheir.** `noeud_series_chronologiques` : cible « Champ », données enregistrées dans la scène ; `simulation_temporelle` : unités de durée, mode pas à pas ; `gui_tools` : partir d'un schéma PDF, SVG ou image.
+- **Bibliothèque.** Pages alignées sur les bilans corrigés : `pompe`, `melangeur_flash_stockage`, `echangeurs`, `raccords_fittings`, `batteries`.
+- **Scènes.** 245 fiches relues, sans changement. Catalogue : 298 nœuds, 0 modèle sans page.
+- **Contrôles.** Banc : 391 pages mesurées. Cliquet 0 nom faux. Sphinx 0 avertissement.
+- **Versions.** 202612241500 et 202612241600.
