@@ -1509,6 +1509,45 @@ def _cas_publies() -> dict:
     return {vp.chemin_relatif(c): c for c in vp.CAS}
 
 
+#: Scènes d'audit : {scène: ([(nœud, libellé, attendu, tolérance, valeur lue)], test, notes)}, rempli par ``main``
+AUDIT: dict[str, tuple] = {}
+
+
+def _cas_audit() -> dict:
+    """{scène: (contrôles, fichier de test)} des générateurs ``generate_audit_*.py`` de la bibliothèque."""
+    import importlib
+    import validation_publications as vp
+    out = {}
+    for f in sorted(CATALOGUE_CAS.glob("generate_audit_*.py")):
+        tests = [t.name for t in sorted(CATALOGUE_CAS.glob("test_*.py"))
+                 if re.search(rf"^(from|import) {f.stem}\b", t.read_text(encoding="utf-8"), re.M)]
+        for scene, contenu in importlib.import_module(f.stem).SCENES.items():
+            out[f"{vp.dossier(scene)}/{scene}"] = (contenu[1], tests[0] if tests else f.name)
+    return out
+
+
+def _controles_audit(fenetre, attendus) -> list[tuple]:
+    """(nœud, libellé du résultat, attendu, tolérance relative, valeur lue ou None)."""
+    par_titre = {n.title: n for n in fenetre.scene.nodes}
+    out = []
+    for titre, cle, attendu, tol in attendus:
+        n = par_titre[titre]
+        libelle = dict(getattr(n, "RESULTS", None) or []).get(cle, cle)
+        try:
+            lu = float(getattr(n._model, cle))
+        except (AttributeError, TypeError, ValueError):
+            try:
+                lu = float(str(n.get_result_text(cle)).split()[0].replace(",", "."))
+            except (ValueError, IndexError):
+                lu = None
+        out.append((titre, libelle, float(attendu), tol, lu))
+    return out
+
+
+def _audit_ok(controles) -> int:
+    return sum(lu is not None and abs(lu - a) <= max(tol, 1e-9) * abs(a) + 1e-9 for *_, a, tol, lu in controles)
+
+
 def _source_lisible(cle: str) -> str:
     from ThermodynamicCycles.References import registry
     s = registry.get_source(cle)
@@ -1606,6 +1645,19 @@ def _section_validation(cas, controles, relatif="") -> list[str]:
                 "données dans *Ce qu'on observe* ; tous les cas et leurs écarts sont dans",
                 f":doc:`../../{page}`. Vérifié à chaque exécution de la suite de la bibliothèque par",
                 f"``test/PyqtSimulator/test_scenes_{essai}.py``.", ""]
+    if relatif in AUDIT:
+        ctrl, essai, _ = AUDIT[relatif]
+        L = ["Validation", "----------", "",
+             "Les notes de la scène, reprises plus haut, donnent l'ouvrage, la page et la valeur publiée de chaque cas. Le test",
+             f"``test/PyqtSimulator/{essai}`` contrôle les grandeurs ci-dessous à chaque exécution de la suite de la",
+             "bibliothèque. Une valeur corrigée d'une erreur du livre, ou issue d'une hypothèse, est signalée dans les notes.", "",
+             ".. list-table:: Valeurs attendues et valeurs de la scène après **Simuler**",
+             "   :header-rows: 1", "   :widths: 30 34 18 18", "",
+             "   * - Nœud", "     - Grandeur", "     - Attendu", "     - Scène"]
+        for titre, libelle, attendu, _tol, lu in ctrl:
+            L += [f"   * - {_cellule(titre)}", f"     - {_cellule(libelle)}", f"     - {_nb(attendu)}",
+                  f"     - {_nb(lu) if lu is not None else 'non lu'}"]
+        return L + ["", f"**{_audit_ok(ctrl)} grandeurs sur {len(ctrl)}** dans la tolérance du test.", ""]
     if cas is None:
         return ["Validation", "----------", "",
                 "**Aucun exemple publié n'est rejoué dans cette scène.** Elle montre le",
@@ -1735,7 +1787,7 @@ bibliothèque :
 
 def ecrire(mesures: dict, images: dict, cas_par_scene: dict, controles: dict) -> tuple[str, dict]:
     """Rend (index, {chemin de page: texte})."""
-    publies = {r for r in mesures if r in cas_par_scene or r in VALIDEES_AILLEURS}
+    publies = {r for r in mesures if r in cas_par_scene or r in VALIDEES_AILLEURS or r in AUDIT}
     pages: dict[Path, str] = {}
     slugs: dict[str, str] = {}
     for relatif in mesures:
@@ -1760,6 +1812,8 @@ def ecrire(mesures: dict, images: dict, cas_par_scene: dict, controles: dict) ->
             cas = cas_par_scene.get(r)
             if r in VALIDEES_AILLEURS:
                 etat = f"{VALIDEES_AILLEURS[r][0]} — grandeurs retrouvées"
+            elif r in AUDIT:
+                etat = f"cas des notes de la scène — {_audit_ok(AUDIT[r][0])}/{len(AUDIT[r][0])} grandeurs retrouvées"
             elif cas is None:
                 etat = "aucune (scène de démonstration)"
             else:
@@ -1779,6 +1833,10 @@ def ecrire(mesures: dict, images: dict, cas_par_scene: dict, controles: dict) ->
             elif cas is not None:
                 montre = cas.enonce
                 obs = obs_mesuree(controles.get(r, []))
+            elif r in AUDIT:
+                montre = ("des calculs d'audit énergétique, refaits avec les données de leur source. D'après les notes de la "
+                          "scène :\n\n" + "\n".join(f"- {_cellule(t)}" for t in AUDIT[r][2]))
+                obs = "les valeurs affichées sous chaque nœud se comparent aux valeurs publiées citées dans les notes."
             else:
                 montre = "scène livrée dont la description reste à rédiger."
                 obs = "voir les valeurs affichées ci-dessous."
@@ -1792,6 +1850,35 @@ def ecrire(mesures: dict, images: dict, cas_par_scene: dict, controles: dict) ->
     return "\n".join(L), pages
 
 
+def _index_partiel(ancien: str, partiel: str) -> str:
+    """Index existant, avec les lignes des seules scènes refaites (ajoutées à leur place si elles sont nouvelles)."""
+    ligne = re.compile(r"   \* - :doc:`scenes/(\w+)`\n     - (.*)\n")
+    neuves = dict(ligne.findall(partiel))
+    blocs = re.split(r"(?m)^(?=.+\n-{3,}\n\n\d+ scènes, dont)", ancien)
+    familles = {b.split("\n", 1)[0]: dict(ligne.findall(b)) for b in re.split(
+        r"(?m)^(?=.+\n-{3,}\n\n\d+ scènes, dont)", partiel)[1:]}
+    total = valides = 0
+    for i, bloc in enumerate(blocs[1:], 1):
+        lignes = dict(ligne.findall(bloc))
+        for k, etat in familles.get(bloc.split("\n", 1)[0], {}).items():
+            if k not in lignes:                       # nouvelle : avant la première qui la suit, l'ordre existant est gardé
+                suite = next((x for x in lignes if x > k), None)
+                lignes = {y: e for x, v in lignes.items() for y, e in (((k, etat), (x, v)) if x == suite else ((x, v),))}
+            lignes[k] = etat
+        nv = sum(not e.startswith("aucune") for e in lignes.values())
+        total, valides = total + len(lignes), valides + nv
+        debut = ligne.search(bloc).start()
+        fin = [m.end() for m in ligne.finditer(bloc)][-1]
+        bloc = bloc[:debut] + "".join(f"   * - :doc:`scenes/{k}`\n     - {lignes[k]}\n" for k in lignes) + bloc[fin:]
+        bloc = re.sub(r"\d+ scènes, dont \*\*\d+\*\*", f"{len(lignes)} scènes, dont **{nv}**", bloc, count=1)
+        bloc = re.sub(r"(?:   scenes/\w+\n)+", lambda _: "".join(f"   scenes/{k}\n" for k in lignes), bloc, count=1)
+        blocs[i] = bloc
+    texte = "".join(blocs)
+    assert all(f"scenes/{k}`" in texte for k in neuves), "scène absente de l'index"
+    texte = re.sub(r"\*\*\d+ scènes\*\* prêtes", f"**{total} scènes** prêtes", texte)
+    return re.sub(r"\*\*\d+ scènes sur \d+ rejouent", f"**{valides} scènes sur {total} rejouent", texte)
+
+
 def main() -> None:
     from PyQt5.QtWidgets import QApplication
     import PyqtSimulator
@@ -1801,7 +1888,8 @@ def main() -> None:
     os.chdir(tempfile.gettempdir())
     cas_par_scene = _cas_publies()
     livrees = sorted(p.relative_to(racine).as_posix() for p in racine.rglob("*.json"))
-    # Arguments : morceaux de noms de scènes à refaire seules (index et autres pages intacts).
+    audit = _cas_audit()
+    # Arguments : morceaux de noms de scènes à refaire seules (index complété, autres pages intactes).
     filtres = sys.argv[1:]
     if filtres:
         livrees = [r for r in livrees if any(f in r for f in filtres)]
@@ -1817,6 +1905,11 @@ def main() -> None:
         mesures[relatif] = m
         if relatif in cas_par_scene:
             controles[relatif] = _controles(m.fenetre, cas_par_scene[relatif])
+        elif relatif in audit and relatif not in SCENES and relatif not in VALIDEES_AILLEURS:
+            attendus, essai = audit[relatif]
+            notes = [" ".join(n.get_param_text(n.FIELDS[0][0], "").split()) for n in m.fenetre.scene.nodes
+                     if type(n).__name__ == "CalcNode_TextNote"]
+            AUDIT[relatif] = (_controles_audit(m.fenetre, attendus), essai, notes)
         image = partagees.get(relatif) or f"scene_{_slug(Path(relatif).stem)}.svg"
         # Export de la scène SIMULÉE et rangée (valeurs des capteurs affichées,
         # aucun nœud resté rouge faute de calcul), depuis la fenêtre mesurée.
@@ -1837,7 +1930,8 @@ def main() -> None:
     for chemin, texte in pages.items():
         chemin.write_text(texte, encoding="utf-8")
     if filtres:
-        print(f"{len(pages)} page(s) refaite(s), index inchangé")
+        SORTIE.write_text(_index_partiel(SORTIE.read_text(encoding="utf-8"), index), encoding="utf-8")
+        print(f"{len(pages)} page(s) refaite(s), index complété")
         return
     SORTIE.write_text(index, encoding="utf-8")
     print(f"{SORTIE.relative_to(RACINE)} + {len(pages)} pages de scène écrites")

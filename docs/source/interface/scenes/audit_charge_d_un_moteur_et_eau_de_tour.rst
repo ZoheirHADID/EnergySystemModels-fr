@@ -14,13 +14,20 @@ Audit - charge d'un moteur et eau de tour
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** des calculs d'audit énergétique, refaits avec les données de leur source. D'après les notes de la scène :
+
+- S. Desai, Handbook of Energy Audit (2015), p. 241-242. Publié : charge 80 % et rendement 82,88 % ; charge 61,2 %.
+- A. Emadi (2005), p. 104 : 64,8 A à demi-charge. L'estimation donne 47 % : méthode à quelques points près.
+- Glissement : jamais sur un moteur rebobiné. Courant : moteurs d'au moins 5,6 kW.
+- S. Doty (2016), p. 681 : 4 cycles. Publié : appoint 4 gpm (0,91 m³/h) avec 1 000 Btu/lb ; 0,87 avec la vraie chaleur latente.
+- Doty p. 719 : 1 000 mg/L admis, 1 000 gal/h évaporés. Publié : 1 250 et 1 667 gal/h (4,73 et 6,31 m³/h).
+- L. Ashok Kumar (2023), p. 95 : 76 m³/h d'appoint. Le livre annonce 50 % d'économie ; le bilan de sels donne 33 %.
 
 **Nœuds employés** (20 nœuds, 7 liaisons) : Afficheur multi-signaux ×7, Libelle ×6, Eau d'une tour de refroidissement ×4, Charge d'un moteur (audit) ×3.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Audit - charge d'un moteur et eau de tour**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** les valeurs affichées sous chaque nœud se comparent aux valeurs publiées citées dans les notes.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
@@ -80,12 +87,56 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 Validation
 ----------
 
-**Aucun exemple publié n'est rejoué dans cette scène.** Elle montre le
-fonctionnement des nœuds qu'elle assemble ; ses valeurs ne sont confrontées à
-aucun article ni à aucun exemple résolu. Les modèles qu'elle emploie peuvent
-l'être séparément : voir l'encadré *Validation* de leur page. Une scène de
-validation par un cas publié reste **à construire** pour cette configuration
-(demande du 08/12/2026, suivie dans la feuille de route du guide).
+Les notes de la scène, reprises plus haut, donnent l'ouvrage, la page et la valeur publiée de chaque cas. Le test
+``test/PyqtSimulator/test_scenes_audit_mesures.py`` contrôle les grandeurs ci-dessous à chaque exécution de la suite de la
+bibliothèque. Une valeur corrigée d'une erreur du livre, ou issue d'une hypothèse, est signalée dans les notes.
+
+.. list-table:: Valeurs attendues et valeurs de la scène après **Simuler**
+   :header-rows: 1
+   :widths: 30 34 18 18
+
+   * - Nœud
+     - Grandeur
+     - Attendu
+     - Scène
+   * - Moteur 25 hp, glissement
+     - Taux de charge (%)
+     - 80,00
+     - 80,00
+   * - Moteur 25 hp, glissement
+     - Rendement (%)
+     - 82,88
+     - 82,89
+   * - Moteur 20 hp, courant
+     - Taux de charge (%)
+     - 61,20
+     - 61,24
+   * - Moteur 50 hp à demi-charge
+     - Taux de charge (%)
+     - 46,90
+     - 46,90
+   * - Tour, 440 kW rejetés
+     - Appoint (m³/h)
+     - 0,8695
+     - 0,8722
+   * - Eau à 200 mg/L
+     - Appoint (m³/h)
+     - 4,732
+     - 4,732
+   * - Eau à 400 mg/L
+     - Appoint (m³/h)
+     - 6,310
+     - 6,309
+   * - De 2 à 4 cycles
+     - Appoint (m³/h)
+     - 76,00
+     - 76,00
+   * - De 2 à 4 cycles
+     - Économie sur l'appoint (%)
+     - 33,30
+     - 33,33
+
+**9 grandeurs sur 9** dans la tolérance du test.
 
 Voir aussi
 ----------

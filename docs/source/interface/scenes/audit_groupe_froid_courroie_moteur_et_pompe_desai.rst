@@ -14,13 +14,20 @@ Audit - groupe froid, courroie, moteur et pompe (Desai)
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** des calculs d'audit énergétique, refaits avec les données de leur source. D'après les notes de la scène :
+
+- S. Desai, Handbook of Energy Audit, McGraw Hill Education (India), 2015. Pages du PDF. Prix en roupies.
+- Quatre équipements différents : ne pas additionner leurs économies.
+- Groupe froid 800 kW, COP 3,5 puis 4,5. Publié : 50 800 kWh, 304 800 roupies/an, retour de moins de 2,5 ans.
+- Courroie de 93 à 98 %, moteur de 100 hp. Publié : 27 300 kWh/an ; le livre prend 5,2 % au lieu de 5,10 %.
+- Moteur de 3,7 kW, rendement de 85 à 88,3 %. Publié : 2 600 roupies/an, retour 10 mois.
+- Pompe à 76 ou 82 %, 8 000 m3/h. Publié : 10,94 kW et 4 mois. Ses données donnent 83,95 kW et 0,5 mois.
 
 **Nœuds employés** (14 nœuds, 4 liaisons) : Libelle ×6, Remplacement d'équipement (économie) ×4, Afficheur multi-signaux ×4.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Audit - groupe froid, courroie, moteur et pompe (Desai)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** les valeurs affichées sous chaque nœud se comparent aux valeurs publiées citées dans les notes.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
@@ -77,12 +84,48 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 Validation
 ----------
 
-**Aucun exemple publié n'est rejoué dans cette scène.** Elle montre le
-fonctionnement des nœuds qu'elle assemble ; ses valeurs ne sont confrontées à
-aucun article ni à aucun exemple résolu. Les modèles qu'elle emploie peuvent
-l'être séparément : voir l'encadré *Validation* de leur page. Une scène de
-validation par un cas publié reste **à construire** pour cette configuration
-(demande du 08/12/2026, suivie dans la feuille de route du guide).
+Les notes de la scène, reprises plus haut, donnent l'ouvrage, la page et la valeur publiée de chaque cas. Le test
+``test/PyqtSimulator/test_scenes_audit_desai_electricite.py`` contrôle les grandeurs ci-dessous à chaque exécution de la suite de la
+bibliothèque. Une valeur corrigée d'une erreur du livre, ou issue d'une hypothèse, est signalée dans les notes.
+
+.. list-table:: Valeurs attendues et valeurs de la scène après **Simuler**
+   :header-rows: 1
+   :widths: 30 34 18 18
+
+   * - Nœud
+     - Grandeur
+     - Attendu
+     - Scène
+   * - Groupe froid de 800 kW
+     - Économie (unité/an)
+     - 50 800
+     - 50 794
+   * - Groupe froid de 800 kW
+     - Gain annuel (monnaie/an)
+     - 304 800
+     - 304 762
+   * - Groupe froid de 800 kW
+     - Temps de retour simple (ans)
+     - 2,460
+     - 2,461
+   * - Courroie d'un moteur de 100 hp
+     - Économie (unité/an)
+     - 26 786
+     - 26 786
+   * - Moteur de 3,7 kW
+     - Gain annuel (monnaie/an)
+     - 2 600
+     - 2 603
+   * - Moteur de 3,7 kW
+     - Temps de retour simple (ans)
+     - 0,8333
+     - 0,8318
+   * - Choix d'une pompe, 8 000 m3/h
+     - Économie (unité/an)
+     - 369 380
+     - 369 270
+
+**7 grandeurs sur 7** dans la tolérance du test.
 
 Voir aussi
 ----------

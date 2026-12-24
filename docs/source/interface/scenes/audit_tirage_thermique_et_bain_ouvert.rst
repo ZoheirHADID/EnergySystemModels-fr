@@ -14,13 +14,20 @@ Audit - tirage thermique et bain ouvert
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** des calculs d'audit énergétique, refaits avec les données de leur source. D'après les notes de la scène :
+
+- S. Doty (2016), p. 575 : 0,37 m², 9,1 m, −1,1 et 21,1 °C. Publié 1 884 cfm (3 201 m³/h), autre ouverture très grande.
+- Deux ouvertures égales : débit divisé par 1,41 (ASHRAE 2021, p. 16.14). Doty applique toute la hauteur.
+- Doty p. 579 : porte de 2,4 × 3 m, −6,7 °C dehors. Publié 4 780 et 3 100 cfm (8 121 et 5 267 m³/h).
+- Çengel et Ghajar (2015), p. 885 : bain de 3,5 m². Publié 663 + 479 + 3 479 = 4 621 W.
+- Boules : évaporation réduite de moitié, au mieux (Doty p. 126). Valeur à saisir, jamais supposée.
+- Doty p. 999 : 9,3 m², air à 0,89 m/s. Le livre imprime 13 464 Btu/h ; son produit vaut 134 644 (39,5 kW).
 
 **Nœuds employés** (20 nœuds, 7 liaisons) : Afficheur multi-signaux ×7, Libelle ×6, Infiltration par tirage thermique ×4, Pertes d'un bain chaud ouvert ×3.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Audit - tirage thermique et bain ouvert**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** les valeurs affichées sous chaque nœud se comparent aux valeurs publiées citées dans les notes.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
@@ -80,12 +87,56 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 Validation
 ----------
 
-**Aucun exemple publié n'est rejoué dans cette scène.** Elle montre le
-fonctionnement des nœuds qu'elle assemble ; ses valeurs ne sont confrontées à
-aucun article ni à aucun exemple résolu. Les modèles qu'elle emploie peuvent
-l'être séparément : voir l'encadré *Validation* de leur page. Une scène de
-validation par un cas publié reste **à construire** pour cette configuration
-(demande du 08/12/2026, suivie dans la feuille de route du guide).
+Les notes de la scène, reprises plus haut, donnent l'ouvrage, la page et la valeur publiée de chaque cas. Le test
+``test/PyqtSimulator/test_scenes_audit_mesures.py`` contrôle les grandeurs ci-dessous à chaque exécution de la suite de la
+bibliothèque. Une valeur corrigée d'une erreur du livre, ou issue d'une hypothèse, est signalée dans les notes.
+
+.. list-table:: Valeurs attendues et valeurs de la scène après **Simuler**
+   :header-rows: 1
+   :widths: 30 34 18 18
+
+   * - Nœud
+     - Grandeur
+     - Attendu
+     - Scène
+   * - Cheminée ouverte
+     - Débit d'air (m³/h)
+     - 3 201
+     - 3 200
+   * - Deux ouvertures égales
+     - Débit d'air (m³/h)
+     - 2 263
+     - 2 263
+   * - Porte ouverte, 15,6 °C
+     - Débit d'air (m³/h)
+     - 8 121
+     - 8 117
+   * - Porte ouverte, 4,4 °C
+     - Débit d'air (m³/h)
+     - 5 267
+     - 5 268
+   * - Bain ouvert à 50 °C
+     - Perte totale sans couverture (W)
+     - 4 621
+     - 4 624
+   * - Bain ouvert à 50 °C
+     - Rayonnement (W)
+     - 663,0
+     - 663,6
+   * - Bain ouvert à 50 °C
+     - Évaporation (W)
+     - 3 479
+     - 3 473
+   * - Même bain, boules flottantes
+     - Puissance économisée (W)
+     - 1 740
+     - 1 737
+   * - Bain à 65,6 °C, air soufflé
+     - Perte totale sans couverture (W)
+     - 39 460
+     - 40 544
+
+**9 grandeurs sur 9** dans la tolérance du test.
 
 Voir aussi
 ----------

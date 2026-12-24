@@ -14,23 +14,85 @@ Audit - echangeurs et tour de refroidissement (Desai)
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** des calculs d'audit énergétique, refaits avec les données de leur source. D'après les notes de la scène :
+
+- S. Desai, Handbook of Energy Audit, ex. 12.C.1 et 16.1 à 16.3 (p. 292, 363 à 367 du PDF).
+- 16.1 : publié 37,44 K et 14,24 m². Juste : 42,45 K et 14,4 m².
+- 16.2 : publié F = 0,8 (abaque) et 17,8 m². Exact : 0,853 et 16,8 m².
+- 16.3 : publié 0,452 et 0,501. Retrouvé. Huile réelle 2 à 3 K plus froide (cp variable).
+- 12.C.1 : 150 m³/h de 37 à 32 °C, air humide à 29 °C. Publié 870,83 kW ; calculé 870,7 kW.
 
 **Nœuds employés** (41 nœuds, 31 liaisons) : Afficheur multi-signaux ×13, Source ×9, Sortie ×9, Libelle ×5, Échangeur ε-NUT ×3, Échangeur DTLM, Tour de refroidissement.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Audit - echangeurs et tour de refroidissement (Desai)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** les valeurs affichées sous chaque nœud se comparent aux valeurs publiées citées dans les notes.
 
 Validation
 ----------
 
-**Aucun exemple publié n'est rejoué dans cette scène.** Elle montre le
-fonctionnement des nœuds qu'elle assemble ; ses valeurs ne sont confrontées à
-aucun article ni à aucun exemple résolu. Les modèles qu'elle emploie peuvent
-l'être séparément : voir l'encadré *Validation* de leur page. Une scène de
-validation par un cas publié reste **à construire** pour cette configuration
-(demande du 08/12/2026, suivie dans la feuille de route du guide).
+Les notes de la scène, reprises plus haut, donnent l'ouvrage, la page et la valeur publiée de chaque cas. Le test
+``test/PyqtSimulator/test_scenes_audit_desai_thermique.py`` contrôle les grandeurs ci-dessous à chaque exécution de la suite de la
+bibliothèque. Une valeur corrigée d'une erreur du livre, ou issue d'une hypothèse, est signalée dans les notes.
+
+.. list-table:: Valeurs attendues et valeurs de la scène après **Simuler**
+   :header-rows: 1
+   :widths: 30 34 18 18
+
+   * - Nœud
+     - Grandeur
+     - Attendu
+     - Scène
+   * - DTLM (ex. 16.1)
+     - DTLM (K)
+     - 42,45
+     - 42,45
+   * - DTLM (ex. 16.1)
+     - Conductance UA (W/K)
+     - 4 597
+     - 4 597
+   * - Calandre 1-2 (ex. 16.2)
+     - Efficacité ε (-)
+     - 0,5030
+     - 0,5030
+   * - Co-courant (ex. 16.3)
+     - NUT (-)
+     - 0,9000
+     - 0,9000
+   * - Co-courant (ex. 16.3)
+     - Efficacité ε (-)
+     - 0,4520
+     - 0,4520
+   * - Contre-courant (ex. 16.3)
+     - Efficacité ε (-)
+     - 0,5010
+     - 0,5010
+   * - Eau chaude (2)
+     - Température (°C)
+     - 70,00
+     - 70,20
+   * - Eau chaude (3)
+     - Température (°C)
+     - 78,20
+     - 78,00
+   * - Eau chaude (4)
+     - Température (°C)
+     - 83,81
+     - 83,80
+   * - Tour de refroidissement (ex. 12.C.1)
+     - Puissance rejetée (kW)
+     - 870,8
+     - 870,7
+   * - Tour de refroidissement (ex. 12.C.1)
+     - Range (K)
+     - 5,000
+     - 5,000
+   * - Tour de refroidissement (ex. 12.C.1)
+     - Approche (K)
+     - 3,000
+     - 3,000
+
+**12 grandeurs sur 12** dans la tolérance du test.
 
 Voir aussi
 ----------

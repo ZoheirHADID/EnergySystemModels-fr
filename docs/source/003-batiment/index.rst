@@ -14,7 +14,10 @@ classe ``BuildingRC``, et tout ce qu'elle demande.
    avant_projet
    enveloppe_orientee
    infiltration_tirage_thermique
+   etancheite_air
    chauffage_degres_jours
+   degres_jours_mensuels
+   economies_eau_chaude
 
 La première page couvre le modèle de bout en bout : les équations, le besoin de
 chauffage, la question inverse, la simulation annuelle et le nœud
@@ -23,6 +26,8 @@ besoins annuels d'un bâtiment à partir de ses surfaces et d'une météo, comme
 par :doc:`avant_projet`. Pour l'air qui passe par une ouverture ou une porte de quai,
 voir :doc:`infiltration_tirage_thermique`. Pour un bilan annuel de chauffage sans simulation,
 à partir des degrés-jours, voir :doc:`chauffage_degres_jours`.
+Pour exploiter un test à la porte ventilateur, voir :doc:`etancheite_air` ; pour des degrés-jours à une autre base,
+:doc:`degres_jours_mensuels` ; pour l'eau chaude des douches et des robinets, :doc:`economies_eau_chaude`.
 
 Il n'existe **aucun autre modèle de thermique du bâtiment** dans la
 bibliothèque. Les émetteurs (``Building.emetteur``) fournissent la puissance ;

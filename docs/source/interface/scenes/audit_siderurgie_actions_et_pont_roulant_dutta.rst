@@ -14,13 +14,18 @@ Audit - siderurgie, actions et pont roulant (Dutta)
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** des calculs d'audit énergétique, refaits avec les données de leur source. D'après les notes de la scène :
+
+- Dutta, Saxena, Choudhury, Energy Efficiency and Conservation in Metal Industries (2023). Pages du PDF.
+- Actions (p. 157 à 162) : retours publiés 10, 4, 27 et 11 mois. Calculés : 10,3 ; 4,5 ; 26,8 et 10,7.
+- Erreur du livre (p. 159) : 1 461 600 kWh/an recopiés pour le brassage. Juste : 800 × 350 = 280 000 kWh, soit 9,6 INR/kWh.
+- Pont de 40 t (p. 164), 5 256 h/an. Publié 56,21 ; 32,51 ; 35,01 et 11,66 kW ; total 711 694 kWh/an.
 
 **Nœuds employés** (14 nœuds, 5 liaisons) : Afficheur multi-signaux ×5, Câble (pertes et chute de tension) ×4, Libelle ×4, Synthèse des actions d'audit.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Audit - siderurgie, actions et pont roulant (Dutta)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** les valeurs affichées sous chaque nœud se comparent aux valeurs publiées citées dans les notes.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
@@ -77,12 +82,36 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 Validation
 ----------
 
-**Aucun exemple publié n'est rejoué dans cette scène.** Elle montre le
-fonctionnement des nœuds qu'elle assemble ; ses valeurs ne sont confrontées à
-aucun article ni à aucun exemple résolu. Les modèles qu'elle emploie peuvent
-l'être séparément : voir l'encadré *Validation* de leur page. Une scène de
-validation par un cas publié reste **à construire** pour cette configuration
-(demande du 08/12/2026, suivie dans la feuille de route du guide).
+Les notes de la scène, reprises plus haut, donnent l'ouvrage, la page et la valeur publiée de chaque cas. Le test
+``test/PyqtSimulator/test_scenes_audit_doty.py`` contrôle les grandeurs ci-dessous à chaque exécution de la suite de la
+bibliothèque. Une valeur corrigée d'une erreur du livre, ou issue d'une hypothèse, est signalée dans les notes.
+
+.. list-table:: Valeurs attendues et valeurs de la scène après **Simuler**
+   :header-rows: 1
+   :widths: 30 34 18 18
+
+   * - Nœud
+     - Grandeur
+     - Attendu
+     - Scène
+   * - Levage
+     - Pertes Joule (W)
+     - 56 210
+     - 56 216
+   * - Levage auxiliaire
+     - Pertes Joule (W)
+     - 32 510
+     - 32 512
+   * - Translation du pont
+     - Pertes Joule (W)
+     - 35 010
+     - 35 014
+   * - Direction du chariot
+     - Pertes Joule (W)
+     - 11 660
+     - 11 664
+
+**4 grandeurs sur 4** dans la tolérance du test.
 
 Voir aussi
 ----------

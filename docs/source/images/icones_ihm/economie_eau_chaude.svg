@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Économies d'eau chaude">
+  <title>Économies d'eau chaude</title>
+  <desc>Pomme de douche, gouttes et flèche vers le bas.</desc>
+  <metadata>{"standard": "pictogramme ESM", "name": "Économies d'eau chaude", "ports": []}</metadata>
+  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="2" width="60" height="60" rx="8"/>
+    <path d="M12 52 V20 C12 10 30 10 30 20 V22"/>
+    <path d="M20 28 C20 20 40 20 40 28 Z"/>
+    <path d="M23 34 V39 M30 34 V39 M37 34 V39 M23 45 V50 M30 45 V50 M37 45 V50" stroke="#c0392b" stroke-width="2.5"/>
+    <path d="M51 22 V48 M45 42 L51 48 L57 42" stroke="#2e8b57" stroke-width="3"/>
+  </g>
+</svg>

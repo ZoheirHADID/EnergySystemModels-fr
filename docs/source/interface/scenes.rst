@@ -5,13 +5,13 @@ Scènes d'exemple
 
 .. Page GÉNÉRÉE par tools/scenes_exemple.py — ne pas éditer à la main.
 
-La bibliothèque livre **246 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
+La bibliothèque livre **247 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
 des cycles, des machines frigorifiques, des réseaux hydrauliques et des chaînes
 de composants. Elles sont installées avec ``pip install energysystemmodels`` et
 se trouvent dans le menu **File > Exemples**, rangées en quatre dossiers. Chaque
 scène a **sa page** ci-dessous.
 
-**155 scènes sur 246 rejouent un exemple publié** (article, ouvrage ou norme) : leur
+**183 scènes sur 247 rejouent un exemple publié** (article, ouvrage ou norme) : leur
 page compare les valeurs publiées à celles que la scène affiche, avec l'écart.
 Les autres sont des scènes de démonstration, **sans validation par un cas
 publié** ; leur page le dit.
@@ -390,7 +390,7 @@ Hydraulique
 Composants et utilités
 ----------------------
 
-153 scènes, dont **105** validées par un exemple publié.
+154 scènes, dont **133** validées par un exemple publié.
 
 .. list-table::
    :header-rows: 1
@@ -419,67 +419,69 @@ Composants et utilités
    * - :doc:`scenes/appoint_electrique_d_une_chaufferie_gaz_spot_et_afrr`
      - aucune (scène de démonstration)
    * - :doc:`scenes/audit_calorifuge_tube_conduite_et_cuve_beggs_et_capehart`
-     - aucune (scène de démonstration)
+     - cas des notes de la scène — 9/9 grandeurs retrouvées
    * - :doc:`scenes/audit_charge_d_un_moteur_et_eau_de_tour`
-     - aucune (scène de démonstration)
+     - cas des notes de la scène — 9/9 grandeurs retrouvées
    * - :doc:`scenes/audit_chaudieres_rendement_et_exces_d_air_desai`
-     - aucune (scène de démonstration)
+     - cas des notes de la scène — 6/6 grandeurs retrouvées
    * - :doc:`scenes/audit_combustion_siegert_et_exces_d_air_bref_2009`
-     - aucune (scène de démonstration)
+     - cas des notes de la scène — 4/4 grandeurs retrouvées
    * - :doc:`scenes/audit_conduites_de_vapeur_et_calorifuge_desai`
-     - aucune (scène de démonstration)
+     - cas des notes de la scène — 11/11 grandeurs retrouvées
    * - :doc:`scenes/audit_debit_variable_ventilateur_et_pompe_krarti_et_beggs`
-     - aucune (scène de démonstration)
+     - cas des notes de la scène — 17/17 grandeurs retrouvées
    * - :doc:`scenes/audit_degres_jours_et_cogeneration_beggs_et_krarti`
-     - aucune (scène de démonstration)
+     - cas des notes de la scène — 17/17 grandeurs retrouvées
    * - :doc:`scenes/audit_droite_de_chauffage_et_cusum_beggs_2002_ex_4_4`
      - Beggs 2002, exemple 4.4 et tableau 4.9, p. 68-70 — grandeurs retrouvées
    * - :doc:`scenes/audit_droite_non_conforme_36_mois_donnees_algerie_thermies`
      - aucune (scène de démonstration)
    * - :doc:`scenes/audit_echangeurs_et_tour_de_refroidissement_desai`
-     - aucune (scène de démonstration)
+     - cas des notes de la scène — 12/12 grandeurs retrouvées
    * - :doc:`scenes/audit_electricite_avant_et_apres_krarti_2011_ch_5`
-     - aucune (scène de démonstration)
+     - cas des notes de la scène — 7/7 grandeurs retrouvées
    * - :doc:`scenes/audit_enveloppe_consigne_et_portes_doty`
-     - aucune (scène de démonstration)
+     - cas des notes de la scène — 7/7 grandeurs retrouvées
+   * - :doc:`scenes/audit_etancheite_degres_jours_et_eau_chaude_krarti_ashrae_shapiro`
+     - cas des notes de la scène — 15/15 grandeurs retrouvées
    * - :doc:`scenes/audit_four_a_induction_et_six_actions_ashok_kumar`
-     - aucune (scène de démonstration)
+     - cas des notes de la scène — 9/9 grandeurs retrouvées
    * - :doc:`scenes/audit_free_cooling_a_eau_doty_2016`
-     - aucune (scène de démonstration)
+     - cas des notes de la scène — 10/10 grandeurs retrouvées
    * - :doc:`scenes/audit_groupe_froid_courroie_moteur_et_pompe_desai`
-     - aucune (scène de démonstration)
+     - cas des notes de la scène — 7/7 grandeurs retrouvées
    * - :doc:`scenes/audit_lumiere_du_jour_moteur_et_ventilateurs_krarti_turner_rossiter_thumann`
-     - aucune (scène de démonstration)
+     - cas des notes de la scène — 8/8 grandeurs retrouvées
    * - :doc:`scenes/audit_parois_toiture_et_vitrage_beggs_et_krarti`
-     - aucune (scène de démonstration)
+     - cas des notes de la scène — 10/10 grandeurs retrouvées
    * - :doc:`scenes/audit_recuperation_de_chaleur_beggs`
-     - aucune (scène de démonstration)
+     - cas des notes de la scène — 13/13 grandeurs retrouvées
    * - :doc:`scenes/audit_remplacements_a_meilleur_rendement_krarti_2011`
-     - aucune (scène de démonstration)
+     - cas des notes de la scène — 10/10 grandeurs retrouvées
    * - :doc:`scenes/audit_rentabilite_cout_global_et_droite_capehart_et_beggs`
-     - aucune (scène de démonstration)
+     - cas des notes de la scène — 14/14 grandeurs retrouvées
    * - :doc:`scenes/audit_rentabilite_droite_et_cusum_desai`
-     - aucune (scène de démonstration)
+     - cas des notes de la scène — 8/8 grandeurs retrouvées
    * - :doc:`scenes/audit_rentabilite_moteurs_pompes_et_eclairage_jayamaha_rossiter_turner`
-     - aucune (scène de démonstration)
+     - cas des notes de la scène — 10/10 grandeurs retrouvées
    * - :doc:`scenes/audit_rentabilite_retour_van_et_tri_towler_2022_ex_9_4`
      - Towler et Sinnott 2022, exemple 9.4 ; BREF 2009, tableau 3.26 — grandeurs retrouvées
    * - :doc:`scenes/audit_siderurgie_actions_et_pont_roulant_dutta`
-     - aucune (scène de démonstration)
+     - cas des notes de la scène — 4/4 grandeurs retrouvées
    * - :doc:`scenes/audit_synthese_de_huit_actions_donnees_algerie_da`
      - aucune (scène de démonstration)
    * - :doc:`scenes/audit_tarif_electrique_et_stockage_de_glace`
-     - aucune (scène de démonstration)
+     - cas des notes de la scène — 18/18 grandeurs retrouvées
    * - :doc:`scenes/audit_tirage_thermique_et_bain_ouvert`
-     - aucune (scène de démonstration)
+     - cas des notes de la scène — 9/9 grandeurs retrouvées
    * - :doc:`scenes/audit_transformateurs_en_parallele_et_classe_de_moteur`
-     - aucune (scène de démonstration)
+     - cas des notes de la scène — 10/10 grandeurs retrouvées
    * - :doc:`scenes/audit_ventilateur_moteur_eclairage_et_condensats_beggs_et_capehart`
-     - aucune (scène de démonstration)
+     - cas des notes de la scène — 10/10 grandeurs retrouvées
    * - :doc:`scenes/audit_ventilateurs_froid_eau_et_air_neuf_doty`
-     - aucune (scène de démonstration)
+     - cas des notes de la scène — 9/9 grandeurs retrouvées
    * - :doc:`scenes/audit_vitesse_variable_et_rognage_de_roue_desai`
-     - aucune (scène de démonstration)
+     - cas des notes de la scène — 9/9 grandeurs retrouvées
    * - :doc:`scenes/ballon_melange_kalogirou_2014_ex_5_2`
      - Example 5.2 p. 286-287, Table 5.3 — 1/1 grandeurs retrouvées
    * - :doc:`scenes/ballon_stratifie`
@@ -730,6 +732,7 @@ Composants et utilités
    scenes/audit_echangeurs_et_tour_de_refroidissement_desai
    scenes/audit_electricite_avant_et_apres_krarti_2011_ch_5
    scenes/audit_enveloppe_consigne_et_portes_doty
+   scenes/audit_etancheite_degres_jours_et_eau_chaude_krarti_ashrae_shapiro
    scenes/audit_four_a_induction_et_six_actions_ashok_kumar
    scenes/audit_free_cooling_a_eau_doty_2016
    scenes/audit_groupe_froid_courroie_moteur_et_pompe_desai

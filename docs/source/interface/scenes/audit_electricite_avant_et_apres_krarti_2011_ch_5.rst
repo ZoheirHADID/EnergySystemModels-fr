@@ -14,13 +14,15 @@ Audit - electricite, avant et apres (Krarti 2011 ch. 5)
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** des calculs d'audit énergétique, refaits avec les données de leur source. D'après les notes de la scène :
+
+- M. Krarti, Energy Audit of Building Systems, 2e éd. (2011), exemples 5.1, 5.3 et 5.6 (p. 107, 119 et 131 du PDF). Publié : 268 kvar pour passer de 0,70 à 0,90 ; 32 000 kWh/an économisés sur l'éclairage ; pertes du câble 197,6 W puis 123,9 W, soit 49,4 $ puis 31,0 $ par an à 0,10 $/kWh. Tout est retrouvé. Éclairage : l'énoncé parle de deux lampes de 40 W par luminaire, la solution compte quatre lampes de 32 W. Dimensions du local et flux des lampes : valeurs d'exemple, sans effet sur la consommation.
 
 **Nœuds employés** (11 nœuds, 5 liaisons) : Afficheur multi-signaux ×5, Éclairage (installation existante) ×2, Câble (pertes et chute de tension) ×2, Batterie de condensateurs (répartition), Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Audit - electricite, avant et apres (Krarti 2011 ch. 5)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** les valeurs affichées sous chaque nœud se comparent aux valeurs publiées citées dans les notes.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
@@ -68,12 +70,48 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 Validation
 ----------
 
-**Aucun exemple publié n'est rejoué dans cette scène.** Elle montre le
-fonctionnement des nœuds qu'elle assemble ; ses valeurs ne sont confrontées à
-aucun article ni à aucun exemple résolu. Les modèles qu'elle emploie peuvent
-l'être séparément : voir l'encadré *Validation* de leur page. Une scène de
-validation par un cas publié reste **à construire** pour cette configuration
-(demande du 08/12/2026, suivie dans la feuille de route du guide).
+Les notes de la scène, reprises plus haut, donnent l'ouvrage, la page et la valeur publiée de chaque cas. Le test
+``test/PyqtSimulator/test_scenes_audit_energetique.py`` contrôle les grandeurs ci-dessous à chaque exécution de la suite de la
+bibliothèque. Une valeur corrigée d'une erreur du livre, ou issue d'une hypothèse, est signalée dans les notes.
+
+.. list-table:: Valeurs attendues et valeurs de la scène après **Simuler**
+   :header-rows: 1
+   :widths: 30 34 18 18
+
+   * - Nœud
+     - Grandeur
+     - Attendu
+     - Scène
+   * - Condensateurs, cos phi 0,70 à 0,90
+     - Compensation totale (kvar)
+     - 268,0
+     - 267,9
+   * - Éclairage avant
+     - Consommation annuelle (kWh)
+     - 160 000
+     - 160 000
+   * - Éclairage après
+     - Consommation annuelle (kWh)
+     - 128 000
+     - 128 000
+   * - Câble avant (AWG 12)
+     - Pertes Joule (W)
+     - 197,6
+     - 197,6
+   * - Câble après (AWG 10)
+     - Pertes Joule (W)
+     - 123,9
+     - 123,9
+   * - Câble avant (AWG 12)
+     - Pertes annuelles (kWh)
+     - 494,0
+     - 494,1
+   * - Câble après (AWG 10)
+     - Pertes annuelles (kWh)
+     - 310,0
+     - 309,8
+
+**7 grandeurs sur 7** dans la tolérance du test.
 
 Voir aussi
 ----------

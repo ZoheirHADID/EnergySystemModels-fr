@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Test d'étanchéité à l'air">
+  <title>Test d'étanchéité à l'air</title>
+  <desc>Maison, ventilateur de test et filets d'air qui entrent par les fuites.</desc>
+  <metadata>{"standard": "pictogramme ESM", "name": "Test d'étanchéité à l'air", "ports": []}</metadata>
+  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="2" width="60" height="60" rx="8"/>
+    <path d="M12 30 L32 12 L52 30 V54 H12 Z"/>
+    <circle cx="32" cy="42" r="8" stroke="#e08a00"/>
+    <path d="M32 42 V35 M32 42 L38 46 M32 42 L26 46" stroke="#e08a00"/>
+    <path d="M5 38 H17 M13 34 L17 38 L13 42 M59 38 H47 M51 34 L47 38 L51 42" stroke="#2f7fd7"/>
+  </g>
+</svg>

@@ -4358,3 +4358,11 @@ expliqués dans la page.
 - **Scènes.** 246 fiches, dont une nouvelle : `procede_courants_a_constituants_relies_al_malah_2017_haydary_2019`. Images refaites pour les nœuds qui ont reçu des raccords.
 - **Contrôles.** Banc 202 pages au cran 5 sur 391, sans recul. Cliquet 0 nom faux. Sphinx 0 avertissement.
 - **Version.** 202612241800.
+
+## 2026-12-24 18:30 — it. 308 : étanchéité à l'air, degrés-jours mensuels, eau chaude
+
+- **Trois pages neuves**, au cran 5 : `003-batiment/etancheite_air`, `degres_jours_mensuels`, `economies_eau_chaude`. Trois nœuds (854 à 856) au catalogue : 301 nœuds.
+- **Fiches de scène.** 247 fiches. Les 28 fiches d'audit disaient « aucun exemple publié » : c'était faux. `tools/scenes_exemple.py` lit maintenant les valeurs attendues des générateurs `generate_audit_*.py` et reprend les notes de la scène. 183 scènes validées sur 247 (155 sur 246 avant).
+- **Outil.** Refaire quelques fiches (`scenes_exemple.py "morceau de nom"`) complète aussi l'index : une minute au lieu de vingt.
+- **Contrôles.** Banc 205 pages au cran 5 sur 394, sans recul. Cliquet 0 nom faux. Sphinx 0 avertissement.
+- **Version.** 202612242000.

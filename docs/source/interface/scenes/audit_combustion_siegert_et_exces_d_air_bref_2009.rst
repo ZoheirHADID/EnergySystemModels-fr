@@ -14,23 +14,54 @@ Audit - combustion, Siegert et exces d'air (BREF 2009)
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** des calculs d'audit énergétique, refaits avec les données de leur source. D'après les notes de la scène :
+
+- BREF 2009, p. 125 : 240 °C, CO2 9,8 %. Publié : 11,1 % de pertes avec de l'air à 10 °C, 10,2 % à 30 °C.
+- Siegert compte les pertes depuis l'air entrant. Le rendement sur le gaz seul gagne aussi 0,8 point.
+- Débits de gaz et d'eau, humidité : exemple. Ils ne changent pas les pertes de Siegert.
+- Chaudière de cours : excès d'air relevé 38 %, CO2 10,5 %. Les deux se contredisent : 38 % donneraient 8,5 %.
+- Lire le message dans la configuration du nœud. Coefficient 0,47 saisi : 88,81 %, valeur du cours.
+- Méthane, 15 % d'excès d'air, 6 % du carbone en CO : sans l'option CO, l'O2 donnerait 16,7 %.
 
 **Nœuds employés** (22 nœuds, 12 liaisons) : Libelle ×6, Source ×4, Chaudière GN ×4, Sortie ×4, Afficheur multi-signaux ×4.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Audit - combustion, Siegert et exces d'air (BREF 2009)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** les valeurs affichées sous chaque nœud se comparent aux valeurs publiées citées dans les notes.
 
 Validation
 ----------
 
-**Aucun exemple publié n'est rejoué dans cette scène.** Elle montre le
-fonctionnement des nœuds qu'elle assemble ; ses valeurs ne sont confrontées à
-aucun article ni à aucun exemple résolu. Les modèles qu'elle emploie peuvent
-l'être séparément : voir l'encadré *Validation* de leur page. Une scène de
-validation par un cas publié reste **à construire** pour cette configuration
-(demande du 08/12/2026, suivie dans la feuille de route du guide).
+Les notes de la scène, reprises plus haut, donnent l'ouvrage, la page et la valeur publiée de chaque cas. Le test
+``test/PyqtSimulator/test_scenes_audit_combustion.py`` contrôle les grandeurs ci-dessous à chaque exécution de la suite de la
+bibliothèque. Une valeur corrigée d'une erreur du livre, ou issue d'une hypothèse, est signalée dans les notes.
+
+.. list-table:: Valeurs attendues et valeurs de la scène après **Simuler**
+   :header-rows: 1
+   :widths: 30 34 18 18
+
+   * - Nœud
+     - Grandeur
+     - Attendu
+     - Scène
+   * - Air à 10 °C
+     - Pertes par les fumées selon Siegert (% du PCI)
+     - 11,10
+     - 11,13
+   * - Air préchauffé à 30 °C
+     - Pertes par les fumées selon Siegert (% du PCI)
+     - 10,20
+     - 10,16
+   * - CO2 contre excès d'air
+     - Rendement de combustion selon Siegert (%)
+     - 88,81
+     - 88,81
+   * - CO mesuré
+     - Excès d'air (%)
+     - 15,00
+     - 15,00
+
+**4 grandeurs sur 4** dans la tolérance du test.
 
 Voir aussi
 ----------

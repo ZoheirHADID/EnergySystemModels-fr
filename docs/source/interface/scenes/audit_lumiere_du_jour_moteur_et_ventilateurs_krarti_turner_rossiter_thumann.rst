@@ -14,13 +14,20 @@ Audit - lumiere du jour, moteur et ventilateurs (Krarti, Turner, Rossiter, Thuma
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** des calculs d'audit énergétique, refaits avec les données de leur source. D'après les notes de la scène :
+
+- Krarti 2011, p. 121 : bureaux à Denver, lampes graduées près des vitrages. Publié : 25,3 %, 22 753 kWh/an.
+- Turner 2005, p. 315 : le moteur neuf tourne plus vite, sa charge monte de 2,6 %. Publié : 262 $/an, 904 sinon.
+- Rossiter 2015, p. 226 : 75 % de la puissance avec registre, 30 % en vitesse variable. Publié : 345 500 $/an.
+- Rossiter 2015, p. 221 : 216 MWh/an avec aubages, 95,4 avec variateur. Publié : retour de 1,9 an.
+- Thumann 2012, SIM 7-2 : ventilateurs arrêtés par horloge, 8 736 à 2 600 h/an. Publié : 47 600 $/an.
+- Thumann 2012, SIM 8-1 : 10 000 cfm d'air neuf en moins. Publié : 6 698 $/an de chaleur.
 
 **Nœuds employés** (18 nœuds, 6 liaisons) : Afficheur multi-signaux ×6, Libelle ×6, Remplacement d'équipement (économie) ×4, Éclairage (installation existante), Chauffage par degrés-jours.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Audit - lumiere du jour, moteur et ventilateurs (Krarti, Turner, Rossiter, Thumann)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** les valeurs affichées sous chaque nœud se comparent aux valeurs publiées citées dans les notes.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
@@ -80,12 +87,52 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 Validation
 ----------
 
-**Aucun exemple publié n'est rejoué dans cette scène.** Elle montre le
-fonctionnement des nœuds qu'elle assemble ; ses valeurs ne sont confrontées à
-aucun article ni à aucun exemple résolu. Les modèles qu'elle emploie peuvent
-l'être séparément : voir l'encadré *Validation* de leur page. Une scène de
-validation par un cas publié reste **à construire** pour cette configuration
-(demande du 08/12/2026, suivie dans la feuille de route du guide).
+Les notes de la scène, reprises plus haut, donnent l'ouvrage, la page et la valeur publiée de chaque cas. Le test
+``test/PyqtSimulator/test_scenes_audit_combustion.py`` contrôle les grandeurs ci-dessous à chaque exécution de la suite de la
+bibliothèque. Une valeur corrigée d'une erreur du livre, ou issue d'une hypothèse, est signalée dans les notes.
+
+.. list-table:: Valeurs attendues et valeurs de la scène après **Simuler**
+   :header-rows: 1
+   :widths: 30 34 18 18
+
+   * - Nœud
+     - Grandeur
+     - Attendu
+     - Scène
+   * - Lumière du jour
+     - Lumière du jour : part économisée (%)
+     - 25,30
+     - 25,28
+   * - Lumière du jour
+     - Lumière du jour : économie annuelle (kWh)
+     - 22 753
+     - 22 753
+   * - Moteur plus rapide
+     - Gain annuel (monnaie/an)
+     - 262,0
+     - 261,8
+   * - Registre ou vitesse
+     - Gain annuel (monnaie/an)
+     - 345 500
+     - 345 635
+   * - Aubages ou variateur
+     - Temps de retour simple (ans)
+     - 1,900
+     - 1,914
+   * - Aubages ou variateur
+     - Économie (unité/an)
+     - 120,5
+     - 120,6
+   * - Horloge
+     - Gain annuel (monnaie/an)
+     - 47 600
+     - 47 606
+   * - Air neuf réduit
+     - Coût annuel (monnaie/an)
+     - 6 698
+     - 6 699
+
+**8 grandeurs sur 8** dans la tolérance du test.
 
 Voir aussi
 ----------

@@ -14,13 +14,20 @@ Audit - transformateurs en parallele et classe de moteur
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** des calculs d'audit énergétique, refaits avec les données de leur source. D'après les notes de la scène :
+
+- Formation d'audit, Algérie. Charge de 777,75 kVA sur un ou deux transformateurs de 1 000 kVA, Ucc 5,8 %. Seuils de couplage dans le nœud.
+- Pcc 78,8 kW est impossible : 7,88 % dépasse Ucc. Le second transformateur paraît alors utile. Avec 10,5 kW, il coûte.
+- W. Hofmann (2012), p. 49 : 5 558 W à cos φ 0,7 et 3 310 W à cos φ 1, dont 1 150 W à vide. Gain publié : 3 956 kWh/an.
+- W. Hofmann (2012), p. 55 : 2 500 kVA, 24 kW, 6 %. Publié : chute ohmique 0,96 %, inductive 5,92 %.
+- P. Waide (AIE, 2011), p. 93 : règlement européen 640/2009, 37 kW, 4 pôles, IE3 : 93,9 % au moins. Seuil propre à l'UE.
+- Moteur de 37 kW, 6 000 h, 92 % avant. Le rendement après vient du nœud IE3, par le signal. Économie attendue : 4 883 kWh/an.
 
 **Nœuds employés** (20 nœuds, 8 liaisons) : Afficheur multi-signaux ×7, Libelle ×6, Pertes de transformateur ×5, Rendement minimal d'un moteur (UE), Remplacement d'équipement (économie).
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Audit - transformateurs en parallele et classe de moteur**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** les valeurs affichées sous chaque nœud se comparent aux valeurs publiées citées dans les notes.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
@@ -80,12 +87,60 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 Validation
 ----------
 
-**Aucun exemple publié n'est rejoué dans cette scène.** Elle montre le
-fonctionnement des nœuds qu'elle assemble ; ses valeurs ne sont confrontées à
-aucun article ni à aucun exemple résolu. Les modèles qu'elle emploie peuvent
-l'être séparément : voir l'encadré *Validation* de leur page. Une scène de
-validation par un cas publié reste **à construire** pour cette configuration
-(demande du 08/12/2026, suivie dans la feuille de route du guide).
+Les notes de la scène, reprises plus haut, donnent l'ouvrage, la page et la valeur publiée de chaque cas. Le test
+``test/PyqtSimulator/test_scenes_audit_electricite.py`` contrôle les grandeurs ci-dessous à chaque exécution de la suite de la
+bibliothèque. Une valeur corrigée d'une erreur du livre, ou issue d'une hypothèse, est signalée dans les notes.
+
+.. list-table:: Valeurs attendues et valeurs de la scène après **Simuler**
+   :header-rows: 1
+   :widths: 30 34 18 18
+
+   * - Nœud
+     - Grandeur
+     - Attendu
+     - Scène
+   * - Pcc 78,8 kW (impossible)
+     - Nombre économique en service (-)
+     - 2,000
+     - 2,000
+   * - Pcc 78,8 kW (impossible)
+     - Gain au nombre économique (kWh/an ou /an)
+     - 218 817
+     - 218 817
+   * - Pcc 78,8 kW (impossible)
+     - Coût des pertes (/an)
+     - 958 135
+     - 958 135
+   * - Pcc 10,5 kW
+     - Nombre économique en service (-)
+     - 1,000
+     - 1,000
+   * - Pcc 10,5 kW
+     - Gain au nombre économique (kWh/an ou /an)
+     - 84 673
+     - 84 673
+   * - Pcc 10,5 kW
+     - Coût des pertes (/an)
+     - 435 827
+     - 435 827
+   * - 500 kVA, cos φ 0,7
+     - Pertes actives en charge (kW)
+     - 4,408
+     - 4,408
+   * - 500 kVA, cos φ 1
+     - Pertes actives en charge (kW)
+     - 2,160
+     - 2,160
+   * - Moteur IE3, 37 kW
+     - Rendement minimal à pleine charge (%)
+     - 93,90
+     - 93,90
+   * - Moteur remplacé
+     - Économie (unité/an)
+     - 4 883
+     - 4 883
+
+**10 grandeurs sur 10** dans la tolérance du test.
 
 Voir aussi
 ----------

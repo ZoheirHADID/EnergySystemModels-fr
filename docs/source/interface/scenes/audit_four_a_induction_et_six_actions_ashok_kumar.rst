@@ -14,13 +14,18 @@ Audit - four a induction et six actions (Ashok Kumar)
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** des calculs d'audit énergétique, refaits avec les données de leur source. D'après les notes de la scène :
+
+- L. Ashok Kumar, G. Ganesan (éd.), Energy Audit and Management (2023). Pages du PDF.
+- Four à induction (p. 156) : 626 puis 617 kWh/t, 14 t/jour déduites. Publié 37 800 kWh/an et 283 500 Rs/an.
+- Retours publiés : 2, 22 et 24 mois (p. 72, 76, 173), puis 3, 13 et 25 mois (p. 173, 185, 186).
+- Usines différentes : ne pas additionner. TRI : 10 ans, hypothèse de la scène, absente du livre.
 
 **Nœuds employés** (18 nœuds, 7 liaisons) : Afficheur multi-signaux ×7, Rentabilité (retour, VAN, TRI) ×6, Libelle ×4, Remplacement d'équipement (économie).
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Audit - four a induction et six actions (Ashok Kumar)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** les valeurs affichées sous chaque nœud se comparent aux valeurs publiées citées dans les notes.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
@@ -80,12 +85,56 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 Validation
 ----------
 
-**Aucun exemple publié n'est rejoué dans cette scène.** Elle montre le
-fonctionnement des nœuds qu'elle assemble ; ses valeurs ne sont confrontées à
-aucun article ni à aucun exemple résolu. Les modèles qu'elle emploie peuvent
-l'être séparément : voir l'encadré *Validation* de leur page. Une scène de
-validation par un cas publié reste **à construire** pour cette configuration
-(demande du 08/12/2026, suivie dans la feuille de route du guide).
+Les notes de la scène, reprises plus haut, donnent l'ouvrage, la page et la valeur publiée de chaque cas. Le test
+``test/PyqtSimulator/test_scenes_audit_doty.py`` contrôle les grandeurs ci-dessous à chaque exécution de la suite de la
+bibliothèque. Une valeur corrigée d'une erreur du livre, ou issue d'une hypothèse, est signalée dans les notes.
+
+.. list-table:: Valeurs attendues et valeurs de la scène après **Simuler**
+   :header-rows: 1
+   :widths: 30 34 18 18
+
+   * - Nœud
+     - Grandeur
+     - Attendu
+     - Scène
+   * - Four à induction, 600 à 630 kW
+     - Économie (unité/an)
+     - 37 800
+     - 37 800
+   * - Four à induction, 600 à 630 kW
+     - Gain annuel (monnaie/an)
+     - 283 500
+     - 283 500
+   * - Four à induction, 600 à 630 kW
+     - Économie (%)
+     - 1,400
+     - 1,438
+   * - Chauffage à la vapeur
+     - Temps de retour simple (ans)
+     - 0,1667
+     - 0,1500
+   * - Thyristors de fours
+     - Temps de retour simple (ans)
+     - 1,833
+     - 1,848
+   * - Stabilisateur 500 kVA
+     - Temps de retour simple (ans)
+     - 2,000
+     - 1,961
+   * - Condensateurs 115 kvar
+     - Temps de retour simple (ans)
+     - 0,2500
+     - 0,2709
+   * - Moteur à la bonne taille
+     - Temps de retour simple (ans)
+     - 1,083
+     - 1,072
+   * - Variateur de pompe
+     - Temps de retour simple (ans)
+     - 2,083
+     - 2,147
+
+**9 grandeurs sur 9** dans la tolérance du test.
 
 Voir aussi
 ----------

@@ -11,9 +11,9 @@ champs. Derrière presque chaque nœud se trouve un modèle Python de la
 bibliothèque, celui qu'on appellerait soi-même dans un script. Cette page les
 recense **tous**, famille par famille, dans l'ordre de la palette.
 
-Relevé du 2026-12-24 : **298 nœuds** enregistrés dans
+Relevé du 2026-12-24 : **301 nœuds** enregistrés dans
 ``CALC_NODES``, répartis en **15 familles**.
-288 enveloppent un modèle de la bibliothèque ; 10 sont des
+291 enveloppent un modèle de la bibliothèque ; 10 sont des
 outils propres à l'IHM (sources, sorties, capteurs, signaux, annotations).
 
 Comment lire les tableaux
@@ -73,7 +73,7 @@ Familles de la palette :
    * - Équipements de transfert
      - 15
    * - Utilitaires et outils
-     - 25
+     - 28
    * - Autres modèles
      - 10
 
@@ -2622,7 +2622,7 @@ Libellé de la palette : « Equipements de transfert » — 15 nœud(s).
 Utilitaires et outils
 ---------------------
 
-Libellé de la palette : « Utilitaires et outils » — 25 nœud(s).
+Libellé de la palette : « Utilitaires et outils » — 28 nœud(s).
 
 .. list-table::
    :header-rows: 1
@@ -2767,7 +2767,7 @@ Libellé de la palette : « Utilitaires et outils » — 25 nœud(s).
        *Réglages* : Coefficient de pertes K (parois et air) (W/K), Ou puissance de dimensionnement (kW), Température extérieure de base (°C), Température intérieure (°C), Degrés-jours (une seule base) (K.j/an), Base de ces degrés-jours (°C), Ou table {base °C: degrés-jours}, Apports gratuits moyens (avec la table) (kW), … (20 au total)
      - aucun port matière ; prise de signal
      - ``Building.DegreeDayHeating``
-     - :doc:`../003-batiment/chauffage_degres_jours`
+     - :doc:`../003-batiment/chauffage_degres_jours`, :doc:`../003-batiment/degres_jours_mensuels`
    * - |ic_846| **Cogénération ou production séparée**
 
        ``audit_balances.py``
@@ -2822,6 +2822,33 @@ Libellé de la palette : « Utilitaires et outils » — 25 nœud(s).
      - aucun port matière ; prise de signal
      - ``Electrical.MotorEfficiencyRequirementEU``
      - :doc:`../012-electrical/rendement_moteur_ue`
+   * - |ic_854| **Test d'étanchéité à l'air**
+
+       ``audit_envelope.py``
+     - Test d'étanchéité à l'air (infiltrométrie, « blower door ») : perméabilité, surface de fuite, chaleur perdue, avant et après.
+
+       *Réglages* : Écarts de pression mesurés (liste) (Pa), Débits mesurés (liste) (m³/h), Exposant n, si un seul point, Volume chauffé (m³), Masse volumique de l'air (kg/m³), Écart moyen intérieur-extérieur (K), Vent moyen à la station météo (m/s), Durée de chauffage (vide = non chiffré) (h/an), … (15 au total)
+     - aucun port matière ; prise de signal
+     - ``Building.AirLeakageTest``
+     - :doc:`../003-batiment/etancheite_air`
+   * - |ic_855| **Degrés-jours mensuels**
+
+       ``audit_envelope.py``
+     - Degrés-jours de chauffage et de froid à N'IMPORTE QUELLE base, depuis la moyenne et l'écart-type de chaque mois.
+
+       *Réglages* : Température moyenne de chaque mois (liste) (°C), Écart-type des moyennes journalières (liste ou valeur) (K), Jours de chaque mois (vide = calendrier, 12 mois) (j), Base de chauffage (°C), Base de froid (vide = la même) (°C), Bases de la table (liste, vide = aucune) (°C)
+     - aucun port matière ; prise de signal
+     - ``Building.MonthlyDegreeDays``
+     - :doc:`../003-batiment/degres_jours_mensuels`
+   * - |ic_856| **Économies d'eau chaude**
+
+       ``audit_envelope.py``
+     - Eau chaude d'un point de puisage (douche, robinet) ou d'un bâtiment : eau, énergie et coût par an, avant et après.
+
+       *Réglages* : Débit au point de puisage (L/min), Durée d'un puisage (min), Puisages par jour (1/j), Ou volume puisé par jour (L/j), Jours d'usage par an (j/an), Température de l'eau puisée (°C), Température de l'eau froide (°C), Refroidissement en ligne (K), … (19 au total)
+     - aucun port matière ; prise de signal
+     - ``Building.HotWaterSavings``
+     - :doc:`../003-batiment/economies_eau_chaude`
    * - |ic_960| **Étude de pincement**
 
        ``pinch_study.py``
@@ -3537,6 +3564,12 @@ Voir aussi
 .. |ic_852| image:: ../images/icones_ihm/free_cooling_eau.svg
    :width: 28px
 .. |ic_853| image:: ../images/icones_ihm/rendement_moteur_ue.svg
+   :width: 28px
+.. |ic_854| image:: ../images/icones_ihm/etancheite_air.svg
+   :width: 28px
+.. |ic_855| image:: ../images/icones_ihm/degres_jours_mensuels.svg
+   :width: 28px
+.. |ic_856| image:: ../images/icones_ihm/economie_eau_chaude.svg
    :width: 28px
 .. |ic_960| image:: ../images/icones_ihm/pinch_study.svg
    :width: 28px

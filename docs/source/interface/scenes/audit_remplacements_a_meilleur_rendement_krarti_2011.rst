@@ -14,13 +14,15 @@ Audit - remplacements a meilleur rendement (Krarti 2011)
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** des calculs d'audit énergétique, refaits avec les données de leur source. D'après les notes de la scène :
+
+- M. Krarti, Energy Audit of Building Systems, 2e éd. (2011), exemples 5.2, 5.5, 8.2, 9.2 et 9.3 (p. 111, 127, 207, 229 et 231 du PDF). Publié : 2 565 kWh/an et 1,2 an ; 5 710 kWh/an et 5,0 ans ; 107 140 L/an et 1,0 an ; 50 800 kWh/an et 4,2 ans ; 13 890 kWh/an et 970 $/an. Tout est retrouvé. Transformateur : l'énoncé donne 0,10 $/kWh, la solution calcule avec 0,07 ; c'est la seconde valeur qui est saisie. Les cinq cas sont indépendants : ne pas additionner leurs économies.
 
 **Nœuds employés** (11 nœuds, 5 liaisons) : Remplacement d'équipement (économie) ×5, Afficheur multi-signaux ×5, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Audit - remplacements a meilleur rendement (Krarti 2011)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** les valeurs affichées sous chaque nœud se comparent aux valeurs publiées citées dans les notes.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
@@ -68,12 +70,60 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 Validation
 ----------
 
-**Aucun exemple publié n'est rejoué dans cette scène.** Elle montre le
-fonctionnement des nœuds qu'elle assemble ; ses valeurs ne sont confrontées à
-aucun article ni à aucun exemple résolu. Les modèles qu'elle emploie peuvent
-l'être séparément : voir l'encadré *Validation* de leur page. Une scène de
-validation par un cas publié reste **à construire** pour cette configuration
-(demande du 08/12/2026, suivie dans la feuille de route du guide).
+Les notes de la scène, reprises plus haut, donnent l'ouvrage, la page et la valeur publiée de chaque cas. Le test
+``test/PyqtSimulator/test_scenes_audit_energetique.py`` contrôle les grandeurs ci-dessous à chaque exécution de la suite de la
+bibliothèque. Une valeur corrigée d'une erreur du livre, ou issue d'une hypothèse, est signalée dans les notes.
+
+.. list-table:: Valeurs attendues et valeurs de la scène après **Simuler**
+   :header-rows: 1
+   :widths: 30 34 18 18
+
+   * - Nœud
+     - Grandeur
+     - Attendu
+     - Scène
+   * - Moteur de 7,46 kW
+     - Économie (unité/an)
+     - 2 565
+     - 2 565
+   * - Moteur de 7,46 kW
+     - Temps de retour simple (ans)
+     - 1,200
+     - 1,170
+   * - Transformateur de 500 kVA
+     - Économie (unité/an)
+     - 5 710
+     - 5 710
+   * - Transformateur de 500 kVA
+     - Temps de retour simple (ans)
+     - 5,000
+     - 5,003
+   * - Réglage d'une chaudière
+     - Économie (unité/an)
+     - 107 140
+     - 107 143
+   * - Réglage d'une chaudière
+     - Temps de retour simple (ans)
+     - 0,9330
+     - 0,9333
+   * - Groupe froid de 800 kW
+     - Économie (unité/an)
+     - 50 800
+     - 50 794
+   * - Groupe froid de 800 kW
+     - Temps de retour simple (ans)
+     - 4,200
+     - 4,219
+   * - Eau glacée relevée de 2,5 K
+     - Économie (unité/an)
+     - 13 890
+     - 13 889
+   * - Eau glacée relevée de 2,5 K
+     - Gain annuel (monnaie/an)
+     - 970,0
+     - 972,2
+
+**10 grandeurs sur 10** dans la tolérance du test.
 
 Voir aussi
 ----------

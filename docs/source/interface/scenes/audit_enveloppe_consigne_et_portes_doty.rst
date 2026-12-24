@@ -14,13 +14,20 @@ Audit - enveloppe, consigne et portes (Doty)
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
    notes de texte de la scène sont masquées.
 
-**Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
+**Ce qu'elle montre.** des calculs d'audit énergétique, refaits avec les données de leur source. D'après les notes de la scène :
+
+- S. Doty, Commercial Energy Auditing Reference Handbook, 3e éd. (2016). Pages du PDF.
+- Équilibre (p. 565) : publié, plus de chauffage au-dessus de 50,1 °F (10,1 °C). Calculé : besoin nul à 0,1 kW près.
+- Erreur du livre : 937,5 W ajoutés à des Btu/h sans conversion. Apports corrigés : équilibre à 49,3 °F (9,6 °C).
+- Consigne (p. 205), 10 °F dehors : 1,7 % de moins par °F. Publié 1,4 % : le livre divise par 70 au lieu de 60.
+- Portes (p. 584) : 55,9 et 100 kW évités. Sur 105 h à 80 % de rendement : 250 et 448 therms, comme publié.
+- Cheminée (p. 575) : publié 1 884 cfm (3 201 m³/h), 4 % de moins. Le livre divise par T intérieure, le bilan par T extérieure.
 
 **Nœuds employés** (20 nœuds, 7 liaisons) : Afficheur multi-signaux ×7, Volume de bâtiment ×6, Libelle ×6, Cheminée (tirage).
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Audit - enveloppe, consigne et portes (Doty)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
-**Ce qu'on observe.** voir les valeurs affichées ci-dessous.
+**Ce qu'on observe.** les valeurs affichées sous chaque nœud se comparent aux valeurs publiées citées dans les notes.
 
 Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 
@@ -80,12 +87,48 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
 Validation
 ----------
 
-**Aucun exemple publié n'est rejoué dans cette scène.** Elle montre le
-fonctionnement des nœuds qu'elle assemble ; ses valeurs ne sont confrontées à
-aucun article ni à aucun exemple résolu. Les modèles qu'elle emploie peuvent
-l'être séparément : voir l'encadré *Validation* de leur page. Une scène de
-validation par un cas publié reste **à construire** pour cette configuration
-(demande du 08/12/2026, suivie dans la feuille de route du guide).
+Les notes de la scène, reprises plus haut, donnent l'ouvrage, la page et la valeur publiée de chaque cas. Le test
+``test/PyqtSimulator/test_scenes_audit_doty.py`` contrôle les grandeurs ci-dessous à chaque exécution de la suite de la
+bibliothèque. Une valeur corrigée d'une erreur du livre, ou issue d'une hypothèse, est signalée dans les notes.
+
+.. list-table:: Valeurs attendues et valeurs de la scène après **Simuler**
+   :header-rows: 1
+   :widths: 30 34 18 18
+
+   * - Nœud
+     - Grandeur
+     - Attendu
+     - Scène
+   * - Équilibre, apports du livre
+     - Pertes par l'enveloppe (kW)
+     - 9,716
+     - 9,716
+   * - Équilibre, apports du livre
+     - Pertes par renouvellement (kW)
+     - 6,192
+     - 6,123
+   * - Consigne 70 °F (21,1 °C)
+     - Besoin de chauffage (kW)
+     - 47,95
+     - 47,95
+   * - Consigne 69 °F (20,6 °C)
+     - Besoin de chauffage (kW)
+     - 47,15
+     - 47,15
+   * - Air évité par un sas
+     - Besoin de chauffage (kW)
+     - 55,86
+     - 55,87
+   * - Air évité, porte tournante
+     - Besoin de chauffage (kW)
+     - 100,1
+     - 100,1
+   * - Cheminée abandonnée
+     - Tirage théorique (Pa)
+     - 8,778
+     - 8,778
+
+**7 grandeurs sur 7** dans la tolérance du test.
 
 Voir aussi
 ----------
