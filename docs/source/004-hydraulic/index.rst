@@ -29,6 +29,41 @@ sauf mention contraire. Avant d'assembler un réseau, lire
      - serpentin, tube lisse à grand rayon de courbure (Idel'chik, diagr. 6.2)
      - Serpentin
      - :doc:`serpentin`
+   * - Conduites
+     - ``GasPipeline``
+     - longue conduite de gaz : Weymouth, Panhandle A et B, isotherme
+     - Conduite de gaz longue distance
+     - :doc:`conduite_gaz`
+   * - Conduites
+     - ``GasPipelineDesign``
+     - diamètre d'une conduite de gaz pour un débit et une pression d'arrivée
+     - Diamètre d'une conduite de gaz
+     - :doc:`conduite_gaz`
+   * - Conduites
+     - ``FannoPipe``
+     - conduite adiabatique avec frottement, blocage sonique (Fanno)
+     - Conduite adiabatique avec frottement (Fanno)
+     - :doc:`conduite_fanno`
+   * - Conduites
+     - ``TwoPhasePipe``
+     - conduite gaz-liquide sans changement de phase : perte de charge et taux de vide
+     - Conduite gaz-liquide
+     - :doc:`conduite_gaz_liquide`
+   * - Conduites
+     - ``RefrigerantLine``
+     - tuyauterie frigorifique : chute de pression et de température de saturation
+     - Tuyauterie frigorifique
+     - :doc:`tuyauterie_frigorifique`
+   * - Conduites
+     - ``RefrigerantLineDesign``
+     - diamètre d'un tube de cuivre frigorifique
+     - Diamètre d'une tuyauterie frigorifique
+     - :doc:`tuyauterie_frigorifique`
+   * - Conduites
+     - ``SteamTrapSurvey``
+     - relevé de purgeurs, un par un : vapeur perdue et coût
+     - Relevé de purgeurs
+     - :doc:`releve_purgeurs`
    * - Coudes
      - ``CurvedBend``
      - coude cintré (Idel'chik, diagr. 6.1)
@@ -296,6 +331,10 @@ emploie, relevés dans le fichier de la scène.
 
    perte_pression_lineaire
    diametre_economique
+   conduite_gaz
+   conduite_fanno
+   conduite_gaz_liquide
+   tuyauterie_frigorifique
    TA_valve
    equilibrage_reseau
    valve_3_voies
@@ -310,6 +349,7 @@ emploie, relevés dans le fichier de la scène.
    dimensionnement_vannes
    detendeur_autonome
    soupape_surete
+   releve_purgeurs
    coudes_tes_singularites
    serpentin
    te_jonction

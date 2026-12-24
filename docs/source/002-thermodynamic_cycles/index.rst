@@ -13,8 +13,14 @@ Cycles thermodynamiques
    comptage_mesure
    compressor
    centrale_air_comprime
+   fuites_air_comprime
    secheurs
    sechoirs_dimensionnement
+   sechage_lit_epais
+   sechage_diffusion_interne
+   refroidissement_aliments
+   congelation_aliments
+   chambre_froide
    turbine
    pompe
    pompes_selection_vide
@@ -25,6 +31,7 @@ Cycles thermodynamiques
    condenseur_calandre
    echangeur_double_tube
    echangeur_plaques
+   roue_thermique_ntu
    aerorefrigerant
    chiller
    groupe_froid_charge_partielle
@@ -43,6 +50,8 @@ Cycles thermodynamiques
    hydrogene_piles
    ballon_stratifie
    melangeur_flash_stockage
+   purge_condensats_economies
+   stockage_nodules
    cuve_discontinue_agitation
    reacteurs_cinetiques
    solides_manutention
@@ -63,6 +72,7 @@ Cycles thermodynamiques
    distillation_discontinue
    liquefaction_gaz
    lit_oxyde_zinc
+   adsorption_lit_percee
    geothermie_solaire
    ng_heating_value
    ng_boiler_efficiency
