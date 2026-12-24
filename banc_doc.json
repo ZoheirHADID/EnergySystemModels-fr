@@ -1455,6 +1455,32 @@
    "cran_max": 5,
    "recul": null
   },
+  "docs/source/003-batiment/degres_jours_mensuels.rst": {
+   "blocs": 4,
+   "empreinte": "05343acaf2395619",
+   "mesure": "2026-12-24T18:05",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/003-batiment/economies_eau_chaude.rst": {
+   "blocs": 3,
+   "empreinte": "577eb40f5c6b0d06",
+   "mesure": "2026-12-24T18:05",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/003-batiment/enveloppe_orientee.rst": {
    "blocs": 6,
    "empreinte": "c1e61abe205d44bd",
@@ -1470,10 +1496,23 @@
    "cran_max": 5,
    "recul": null
   },
+  "docs/source/003-batiment/etancheite_air.rst": {
+   "blocs": 3,
+   "empreinte": "c45c6fd4a2bdade2",
+   "mesure": "2026-12-24T18:05",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
   "docs/source/003-batiment/index.rst": {
    "blocs": 0,
    "empreinte": "da39a3ee5e6b4b0d",
-   "mesure": "2026-12-17T08:28",
+   "mesure": "2026-12-24T18:05",
    "figures": [],
    "blocage": null,
    "motif": "page de prose ou d'index",
