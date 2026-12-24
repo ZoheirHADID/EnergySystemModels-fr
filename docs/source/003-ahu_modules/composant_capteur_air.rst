@@ -8,7 +8,7 @@ volumique, dans l'unité demandée.
 
 
 **Rôle.** Capteur **passif** (observateur) qui lit un ``AirPort`` sans modifier
-son état et restitue une grandeur choisie parmi dix types de mesure. Utile pour
+son état et restitue une grandeur choisie parmi onze types de mesure. Utile pour
 instrumenter n'importe quel point de la CTA.
 
 **Connecteurs.** ``Inlet`` (``AirPort`` observé, non modifié). ``calculate()``
@@ -22,6 +22,9 @@ retourne ``self.value`` (la grandeur sélectionnée) et renseigne ``self.df``.
    Dans l'interface, le capteur se branche en dérivation sur la sortie à mesurer ; il affiche ici la
    température du mélange, 19,63 °C. Scène livrée
    :doc:`../interface/scenes/air_humide_melange_adiabatique_ashrae_2021_ex_4`.
+
+**Deux grandeurs sur un capteur.** ``measurement_type = "Température et humidité"`` met la température dans ``value``
+et l'humidité relative (%) dans ``second_value``. L'afficheur les écrit sur deux lignes.
 
 **Types de mesure** (attribut ``measurement_type``) : ``Température`` (°C),
 ``Humidité absolue`` (g/kg air sec), ``Humidité relative`` (%),

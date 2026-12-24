@@ -1758,6 +1758,10 @@ Ouvrir et lancer une scène
 5. **Double-cliquer sur un nœud** ouvre sa fenêtre : onglet *Résultats* (ce que le
    nœud a calculé) et onglet *Configuration* (ses réglages).
 
+Chaque équipement porte son nom, et un capteur (température et pression) est posé à chacune de ses sorties. Dans un
+cycle frigorifique, le condenseur est en haut, l'évaporateur en bas, le compresseur à droite et le détendeur à gauche :
+le fluide tourne dans le sens contraire des aiguilles d'une montre.
+
 La barre d'outils affiche un statut après chaque calcul. « Convergé » veut dire que
 le calcul s'est stabilisé, pas que le résultat est juste. Le sens de chaque statut
 est dans :doc:`../gui_tools`.

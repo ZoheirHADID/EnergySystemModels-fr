@@ -223,7 +223,20 @@ Dans PyqtSimulator
 Le nœud **« Liquéfacteur de gaz (Linde, Claude) »** (op 812) reçoit le gaz et rend le liquide.
 
 Scènes livrées : :doc:`../interface/scenes/liquefaction_de_l_azote_linde_hampson_dincer_et_kanoglu_2010` et
-:doc:`../interface/scenes/liquefaction_de_l_azote_claude_kapitza_venkatarathnam_2008`.
+:doc:`../interface/scenes/liquefaction_de_l_azote_claude_kapitza_venkatarathnam_2008`. Chacune montre le cycle entier, avec
+son appoint, sa compression étagée et sa vapeur recyclée, puis le même cycle en un seul nœud.
+
+Pour monter un cycle en composants, partez des schémas de R. Gicquel :
+
+* :doc:`../interface/scenes/linde_liquefaction_du_methane_gicquel_2021_fig_11_33` ;
+* :doc:`../interface/scenes/linde_liquefaction_de_l_azote_gicquel_2021_fig_11_36` ;
+* :doc:`../interface/scenes/claude_liquefaction_de_l_azote_gicquel_2021_fig_11_40` ;
+* :doc:`../interface/scenes/brayton_inverse_a_helium_gicquel_2021_fig_11_38`.
+
+Le montage demande **deux nœuds « Bouclage »** pour Linde : un sur la vapeur recyclée, un sur la vapeur froide qui entre dans
+le régénérateur. Sans le second, l'échangeur attend un courant qu'il produit lui-même et la scène ne se calcule pas.
+Donnez au bouclage un débit et une enthalpie proches du résultat : à l'azote, 93 % de la vapeur recircule et un mauvais départ
+coûte des dizaines d'itérations.
 
 .. admonition:: Validation : Dincer et Kanoglu 2010, Venkatarathnam 2008, Flynn 2005
    :class: validation
@@ -258,6 +271,41 @@ Scènes livrées : :doc:`../interface/scenes/liquefaction_de_l_azote_linde_hamps
         - 5 536 kJ/kg
         - 5 576 kJ/kg
         - +0,7 %
+
+   Cycles montés en composants (test ``test/PyqtSimulator/test_scenes_gicquel_cryogenie.py``), R. Gicquel, *Energy Systems*
+   (2021) :
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 56 18 14 12
+
+      * - Cas
+        - Publié
+        - Modèle
+        - Écart
+      * - Linde, méthane : débit comprimé pour 1 kg/s liquéfié (fig. 11.33, p. 310)
+        - 2,55 kg/s
+        - 2,534 kg/s
+        - −0,6 %
+      * - Même cas : titre après la vanne
+        - 0,6078
+        - 0,6054
+        - −0,4 %
+      * - Linde, azote : débit comprimé pour 0,2 kg/s liquéfié (fig. 11.36, p. 312)
+        - 2,75 kg/s
+        - 2,954 kg/s
+        - +7,4 %
+      * - Claude, azote : débit comprimé pour 0,188 kg/s liquéfié (fig. 11.40, p. 314)
+        - 2,00 kg/s
+        - 2,053 kg/s
+        - +2,6 %
+      * - Brayton inverse, hélium : sortie de la turbine froide (fig. 11.38, p. 313)
+        - −258,04 °C
+        - −258,04 °C
+        - 0,0 K
+
+   L'écart de 7,4 % sur l'azote vient des propriétés du gaz à 200 bar. La fraction liquéfiée dépend de la seule différence
+   d'enthalpie entre 1 et 200 bar : 27,2 kJ/kg avec l'équation de référence de l'azote, 29,2 dans le livre.
 
    Le tableau de Dincer et Kanoglu est aussi reproduit pour l'air, l'oxygène, l'argon, le méthane et le fluor.
 

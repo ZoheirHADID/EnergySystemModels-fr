@@ -368,6 +368,8 @@ Sortie :
 
 Sans nœud Bouclage, la boucle n'est pas calculée du tout : le statut est « Non
 convergé ✗ » et l'infobulle indique où en ajouter un.
+Même avec un capteur dans la boucle, le calcul s'arrête en une à deux secondes et nomme les équipements concernés (depuis le
+24/12/2026 ; avant, il tournait sans fin).
 
 Personnaliser le Bouclage
 ~~~~~~~~~~~~~~~~~~~~~~~~~

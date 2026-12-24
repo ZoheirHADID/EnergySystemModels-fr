@@ -35,12 +35,18 @@ du dictionnaire ``MEASUREMENTS``) :
 - ``'Enthalpie'`` → ``enthalpy_kJkg`` [kJ/kg]
 - ``'Masse volumique'`` → ``density_kgm3`` [kg/m³]
 - ``'Humidité relative'`` → ``relative_humidity_percent`` [%]
+- ``'Température et pression'`` → ``temperature_degC`` dans ``value`` et ``pressure_bar`` dans ``second_value`` ; l'afficheur
+  du nœud les écrit sur deux lignes. C'est la mesure posée à chaque sortie d'équipement des scènes d'exemple.
 
 .. note::
    L'**humidité relative** n'est calculée que si le port d'entrée est un mélange
    gazeux humide (``thermo_backend`` ou ``fluid`` valant ``'humid_gas_mixture'``,
    avec une ``composition`` contenant ``H2O``). Pour un fluide pur, cette mesure
    reste à ``None`` et la sélectionner lève une ``ValueError``.
+
+.. note::
+   Sur une **solution d'absorption** (LiBr–H₂O, NH₃–H₂O…), le capteur lit la température portée par la solution. Seules la
+   température, la pression, le débit massique et l'enthalpie sont mesurables ; les autres grandeurs lèvent une ``ValueError``.
 
 Le calcul dérive de l'état du port : température et masse volumique sont obtenues
 par ``ThermoPropsSI('T'/'D', 'P', P, 'H', h, fluid)``, les débits volumiques
@@ -77,7 +83,8 @@ Attributs définis dans ``__init__`` (``Object()``) :
      - Horodatage recopié dans ``df``.
 
 Après ``calculate()``, les résultats sont exposés dans ``value`` (grandeur
-choisie), ``unit`` (unité associée) et les attributs dédiés
+choisie), ``unit`` (unité associée), ``second_value`` et ``second_unit`` (pression en bar, pour la seule mesure
+``'Température et pression'``, ``None`` sinon) et les attributs dédiés
 (``temperature_degC``, ``pressure_bar``, ``mass_flow_kgs``, ``volume_flow_m3h``,
 ``normal_volume_flow_Nm3h``, ``enthalpy_kJkg``, ``density_kgm3``,
 ``normal_density_kgNm3``, ``relative_humidity_percent``), ainsi que dans le
