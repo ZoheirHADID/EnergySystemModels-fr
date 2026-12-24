@@ -221,4 +221,5 @@ Voir aussi
 ----------
 
 - :doc:`ejecteur_tour_refroidissement` — thermique de la tour, méthode de Merkel ;
+- :doc:`free_cooling_eau` — produire l'eau glacée avec la tour, groupe froid arrêté ;
 - :doc:`../010-achat-energie/rentabilite_actions` — VAN et TRI à partir du gain annuel.

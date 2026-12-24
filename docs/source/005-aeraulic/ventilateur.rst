@@ -97,6 +97,9 @@ loi cubique ``P ∝ N³`` (à 80 % du débit, 51,2 % de la puissance) — hypoth
 déclarée : elle ne vaut pas si le débit est réduit par un registre
 d'équilibrage, qui dissiperait la différence.
 
+Pour un profil à plusieurs débits, un registre, des aubages ou une consigne de pression en
+gaine, utilisez ``VariableFlowProfile`` : :doc:`../012-electrical/debit_variable`.
+
 .. _ventilateur_cout:
 
 Le coût annuel, et ce que rapporte une amélioration

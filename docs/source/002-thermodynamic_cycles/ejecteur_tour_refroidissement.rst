@@ -411,6 +411,7 @@ Deux modes de calcul :
   → résout ``To_degC`` par bissection.
 
 Pour l'eau consommée (évaporation, purge, appoint et coût), voir :doc:`eau_tour_refroidissement`.
+Pour arrêter le groupe froid par temps froid grâce à la tour, voir :doc:`free_cooling_eau`.
 
 .. figure:: ../images/scene_tour_de_refroidissement_ashrae_2008_ch_39_ex_1.svg
    :alt: Trois sources d'eau chaude alimentant chacune une tour de refroidissement

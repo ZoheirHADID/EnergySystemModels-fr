@@ -11,9 +11,9 @@ champs. Derrière presque chaque nœud se trouve un modèle Python de la
 bibliothèque, celui qu'on appellerait soi-même dans un script. Cette page les
 recense **tous**, famille par famille, dans l'ordre de la palette.
 
-Relevé du 2026-12-24 : **295 nœuds** enregistrés dans
+Relevé du 2026-12-24 : **297 nœuds** enregistrés dans
 ``CALC_NODES``, répartis en **15 familles**.
-283 enveloppent un modèle de la bibliothèque ; 12 sont des
+285 enveloppent un modèle de la bibliothèque ; 12 sont des
 outils propres à l'IHM (sources, sorties, capteurs, signaux, annotations).
 
 Comment lire les tableaux
@@ -73,7 +73,7 @@ Familles de la palette :
    * - Équipements de transfert
      - 15
    * - Utilitaires et outils
-     - 22
+     - 24
    * - Autres modèles
      - 9
 
@@ -1406,7 +1406,7 @@ Libellé de la palette : « Echange thermique » — 36 nœud(s).
        *Réglages* : T° eau froide visée (°C), T° bulbe humide air (°C), Rapport L/G (-), Caractéristique C (rating) (-), Exposant n (rating, ASHRAE -0,55..-0,65), Mode
      - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.CoolingTower.CoolingTower``
-     - :doc:`../002-thermodynamic_cycles/ejecteur_tour_refroidissement`
+     - :doc:`../002-thermodynamic_cycles/ejecteur_tour_refroidissement`, :doc:`../002-thermodynamic_cycles/free_cooling_eau`
    * - |ic_735| **Plancher chauffant (dimensionnement)**
 
        ``thermal_equipment_design.py``
@@ -2160,7 +2160,7 @@ Libellé de la palette : « Machines tournantes » — 42 nœud(s).
        *Réglages* : Débit volumique (m³/s), Pression TOTALE du réseau (Pa), Rendement du ventilateur (-), Rendement de transmission (-), Rendement du moteur (-), Heures de fonctionnement (h/an), Débit moyen / nominal, variateur (1 = constant)
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.Aeraulic.FanPower``
-     - :doc:`../005-aeraulic/ventilateur`
+     - :doc:`../005-aeraulic/ventilateur`, :doc:`../012-electrical/debit_variable`
    * - |ic_718| **Centrale d'air comprimé (bilan)**
 
        ``compressed_air_plant.py``
@@ -2629,7 +2629,7 @@ Libellé de la palette : « Equipements de transfert » — 15 nœud(s).
 Utilitaires et outils
 ---------------------
 
-Libellé de la palette : « Utilitaires et outils » — 22 nœud(s).
+Libellé de la palette : « Utilitaires et outils » — 24 nœud(s).
 
 .. list-table::
    :header-rows: 1
@@ -2802,6 +2802,24 @@ Libellé de la palette : « Utilitaires et outils » — 22 nœud(s).
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.Refrigeration.IceStorageStrategy``
      - :doc:`../002-thermodynamic_cycles/stockage_glace`
+   * - |ic_851| **Débit variable (ventilateur, pompe)**
+
+       ``audit_flows.py``
+     - Ventilateur ou pompe à débit variable : énergie annuelle selon le profil de charge et le mode de réglage, gain, retour.
+
+       *Réglages* : Puissance au débit nominal, sans réglage (kW), Rendement du moteur (1 = puissance électrique), Débit de chaque palier (liste) (% du nominal), Heures de chaque palier (liste) (h/an), Similitude : part de pression fixe (0 à 1), Similitude : rendement du variateur, Avant : courbe {débit %: puissance %}, Après : courbe {débit %: puissance %}, … (15 au total)
+     - aucun port matière ; prise de signal
+     - ``Electrical.VariableFlowProfile``
+     - :doc:`../012-electrical/debit_variable`
+   * - |ic_852| **Free-cooling à eau**
+
+       ``audit_cooling.py``
+     - Free-cooling à eau : la tour refroidit l'eau glacée à travers un échangeur, groupe froid arrêté ou soulagé.
+
+       *Réglages* : Climat : table {T humide °C: heures}, Ou série de T humides (°C), Ou série de T sèches (°C), et série des humidités relatives (%), Pas d'une série (vide = 1 h) (h), Charge de froid (nombre, ou liste par ligne) (kW), Départ d'eau glacée (°C), Retour d'eau glacée (prérefroidissement) (°C), … (22 au total)
+     - aucun port matière ; prise de signal
+     - ``ThermodynamicCycles.CoolingTower.WatersideEconomizer``
+     - :doc:`../002-thermodynamic_cycles/free_cooling_eau`
    * - |ic_960| **Étude de pincement**
 
        ``pinch_study.py``
@@ -3506,6 +3524,10 @@ Voir aussi
 .. |ic_847| image:: ../images/icones_ihm/facture_generique.svg
    :width: 28px
 .. |ic_848| image:: ../images/icones_ihm/stockage_glace.svg
+   :width: 28px
+.. |ic_851| image:: ../images/icones_ihm/debit_variable.svg
+   :width: 28px
+.. |ic_852| image:: ../images/icones_ihm/free_cooling_eau.svg
    :width: 28px
 .. |ic_960| image:: ../images/icones_ihm/pinch_study.svg
    :width: 28px

@@ -38,6 +38,7 @@ Cycles thermodynamiques
    absorption_froid_negatif
    ejecteur_tour_refroidissement
    eau_tour_refroidissement
+   free_cooling_eau
    combustion_moteurs
    hydrogene_piles
    ballon_stratifie

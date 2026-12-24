@@ -4319,3 +4319,11 @@ expliqués dans la page.
 - **Scènes.** 239 fiches, dont neuf nouvelles. Catalogue : 295 nœuds, 0 modèle sans page.
 - **Contrôles.** Banc 198 pages au cran 5 sur 387, sans recul. Cliquet 0 nom faux. Sphinx 0 avertissement.
 - **Version.** 202612240700.
+
+## 2026-12-24 07:20 — it. 302 : débit variable et free-cooling à eau
+
+- **Demande de Zoheir.** Livres d'audit énergétique : deux pages neuves au cran 5, `debit_variable` et `free_cooling_eau`, liées aux pages ventilateur, variateur, charge de moteur et tour de refroidissement.
+- **Bibliothèque.** Trois défauts trouvés en documentant et corrigés avant publication : message « gain maximal » quand le variateur est le réglage actuel ; ventilateur de tour sous-estimé avec une approche calculée ; climat NumPy ou pandas refusé.
+- **Scènes.** 242 fiches, dont trois nouvelles. Catalogue : 297 nœuds, 0 modèle sans page.
+- **Contrôles.** Banc 200 pages au cran 5 sur 389, sans recul. Cliquet 0 nom faux. Sphinx 0 avertissement.
+- **Version.** 202612240900.

@@ -574,7 +574,7 @@
   "docs/source/002-thermodynamic_cycles/eau_tour_refroidissement.rst": {
    "blocs": 3,
    "empreinte": "df3f26b675bee43e",
-   "mesure": "2026-12-24T05:35",
+   "mesure": "2026-12-24T06:04",
    "figures": [],
    "blocage": null,
    "motif": "",
@@ -680,7 +680,7 @@
   "docs/source/002-thermodynamic_cycles/ejecteur_tour_refroidissement.rst": {
    "blocs": 6,
    "empreinte": "d25e92efd74ab22e",
-   "mesure": "2026-12-17T08:28",
+   "mesure": "2026-12-24T06:05",
    "figures": [
     "../images/002_ejecteur_entrainement.svg",
     "../images/scene_tour_de_refroidissement_ashrae_2008_ch_39_ex_1.svg"
@@ -732,6 +732,19 @@
    "figures": [
     "../images/scene_foyer_temperature_de_sortie_et_flux_vdi_2010_mullinger_2014.svg"
    ],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/002-thermodynamic_cycles/free_cooling_eau.rst": {
+   "blocs": 5,
+   "empreinte": "961257cf5fe1f188",
+   "mesure": "2026-12-24T06:05",
+   "figures": [],
    "blocage": null,
    "motif": "",
    "extraits": null,
@@ -2948,6 +2961,19 @@
    "blocs": 3,
    "empreinte": "6867fa892a7a4323",
    "mesure": "2026-12-24T05:35",
+   "figures": [],
+   "blocage": null,
+   "motif": "",
+   "extraits": null,
+   "cran": 5,
+   "nom": "personnalisable",
+   "cran_max": 5,
+   "recul": null
+  },
+  "docs/source/012-electrical/debit_variable.rst": {
+   "blocs": 5,
+   "empreinte": "637e4da328bef152",
+   "mesure": "2026-12-24T06:01",
    "figures": [],
    "blocage": null,
    "motif": "",

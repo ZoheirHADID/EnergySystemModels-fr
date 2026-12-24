@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Débit variable (ventilateur, pompe)">
+  <title>Débit variable (ventilateur, pompe)</title>
+  <desc>Puissance selon le débit : courbe du registre et courbe de la vitesse variable, au-dessus d'une roue.</desc>
+  <metadata>{"standard": "pictogramme ESM", "name": "Débit variable (ventilateur, pompe)", "ports": []}</metadata>
+  <g fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="2" width="60" height="60" rx="8"/>
+    <path d="M12 10 V52 H54"/>
+    <path d="M18 30 C28 22 40 17 50 15" stroke="#e08a00"/>
+    <path d="M18 48 C32 47 43 36 50 15" stroke="#2f7fd7"/>
+    <circle cx="26" cy="38" r="6"/>
+    <path d="M26 38 V32 M26 38 L31 41 M26 38 L21 41"/>
+  </g>
+</svg>

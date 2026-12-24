@@ -5,13 +5,13 @@ Scènes d'exemple
 
 .. Page GÉNÉRÉE par tools/scenes_exemple.py — ne pas éditer à la main.
 
-La bibliothèque livre **239 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
+La bibliothèque livre **242 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
 des cycles, des machines frigorifiques, des réseaux hydrauliques et des chaînes
 de composants. Elles sont installées avec ``pip install energysystemmodels`` et
 se trouvent dans le menu **File > Exemples**, rangées en quatre dossiers. Chaque
 scène a **sa page** ci-dessous.
 
-**155 scènes sur 239 rejouent un exemple publié** (article, ouvrage ou norme) : leur
+**155 scènes sur 242 rejouent un exemple publié** (article, ouvrage ou norme) : leur
 page compare les valeurs publiées à celles que la scène affiche, avec l'écart.
 Les autres sont des scènes de démonstration, **sans validation par un cas
 publié** ; leur page le dit.
@@ -390,7 +390,7 @@ Hydraulique
 Composants et utilités
 ----------------------
 
-146 scènes, dont **105** validées par un exemple publié.
+149 scènes, dont **105** validées par un exemple publié.
 
 .. list-table::
    :header-rows: 1
@@ -426,6 +426,8 @@ Composants et utilités
      - aucune (scène de démonstration)
    * - :doc:`scenes/audit_conduites_de_vapeur_et_calorifuge_desai`
      - aucune (scène de démonstration)
+   * - :doc:`scenes/audit_debit_variable_ventilateur_et_pompe_krarti_et_beggs`
+     - aucune (scène de démonstration)
    * - :doc:`scenes/audit_degres_jours_et_cogeneration_beggs_et_krarti`
      - aucune (scène de démonstration)
    * - :doc:`scenes/audit_droite_de_chauffage_et_cusum_beggs_2002_ex_4_4`
@@ -440,6 +442,8 @@ Composants et utilités
      - aucune (scène de démonstration)
    * - :doc:`scenes/audit_four_a_induction_et_six_actions_ashok_kumar`
      - aucune (scène de démonstration)
+   * - :doc:`scenes/audit_free_cooling_a_eau_doty_2016`
+     - aucune (scène de démonstration)
    * - :doc:`scenes/audit_groupe_froid_courroie_moteur_et_pompe_desai`
      - aucune (scène de démonstration)
    * - :doc:`scenes/audit_parois_toiture_et_vitrage_beggs_et_krarti`
@@ -451,6 +455,8 @@ Composants et utilités
    * - :doc:`scenes/audit_rentabilite_cout_global_et_droite_capehart_et_beggs`
      - aucune (scène de démonstration)
    * - :doc:`scenes/audit_rentabilite_droite_et_cusum_desai`
+     - aucune (scène de démonstration)
+   * - :doc:`scenes/audit_rentabilite_moteurs_pompes_et_eclairage_jayamaha_rossiter_turner`
      - aucune (scène de démonstration)
    * - :doc:`scenes/audit_rentabilite_retour_van_et_tri_towler_2022_ex_9_4`
      - Towler et Sinnott 2022, exemple 9.4 ; BREF 2009, tableau 3.26 — grandeurs retrouvées
@@ -708,6 +714,7 @@ Composants et utilités
    scenes/audit_charge_d_un_moteur_et_eau_de_tour
    scenes/audit_chaudieres_rendement_et_exces_d_air_desai
    scenes/audit_conduites_de_vapeur_et_calorifuge_desai
+   scenes/audit_debit_variable_ventilateur_et_pompe_krarti_et_beggs
    scenes/audit_degres_jours_et_cogeneration_beggs_et_krarti
    scenes/audit_droite_de_chauffage_et_cusum_beggs_2002_ex_4_4
    scenes/audit_droite_non_conforme_36_mois_donnees_algerie_thermies
@@ -715,12 +722,14 @@ Composants et utilités
    scenes/audit_electricite_avant_et_apres_krarti_2011_ch_5
    scenes/audit_enveloppe_consigne_et_portes_doty
    scenes/audit_four_a_induction_et_six_actions_ashok_kumar
+   scenes/audit_free_cooling_a_eau_doty_2016
    scenes/audit_groupe_froid_courroie_moteur_et_pompe_desai
    scenes/audit_parois_toiture_et_vitrage_beggs_et_krarti
    scenes/audit_recuperation_de_chaleur_beggs
    scenes/audit_remplacements_a_meilleur_rendement_krarti_2011
    scenes/audit_rentabilite_cout_global_et_droite_capehart_et_beggs
    scenes/audit_rentabilite_droite_et_cusum_desai
+   scenes/audit_rentabilite_moteurs_pompes_et_eclairage_jayamaha_rossiter_turner
    scenes/audit_rentabilite_retour_van_et_tri_towler_2022_ex_9_4
    scenes/audit_siderurgie_actions_et_pont_roulant_dutta
    scenes/audit_synthese_de_huit_actions_donnees_algerie_da

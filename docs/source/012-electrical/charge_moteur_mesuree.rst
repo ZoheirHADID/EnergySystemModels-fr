@@ -235,4 +235,5 @@ Voir aussi
 ----------
 
 - :doc:`moteur_variateur` — rendement à charge partielle et variateur ;
+- :doc:`debit_variable` — gain d'un variateur sur un ventilateur ou une pompe ;
 - :doc:`../010-achat-energie/remplacement_equipement` — chiffrer un moteur plus petit ou plus efficace.

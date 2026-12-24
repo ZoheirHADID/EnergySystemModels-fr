@@ -152,7 +152,8 @@ Sortie réelle :
 
 À pleine vitesse, le variateur ajoute ses pertes sans rien économiser. Le gain
 vient de la baisse de puissance à l'arbre, à calculer avec la pompe ou le
-ventilateur (:doc:`pompe <../002-thermodynamic_cycles/pompe>`).
+ventilateur (:doc:`pompe <../002-thermodynamic_cycles/pompe>`). Pour l'énergie d'une année à
+plusieurs débits, utilisez ``VariableFlowProfile`` : :doc:`debit_variable`.
 
 Variante : partir du circuit équivalent
 ---------------------------------------
@@ -290,6 +291,7 @@ Voir aussi
 ----------
 
 - :doc:`charge_moteur_mesuree` — estimer la charge d'un moteur en service (vitesse ou courant) ;
+- :doc:`debit_variable` — énergie annuelle et gain d'un variateur, selon le profil de débit ;
 - :doc:`index` — compensation du réactif d'un moteur et pertes de transformateur ;
 - :doc:`../002-thermodynamic_cycles/pompe` — puissance à l'arbre d'une pompe ;
 - :doc:`../005-aeraulic/index` — ventilateurs et réseaux d'air ;
