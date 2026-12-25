@@ -16,7 +16,7 @@ Series chronologiques - autoconsommation PV avec batterie
 
 **Ce qu'elle montre.** Un site équipé de panneaux photovoltaïques (6 kW de pointe), d'un onduleur de rendement 0,96 et d'une batterie de 10 kWh, sur deux jours au pas horaire. Le site consomme 1,5 kW, et 3,5 kW de 18 h à 22 h. Les deux courbes sont synthétiques.
 
-**Nœuds employés** (6 nœuds, 6 liaisons) : Séries chronologiques, Générateur PV, Onduleur, Charges du site, Nœud électrique, Stockage électrique.
+**Nœuds employés** (7 nœuds, 9 liaisons) : Séries chronologiques, Générateur PV, Onduleur, Charges du site, Nœud électrique, Stockage électrique, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Series chronologiques - autoconsommation PV avec batterie**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -49,6 +49,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Batterie
      - Stockage électrique
      - Puissance au nœud (kVA, + décharge) = 0.949 ; État de charge (-) = 0.1000 ; Énergie stockée (kWh) = 1.000
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Noeud electrique, bilan actif : -1.50 kW ; Generateur PV, tension de chaîne : 440.0 V ; Onduleur, tension continue : 440.0 V ; Generateur PV, modules du champ : 22.0 ; Noeud electrique, bilan : -1.50 kVA ; Valeurs = -1.50 ; 440.0 ; 440.0 ; 22.0 ; -1.50 ; Source = Nœud électrique, Générateur PV, Onduleur
 
 Validation
 ----------

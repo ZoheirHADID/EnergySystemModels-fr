@@ -8,7 +8,7 @@ Chaudiere biomasse (Haydary 2019 ex. 14.2)
 .. figure:: ../../images/scene_chaudiere_biomasse_haydary_2019_ex_14_2.svg
    :alt: Scène Chaudiere biomasse (Haydary 2019 ex. 14.2)
    :align: center
-   :width: 241px
+   :width: 389px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Chaudiere biomasse (Haydary 2019 ex. 14.2)
 
 **Ce qu'elle montre.** biomasse 16 t/h sèche + air 150 t/h, équilibre de Gibbs à 1 286 °C, 2 bar
 
-**Nœuds employés** (2 nœuds, 0 liaisons) : Réacteur d'équilibre (Gibbs), Libelle.
+**Nœuds employés** (3 nœuds, 1 liaisons) : Réacteur d'équilibre (Gibbs), Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Chaudiere biomasse (Haydary 2019 ex. 14.2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Haydary 2019, Example 14.2, Table 14.5 p. 330-331 : ; 16 000 kg/h de biomasse sèche (Table 14.3) + 150 000 kg/h d'air, RGibbs 1 286 °C. ; Publié (FG) : CO2 28 737,45 ; O2 9 674,33 ; NO 145,27 kg/h.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance échangée : -31.5 MW ; Valeurs = -31.5 ; Source = Réacteur d'équilibre (Gibbs)
 
 Validation : Example 14.2, Table 14.5 p. 330-331 (Table 14.3 p. 322)
 --------------------------------------------------------------------
@@ -72,7 +75,7 @@ Validation : Example 14.2, Table 14.5 p. 330-331 (Table 14.3 p. 322)
 
 **Écart connu du modèle, déclaré.** NO 135,5 kg/h pour 145,27 (−6,7 %) : données de Gibbs de NO (NASA gri30 contre banque Aspen). S et Cl absents de gri30 : O de SO2 et H de HCl publiés retirés de l'alimentation. Débit d'eau chauffée +2,1 % (Δh IAPWS contre IDEAL d'Aspen), voir test_haydary_ch12_15_combustion_biomasse.py.
 
-**Conclusion.** Relevé du 2026-12-24 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

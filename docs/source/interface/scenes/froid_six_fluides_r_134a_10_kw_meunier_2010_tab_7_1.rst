@@ -16,7 +16,7 @@ Froid - six fluides R-134a 10 kW (Meunier 2010 tab. 7.1)
 
 **Ce qu'elle montre.** R-134a, cycle parfait 10 kW, condensation 30 °C, évaporation 3 / 1,6 / 1 bar, surchauffe et sous-refroidissement 5 K
 
-**Nœuds employés** (28 nœuds, 27 liaisons) : Capteur ×12, Bouclage (recyclage) ×3, Compresseur ×3, Condenseur ×3, Détendeur ×3, Evaporateur ×3, Libelle.
+**Nœuds employés** (30 nœuds, 34 liaisons) : Capteur ×12, Bouclage (recyclage) ×3, Compresseur ×3, Condenseur ×3, Détendeur ×3, Evaporateur ×3, Afficheur multi-signaux ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - six fluides R-134a 10 kW (Meunier 2010 tab. 7.1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -157,7 +157,7 @@ Validation : ch. 7, tableau 7.1 p. 183-184
 
 **Écart connu du modèle, déclaré.** Coquilles du livre, non contrôlées : la colonne des débits (65,36 g/s à 3 bar) ne vaut pas 10 kW / Δh0 (59,2 g/s), alors que les débits volumiques publiés le valent ; Δh0 à 1 bar 158,0 publié pour 152,0 recalculé (le débit aspiré 46,7 m3/h publié correspond à 152,0).
 
-**Conclusion.** Relevé du 2026-12-24 : les **14 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **14 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

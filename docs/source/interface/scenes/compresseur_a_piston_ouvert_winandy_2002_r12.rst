@@ -8,7 +8,7 @@ Compresseur a piston ouvert (Winandy 2002 R12)
 .. figure:: ../../images/scene_compresseur_a_piston_ouvert_winandy_2002_r12.svg
    :alt: Scène Compresseur a piston ouvert (Winandy 2002 R12)
    :align: center
-   :width: 560px
+   :width: 581px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Compresseur a piston ouvert (Winandy 2002 R12)
 
 **Ce qu'elle montre.** compresseur ouvert 680 cm3, R12, 495 et 366 tr/min
 
-**Nœuds employés** (7 nœuds, 4 liaisons) : Source ×2, Compresseur volumetrique ×2, Capteur ×2, Libelle.
+**Nœuds employés** (9 nœuds, 6 liaisons) : Source ×2, Compresseur volumetrique ×2, Capteur ×2, Afficheur multi-signaux ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Compresseur a piston ouvert (Winandy 2002 R12)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -52,6 +52,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Compresseur essai A6
      - Capteur
      - 136.3 °C ; 10.20 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Rendement volumétrique : 84.1 % ; Rendement isentropique : 62.3 % ; Puissance électrique : 3.35 kW ; Valeurs = 84.1 ; 62.3 ; 3.35 ; Source = Compresseur volumetrique
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Rendement volumétrique : 76.1 % ; Rendement isentropique : 63.6 % ; Puissance électrique : 1.55 kW ; Valeurs = 76.1 ; 63.6 ; 1.55 ; Source = Compresseur volumetrique
 
 Validation : Table 1 p. 187 (essais mesurés B2 et A6)
 -----------------------------------------------------
@@ -82,7 +88,7 @@ Validation : Table 1 p. 187 (essais mesurés B2 et A6)
 
 **Écart connu du modèle, déclaré.** Coefficients identifiés sur les 25 essais (pas publiés) : +0,7 % (B2) et +0,8 % (A6) ; sur les 25 essais 5,2 % rms (-11 à +7,4 %).
 
-**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

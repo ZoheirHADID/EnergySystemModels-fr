@@ -8,7 +8,7 @@ Reacteur piston LHHW, synthese du methanol (Aspen Plus, Al-Malah 2017 ch. 7)
 .. figure:: ../../images/scene_reacteur_piston_lhhw_synthese_du_methanol_aspen_plus_al_malah_2017_ch_7.svg
    :alt: Scène Reacteur piston LHHW, synthese du methanol (Aspen Plus, Al-Malah 2017 ch. 7)
    :align: center
-   :width: 223px
+   :width: 381px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Reacteur piston LHHW, synthese du methanol (Aspen Plus, Al-Malah 2017 ch. 7)
 
 **Ce qu'elle montre.** 36 962 kmol/h CO/H2/CO2, 110 bar, 8 000 tubes 12,2 m x 37,5 mm, profil de T imposé
 
-**Nœuds employés** (2 nœuds, 0 liaisons) : Réacteur piston (gaz), Libelle.
+**Nœuds employés** (3 nœuds, 1 liaisons) : Réacteur piston (gaz), Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Reacteur piston LHHW, synthese du methanol (Aspen Plus, Al-Malah 2017 ch. 7)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Al-Malah, Aspen Plus: Chemical Engineering Applications, Wiley 2017, ch. 7 p. 197-214 : ; CO2 + 3 H2 = CH3OH + H2O et CO2 + H2 = CO + H2O, cinétique LHHW (Bussche & Froment, éq. 7.3b, 7.6b), ; réacteur de Luyben, profil 150 -> 280 -> 267 °C. Publié (Fig. 7.17) : méthanol 3 678,42 kmol/h. ; Puissance -54,31 MW en gaz parfait contre -63,65 (SRK d'Aspen) : écart déclaré.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Conversion du 1er réactif : 0.213 ; Valeurs = 0.213 ; Source = Réacteur piston (gaz)
 
 Validation : ch. 7 p. 197-214, Fig. 7.3-7.5 et 7.16-7.17
 --------------------------------------------------------
@@ -82,7 +85,7 @@ Validation : ch. 7 p. 197-214, Fig. 7.3-7.5 et 7.16-7.17
 
 **Écart connu du modèle, déclaré.** Débits à 0,33 kmol/h sur 36 962. Puissance non contrôlée : -54,31 MW (gaz parfait) contre -63,6452 (SRK) ; avec les écarts SRK de thermo -56,39 ; le reste vient des enthalpies de courant d'Aspen (alimentation +2,8 %, produit +1,2 %), données de corps purs non publiées.
 
-**Conclusion.** Relevé du 2026-12-24 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

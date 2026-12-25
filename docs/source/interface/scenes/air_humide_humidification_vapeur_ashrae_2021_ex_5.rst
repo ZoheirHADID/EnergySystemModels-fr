@@ -8,7 +8,7 @@ Air humide - humidification vapeur (ASHRAE 2021 ex. 5)
 .. figure:: ../../images/scene_air_humide_humidification_vapeur_ashrae_2021_ex_5.svg
    :alt: Scène Air humide - humidification vapeur (ASHRAE 2021 ex. 5)
    :align: center
-   :width: 510px
+   :width: 589px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Air humide - humidification vapeur (ASHRAE 2021 ex. 5)
 
 **Ce qu'elle montre.** 20 °C sec / 8 °C humide -> point de rosée 13 °C, vapeur 110 °C, 2 kgda/s
 
-**Nœuds employés** (4 nœuds, 2 liaisons) : Air Supply, Humidifier, Capteur air humide, Libelle.
+**Nœuds employés** (5 nœuds, 3 liaisons) : Air Supply, Humidifier, Capteur air humide, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Air humide - humidification vapeur (ASHRAE 2021 ex. 5)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -43,6 +43,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = ASHRAE Handbook Fundamentals 2021 (SI), ch. 1, Example 5 p. 1.15 ; Vapeur saturée 110 °C, point de rosée final 13 °C, 2 kg/s d'air sec. ; Publié : t2 = 21 °C ; vapeur 15,0 g/s.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Débit d'eau g/s : 15.2 ; Valeurs = 15.2 ; Source = Humidifier
 
 Validation : ch. 1, Example 5 p. 1.15
 -------------------------------------
@@ -73,7 +76,7 @@ Validation : ch. 1, Example 5 p. 1.15
 
 **Écart connu du modèle, déclaré.** La classe fige h_vap à 100 °C (2683,4 kJ/kg) au lieu de 110 °C (2691,07) : t2 +0,07 °C, vapeur +0,9 % (story 8-x).
 
-**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

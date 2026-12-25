@@ -16,7 +16,7 @@ Cycle de Brayton ideal (Moran 2003 ex. 9.3)
 
 **Ce qu'elle montre.** air 100 kPa / 300 K, 5 m3/s, rapport 10, 1 400 K
 
-**Nœuds employés** (8 nœuds, 6 liaisons) : Capteur ×3, Source, Compresseur, Heater_Cooler, Turbine, Libelle.
+**Nœuds employés** (9 nœuds, 9 liaisons) : Capteur ×3, Source, Compresseur, Heater_Cooler, Turbine, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Cycle de Brayton ideal (Moran 2003 ex. 9.3)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -55,6 +55,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Turbine
      - Capteur
      - 514.6 °C ; 1.00 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Rendement du cycle : 45.7 % ; Compresseur : 1627 kW ; Turbine : 4109 kW ; Chambre : 5436 kW ; Valeurs = 45.7 ; 1627 ; 4109 ; 5436 ; Source = Compresseur, Turbine, Heater_Cooler
 
 Validation : ch. 9, Example 9.3 p. 238-240
 ------------------------------------------
@@ -90,7 +93,7 @@ Validation : ch. 9, Example 9.3 p. 238-240
 
 **Écart connu du modèle, déclaré.** Table A-22 du livre (air, cp variable) contre CoolProp.
 
-**Conclusion.** Relevé du 2026-12-24 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

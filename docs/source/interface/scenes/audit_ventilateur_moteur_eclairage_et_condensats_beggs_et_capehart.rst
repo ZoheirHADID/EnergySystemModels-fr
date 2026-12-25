@@ -23,7 +23,7 @@ Audit - ventilateur, moteur, eclairage et condensats (Beggs et Capehart)
 - BEE : condensat ramené à la pression atmosphérique. Publié 13,4 %.
 - 8-2 : 250 kg/h, de 14 à 0,3 bar. Erreur du livre : 7,1 %, avec les enthalpies de la vapeur. Juste : 23,2 %.
 
-**Nœuds employés** (32 nœuds, 18 liaisons) : Afficheur multi-signaux ×8, Libelle ×6, Sortie ×4, Capteur ×4, Ventilateur (puissance, SFP) ×3, Remplacement d'équipement (économie) ×2, Source ×2, Ballon de flash ×2, Volume de bâtiment.
+**Nœuds employés** (32 nœuds, 18 liaisons) : Afficheur multi-signaux ×8, Libelle ×6, Sortie ×4, Capteur ×4, Ventilateur (puissance, SFP) ×3, Remplacement d'équipement (économie) ×2, Source ×2, Ballon de flash / séparateur ×2, Volume de bâtiment.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Audit - ventilateur, moteur, eclairage et condensats (Beggs et Capehart)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 

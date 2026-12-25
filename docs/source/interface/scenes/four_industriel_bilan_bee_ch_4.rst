@@ -8,7 +8,7 @@ Four industriel - bilan (BEE ch. 4)
 .. figure:: ../../images/scene_four_industriel_bilan_bee_ch_4.svg
    :alt: Scène Four industriel - bilan (BEE ch. 4)
    :align: center
-   :width: 349px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Four industriel - bilan (BEE ch. 4)
 
 **Ce qu'elle montre.** four à fioul, 6 t/h d'acier de 40 à 1340 °C
 
-**Nœuds employés** (3 nœuds, 0 liaisons) : Four industriel (bilan), Four industriel (puissance des brûleurs), Libelle.
+**Nœuds employés** (5 nœuds, 2 liaisons) : Afficheur multi-signaux ×2, Four industriel (bilan), Four industriel (puissance des brûleurs), Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Four industriel - bilan (BEE ch. 4)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -40,6 +40,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = BEE, Energy Efficiency in Thermal Utilities, ch. 4 p. 99-104 : acier 40 -> 1340 °C, ; 368 kg/h de fioul. Publié : rendement direct 25,43 %, indirect 24,02 %.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Rendement direct (PCS) : 25.4 % ; Rendement indirect (PCS) : 24.4 % ; Chaleur reçue par la charge : 1089 kW ; Direct moins indirect : 0.010 ; Valeurs = 25.4 ; 24.4 ; 1089 ; 0.010 ; Source = Four industriel (bilan)
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Rendement (PCS) : 24.7 % ; Puissance des brûleurs (PCS) : 4416 kW ; Chaleur reçue par la charge : 1089 kW ; Débit de combustible : 0.105 kg/s ; Valeurs = 24.7 ; 4416 ; 1089 ; 0.105 ; Source = Four industriel (puissance des brûleurs)
 
 Validation : ch. 4 p. 99-104
 ----------------------------
@@ -75,7 +81,7 @@ Validation : ch. 4 p. 99-104
 
 **Écart connu du modèle, déclaré.** Pertes par les ouvertures 5,09 % contre 5,56 : la source lit 36 kcal/(cm²·h) sur une figure, Stefan-Boltzmann donne 33,0 à 1340 °C.
 
-**Conclusion.** Relevé du 2026-12-24 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

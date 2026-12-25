@@ -16,7 +16,7 @@ Volume de batiment - CTA et echangeur EC
 
 **Ce qu'elle montre.** Un bureau de 300 m³ en hiver, par −5 °C. Une CTA récupère la chaleur de l'air repris pour préchauffer 600 m³/h d'air neuf, puis une batterie à eau chaude à 70 °C termine le chauffage. Le nœud *Volume de bâtiment* donne ce qu'il reste à fournir dans la pièce.
 
-**Nœuds employés** (13 nœuds, 12 liaisons) : Capteur air humide ×3, Air Supply ×2, CTA récupération air, Batterie chaude à eau, Volume de bâtiment, Afficheur, Source, Vanne générique (Kv), Sortie, Capteur.
+**Nœuds employés** (14 nœuds, 16 liaisons) : Capteur air humide ×3, Air Supply ×2, CTA récupération air, Batterie chaude à eau, Volume de bâtiment, Afficheur, Source, Vanne générique (Kv), Sortie, Capteur, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Volume de batiment - CTA et echangeur EC**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : « convergence non mesurée » (une passe unique ne prouve rien).
 
@@ -74,6 +74,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Batterie chaude a eau
      - Capteur
      - 60.3 °C ; 3.79 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Batterie chaude a eau, efficacité ε : 16.0 % ; CTA recuperation, puissance récupérée : 3.29 kW ; Batterie chaude a eau, puissance : 2.02 kW ; Volume bureau 300 m3, pertes par l'enveloppe : 1.12 kW ; Volume bureau 300 m3, besoin de chauffage : 0.850 kW ; Volume bureau 300 m3, pertes par renouvellement : 0.225 kW ; Vanne reglante EC, kv effectif : 0.390 m³/h ; CTA recuperation, débit soufflage : 0.219 kg/s ; Valeurs = 16.0 ; 3.29 ; 2.02 ; 1.12 ; 0.850 ; 0.225 ; 0.390 ; 0.219 ; Source = Batterie chaude à eau, CTA récupération air, Volume de bâtiment, Vanne générique (Kv)
 
 Validation
 ----------

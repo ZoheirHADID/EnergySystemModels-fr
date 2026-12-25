@@ -8,7 +8,7 @@ Sonde geothermique (Chiasson 2016 ex. 5.1)
 .. figure:: ../../images/scene_sonde_geothermique_chiasson_2016_ex_5_1.svg
    :alt: Scène Sonde geothermique (Chiasson 2016 ex. 5.1)
    :align: center
-   :width: 543px
+   :width: 559px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Sonde geothermique (Chiasson 2016 ex. 5.1)
 
 **Ce qu'elle montre.** sonde 100 m, -5 000 W, 50 h, Tf = 1,21 °C
 
-**Nœuds employés** (4 nœuds, 2 liaisons) : Source, Sonde géothermique, Libelle, Capteur.
+**Nœuds employés** (5 nœuds, 3 liaisons) : Source, Sonde géothermique, Libelle, Capteur, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Sonde geothermique (Chiasson 2016 ex. 5.1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -43,6 +43,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Sonde de Chiasson Ex. 5.1
      - Capteur
      - 3.2 °C ; 2.00 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Longueur : 100.1 m ; Charge linéique : -50.0 W/m ; Valeurs = 100.1 ; -50.0 ; Source = Sonde géothermique
 
 Validation : Ex. 5.1 p. 150-151
 -------------------------------
@@ -68,7 +71,7 @@ Validation : Ex. 5.1 p. 150-151
 
 **Écart connu du modèle, déclaré.** ILS à E1 complète contre l'approximation logarithmique du livre : fluide 1,2006 °C pour 1,21 (-0,009 K), soit 100,07 m pour 100.
 
-**Conclusion.** Relevé du 2026-12-24 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -8,7 +8,7 @@ Batterie froide expert (ASHRAE HVAC 2008 ch. 22 ex. 3)
 .. figure:: ../../images/scene_batterie_froide_expert_ashrae_hvac_2008_ch_22_ex_3.svg
    :alt: Scène Batterie froide expert (ASHRAE HVAC 2008 ch. 22 ex. 3)
    :align: center
-   :width: 571px
+   :width: 578px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Batterie froide expert (ASHRAE HVAC 2008 ch. 22 ex. 3)
 
 **Ce qu'elle montre.** air 27 °C / 19,5 °C humide, 3,84 kg/s, sortie saturée 13,5 °C
 
-**Nœuds employés** (4 nœuds, 2 liaisons) : Air Supply, Cooling Coil Expert, Libelle, Capteur air humide.
+**Nœuds employés** (5 nœuds, 3 liaisons) : Air Supply, Cooling Coil Expert, Libelle, Capteur air humide, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Batterie froide expert (ASHRAE HVAC 2008 ch. 22 ex. 3)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -43,6 +43,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Batterie expert, sortie saturée (ASHRAE Ex. 3)
      - Capteur air humide
      - 13.6 °C ; 100 % HR
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Efficacité : 28.8 % ; Puissance thermique : -67.5 kW ; Facteur bypass : 0.712 ; Valeurs = 28.8 ; -67.5 ; 0.712 ; Source = Cooling Coil Expert
 
 Validation : ch. 22, Example 3 p. 22.13
 ---------------------------------------
@@ -73,7 +76,7 @@ Validation : ch. 22, Example 3 p. 22.13
 
 **Écart connu du modèle, déclaré.** Q -0,2 % : eau condensée non comptée par la classe, enthalpies lues sur le diagramme.
 
-**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

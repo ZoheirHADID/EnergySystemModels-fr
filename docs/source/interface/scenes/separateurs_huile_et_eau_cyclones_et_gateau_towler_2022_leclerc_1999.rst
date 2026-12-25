@@ -8,7 +8,7 @@ Separateurs - huile et eau, cyclones et gateau (Towler 2022, Leclerc 1999)
 .. figure:: ../../images/scene_separateurs_huile_et_eau_cyclones_et_gateau_towler_2022_leclerc_1999.svg
    :alt: Scène Separateurs - huile et eau, cyclones et gateau (Towler 2022, Leclerc 1999)
    :align: center
-   :width: 685px
+   :width: 549px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Separateurs - huile et eau, cyclones et gateau (Towler 2022, Leclerc 1999)
 
 **Ce qu'elle montre.** 1 t/h d'huile dans 5 t/h d'eau ; 4000 m³/h de gaz
 
-**Nœuds employés** (5 nœuds, 0 liaisons) : Séparateur huile / eau (dimensionnement), Cyclones (dimensionnement), Cyclone (existant), Filtre à gâteau (existant), Libelle.
+**Nœuds employés** (7 nœuds, 4 liaisons) : Afficheur multi-signaux ×2, Séparateur huile / eau (dimensionnement), Cyclones (dimensionnement), Cyclone (existant), Filtre à gâteau (existant), Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Separateurs - huile et eau, cyclones et gateau (Towler 2022, Leclerc 1999)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -46,6 +46,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Towler et Sinnott, Chemical Engineering Design (2022), ex. 16.4 p. 607 : 1,2 m sur 2,4 m ; ; ex. 18.2 p. 771 : quatre cyclones de 0,42 m, 88,7 %. ; Leclerc, Filtration (1999), § 4.2 p. 14 : 7,68 m², 19,2 m³ en une heure.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Quatre cyclones de 0,42 m (ex. 18…, rendement de captage : 90.3 % ; Batterie de cyclones (ex. 18.2), rendement de captage : 90.0 % ; Décanteur huile / eau (ex. 16.4), hauteur (vertical) : 2.40 m ; Décanteur huile / eau (ex. 16.4), diamètre retenu : 1.20 m ; Batterie de cyclones (ex. 18.2), diamètre d'un cyclone : 0.430 m ; Valeurs = 90.3 ; 90.0 ; 2.40 ; 1.20 ; 0.430 ; Source = Cyclone (existant), Cyclones (dimensionnement), Séparateur huile / eau (dimensionnement)
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Débit de filtrat final : 0.0027 m³/s ; Masse de gâteau sec : 154.4 kg ; Volume de filtrat : 19.3 m³ ; Épaisseur du gâteau : 0.014 m ; Valeurs = 0.0027 ; 154.4 ; 19.3 ; 0.014 ; Source = Filtre à gâteau (existant)
 
 Validation : ex. 16.4 p. 607 et ex. 18.2 p. 771 ; Leclerc 1999 § 4.2 p. 14
 --------------------------------------------------------------------------
@@ -91,7 +97,7 @@ Validation : ex. 16.4 p. 607 et ex. 18.2 p. 771 ; Leclerc 1999 § 4.2 p. 14
 
 **Écart connu du modèle, déclaré.** Cyclones : rendement 90,3 % contre 88,7 publié ; perte de charge 497 Pa contre 640 (rayon tangent).
 
-**Conclusion.** Relevé du 2026-12-24 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

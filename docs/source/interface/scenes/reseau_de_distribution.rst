@@ -16,7 +16,7 @@ Reseau de distribution
 
 **Ce qu'elle montre.** Un réseau de distribution qui rassemble presque toutes les singularités hydrauliques de la bibliothèque, jalonné de capteurs.
 
-**Nœuds employés** (28 nœuds, 27 liaisons) : Capteur ×16, Source ×2, Tuyau droit, Coude courbe, Coude vif, Retrecissement, Elargissement, Té divergent, Vanne TA, Té convergent, Pompe, Sortie.
+**Nœuds employés** (29 nœuds, 30 liaisons) : Capteur ×16, Source ×2, Tuyau droit, Coude courbe, Coude vif, Retrecissement, Elargissement, Té divergent, Vanne TA, Té convergent, Pompe, Sortie, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 3 - Hydraulique > Reseau de distribution**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 

@@ -8,7 +8,7 @@ Gaine spiralee (ASHRAE 2021 ch. 21 ex. 6)
 .. figure:: ../../images/scene_gaine_spiralee_ashrae_2021_ch_21_ex_6.svg
    :alt: Scène Gaine spiralee (ASHRAE 2021 ch. 21 ex. 6)
    :align: center
-   :width: 378px
+   :width: 528px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Gaine spiralee (ASHRAE 2021 ch. 21 ex. 6)
 
 **Ce qu'elle montre.** acier galvanisé spiralé 0,12 mm, 470 L/s, D 250 mm, 1,8 m
 
-**Nœuds employés** (3 nœuds, 1 liaisons) : Source, Conduit aeraulique, Libelle.
+**Nœuds employés** (4 nœuds, 2 liaisons) : Source, Conduit aeraulique, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Gaine spiralee (ASHRAE 2021 ch. 21 ex. 6)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : « convergence non mesurée » (une passe unique ne prouve rien).
 
@@ -40,6 +40,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = ASHRAE Handbook Fundamentals 2021 (SI), ch. 21, Example 6 p. 21.6, Table 2 ; Acier galvanisé spiralé, rugosité 0,12 mm, 470 L/s, D = 250 mm, 1,8 m. ; Publié : V = 9,6 m/s ; résistance 7,7 Pa.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Reynolds : 158302 ; Vitesse : 9.57 m/s ; Lambda : 0.019 ; Perte de charge : 7.61 Pa ; Valeurs = 158302 ; 9.57 ; 0.019 ; 7.61 ; Source = Conduit aeraulique
 
 Validation : ch. 21, Example 6 p. 21.6, Table 2
 -----------------------------------------------
@@ -70,7 +73,7 @@ Validation : ch. 21, Example 6 p. 21.6, Table 2
 
 **Écart connu du modèle, déclaré.** Résistance 1,2 % sous la valeur publiée : le livre arrondit la vitesse à 9,6 m/s et n'énonce pas la viscosité (test/Reference/test_ashrae2021_duct_examples.py).
 
-**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

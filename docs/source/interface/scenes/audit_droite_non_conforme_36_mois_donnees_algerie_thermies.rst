@@ -8,7 +8,7 @@ Audit - droite non conforme, 36 mois (donnees Algerie, thermies)
 .. figure:: ../../images/scene_audit_droite_non_conforme_36_mois_donnees_algerie_thermies.svg
    :alt: Scène Audit - droite non conforme, 36 mois (donnees Algerie, thermies)
    :align: center
-   :width: 379px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Audit - droite non conforme, 36 mois (donnees Algerie, thermies)
 
 **Ce qu'elle montre.** Un site industriel anonyme sur 36 mois, avec trois variables, puis avec la production totale et les degrés-jours. Le premier nœud rejoue un corrigé de formation.
 
-**Nœuds employés** (3 nœuds, 0 liaisons) : Droite énergie-production ×2, Libelle.
+**Nœuds employés** (5 nœuds, 2 liaisons) : Droite énergie-production ×2, Afficheur multi-signaux ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Audit - droite non conforme, 36 mois (donnees Algerie, thermies)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -40,6 +40,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Site industriel algérien anonyme, 36 mois de gaz en thermies (cas pratique de formation, pas une publication). ; Corrigé : 23,0345 × produit 1 + 3,4151 × produit 2 + 4 334,51 × DJU − 657 098,92 th ; R² 0,6179. ; Les deux droites sont NON CONFORMES : elles ne prouvent aucune économie. Leur constante est négative : ; aucun talon n'est annoncé. Consommation spécifique moyenne 5,22 th par appareil. ; À vérifier avant de recommencer : avril 2011 et avril 2012, volume et coût incohérents dans les factures.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - CUSUM maximal (énergie) : 934574 ; Constante de la droite (énergie) : -657099 ; Pente : 23.0 ; Rang du CUSUM maximal : 17.0 ; Consommation spécifique moyenne : 5.22 ; R² : 0.618 ; Valeurs = 934574 ; -657099 ; 23.0 ; 17.0 ; 5.22 ; 0.618 ; Source = Droite énergie-production
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - CUSUM maximal (énergie) : 2195931 ; Constante de la droite (énergie) : -1834628 ; Rang du CUSUM maximal : 17.0 ; Pente : 15.6 ; Consommation spécifique moyenne : 5.22 ; R² : 0.524 ; Valeurs = 2195931 ; -1834628 ; 17.0 ; 15.6 ; 5.22 ; 0.524 ; Source = Droite énergie-production
 
 Validation
 ----------

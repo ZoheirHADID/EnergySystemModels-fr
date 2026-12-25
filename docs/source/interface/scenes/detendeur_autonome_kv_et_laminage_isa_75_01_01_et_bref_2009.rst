@@ -8,7 +8,7 @@ Detendeur autonome - Kv et laminage (ISA 75.01.01 et BREF 2009)
 .. figure:: ../../images/scene_detendeur_autonome_kv_et_laminage_isa_75_01_01_et_bref_2009.svg
    :alt: Scène Detendeur autonome - Kv et laminage (ISA 75.01.01 et BREF 2009)
    :align: center
-   :width: 581px
+   :width: 608px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Detendeur autonome - Kv et laminage (ISA 75.01.01 et BREF 2009)
 
 **Ce qu'elle montre.** Deux exemples publiés : le Kv d'un détendeur de CO₂ de 680 à 310 kPa (ANSI/ISA-75.01.01-2002, exemple 3 p. 59-60), et la température de la vapeur détendue de 40 à 8 kg/cm² (BREF Efficacité énergétique 2009, p. 339-340).
 
-**Nœuds employés** (7 nœuds, 4 liaisons) : Source_P_h ×2, Capteur ×2, Détendeur autonome (dimensionnement), Détendeur autonome (existant), Libelle.
+**Nœuds employés** (9 nœuds, 6 liaisons) : Source_P_h ×2, Capteur ×2, Afficheur multi-signaux ×2, Détendeur autonome (dimensionnement), Détendeur autonome (existant), Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Detendeur autonome - Kv et laminage (ISA 75.01.01 et BREF 2009)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -46,6 +46,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Vapeur 40 -> 8 kg/cm²
      - Capteur
      - 318.0 °C ; 7.85 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Kv nécessaire : 62.8 m³/h ; Cv nécessaire : 72.6 ; Facteur de détente Y : 0.674 ; Valeurs = 62.8 ; 72.6 ; 0.674 ; Source = Détendeur autonome (dimensionnement)
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Kv nécessaire à la consigne : 108.9 m³/h ; Débit maximal à la consigne : 18.4 kg/s ; Part du Kvs utilisée : 0.681 ; Valeurs = 108.9 ; 18.4 ; 0.681 ; Source = Détendeur autonome (existant)
 
 Validation
 ----------

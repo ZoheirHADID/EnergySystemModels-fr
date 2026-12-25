@@ -8,7 +8,7 @@ Bouteille de decouplage (Wang 2001 table 7.8)
 .. figure:: ../../images/scene_bouteille_de_decouplage_wang_2001_table_7_8.svg
    :alt: Scène Bouteille de decouplage (Wang 2001 table 7.8)
    :align: center
-   :width: 584px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Bouteille de decouplage (Wang 2001 table 7.8)
 
 **Ce qu'elle montre.** primaire 350 gpm à 40 °F, secondaire 170 gpm à 76 °F
 
-**Nœuds employés** (6 nœuds, 4 liaisons) : Source_P_h ×2, Capteur ×2, Bouteille de découplage, Libelle.
+**Nœuds employés** (7 nœuds, 5 liaisons) : Source_P_h ×2, Capteur ×2, Bouteille de découplage, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Bouteille de decouplage (Wang 2001 table 7.8)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -43,6 +43,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Bouteille de découplage
      - Capteur
      - 14.1 °C ; 3.00 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Débit du tube commun (> 0 : départ vers retour) : 11.4 kg/s ; Valeurs = 11.4 ; Source = Bouteille de découplage
 
 Validation : table 7.8 p. 7.42
 ------------------------------
@@ -71,7 +74,7 @@ Validation : table 7.8 p. 7.42
      - **−0,15 %**
      - ± 0,0600
 
-**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -8,7 +8,7 @@ Distillation - debutaniseur methode courte (UniSim, Foo 2023 ch. 6)
 .. figure:: ../../images/scene_distillation_debutaniseur_methode_courte_unisim_foo_2023_ch_6.svg
    :alt: Scène Distillation - debutaniseur methode courte (UniSim, Foo 2023 ch. 6)
    :align: center
-   :width: 304px
+   :width: 360px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Distillation - debutaniseur methode courte (UniSim, Foo 2023 ch. 6)
 
 **Ce qu'elle montre.** 100 kmol/h iC4/nC4/iC5/nC5/nC6/nC7 10/30/10/15/20/15 %, bulle, 525 kPa, 90 % nC4 au distillat, 90 % iC5 au résidu, R = 1,5 R_min
 
-**Nœuds employés** (2 nœuds, 0 liaisons) : Colonne de distillation (méthode courte), Libelle.
+**Nœuds employés** (3 nœuds, 1 liaisons) : Colonne de distillation (méthode courte), Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Distillation - debutaniseur methode courte (UniSim, Foo 2023 ch. 6)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Foo (éd.), Chemical Engineering Process Simulation, 2e éd., Elsevier 2023, ; ch. 6, Table 6.1 p. 128 et Fig. 6.6 p. 133 (UniSim Design, Peng-Robinson). ; Publié : N_min 6,454 ; N 12,5 ; R 1,69 ; condenseur 50 °C (Table 6.2).
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Rebouilleur : 630.5 kW ; Condenseur : 555.8 kW ; Étage d'alimentation (Kirkbride) : 6.74 ; N_min (étages) : 6.48 ; R_min : 1.12 ; Valeurs = 630.5 ; 555.8 ; 6.74 ; 6.48 ; 1.12 ; Source = Colonne de distillation (méthode courte)
 
 Validation : ch. 6, Table 6.1 p. 128, Fig. 6.6 p. 133, Table 6.2 p. 135
 -----------------------------------------------------------------------
@@ -77,7 +80,7 @@ Validation : ch. 6, Table 6.1 p. 128, Fig. 6.6 p. 133, Table 6.2 p. 135
 
 **Écart connu du modèle, déclaré.** N_min +0,36 %, R -0,47 %, N +1,3 % : alpha constants pris au point de bulle de l'alimentation (CoolProp PR, kij = 0) ; UniSim ne publie pas les siens. Étage d'alimentation (6,6) non calculé : Kirkbride non détenu.
 
-**Conclusion.** Relevé du 2026-12-24 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

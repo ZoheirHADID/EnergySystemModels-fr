@@ -16,7 +16,7 @@ Paroi composite en reseau thermique
 
 **Ce qu'elle montre.** Une paroi extérieure (parpaings, laine de verre, plâtre) montée en réseau thermique : cinq éléments en série, de la convection extérieure à la convection intérieure, entre deux limites à −10 et 20 °C.
 
-**Nœuds employés** (7 nœuds, 6 liaisons) : Élément thermique ×5, Limite thermique ×2.
+**Nœuds employés** (8 nœuds, 7 liaisons) : Élément thermique ×5, Limite thermique ×2, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Paroi composite en reseau thermique**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -52,6 +52,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Intérieur 20 °C
      - Limite thermique
      - Flux fourni au réseau (W) = 91.50 ; Température (°C) = 20.000
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Flux fourni au réseau : -91.5 W ; Valeurs = -91.5 ; Source = Limite thermique
 
 Validation
 ----------

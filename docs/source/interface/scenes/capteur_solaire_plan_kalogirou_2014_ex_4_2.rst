@@ -8,7 +8,7 @@ Capteur solaire plan (Kalogirou 2014 ex. 4.2)
 .. figure:: ../../images/scene_capteur_solaire_plan_kalogirou_2014_ex_4_2.svg
    :alt: Scène Capteur solaire plan (Kalogirou 2014 ex. 4.2)
    :align: center
-   :width: 547px
+   :width: 564px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Capteur solaire plan (Kalogirou 2014 ex. 4.2)
 
 **Ce qu'elle montre.** capteur plan 2 m2, base Ti, 12 h solaire
 
-**Nœuds employés** (4 nœuds, 2 liaisons) : Source_P_h, Capteur solaire thermique, Libelle, Capteur.
+**Nœuds employés** (5 nœuds, 3 liaisons) : Source_P_h, Capteur solaire thermique, Libelle, Capteur, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Capteur solaire plan (Kalogirou 2014 ex. 4.2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -40,6 +40,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Capteur plan 2 m2, 12 h (Kalogirou 4.2)
      - Capteur
      - 59.9 °C ; 2.00 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Rendement instantané : 65.3 % ; Puissance utile : 1.24 kW ; Valeurs = 65.3 ; 1.24 ; Source = Capteur solaire thermique
 
 Validation : Example 4.2 p. 244-245, Table 4.4
 ----------------------------------------------
@@ -65,7 +68,7 @@ Validation : Example 4.2 p. 244-245, Table 4.4
 
 **Écart connu du modèle, déclaré.** +0,18 % : l'ouvrage arrondit DT/Gt à 0,016 (15/950 = 0,01579).
 
-**Conclusion.** Relevé du 2026-12-24 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

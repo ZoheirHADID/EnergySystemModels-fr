@@ -16,7 +16,7 @@
 
 **Ce qu'elle montre.** Le compresseur à vis à port économiseur, cette fois avec une bouteille flash : le liquide y est détendu à la pression intermédiaire, la vapeur de flash entre au port économiseur.
 
-**Nœuds employés** (19 nœuds, 19 liaisons) : Capteur ×9, Détendeur ×2, Compresseur ×2, Bouclage (recyclage), Condenseur, Ballon de flash, Evaporateur, Mélangeur fluides, Libelle.
+**Nœuds employés** (20 nœuds, 24 liaisons) : Capteur ×9, Détendeur ×2, Compresseur ×2, Bouclage (recyclage), Condenseur, Ballon de flash / séparateur, Evaporateur, Mélangeur fluides, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Cycles frigorifiques > 7 - Economiseur a injection totale**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -41,8 +41,8 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Détendeur
      - Q_exp (kW) = 0.000 ; Tcond(°C) = -2.95
    * - Bouteille flash economiseur
-     - Ballon de flash
-     - Fraction vapeur (-) = 0.3680 ; T° flash (°C) = -2.95 ; Chaleur latente (kW) = 63.473
+     - Ballon de flash / séparateur
+     - T° saturation (°C) = -2.95 ; Fraction vapeur (-) = 0.3680 ; T° flash (°C) = -2.95
    * - Detendeur BP
      - Détendeur
      - Q_exp (kW) = 0.000 ; Tcond(°C) = -35.00
@@ -75,7 +75,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - -3.0 °C ; 5.68 bar
    * - …
      - 
-     - 5 autres nœuds non reproduits
+     - 6 autres nœuds non reproduits
 
 Validation
 ----------

@@ -8,7 +8,7 @@ Lit d'oxyde de zinc - gaz naturel (Higman 2003)
 .. figure:: ../../images/scene_lit_d_oxyde_de_zinc_gaz_naturel_higman_2003.svg
    :alt: Scène Lit d'oxyde de zinc - gaz naturel (Higman 2003)
    :align: center
-   :width: 587px
+   :width: 624px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Lit d'oxyde de zinc - gaz naturel (Higman 2003)
 
 **Ce qu'elle montre.** 397 kmol/h de gaz naturel à 100 ppmv de soufre traversent un lit d'oxyde de zinc à 375 °C. Un nœud calcule la durée d'un lit de 50 t, l'autre la charge nécessaire pour un an. Les 8 000 h/an et la pression de 36 bar sont ajoutées : la source ne les donne pas.
 
-**Nœuds employés** (7 nœuds, 4 liaisons) : Source_P_h ×2, Capteur ×2, Lit d'oxyde de zinc (existant), Lit d'oxyde de zinc (dimensionnement), Libelle.
+**Nœuds employés** (9 nœuds, 6 liaisons) : Source_P_h ×2, Capteur ×2, Afficheur multi-signaux ×2, Lit d'oxyde de zinc (existant), Lit d'oxyde de zinc (dimensionnement), Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Lit d'oxyde de zinc - gaz naturel (Higman 2003)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -46,6 +46,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Charge de ZnO pour un an
      - Capteur
      - 375.0 °C ; 36.00 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Soufre retenu : 0.0004 kg/s ; Durée du lit neuf : 7856 h ; Oxyde de zinc consommé par an : 50.9 t/an ; Soufre retenu par an : 10.2 t/an ; Valeurs = 0.0004 ; 7856 ; 50.9 ; 10.2 ; Source = Lit d'oxyde de zinc (existant)
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Soufre retenu : 0.0004 kg/s ; Masse d'oxyde de zinc nécessaire : 50919 kg ; Valeurs = 0.0004 ; 50919 ; Source = Lit d'oxyde de zinc (dimensionnement)
 
 Validation
 ----------

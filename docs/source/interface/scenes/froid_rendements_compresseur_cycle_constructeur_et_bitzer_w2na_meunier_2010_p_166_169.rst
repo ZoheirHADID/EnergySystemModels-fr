@@ -16,7 +16,7 @@ Froid - rendements compresseur, cycle constructeur et Bitzer W2NA (Meunier 2010 
 
 **Ce qu'elle montre.** R-134a −10 / 40 °C (constructeur, aspiration 25 °C ; utilisateur, surchauffe 8 K) et NH3 0 / 50 °C (Bitzer W2NA, 28 m3/h, 6,50 kW arbre) : débits aspirés, rendements volumétrique et effectif
 
-**Nœuds employés** (28 nœuds, 27 liaisons) : Capteur ×12, Bouclage (recyclage) ×3, Compresseur ×3, Condenseur ×3, Détendeur ×3, Evaporateur ×3, Libelle.
+**Nœuds employés** (30 nœuds, 34 liaisons) : Capteur ×12, Bouclage (recyclage) ×3, Compresseur ×3, Condenseur ×3, Détendeur ×3, Evaporateur ×3, Afficheur multi-signaux ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - rendements compresseur, cycle constructeur et Bitzer W2NA (Meunier 2010 p. 166-169)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -177,7 +177,7 @@ Validation : ch. 6, § 6.2.1-6.2.2, tableaux 6.1-6.4 p. 166-169
 
 **Écart connu du modèle, déclaré.** NH3 : Δh0 1 047,6 kJ/kg pour 1 052,44 (−0,46 %, h du liquide à 50 °C du livre), d'où débit +0,5 %, ηv 0,826 pour 0,82 et ηeff 0,788 pour 0,784 ; T2is 129,69 °C pour 129,07 (REFPROP dans le livre). Non contrôlé : « 36,2 m3/h » p. 166, incohérent avec 10,2 dm3/s (= 36,7 m3/h).
 
-**Conclusion.** Relevé du 2026-12-24 : les **18 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **18 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

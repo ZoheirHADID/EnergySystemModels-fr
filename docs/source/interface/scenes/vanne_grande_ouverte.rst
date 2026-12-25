@@ -16,7 +16,7 @@ Vanne grande ouverte
 
 **Ce qu'elle montre.** Le montage en mélange, vanne grande ouverte et bypass fermé.
 
-**Nœuds employés** (14 nœuds, 14 liaisons) : Tuyau droit ×5, Capteur ×3, Source, Vanne 3 voies, Pompe, Vanne TA, Té divergent, Sortie.
+**Nœuds employés** (15 nœuds, 17 liaisons) : Tuyau droit ×5, Capteur ×3, Source, Vanne 3 voies, Pompe, Vanne TA, Té divergent, Sortie, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 3 - Hydraulique > Vanne 3 voies > Vanne grande ouverte**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -64,6 +64,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Q secondaire
      - Capteur
      - 7.3 m³/h
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Pompe secondaire, rendement : 63.8 % ; Pompe secondaire, puissance à l'arbre : 0.471 kW ; Pompe secondaire, débit de fonctionnement : 7.27 m³/h ; Équilibrage émetteurs, débit volumique : 7.27 m³/h ; Té de retour, débit sortie directe : 1.97 kg/s ; Valeurs = 63.8 ; 0.471 ; 7.27 ; 7.27 ; 1.97 ; Source = Pompe, Vanne TA, Té divergent
 
 Validation
 ----------

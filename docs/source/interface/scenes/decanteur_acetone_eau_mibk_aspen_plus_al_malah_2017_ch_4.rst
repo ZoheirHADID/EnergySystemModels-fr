@@ -8,7 +8,7 @@ Decanteur acetone-eau-MIBK (Aspen Plus, Al-Malah 2017 ch. 4)
 .. figure:: ../../images/scene_decanteur_acetone_eau_mibk_aspen_plus_al_malah_2017_ch_4.svg
    :alt: Scène Decanteur acetone-eau-MIBK (Aspen Plus, Al-Malah 2017 ch. 4)
    :align: center
-   :width: 207px
+   :width: 372px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Decanteur acetone-eau-MIBK (Aspen Plus, Al-Malah 2017 ch. 4)
 
 **Ce qu'elle montre.** Flash3 à 50 °C et 1 atm ; 10,177 kg/h d'acétone, 42,865 d'eau, 51,428 de MIBK
 
-**Nœuds employés** (2 nœuds, 0 liaisons) : Flash triphasique (NRTL), Libelle.
+**Nœuds employés** (3 nœuds, 1 liaisons) : Flash triphasique (NRTL), Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Decanteur acetone-eau-MIBK (Aspen Plus, Al-Malah 2017 ch. 4)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Al-Malah, Aspen Plus: Chemical Engineering Applications, Wiley 2017, ch. 4 p. 100 : ; FL1-H2O (acétone 10,177, eau 42,865, MIBK 1,428 kg/h) + MIBK2 50 kg/h, Flash3 à 50 °C, 1 atm, ; NRTL APV88 VLE-IG (Fig. 3.2 p. 73). Publié (Fig. 4.2) : FL2-H2O 45,419 kg/h (eau 0,90), ; FL2-MIBK 59,051 kg/h.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - 1re phase liquide : 59.1 kg/h ; 2e phase liquide : 45.4 kg/h ; Phases présentes : 2.00 ; Valeurs = 59.1 ; 45.4 ; 2.00 ; Source = Flash triphasique (NRTL)
 
 Validation : ch. 4, Fig. 4.2 p. 100 ; NRTL Fig. 3.2 p. 73
 ---------------------------------------------------------
@@ -77,7 +80,7 @@ Validation : ch. 4, Fig. 4.2 p. 100 ; NRTL Fig. 3.2 p. 73
 
 **Écart connu du modèle, déclaré.** Aucun au-delà de l'arrondi d'affichage d'Aspen (3 décimales) : mêmes paramètres NRTL, même modèle gamma-phi ; ThreePhaseFlash délègue à thermo. Spécification de conception (Fig. 4.8) : 193,32 kg/h de MIBK contre 192,877 (+0,23 %), test_three_phase_flash.py.
 
-**Conclusion.** Relevé du 2026-12-24 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

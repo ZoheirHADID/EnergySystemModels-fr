@@ -16,7 +16,7 @@ Montage en repartition-decharge
 
 **Ce qu'elle montre.** Vanne 3 voies en montage **en répartition** (décharge) : la vanne partage le débit primaire entre l'utilisateur et un circuit de décharge.
 
-**Nœuds employés** (14 nœuds, 14 liaisons) : Tuyau droit ×4, Capteur ×3, Vanne TA ×2, Source, Pompe, Vanne 3 voies, Té convergent, Sortie.
+**Nœuds employés** (15 nœuds, 17 liaisons) : Tuyau droit ×4, Capteur ×3, Vanne TA ×2, Source, Pompe, Vanne 3 voies, Té convergent, Sortie, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 3 - Hydraulique > Vanne 3 voies > Montage en repartition-decharge**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -61,6 +61,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Pompe primaire
      - Capteur
      - 70.0 °C
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Pompe primaire, rendement : 65.7 % ; Pompe primaire, puissance à l'arbre : 0.534 kW ; Pompe primaire, débit de fonctionnement : 9.66 m³/h ; Équilibrage circuit, débit volumique : 6.44 m³/h ; Équilibrage décharge, débit volumique : 3.21 m³/h ; Valeurs = 65.7 ; 0.534 ; 9.66 ; 6.44 ; 3.21 ; Source = Pompe, Vanne TA, Vanne TA
 
 Validation
 ----------

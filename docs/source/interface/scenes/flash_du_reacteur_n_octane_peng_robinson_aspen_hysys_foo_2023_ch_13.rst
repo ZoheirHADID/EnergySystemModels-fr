@@ -8,7 +8,7 @@ Flash du reacteur n-octane, Peng-Robinson (Aspen HYSYS, Foo 2023 ch. 13)
 .. figure:: ../../images/scene_flash_du_reacteur_n_octane_peng_robinson_aspen_hysys_foo_2023_ch_13.svg
    :alt: Scène Flash du reacteur n-octane, Peng-Robinson (Aspen HYSYS, Foo 2023 ch. 13)
    :align: center
-   :width: 498px
+   :width: 536px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Flash du reacteur n-octane, Peng-Robinson (Aspen HYSYS, Foo 2023 ch. 13)
 
 **Ce qu'elle montre.** 15,585 kmol/h C2H4/iC4/N2/nC4/nC8, 93 °C, 13 psia
 
-**Nœuds employés** (3 nœuds, 1 liaisons) : Source, Flash multi-constituants, Libelle.
+**Nœuds employés** (4 nœuds, 2 liaisons) : Source, Flash multi-constituants, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Flash du reacteur n-octane, Peng-Robinson (Aspen HYSYS, Foo 2023 ch. 13)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -40,6 +40,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Foo (éd.), Chemical Engineering Process Simulation, 2e éd., Elsevier 2023, ; ch. 13, Table 13.4 p. 290 (Aspen HYSYS, Peng-Robinson) : courants 2 (vapeur) ; et 3 (liquide) à 93 °C / 13 psia. Publié : V = 6,141 kmol/h, L = 9,443.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Debit molaire liquide : 9.44 ; Debit molaire vapeur : 6.14 ; Taux de vaporisation V/F : 0.394 ; Valeurs = 9.44 ; 6.14 ; 0.394 ; Source = Flash multi-constituants
 
 Validation : ch. 13, Table 13.4 p. 290 (courants 2 et 3)
 --------------------------------------------------------
@@ -95,7 +98,7 @@ Validation : ch. 13, Table 13.4 p. 290 (courants 2 et 3)
 
 **Écart connu du modèle, déclaré.** V 6,1424 contre 6,141 (+0,02 %) ; n-octane vapeur 2,549 contre 2,538 (+0,4 %), n-butane 2,098 contre 2,107 (-0,4 %) : PR de CoolProp, kij = 0, constantes critiques de la banque HYSYS non publiées.
 
-**Conclusion.** Relevé du 2026-12-24 : les **7 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **7 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

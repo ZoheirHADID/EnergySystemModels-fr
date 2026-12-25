@@ -8,7 +8,7 @@ Rechauffeur ouvert (Moran 2003 ex. 8.4)
 .. figure:: ../../images/scene_rechauffeur_ouvert_moran_2003_ex_8_4.svg
    :alt: Scène Rechauffeur ouvert (Moran 2003 ex. 8.4)
    :align: center
-   :width: 522px
+   :width: 589px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Rechauffeur ouvert (Moran 2003 ex. 8.4)
 
 **Ce qu'elle montre.** réchauffeur ouvert 0,7 MPa, soutirage y = 0,1966
 
-**Nœuds employés** (5 nœuds, 3 liaisons) : Source_P_h ×2, Mélangeur fluides, Libelle, Capteur.
+**Nœuds employés** (6 nœuds, 4 liaisons) : Source_P_h ×2, Mélangeur fluides, Libelle, Capteur, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Rechauffeur ouvert (Moran 2003 ex. 8.4)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -40,6 +40,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Mélangeur
      - Capteur
      - 164.9 °C ; 7.00 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Débit mélangé : 1.00 kg/s ; Valeurs = 1.00 ; Source = Mélangeur fluides
 
 Validation : ch. 8, Example 8.4 p. 204-206
 ------------------------------------------
@@ -70,7 +73,7 @@ Validation : ch. 8, Example 8.4 p. 204-206
 
 **Écart connu du modèle, déclaré.** -2,6e-5 sur h6 : y publié arrondi à 4 chiffres.
 
-**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

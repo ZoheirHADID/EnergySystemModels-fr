@@ -16,7 +16,7 @@ Rankine - centrale a vapeur
 
 **Ce qu'elle montre.** Un cycle de Rankine idéal à vapeur d'eau : 1 kg/s de condensat à 26 °C et 0,0356 bar, pompé à 128 bar (nœud compresseur, rendement 1), vaporisé et surchauffé de 117,4 K, détendu dans une turbine isentropique jusqu'à 0,0356 bar puis condensé, avec des nœuds *Sortie* branchés entre chaque organe pour lire l'état du fluide.
 
-**Nœuds employés** (14 nœuds, 13 liaisons) : Sortie ×5, Capteur ×4, Evaporateur, Source, Compresseur, Turbine, Condenseur.
+**Nœuds employés** (15 nœuds, 17 liaisons) : Sortie ×5, Capteur ×4, Evaporateur, Source, Compresseur, Turbine, Condenseur, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Rankine - centrale a vapeur**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -73,6 +73,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Condenseur
      - Capteur
      - 27.0 °C ; 0.04 bar
+   * - …
+     - 
+     - 1 autres nœuds non reproduits
 
 Validation
 ----------

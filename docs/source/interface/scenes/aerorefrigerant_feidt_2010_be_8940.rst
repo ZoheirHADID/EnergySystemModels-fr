@@ -8,7 +8,7 @@ Aerorefrigerant (Feidt 2010 BE 8940)
 .. figure:: ../../images/scene_aerorefrigerant_feidt_2010_be_8940.svg
    :alt: Scène Aerorefrigerant (Feidt 2010 BE 8940)
    :align: center
-   :width: 637px
+   :width: 687px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Aerorefrigerant (Feidt 2010 BE 8940)
 
 **Ce qu'elle montre.** hydrocarbure léger 180 kg/s 165 -> 95 °C, air 25 °C, U 540, 5 rangs
 
-**Nœuds employés** (6 nœuds, 4 liaisons) : Source ×2, Capteur ×2, Aéroréfrigérant (dimensionnement), Libelle.
+**Nœuds employés** (7 nœuds, 5 liaisons) : Source ×2, Capteur ×2, Aéroréfrigérant (dimensionnement), Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Aerorefrigerant (Feidt 2010 BE 8940)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -49,6 +49,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Aéroréfrigérant (Feidt § 3.3.10)
      - Capteur
      - 90.5 °C ; 1.01 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance évacuée : 29.0 MW ; Puissance avant arrondi des moteurs : 99.6 kW ; Surface ailetée totale : 15377 m² ; Emprise au sol : 120.0 m² ; Valeurs = 29.0 ; 99.6 ; 15377 ; 120.0 ; Source = Aéroréfrigérant (dimensionnement)
 
 Validation : § 3.3.10, tableaux 7 et 8, p. BE 8 940-16/-17
 ----------------------------------------------------------
@@ -104,7 +107,7 @@ Validation : § 3.3.10, tableaux 7 et 8, p. BE 8 940-16/-17
 
 **Écart connu du modèle, déclaré.** Surface ailetée 15 377 m2 pour 15 375 : la source arrondit la surface nue par faisceau à 375 m2. Propriétés imposées aux valeurs de la source (options cp / rho) ; référence du débit d'air 20 °C, défaut du modèle (l'ancienne référence, T ambiante minimale, donne 99,7 m3/s au lieu de 94,6).
 
-**Conclusion.** Relevé du 2026-12-24 : les **7 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **7 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

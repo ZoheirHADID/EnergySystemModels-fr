@@ -16,7 +16,7 @@ Vanne d isolement fermee
 
 **Ce qu'elle montre.** Deux circuits en parallèle, dont l'un est fermé par sa vanne d'isolement.
 
-**Nœuds employés** (15 nœuds, 15 liaisons) : Tuyau droit ×3, Capteur ×3, Vanne d'isolement (Gate) ×2, Vanne TA ×2, Source, Pompe, Té divergent, Té convergent, Sortie.
+**Nœuds employés** (16 nœuds, 18 liaisons) : Tuyau droit ×3, Capteur ×3, Vanne d'isolement (Gate) ×2, Vanne TA ×2, Source, Pompe, Té divergent, Té convergent, Sortie, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 3 - Hydraulique > Regulation > Vanne d isolement fermee**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -67,6 +67,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Pompe
      - Capteur
      - 20.0 °C
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Pompe, rendement : 72.8 % ; Pompe, puissance à l'arbre : 2.40 kW ; Pompe, débit de fonctionnement : 24.8 m³/h ; Équilibrage A, débit volumique : 24.8 m³/h ; Départ, débit sortie directe : 6.88 kg/s ; Valeurs = 72.8 ; 2.40 ; 24.8 ; 24.8 ; 6.88 ; Source = Pompe, Vanne TA, Té divergent
 
 Validation
 ----------

@@ -8,7 +8,7 @@ Procede - courants a constituants relies (Al-Malah 2017, Haydary 2019)
 .. figure:: ../../images/scene_procede_courants_a_constituants_relies_al_malah_2017_haydary_2019.svg
    :alt: Scène Procede - courants a constituants relies (Al-Malah 2017, Haydary 2019)
    :align: center
-   :width: 493px
+   :width: 662px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Procede - courants a constituants relies (Al-Malah 2017, Haydary 2019)
 
 **Ce qu'elle montre.** scène livrée dont la description reste à rédiger.
 
-**Nœuds employés** (21 nœuds, 13 liaisons) : Sortie ×7, Source ×6, Libelle ×4, Réacteur agité continu (liquide), Réacteur piston (gaz), Absorbeur / stripper de Kremser, Cristalliseur évaporatif.
+**Nœuds employés** (23 nœuds, 17 liaisons) : Sortie ×7, Source ×6, Libelle ×4, Afficheur multi-signaux ×2, Réacteur agité continu (liquide), Réacteur piston (gaz), Absorbeur / stripper de Kremser, Cristalliseur évaporatif.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Procede - courants a constituants relies (Al-Malah 2017, Haydary 2019)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 

@@ -8,7 +8,7 @@ Batterie froide seche (ASHRAE 2008 ch. 22 ex. 1)
 .. figure:: ../../images/scene_batterie_froide_seche_ashrae_2008_ch_22_ex_1.svg
    :alt: Scène Batterie froide seche (ASHRAE 2008 ch. 22 ex. 1)
    :align: center
-   :width: 575px
+   :width: 585px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Batterie froide seche (ASHRAE 2008 ch. 22 ex. 1)
 
 **Ce qu'elle montre.** air standard 4,2 m3/s refroidi de 29,5 à 24 °C, batterie sèche
 
-**Nœuds employés** (4 nœuds, 2 liaisons) : Air Supply, Cooling Coil Sensible, Libelle, Capteur air humide.
+**Nœuds employés** (5 nœuds, 3 liaisons) : Air Supply, Cooling Coil Sensible, Libelle, Capteur air humide, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Batterie froide seche (ASHRAE 2008 ch. 22 ex. 1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -43,6 +43,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Batterie froide sèche -> 24 °C
      - Capteur air humide
      - 24.0 °C ; 0 % HR
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance thermique : -27.9 kW ; Valeurs = -27.9 ; Source = Cooling Coil Sensible
 
 Validation : ch. 22, Example 1 p. 22.8
 --------------------------------------
@@ -68,7 +71,7 @@ Validation : ch. 22, Example 1 p. 22.8
 
 **Écart connu du modèle, déclaré.** cp de l'exemple arrondi à 1,0 kJ/(kg.K) ; la classe utilise l'enthalpie de l'air humide (1,006 pour W = 0) : +0,6 %.
 
-**Conclusion.** Relevé du 2026-12-24 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

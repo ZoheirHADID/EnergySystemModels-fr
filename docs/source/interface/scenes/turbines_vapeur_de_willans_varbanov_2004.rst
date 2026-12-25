@@ -8,7 +8,7 @@ Turbines vapeur de Willans (Varbanov 2004)
 .. figure:: ../../images/scene_turbines_vapeur_de_willans_varbanov_2004.svg
    :alt: Scène Turbines vapeur de Willans (Varbanov 2004)
    :align: center
-   :width: 561px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Turbines vapeur de Willans (Varbanov 2004)
 
 **Ce qu'elle montre.** HP 42 bara / 400 °C -> MP 9,6 bara, turbines T3 et T4
 
-**Nœuds employés** (13 nœuds, 8 liaisons) : Source ×4, Turbine vapeur (Willans) ×4, Capteur ×4, Libelle.
+**Nœuds employés** (15 nœuds, 12 liaisons) : Source ×4, Turbine vapeur (Willans) ×4, Capteur ×4, Afficheur multi-signaux ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Turbines vapeur de Willans (Varbanov 2004)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -70,6 +70,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Turbine T4, Fig. 25 (67,4 t/h)
      - Capteur
      - 256.7 °C ; 9.60 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance maxi : 4.54 MW ; Puissance : 0.092 MW ; Δh isentropique : 367.7 kJ/kg ; Valeurs = 4.54 ; 0.092 ; 367.7 ; Source = Turbine vapeur (Willans)
+   * - …
+     - 
+     - 1 autres nœuds non reproduits
 
 Validation : étude de cas, Table 9 p. 574, Fig. 24 et 25
 --------------------------------------------------------
@@ -110,7 +116,7 @@ Validation : étude de cas, Table 9 p. 574, Fig. 24 et 25
 
 **Écart connu du modèle, déclaré.** <= 0,6 % à charge partielle, <= 0,07 % à pleine charge : delta h isentropique CoolProp (IAPWS-95) contre les tables de vapeur des auteurs.
 
-**Conclusion.** Relevé du 2026-12-24 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -8,7 +8,7 @@ Refroidisseur evaporatif indirect (ASHRAE 2008 ch. 40 fig. 5)
 .. figure:: ../../images/scene_refroidisseur_evaporatif_indirect_ashrae_2008_ch_40_fig_5.svg
    :alt: Scène Refroidisseur evaporatif indirect (ASHRAE 2008 ch. 40 fig. 5)
    :align: center
-   :width: 539px
+   :width: 587px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Refroidisseur evaporatif indirect (ASHRAE 2008 ch. 40 fig. 5)
 
 **Ce qu'elle montre.** air neuf 39 / 21,1 °C, reprise 17 °C humide, sortie 23 °C sec
 
-**Nœuds employés** (4 nœuds, 2 liaisons) : Air Supply, Refroidisseur évaporatif, Capteur air humide, Libelle.
+**Nœuds employés** (5 nœuds, 3 liaisons) : Air Supply, Refroidisseur évaporatif, Capteur air humide, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Refroidisseur evaporatif indirect (ASHRAE 2008 ch. 40 fig. 5)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -43,6 +43,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = ASHRAE HVAC Systems and Equipment 2008 (SI), ch. 40, Fig. 5 p. 40.3-40.4 ; Air neuf 39 / 21,1 °C refroidi indirectement par de l'air de reprise à ; 17 °C humide. Publié : 23 °C sec, 15,8 °C humide en sortie.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance sensible : -18.2 kW ; HR sortie : 47.5 % ; Valeurs = -18.2 ; 47.5 ; Source = Refroidisseur évaporatif
 
 Validation : ch. 40, Fig. 5 p. 40.3-40.4
 ----------------------------------------
@@ -71,7 +74,7 @@ Validation : ch. 40, Fig. 5 p. 40.3-40.4
      - **+0,00 %**
      - ± 0,0100
 
-**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

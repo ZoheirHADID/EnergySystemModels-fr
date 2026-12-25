@@ -8,7 +8,7 @@ Froid - chambre froide (Dincer 2003)
 .. figure:: ../../images/scene_froid_chambre_froide_dincer_2003.svg
    :alt: Scène Froid - chambre froide (Dincer 2003)
    :align: center
-   :width: 183px
+   :width: 391px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -18,7 +18,7 @@ Froid - chambre froide (Dincer 2003)
 
 - I. Dincer, Refrigeration Systems and Applications (2003), exemple 6.1, p. 405 et 406 : chambre de 20 x 10 x 10 m, 50 t par jour, air extérieur à 45 °C. Publié : parois 11 540 W, produits 12 114 W, air 10 467 W, dégivrage 1 406 W, total 40 179 W et machine de 53 573 W sur 18 h. Le total calculé est 0,5 % plus bas : la source compte les 1 250 W de ventilateurs pour 1 250 kcal/h.
 
-**Nœuds employés** (2 nœuds, 0 liaisons) : Chambre froide (bilan frigorifique), Libelle.
+**Nœuds employés** (3 nœuds, 1 liaisons) : Chambre froide (bilan frigorifique), Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - chambre froide (Dincer 2003)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -39,6 +39,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = I. Dincer, Refrigeration Systems and Applications (2003), exemple 6.1, p. 405 et 406 : chambre de 20 x 10 x 10 m, ; 50 t par jour, air extérieur à 45 °C. Publié : parois 11 540 W, produits 12 114 W, air 10 467 W, dégivrage ; 1 406 W, total 40 179 W et machine de 53 573 W sur 18 h. Le total calculé est 0,5 % plus bas : la source compte ; les 1 250 W de ventilateurs pour 1 250 kcal/h.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance de la machine : 53.3 kW ; Charge moyenne sur 24 h : 40.0 kW ; Produits (moyenne sur 24 h) : 12.1 kW ; Parois : 11.5 kW ; Entrée d'air : 10.5 kW ; Entrée d'air, part sensible : 4692 W ; Éclairage, personnes, ventilateurs : 4448 W ; Dégivrage : 1407 W ; Valeurs = 53.3 ; 40.0 ; 12.1 ; 11.5 ; 10.5 ; 4692 ; 4448 ; 1407 ; Source = Chambre froide (bilan frigorifique)
 
 Validation
 ----------

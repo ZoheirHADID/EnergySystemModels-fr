@@ -1527,7 +1527,11 @@ def _cas_audit() -> dict:
         tests = [t.name for t in sorted(CATALOGUE_CAS.glob("test_*.py"))
                  if re.search(rf"^(from|import) {f.stem}\b", t.read_text(encoding="utf-8"), re.M)]
         for scene, contenu in importlib.import_module(f.stem).SCENES.items():
-            out[f"{vp.dossier(scene)}/{scene}"] = (contenu[1], tests[0] if tests else f.name)
+            essai = tests[0] if tests else f.name
+            if hasattr(contenu, "points"):      # objet « Cas » des lots de Gicquel : lu par son propre test
+                out[f"{vp.dossier(scene)}/{scene}"] = (("cas", contenu, essai), essai)
+            else:
+                out[f"{vp.dossier(scene)}/{scene}"] = (contenu[1], essai)
     return out
 
 
@@ -1535,19 +1539,43 @@ def _controles_audit(fenetre, attendus) -> list[tuple]:
     """(nœud, libellé du résultat, attendu, tolérance relative, valeur lue ou None)."""
     par_titre = {n.title: n for n in fenetre.scene.nodes}
     out = []
+    if attendus and attendus[0] == "cas":
+        # lots de Gicquel : points et bilan lus par la fonction `ecarts` du test du lot, telle quelle
+        import importlib
+        _, cas, essai = attendus
+        try:
+            lus = importlib.import_module(essai[:-3]).ecarts(fenetre, cas)
+        except Exception as exc:
+            return [(f"lecture impossible ({type(exc).__name__})", "", 0.0, 0.0, None)]
+        noms = {"F": "Débit (kg/s)", "P": "Pression (bar)", "h": "Enthalpie (kJ/kg)", "T": "Température (°C)", "x": "Titre"}
+        for libelle, calcule, publie, tol_abs in lus:
+            m = re.match(r"^(.*) \[(\d+)\] (\S+)$", str(libelle))
+            if m and m.group(1) in par_titre:       # « nœud [sortie] grandeur » : nœud et grandeur séparés
+                n, g = par_titre[m.group(1)], m.group(3)
+                titre = m.group(1) + (f", sortie {int(m.group(2)) + 1}" if len(getattr(n, "outputs", [])) > 2 else "")
+                grandeur = noms.get(g) or dict(getattr(n, "RESULTS", None) or []).get(g, g)
+            else:
+                titre, grandeur = str(libelle)[:1].upper() + str(libelle)[1:], "Bilan de la scène"
+            out.append((titre, grandeur, float(publie), float(tol_abs) / max(abs(float(publie)), 1e-12), float(calcule)))
+        return out
     for controle in attendus:
         if len(controle) == 5:      # (nœud, sortie, F | T | x, publié, tolérance absolue) : état d'un courant
             titre, sortie, nom, attendu, tol_abs = controle
-            libelle = {"F": "Débit (kg/s)", "T": "Température (°C)", "x": "Titre"}.get(nom, nom)
+            n = par_titre[titre]
+            libelle = {"F": "Débit (kg/s)", "P": "Pression (bar)", "h": "Enthalpie (kJ/kg)", "T": "Température (°C)",
+                       "x": "Titre"}.get(nom) or dict(getattr(n, "RESULTS", None) or []).get(nom.lstrip("-"), nom)
             try:
                 from CoolProp.CoolProp import PropsSI
-                v = par_titre[titre].value
-                v = v[sortie] if isinstance(v[0], (list, tuple)) else v
-                if nom == "F":
-                    lu = float(v[1])
+                if sortie is None:              # résultat affiché du nœud (« -clé » : opposé)
+                    lu = (-1 if nom[0] == "-" else 1) * float(str(n.get_result_text(nom.lstrip("-"))).split()[0])
                 else:
-                    lu = PropsSI("T" if nom == "T" else "Q", "P", v[2] * 1e5, "H", v[3] * 1e3, v[0])
-                    lu = lu - 273.15 if nom == "T" else lu
+                    v = n.value
+                    v = v[sortie] if isinstance(v[0], (list, tuple)) else v
+                    if nom in ("F", "P", "h"):
+                        lu = float(v["_FPh".index(nom)])
+                    else:
+                        lu = PropsSI("T" if nom == "T" else "Q", "P", v[2] * 1e5, "H", v[3] * 1e3, v[0])
+                        lu = lu - 273.15 if nom == "T" else lu
             except Exception:
                 lu = None
             out.append((titre, libelle, float(attendu), float(tol_abs) / max(abs(float(attendu)), 1e-12), lu))
@@ -1914,7 +1942,10 @@ def main() -> None:
     os.chdir(tempfile.gettempdir())
     cas_par_scene = _cas_publies()
     livrees = sorted(p.relative_to(racine).as_posix() for p in racine.rglob("*.json"))
-    audit = _cas_audit()
+    # un générateur range sa scène par `vp.dossier` ; le menu Exemples peut la classer ailleurs
+    # (`exemples_classement`) : la scène est retrouvée par son nom de fichier.
+    par_nom = {Path(r).name: r for r in livrees}
+    audit = {par_nom.get(Path(k).name, k): v for k, v in _cas_audit().items()}
     # Arguments : morceaux de noms de scènes à refaire seules (index complété, autres pages intactes).
     filtres = sys.argv[1:]
     if filtres:

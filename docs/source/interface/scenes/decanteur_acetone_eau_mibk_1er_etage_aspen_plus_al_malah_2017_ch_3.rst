@@ -8,7 +8,7 @@ Decanteur acetone-eau-MIBK, 1er etage (Aspen Plus, Al-Malah 2017 ch. 3)
 .. figure:: ../../images/scene_decanteur_acetone_eau_mibk_1er_etage_aspen_plus_al_malah_2017_ch_3.svg
    :alt: Scène Decanteur acetone-eau-MIBK, 1er etage (Aspen Plus, Al-Malah 2017 ch. 3)
    :align: center
-   :width: 207px
+   :width: 372px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Decanteur acetone-eau-MIBK, 1er etage (Aspen Plus, Al-Malah 2017 ch. 3)
 
 **Ce qu'elle montre.** Flash3 à 50 °C et 1 atm ; 100 kg/h d'acétone-eau 50/50 + 100 kg/h de MIBK
 
-**Nœuds employés** (2 nœuds, 0 liaisons) : Flash triphasique (NRTL), Libelle.
+**Nœuds employés** (3 nœuds, 1 liaisons) : Flash triphasique (NRTL), Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Decanteur acetone-eau-MIBK, 1er etage (Aspen Plus, Al-Malah 2017 ch. 3)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Al-Malah, Aspen Plus: Chemical Engineering Applications, Wiley 2017, ch. 3 p. 90 : ; 100 kg/h d'acétone-eau 50/50 + 100 kg/h de MIBK, Flash3 à 50 °C, 1 atm, NRTL APV88 VLE-IG. ; Publié (Fig. 4.2 p. 100) : FL1-H2O 54,47 kg/h (eau 0,787), FL1-MIBK 145,53 kg/h.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - 1re phase liquide : 145.5 kg/h ; 2e phase liquide : 54.5 kg/h ; Phases présentes : 2.00 ; Valeurs = 145.5 ; 54.5 ; 2.00 ; Source = Flash triphasique (NRTL)
 
 Validation : ch. 3 p. 90 ; résultats Fig. 4.2 p. 100 ; NRTL Fig. 3.2 p. 73
 --------------------------------------------------------------------------
@@ -72,7 +75,7 @@ Validation : ch. 3 p. 90 ; résultats Fig. 4.2 p. 100 ; NRTL Fig. 3.2 p. 73
 
 **Écart connu du modèle, déclaré.** Aucun au-delà de l'arrondi d'affichage d'Aspen : mêmes paramètres NRTL.
 
-**Conclusion.** Relevé du 2026-12-24 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

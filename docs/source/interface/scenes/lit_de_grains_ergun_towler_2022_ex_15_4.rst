@@ -8,7 +8,7 @@ Lit de grains Ergun (Towler 2022 ex. 15.4)
 .. figure:: ../../images/scene_lit_de_grains_ergun_towler_2022_ex_15_4.svg
    :alt: Scène Lit de grains Ergun (Towler 2022 ex. 15.4)
    :align: center
-   :width: 574px
+   :width: 580px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Lit de grains Ergun (Towler 2022 ex. 15.4)
 
 **Ce qu'elle montre.** lit R150 : billes 1,588 mm, eps 0,4, L 1,262 m, D 1,829 m
 
-**Nœuds employés** (4 nœuds, 2 liaisons) : Source_P_h, Lit de grains (Ergun), Libelle, Capteur.
+**Nœuds employés** (5 nœuds, 3 liaisons) : Source_P_h, Lit de grains (Ergun), Libelle, Capteur, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Lit de grains Ergun (Towler 2022 ex. 15.4)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : « convergence non mesurée » (une passe unique ne prouve rien).
 
@@ -40,6 +40,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Lit R150 (Ergun 150 / 1,75)
      - Capteur
      - 450.8 °C ; 134.56 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Reynolds de grain : 451.4 ; Lambda du lit : 36.6 ; Vitesse en fût vide : 1.07 m/s ; Perte de charge : 73101 Pa ; Valeurs = 451.4 ; 36.6 ; 1.07 ; 73101 ; Source = Lit de grains (Ergun)
 
 Validation : Example 15.4 p. 552, éq. 15.28
 -------------------------------------------
@@ -70,7 +73,7 @@ Validation : Example 15.4 p. 552, éq. 15.28
 
 **Écart connu du modèle, déclaré.** dP +0,10 % : vitesse arrondie à 1,073 m/s dans l'ouvrage.
 
-**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

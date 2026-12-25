@@ -8,7 +8,7 @@ Reformage du methane a l'equilibre (Haydary 2019 ex. 5.2)
 .. figure:: ../../images/scene_reformage_du_methane_a_l_equilibre_haydary_2019_ex_5_2.svg
    :alt: Scène Reformage du methane a l'equilibre (Haydary 2019 ex. 5.2)
    :align: center
-   :width: 228px
+   :width: 384px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Reformage du methane a l'equilibre (Haydary 2019 ex. 5.2)
 
 **Ce qu'elle montre.** 90 kmol/h CH4 + 235 kmol/h H2O à 34 bar, équilibre à 900 °C
 
-**Nœuds employés** (2 nœuds, 0 liaisons) : Réacteur d'équilibre (Gibbs), Libelle.
+**Nœuds employés** (3 nœuds, 1 liaisons) : Réacteur d'équilibre (Gibbs), Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Reformage du methane a l'equilibre (Haydary 2019 ex. 5.2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Haydary 2019, Example 5.2 p. 108-109, Figure 5.15 p. 111 (HYSYS) ; 90 kmol/h CH4 + 235 kmol/h H2O, équilibre à 900 °C et 34 bar. ; Lu sur la figure : H2 0,50 ; H2O 0,30 ; CO 0,10 ; CO2 0,05 ; CH4 0,04.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance échangée : 4347 kW ; Valeurs = 4347 ; Source = Réacteur d'équilibre (Gibbs)
 
 Validation : ch. 5, Example 5.2 p. 108-109, Fig. 5.15 p. 111
 ------------------------------------------------------------
@@ -82,7 +85,7 @@ Validation : ch. 5, Example 5.2 p. 108-109, Fig. 5.15 p. 111
 
 **Écart connu du modèle, déclaré.** Valeurs publiées lues sur un graphique (± 0,01). Ke du reformage à 900 °C : 1 491 bar² (NASA/Cantera) contre 1 202 (HYSYS, corrélation extrapolée au-delà de 426,85 °C).
 
-**Conclusion.** Relevé du 2026-12-24 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

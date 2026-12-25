@@ -8,7 +8,7 @@ Reacteur agite ethylbenzene (Al-Malah 2017 ch. 15)
 .. figure:: ../../images/scene_reacteur_agite_ethylbenzene_al_malah_2017_ch_15.svg
    :alt: Scène Reacteur agite ethylbenzene (Al-Malah 2017 ch. 15)
    :align: center
-   :width: 244px
+   :width: 405px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Reacteur agite ethylbenzene (Al-Malah 2017 ch. 15)
 
 **Ce qu'elle montre.** 0,1 kmol/s d'éthylène + 0,2 kmol/s de benzène, RCSTR 60 m3 à 400 K et 15 bar
 
-**Nœuds employés** (2 nœuds, 0 liaisons) : Réacteur agité continu (liquide), Libelle.
+**Nœuds employés** (3 nœuds, 1 liaisons) : Réacteur agité continu (liquide), Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Reacteur agite ethylbenzene (Al-Malah 2017 ch. 15)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Al-Malah, Aspen Plus: Chemical Engineering Applications, Wiley 2017, ch. 15 p. 410-420 : ; E + B -> EB, E + EB -> DEB, B + DEB -> 2 EB (Luyben, éq. 15.7-15.9), RCSTR liquide, PSRK chez Aspen. ; Publié (Fig. 15.11, 15.19) : éthylène 0,013 kmol/s, X = 0,87, Q = -8,083 MW. ; Ici SRK : 0,01248 kmol/s, X = 0,8752, Q = -8,185 MW (+1,3 %) : écart déclaré.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance reçue : -8185 kW ; Débit volumique de sortie : 0.027 m³/s ; Conversion du 1er réactif : 0.875 ; Valeurs = -8185 ; 0.027 ; 0.875 ; Source = Réacteur agité continu (liquide)
 
 Validation : ch. 15, Fig. 15.11 p. 416 et Fig. 15.19 p. 420
 -----------------------------------------------------------
@@ -72,7 +75,7 @@ Validation : ch. 15, Fig. 15.11 p. 416 et Fig. 15.19 p. 420
 
 **Écart connu du modèle, déclaré.** SRK (kij = 0) au lieu du PSRK d'Aspen (UNIFAC, Mathias-Copeman, paramètres non publiés) : éthylène 0,01248 kmol/s pour 0,013 (-4 %), Qv -2,2 %, Q +1,3 % (enthalpie du benzène liquide d'alimentation +0,5 %). DOCUMENTÉ, NON CORRIGÉ.
 
-**Conclusion.** Relevé du 2026-12-24 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

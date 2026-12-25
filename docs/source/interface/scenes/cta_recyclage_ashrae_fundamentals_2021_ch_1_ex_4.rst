@@ -8,7 +8,7 @@ CTA recyclage (ASHRAE Fundamentals 2021 ch. 1 ex. 4)
 .. figure:: ../../images/scene_cta_recyclage_ashrae_fundamentals_2021_ch_1_ex_4.svg
    :alt: Scène CTA recyclage (ASHRAE Fundamentals 2021 ch. 1 ex. 4)
    :align: center
-   :width: 580px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ CTA recyclage (ASHRAE Fundamentals 2021 ch. 1 ex. 4)
 
 **Ce qu'elle montre.** mélange de 2 m3/s d'air neuf et 6,25 m3/s d'air recyclé
 
-**Nœuds employés** (6 nœuds, 4 liaisons) : Air Supply ×2, CTA recyclage air, AirOutput, Libelle, Capteur air humide.
+**Nœuds employés** (7 nœuds, 5 liaisons) : Air Supply ×2, CTA recyclage air, AirOutput, Libelle, Capteur air humide, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > CTA recyclage (ASHRAE Fundamentals 2021 ch. 1 ex. 4)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -49,6 +49,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Caisson de mélange
      - Capteur air humide
      - 19.6 °C ; 58 % HR
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Débit soufflage : 9.90 kg/s ; Taux recyclage : 75.8 % ; Valeurs = 9.90 ; 75.8 ; Source = CTA recyclage air
 
 Validation : ch. 1, Example 4 p. 1.14
 -------------------------------------
@@ -79,7 +82,7 @@ Validation : ch. 1, Example 4 p. 1.14
 
 **Écart connu du modèle, déclaré.** +0,13 K : lecture du diagramme à la règle.
 
-**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

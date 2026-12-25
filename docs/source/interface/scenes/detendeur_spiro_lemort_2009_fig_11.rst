@@ -8,7 +8,7 @@ Detendeur spiro (Lemort 2009 fig. 11)
 .. figure:: ../../images/scene_detendeur_spiro_lemort_2009_fig_11.svg
    :alt: Scène Detendeur spiro (Lemort 2009 fig. 11)
    :align: center
-   :width: 567px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Detendeur spiro (Lemort 2009 fig. 11)
 
 **Ce qu'elle montre.** R-123 10,03 bar / 142 °C, 2 296 tr/min, rapports de pression 3 à 10
 
-**Nœuds employés** (16 nœuds, 10 liaisons) : Source ×5, Détendeur spiro ORC (Lemort) ×5, Capteur ×5, Libelle.
+**Nœuds employés** (18 nœuds, 15 liaisons) : Source ×5, Détendeur spiro ORC (Lemort) ×5, Capteur ×5, Afficheur multi-signaux ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Detendeur spiro (Lemort 2009 fig. 11)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -75,7 +75,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - 95.5 °C ; 2.01 bar
    * - …
      - 
-     - 2 autres nœuds non reproduits
+     - 4 autres nœuds non reproduits
 
 Validation : Fig. 11 p. 3101, Table 3 p. 3100
 ---------------------------------------------
@@ -121,7 +121,7 @@ Validation : Fig. 11 p. 3101, Table 3 p. 3100
 
 **Écart connu du modèle, déclaré.** Valeurs publiées en figure seulement : tolérance de lecture 0,01, pas une validation fine ; les 39 points d'essai (Fig. 8-10) ne sont pas rejoués.
 
-**Conclusion.** Relevé du 2026-12-24 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

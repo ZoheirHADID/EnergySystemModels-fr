@@ -16,7 +16,7 @@ Froid - cascade R-404A R-23 isentropique (Meunier 2010 p. 210)
 
 **Ce qu'elle montre.** cascade R-404A (+30 / -40 °C) / R-23 (-35 / -90 °C), pincement 5 K, surchauffe 10 K, sous-refroidissement 5 K, rendement 1
 
-**Nœuds employés** (19 nœuds, 18 liaisons) : Capteur ×8, Bouclage (recyclage) ×2, Compresseur ×2, Condenseur ×2, Détendeur ×2, Evaporateur ×2, Libelle.
+**Nœuds employés** (21 nœuds, 24 liaisons) : Capteur ×8, Bouclage (recyclage) ×2, Compresseur ×2, Condenseur ×2, Détendeur ×2, Evaporateur ×2, Afficheur multi-signaux ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - cascade R-404A R-23 isentropique (Meunier 2010 p. 210)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -31,39 +31,6 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Nœud
      - Type
      - Valeurs affichées
-   * - Bouclage BT (R-23)
-     - Bouclage (recyclage)
-     - Résidu relatif (-) = 0.00e+00 ; Itérations = 2 ; Statut = convergé
-   * - Compresseur BT (R-23)
-     - Compresseur
-     - Q_comp(kW) = 74.575 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 39.73
-   * - Condenseur BT (R-23)
-     - Condenseur
-     - Q_cond (kW) = 262.537 ; Tcond(°C) = -35.00
-   * - Détendeur BT (R-23)
-     - Détendeur
-     - Q_exp (kW) = 0.000 ; Tcond(°C) = -90.00
-   * - Évaporateur BT (R-23)
-     - Evaporateur
-     - Q_evap (kW) = 187.962 ; Tevap(°C) = -90.00
-   * - Bouclage HT (R-404A)
-     - Bouclage (recyclage)
-     - Résidu relatif (-) = 0.00e+00 ; Itérations = 2 ; Statut = convergé
-   * - Compresseur HT (R-404A)
-     - Compresseur
-     - Q_comp(kW) = 116.089 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 50.69
-   * - Condenseur HT (R-404A)
-     - Condenseur
-     - Q_cond (kW) = 378.626 ; Tcond(°C) = 30.00
-   * - Détendeur HT (R-404A)
-     - Détendeur
-     - Q_exp (kW) = 0.000 ; Tcond(°C) = -40.39
-   * - Évaporateur HT (R-404A)
-     - Evaporateur
-     - Q_evap (kW) = 262.537 ; Tevap(°C) = -40.72
-   * - Référence
-     - Libelle
-     - Texte = Meunier, Rivet et al., Froid industriel, 2e éd. (Dunod 2010), cascade fig. 7.45-7.47 p. 208-210 ; BT R-23 -90 / -35 °C (en haut), HT R-404A -40 / +30 °C (en bas), pincement 5 K, ; surchauffe 10 K, sous-refroidissement 5 K, rendement 1. Débit HT = bilan du ; condenseur-évaporateur (2.2758 kg/s par kg/s de R-23). Publié : COP BT 2.52, ; HT 2.26, cascade 0.98.
    * - Sortie : Compresseur BT (R-23)
      - Capteur
      - 39.7 °C ; 8.47 bar
@@ -73,9 +40,21 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Détendeur BT (R-23)
      - Capteur
      - -90.0 °C ; 0.62 bar
-   * - …
-     - 
-     - 5 autres nœuds non reproduits
+   * - Sortie : Évaporateur BT (R-23)
+     - Capteur
+     - -80.0 °C ; 0.62 bar
+   * - Sortie : Compresseur HT (R-404A)
+     - Capteur
+     - 50.7 °C ; 14.28 bar
+   * - Sortie : Condenseur HT (R-404A)
+     - Capteur
+     - 25.0 °C ; 14.28 bar
+   * - Sortie : Détendeur HT (R-404A)
+     - Capteur
+     - -40.4 °C ; 1.31 bar
+   * - Sortie : Évaporateur HT (R-404A)
+     - Capteur
+     - -30.0 °C ; 1.31 bar
 
 Validation : ch. 7, cascade fig. 7.45-7.47 p. 208-210
 -----------------------------------------------------
@@ -111,7 +90,7 @@ Validation : ch. 7, cascade fig. 7.45-7.47 p. 208-210
 
 **Écart connu du modèle, déclaré.** Débit de l'étage haut calculé par le bilan du condenseur-évaporateur, pas par un nœud d'échange (surchauffe HT plus chaude que la condensation BT). CoolProp : 2,520 / 2,262 / 0,986 (η = 1), 1,260 / 1,131 / 0,420 (η = 0,5). Taux de compression HT 10,91 pour 10,65 publié (R-404A, glissement non précisé par le livre), non contrôlé.
 
-**Conclusion.** Relevé du 2026-12-24 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

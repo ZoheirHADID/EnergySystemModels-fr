@@ -16,7 +16,7 @@ Froid - cinq fluides R-600a (Meunier 2010 tab. 3.19)
 
 **Ce qu'elle montre.** R-600a, évaporation 2 °C, condensation 40 °C, sous-refroidissement 5 K, surchauffe 10 K, compression isentropique
 
-**Nœuds employés** (10 nœuds, 9 liaisons) : Capteur ×4, Bouclage (recyclage), Compresseur, Condenseur, Détendeur, Evaporateur, Libelle.
+**Nœuds employés** (11 nœuds, 12 liaisons) : Capteur ×4, Bouclage (recyclage), Compresseur, Condenseur, Détendeur, Evaporateur, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - cinq fluides R-600a (Meunier 2010 tab. 3.19)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -61,6 +61,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Évaporateur
      - Capteur
      - 12.0 °C ; 1.68 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - COP froid : 6.38 ; Compresseur : 45.5 kW ; Évaporateur : 289.8 kW ; Condenseur : 335.3 kW ; Valeurs = 6.38 ; 45.5 ; 289.8 ; 335.3 ; Source = Compresseur, Evaporateur, Condenseur
 
 Validation : ch. 3, tableau 3.19 p. 114-115
 -------------------------------------------
@@ -106,7 +109,7 @@ Validation : ch. 3, tableau 3.19 p. 114-115
 
 **Écart connu du modèle, déclaré.** Propriétés du livre contre CoolProp, valeurs publiées arrondies ; écart maximal sur q0 volumique du R-600a (1 262 kJ/m³ pour 1 280, -1,4 %) et q0 massique du R-600a (289,8 pour 292, -0,8 %).
 
-**Conclusion.** Relevé du 2026-12-24 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

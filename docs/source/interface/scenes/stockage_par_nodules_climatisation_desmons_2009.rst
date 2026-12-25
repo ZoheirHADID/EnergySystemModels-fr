@@ -8,7 +8,7 @@ Stockage par nodules - climatisation (Desmons 2009)
 .. figure:: ../../images/scene_stockage_par_nodules_climatisation_desmons_2009.svg
    :alt: Scène Stockage par nodules - climatisation (Desmons 2009)
    :align: center
-   :width: 211px
+   :width: 442px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -18,7 +18,7 @@ Stockage par nodules - climatisation (Desmons 2009)
 
 - J. Desmons, Aide-mémoire de génie climatique (2009), § 11.6 à 11.8, p. 357 à 362 : climatisation, pointe de 400 kW, 2 200 kWh par jour, charge de 17 h à 8 h. Publié : groupe de 121 kW au lieu de 400 kW, 1 215 kWh stockés, 56,9 kWh/m3, cuve de 21,4 m3.
 
-**Nœuds employés** (2 nœuds, 0 liaisons) : Stockage par nodules (dimensionnement), Libelle.
+**Nœuds employés** (3 nœuds, 1 liaisons) : Stockage par nodules (dimensionnement), Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Stockage par nodules - climatisation (Desmons 2009)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -39,6 +39,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = J. Desmons, Aide-mémoire de génie climatique (2009), § 11.6 à 11.8, p. 357 à 362 : climatisation, pointe de ; 400 kW, 2 200 kWh par jour, charge de 17 h à 8 h. Publié : groupe de 121 kW au lieu de 400 kW, 1 215 kWh ; stockés, 56,9 kWh/m3, cuve de 21,4 m3.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance de pointe appelée : 400.0 kW ; Puissance d'échange en décharge : 283.3 kW ; Puissance du groupe en production directe : 120.2 kW ; Puissance d'échange en charge : 100.1 kW ; Puissance du groupe en charge : 80.6 kW ; Énergie stockée : 1208 kWh ; Densité de stockage : 56.9 kWh/m³ ; Volume de cuve : 21.2 m³ ; Valeurs = 400.0 ; 283.3 ; 120.2 ; 100.1 ; 80.6 ; 1208 ; 56.9 ; 21.2 ; Source = Stockage par nodules (dimensionnement)
 
 Validation
 ----------

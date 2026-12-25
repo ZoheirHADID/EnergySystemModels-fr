@@ -8,7 +8,7 @@ Foyer - temperature de sortie et flux (VDI 2010, Mullinger 2014)
 .. figure:: ../../images/scene_foyer_temperature_de_sortie_et_flux_vdi_2010_mullinger_2014.svg
    :alt: Scène Foyer - temperature de sortie et flux (VDI 2010, Mullinger 2014)
    :align: center
-   :width: 655px
+   :width: 633px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Foyer - temperature de sortie et flux (VDI 2010, Mullinger 2014)
 
 **Ce qu'elle montre.** Le foyer au méthane de 117 MW du VDI Heat Atlas (K5 § 3.2), le dimensionnement qui retrouve sa chambre, et le four à ciment au gaz naturel de Mullinger et Jenkins (exemple 6.1).
 
-**Nœuds employés** (6 nœuds, 2 liaisons) : Foyer de four ou de chaudière (existant) ×2, Capteur ×2, Foyer de four ou de chaudière (dimensionnement), Libelle.
+**Nœuds employés** (8 nœuds, 5 liaisons) : Foyer de four ou de chaudière (existant) ×2, Capteur ×2, Afficheur multi-signaux ×2, Foyer de four ou de chaudière (dimensionnement), Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Foyer - temperature de sortie et flux (VDI 2010, Mullinger 2014)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -49,6 +49,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Taille pour sortir à 1 567 K
      - Capteur
      - 1293.9 °C ; 1.00 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Rendement du foyer : 25.8 % ; Reçu par la surface refroidie : 30.1 MW ; Dont rayonné par le gaz : 28.4 MW ; Dont convecté : 1760 kW ; Flux moyen sur la surface refroidie : 86111 W/m² ; Valeurs = 25.8 ; 30.1 ; 28.4 ; 1760 ; 86111 ; Source = Foyer de four ou de chaudière (existant)
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Four à ciment 4 x 60 m, gaz natur…, rendement du foyer : 40.2 % ; Taille pour sortir à 1 567 K, rendement du foyer : 25.8 % ; Four à ciment 4 x 60 m, gaz natur…, reçu par la surface refroidie : 21.4 MW ; Four à ciment 4 x 60 m, gaz natur…, pertes du réfractaire : 3962 kW ; Taille pour sortir à 1 567 K, surface totale des parois : 349.9 m² ; Taille pour sortir à 1 567 K, largeur de la chambre : 5.00 m ; Valeurs = 40.2 ; 25.8 ; 21.4 ; 3962 ; 349.9 ; 5.00 ; Source = Foyer de four ou de chaudière (existant), Foyer de four ou de chaudière (dimensionnement)
 
 Validation
 ----------

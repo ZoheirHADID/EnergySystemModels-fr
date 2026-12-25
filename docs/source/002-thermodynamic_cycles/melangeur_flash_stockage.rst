@@ -350,6 +350,10 @@ Paramètres
    * - ``P_flash``
      - ``None``
      - pression de flash (Pa) ; si ``None``, prend ``Inlet.P`` (pas de détente)
+   * - ``single_phase``
+     - ``"pass"``
+     - entrée monophasique : ``"pass"`` la laisse passer, ``"refuse"`` lève ``SinglePhaseInletError``
+       (:ref:`option <flashtank_single_phase>`)
    * - ``Timestamp``
      - ``None``
      - horodatage reporté dans ``df``
@@ -388,6 +392,105 @@ Sortie réelle :
    Fraction vapeur x : 0.1528
    T flash           : 99.61 °C
    Débit vapeur      : 0.1528 kg/s
+
+.. _flashtank_single_phase:
+
+Option ``single_phase`` : ballon de flash ou séparateur
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Réglez ``single_phase`` selon ce que doit faire le ballon d'une entrée qui n'est pas diphasique :
+
+- ``"pass"`` (défaut, calcul historique du ballon) : le liquide sous-refroidi ou la vapeur surchauffée traverse à son
+  enthalpie d'entrée. À choisir dans un cycle où l'entrée peut sortir de la cloche pendant une itération.
+- ``"refuse"`` : l'entrée monophasique lève ``FlashTank.SinglePhaseInletError``. À choisir pour un séparateur, qui n'a
+  alors rien à séparer.
+
+Un séparateur liquide-vapeur est un ballon de flash sans détente. ``Fittings.Separator_Simple`` est donc cette même
+classe, réglée sur ``P_flash = None`` (pression d'entrée) et ``single_phase = "refuse"`` : mêmes bilans, mêmes sorties,
+une seule erreur (:doc:`raccords_fittings`).
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Fittings import Separator_Simple
+    from ThermodynamicCycles.FlashTank import FlashTank
+
+
+    def ballon_r134a(classe, h_kJ, **reglages):
+        m = classe.Object()
+        m.Inlet.fluid, m.Inlet.F, m.Inlet.P, m.Inlet.h = "R134a", 1.0, 3.5e5, h_kJ * 1e3
+        for nom, valeur in reglages.items():
+            setattr(m, nom, valeur)
+        m.calculate()
+        return m
+
+
+    # Gicquel (2021), fig. 11.5 p. 291 : séparateur R134a à 3,5 bar, entrée à 320,75 kJ/kg
+    sans_detente = ballon_r134a(FlashTank, 320.75, single_phase="refuse")      # P_flash vide : pas de détente
+    separateur = ballon_r134a(Separator_Simple, 320.75)
+    print(f"Ballon sans détente : titre {sans_detente.x:.4f}, {sans_detente.T_sat_degC:.2f} °C, "
+          f"vapeur {sans_detente.h_vapor / 1e3:.2f} kJ/kg, liquide {sans_detente.h_liquid / 1e3:.2f} kJ/kg")
+    print("Séparateur identique :", (separateur.x, separateur.h_vapor, separateur.h_liquid)
+          == (sans_detente.x, sans_detente.h_vapor, sans_detente.h_liquid))
+
+    # liquide sous-refroidi à 190 kJ/kg : rien à séparer
+    passe = ballon_r134a(FlashTank, 190.0)                                     # défaut : single_phase = "pass"
+    print(f"pass   : phase {passe.phase}, liquide {passe.Outlet_liquid.F:.1f} kg/s à "
+          f"{passe.Outlet_liquid.h / 1e3:.1f} kJ/kg, vapeur {passe.Outlet_vapor.F:.1f} kg/s")
+    try:
+        ballon_r134a(FlashTank, 190.0, single_phase="refuse")
+    except FlashTank.SinglePhaseInletError as refus:
+        print("refuse :", str(refus)[:72])
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Ballon sans détente : titre 0.5853, 5.03 °C, vapeur 401.51 kJ/kg, liquide 206.79 kJ/kg
+   Séparateur identique : True
+   pass   : phase liquide, liquide 1.0 kg/s à 190.0 kJ/kg, vapeur 0.0 kg/s
+   refuse : FlashTank : entree liquide sous-refroidi (titre -0.0862 hors de [0, 1] ;
+
+Pourquoi deux réglages : rendre saturée une entrée monophasique créerait de l'énergie. Le ballon la laisse donc passer
+telle quelle ; le séparateur, lui, signale que le montage n'a pas de sens.
+
+.. list-table:: Validation : Gicquel (2021), fig. 11.5 p. 291, séparateur R134a à 3,5 bar
+   :header-rows: 1
+   :widths: 40 20 20 20
+
+   * - Grandeur
+     - Publié
+     - Calculé
+     - Écart
+   * - Titre à l'entrée
+     - 0,5854 kg/kg
+     - 0,5853 kg/kg
+     - −0,0001
+   * - Température
+     - 5,04 °C
+     - 5,03 °C
+     - −0,01 K
+   * - Enthalpie de la vapeur saturée
+     - 401,41 kJ/kg
+     - 401,51 kJ/kg
+     - +0,02 %
+   * - Enthalpie du liquide saturé
+     - 206,87 kJ/kg
+     - 206,79 kJ/kg
+     - −0,04 %
+
+Les écarts sont ceux des tables de propriétés (Thermoptim dans le livre, CoolProp ici).
+
+- **R. Gicquel**, *Energy Systems: A New Approach to Engineering Thermodynamics*, 2e éd., CRC Press, 2021, ch. 11,
+  fig. 11.5, p. 291.
+- Tests : ``test/PyqtSimulator/test_separateur_ballon_flash_fusion.py``.
+
+**Dans PyqtSimulator.** Nœud « Ballon de flash / séparateur » (380). Choix « Pression du ballon » : « Pression de flash
+saisie » (défaut) ou « Pression d'entrée (séparateur) ». Choix « Entrée monophasique (rien à séparer) » : « La laisser
+passer » (défaut) ou « La refuser ». L'ancien nœud « Séparateur liq/vap » (370) reste lu dans les scènes enregistrées ;
+il n'est plus dans la palette.
+
+Le défaut reste le calcul historique : sans rien régler, le ballon détend à ``P_flash`` et laisse passer une entrée
+monophasique ; ``Separator_Simple`` garde son nom, ses ports, son ``df`` et son refus.
 
 .. _flashtank_dynamique:
 

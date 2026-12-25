@@ -8,7 +8,7 @@ Combustion d'un effluent (Haydary 2019 ex. 11.3)
 .. figure:: ../../images/scene_combustion_d_un_effluent_haydary_2019_ex_11_3.svg
    :alt: Scène Combustion d'un effluent (Haydary 2019 ex. 11.3)
    :align: center
-   :width: 224px
+   :width: 381px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Combustion d'un effluent (Haydary 2019 ex. 11.3)
 
 **Ce qu'elle montre.** refroidissement des fumées d'un effluent brûlé
 
-**Nœuds employés** (2 nœuds, 0 liaisons) : Réacteur d'équilibre (Gibbs), Libelle.
+**Nœuds employés** (3 nœuds, 1 liaisons) : Réacteur d'équilibre (Gibbs), Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Combustion d'un effluent (Haydary 2019 ex. 11.3)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Haydary (2019), ch. 11, Example 11.3 p. 249-250, Table 11.6 ; Fumées 102,32 kmol/h, 2 990,70 kg/h ; FGW 1,15E4 kJ/h, FGW1 -3,88E6 kJ/h. ; Publié : chaleur rendue 3,8915E6 kJ/h (1 081 kW), « 3.9E+6 kJ/h ».
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance échangée : -1080 kW ; Valeurs = -1080 ; Source = Réacteur d'équilibre (Gibbs)
 
 Validation : ch. 11, Example 11.3 p. 250, Table 11.6
 ----------------------------------------------------
@@ -62,7 +65,7 @@ Validation : ch. 11, Example 11.3 p. 250, Table 11.6
 
 **Écart connu du modèle, déclaré.** Gaz parfait NASA (Cantera) contre Peng-Robinson (HYSYS) : -0,13 %.
 
-**Conclusion.** Relevé du 2026-12-24 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

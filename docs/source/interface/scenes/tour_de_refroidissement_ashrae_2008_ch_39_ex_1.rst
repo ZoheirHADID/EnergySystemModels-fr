@@ -8,7 +8,7 @@ Tour de refroidissement (ASHRAE 2008 ch. 39 ex. 1)
 .. figure:: ../../images/scene_tour_de_refroidissement_ashrae_2008_ch_39_ex_1.svg
    :alt: Scène Tour de refroidissement (ASHRAE 2008 ch. 39 ex. 1)
    :align: center
-   :width: 546px
+   :width: 672px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Tour de refroidissement (ASHRAE 2008 ch. 39 ex. 1)
 
 **Ce qu'elle montre.** bulbe humide 24 °C, eau froide 30 °C, L/G = 1,2, ranges 2 / 5 / 8 K
 
-**Nœuds employés** (10 nœuds, 6 liaisons) : Source ×3, Tour de refroidissement ×3, Capteur ×3, Libelle.
+**Nœuds employés** (12 nœuds, 9 liaisons) : Source ×3, Tour de refroidissement ×3, Capteur ×3, Afficheur multi-signaux ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Tour de refroidissement (ASHRAE 2008 ch. 39 ex. 1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -61,6 +61,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Tour, range 8 K
      - Capteur
      - 30.0 °C ; 1.01 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Tour, range 5 K, puissance rejetée : 25.1 kW ; Tour, range 2 K, puissance rejetée : 10.0 kW ; Tour, range 5 K, évaporation : 0.0076 kg/s ; Tour, range 2 K, évaporation : 0.0030 kg/s ; Tour, range 5 K, KaV/L requis / disponible : 0.719 ; Valeurs = 25.1 ; 10.0 ; 0.0076 ; 0.0030 ; 0.719 ; Source = Tour de refroidissement, Tour de refroidissement
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance rejetée : 40.1 kW ; Évaporation : 0.012 kg/s ; KaV/L requis / disponible : 1.08 ; Range : 8.00 K ; Approche : 6.00 K ; Valeurs = 40.1 ; 0.012 ; 1.08 ; 8.00 ; 6.00 ; Source = Tour de refroidissement
 
 Validation : ch. 39, p. 39.16, Example 1, Table 2
 -------------------------------------------------
@@ -94,7 +100,7 @@ Validation : ch. 39, p. 39.16, Example 1, Table 2
      - **+0,52 %**
      - ± 0,8 %
 
-**Conclusion.** Relevé du 2026-12-24 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

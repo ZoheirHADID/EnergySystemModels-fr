@@ -18,7 +18,7 @@ Brayton inverse a helium (Gicquel 2021 fig. 11.38)
 
 - R. Gicquel, Energy Systems (2021), fig. 11.38, p. 313 (modèle Thermoptim) : cycle de Brayton inverse à hélium, 5 et 20 bar, 1 kg/s, froid sous 20 K pour une chambre à bulles à hydrogène. Publié : 261,4 °C au refoulement, -160 °C avant le partage, -258,04 °C après la turbine 2, 24 kW de froid pour 1 184 kW. Rendements (0,90, 0,873 et 0,894) et écarts des régénérateurs déduits du schéma. L'aspiration sort du bilan : 22,2 °C au lieu de 20 (régénérateurs du schéma équilibrés à 1,5 % près).
 
-**Nœuds employés** (23 nœuds, 25 liaisons) : Capteur ×10, Bouclage (recyclage) ×3, Heater_Cooler ×2, Évapocondenseur ×2, Turbine ×2, Compresseur, Diviseur, Mélangeur fluides, Libelle.
+**Nœuds employés** (24 nœuds, 32 liaisons) : Capteur ×10, Bouclage (recyclage) ×3, Heater_Cooler ×2, Évapocondenseur ×2, Turbine ×2, Compresseur, Diviseur, Mélangeur fluides, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Brayton inverse a helium (Gicquel 2021 fig. 11.38)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 

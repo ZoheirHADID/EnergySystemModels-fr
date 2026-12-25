@@ -8,7 +8,7 @@ Pompe d'eau 1 a 6 bar (Haydary 2019 ex. 4.1 a)
 .. figure:: ../../images/scene_pompe_d_eau_1_a_6_bar_haydary_2019_ex_4_1_a.svg
    :alt: Scène Pompe d'eau 1 a 6 bar (Haydary 2019 ex. 4.1 a)
    :align: center
-   :width: 554px
+   :width: 574px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Pompe d'eau 1 a 6 bar (Haydary 2019 ex. 4.1 a)
 
 **Ce qu'elle montre.** 40 t/h d'eau à 20 °C, 1 -> 6 bar, rendement 70 % : puissance à l'arbre.
 
-**Nœuds employés** (4 nœuds, 2 liaisons) : Source, Pompe, Libelle, Capteur.
+**Nœuds employés** (5 nœuds, 3 liaisons) : Source, Pompe, Libelle, Capteur, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Pompe d'eau 1 a 6 bar (Haydary 2019 ex. 4.1 a)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -43,6 +43,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Pompe 1 -> 6 bar, rendement 70 %
      - Capteur
      - 20.1 °C ; 6.00 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance à l'arbre : 7.95 kW ; Débit de fonctionnement : 40.1 m³/h ; HMT : 51.1 m ; NPSH disponible : 9.98 m ; Valeurs = 7.95 ; 40.1 ; 51.1 ; 9.98 ; Source = Pompe
 
 Validation : ch. 4, Example 4.1 a, p. 86, Fig. 4.4
 --------------------------------------------------
@@ -68,7 +71,7 @@ Validation : ch. 4, Example 4.1 a, p. 86, Fig. 4.4
 
 **Écart connu du modèle, déclaré.** 7,95 kW pour « around 8 kW » : valeur publiée arrondie.
 
-**Conclusion.** Relevé du 2026-12-24 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

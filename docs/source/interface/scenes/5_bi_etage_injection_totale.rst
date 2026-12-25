@@ -16,7 +16,7 @@
 
 **Ce qu'elle montre.** Deux étages au R507A avec bouteille intermédiaire : tout le liquide est détendu dans la bouteille (ballon de flash), qui désurchauffe par barbotage le refoulement BP ; deux nœuds *Bouclage* ferment les boucles.
 
-**Nœuds employés** (20 nœuds, 20 liaisons) : Capteur ×9, Bouclage (recyclage) ×2, Détendeur ×2, Compresseur ×2, Condenseur, Mélangeur fluides, Ballon de flash, Evaporateur, Libelle.
+**Nœuds employés** (21 nœuds, 25 liaisons) : Capteur ×9, Bouclage (recyclage) ×2, Détendeur ×2, Compresseur ×2, Condenseur, Mélangeur fluides, Ballon de flash / séparateur, Evaporateur, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Cycles frigorifiques > 5 - Bi-etage injection totale**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -31,39 +31,6 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Nœud
      - Type
      - Valeurs affichées
-   * - Bouclage - Refoulement HP
-     - Bouclage (recyclage)
-     - Résidu relatif (-) = 3.27e-12 ; Itérations = 1 ; Statut = convergé
-   * - Condenseur
-     - Condenseur
-     - Q_cond (kW) = 156.493 ; Tcond(°C) = 40.00
-   * - Detendeur HP
-     - Détendeur
-     - Q_exp (kW) = 0.000 ; Tcond(°C) = -2.95
-   * - Bouclage - Aspiration BP
-     - Bouclage (recyclage)
-     - Résidu relatif (-) = 3.27e-12 ; Itérations = 1 ; Statut = convergé
-   * - Compresseur BP
-     - Compresseur
-     - Q_comp(kW) = 21.027 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 15.96
-   * - Mélangeur - barbotage BP
-     - Mélangeur fluides
-     - T° sortie (°C) = -2.94 ; Débit mélangé (kg/s) = 1.8249 ; Enthalpie sortie (kJ/kg) = 300.874
-   * - Bouteille intermediaire
-     - Ballon de flash
-     - Fraction vapeur (-) = 0.6373 ; T° flash (°C) = -2.95 ; Chaleur latente (kW) = 191.508
-   * - Compresseur HP
-     - Compresseur
-     - Q_comp(kW) = 35.466 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 50.76
-   * - Detendeur BP
-     - Détendeur
-     - Q_exp (kW) = 0.000 ; Tcond(°C) = -35.00
-   * - Evaporateur
-     - Evaporateur
-     - Q_evap (kW) = 100.000 ; Tevap(°C) = -35.00
-   * - Description
-     - Libelle
-     - Texte = Bi-etage injection totale R507A ; Point de conception : Q0 = 100.0 kW, W = 56.5 kW, COP = 1.77
    * - Sortie : Condenseur
      - Capteur
      - 38.0 °C ; 18.70 bar
@@ -73,9 +40,24 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Compresseur BP
      - Capteur
      - 16.0 °C ; 5.68 bar
-   * - …
-     - 
-     - 6 autres nœuds non reproduits
+   * - Sortie : Mélangeur
+     - Capteur
+     - -2.9 °C ; 5.68 bar
+   * - Sortie : Bouteille intermediaire
+     - Capteur
+     - -2.9 °C ; 5.68 bar
+   * - Sortie : Bouteille intermediaire
+     - Capteur
+     - -3.0 °C ; 5.68 bar
+   * - Sortie : Compresseur HP
+     - Capteur
+     - 50.8 °C ; 18.70 bar
+   * - Sortie : Detendeur BP
+     - Capteur
+     - -35.0 °C ; 1.73 bar
+   * - Sortie : Evaporateur
+     - Capteur
+     - -30.0 °C ; 1.73 bar
 
 Validation
 ----------

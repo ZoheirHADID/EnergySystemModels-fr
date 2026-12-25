@@ -8,7 +8,7 @@ Pompe - vitesse, rognage et circulateur regule (Rishel 2006)
 .. figure:: ../../images/scene_pompe_vitesse_rognage_et_circulateur_regule_rishel_2006.svg
    :alt: Scène Pompe - vitesse, rognage et circulateur regule (Rishel 2006)
    :align: center
-   :width: 552px
+   :width: 578px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Pompe - vitesse, rognage et circulateur regule (Rishel 2006)
 
 **Ce qu'elle montre.** 800 gpm à 85 ft ; circulateur à 900 gpm
 
-**Nœuds employés** (6 nœuds, 2 liaisons) : Adaptation de pompe (vitesse ou rognage) ×2, Source_P_h, Circulateur à pression régulée, Libelle, Capteur.
+**Nœuds employés** (8 nœuds, 5 liaisons) : Adaptation de pompe (vitesse ou rognage) ×2, Afficheur multi-signaux ×2, Source_P_h, Circulateur à pression régulée, Libelle, Capteur.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Pompe - vitesse, rognage et circulateur regule (Rishel 2006)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -46,6 +46,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Circulateur régulé (table 10.1)
      - Capteur
      - 15.0 °C ; 3.92 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Vitesse réduite (p. 603), puissance hydraulique : 12.8 kW ; Vitesse réduite (p. 603), débit sans réglage : 207.1 m³/h ; Vitesse réduite (p. 603), débit du point homologue : 201.3 m³/h ; Vitesse réduite (p. 603), vitesse retenue : 1598 tr/min ; Roue rognée (p. 603), diamètre de roue retenu : 0.229 m ; Valeurs = 12.8 ; 207.1 ; 201.3 ; 1598 ; 0.229 ; Source = Adaptation de pompe (vitesse ou rognage), Adaptation de pompe (vitesse ou rognage)
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Rendement hydraulique : 86.1 % ; Puissance à l'arbre : 6050 W ; Puissance hydraulique : 5209 W ; Débit volumique : 204.4 m³/h ; Débit massique : 56.7 kg/s ; HMT : 9.36 m ; Valeurs = 86.1 ; 6050 ; 5209 ; 204.4 ; 56.7 ; 9.36 ; Source = Circulateur à pression régulée
 
 Validation : p. 602-604 et table 10.1 p. 285
 --------------------------------------------
@@ -84,7 +90,7 @@ Validation : p. 602-604 et table 10.1 p. 285
      - **−1,06 %**
      - ± 3 %
 
-**Conclusion.** Relevé du 2026-12-24 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

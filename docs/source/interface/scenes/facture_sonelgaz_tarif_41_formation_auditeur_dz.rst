@@ -8,7 +8,7 @@ Facture Sonelgaz - tarif 41 (formation Auditeur DZ)
 .. figure:: ../../images/scene_facture_sonelgaz_tarif_41_formation_auditeur_dz.svg
    :alt: Scène Facture Sonelgaz - tarif 41 (formation Auditeur DZ)
    :align: center
-   :width: 225px
+   :width: 382px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Facture Sonelgaz - tarif 41 (formation Auditeur DZ)
 
 **Ce qu'elle montre.** La facture d'électricité HTA d'un site algérien en janvier 2025, au tarif 41 : trois postes horaires, énergie réactive, taxes et soutien de l'État.
 
-**Nœuds employés** (2 nœuds, 0 liaisons) : Facture d'énergie, Libelle.
+**Nœuds employés** (3 nœuds, 1 liaisons) : Facture d'énergie, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Facture Sonelgaz - tarif 41 (formation Auditeur DZ)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Formation « Auditeur énergétique DZ », facture HTA d'un site anonyme, janvier 2025, tarif 41. ; Facture : 166 108,83 DA. Énergies facturées, majorations du comptage côté BT comprises : ; nuit 14 116,12, pointe 7 280,06, pleines 18 340,89 kWh ; 11 507,52 kvarh. Prix : CREG, 01/01/2016.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Total hors TVA : 175231 ; Total facture : 166109 ; TVA : 33294 ; Prix moyen HTVA : 4410 ; Valeurs = 175231 ; 166109 ; 33294 ; 4410 ; Source = Facture d'énergie
 
 Validation
 ----------

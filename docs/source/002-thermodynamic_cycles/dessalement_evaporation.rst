@@ -244,8 +244,150 @@ texte relu : ils viennent du modèle Thermoptim de l'auteur et l'ESC en hérite
 (819 pour 825). Pour l'eau de mer, le cp de 4,0 est une hypothèse ; l'OSC et
 l'ESC restent 0,6 et 1,3 % sous les valeurs publiées.
 
-**Limite.** Le multi-effet n'est pas validé : le livre décrit un triple effet
-« dans des conditions proches » sans en publier toutes les données.
+**Limite.** Avec le calcul par défaut, le multi-effet n'est pas validé : sur le
+triple effet de la fig. 17.4, l'OSC sort 21 % sous la valeur publiée. Prenez
+l':ref:`option effet par effet <mee_effect_by_effect>`.
+
+.. _mee_effect_by_effect:
+
+Option ``balance_model = 'effect_by_effect'`` : bilan effet par effet
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Prenez ``balance_model = "effect_by_effect"`` dès qu'il y a plus d'un effet et que vous connaissez la pression de
+chacun. Le calcul par défaut pose économie = N × économie d'un effet : il ne voit ni la pression de chaque effet, ni la
+détente du liquide d'un effet au suivant. L'option écrit les équations 17.3 à 17.5 pour chaque effet, alimentation à
+co-courant :
+
+.. math::
+
+   L_{i-1} = V_i + L_i, \qquad x_i L_i = x_{in}\, \dot m_{feed}, \qquad
+   L_{i-1} h_{L,i-1} + Q_i = V_i h_{V,i} + L_i h_{L,i}
+
+.. math::
+
+   Q_1 = \dot m_{steam} (h_{steam} - h_{cond}) (1 - p), \qquad
+   Q_i = V_{i-1} (h_{V,i-1} - h_{cond,i-1}) (1 - p)
+
+- ``L`` : liquide, ``V`` : vapeur produite, ``p`` : ``heat_loss_fraction`` ;
+- ``effect_pressures_bar`` : pression de chaque effet, décroissante ; obligatoire au-delà d'un effet ;
+- ``heat_loss_fraction`` : part de la chaleur de chauffe perdue par chaque effet (défaut 0) ;
+- ``T_steam_degC`` : température de la vapeur vive, si elle est surchauffée ; ``condensate_subcooling_K`` :
+  sous-refroidissement des condensats ;
+- l'inconnue est le débit de vapeur vive, réglé pour que la sortie vaille ``x_out``.
+
+Résultats ajoutés : ``effects`` (une ligne par effet), ``df_effects``, ``residual``, ``converged``.
+
+.. code-block:: python
+
+    from ThermodynamicCycles.MultiEffectEvaporator import MultiEffectEvaporator
+
+
+    def triple_effet(**reglages):
+        # Gicquel (2021), fig. 17.4 p. 473 : 1,22 kg/s de jus d'orange à 31,8 °C, 11,7 % -> 60 %,
+        # vapeur vive à 1,08 bar et 102,1 °C
+        ev = MultiEffectEvaporator.Object()
+        ev.mdot_feed, ev.x_in, ev.x_out, ev.n_effects = 1.22, 0.117, 0.60, 3
+        ev.P_steam_bar, ev.P_evap_bar = 1.08, 0.71
+        ev.feed_cp_kJ_kgK, ev.T_feed_in_degC = 3.8, 31.8
+        for nom, valeur in reglages.items():
+            setattr(ev, nom, valeur)
+        ev.calculate()
+        return ev
+
+
+    PAR_EFFET = dict(balance_model="effect_by_effect", effect_pressures_bar=[0.71, 0.471, 0.246],
+                     T_steam_degC=102.1)
+    cas_fig_17_4 = [("défaut (N x simple effet)", triple_effet()),
+                    ("effet par effet, sans pertes", triple_effet(**PAR_EFFET)),
+                    ("effet par effet, 3 % de pertes", triple_effet(heat_loss_fraction=0.03, **PAR_EFFET))]
+    for nom, ev in cas_fig_17_4:
+        print(f"{nom:31s}: vapeur vive {ev.mdot_steam:.4f} kg/s, OSC {ev.OSC:.3f}, ESC {ev.ESC_kWh_per_t:.1f} kWh/t")
+
+    for i, effet in enumerate(ev.effects, 1):
+        print(f"effet {i} : {effet['T_boil_degC']:.1f} °C, évaporé {effet['V_kg_s']:.4f} kg/s, "
+              f"sortie à {100 * effet['x_out']:.1f} %, chauffe {effet['Q_heating_kW']:.0f} kW")
+    print(f"Convergé : {ev.converged}, résidu inférieur à 1e-12 : {ev.residual < 1e-12}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   défaut (N x simple effet)      : vapeur vive 0.3719 kg/s, OSC 0.379, ESC 209.3 kWh/t
+   effet par effet, sans pertes   : vapeur vive 0.4421 kg/s, OSC 0.450, ESC 248.9 kWh/t
+   effet par effet, 3 % de pertes : vapeur vive 0.4662 kg/s, OSC 0.475, ESC 262.4 kWh/t
+   effet 1 : 90.3 °C, évaporé 0.3273 kg/s, sortie à 16.0 %, chauffe 1019 kW
+   effet 2 : 79.8 °C, évaporé 0.3287 kg/s, sortie à 25.3 %, chauffe 724 kW
+   effet 3 : 64.6 °C, évaporé 0.3260 kg/s, sortie à 60.0 %, chauffe 736 kW
+   Convergé : True, résidu inférieur à 1e-12 : True
+
+Le livre publie 0,467 kg/s de vapeur vive et un OSC de 0,48. Pourquoi le défaut est trop bas : il divise la vapeur vive
+par le nombre d'effets, alors que la vapeur produite par un effet est moins abondante que celle qui le chauffe.
+
+.. list-table:: Validation : Gicquel (2021), fig. 17.4 p. 473 et texte p. 472, triple effet à 0,71 / 0,471 / 0,246 bar
+   :header-rows: 1
+   :widths: 28 14 18 20 20
+
+   * - Grandeur
+     - Publié
+     - Défaut (N × simple effet)
+     - Effet par effet, sans pertes
+     - Effet par effet, 3 % de pertes
+   * - Vapeur vive
+     - 0,467 kg/s
+     - 0,3719
+     - 0,4421 (−5,3 %)
+     - 0,4662 (−0,2 %)
+   * - OSC
+     - 0,48 kg/kg
+     - 0,379 (−21 %)
+     - 0,450 (−6,2 %)
+     - 0,475 (−1,1 %)
+   * - ESC
+     - 264 kWh/t
+     - 209,3
+     - 248,9 (−5,7 %)
+     - 262,4 (−0,6 %)
+   * - Évaporé, effet 1
+     - 0,328 kg/s
+     - —
+     - 0,3173 (−3,3 %)
+     - 0,3273 (−0,2 %)
+   * - Évaporé, effet 2
+     - 0,332 kg/s
+     - —
+     - 0,3287 (−1,0 %)
+     - 0,3287 (−1,0 %)
+   * - Évaporé, effet 3
+     - 0,322 kg/s
+     - —
+     - 0,3360 (+4,3 %)
+     - 0,3260 (+1,2 %)
+
+**Écart connu, non corrigé.** Sans pertes, l'OSC reste 6,2 % sous la valeur publiée (5,3 % sur la vapeur vive). Les 3 %
+de pertes par effet ne sont **pas** publiés : ils sont déduits du bilan des états lus sur la fig. 17.4 (30, 23 et 20 kW
+retirés à la vapeur de chauffe de chaque effet). Avec eux, il reste la répartition entre effets (effet 3 : +1,2 %). Le
+livre ne publie ni la chaleur massique du jus ni son modèle de produit : 3,8 kJ/(kg·K) ici, élévation ébullioscopique
+non comptée.
+
+En simple effet (11,7 → 16 %, 0,487 kg/s publiés), les deux modèles se rejoignent : 0,4860 et 0,4863 kg/s.
+
+**Limites.** Pas de préchauffage de l'alimentation par les condensats ou la vapeur, pas d'alimentation à contre-courant
+ou parallèle, pas de récupération de la détente des condensats, pas de perte de charge entre effets, pas de surface
+d'échange : les pressions des effets sont des données. Chaleur de dilution négligée. Refus : pressions absentes, en
+nombre différent de ``n_effects`` ou non décroissantes, ``balance_model`` inconnu, vapeur vive sous la saturation.
+
+- **R. Gicquel**, *Energy Systems: A New Approach to Engineering Thermodynamics*, 2e éd., CRC Press, 2021, ch. 17,
+  éq. 17.3 à 17.5, p. 471 ; texte p. 472 ; fig. 17.4, p. 473.
+- Tests : ``test/ThermodynamicCycles/Evapoconcentration/test_evaporateur_multi_effets_bilan_par_effet.py``.
+
+**Dans PyqtSimulator.** Nœud « Évaporateur multi-effet » (790). Choix « Bilan thermique » : « Économie × nombre
+d'effets (historique) » (défaut) ou « Effet par effet (éq. 17.3 à 17.5) ». Trois champs ne servent qu'à ce second
+choix : « Pressions des effets (bar), ex. 0.71, 0.471, 0.246 », « Pertes par effet (%), effet par effet » et
+« Sous-refroid. condensats (K), effet par effet ». Les pertes se saisissent en pour cent dans le nœud, en fraction
+dans la classe.
+
+Le défaut reste le calcul historique : ``balance_model = "economy_times_n"``, inchangé au bit près ; ``residual``,
+``converged`` et ``effects`` valent alors ``None``.
 
 MVR (recompression mécanique de vapeur)
 ---------------------------------------

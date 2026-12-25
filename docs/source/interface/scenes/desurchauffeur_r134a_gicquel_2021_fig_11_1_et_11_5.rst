@@ -8,7 +8,7 @@ Desurchauffeur R134a (Gicquel 2021 fig. 11.1 et 11.5)
 .. figure:: ../../images/scene_desurchauffeur_r134a_gicquel_2021_fig_11_1_et_11_5.svg
    :alt: Scène Desurchauffeur R134a (Gicquel 2021 fig. 11.1 et 11.5)
    :align: center
-   :width: 568px
+   :width: 585px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Desurchauffeur R134a (Gicquel 2021 fig. 11.1 et 11.5)
 
 **Ce qu'elle montre.** R134a 12 bar, 73,7 °C (1 kg/s) et 55,36 °C (1,41 kg/s)
 
-**Nœuds employés** (7 nœuds, 4 liaisons) : Source ×2, Désurchauffeur ×2, Capteur ×2, Libelle.
+**Nœuds employés** (9 nœuds, 6 liaisons) : Source ×2, Désurchauffeur ×2, Capteur ×2, Afficheur multi-signaux ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Desurchauffeur R134a (Gicquel 2021 fig. 11.1 et 11.5)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -52,6 +52,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Désurchauffeur fig. 11.5
      - Capteur
      - 46.3 °C ; 12.00 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance : 30.7 kW ; Valeurs = 30.7 ; Source = Désurchauffeur
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance : 14.9 kW ; Valeurs = 14.9 ; Source = Désurchauffeur
 
 Validation : ch. 11, Fig. 11.1 p. 288, Fig. 11.5 p. 291
 -------------------------------------------------------
@@ -87,7 +93,7 @@ Validation : ch. 11, Fig. 11.1 p. 288, Fig. 11.5 p. 291
 
 **Écart connu du modèle, déclaré.** Qdesurch -0,8 % et -2,0 % : enthalpies de vapeur surchauffée de Thermoptim 0,2 à 0,4 kJ/kg au-dessus de CoolProp à la même (P, T).
 
-**Conclusion.** Relevé du 2026-12-24 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

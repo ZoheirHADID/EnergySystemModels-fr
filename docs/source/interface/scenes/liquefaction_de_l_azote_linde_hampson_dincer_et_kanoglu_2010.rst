@@ -16,7 +16,7 @@ Liquefaction de l'azote - Linde-Hampson (Dincer et Kanoglu 2010)
 
 **Ce qu'elle montre.** Le cycle de Linde idéal à l'azote, de 1 atm à 200 bar et 25 °C (Dincer et Kanoglu 2010, p. 231), monté deux fois : en haut avec un échangeur, une vanne, un séparateur et un bouclage, en bas avec le seul nœud « Liquéfacteur de gaz ».
 
-**Nœuds employés** (30 nœuds, 29 liaisons) : Capteur ×13, Compresseur ×3, Heater_Cooler ×3, Source_P_h ×2, Bouclage (recyclage) ×2, Mélangeur fluides, Évapocondenseur, Détendeur, Ballon de flash, Sortie, Liquéfacteur de gaz (Linde, Claude), Libelle.
+**Nœuds employés** (32 nœuds, 36 liaisons) : Capteur ×13, Compresseur ×3, Heater_Cooler ×3, Source_P_h ×2, Bouclage (recyclage) ×2, Afficheur multi-signaux ×2, Mélangeur fluides, Évapocondenseur, Détendeur, Ballon de flash / séparateur, Sortie, Liquéfacteur de gaz (Linde, Claude), Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Liquefaction de l'azote - Linde-Hampson (Dincer et Kanoglu 2010)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 

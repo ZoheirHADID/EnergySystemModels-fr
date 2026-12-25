@@ -16,7 +16,7 @@ Chaine de valeur energetique
 
 **Ce qu'elle montre.** La chaîne complète d'une chaufferie au gaz : chaudière → 500 m de tuyauterie → usage, avec quatre **afficheurs** reliés par des liaisons de signal qui suivent l'énergie maillon par maillon.
 
-**Nœuds employés** (15 nœuds, 14 liaisons) : Capteur ×6, Afficheur ×4, Source, Tuyau droit, Heater_Cooler, Sortie, Chaudière GN.
+**Nœuds employés** (16 nœuds, 17 liaisons) : Capteur ×6, Afficheur ×4, Source, Tuyau droit, Heater_Cooler, Sortie, Chaudière GN, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Chaine de valeur energetique**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : « convergence non mesurée » (une passe unique ne prouve rien).
 
@@ -75,7 +75,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - 60.0 °C
    * - …
      - 
-     - 1 autres nœuds non reproduits
+     - 2 autres nœuds non reproduits
 
 Validation
 ----------

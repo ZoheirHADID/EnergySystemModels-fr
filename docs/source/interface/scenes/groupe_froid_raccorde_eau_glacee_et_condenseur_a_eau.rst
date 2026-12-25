@@ -8,7 +8,7 @@ Groupe froid raccorde - eau glacee et condenseur a eau
 .. figure:: ../../images/scene_groupe_froid_raccorde_eau_glacee_et_condenseur_a_eau.svg
    :alt: Scène Groupe froid raccorde - eau glacee et condenseur a eau
    :align: center
-   :width: 585px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Groupe froid raccorde - eau glacee et condenseur a eau
 
 **Ce qu'elle montre.** Un groupe froid au R134a raccordé à ses deux circuits d'eau : 5 kg/s d'eau glacée à refroidir de 12 à 7 °C, et 8 kg/s d'eau de condenseur qui arrive à 30 °C.
 
-**Nœuds employés** (7 nœuds, 6 liaisons) : Source ×2, Sortie ×2, Capteur ×2, Groupe froid raccordé (eau / air).
+**Nœuds employés** (8 nœuds, 7 liaisons) : Source ×2, Sortie ×2, Capteur ×2, Groupe froid raccordé (eau / air), Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Groupe froid raccorde - eau glacee et condenseur a eau**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -52,6 +52,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Groupe froid raccorde
      - Capteur
      - 33.7 °C ; 2.00 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - EER : 5.29 ; Chaleur rejetée : 124.7 kW ; Froid produit : 104.9 kW ; Puissance compresseur : 19.8 kW ; Valeurs = 5.29 ; 124.7 ; 104.9 ; 19.8 ; Source = Groupe froid raccordé (eau / air)
 
 Validation
 ----------

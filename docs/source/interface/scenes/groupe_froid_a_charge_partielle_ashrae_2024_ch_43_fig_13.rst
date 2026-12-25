@@ -8,7 +8,7 @@ Groupe froid a charge partielle (ASHRAE 2024 ch. 43 fig. 13)
 .. figure:: ../../images/scene_groupe_froid_a_charge_partielle_ashrae_2024_ch_43_fig_13.svg
    :alt: Scène Groupe froid a charge partielle (ASHRAE 2024 ch. 43 fig. 13)
    :align: center
-   :width: 353px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Groupe froid a charge partielle (ASHRAE 2024 ch. 43 fig. 13)
 
 **Ce qu'elle montre.** groupe à vis, courbe « 5 K », points de contrôle 52 et 72 %
 
-**Nœuds employés** (3 nœuds, 0 liaisons) : Groupe froid à charge partielle ×2, Libelle.
+**Nœuds employés** (5 nœuds, 2 liaisons) : Groupe froid à charge partielle ×2, Afficheur multi-signaux ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Groupe froid a charge partielle (ASHRAE 2024 ch. 43 fig. 13)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -40,6 +40,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = ASHRAE Handbook HVAC Systems and Equipment 2024 (SI), ch. 43, Fig. 13 p. 43.15 ; Groupe à vis, courbe « 5 K de moins à l'entrée du condenseur », 9 points relevés (15 à 100 %). ; Contrôle hors construction : 52 % -> 48,9 % ; 72 % -> 68,1 % de puissance lus (EER nominal arbitraire).
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Facteur d'EER : 1.07 ; Puissance compresseur : 9.74 kW ; Puissance compresseur / nominale : 48.7 % ; Valeurs = 1.07 ; 9.74 ; 48.7 ; Source = Groupe froid à charge partielle
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Facteur d'EER : 1.06 ; Puissance compresseur : 13.6 kW ; Puissance compresseur / nominale : 68.2 % ; Valeurs = 1.06 ; 13.6 ; 68.2 ; Source = Groupe froid à charge partielle
 
 Validation : ch. 43, Fig. 13 p. 43.15
 -------------------------------------
@@ -70,7 +76,7 @@ Validation : ch. 43, Fig. 13 p. 43.15
 
 **Écart connu du modèle, déclaré.** Interpolation linéaire du facteur d'EER entre les 9 points relevés : 48,72 % pour 48,9 et 68,15 % pour 68,1 (lecture de la figure à ~0,3 point).
 
-**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

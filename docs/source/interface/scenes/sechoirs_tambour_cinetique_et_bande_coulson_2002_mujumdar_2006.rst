@@ -8,7 +8,7 @@ Sechoirs - tambour, cinetique et bande (Coulson 2002, Mujumdar 2006)
 .. figure:: ../../images/scene_sechoirs_tambour_cinetique_et_bande_coulson_2002_mujumdar_2006.svg
    :alt: Scène Sechoirs - tambour, cinetique et bande (Coulson 2002, Mujumdar 2006)
    :align: center
-   :width: 686px
+   :width: 584px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Sechoirs - tambour, cinetique et bande (Coulson 2002, Mujumdar 2006)
 
 **Ce qu'elle montre.** deux tambours, une cinétique, une bande
 
-**Nœuds employés** (5 nœuds, 0 liaisons) : Séchoir à tambour (existant), Séchoir à tambour (dimensionnement), Durée de séchage (cinétique), Séchoir à bande (dimensionnement), Libelle.
+**Nœuds employés** (7 nœuds, 4 liaisons) : Afficheur multi-signaux ×2, Séchoir à tambour (existant), Séchoir à tambour (dimensionnement), Durée de séchage (cinétique), Séchoir à bande (dimensionnement), Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Sechoirs - tambour, cinetique et bande (Coulson 2002, Mujumdar 2006)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -46,6 +46,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = AIChE, Rotary Dryers, 3e éd. (2006), § 802 p. 35-37 : séjour 5967 s, 1507 kW mesurés. ; Coulson et Richardson vol. 2 (2002), ex. 16.5 p. 930 : 1,67 m sur 10,1 m, 146 kW. ; Couper (2010), ex. 9.2 p. 225 : 6,42 h. Mujumdar (2006), fig. 5.5 : 25 m², 12,6 m.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Chaleur échangeable : 1499 kW ; Charge de produit : 17533 kg ; Coefficient d'échange volumique : 182.2 W/m³/K ; Taux de remplissage : 0.170 ; Valeurs = 1499 ; 17533 ; 182.2 ; 0.170 ; Source = Séchoir à tambour (existant)
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Tambour à dimensionner (Coulson 1…, puissance du réchauffeur : 229.6 kW ; Séchoir à bande (Mujumdar fig. 5.…, débit d'air traversant la bande : 37.8 m³/s ; Durée de séchage (Couper 9.2) : 23092 s ; Séchoir à bande (Mujumdar fig. 5.…, longueur de bande : 12.6 m ; Tambour à dimensionner (Coulson 1…, longueur du tambour : 10.1 m ; Tambour à dimensionner (Coulson 1…, diamètre du tambour : 1.69 m ; Valeurs = 229.6 ; 37.8 ; 23092 ; 12.6 ; 10.1 ; 1.69 ; Source = Séchoir à tambour (dimensionnement), Séchoir à bande (dimensionnement), Durée de séchage (cinétique)
 
 Validation : ex. 16.5 p. 930 ; AIChE 2006 § 802 ; Couper 2010 ex. 9.2 ; Mujumdar 2006 fig. 5.5
 ----------------------------------------------------------------------------------------------
@@ -94,7 +100,7 @@ Validation : ex. 16.5 p. 930 ; AIChE 2006 § 802 ; Couper 2010 ex. 9.2 ; Mujumda
      - **−0,07 %**
      - ± 0,0500
 
-**Conclusion.** Relevé du 2026-12-24 : les **6 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **6 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -16,7 +16,7 @@
 
 **Ce qu'elle montre.** Le cycle frigorifique de référence du dossier : un étage de compression au R507A, évaporation à −35 °C, condensation à +40 °C, 100 kW de froid ; la boucle est fermée par un nœud *Bouclage* à l'aspiration.
 
-**Nœuds employés** (10 nœuds, 9 liaisons) : Capteur ×4, Bouclage (recyclage), Compresseur, Condenseur, Détendeur, Evaporateur, Libelle.
+**Nœuds employés** (11 nœuds, 12 liaisons) : Capteur ×4, Bouclage (recyclage), Compresseur, Condenseur, Détendeur, Evaporateur, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Cycles frigorifiques > 1 - Cycle mono-etage**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -61,6 +61,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Evaporateur
      - Capteur
      - -30.0 °C ; 1.73 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - COP froid : 1.40 ; Compresseur : 71.4 kW ; Condenseur : 171.4 kW ; Valeurs = 1.40 ; 71.4 ; 171.4 ; Source = Compresseur, Condenseur
 
 Validation
 ----------

@@ -8,7 +8,7 @@ Ballon melange (Kalogirou 2014 ex. 5.2)
 .. figure:: ../../images/scene_ballon_melange_kalogirou_2014_ex_5_2.svg
    :alt: Scène Ballon melange (Kalogirou 2014 ex. 5.2)
    :align: center
-   :width: 560px
+   :width: 584px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Ballon melange (Kalogirou 2014 ex. 5.2)
 
 **Ce qu'elle montre.** ballon 500 kg, UA 12 W/K, 1re heure (Qu 0, Ql 12 MJ)
 
-**Nœuds employés** (4 nœuds, 2 liaisons) : Source_P_h, Ballon de stockage, Libelle, Capteur.
+**Nœuds employés** (5 nœuds, 3 liaisons) : Source_P_h, Ballon de stockage, Libelle, Capteur, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Ballon melange (Kalogirou 2014 ex. 5.2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -40,6 +40,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Ballon 500 kg, 5 h (Kalogirou 5.2)
      - Capteur
      - 38.8 °C ; 2.00 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance stockage : -3.59 kW ; Valeurs = -3.59 ; Source = Ballon de stockage
 
 Validation : Example 5.2 p. 286-287, Table 5.3
 ----------------------------------------------
@@ -65,7 +68,7 @@ Validation : Example 5.2 p. 286-287, Table 5.3
 
 **Écart connu du modèle, déclaré.** +0,11 K : solution exacte contre Euler explicite horaire de l'ouvrage.
 
-**Conclusion.** Relevé du 2026-12-24 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

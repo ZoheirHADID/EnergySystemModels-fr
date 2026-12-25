@@ -8,7 +8,7 @@ Reseau enterre - aller et retour, caniveau (ASHRAE 2024 et 2013)
 .. figure:: ../../images/scene_reseau_enterre_aller_et_retour_caniveau_ashrae_2024_et_2013.svg
    :alt: Scène Reseau enterre - aller et retour, caniveau (ASHRAE 2024 et 2013)
    :align: center
-   :width: 636px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Reseau enterre - aller et retour, caniveau (ASHRAE 2024 et 2013)
 
 **Ce qu'elle montre.** Trois réseaux enterrés : aller et retour de chaleur à 120 et 65 °C, aller et retour d'eau glacée à 4,4 et 12,8 °C, et deux conduites à 160 et 100 °C dans un caniveau. L'aller et le retour circulent à contre-courant.
 
-**Nœuds employés** (16 nœuds, 12 liaisons) : Source_P_h ×4, Sortie ×4, Capteur ×4, Conduites enterrées : aller et retour ×2, Conduites en caniveau ou en fourreau, Libelle.
+**Nœuds employés** (18 nœuds, 15 liaisons) : Source_P_h ×4, Sortie ×4, Capteur ×4, Conduites enterrées : aller et retour ×2, Afficheur multi-signaux ×2, Conduites en caniveau ou en fourreau, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Reseau enterre - aller et retour, caniveau (ASHRAE 2024 et 2013)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -67,6 +67,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Réseau d'eau glacée 40 / 55 °F, 1000 ft
      - Capteur
      - 12.9 °C ; 6.00 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Perte 1 sur la longueur : 25.6 kW ; Perte 2 sur la longueur : 11.5 kW ; Perte linéique des deux conduites : 37.3 W/m ; Perte linéique 1 aux températures d'entrée : 25.7 W/m ; Perte linéique 2 aux températures d'entrée : 11.6 W/m ; Valeurs = 25.6 ; 11.5 ; 37.3 ; 25.7 ; 11.6 ; Source = Conduites enterrées : aller et retour
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Réseau d'eau glacée 40 / 55 °F, 1…, perte 1 sur la longueur : -2008 W ; Réseau d'eau glacée 40 / 55 °F, 1…, perte 2 sur la longueur : -1410 W ; Caniveau 1 x 0,7 m, 160 / 100 °C, perte 1 sur la longueur : 50.5 W ; Caniveau 1 x 0,7 m, 160 / 100 °C, perte linéique totale : 79.2 W/m ; Réseau d'eau glacée 40 / 55 °F, 1…, perte linéique 1 aux températures d'entrée : -6.61 W/m ; Réseau d'eau glacée 40 / 55 °F, 1…, perte linéique 2 aux températures d'entrée : -4.64 W/m ; Valeurs = -2008 ; -1410 ; 50.5 ; 79.2 ; -6.61 ; -4.64 ; Source = Conduites enterrées : aller et retour, Conduites en caniveau ou en fourreau
 
 Validation
 ----------

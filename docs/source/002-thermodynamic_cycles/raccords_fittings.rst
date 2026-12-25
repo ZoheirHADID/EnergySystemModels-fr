@@ -489,6 +489,11 @@ Pièges (séparateur)
 - **Pas de perte de charge ni de rendement de séparation** : la séparation est
   parfaite (aucun primage de liquide dans la vapeur).
 
+**Même modèle que le ballon de flash.** ``Separator_Simple.Object`` est ``FlashTank.Object`` réglé sur
+``P_flash = None`` (pression d'entrée) et ``single_phase = "refuse"`` : mêmes bilans, mêmes valeurs,
+``Separator_Simple.SinglePhaseInletError`` est ``FlashTank.SinglePhaseInletError``. Nom, ports, ``df`` et messages
+inchangés. Exemple, validation et nœud unique : :ref:`option single_phase <flashtank_single_phase>`.
+
 Pour une détente **et** une séparation dans le même appareil, voir la
 :ref:`bouteille flash <flashtank>` ; pour un mélange de plusieurs constituants,
 le :ref:`flash multi-constituants <flash_multiconstituants>`.

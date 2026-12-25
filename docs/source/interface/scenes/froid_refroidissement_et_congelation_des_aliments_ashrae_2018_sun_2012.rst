@@ -8,7 +8,7 @@ Froid - refroidissement et congelation des aliments (ASHRAE 2018, Sun 2012)
 .. figure:: ../../images/scene_froid_refroidissement_et_congelation_des_aliments_ashrae_2018_sun_2012.svg
    :alt: Scène Froid - refroidissement et congelation des aliments (ASHRAE 2018, Sun 2012)
    :align: center
-   :width: 578px
+   :width: 694px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -18,7 +18,7 @@ Froid - refroidissement et congelation des aliments (ASHRAE 2018, Sun 2012)
 
 - ASHRAE Handbook, Refrigeration (2018), ch. 20 : exemple 1, p. 20.5, jambon refroidi en 12 228 s ; exemple 3, p. 20.13, bœuf congelé en 5 250 s ; exemple 4, p. 20.14, fût de jus en 61 600 s. D.-W. Sun, Handbook of Frozen Food (2012), exemple 6.5, p. 140 : tranche de 8 mm en 464 s (Pham). P. G. Smith, Food Process Engineering (2011), exemple 11.4, p. 289 : steaks de 20 mm en 959 s, 23,7 kW à évacuer ; l'air du tunnel se réchauffe.
 
-**Nœuds employés** (9 nœuds, 3 liaisons) : Congélation d'un aliment (durée) ×4, Refroidissement d'un aliment (durée), Source, Sortie, Libelle, Capteur.
+**Nœuds employés** (11 nœuds, 8 liaisons) : Congélation d'un aliment (durée) ×4, Afficheur multi-signaux ×2, Refroidissement d'un aliment (durée), Source, Sortie, Libelle, Capteur.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - refroidissement et congelation des aliments (ASHRAE 2018, Sun 2012)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -60,6 +60,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Steaks hachés, 5 t en 16 h
      - Capteur
      - -27.3 °C ; 1.01 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Durée d'une division par dix de l'écart : 18290 s ; Durée de refroidissement : 12189 s ; Dimension équivalente E : 1.45 ; Facteur de retard j : 0.719 ; Écart restant visé : 0.155 ; Valeurs = 18290 ; 12189 ; 1.45 ; 0.719 ; 0.155 ; Source = Refroidissement d'un aliment (durée)
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Steaks hachés, 5 t en 16 h, puissance à évacuer : 23.7 kW ; Fût de jus d'orange, durée de congélation : 61794 s ; Bœuf en brique, durée de congélation : 5239 s ; Steaks hachés, 5 t en 16 h, durée de congélation : 959.0 s ; Viande en tranches de 8 mm, durée de congélation : 464.2 s ; Valeurs = 23.7 ; 61794 ; 5239 ; 959.0 ; 464.2 ; Source = Congélation d'un aliment (durée), Congélation d'un aliment (durée), Congélation d'un aliment (durée), Congélation d'un aliment (durée)
 
 Validation
 ----------

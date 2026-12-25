@@ -16,7 +16,7 @@ Ballon stratifie
 
 **Ce qu'elle montre.** Un ballon de stockage d'eau chaude **stratifié** (30 strates), chargé en eau chaude par le haut et en eau froide par le bas, avec capteurs de débit et de température sur chaque piquage.
 
-**Nœuds employés** (11 nœuds, 10 liaisons) : Capteur ×8, Source ×2, Ballon stratifie.
+**Nœuds employés** (12 nœuds, 11 liaisons) : Capteur ×8, Source ×2, Ballon stratifie, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Ballon stratifie**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -64,6 +64,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Capteur
      - Capteur
      - 10.0 m³/h
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance ballon : 35.7 kW ; Masse eau ballon : 2500 kg ; Energie du pas : 37.9 kWh ; Volume ballon : 2.50 m³ ; Valeurs = 35.7 ; 2500 ; 37.9 ; 2.50 ; Source = Ballon stratifie
 
 Validation
 ----------

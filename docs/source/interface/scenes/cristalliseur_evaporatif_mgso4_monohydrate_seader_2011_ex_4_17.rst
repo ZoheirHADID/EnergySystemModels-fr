@@ -8,7 +8,7 @@ Cristalliseur evaporatif MgSO4, monohydrate (Seader 2011 ex. 4.17)
 .. figure:: ../../images/scene_cristalliseur_evaporatif_mgso4_monohydrate_seader_2011_ex_4_17.svg
    :alt: Scène Cristalliseur evaporatif MgSO4, monohydrate (Seader 2011 ex. 4.17)
    :align: center
-   :width: 245px
+   :width: 399px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Cristalliseur evaporatif MgSO4, monohydrate (Seader 2011 ex. 4.17)
 
 **Ce qu'elle montre.** 5 000 lb de MgSO4 à 20 %, 75 % de l'eau évaporée, solubilité 36 % à 160 °F
 
-**Nœuds employés** (2 nœuds, 0 liaisons) : Cristalliseur évaporatif, Libelle.
+**Nœuds employés** (3 nœuds, 1 liaisons) : Cristalliseur évaporatif, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Cristalliseur evaporatif MgSO4, monohydrate (Seader 2011 ex. 4.17)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Seader, Henley & Roper 2011, ch. 4 §4.10.1, exemple 4.17 p. 166 ; 5 000 lb de MgSO4 à 20 %, 75 % de l'eau évaporée, monohydrate, M = 120,4 et 18. ; Solubilité 36 % massique à 160 °F = 562,5 g/kg d'eau. Publié : 3 000 lb d'eau, 550 lb de cristaux.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Eau évaporée : 3000 ; Eau de la solution mère : 928.6 ; Cristaux : 549.1 ; Sel anhydre resté en solution : 522.3 ; Valeurs = 3000 ; 928.6 ; 549.1 ; 522.3 ; Source = Cristalliseur évaporatif
 
 Validation : ch. 4 §4.10.1, exemple 4.17 p. 166
 -----------------------------------------------
@@ -65,7 +68,7 @@ Validation : ch. 4 §4.10.1, exemple 4.17 p. 166
      - **−0,17 %**
      - ± 1,000
 
-**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

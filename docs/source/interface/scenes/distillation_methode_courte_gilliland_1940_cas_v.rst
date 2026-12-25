@@ -8,7 +8,7 @@ Distillation - methode courte (Gilliland 1940 cas V)
 .. figure:: ../../images/scene_distillation_methode_courte_gilliland_1940_cas_v.svg
    :alt: Scène Distillation - methode courte (Gilliland 1940 cas V)
    :align: center
-   :width: 291px
+   :width: 360px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Distillation - methode courte (Gilliland 1940 cas V)
 
 **Ce qu'elle montre.** benzène / toluène 0,55 -> 0,95 / 0,05, liquide saturé
 
-**Nœuds employés** (2 nœuds, 0 liaisons) : Colonne de distillation (méthode courte), Libelle.
+**Nœuds employés** (3 nœuds, 1 liaisons) : Colonne de distillation (méthode courte), Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Distillation - methode courte (Gilliland 1940 cas V)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Gilliland, Ind. Eng. Chem. 32 (1940) 1220, Tableau I, cas V ; Benzène 0,55 -> distillat 0,95 / résidu 0,05, liquide saturé. ; Publié : R_min = 1,0.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Rebouilleur : 455.2 kW ; Condenseur : 448.4 kW ; Étage d'alimentation (Kirkbride) : 7.85 ; N_min (étages) : 6.63 ; R_min : 1.02 ; Valeurs = 455.2 ; 448.4 ; 7.85 ; 6.63 ; 1.02 ; Source = Colonne de distillation (méthode courte)
 
 Validation : Tableau I, cas V
 -----------------------------
@@ -62,7 +65,7 @@ Validation : Tableau I, cas V
 
 **Écart connu du modèle, déclaré.** R_min 1,0175 contre 1,0 publié : volatilité relative CoolProp PR, documentée dans Distillation.ShortcutColumn.
 
-**Conclusion.** Relevé du 2026-12-24 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

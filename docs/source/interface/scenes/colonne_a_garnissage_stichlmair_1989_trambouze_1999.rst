@@ -8,7 +8,7 @@ Colonne a garnissage (Stichlmair 1989, Trambouze 1999)
 .. figure:: ../../images/scene_colonne_a_garnissage_stichlmair_1989_trambouze_1999.svg
    :alt: Scène Colonne a garnissage (Stichlmair 1989, Trambouze 1999)
    :align: center
-   :width: 620px
+   :width: 519px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Colonne a garnissage (Stichlmair 1989, Trambouze 1999)
 
 **Ce qu'elle montre.** Quatre calculs publiés de colonnes à garnissage : l'état d'une colonne à selles de Berl (Stichlmair 1989), un diamètre et une hauteur par HETP (Trambouze 1999), une hauteur par unités de transfert (Cussler 2009).
 
-**Nœuds employés** (5 nœuds, 0 liaisons) : Hauteur de garnissage (HETP, NUT) ×2, Colonne à garnissage (existante), Colonne à garnissage (diamètre), Libelle.
+**Nœuds employés** (7 nœuds, 4 liaisons) : Hauteur de garnissage (HETP, NUT) ×2, Afficheur multi-signaux ×2, Colonne à garnissage (existante), Colonne à garnissage (diamètre), Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Colonne a garnissage (Stichlmair 1989, Trambouze 1999)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -46,6 +46,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Stichlmair, Bravo et Fair (1989), annexe A, p. 27 et 28 : selles de Berl 25 mm, 539,81 Pa/m, engorgement à ; 0,64 m/s. P. Trambouze, Le Raffinage du pétrole, tome 4 (1999), p. 79 et 80 : IMTP 25 mm, diamètre 2,42 m, ; HETP 0,51 m, hauteur 6,36 m. E. L. Cussler, Diffusion (2009), exemple 10.3-1, p. 318 : absorption de CO2, ; hauteur 3,2 m.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Perte de charge arrosée : 539.9 Pa/m ; Perte de charge à sec : 236.8 Pa/m ; Facteur F du gaz (m/s (kg/m3)^0,5) : 0.894 ; Vitesse du gaz à l'engorgement : 0.639 m/s ; Part de l'engorgement : 0.626 ; Rétention de liquide : 0.092 m³/m³ ; Valeurs = 539.9 ; 236.8 ; 0.894 ; 0.639 ; 0.626 ; 0.092 ; Source = Colonne à garnissage (existante)
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Hauteur par NUT, nombre d'unités de transfert : 8.72 ; Hauteur par HETP, hauteur de garnissage : 6.24 m ; Diamètre, section : 4.61 m² ; Hauteur par NUT, hauteur de garnissage : 3.19 m ; Diamètre : 2.42 m ; Hauteur par HETP, hauteur équivalente à un étage théorique : 0.502 m ; Valeurs = 8.72 ; 6.24 ; 4.61 ; 3.19 ; 2.42 ; 0.502 ; Source = Hauteur de garnissage (HETP, NUT), Hauteur de garnissage (HETP, NUT), Colonne à garnissage (diamètre)
 
 Validation
 ----------

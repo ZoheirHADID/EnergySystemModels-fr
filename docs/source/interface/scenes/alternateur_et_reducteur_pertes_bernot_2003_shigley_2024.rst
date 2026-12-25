@@ -8,7 +8,7 @@ Alternateur et reducteur - pertes (Bernot 2003, Shigley 2024)
 .. figure:: ../../images/scene_alternateur_et_reducteur_pertes_bernot_2003_shigley_2024.svg
    :alt: Scène Alternateur et reducteur - pertes (Bernot 2003, Shigley 2024)
    :align: center
-   :width: 385px
+   :width: 627px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Alternateur et reducteur - pertes (Bernot 2003, Shigley 2024)
 
 **Ce qu'elle montre.** Les pertes d'un alternateur de 900 MW à pleine charge, puis à mi-charge et cos φ 1 (Techniques de l'Ingénieur D 3 552). À côté, une roue et vis de 3,4 kW en sortie, à 1 800 tr/min (Shigley, exemple 15-3).
 
-**Nœuds employés** (5 nœuds, 1 liaisons) : Alternateur : rendement et réfrigérants ×2, Source_P_h, Réducteur ou multiplicateur, Libelle.
+**Nœuds employés** (7 nœuds, 4 liaisons) : Alternateur : rendement et réfrigérants ×2, Afficheur multi-signaux ×2, Source_P_h, Réducteur ou multiplicateur, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Alternateur et reducteur - pertes (Bernot 2003, Shigley 2024)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -43,6 +43,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Bernot et Heuillard, Alternateurs synchrones de grande puissance, D 3 552 (2003), tableau 1 p. 2 et figure 4 p. 8 : ; rendement 98,79 % à pleine charge, 99,02 % (lu sur la courbe) à 50 % et cos phi 1 ; 9 969 kW aux réfrigérants, ; 1 431 t/h d'eau pour 6 K. Budynas et Nisbett, Shigley (2024), exemple 15-3 p. 837 : rendement 0,818, ; pertes 1,02 hp (0,761 kW), bain d'huile à 166 °F (74,4 °C).
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Rendement : 98.8 % ; Puissance à l'arbre : 911.0 MW ; Puissance du rendement maximal à ce cos phi : 553.1 MW ; Pertes totales : 11.0 MW ; Chaleur aux réfrigérants : 10.1 MW ; Pertes d'excitation (rotor et excitatrice) : 3548 kW ; Valeurs = 98.8 ; 911.0 ; 553.1 ; 11.0 ; 10.1 ; 3548 ; Source = Alternateur : rendement et réfrigérants
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Même machine, 450 MW, cos phi 1, rendement : 99.0 % ; Roue et vis, 1 800 tr/min, rendement global : 81.8 % ; Même machine, 450 MW, cos phi 1, taux de charge S/Sn : 0.450 ; Même machine, 450 MW, cos phi 1, puissance du rendement maximal à ce cos phi : 614.6 MW ; Même machine, 450 MW, cos phi 1, puissance à l'arbre : 454.3 MW ; Roue et vis, 1 800 tr/min, pertes totales : 0.759 kW ; Valeurs = 99.0 ; 81.8 ; 0.450 ; 614.6 ; 454.3 ; 0.759 ; Source = Alternateur : rendement et réfrigérants, Réducteur ou multiplicateur
 
 Validation
 ----------

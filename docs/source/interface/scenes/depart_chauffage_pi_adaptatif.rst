@@ -16,7 +16,7 @@ Depart chauffage - PI adaptatif
 
 **Ce qu'elle montre.** Un départ de chauffage régulé par vanne 3 voies mélangeuse : primaire à 40 °C, retour à 25 °C, un tuyau de transport de 20 m et un régulateur PI adaptatif qui estime le gain du procédé.
 
-**Nœuds employés** (7 nœuds, 7 liaisons) : Source ×2, Vanne 3 voies, Tuyau droit, Capteur, PID adaptatif, Sortie.
+**Nœuds employés** (8 nœuds, 9 liaisons) : Source ×2, Vanne 3 voies, Tuyau droit, Capteur, PID adaptatif, Sortie, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Depart chauffage - PI adaptatif**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : « convergence non mesurée » (une passe unique ne prouve rien).
 
@@ -52,6 +52,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Vers émetteurs
      - Sortie
      - Température (°C) = 25.0 °C ; Pression (bar) = 2.938 bar ; Débit (kg/h) = 1800.000 kg/h
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Vanne 3 voies mélangeuse, kvs voie directe eff. : 8.00 m³/h ; Départ DN40 - 20 m (transport), reynolds : 17883 ; Départ DN40 - 20 m (transport), vitesse : 0.399 m/s ; Vanne 3 voies mélangeuse, ratio α effectif : 0.207 ; Vanne 3 voies mélangeuse, perte de charge vanne max : 5102 Pa ; Départ DN40 - 20 m (transport), perte de charge : 1058 Pa ; Valeurs = 8.00 ; 17883 ; 0.399 ; 0.207 ; 5102 ; 1058 ; Source = Vanne 3 voies, Tuyau droit
 
 Validation
 ----------

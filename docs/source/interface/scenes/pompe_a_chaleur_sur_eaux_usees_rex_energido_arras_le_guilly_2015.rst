@@ -8,7 +8,7 @@ Pompe a chaleur sur eaux usees (REX Energido Arras, Le Guilly 2015)
 .. figure:: ../../images/scene_pompe_a_chaleur_sur_eaux_usees_rex_energido_arras_le_guilly_2015.svg
    :alt: Scène Pompe a chaleur sur eaux usees (REX Energido Arras, Le Guilly 2015)
    :align: center
-   :width: 626px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Pompe a chaleur sur eaux usees (REX Energido Arras, Le Guilly 2015)
 
 **Ce qu'elle montre.** Les deux pompes à chaleur Carrier 61WG 090 (R410A) d'Arras, vues comme une seule machine. Elles prennent la chaleur de la boucle glycolée, qui passe de 11,9 à 9,5 °C, et chauffent l'eau des bassins, qui arrive à 42,3 °C. Le rendement isentropique est calé sur la fiche Carrier.
 
-**Nœuds employés** (8 nœuds, 6 liaisons) : Source ×2, Sortie ×2, Capteur ×2, Groupe froid raccordé (eau / air), Libelle.
+**Nœuds employés** (9 nœuds, 7 liaisons) : Source ×2, Sortie ×2, Capteur ×2, Groupe froid raccordé (eau / air), Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Pompe a chaleur sur eaux usees (REX Energido Arras, Le Guilly 2015)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -55,6 +55,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : 2 PAC Carrier 61WG 090
      - Capteur
      - 46.0 °C ; 2.00 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - EER : 3.45 ; Chaleur rejetée : 144.2 kW ; Froid produit : 111.8 kW ; Puissance compresseur : 32.4 kW ; Valeurs = 3.45 ; 144.2 ; 111.8 ; 32.4 ; Source = Groupe froid raccordé (eau / air)
 
 Validation : p. 9 (fiche Carrier 61WG 090), p. 14, 17-18 (moyennes d'octobre 2014)
 ----------------------------------------------------------------------------------
@@ -85,7 +88,7 @@ Validation : p. 9 (fiche Carrier 61WG 090), p. 14, 17-18 (moyennes d'octobre 201
 
 **Écart connu du modèle, déclaré.** COP 4,45 calculé contre 3,84 mesuré (+16 %) : cycle en régime permanent à pleine charge, alors que les PAC (2 étages) ont tourné à charge partielle avec cycles marche/arrêt ; le COP mesuré inclut peut-être des auxiliaires. 144 kW chauds pour 166 : le froid est imposé par le bilan glycol mesuré (111,6 kW), et les mesures glycol, eaux usées et PAC ne se bouclent pas. DOCUMENTÉ, NON CORRIGÉ.
 
-**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

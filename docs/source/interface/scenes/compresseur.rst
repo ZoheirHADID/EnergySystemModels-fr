@@ -16,7 +16,7 @@ Compresseur
 
 **Ce qu'elle montre.** Un compresseur d'air refroidi, dont la chaleur dissipée est transmise par une liaison de signal à un circuit d'eau : la récupération de chaleur sur compresseur.
 
-**Nœuds employés** (11 nœuds, 10 liaisons) : Capteur ×6, Source ×2, Compresseur, Sortie, Heater_Cooler.
+**Nœuds employés** (12 nœuds, 12 liaisons) : Capteur ×6, Source ×2, Compresseur, Sortie, Heater_Cooler, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Compresseur**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -64,6 +64,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Capteur
      - Capteur
      - 20.0 °C
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Compresseur, puissance : 135.3 kW ; Compresseur, energie dissipée : 119.1 kW ; Heater_Cooler, débit : 3996 kg/h ; Valeurs = 135.3 ; 119.1 ; 3996 ; Source = Compresseur, Heater_Cooler
 
 Validation
 ----------

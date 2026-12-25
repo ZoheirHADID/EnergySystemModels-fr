@@ -8,7 +8,7 @@ Rayonnement des fumees - four cylindrique et cube (Cengel 2015, VDI 2010)
 .. figure:: ../../images/scene_rayonnement_des_fumees_four_cylindrique_et_cube_cengel_2015_vdi_2010.svg
    :alt: Scène Rayonnement des fumees - four cylindrique et cube (Cengel 2015, VDI 2010)
    :align: center
-   :width: 371px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Rayonnement des fumees - four cylindrique et cube (Cengel 2015, VDI 2010)
 
 **Ce qu'elle montre.** Le rayonnement du CO₂ et de la vapeur d'eau vers les parois, dans un four cylindrique (Çengel et Ghajar 2015, exemples 13-14 et 13-15) et dans un cube (VDI Heat Atlas 2010, K3, exemple 1).
 
-**Nœuds employés** (3 nœuds, 0 liaisons) : Rayonnement des fumées (CO2, H2O) ×2, Libelle.
+**Nœuds employés** (5 nœuds, 2 liaisons) : Rayonnement des fumées (CO2, H2O) ×2, Afficheur multi-signaux ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Rayonnement des fumees - four cylindrique et cube (Cengel 2015, VDI 2010)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -40,6 +40,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Cengel et Ghajar, Heat and Mass Transfer (2015), exemples 13-14 et 13-15 p. 807-809, abaques de Hottel : ; émissivité 0,45, absorptivité 0,64, 5,69 MW. Ici par les relations de Leckner (-6 % sur la puissance). ; VDI Heat Atlas (2010), K3 exemple 1 p. 986 : émissivité 0,108, absorptivité 0,22, 238 kW.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance rayonnée nette : 5357 kW ; Flux net vers la paroi : 45402 W/m² ; Coefficient d'échange équivalent (W/(m2.K)) : 75.7 ; Absorptivité du gaz : 0.561 ; Émissivité du gaz : 0.421 ; Valeurs = 5357 ; 45402 ; 75.7 ; 0.561 ; 0.421 ; Source = Rayonnement des fumées (CO2, H2O)
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance rayonnée nette : 241.9 kW ; Flux net vers la paroi : 40310 W/m² ; Coefficient d'échange équivalent (W/(m2.K)) : 50.4 ; Absorptivité du gaz : 0.214 ; Émissivité du gaz : 0.113 ; Valeurs = 241.9 ; 40310 ; 50.4 ; 0.214 ; 0.113 ; Source = Rayonnement des fumées (CO2, H2O)
 
 Validation
 ----------

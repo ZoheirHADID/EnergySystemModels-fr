@@ -8,7 +8,7 @@ Air chauffe dans une gaine (Moran 2003 ex. 10.2)
 .. figure:: ../../images/scene_air_chauffe_dans_une_gaine_moran_2003_ex_10_2.svg
    :alt: Scène Air chauffe dans une gaine (Moran 2003 ex. 10.2)
    :align: center
-   :width: 563px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Air chauffe dans une gaine (Moran 2003 ex. 10.2)
 
 **Ce qu'elle montre.** 150 m3/min d'air à 10 °C, 80 % HR, 1 bar, chauffés à 30 °C
 
-**Nœuds employés** (5 nœuds, 3 liaisons) : Air Supply, Heating Coil, AirOutput, Libelle, Capteur air humide.
+**Nœuds employés** (6 nœuds, 4 liaisons) : Air Supply, Heating Coil, AirOutput, Libelle, Capteur air humide, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Air chauffe dans une gaine (Moran 2003 ex. 10.2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -46,6 +46,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Gaine chauffée à 30 °C (Moran 10.2)
      - Capteur air humide
      - 30.0 °C ; 23 % HR
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance thermique : 62.0 kW ; Valeurs = 62.0 ; Source = Heating Coil
 
 Validation : § 10.5.2, Example 10.2 (p. 330-332 du PDF)
 -------------------------------------------------------
@@ -81,7 +84,7 @@ Validation : § 10.5.2, Example 10.2 (p. 330-332 du PDF)
 
 **Écart connu du modèle, déclaré.** Écarts de 0,1 à 0,2 % : arrondis du livre (volume massique à 0,82 m3/kg).
 
-**Conclusion.** Relevé du 2026-12-24 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

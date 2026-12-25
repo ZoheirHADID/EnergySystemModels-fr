@@ -8,7 +8,7 @@ Conduite enterree - epaisseur d'isolant et temperature du sol (ASHRAE 2024)
 .. figure:: ../../images/scene_conduite_enterree_epaisseur_d_isolant_et_temperature_du_sol_ashrae_2024.svg
    :alt: Scène Conduite enterree - epaisseur d'isolant et temperature du sol (ASHRAE 2024)
    :align: center
-   :width: 388px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Conduite enterree - epaisseur d'isolant et temperature du sol (ASHRAE 2024)
 
 **Ce qu'elle montre.** Une conduite à 200 °C enterrée à 3 m, isolée par du silicate de calcium puis par de la mousse. La scène calcule la température du sol la plus chaude, la perte, puis l'épaisseur de silicate qui protège la mousse. Une seconde conduite à 175 °C est isolée pour une perte visée.
 
-**Nœuds employés** (5 nœuds, 2 liaisons) : Isolant d'une conduite enterrée (dimensionnement) ×2, Température du sol, Conduite enterrée, Libelle.
+**Nœuds employés** (7 nœuds, 5 liaisons) : Isolant d'une conduite enterrée (dimensionnement) ×2, Afficheur multi-signaux ×2, Température du sol, Conduite enterrée, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Conduite enterree - epaisseur d'isolant et temperature du sol (ASHRAE 2024)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -46,6 +46,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = ASHRAE HVAC Systems and Equipment 2024 (SI), ch. 12. Exemple 6 p. 12.20 : sol à 23,2 °C au plus chaud (transmis ; par signal) ; avec 40 mm de silicate, 49,5 W/m et une mousse à 160 °C, trop chaude ; environ 125 mm de ; silicate la ramènent à 120 °C (120 mm ici, pas de 5 mm). Exemple 13 p. 12.26 : 80 mm de laine minérale pour ; 48,6 W/m (cible saisie : 48,85 W/m, soit l'arrondi de 0,5 % du tableau).
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Silicate 40 mm + mousse 25 mm, perte sur la longueur : 49.5 W ; Silicate 40 mm + mousse 25 mm, perte linéique à la température d'entrée : 49.5 W/m ; Silicate pour une mousse à 120 °C, perte linéique : 43.0 W/m ; Silicate pour une mousse à 120 °C, épaisseurs écartées : 8.00 ; Silicate pour une mousse à 120 °C, épaisseur retenue : 0.120 m ; Valeurs = 49.5 ; 49.5 ; 43.0 ; 8.00 ; 0.120 ; Source = Conduite enterrée, Isolant d'une conduite enterrée (dimensionnement)
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Perte linéique sans cette couche : 345.2 W/m ; Perte linéique : 48.8 W/m ; Diamètre extérieur de la conduite calorifugée : 0.356 m ; Épaisseur retenue : 0.080 m ; Valeurs = 345.2 ; 48.8 ; 0.356 ; 0.080 ; Source = Isolant d'une conduite enterrée (dimensionnement)
 
 Validation
 ----------

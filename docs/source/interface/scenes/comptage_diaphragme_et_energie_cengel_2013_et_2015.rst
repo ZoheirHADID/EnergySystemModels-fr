@@ -8,7 +8,7 @@ Comptage - diaphragme et energie (Cengel 2013 et 2015)
 .. figure:: ../../images/scene_comptage_diaphragme_et_energie_cengel_2013_et_2015.svg
    :alt: Scène Comptage - diaphragme et energie (Cengel 2013 et 2015)
    :align: center
-   :width: 567px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Comptage - diaphragme et energie (Cengel 2013 et 2015)
 
 **Ce qu'elle montre.** eau, 0,4 m³/s ; 1,2 kg/s de 20 à 80 °C
 
-**Nœuds employés** (9 nœuds, 5 liaisons) : Source_P_h ×4, Débitmètre à organe déprimogène, Diaphragme (dimensionnement), Compteur d'énergie thermique, Libelle, Capteur.
+**Nœuds employés** (11 nœuds, 8 liaisons) : Source_P_h ×4, Afficheur multi-signaux ×2, Débitmètre à organe déprimogène, Diaphragme (dimensionnement), Compteur d'énergie thermique, Libelle, Capteur.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Comptage - diaphragme et energie (Cengel 2013 et 2015)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -46,6 +46,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Diaphragme 600/300 mm
      - Capteur
      - 20.0 °C ; 4.71 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Diaphragme 600/300 mm, débit-volume amont : 0.400 m³/s ; Diaphragme 600/300 mm, reynolds de conduite : 845882 ; Diaphragme 600/300 mm, rapport des diamètres : 0.500 ; Orifice pour 40 250 Pa, rapport des diamètres : 0.500 ; Orifice pour 40 250 Pa, diamètre du col ou de l'orifice : 0.300 m ; Diaphragme 600/300 mm, perte de charge permanente : 29407 Pa ; Valeurs = 0.400 ; 845882 ; 0.500 ; 0.500 ; 0.300 ; 29407 ; Source = Débitmètre à organe déprimogène, Diaphragme (dimensionnement)
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance vraie : 301.2 kW ; Incertitude élargie sur la puissance affichée : 6184 W ; Énergie affichée : 301.2 kWh ; Incertitude élargie relative : 0.021 ; Valeurs = 301.2 ; 6184 ; 301.2 ; 0.021 ; Source = Compteur d'énergie thermique
 
 Validation : 8-113 p. 8-86 ; Çengel et Ghajar 2015 ex. 11-4 p. 668
 ------------------------------------------------------------------
@@ -79,7 +85,7 @@ Validation : 8-113 p. 8-86 ; Çengel et Ghajar 2015 ex. 11-4 p. 668
      - **+0,07 %**
      - ± 0,2 %
 
-**Conclusion.** Relevé du 2026-12-24 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -16,7 +16,7 @@ Froid R-152a a 5 degC (Turton 2018 ex. 8.5)
 
 **Ce qu'elle montre.** Cycle simple au R-152a, 5 °C / 45 °C, compresseur 75 %, 1 GJ/h à l'évaporateur.
 
-**Nœuds employés** (10 nœuds, 9 liaisons) : Capteur ×4, Bouclage (recyclage), Compresseur, Condenseur, Détendeur, Evaporateur, Libelle.
+**Nœuds employés** (11 nœuds, 12 liaisons) : Capteur ×4, Bouclage (recyclage), Compresseur, Condenseur, Détendeur, Evaporateur, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Froid R-152a a 5 degC (Turton 2018 ex. 8.5)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -61,6 +61,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Évaporateur
      - Capteur
      - 5.0 °C ; 3.15 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - COP froid : 4.34 ; Compresseur : 64.0 kW ; Évaporateur : 277.8 kW ; Condenseur : 341.8 kW ; Valeurs = 4.34 ; 64.0 ; 277.8 ; 341.8 ; Source = Compresseur, Evaporateur, Condenseur
 
 Validation : ch. 8, Example 8.5, p. 227-228, Table E8.5
 -------------------------------------------------------
@@ -96,7 +99,7 @@ Validation : ch. 8, Example 8.5, p. 227-228, Table E8.5
 
 **Écart connu du modèle, déclaré.** Refoulement 66,5 °C pour 74,2 °C publiés (-7,7 K) ; pressions 3,148 / 10,368 bar pour 3,19 / 10,41 ; 65,93 kmol/h pour 64,87 (+1,6 %) : équation d'état de référence de CoolProp contre le modèle (non nommé) du simulateur du livre.
 
-**Conclusion.** Relevé du 2026-12-24 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -8,7 +8,7 @@ Vapeur - purge, condensats, purgeurs et vannes nues (BREF 2009)
 .. figure:: ../../images/scene_vapeur_purge_condensats_purgeurs_et_vannes_nues_bref_2009.svg
    :alt: Scène Vapeur - purge, condensats, purgeurs et vannes nues (BREF 2009)
    :align: center
-   :width: 623px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -18,7 +18,7 @@ Vapeur - purge, condensats, purgeurs et vannes nues (BREF 2009)
 
 - BREF ENE (2009). Purge, p. 371 : 25 t/h, 25 bar effectifs, 8 -> 6 %. Publié : 2750 t/an d'eau, 2978,7 GJ/an. Condensats, p. 375 : 2268 kg/h de 10 à 2 bar effectifs. Publié : 233,6 kg/h de vapeur de détente. Purgeurs, p. 157 : 1,5 cm, 16 -> 1 atm, 6000 h. Publié : 1110 t/an. Vanne de 150 mm à 208 °C, p. 372. Publié : 1751 W et 69,024 GJ/an.
 
-**Nœuds employés** (12 nœuds, 7 liaisons) : Sortie ×3, Capteur ×3, Purge de chaudière : économie, Source_P_h, Retour de condensats : économie, Relevé de purgeurs, Vannes et brides nues, Libelle.
+**Nœuds employés** (14 nœuds, 12 liaisons) : Sortie ×3, Capteur ×3, Afficheur multi-signaux ×2, Purge de chaudière : économie, Source_P_h, Retour de condensats : économie, Relevé de purgeurs, Vannes et brides nues, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Vapeur - purge, condensats, purgeurs et vannes nues (BREF 2009)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -66,6 +66,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Vapeur de détente
      - Capteur
      - 133.7 °C ; 3.01 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Chaleur perdue par an avant : 9766 GJ ; Chaleur perdue par an après, récupération déduite : 7324 GJ ; Combustible économisé par an : 2977 GJ ; Eau économisée par an : 2750 t ; Valeurs = 9766 ; 7324 ; 2977 ; 2750 ; Source = Purge de chaudière : économie
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Vanne nue, puissance économisée par pièce : 1751 W ; Vapeur basse pression, débit : 229.8 kg/h ; Vapeur de détente : 229.8 kg/h ; Relevé de purgeurs, vapeur perdue par an : 1109 t ; Vanne nue, combustible économisé par an : 69.0 GJ ; Valeurs = 1751 ; 229.8 ; 229.8 ; 1109 ; 69.0 ; Source = Vannes et brides nues, Sortie, Retour de condensats : économie, Relevé de purgeurs
 
 Validation
 ----------

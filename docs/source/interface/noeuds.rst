@@ -11,7 +11,7 @@ champs. Derrière presque chaque nœud se trouve un modèle Python de la
 bibliothèque, celui qu'on appellerait soi-même dans un script. Cette page les
 recense **tous**, famille par famille, dans l'ordre de la palette.
 
-Relevé du 2026-12-24 : **322 nœuds** enregistrés dans
+Relevé du 2026-12-25 : **322 nœuds** enregistrés dans
 ``CALC_NODES``, répartis en **15 familles**.
 312 enveloppent un modèle de la bibliothèque ; 10 sont des
 outils propres à l'IHM (sources, sorties, capteurs, signaux, annotations).
@@ -57,9 +57,9 @@ Familles de la palette :
    * - Hydraulique
      - 34
    * - Séparation
-     - 39
+     - 38
    * - Échange thermique
-     - 47
+     - 46
    * - Réacteurs
      - 9
    * - Production d'utilité
@@ -75,7 +75,7 @@ Familles de la palette :
    * - Utilitaires et outils
      - 32
    * - Autres modèles
-     - 10
+     - 12
 
 Courants et mesures
 -------------------
@@ -96,7 +96,7 @@ Libellé de la palette : « Courants et Mesures » — 10 nœud(s).
        ``input.py``
      - Nœud Source : source de fluide thermodynamique (fluide, débit, T, P imposés ; l'enthalpie est calculée par CoolProp).
 
-       *Réglages* : débit, Température (°C), Pression (bar), Concentration mélange (%), Composition (espece:fraction, ...), Base de la composition, Type de fluide, Unité de débit, … (9 au total)
+       *Réglages* : débit, Température (°C), Pression (bar), Concentration mélange (%), Composition (espece:fraction, ...), Base de la composition, Type de fluide, Unité de débit, … (10 au total)
      - 0 entrée(s) / 1 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.Source.Source``
      - :doc:`../002-thermodynamic_cycles/fluid_source`, :doc:`../002-thermodynamic_cycles/condenseur_evaporateur`
@@ -917,7 +917,7 @@ Libellé de la palette : « Hydraulique (reseau eau) » — 34 nœud(s).
 Séparation
 ----------
 
-Libellé de la palette : « Operations de separation » — 39 nœud(s).
+Libellé de la palette : « Operations de separation » — 38 nœud(s).
 
 .. list-table::
    :header-rows: 1
@@ -928,19 +928,12 @@ Libellé de la palette : « Operations de separation » — 39 nœud(s).
      - Ports
      - Modèle enveloppé
      - Documenté dans
-   * - |ic_370| **Séparateur liq/vap**
-
-       ``separator.py``
-     - Nœud Séparateur liquide/vapeur (Separator_Simple).
-     - 1 entrée(s) / 2 sortie(s), fluide ; prise de signal
-     - ``ThermodynamicCycles.Fittings.Separator_Simple``
-     - :doc:`../002-thermodynamic_cycles/raccords_fittings`
-   * - |ic_380| **Ballon de flash**
+   * - |ic_380| **Ballon de flash / séparateur**
 
        ``flash_tank.py``
-     - Nœud Ballon de flash (FlashTank) : détente vers P_flash -> vapeur + liquide.
+     - Nœud Ballon de flash et séparateur liquide-vapeur (FlashTank) : vapeur + liquide.
 
-       *Réglages* : Pression de flash (bar)
+       *Réglages* : Pression de flash (bar), Pression du ballon, Entrée monophasique (rien à séparer)
      - 1 entrée(s) / 2 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.FlashTank.FlashTank``
      - :doc:`../002-thermodynamic_cycles/melangeur_flash_stockage`
@@ -1066,7 +1059,7 @@ Libellé de la palette : « Operations de separation » — 39 nœud(s).
        ``multi_effect_evaporator.py``
      - Nœud Évaporateur multi-effet (MultiEffectEvaporator).
 
-       *Réglages* : Débit alimentation (kg/s), Fraction soluté entrée (0-1), Fraction soluté concentrat (0-1), Nombre d'effets, Pression vapeur vive (bar), Pression évaporation (bar), Chaleur massique produit (kJ/kg·K), T° alimentation (°C), … (13 au total)
+       *Réglages* : Débit alimentation (kg/s), Fraction soluté entrée (0-1), Fraction soluté concentrat (0-1), Nombre d'effets, Pression vapeur vive (bar), Pression évaporation (bar), Chaleur massique produit (kJ/kg·K), T° alimentation (°C), … (17 au total)
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.MultiEffectEvaporator.MultiEffectEvaporator``
      - :doc:`../002-thermodynamic_cycles/dessalement_evaporation`
@@ -1281,7 +1274,7 @@ Libellé de la palette : « Operations de separation » — 39 nœud(s).
 Échange thermique
 -----------------
 
-Libellé de la palette : « Echange thermique » — 47 nœud(s).
+Libellé de la palette : « Echange thermique » — 46 nœud(s).
 
 .. list-table::
    :header-rows: 1
@@ -1301,13 +1294,6 @@ Libellé de la palette : « Echange thermique » — 47 nœud(s).
      - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.Evaporator.Evaporator``
      - :doc:`../002-thermodynamic_cycles/condenseur_evaporateur`, :doc:`../002-thermodynamic_cycles/chiller`
-   * - |ic_120| **Désurchauffeur**
-
-       ``desuperheater.py``
-     - Nœud Désurchauffeur : refroidit la vapeur surchauffée jusqu'à saturation.
-     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
-     - ``ThermodynamicCycles.Desuperheater.Desuperheater``
-     - :doc:`../002-thermodynamic_cycles/chiller`, :doc:`../002-thermodynamic_cycles/echangeurs`
    * - |ic_130| **Condenseur**
 
        ``condenser.py``
@@ -1322,7 +1308,7 @@ Libellé de la palette : « Echange thermique » — 47 nœud(s).
        ``Simple_HEX.py``
      - Nœud Heater_Cooler (Simple_HEX) : échangeur mono-flux qui amène le fluide à une température cible avec une perte de charge imposée.
 
-       *Réglages* : Perte de pression (bar), Temp. cible (°C), Puissance imposée (kW), Taux de charge u (0-1), charge partielle, Puissance nominale (kW), charge partielle, Consigne
+       *Réglages* : Perte de pression (bar), Temp. cible (°C), Puissance imposée (kW), Taux de charge u (0-1), charge partielle, Puissance nominale (kW), charge partielle, Surchauffe ou sous-refroidissement (K), sortie saturée, Consigne
      - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.HEX.SingleStreamBalanceSetpointHEX``, ``ThermodynamicCycles.Combustion.NG_Boiler_Efficiency_EN1295X``
      - :doc:`../002-thermodynamic_cycles/echangeurs`, :doc:`../002-thermodynamic_cycles/ng_boiler_efficiency`
@@ -1733,7 +1719,7 @@ Libellé de la palette : « Reacteurs » — 9 nœud(s).
        ``combustor.py``
      - Nœud Chambre de combustion (Gas Turbine Combustor).
 
-       *Réglages* : Débit combustible (kg/s ; ignoré si combustible relié), PCI combustible (MJ/kg), Rendement combustion (-), Refroidissement (kW), Composition du combustible (facultatif, ex. CH4:0.95, N2:0.05), Air stœchiométrique saisi (kg/kg, 0 = calculé ou sans garde)
+       *Réglages* : Débit combustible (kg/s ; ignoré si combustible relié), PCI combustible (MJ/kg), Rendement combustion (-), Refroidissement (kW), Composition du combustible (facultatif, ex. CH4:0.95, N2:0.05), Air stœchiométrique saisi (kg/kg, 0 = calculé ou sans garde), Sortie fumées : température de référence du PCI (°C), Sortie fumées : T du combustible non relié (°C, vide = référence), … (9 au total)
      - 2 entrée(s) / 1 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.GasTurbine.Combustor``
      - :doc:`../002-thermodynamic_cycles/combustion_moteurs`
@@ -1886,7 +1872,7 @@ Libellé de la palette : « Production d'utilite » — 35 nœud(s).
        *Réglages* : Composition molaire (formule=fraction), Constantes
      - aucun port matière ; prise de signal
      - ``ThermodynamicCycles.Combustion.NG_Heating_Value``
-     - :doc:`../002-thermodynamic_cycles/ng_heating_value`
+     - :doc:`../002-thermodynamic_cycles/ng_heating_value`, :doc:`../002-thermodynamic_cycles/combustion_moteurs`
    * - |ic_716| **Givrage d'une plaque froide**
 
        ``frost_plate.py``
@@ -2586,7 +2572,7 @@ Libellé de la palette : « Ejecteur (tuyere, chambre, diffuseur) » — 4 nœud
        ``mixing_chamber.py``
      - Nœud Chambre de mélange (Mixing_Chamber) : composant d'éjecteur.
 
-       *Réglages* : Rendement de mélange, Vitesse primaire (m/s)
+       *Réglages* : Rendement de mélange, Vitesse primaire (m/s), Vitesse du flux entraîné (m/s), section constante, Modèle de mélange
      - 2 entrée(s) / 1 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.Ejector.Mixing_Chamber``
      - :doc:`../002-thermodynamic_cycles/ejecteur_tour_refroidissement`
@@ -2595,7 +2581,7 @@ Libellé de la palette : « Ejecteur (tuyere, chambre, diffuseur) » — 4 nœud
        ``ejector.py``
      - Nœud Éjecteur (Ejector) : tuyère + mélange + diffuseur.
 
-       *Réglages* : Rendement tuyère, Rendement mélange, Rendement diffuseur, Section tuyère (m²)
+       *Réglages* : Rendement tuyère, Rendement mélange, Rendement diffuseur, Section tuyère (m²), P entrée mélange / P aspiration (section constante), Modèle de mélange
      - 2 entrée(s) / 1 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.Ejector.Ejector``
      - :doc:`../002-thermodynamic_cycles/ejecteur_tour_refroidissement`
@@ -3078,7 +3064,7 @@ Libellé de la palette : « Utilitaires et outils » — 32 nœud(s).
 Autres modèles
 --------------
 
-Libellé de la palette : « Autres modeles » — 10 nœud(s).
+Libellé de la palette : « Autres modeles » — 12 nœud(s).
 
 .. list-table::
    :header-rows: 1
@@ -3170,6 +3156,13 @@ Libellé de la palette : « Autres modeles » — 10 nœud(s).
      - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
      - ``Building.emetteur``
      - :doc:`../003-batiment/buildingrc`, :doc:`../003-batiment/index`
+   * - |ic_120| **Désurchauffeur**
+
+       ``desuperheater.py``
+     - Nœud Désurchauffeur : refroidit la vapeur surchauffée jusqu'à saturation.
+     - 1 entrée(s) / 1 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Desuperheater.Desuperheater``
+     - :doc:`../002-thermodynamic_cycles/chiller`, :doc:`../002-thermodynamic_cycles/echangeurs`
    * - |ic_40| **Mélangeur**
 
        ``operations.py``
@@ -3177,6 +3170,13 @@ Libellé de la palette : « Autres modeles » — 10 nœud(s).
      - 2 entrée(s) / 1 sortie(s), fluide ; prise de signal
      - ``ThermodynamicCycles.Mixer.Mixer``
      - :doc:`../002-thermodynamic_cycles/melangeur_flash_stockage`
+   * - |ic_370| **Séparateur liq/vap**
+
+       ``separator.py``
+     - Nœud Séparateur liquide/vapeur (Separator_Simple).
+     - 1 entrée(s) / 2 sortie(s), fluide ; prise de signal
+     - ``ThermodynamicCycles.Fittings.Separator_Simple``
+     - :doc:`../002-thermodynamic_cycles/raccords_fittings`, :doc:`../002-thermodynamic_cycles/melangeur_flash_stockage`
 
 Voir aussi
 ----------
@@ -3358,8 +3358,6 @@ Voir aussi
    :width: 28px
 .. |ic_979| image:: ../images/icones_ihm/ta_valve_optim.svg
    :width: 28px
-.. |ic_370| image:: ../images/icones_ihm/separator.svg
-   :width: 28px
 .. |ic_380| image:: ../images/icones_ihm/flash_tank.svg
    :width: 28px
 .. |ic_624| image:: ../images/icones_ihm/sep-huile.svg
@@ -3437,8 +3435,6 @@ Voir aussi
 .. |ic_985| image:: ../images/icones_ihm/wastewater_aeration.svg
    :width: 28px
 .. |ic_110| image:: ../images/icones_ihm/evaporator.svg
-   :width: 28px
-.. |ic_120| image:: ../images/icones_ihm/desuperheater.svg
    :width: 28px
 .. |ic_130| image:: ../images/icones_ihm/condenser.svg
    :width: 28px
@@ -3828,5 +3824,9 @@ Voir aussi
    :width: 28px
 .. |ic_997| image:: ../images/icones_ihm/heating_terminal.svg
    :width: 28px
+.. |ic_120| image:: ../images/icones_ihm/desuperheater.svg
+   :width: 28px
 .. |ic_40| image:: ../images/icones_ihm/operations.png
+   :width: 28px
+.. |ic_370| image:: ../images/icones_ihm/separator.svg
    :width: 28px

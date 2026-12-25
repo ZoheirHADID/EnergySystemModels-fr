@@ -16,7 +16,7 @@ Absorption a simple effet
 
 **Ce qu'elle montre.** Une machine frigorifique à absorption LiBr-H₂O simple effet, assemblée organe par organe : absorbeur, pompe de solution, échangeur de solution, générateur, détendeur de solution ; condenseur, détendeur de réfrigérant, évaporateur.
 
-**Nœuds employés** (20 nœuds, 22 liaisons) : Capteur ×10, Bouclage solution ×2, Absorbeur, Pompe de solution, Échangeur de solution (SHE), Générateur (désorbeur), Détendeur de solution, Condenseur, Détendeur, Evaporateur.
+**Nœuds employés** (21 nœuds, 28 liaisons) : Capteur ×10, Bouclage solution ×2, Absorbeur, Pompe de solution, Échangeur de solution (SHE), Générateur (désorbeur), Détendeur de solution, Condenseur, Détendeur, Evaporateur, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Absorption a simple effet**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -31,36 +31,6 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Nœud
      - Type
      - Valeurs affichées
-   * - Absorbeur
-     - Absorbeur
-     - Fraction réfrigérant riche (-) = 0.4432 ; Débit solution riche (kg/s) = 0.05332 ; Chaleur absorbeur (kW) = 21.653
-   * - Bouclage solution
-     - Bouclage solution
-     - Résidu relatif (-) = 0.00e+00 ; Itérations = 4 ; Statut = convergé
-   * - Bouclage solution pauvre
-     - Bouclage solution
-     - Résidu relatif (-) = 0.00e+00 ; Itérations = 4 ; Statut = convergé
-   * - Pompe solution
-     - Pompe de solution
-     - Puissance (kW, majorant) = 0.00026 ; Échauffement (K) = 0.0024
-   * - Échangeur de solution
-     - Échangeur de solution (SHE)
-     - T° riche préchauffée (°C) = 63.93 ; T° pauvre refroidie (°C) = 51.51 ; Chaleur échangée (kW) = 3.129
-   * - Générateur
-     - Générateur (désorbeur)
-     - Fraction réfrigérant pauvre (-) = 0.3528 ; Débit réfrigérant (kg/s) = 0.00745 ; Chaleur générateur (kW) = 22.845
-   * - Détendeur solution (V2)
-     - Détendeur de solution
-     - T° sortie (°C) = 51.51 ; Écart à l'équilibre aval (K) = -1.52
-   * - Condenseur
-     - Condenseur
-     - Q_cond (kW) = 18.795 ; Tcond(°C) = 35.00
-   * - Détendeur réfrigérant (V1)
-     - Détendeur
-     - Q_exp (kW) = 0.000 ; Tcond(°C) = 4.96
-   * - Évaporateur
-     - Evaporateur
-     - Q_evap (kW) = 17.601 ; Tevap(°C) = 4.96
    * - Sortie : Absorbeur
      - Capteur
      - 35.0 °C ; 0.01 bar
@@ -73,9 +43,24 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Échangeur de solution
      - Capteur
      - 51.5 °C ; 0.06 bar
-   * - …
-     - 
-     - 6 autres nœuds non reproduits
+   * - Sortie : Générateur
+     - Capteur
+     - 90.0 °C ; 0.06 bar
+   * - Sortie : Générateur
+     - Capteur
+     - 90.6 °C ; 0.06 bar
+   * - Sortie : Détendeur solution (V2)
+     - Capteur
+     - 51.5 °C ; 0.01 bar
+   * - Sortie : Condenseur
+     - Capteur
+     - 35.0 °C ; 0.06 bar
+   * - Sortie : Détendeur réfrigérant (V1)
+     - Capteur
+     - 5.0 °C ; 0.01 bar
+   * - Sortie : Évaporateur
+     - Capteur
+     - 5.0 °C ; 0.01 bar
 
 Validation
 ----------

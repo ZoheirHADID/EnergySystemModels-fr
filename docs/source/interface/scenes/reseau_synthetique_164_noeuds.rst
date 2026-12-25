@@ -16,7 +16,7 @@ Reseau synthetique - 164 noeuds
 
 **Ce qu'elle montre.** Un réseau d'eau de 164 nœuds : une pompe, 65 tuyaux, 60 coudes, 9 vannes TA et un té. Il montre que le solveur traite un grand réseau ; ce n'est pas une installation réelle.
 
-**Nœuds employés** (164 nœuds, 163 liaisons) : Tuyau droit ×65, Coude courbe ×60, Capteur ×18, Vanne TA ×9, Retrecissement ×4, Elargissement ×4, Source, Sortie, Té divergent, Pompe.
+**Nœuds employés** (165 nœuds, 167 liaisons) : Tuyau droit ×65, Coude courbe ×60, Capteur ×18, Vanne TA ×9, Retrecissement ×4, Elargissement ×4, Source, Sortie, Té divergent, Pompe, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 3 - Hydraulique > Reseau synthetique - 164 noeuds**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 

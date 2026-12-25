@@ -16,7 +16,7 @@ Turboreacteur
 
 **Ce qu'elle montre.** Un turboréacteur simple flux en altitude : 27,8 kg/s d'air à −50 °C et 0,265 bar, diffuseur d'entrée (effet dynamique), compresseur à 11,67 bar, combustion à 1318 °C, turbine qui entraîne le compresseur (détente à 2,4 bar), tuyère de poussée détendue jusqu'à la pression ambiante.
 
-**Nœuds employés** (12 nœuds, 11 liaisons) : Capteur ×5, Source, Diffuseur, Compresseur, Heater_Cooler, Turbine, Tuyère, Sortie.
+**Nœuds employés** (13 nœuds, 14 liaisons) : Capteur ×5, Source, Diffuseur, Compresseur, Heater_Cooler, Turbine, Tuyère, Sortie, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Turboreacteur**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -67,6 +67,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Tuyere (poussee)
      - Capteur
      - 413.9 °C ; 0.27 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Compresseur : 14.2 MW ; Combustion 1318C : 28.0 MW ; Tuyere (poussee), vitesse sortie : 1036 m/s ; Tuyere (poussee), section requise par le débit amont : 0.200 m² ; Tuyere (poussee), écart section saisie / requise : -0.00 % ; Valeurs = 14.2 ; 28.0 ; 1036 ; 0.200 ; -0.00 ; Source = Compresseur, Heater_Cooler, Tuyère
 
 Validation
 ----------

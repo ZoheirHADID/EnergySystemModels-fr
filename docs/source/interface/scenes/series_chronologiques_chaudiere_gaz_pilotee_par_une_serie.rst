@@ -16,7 +16,7 @@ Series chronologiques - chaudiere gaz pilotee par une serie
 
 **Ce qu'elle montre.** Une chaudière gaz de 1 MW chauffe l'eau d'un réseau de 60 à 80 °C. Un fichier donne le débit et la température de retour sur deux jours, au pas horaire. Ce profil est synthétique : nuit à 10 % de charge, pointe à 7 h, plateau l'après-midi.
 
-**Nœuds employés** (6 nœuds, 6 liaisons) : Capteur ×2, Séries chronologiques, Source, Chaudière GN, Sortie.
+**Nœuds employés** (7 nœuds, 7 liaisons) : Capteur ×2, Séries chronologiques, Source, Chaudière GN, Sortie, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Series chronologiques - chaudiere gaz pilotee par une serie**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -49,6 +49,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Chaudiere gaz 1 MW
      - Capteur
      - 181.4 °C ; 1.01 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Rendement sur PCI : 83.2 % ; Rendement sur le PCS du gaz seul : 75.1 % ; Rendement sur PCS : 74.4 % ; Puissance combustible PCS : 133.4 kW ; Puissance combustible PCI : 120.2 kW ; Puissance utile calculée, bilan PCS : 100.2 kW ; Pertes totales sur PCS : 34.4 kW ; Fumées récupérables totales vers ambiance : 20.7 kW ; Valeurs = 83.2 ; 75.1 ; 74.4 ; 133.4 ; 120.2 ; 100.2 ; 34.4 ; 20.7 ; Source = Chaudière GN
 
 Validation
 ----------

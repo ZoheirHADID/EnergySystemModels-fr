@@ -8,7 +8,7 @@ Prix spot France prevu - appoint electrique d'une chaufferie gaz
 .. figure:: ../../images/scene_prix_spot_france_prevu_appoint_electrique_d_une_chaufferie_gaz.svg
    :alt: Scène Prix spot France prevu - appoint electrique d'une chaufferie gaz
    :align: center
-   :width: 641px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Prix spot France prevu - appoint electrique d'une chaufferie gaz
 
 **Ce qu'elle montre.** La même chaufferie gaz avec appoint électrique de 1 MW, mais le prix spot vient du nœud « Prix spot France (prévision) » (op 717) au lieu du fichier : prix de 2026 prévus heure par heure, transmis au dispatch par une liaison de signal. Un afficheur montre le prix de l'heure courante.
 
-**Nœuds employés** (8 nœuds, 7 liaisons) : Prix spot France (prévision), Séries chronologiques, Source, Chaudière électrique, Sortie, Appoint électrique : dispatch (France), Afficheur, Capteur.
+**Nœuds employés** (9 nœuds, 9 liaisons) : Prix spot France (prévision), Séries chronologiques, Source, Chaudière électrique, Sortie, Appoint électrique : dispatch (France), Afficheur, Capteur, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Prix spot France prevu - appoint electrique d'une chaufferie gaz**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -55,6 +55,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Chaudiere electrique 1 MW
      - Capteur
      - 80.0 °C ; 3.00 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Appoint electrique : dispatch, économie d'énergie : 55646 € ; Appoint electrique : dispatch, gain net : 41316 €/an ; Chaudiere electrique 1 MW, taux de charge : 93.1 % ; Chaudiere electrique 1 MW, puissance électrique : 931.1 kW ; Chaudiere electrique 1 MW, chaleur utile : 921.8 kW ; Valeurs = 55646 ; 41316 ; 93.1 ; 931.1 ; 921.8 ; Source = Appoint électrique : dispatch (France), Chaudière électrique
 
 Validation
 ----------

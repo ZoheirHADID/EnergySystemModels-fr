@@ -8,7 +8,7 @@ Conduite adiabatique bloquee - Fanno (Babu 2015)
 .. figure:: ../../images/scene_conduite_adiabatique_bloquee_fanno_babu_2015.svg
    :alt: Scène Conduite adiabatique bloquee - Fanno (Babu 2015)
    :align: center
-   :width: 532px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -18,7 +18,7 @@ Conduite adiabatique bloquee - Fanno (Babu 2015)
 
 - V. Babu, Fundamentals of Gas Dynamics (2015), Example 5.1, p. 77 et 78 : air, D 3 cm, réservoir 100 kPa et 300 K, f 0,02, entrée à 100 m/s. Publié : Mach 0,29, 94 kPa, 295 K, blocage à 8,698 m ; avec 14,5 m, le débit tombe à 0,066 kg/s et le Mach d'entrée à 0,24. À droite, le débit de la source n'est pas utilisé : le nœud rend le débit maximal.
 
-**Nœuds employés** (9 nœuds, 6 liaisons) : Source_P_h ×2, Conduite adiabatique avec frottement (Fanno) ×2, Sortie ×2, Capteur ×2, Libelle.
+**Nœuds employés** (11 nœuds, 8 liaisons) : Source_P_h ×2, Conduite adiabatique avec frottement (Fanno) ×2, Sortie ×2, Capteur ×2, Afficheur multi-signaux ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Conduite adiabatique bloquee - Fanno (Babu 2015)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -54,6 +54,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : 14,5 m, bloquée
      - Capteur
      - 26.7 °C ; 0.21 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Débit maximal (sortie sonique) : 0.133 kg/s ; Débit massique : 0.078 kg/s ; Longueur de blocage depuis cette entrée : 8.73 m ; Mach à la sortie : 0.303 ; Mach à l'entrée : 0.290 ; Valeurs = 0.133 ; 0.078 ; 8.73 ; 0.303 ; 0.290 ; Source = Conduite adiabatique avec frottement (Fanno)
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Débit massique : 0.065 kg/s ; Mach à l'entrée : 0.237 ; Valeurs = 0.065 ; 0.237 ; Source = Conduite adiabatique avec frottement (Fanno)
 
 Validation
 ----------

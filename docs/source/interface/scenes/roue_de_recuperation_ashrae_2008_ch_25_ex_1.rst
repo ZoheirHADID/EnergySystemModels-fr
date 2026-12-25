@@ -8,7 +8,7 @@ Roue de recuperation (ASHRAE 2008 ch. 25 ex. 1)
 .. figure:: ../../images/scene_roue_de_recuperation_ashrae_2008_ch_25_ex_1.svg
    :alt: Scène Roue de recuperation (ASHRAE 2008 ch. 25 ex. 1)
    :align: center
-   :width: 633px
+   :width: 647px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Roue de recuperation (ASHRAE 2008 ch. 25 ex. 1)
 
 **Ce qu'elle montre.** air neuf 35 °C / 20 % HR 4,41 m³/s ; extrait 24 °C / 50 % HR 4,27 m³/s ; efficacités sensible et latente 50 %
 
-**Nœuds employés** (6 nœuds, 4 liaisons) : Air Supply ×2, Capteur air humide ×2, Roue enthalpique, Libelle.
+**Nœuds employés** (7 nœuds, 5 liaisons) : Air Supply ×2, Capteur air humide ×2, Roue enthalpique, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Roue de recuperation (ASHRAE 2008 ch. 25 ex. 1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -49,6 +49,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = ASHRAE HVAC Systems and Equipment 2008 (SI), ch. 25, Example 1 p. 25.3-25.4 ; Efficacités sensible et latente 50 % (ASHRAE Standard 84), débits d'air sec 5,0 kg/s. ; Publié : t2 = t4 = 29,5 °C ; w2 = w4 = 0,00795 kg/kg ; qs 27,5 kW, qL -10,88 kW.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Récupération flux 1 : -13.3 kW ; Valeurs = -13.3 ; Source = Roue enthalpique
 
 Validation : ch. 25, Example 1 p. 25.3-25.4
 -------------------------------------------
@@ -79,7 +82,7 @@ Validation : ch. 25, Example 1 p. 25.3-25.4
 
 **Écart connu du modèle, déclaré.** Humidités et échange total NON confrontés : l'exemple lit ses états d'entrée sur l'abaque, et ces lectures s'écartent des équations d'ASHRAE Fundamentals ch. 1 (voie d'AHU.air_humide) comme de CoolProp. À 24 °C / 50 % HR : w3 = 0,0088 publié contre 0,0093 calculé ; à 35 °C / 20 % HR : h1 = 54,2 publié contre 53,1. La roue applique exactement la méthode publiée (w2 = w1 - eps (w1 - w3), éq. 5a ; h idem) sur les vraies propriétés : w2 = w4 = 8,14 g/kg (7,95 publié), échange total 13,3 kW (15,5 avec les enthalpies publiées ; 16,62 avec cp = 1 et hfg = 2560, hypothèses de l'énoncé). Mesuré le 06/12/2026.
 
-**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

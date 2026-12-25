@@ -8,7 +8,7 @@ Chambre de combustion (Colannino 2006 ex. 2.3)
 .. figure:: ../../images/scene_chambre_de_combustion_colannino_2006_ex_2_3.svg
    :alt: Scène Chambre de combustion (Colannino 2006 ex. 2.3)
    :align: center
-   :width: 560px
+   :width: 573px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Chambre de combustion (Colannino 2006 ex. 2.3)
 
 **Ce qu'elle montre.** CH2,5 à 15 % d'excès d'air
 
-**Nœuds employés** (5 nœuds, 3 liaisons) : Source_P_h ×2, Combusteur, Libelle, Capteur.
+**Nœuds employés** (6 nœuds, 4 liaisons) : Source_P_h ×2, Combusteur, Libelle, Capteur, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Chambre de combustion (Colannino 2006 ex. 2.3)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -40,6 +40,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Chambre CH2,5 (ex. 2.3)
      - Capteur
      - 1994.8 °C ; 1.00 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance combustible : 430.0 kW ; Débit sortie : 0.188 kg/s ; Air stœchiométrique : 15.5 kg/kg ; O2 fumées, sur sec : 2.94 % ; Facteur d'air λ : 1.15 ; Valeurs = 430.0 ; 0.188 ; 15.5 ; 2.94 ; 1.15 ; Source = Combusteur
 
 Validation : ch. 2, Example 2.3 p. 136
 --------------------------------------
@@ -70,7 +73,7 @@ Validation : ch. 2, Example 2.3 p. 136
 
 **Écart connu du modèle, déclaré.** O2 sec -0,4 % : air de la bibliothèque (Ar, CO2) contre 79/21.
 
-**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

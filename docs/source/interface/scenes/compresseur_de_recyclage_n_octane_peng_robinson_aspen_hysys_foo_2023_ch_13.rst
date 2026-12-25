@@ -8,7 +8,7 @@ Compresseur de recyclage n-octane, Peng-Robinson (Aspen HYSYS, Foo 2023 ch. 13)
 .. figure:: ../../images/scene_compresseur_de_recyclage_n_octane_peng_robinson_aspen_hysys_foo_2023_ch_13.svg
    :alt: Scène Compresseur de recyclage n-octane, Peng-Robinson (Aspen HYSYS, Foo 2023 ch. 13)
    :align: center
-   :width: 574px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Compresseur de recyclage n-octane, Peng-Robinson (Aspen HYSYS, Foo 2023 ch. 13)
 
 **Ce qu'elle montre.** vapeur recyclée 92,4 °C, 15 -> 20 psia, rendement isentropique 0,75 (défaut HYSYS)
 
-**Nœuds employés** (5 nœuds, 3 liaisons) : Source, Compresseur, Sortie, Libelle, Capteur.
+**Nœuds employés** (6 nœuds, 4 liaisons) : Source, Compresseur, Sortie, Libelle, Capteur, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Compresseur de recyclage n-octane, Peng-Robinson (Aspen HYSYS, Foo 2023 ch. 13)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -46,6 +46,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Compresseur K-100, 15 -> 20 psia
      - Capteur
      - 101.4 °C ; 1.38 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance : 1.57 kW ; Valeurs = 1.57 ; Source = Compresseur
 
 Validation : ch. 13, Table 13.4 p. 290, Table 13.2 p. 281
 ---------------------------------------------------------
@@ -76,7 +79,7 @@ Validation : ch. 13, Table 13.4 p. 290, Table 13.2 p. 281
 
 **Écart connu du modèle, déclaré.** T +0,06 K ; puissance 5,671 MJ/h pour 5,7 publiés (-0,5 %, valeur publiée arrondie au dixième).
 
-**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

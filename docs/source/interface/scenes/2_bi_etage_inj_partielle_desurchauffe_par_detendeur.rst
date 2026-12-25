@@ -16,7 +16,7 @@
 
 **Ce qu'elle montre.** Deux étages de compression au R507A ; un piquage après le condenseur détend une part du liquide à la pression intermédiaire et l'injecte au refoulement BP pour le désurchauffer avant l'étage HP.
 
-**Nœuds employés** (17 nœuds, 17 liaisons) : Capteur ×7, Détendeur ×2, Compresseur ×2, Bouclage (recyclage), Condenseur, Diviseur, Evaporateur, Mélangeur fluides, Libelle.
+**Nœuds employés** (18 nœuds, 22 liaisons) : Capteur ×7, Détendeur ×2, Compresseur ×2, Bouclage (recyclage), Condenseur, Diviseur, Evaporateur, Mélangeur fluides, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Cycles frigorifiques > 2 - Bi-etage inj. partielle - desurchauffe par detendeur**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -75,7 +75,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - -30.0 °C ; 1.73 bar
    * - …
      - 
-     - 3 autres nœuds non reproduits
+     - 4 autres nœuds non reproduits
 
 Validation
 ----------

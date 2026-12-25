@@ -8,7 +8,7 @@ Vanne 3 voies, Kv (ASHRAE HVAC 2024 ch. 46)
 .. figure:: ../../images/scene_vanne_3_voies_kv_ashrae_hvac_2024_ch_46.svg
    :alt: Scène Vanne 3 voies, Kv (ASHRAE HVAC 2024 ch. 46)
    :align: center
-   :width: 487px
+   :width: 510px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Vanne 3 voies, Kv (ASHRAE HVAC 2024 ch. 46)
 
 **Ce qu'elle montre.** eau 2,27 m3/h, 6,9 kPa à la vanne grande ouverte
 
-**Nœuds employés** (4 nœuds, 2 liaisons) : Source_P_h ×2, Vanne 3 voies, Libelle.
+**Nœuds employés** (5 nœuds, 3 liaisons) : Source_P_h ×2, Vanne 3 voies, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Vanne 3 voies, Kv (ASHRAE HVAC 2024 ch. 46)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : « convergence non mesurée » (une passe unique ne prouve rien).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = ASHRAE HVAC Systems and Equipment (SI) 2024, ch. 46, éq. (1)-(2) p. 46.10 ; Kv = Q (SG / 0,01 p)^0,5 ; Q 2,27 m3/h, p 6,9 kPa (0,069 bar). ; Autorité cible 0,5 : DP vanne visé = DP branche variable = 0,069 bar. ; Publié : Kv 8,63 (racine arrondie 0,263).
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Kvs recommandé : 8.63 m³/h ; Kvs voie directe eff. : 8.00 m³/h ; Autorité a : 0.538 ; Perte de charge vanne max : 8037 Pa ; Valeurs = 8.63 ; 8.00 ; 0.538 ; 8037 ; Source = Vanne 3 voies
 
 Validation : ch. 46 Valves, éq. (1)-(2) p. 46.10
 ------------------------------------------------
@@ -62,7 +65,7 @@ Validation : ch. 46 Valves, éq. (1)-(2) p. 46.10
 
 **Écart connu du modèle, déclaré.** +0,1 % : racine arrondie à 0,263 dans l'ouvrage, eau à 20 °C (SG 0,998).
 
-**Conclusion.** Relevé du 2026-12-24 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

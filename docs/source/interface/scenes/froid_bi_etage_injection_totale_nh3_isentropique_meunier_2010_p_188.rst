@@ -16,7 +16,7 @@ Froid - bi-etage injection totale NH3 isentropique (Meunier 2010 p. 188)
 
 **Ce qu'elle montre.** bi-étagé à injection totale R-717, -30 / +30 °C, pression intermédiaire 4,1 bar, rendement 1 par étage
 
-**Nœuds employés** (20 nœuds, 20 liaisons) : Capteur ×9, Bouclage (recyclage) ×2, Détendeur ×2, Compresseur ×2, Condenseur, Mélangeur fluides, Ballon de flash, Evaporateur, Libelle.
+**Nœuds employés** (21 nœuds, 26 liaisons) : Capteur ×9, Bouclage (recyclage) ×2, Détendeur ×2, Compresseur ×2, Condenseur, Mélangeur fluides, Ballon de flash / séparateur, Evaporateur, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - bi-etage injection totale NH3 isentropique (Meunier 2010 p. 188)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -31,39 +31,6 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Nœud
      - Type
      - Valeurs affichées
-   * - Bouclage - Refoulement HP
-     - Bouclage (recyclage)
-     - Résidu relatif (-) = 0.00e+00 ; Itérations = 1 ; Statut = convergé
-   * - Condenseur
-     - Condenseur
-     - Q_cond (kW) = 1575.267 ; Tcond(°C) = 30.00
-   * - Détendeur HP
-     - Détendeur
-     - Q_exp (kW) = 0.000 ; Tcond(°C) = -1.22
-   * - Bouclage - Aspiration BP
-     - Bouclage (recyclage)
-     - Résidu relatif (-) = 0.00e+00 ; Itérations = 1 ; Statut = convergé
-   * - Compresseur BP
-     - Compresseur
-     - Q_comp(kW) = 164.568 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 50.69
-   * - Mélangeur - barbotage BP
-     - Mélangeur fluides
-     - T° sortie (°C) = -1.22 ; Débit mélangé (kg/s) = 2.2455 ; Enthalpie sortie (kJ/kg) = 1042.283
-   * - Bouteille intermédiaire
-     - Ballon de flash
-     - Fraction vapeur (-) = 0.5547 ; T° flash (°C) = -1.22 ; Chaleur latente (kW) = 1576.865
-   * - Compresseur HP
-     - Compresseur
-     - Q_comp(kW) = 181.746 ; Energie dissipée (kW) = 0.000 ; Temp. sortie sans refroid. (°C) = 71.90
-   * - Détendeur BP
-     - Détendeur
-     - Q_exp (kW) = 0.000 ; Tcond(°C) = -30.00
-   * - Évaporateur
-     - Evaporateur
-     - Q_evap (kW) = 1228.953 ; Tevap(°C) = -30.00
-   * - Référence
-     - Libelle
-     - Texte = Meunier, Rivet et al., Froid industriel, 2e éd. (Dunod 2010), § 7.1.2, fig. 7.4-7.7 p. 186-189 ; Bi-étagé à injection totale, R-717, -30 / +30 °C, pression intermédiaire 4,1 bar, ; vapeur et liquide saturés, rendement 1 par étage. Publié : COP 3.55 ; ; taux 3,43 / 2,85 ; refoulement isentropique HP 72 °C.
    * - Sortie : Condenseur
      - Capteur
      - 30.0 °C ; 11.67 bar
@@ -73,9 +40,24 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Compresseur BP
      - Capteur
      - 50.7 °C ; 4.10 bar
-   * - …
-     - 
-     - 6 autres nœuds non reproduits
+   * - Sortie : Mélangeur
+     - Capteur
+     - -1.2 °C ; 4.10 bar
+   * - Sortie : Bouteille intermédiaire
+     - Capteur
+     - -1.2 °C ; 4.10 bar
+   * - Sortie : Bouteille intermédiaire
+     - Capteur
+     - -1.2 °C ; 4.10 bar
+   * - Sortie : Compresseur HP
+     - Capteur
+     - 71.9 °C ; 11.67 bar
+   * - Sortie : Détendeur BP
+     - Capteur
+     - -30.0 °C ; 1.19 bar
+   * - Sortie : Évaporateur
+     - Capteur
+     - -30.0 °C ; 1.19 bar
 
 Validation : ch. 7, § 7.1.2, exemple p. 188-189
 -----------------------------------------------
@@ -116,7 +98,7 @@ Validation : ch. 7, § 7.1.2, exemple p. 188-189
 
 **Écart connu du modèle, déclaré.** CoolProp : COP 3,549 (η = 1) et 2,908 (η = 0,83, désurchauffe du refoulement BP réel dans la bouteille, comme la formule du livre) ; T refoulement HP 71,90 °C. Les COP isentropiques par étage du livre (BP 7,67, HP 7,47) sont inversés : CoolProp donne BP 7,47 et HP 7,67 ; non contrôlés.
 
-**Conclusion.** Relevé du 2026-12-24 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

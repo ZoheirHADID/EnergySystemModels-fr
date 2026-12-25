@@ -8,7 +8,7 @@ Tuyere de turboreacteur (Moran 2003 ex. 9.6)
 .. figure:: ../../images/scene_tuyere_de_turboreacteur_moran_2003_ex_9_6.svg
    :alt: Scène Tuyere de turboreacteur (Moran 2003 ex. 9.6)
    :align: center
-   :width: 564px
+   :width: 616px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Tuyere de turboreacteur (Moran 2003 ex. 9.6)
 
 **Ce qu'elle montre.** air 77,2 -> 11,8 lbf/in2, tuyère isentrope, entrée au repos
 
-**Nœuds employés** (4 nœuds, 2 liaisons) : Source, Tuyère, Libelle, Capteur.
+**Nœuds employés** (5 nœuds, 3 liaisons) : Source, Tuyère, Libelle, Capteur, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Tuyere de turboreacteur (Moran 2003 ex. 9.6)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -43,6 +43,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Tuyère isentrope (Ex. 9.6)
      - Capteur
      - 337.4 °C ; 0.81 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Vitesse sortie : 924.2 m/s ; Écart section saisie / requise : -57.1 % ; Section requise par le débit amont : 0.0023 m² ; Valeurs = 924.2 ; -57.1 ; 0.0023 ; Source = Tuyère
 
 Validation : ch. 9, Example 9.6 p. 313-315
 ------------------------------------------
@@ -68,7 +71,7 @@ Validation : ch. 9, Example 9.6 p. 313-315
 
 **Écart connu du modèle, déclaré.** -0,06 % : air réel (CoolProp) contre gaz parfait de la Table T-9E.
 
-**Conclusion.** Relevé du 2026-12-24 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

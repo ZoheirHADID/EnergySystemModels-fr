@@ -8,7 +8,7 @@ Echangeur eaux usees - boucle glycolee (REX Energido Arras, Le Guilly 2015)
 .. figure:: ../../images/scene_echangeur_eaux_usees_boucle_glycolee_rex_energido_arras_le_guilly_2015.svg
    :alt: Scène Echangeur eaux usees - boucle glycolee (REX Energido Arras, Le Guilly 2015)
    :align: center
-   :width: 616px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Echangeur eaux usees - boucle glycolee (REX Energido Arras, Le Guilly 2015)
 
 **Ce qu'elle montre.** La récupération de chaleur sur les eaux usées d'Arras (Energido, Veolia), qui chauffe les bassins du centre aquatique Aquarena. Un échangeur spiralé Alfa Laval reçoit 26 m³/h d'eaux usées à 15,5 °C et 40 m³/h de boucle glycolée à 9,5 °C. Ce sont les moyennes d'octobre 2014.
 
-**Nœuds employés** (8 nœuds, 6 liaisons) : Source ×2, Sortie ×2, Capteur ×2, Échangeur ε-NUT, Libelle.
+**Nœuds employés** (9 nœuds, 7 liaisons) : Source ×2, Sortie ×2, Capteur ×2, Échangeur ε-NUT, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Echangeur eaux usees - boucle glycolee (REX Energido Arras, Le Guilly 2015)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -55,6 +55,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Echangeur spirale ALSHE SW 625
      - Capteur
      - 11.4 °C ; 2.00 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Efficacité ε : 49.8 % ; Puissance : 90.3 kW ; NUT : 0.851 ; Valeurs = 49.8 ; 90.3 ; 0.851 ; Source = Échangeur ε-NUT
 
 Validation : p. 6 (fiche Alfa Laval ALSHE SW 625) et p. 16-17 (moyennes d'octobre 2014)
 ---------------------------------------------------------------------------------------
@@ -85,7 +88,7 @@ Validation : p. 6 (fiche Alfa Laval ALSHE SW 625) et p. 16-17 (moyennes d'octobr
 
 **Écart connu du modèle, déclaré.** Boucle glycolée : 11,44 °C calculés pour 11,9 mesurés. La mesure côté glycol (102-112 kW) dépasse le bilan eaux usées de plus de 10 % : les deux mesures ne peuvent pas être justes ensemble. Côté glycol calculé en eau (concentration non publiée). DOCUMENTÉ, NON CORRIGÉ.
 
-**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

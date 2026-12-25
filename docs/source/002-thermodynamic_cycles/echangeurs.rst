@@ -470,7 +470,8 @@ l'ancien ``Heater``. La méthode est un **bilan enthalpique** :math:`Q_{th} =
 - **consigne de température** : on impose ``To`` (°C) → puissance ``Qth`` déduite ;
 - **puissance imposée** : ``Qth`` ou ``Q_flow_W`` → sortie déduite ;
 - **charge partielle** : ``Qth = u * Q_flow_nominal`` (réchauffeur régulé, ``u`` ∈ [0, 1]) ;
-- **bilan de débit** : on impose ``Qth`` ET ``To`` → débit ``F`` déduit.
+- **bilan de débit** : on impose ``Qth`` ET ``To`` → débit ``F`` déduit ;
+- **sortie à saturation** : ``outlet_state`` → ``Qth`` et ``To`` déduits (:ref:`option <hex_outlet_state>`).
 
 Prend en charge un fluide « gaz humide » (``fluid = "humid_gas_mixture"`` avec
 ``composition``). Débit nul et sans consigne : aucun transfert
@@ -498,6 +499,12 @@ Prend en charge un fluide « gaz humide » (``fluid = "humid_gas_mixture"`` avec
    * - ``P_drop``
      - ``0``
      - perte de charge (Pa)
+   * - ``outlet_state``
+     - ``None``
+     - sortie à saturation : ``"saturated_vapor"`` ou ``"saturated_liquid"``
+   * - ``outlet_delta_T``
+     - ``0.0``
+     - surchauffe (vapeur) ou sous-refroidissement (liquide), en K, avec ``outlet_state``
 
 .. code-block:: python
 
@@ -520,6 +527,111 @@ Sortie réelle :
 .. code-block:: text
 
    Qth = 83620.69633776524 W
+
+.. _hex_outlet_state:
+
+Option ``outlet_state`` : sortie à saturation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Donnez ``outlet_state`` quand la consigne est un état saturé et non une température : ``"saturated_vapor"``
+(désurchauffeur, évaporateur) ou ``"saturated_liquid"`` (condenseur). La saturation est lue à la pression de **sortie**
+(``Inlet.P − P_drop``). ``outlet_delta_T`` (K, ≥ 0) ajoute une surchauffe à la vapeur ou un sous-refroidissement au
+liquide. Le modèle rend ``Qth`` et ``To``.
+
+La fonction ``saturated_outlet(P, fluid, state, delta_T)`` fait ce calcul une seule fois pour l'évaporateur
+(``Evaporator``), le condenseur (``Condenser``), le désurchauffeur (``Desuperheater``) et cette option. Elle rend
+``(T_sat, h_sat, s_sat, T, h, s)`` en K, J/kg et J/kg/K.
+
+.. code-block:: python
+
+    from ThermodynamicCycles.FluidPort.FluidPort import ThermoPropsSI
+    from ThermodynamicCycles.HEX import SingleStreamSetpointHEX
+    from ThermodynamicCycles.HEX.SingleStreamBalanceSetpointHEX import saturated_outlet
+
+    P_HP = 12e5
+
+
+    def echangeur_sature(etat, ecart_K=0.0, perte_Pa=0.0):
+        hx = SingleStreamSetpointHEX()
+        hx.Inlet.fluid, hx.Inlet.F, hx.Inlet.P = "R134a", 1.0, P_HP
+        hx.Inlet.h = ThermoPropsSI("H", "P", P_HP, "T", 73.7 + 273.15, "R134a")
+        hx.outlet_state, hx.outlet_delta_T, hx.P_drop = etat, ecart_K, perte_Pa
+        hx.calculate()
+        return hx
+
+
+    # Gicquel (2021), fig. 11.1 p. 288 : R134a à 12 bar, 73,7 °C, désurchauffé jusqu'à la vapeur saturée
+    desurch = echangeur_sature("saturated_vapor")
+    print(f"Vapeur saturée   : {desurch.To:.2f} °C, {desurch.Outlet.h / 1e3:.2f} kJ/kg, {desurch.Qth / 1e3:.2f} kW")
+
+    # condenseur : liquide saturé, 2 K de sous-refroidissement, 0,5 bar de perte de charge
+    cond = echangeur_sature("saturated_liquid", ecart_K=2.0, perte_Pa=0.5e5)
+    print(f"Liquide sous-refroidi de 2 K : {cond.To:.2f} °C à {cond.Outlet.P / 1e5:.1f} bar, {cond.Qth / 1e3:.2f} kW")
+
+    # la fonction commune, seule : (T_sat, h_sat, s_sat, T, h, s)
+    T_sat_ev, _h_sat, _s_sat, T_ev, h_ev, _s_ev = saturated_outlet(3.5e5, "R134a", "saturated_vapor", 5.0)
+    print(f"Évaporateur à 3,5 bar, 5 K de surchauffe : saturation {T_sat_ev - 273.15:.2f} °C, "
+          f"sortie {T_ev - 273.15:.2f} °C, {h_ev / 1e3:.2f} kJ/kg")
+
+    try:
+        double = SingleStreamSetpointHEX()
+        double.Inlet.fluid, double.Inlet.F, double.Inlet.P, double.Inlet.h = "R134a", 1.0, P_HP, 450e3
+        double.outlet_state, double.To = "saturated_vapor", 30.0
+        double.calculate()
+    except ValueError as refus:
+        print("refusé :", refus)
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Vapeur saturée   : 46.31 °C, 422.04 kJ/kg, -30.72 kW
+   Liquide sous-refroidi de 2 K : 42.67 °C à 11.5 bar, -192.36 kW
+   Évaporateur à 3,5 bar, 5 K de surchauffe : saturation 5.03 °C, sortie 10.03 °C, 406.09 kJ/kg
+   refusé : SingleStreamBalanceSetpointHEX : la sortie a saturation est deja une consigne ; ne pas imposer en plus To ou Qth
+
+``Qth`` est négative : le fluide cède la chaleur. Pourquoi une option : à saturation, le couple (P, T) ne dit pas si le
+fluide est liquide ou vapeur ; une consigne ``To`` égale à la température de saturation est refusée par CoolProp. L'état
+est donc lu par le titre.
+
+Autres refus : ``outlet_state`` inconnu, ``outlet_delta_T`` négatif.
+
+.. list-table:: Validation : Gicquel (2021), fig. 11.1 p. 288, R134a à 12 bar, entrée à 73,7 °C, 1 kg/s
+   :header-rows: 1
+   :widths: 40 20 20 20
+
+   * - Grandeur
+     - Publié
+     - Calculé
+     - Écart
+   * - Température de sortie (vapeur saturée)
+     - 46,33 °C
+     - 46,31 °C
+     - −0,02 K
+   * - Enthalpie de sortie
+     - 422,21 kJ/kg
+     - 422,04 kJ/kg
+     - −0,04 %
+   * - Chaleur cédée
+     - 31 kW
+     - 30,72 kW
+     - −0,9 %
+
+Les écarts sont ceux des tables de propriétés (Thermoptim dans le livre, CoolProp ici). ``Desuperheater``,
+``Evaporator`` (surchauffe) et ``Condenser`` (sous-refroidissement) rendent exactement les valeurs de l'option : le test
+le vérifie à l'égalité.
+
+- **R. Gicquel**, *Energy Systems: A New Approach to Engineering Thermodynamics*, 2e éd., CRC Press, 2021, ch. 11,
+  fig. 11.1, p. 288.
+- Tests : ``test/PyqtSimulator/test_desurchauffeur_refroidisseur_fusion.py``.
+
+**Dans PyqtSimulator.** Nœud « Heater_Cooler » (160). Choix « Consigne » : « Vapeur saturée en sortie
+(désurchauffeur) » ou « Liquide saturé en sortie » ; champ « Surchauffe ou sous-refroidissement (K), sortie saturée ».
+Ces deux consignes ne s'appliquent pas à un gaz humide (fumées). L'ancien nœud désurchauffeur (120) reste lu dans les
+scènes enregistrées ; il n'est plus dans la palette.
+
+Le défaut reste le calcul historique : ``outlet_state = None``, consigne « Température cible » dans le nœud, et les
+quatre modes ci-dessus inchangés.
 
 SingleStreamWallTemperatureHEX — surface contre paroi
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1105,6 +1217,10 @@ Sortie réelle :
 
    Tsat = 39.3876313410355 °C
    Qdesurch = 21.6194702891864 kW
+
+**Même modèle que l'échangeur mono-fluide.** ``Desuperheater.Object`` appelle ``SingleStreamSetpointHEX`` avec
+``outlet_state = "saturated_vapor"`` et sans perte de charge : mêmes valeurs, ``Qdesurch = −Qth``. Pour une perte de
+charge, un liquide saturé ou un écart à la saturation, prenez l':ref:`option outlet_state <hex_outlet_state>`.
 
 .. note::
 

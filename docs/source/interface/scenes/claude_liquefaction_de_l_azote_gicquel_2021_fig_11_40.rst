@@ -18,7 +18,7 @@ Claude - liquefaction de l'azote (Gicquel 2021 fig. 11.40)
 
 - R. Gicquel, Energy Systems (2021), fig. 11.40, p. 314 (modèle Thermoptim) : azote, 1 et 30 bar, écart de 23,11 K au bout chaud. Publié : 0,188 kg/s liquéfié pour 2 kg/s comprimés, -105 °C avant la turbine, titre 0,732 après la vanne. Le texte dit 15 % du débit à la turbine ; le schéma en porte 65 % (1,3 kg/s sur 2), valeur retenue. Rendement de la turbine (0,889) déduit du schéma ; compression en deux étages refroidis.
 
-**Nœuds employés** (32 nœuds, 34 liaisons) : Capteur ×14, Bouclage (recyclage) ×3, Mélangeur fluides ×2, Compresseur ×2, Heater_Cooler ×2, Évapocondenseur ×2, Source_P_h, Diviseur, Turbine, Détendeur, Ballon de flash, Sortie, Libelle.
+**Nœuds employés** (33 nœuds, 42 liaisons) : Capteur ×14, Bouclage (recyclage) ×3, Mélangeur fluides ×2, Compresseur ×2, Heater_Cooler ×2, Évapocondenseur ×2, Source_P_h, Diviseur, Turbine, Détendeur, Ballon de flash / séparateur, Sortie, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Claude - liquefaction de l'azote (Gicquel 2021 fig. 11.40)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 

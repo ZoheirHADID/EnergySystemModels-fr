@@ -8,7 +8,7 @@ Station de detente et desurchauffe (Turton 2018 ex. 8.6)
 .. figure:: ../../images/scene_station_de_detente_et_desurchauffe_turton_2018_ex_8_6.svg
    :alt: Scène Station de detente et desurchauffe (Turton 2018 ex. 8.6)
    :align: center
-   :width: 571px
+   :width: 589px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Station de detente et desurchauffe (Turton 2018 ex. 8.6)
 
 **Ce qu'elle montre.** Vapeur 44,3 barg / 400 °C désurchauffée à 41 barg saturé par de l'eau à 115 °C.
 
-**Nœuds employés** (5 nœuds, 3 liaisons) : Source ×2, Station de détente vapeur, Libelle, Capteur.
+**Nœuds employés** (6 nœuds, 4 liaisons) : Source ×2, Station de détente vapeur, Libelle, Capteur, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Station de detente et desurchauffe (Turton 2018 ex. 8.6)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -46,6 +46,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Station HP 41 barg
      - Capteur
      - 253.3 °C ; 42.01 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Eau injectée : 0.049 kg/s ; Valeurs = 0.049 ; Source = Station de détente vapeur
 
 Validation : ch. 8, Example 8.6, p. 230, Fig. E8.6
 --------------------------------------------------
@@ -71,7 +74,7 @@ Validation : ch. 8, Example 8.6, p. 230, Fig. E8.6
 
 **Écart connu du modèle, déclaré.** Cible posée 0,05 K au-dessus de T_sat : CoolProp refuse (P, T) sur la courbe de saturation ; effet < 1e-4 sur le débit d'eau.
 
-**Conclusion.** Relevé du 2026-12-24 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

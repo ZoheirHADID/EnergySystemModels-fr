@@ -8,7 +8,7 @@ Cheminee - tirage et hauteur (ASHRAE S&E 2008 ch. 34)
 .. figure:: ../../images/scene_cheminee_tirage_et_hauteur_ashrae_s_e_2008_ch_34.svg
    :alt: Scène Cheminee - tirage et hauteur (ASHRAE S&E 2008 ch. 34)
    :align: center
-   :width: 388px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Cheminee - tirage et hauteur (ASHRAE S&E 2008 ch. 34)
 
 **Ce qu'elle montre.** fumées 180 °C, 30 m x 0,6 m ; hauteur en 610 mm
 
-**Nœuds employés** (3 nœuds, 0 liaisons) : Cheminée (tirage), Cheminée (dimensionnement), Libelle.
+**Nœuds employés** (5 nœuds, 2 liaisons) : Afficheur multi-signaux ×2, Cheminée (tirage), Cheminée (dimensionnement), Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Cheminee - tirage et hauteur (ASHRAE S&E 2008 ch. 34)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -40,6 +40,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = ASHRAE HVAC Systems and Equipment 2008 (SI), ch. 34, ex. 1 p. 34.12 et ex. 2 p. 34.13-34.15. ; Publié : tirage 131 Pa, 9,01 m/s, 2,55 m³/s ; hauteur 9,464 m en diamètre 610 mm.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Débit-volume : 2.55 m³/s ; Vitesse des fumées : 9.01 m/s ; Coefficient de perte total : 4.15 ; Valeurs = 2.55 ; 9.01 ; 4.15 ; Source = Cheminée (tirage)
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Vitesse des fumées : 13.8 m/s ; Hauteur : 9.43 m ; Valeurs = 13.8 ; 9.43 ; Source = Cheminée (dimensionnement)
 
 Validation : ch. 34, ex. 1 p. 34.12 et ex. 2 p. 34.15
 -----------------------------------------------------
@@ -73,7 +79,7 @@ Validation : ch. 34, ex. 1 p. 34.12 et ex. 2 p. 34.15
      - **−0,34 %**
      - ± 0,0600
 
-**Conclusion.** Relevé du 2026-12-24 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -8,7 +8,7 @@ Filtre de cristaux CuSO4, split fractions (Aspen Plus, Haydary 2019 ex. 7.3)
 .. figure:: ../../images/scene_filtre_de_cristaux_cuso4_split_fractions_aspen_plus_haydary_2019_ex_7_3.svg
    :alt: Scène Filtre de cristaux CuSO4, split fractions (Aspen Plus, Haydary 2019 ex. 7.3)
    :align: center
-   :width: 238px
+   :width: 388px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Filtre de cristaux CuSO4, split fractions (Aspen Plus, Haydary 2019 ex. 7.3)
 
 **Ce qu'elle montre.** filtre : 98 % des cristaux et 0,1 % du liquide vers CRYSTAL
 
-**Nœuds employés** (2 nœuds, 0 liaisons) : Séparateur de constituants (split fractions), Libelle.
+**Nœuds employés** (3 nœuds, 1 liaisons) : Séparateur de constituants (split fractions), Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Filtre de cristaux CuSO4, split fractions (Aspen Plus, Haydary 2019 ex. 7.3)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Haydary 2019, ch. 7, Example 7.3 p. 162-163, Table 7.5 (Aspen Plus) ; Alimentation (kg/h) : produit du cristalliseur, Table 7.4 p. 162. ; Publié : CRYSTAL 404,46 kg/h, WATER 345,48 kg/h.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Débit total produit 1 : 404.5 ; Débit total produit 2 : 345.5 ; Valeurs = 404.5 ; 345.5 ; Source = Séparateur de constituants (split fractions)
 
 Validation : ch. 7, Example 7.3 p. 162-163, Table 7.5
 -----------------------------------------------------
@@ -67,7 +70,7 @@ Validation : ch. 7, Example 7.3 p. 162-163, Table 7.5
 
 **Écart connu du modèle, déclaré.** aucun au-delà de l'arrondi d'affichage (WATER 345,49 : somme de valeurs publiées arrondies).
 
-**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

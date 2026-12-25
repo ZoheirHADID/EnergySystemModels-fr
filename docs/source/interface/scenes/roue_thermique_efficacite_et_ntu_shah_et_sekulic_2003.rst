@@ -8,7 +8,7 @@ Roue thermique - efficacite et NTU (Shah et Sekulic 2003)
 .. figure:: ../../images/scene_roue_thermique_efficacite_et_ntu_shah_et_sekulic_2003.svg
    :alt: Scène Roue thermique - efficacite et NTU (Shah et Sekulic 2003)
    :align: center
-   :width: 612px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -18,7 +18,7 @@ Roue thermique - efficacite et NTU (Shah et Sekulic 2003)
 
 - R. K. Shah et D. P. Sekulic, Fundamentals of Heat Exchanger Design (2003), exemple 5.1, p. 327 : roue de 2 m à 4 tr/min, efficacité 0,7844, 1 598 kW ; exemple 5.3, p. 334 : régénérateur de turbine de véhicule, deux disques à 15 tr/min, efficacité 0,8893.
 
-**Nœuds employés** (15 nœuds, 12 liaisons) : Source ×4, Sortie ×4, Capteur ×4, Roue thermique (efficacité-NTU) ×2, Libelle.
+**Nœuds employés** (17 nœuds, 14 liaisons) : Source ×4, Sortie ×4, Capteur ×4, Roue thermique (efficacité-NTU) ×2, Afficheur multi-signaux ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Roue thermique - efficacite et NTU (Shah et Sekulic 2003)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -77,7 +77,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - 581.6 °C ; 1.01 bar
    * - …
      - 
-     - 1 autres nœuds non reproduits
+     - 3 autres nœuds non reproduits
 
 Validation
 ----------

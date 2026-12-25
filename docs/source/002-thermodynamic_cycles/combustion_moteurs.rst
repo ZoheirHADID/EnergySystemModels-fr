@@ -708,8 +708,158 @@ Sortie réelle :
    - Les gaz brûlés gardent les propriétés de l'**air** — écart documenté, non
      corrigé, rappelé par la ligne ``flue_gas_model`` du ``df`` : la
      température est légèrement surestimée par rapport à des fumées réelles
-     (cp plus élevé). Pour une combustion chimiquement résolue :
+     (cp plus élevé). L':ref:`option outlet_composition <combustor_flue_gas>`
+     lève cet écart. Pour une combustion chimiquement résolue :
      ``Combustor_cantera``.
+
+.. _combustor_flue_gas:
+
+Option ``outlet_composition = 'flue_gas'`` : la sortie porte les fumées
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Prenez ``outlet_composition = "flue_gas"`` dès que la température de sortie compte, ou qu'une turbine ou une chaudière
+de récupération suit la chambre. La sortie porte alors la composition des fumées (bilan par constituant, combustion
+complète) et leur enthalpie ; le fluide de sortie est un mélange Peng-Robinson de CoolProp. Il faut la composition du
+combustible : ``fuel_composition``, ou un corps pur relié à ``fuel_Inlet``.
+
+Bilan autour de l'état de référence du PCI (``T_ref_LHV_degC``, 25 °C, constituants gazeux, eau vapeur) :
+
+.. math::
+
+   \dot m_b \left[ h_f(T_b, P) - h_f(T_{ref}) \right] = \dot m_a \left[ h_a - h_a(T_{ref}) \right]
+   + \dot m_{fuel} \left[ \mathrm{PCI}\,\eta + h_c - h_c(T_{ref}) \right] - Q_{cooling}
+
+- ``a`` : comburant, ``c`` : combustible, ``f`` : fumées, ``b`` : sortie ;
+- enthalpie du combustible : celle du port ``fuel_Inlet`` ; sans port, ``T_fuel_degC`` ; sans rien, combustible pris à
+  ``T_ref`` (écrit dans ``df``, ligne ``fuel_enthalpy_source``) ;
+- comburant : l'air sec de la bibliothèque si ``Inlet.fluid`` vaut « air », sinon la composition lue dans le fluide
+  d'entrée. Une seconde chambre alimentée par des fumées brûle donc avec l'oxygène qui reste.
+
+.. code-block:: python
+
+    from ThermodynamicCycles.Combustion.NG_Heating_Value import NG_Heating_Value
+    from ThermodynamicCycles.FluidPort.FluidPort import ThermoPropsSI
+    from ThermodynamicCycles.GasTurbine import Combustor
+
+    # gaz naturel de Montoir (Gicquel 2021, ch. 4, p. 97), fractions molaires
+    MONTOIR = {"CH4": 0.871, "C2H6": 0.088, "C3H8": 0.025, "n-C4H10": 0.008, "N2": 0.008}
+    GAZ_MONTOIR = "PR::Methane[0.871]&Ethane[0.088]&n-Propane[0.025]&n-Butane[0.008]&Nitrogen[0.008]"
+    pouvoir = NG_Heating_Value([NG_Heating_Value.GasComponent(k, x) for k, x in MONTOIR.items()])
+    PCI_MONTOIR = pouvoir.LHV_mol() / pouvoir.M_mix() * 1e6        # J/kg
+
+
+    def chambre_fig_12_1_18(sortie):
+        # Gicquel (2011), fig. 12.1.18 p. 396 : air 1 kg/s à 442,62 °C et 16 bar,
+        # gaz 0,0183 kg/s à 15 °C et 20 bar ; gaz brûlés publiés à 1 150 °C
+        ch = Combustor.Object()
+        ch.outlet_composition = sortie
+        ch.fuel_composition, ch.LHV = MONTOIR, PCI_MONTOIR
+        ch.Inlet.fluid, ch.Inlet.F, ch.Inlet.P = "Air", 1.0, 16e5
+        ch.Inlet.h = ThermoPropsSI("H", "T", 442.62 + 273.15, "P", 16e5, "Air")
+        ch.fuel_Inlet.fluid, ch.fuel_Inlet.F, ch.fuel_Inlet.P = GAZ_MONTOIR, 0.0183, 20e5
+        ch.fuel_Inlet.h = ThermoPropsSI("H", "T", 15 + 273.15, "P", 20e5, GAZ_MONTOIR)
+        ch.calculate()
+        return ch
+
+
+    print(f"PCI du gaz : {PCI_MONTOIR / 1e6:.3f} MJ/kg")
+    for sortie in ("inlet", "flue_gas"):
+        ch = chambre_fig_12_1_18(sortie)
+        print(f"{sortie:8s} : {ch.To_degC:7.1f} °C, fluide de sortie {ch.Outlet.fluid[:44]}")
+    print("Fumées (mol) : " + ", ".join(f"{k} {100 * v:.2f} %" for k, v in ch.flue_gas_composition.items()))
+    print(f"Facteur d'air {ch.lambda_air:.2f}, débit de sortie {ch.Outlet.F:.4f} kg/s")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   PCI du gaz : 48.733 MJ/kg
+   inlet    :  1201.3 °C, fluide de sortie Air
+   flue_gas :  1149.5 °C, fluide de sortie PR::CarbonDioxide[0.03253967209657934]&Water
+   Fumées (mol) : CO2 3.25 %, H2O 5.99 %, O2 14.10 %, N2 75.77 %, Ar 0.89 %
+   Facteur d'air 3.27, débit de sortie 1.0183 kg/s
+
+Le livre publie 1 150 °C. Avec les propriétés de l'air, la sortie est 51 K trop chaude : les fumées, plus riches en eau
+et en CO₂, ont une chaleur massique plus élevée.
+
+.. list-table:: Validation : température de sortie de chambre, gaz naturel de Montoir, débit de combustible imprimé
+   :header-rows: 1
+   :widths: 36 18 12 12 10 12
+
+   * - Cas (Gicquel)
+     - Combustible
+     - Publié
+     - Calculé
+     - Écart
+     - Défaut (air)
+   * - Fig. 12.1.18, 1re éd. 2011, p. 396 : turbine à gaz simple
+     - 0,0183 kg/kg d'air
+     - 1 150 °C
+     - 1 149,5 °C
+     - −0,5 K
+     - 1 201,3 °C
+   * - Fig. 9.4, 2e éd. 2021, p. 220 : régénération
+     - 0,0164 kg/kg d'air
+     - 1 150 °C
+     - 1 147,9 °C
+     - −2,1 K
+     - 1 195,5 °C
+   * - Fig. 9.6, 2021, p. 221 : compression refroidie
+     - 0,0242 kg/kg d'air
+     - 1 150 °C
+     - 1 148,6 °C
+     - −1,4 K
+     - 1 211,3 °C
+   * - Fig. 9.7, 2021, p. 222 : combustion séquentielle, première chambre
+     - 9,78 kg/s pour 549 kg/s
+     - 1 255 °C
+     - 1 253,2 °C
+     - −1,8 K
+     - 1 310,9 °C
+   * - Fig. 9.8, 2021, p. 223 : turbine à air refroidi
+     - 0,0191 kg/kg d'air
+     - 1 150 °C
+     - 1 150,0 °C
+     - 0,0 K
+     - 1 203,5 °C
+   * - Fig. 10.5, 2021, p. 269 : cycle combiné
+     - 9,57 kg/s pour 550 kg/s
+     - 1 120 °C
+     - 1 118,4 °C
+     - −1,6 K
+     - 1 166,2 °C
+   * - Fig. 9.7, seconde chambre : comburant = fumées de la première (558,78 kg/s à 1 067,89 °C, 15 bar)
+     - 3,01 kg/s
+     - 1 255 °C
+     - 1 254,9 °C
+     - −0,1 K
+     - —
+
+Gaz à 15 °C et 20 bar (35 bar pour la fig. 9.7, 18 °C pour la fig. 10.5). Dans l'autre sens, le débit de combustible
+qui donne la température publiée est retrouvé de 0,00 à +0,37 % (+0,05 % pour la seconde chambre). Un débit imprimé à
+trois chiffres pèse à lui seul ±1,9 K.
+
+**Écart connu, non corrigé.** Biais de −1,6 à −1,8 K sur les deux cas imprimés à quatre chiffres (fig. 9.7 et 10.5) :
+Thermoptim traite l'air et les fumées en gaz parfaits ; ici la sortie est un gaz réel (Peng-Robinson) et l'air d'entrée
+celui de CoolProp. Le PCI n'est pas imprimé dans le livre : il vient de ``NG_Heating_Value`` (48,733 MJ/kg).
+
+**Limites.** Ni dissociation (CO, OH, NO) ni imbrûlés : négligeables jusqu'aux 1 255 °C validés ; au-delà,
+``Combustor_cantera`` ou ``GibbsReactor``. Refus : option sans composition du combustible (``ValueError``, pas de repli
+sur l'air), espèce autre que CO₂, H₂O, O₂, N₂, Ar dans le comburant, manque d'oxygène
+(``CombustionRichnessError``). Sans combustible, la sortie reste le fluide d'entrée.
+
+- **R. Gicquel**, *Energy Systems: A New Approach to Engineering Thermodynamics*, CRC Press : 1re éd., 2011,
+  fig. 12.1.18, p. 396 ; 2e éd., 2021, ch. 4, p. 95 (état de référence) et p. 97 (gaz de Montoir), fig. 9.4 à 9.8,
+  p. 220 à 223, fig. 10.5, p. 269.
+- Tests : ``test/ThermodynamicCycles/GasTurbine/test_combustor_sortie_fumees.py``.
+
+**Dans PyqtSimulator.** Nœud « Combusteur ». Choix « Fluide de sortie » : « Fluide d'entrée (historique) » (défaut) ou
+« Fumées (composition calculée) ». Deux champs ne servent qu'à ce choix : « Sortie fumées : température de référence
+du PCI (°C) » et « Sortie fumées : T du combustible non relié (°C, vide = référence) ». La composition se saisit dans
+« Composition du combustible (facultatif, ex. CH4:0.95, N2:0.05) ».
+
+Le défaut reste le calcul historique : ``outlet_composition = "inlet"``, sortie de même fluide que l'entrée, valeurs
+inchangées au bit près.
 
 
 OxyCombustion (oxy-combustion + captage CO2)

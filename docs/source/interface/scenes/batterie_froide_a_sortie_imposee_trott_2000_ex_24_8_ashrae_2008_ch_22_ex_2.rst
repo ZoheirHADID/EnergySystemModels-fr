@@ -8,7 +8,7 @@ Batterie froide a sortie imposee (Trott 2000 ex. 24.8, ASHRAE 2008 ch. 22 ex. 2)
 .. figure:: ../../images/scene_batterie_froide_a_sortie_imposee_trott_2000_ex_24_8_ashrae_2008_ch_22_ex_2.svg
    :alt: Scène Batterie froide a sortie imposee (Trott 2000 ex. 24.8, ASHRAE 2008 ch. 22 ex. 2)
    :align: center
-   :width: 578px
+   :width: 587px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Batterie froide a sortie imposee (Trott 2000 ex. 24.8, ASHRAE 2008 ch. 22 ex. 2)
 
 **Ce qu'elle montre.** ADP 7 °C, contact 0,78, 24 -> 10,7 °C ; batterie sèche 35 °C, Ea 0,441, 46 600 W
 
-**Nœuds employés** (7 nœuds, 4 liaisons) : Air Supply ×2, Batterie froide (Tc) ×2, Capteur air humide ×2, Libelle.
+**Nœuds employés** (9 nœuds, 6 liaisons) : Air Supply ×2, Batterie froide (Tc) ×2, Capteur air humide ×2, Afficheur multi-signaux ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Batterie froide a sortie imposee (Trott 2000 ex. 24.8, ASHRAE 2008 ch. 22 ex. 2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -52,6 +52,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Batterie sèche, eau 13 °C (ASHRAE Ex. 2)
      - Capteur air humide
      - 25.3 °C ; 0 % HR
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance : -15.9 kW ; Facteur de contact : 0.782 ; Facteur de bypass (calculé) : 0.218 ; Valeurs = -15.9 ; 0.782 ; 0.218 ; Source = Batterie froide (Tc)
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance : -46.8 kW ; Facteur de bypass (calculé) : 0.559 ; Facteur de contact : 0.441 ; Valeurs = -46.8 ; 0.559 ; 0.441 ; Source = Batterie froide (Tc)
 
 Validation : Trott & Welch 2000 ch. 24 Ex. 24.8 p. 249-250 ; ASHRAE S&E 2008 ch. 22 Ex. 2 p. 22.8
 -------------------------------------------------------------------------------------------------
@@ -92,7 +98,7 @@ Validation : Trott & Welch 2000 ch. 24 Ex. 24.8 p. 249-250 ; ASHRAE S&E 2008 ch.
 
 **Écart connu du modèle, déclaré.** ASHRAE : cp arrondi à 1,0 dans l'exemple, +0,6 % sur q. Trott : la partie humide (85 % de saturation) n'est pas couverte, la classe ne déshumidifie pas.
 
-**Conclusion.** Relevé du 2026-12-24 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

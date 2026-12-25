@@ -8,7 +8,7 @@ Four a methane (Haydary 2019 ex. 11.1)
 .. figure:: ../../images/scene_four_a_methane_haydary_2019_ex_11_1.svg
    :alt: Scène Four a methane (Haydary 2019 ex. 11.1)
    :align: center
-   :width: 231px
+   :width: 385px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Four a methane (Haydary 2019 ex. 11.1)
 
 **Ce qu'elle montre.** four à méthane sans récupération
 
-**Nœuds employés** (2 nœuds, 0 liaisons) : Réacteur d'équilibre (Gibbs), Libelle.
+**Nœuds employés** (3 nœuds, 1 liaisons) : Réacteur d'équilibre (Gibbs), Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Four a methane (Haydary 2019 ex. 11.1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Haydary (2019), ch. 11, Example 11.1 p. 239-242, Table 11.2 ; Procédé 14 007,86 kW + pertes 1 MW ; air = 10 x CH4 ; « around 88 kmol/h (1 410 kg/h) ». ; Publié : puissance rendue 15 007,86 kW.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance échangée : -15.0 MW ; Valeurs = -15.0 ; Source = Réacteur d'équilibre (Gibbs)
 
 Validation : ch. 11, Example 11.1 p. 241-242, Table 11.2
 --------------------------------------------------------
@@ -62,7 +65,7 @@ Validation : ch. 11, Example 11.1 p. 241-242, Table 11.2
 
 **Écart connu du modèle, déclaré.** 88 kmol/h est arrondi dans le livre : le bilan exact donne 87,93 kmol/h (+0,08 %).
 
-**Conclusion.** Relevé du 2026-12-24 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

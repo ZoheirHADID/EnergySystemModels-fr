@@ -16,7 +16,7 @@ Regulateur de pression differentielle (STAP)
 
 **Ce qu'elle montre.** Un réseau à deux étages dont une branche est tenue par un régulateur de pression différentielle (type STAP).
 
-**Nœuds employés** (21 nœuds, 22 liaisons) : Tuyau droit ×6, Capteur ×4, Vanne TA ×3, Té divergent ×2, Té convergent ×2, Source, Pompe, Régulateur de Δp, Sortie.
+**Nœuds employés** (22 nœuds, 28 liaisons) : Tuyau droit ×6, Capteur ×4, Vanne TA ×3, Té divergent ×2, Té convergent ×2, Source, Pompe, Régulateur de Δp, Sortie, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 3 - Hydraulique > Regulation > Regulateur de pression differentielle (STAP)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 

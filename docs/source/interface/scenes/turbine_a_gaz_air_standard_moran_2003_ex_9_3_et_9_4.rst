@@ -8,7 +8,7 @@ Turbine a gaz air-standard (Moran 2003 ex. 9.3 et 9.4)
 .. figure:: ../../images/scene_turbine_a_gaz_air_standard_moran_2003_ex_9_3_et_9_4.svg
    :alt: Scène Turbine a gaz air-standard (Moran 2003 ex. 9.3 et 9.4)
    :align: center
-   :width: 549px
+   :width: 559px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Turbine a gaz air-standard (Moran 2003 ex. 9.3 et 9.4)
 
 **Ce qu'elle montre.** Brayton air-standard, rapport 10, 1400 K, 5,807 kg/s
 
-**Nœuds employés** (7 nœuds, 4 liaisons) : Source_P_h ×2, Turbine à gaz ×2, Capteur ×2, Libelle.
+**Nœuds employés** (9 nœuds, 6 liaisons) : Source_P_h ×2, Turbine à gaz ×2, Capteur ×2, Afficheur multi-signaux ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Turbine a gaz air-standard (Moran 2003 ex. 9.3 et 9.4)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -46,6 +46,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Turbine à gaz 80 % (ex. 9.4)
      - Capteur
      - 642.0 °C ; 1.00 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Rendement thermique : 45.7 % ; Puissance nette : 2483 kW ; Valeurs = 45.7 ; 2483 ; Source = Turbine à gaz
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Rendement thermique : 24.9 % ; Puissance nette : 1254 kW ; Valeurs = 24.9 ; 1254 ; Source = Turbine à gaz
 
 Validation : ch. 9, Ex. 9.3 p. 238-240 et 9.4 p. 242-243
 --------------------------------------------------------
@@ -91,7 +97,7 @@ Validation : ch. 9, Ex. 9.3 p. 238-240 et 9.4 p. 242-243
 
 **Écart connu du modèle, déclaré.** W_net +0,07 % (idéal) : air réel CoolProp contre table A-22 de l'ouvrage.
 
-**Conclusion.** Relevé du 2026-12-24 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

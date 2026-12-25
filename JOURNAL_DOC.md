@@ -4375,3 +4375,12 @@ expliqués dans la page.
 - **Catalogue.** 322 nœuds, aucun modèle sans page.
 - **Contrôles.** Banc 205 pages au cran 5 sur 394, sans recul. Cliquet 0 nom faux. Sphinx 0 avertissement.
 - **Version.** 202612250800. Le site reste en 202612242000 : un exemple d'air comprimé sort « non convergé » sous Linux, corrigé à l'itération 310.
+
+## 2026-12-25 02:20 — it. 310 : afficheurs multi-signaux dans les exemples, six options neuves, lots Gicquel
+
+- **Fiches de scène.** 332 fiches (263 avant), refaites avec l'afficheur « Essentiel des résultats ». 268 scènes validées par un exemple publié sur 332 (199 sur 263 avant).
+- **Outil.** `tools/scenes_exemple.py` lit les cas des lots de Gicquel (objet `Cas`) par la fonction `ecarts` du test du lot, et retrouve une scène par son nom de fichier quand le menu Exemples la classe ailleurs que son générateur. Mémoire : la régénération complète en une fois a été arrêtée par le système ; la faire par familles (`scenes_exemple.py "1 - Cycles"`, puis « 2 - Froid », « 3 - Hydraulique », puis « 4 - Composants et utilites/A » à « /Z »).
+- **Sections neuves**, dans des pages existantes : `FlashTank.single_phase`, `outlet_state` de l'échangeur mono-fluide, `Combustor.outlet_composition`, `Ejector.mixing_model`, `MultiEffectEvaporator.balance_model`, `Source.mixture_critical_point`. Six blocs exécutés, tableau publié / calculé / écart pour chacune.
+- **Catalogue.** 322 nœuds, aucun modèle sans page.
+- **Contrôles.** Banc 205 pages au cran 5 sur 394, sans recul. Cliquet 0 nom faux. Sphinx 0 avertissement.
+- **Version.** 202612251200, en ligne sur le site.

@@ -8,7 +8,7 @@ Secheur de feuille (Perry 2008 ex. 15)
 .. figure:: ../../images/scene_secheur_de_feuille_perry_2008_ex_15.svg
    :alt: Scène Secheur de feuille (Perry 2008 ex. 15)
    :align: center
-   :width: 549px
+   :width: 630px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Secheur de feuille (Perry 2008 ex. 15)
 
 **Ce qu'elle montre.** 100 kg/h de 20 à 1 % d'eau, air à 170 °C
 
-**Nœuds employés** (4 nœuds, 2 liaisons) : Air Supply, Séchoir convectif, Libelle, Capteur air humide.
+**Nœuds employés** (5 nœuds, 3 liaisons) : Air Supply, Séchoir convectif, Libelle, Capteur air humide, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Secheur de feuille (Perry 2008 ex. 15)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -43,6 +43,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Sécheur de feuille
      - Capteur air humide
      - 106.5 °C ; 4 % HR
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance du réchauffeur : 42.3 kW ; Débit volumique à l'entrée du séchoir : 0.351 m³/s ; Débit d'air sec dans le séchoir : 0.275 kg/s ; Débit de produit séché : 0.022 kg/s ; Eau évaporée : 0.0053 kg/s ; Valeurs = 42.3 ; 0.351 ; 0.275 ; 0.022 ; 0.0053 ; Source = Séchoir convectif
 
 Validation : § 12, ex. 15 p. 12-26 à 12-28
 ------------------------------------------
@@ -71,7 +74,7 @@ Validation : § 12, ex. 15 p. 12-26 à 12-28
      - **+0,44 %**
      - ± 0,6000
 
-**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

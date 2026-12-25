@@ -16,7 +16,7 @@ Air comprime - compresseur a vitesse variable, ballon et purge
 
 **Ce qu'elle montre.** Un compresseur d'air à vitesse variable (0,10 à 0,60 kg/s), son refroidisseur final à 40 °C et un ballon de 2 m³ dont le condensat est purgé. Un régulateur PID tient 8 bar absolus dans le ballon en réglant le débit. L'appel d'air de l'atelier, synthétique, vaut 0,20, puis 0,45, puis 0,30 kg/s, par paliers de 10 minutes.
 
-**Nœuds employés** (10 nœuds, 13 liaisons) : Capteur ×3, Sortie ×2, Séries chronologiques, PID, Source, Compresseur, Ballon tampon (dynamique).
+**Nœuds employés** (11 nœuds, 15 liaisons) : Capteur ×3, Sortie ×2, Séries chronologiques, PID, Source, Compresseur, Ballon tampon (dynamique), Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Air comprime - compresseur a vitesse variable, ballon et purge**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **non convergé**.
 
@@ -61,6 +61,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Ballon tampon 2 m3
      - Capteur
      - 50.5 °C ; 11.38 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Compresseur + refroidisseur final, energie dissipée : 192.6 kW ; Compresseur + refroidisseur final, puissance : 184.3 kW ; Ballon tampon 2 m3, dP/dt : 13.5 bar/min ; Valeurs = 192.6 ; 184.3 ; 13.5 ; Source = Compresseur, Ballon tampon (dynamique)
 
 Validation
 ----------

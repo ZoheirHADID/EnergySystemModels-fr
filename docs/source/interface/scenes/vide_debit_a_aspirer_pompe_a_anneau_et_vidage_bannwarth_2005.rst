@@ -8,7 +8,7 @@ Vide - debit a aspirer, pompe a anneau et vidage (Bannwarth 2005)
 .. figure:: ../../images/scene_vide_debit_a_aspirer_pompe_a_anneau_et_vidage_bannwarth_2005.svg
    :alt: Scène Vide - debit a aspirer, pompe a anneau et vidage (Bannwarth 2005)
    :align: center
-   :width: 528px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Vide - debit a aspirer, pompe a anneau et vidage (Bannwarth 2005)
 
 **Ce qu'elle montre.** 12 kg/h d'air saturé à 100 mbar ; enceinte de 0,5 m³
 
-**Nœuds employés** (4 nœuds, 0 liaisons) : Débit à aspirer sous vide, Pompe à vide à anneau liquide, Vidage d'une enceinte sous vide, Libelle.
+**Nœuds employés** (6 nœuds, 2 liaisons) : Afficheur multi-signaux ×2, Débit à aspirer sous vide, Pompe à vide à anneau liquide, Vidage d'une enceinte sous vide, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Vide - debit a aspirer, pompe a anneau et vidage (Bannwarth 2005)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -43,6 +43,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Bannwarth, Liquid Ring Vacuum Pumps, Compressors and Systems (2005), ex. 1.18 p. 86-96, ; fig. 3-38 p. 193 (lue) et ex. 6.1 p. 333. Publié : 241,84 m³/h ; 3,6 kW isothermes, rendement 0,406 ; ; vidage en 9,86 min.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Débit volumique à aspirer : 242.5 m³/h ; Débit de vapeur ajoutée : 0.0027 kg/s ; Débit molaire total : 0.0003 kmol/s ; Valeurs = 242.5 ; 0.0027 ; 0.0003 ; Source = Débit à aspirer sous vide
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Rendement isotherme : 39.9 % ; Puissance à l'arbre : 8840 W ; Puissance isotherme : 3527 W ; Débit aspiré du catalogue : 342.0 m³/h ; Valeurs = 39.9 ; 8840 ; 3527 ; 342.0 ; Source = Pompe à vide à anneau liquide
 
 Validation : ex. 1.18 p. 86-96, fig. 3-38 p. 193, ex. 6.1 p. 333
 ----------------------------------------------------------------
@@ -76,7 +82,7 @@ Validation : ex. 1.18 p. 86-96, fig. 3-38 p. 193, ex. 6.1 p. 333
      - **+0,07 %**
      - ± 1,000
 
-**Conclusion.** Relevé du 2026-12-24 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

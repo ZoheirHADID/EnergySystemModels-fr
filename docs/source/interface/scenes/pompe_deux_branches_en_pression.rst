@@ -16,7 +16,7 @@ Pompe - deux branches en pression
 
 **Ce qu'elle montre.** Une pompe qui alimente deux branches débouchant à des pressions différentes : la démonstration de la loi des nœuds.
 
-**Nœuds employés** (15 nœuds, 14 liaisons) : Capteur ×8, Tuyau droit ×2, Sortie ×2, Source, Pompe, Té divergent.
+**Nœuds employés** (16 nœuds, 17 liaisons) : Capteur ×8, Tuyau droit ×2, Sortie ×2, Source, Pompe, Té divergent, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 3 - Hydraulique > Loi des noeuds > Pompe - deux branches en pression**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -67,6 +67,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Capteur — Branche A pression
      - Capteur
      - 3.6 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Pompe à courbe — point réseau 25…, rendement : 76.4 % ; Pompe à courbe — point réseau 25…, débit de fonctionnement : 24.0 m³/h ; Nœud de distribution — Q = Q₁ + Q₂, débit sortie directe : 3.47 kg/s ; Branche A — DN40 — 150 m, reynolds : 97109 ; Pompe à courbe — point réseau 25…, HMT : 26.6 m ; Valeurs = 76.4 ; 24.0 ; 3.47 ; 97109 ; 26.6 ; Source = Pompe, Té divergent, Tuyau droit
 
 Validation
 ----------

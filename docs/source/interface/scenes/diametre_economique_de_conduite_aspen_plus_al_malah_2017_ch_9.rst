@@ -8,7 +8,7 @@ Diametre economique de conduite (Aspen Plus, Al-Malah 2017 ch. 9)
 .. figure:: ../../images/scene_diametre_economique_de_conduite_aspen_plus_al_malah_2017_ch_9.svg
    :alt: Scène Diametre economique de conduite (Aspen Plus, Al-Malah 2017 ch. 9)
    :align: center
-   :width: 238px
+   :width: 405px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Diametre economique de conduite (Aspen Plus, Al-Malah 2017 ch. 9)
 
 **Ce qu'elle montre.** eau 36 000 kg/h, 25 °C, 2 000 m, coefficients 2015, convention de l'éq. 9.4
 
-**Nœuds employés** (2 nœuds, 0 liaisons) : Diamètre économique de conduite, Libelle.
+**Nœuds employés** (3 nœuds, 1 liaisons) : Diamètre économique de conduite, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Diametre economique de conduite (Aspen Plus, Al-Malah 2017 ch. 9)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Al-Malah, Aspen Plus: Chemical Engineering Applications, Wiley 2017, ch. 9 p. 251-260 : ; modèle de Genić et al. (éq. 9.1-9.5), eau 36 000 kg/h à 25 °C, 2 000 m d'acier au carbone. ; Publié (Fig. 9.15-9.16, optimiseur Complex) : D = 283,4 mm, 92 729 $/an. ; L'éq. 9.4 imprimée omet la conversion W → kW (énergie ×1000) : en unités ; cohérentes (choix par défaut du nœud), l'optimum est 102 mm (1,23 m/s).
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Coût annuel total : 92744 $/an ; Dont investissement : 72435 $/an ; Dont énergie de pompage : 20309 $/an ; Diamètre intérieur optimal : 285.0 mm ; Vitesse à l'optimum : 0.157 m/s ; Valeurs = 92744 ; 72435 ; 20309 ; 285.0 ; 0.157 ; Source = Diamètre économique de conduite
 
 Validation : ch. 9, éq. 9.1-9.5 p. 251-252, Fig. 9.15-9.16 p. 260
 -----------------------------------------------------------------
@@ -67,7 +70,7 @@ Validation : ch. 9, éq. 9.1-9.5 p. 251-252, Fig. 9.15-9.16 p. 260
 
 **Écart connu du modèle, déclaré.** D +0,57 % (285,02 mm) : vallée plate (12 $/an entre les deux diamètres), arrêt de l'optimiseur Complex d'Aspen. L'éq. 9.4 du livre, reprise par le Fortran d'Aspen, omet W -> kW : le nœud la reproduit sur choix, et calcule par défaut en unités cohérentes (102 mm).
 
-**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

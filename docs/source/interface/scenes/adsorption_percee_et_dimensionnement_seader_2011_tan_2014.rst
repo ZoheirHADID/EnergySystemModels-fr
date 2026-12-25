@@ -8,7 +8,7 @@ Adsorption - percee et dimensionnement (Seader 2011, Tan 2014)
 .. figure:: ../../images/scene_adsorption_percee_et_dimensionnement_seader_2011_tan_2014.svg
    :alt: Scène Adsorption - percee et dimensionnement (Seader 2011, Tan 2014)
    :align: center
-   :width: 487px
+   :width: 494px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -18,7 +18,7 @@ Adsorption - percee et dimensionnement (Seader 2011, Tan 2014)
 
 - J. D. Seader, Separation Process Principles (2011), exemple 15.13, p. 603 : benzène à 0,9 % dans l'air, gel de silice. Publié : percée à 5 % après 97,1 min pour un lit de 6 ft (155 min si le front était raide), 641 min pour 30 ft : le lit long s'use mieux. Z. Tan, Air Pollution and Greenhouse Gases (2014), exemple 5.3, p. 130 : 66,3 kg de charbon actif sur 1,66 m pour tenir 60 jours.
 
-**Nœuds employés** (4 nœuds, 0 liaisons) : Lit d'adsorption (existant) ×2, Lit d'adsorption (dimensionnement), Libelle.
+**Nœuds employés** (6 nœuds, 3 liaisons) : Lit d'adsorption (existant) ×2, Afficheur multi-signaux ×2, Lit d'adsorption (dimensionnement), Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Adsorption - percee et dimensionnement (Seader 2011, Tan 2014)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -45,6 +45,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = J. D. Seader, Separation Process Principles (2011), exemple 15.13, p. 603 : benzène à 0,9 % dans l'air, gel de ; silice. Publié : percée à 5 % après 97,1 min pour un lit de 6 ft (155 min si le front était raide), 641 min ; pour 30 ft : le lit long s'use mieux. Z. Tan, Air Pollution and Greenhouse Gases (2014), exemple 5.3, p. 130 : ; 66,3 kg de charbon actif sur 1,66 m pour tenir 60 jours.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Durée d'un lit idéal : 9358 s ; Durée avant percée : 5782 s ; Masse d'adsorbant : 333.3 kg ; Nombre d'unités de transfert : 32.1 ; Masse adsorbée à cet instant : 24.4 kg ; Longueur de lit inutilisée : 0.699 m ; Valeurs = 9358 ; 5782 ; 333.3 ; 32.1 ; 24.4 ; 0.699 ; Source = Lit d'adsorption (existant)
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Gel de silice, 30 ft, durée d'un lit idéal : 46792 s ; Gel de silice, 30 ft, durée avant percée : 38460 s ; Gel de silice, 30 ft, masse d'adsorbant : 1667 kg ; Gel de silice, 30 ft, masse adsorbée à cet instant : 163.2 kg ; Charbon actif, 60 jours, masse d'adsorbant : 66.4 kg ; Charbon actif, 60 jours, longueur du lit : 1.66 m ; Valeurs = 46792 ; 38460 ; 1667 ; 163.2 ; 66.4 ; 1.66 ; Source = Lit d'adsorption (existant), Lit d'adsorption (dimensionnement)
 
 Validation
 ----------

@@ -8,7 +8,7 @@ Tuyau calorifuge et reseau thermique
 .. figure:: ../../images/scene_tuyau_calorifuge_et_reseau_thermique.svg
    :alt: Scène Tuyau calorifuge et reseau thermique
    :align: center
-   :width: 622px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Tuyau calorifuge et reseau thermique
 
 **Ce qu'elle montre.** Un tuyau d'eau chaude calorifugé dont la déperdition passe par un réseau thermique extérieur : convection naturelle et rayonnement en parallèle vers une ambiance à 20 °C.
 
-**Nœuds employés** (6 nœuds, 6 liaisons) : Élément thermique ×2, Source, Tuyau droit, Sortie, Limite thermique.
+**Nœuds employés** (7 nœuds, 10 liaisons) : Élément thermique ×2, Source, Tuyau droit, Sortie, Limite thermique, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Tuyau calorifuge et reseau thermique**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : « convergence non mesurée » (une passe unique ne prouve rien).
 
@@ -49,6 +49,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Ambiance 20 °C
      - Limite thermique
      - Flux fourni au réseau (W) = -588.01 ; Température (°C) = 20.000
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Ambiance 20 °C, flux fourni au réseau : -588.0 W ; Rayonnement, flux a → b : 366.9 W ; Convection naturelle, flux a → b : 221.1 W ; Tuyau calorifugé, déperdition : 0.588 kW ; Tuyau calorifugé, reynolds : 102733 ; Valeurs = -588.0 ; 366.9 ; 221.1 ; 0.588 ; 102733 ; Source = Limite thermique, Élément thermique, Élément thermique, Tuyau droit
 
 Validation
 ----------

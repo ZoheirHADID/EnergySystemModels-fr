@@ -16,7 +16,7 @@ Pompe et vanne d equilibrage
 
 **Ce qu'elle montre.** Le montage minimal : une pompe et une vanne d'équilibrage TA, avec capteurs de débit et de pression.
 
-**Nœuds employés** (10 nœuds, 9 liaisons) : Capteur ×5, Source, Sortie, Pompe, Afficheur, Vanne TA.
+**Nœuds employés** (11 nœuds, 11 liaisons) : Capteur ×5, Source, Sortie, Pompe, Afficheur, Vanne TA, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 3 - Hydraulique > Pompe et vanne d equilibrage**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -54,13 +54,16 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - 1.0 bar
    * - Afficheur de signal
      - Afficheur
-     - — ; Source = —
+     - Puissance à l'arbre : 2.06 kW ; Source = Pompe.q
    * - Vanne TA
      - Vanne TA
      - Perte de charge (Pa) = 39015.92 ; Pression sortie (bar) = 3.6000 ; Kv (-) = 32.300
    * - Capteur
      - Capteur
      - 3.6 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Pompe, rendement : 81.1 % ; Pompe, débit de fonctionnement : 20.2 m³/h ; Vanne TA, débit volumique : 20.2 m³/h ; Vanne TA, Kv : 32.3 ; Pompe, HMT : 30.4 m ; Valeurs = 81.1 ; 20.2 ; 20.2 ; 32.3 ; 30.4 ; Source = Pompe, Vanne TA
 
 Validation
 ----------

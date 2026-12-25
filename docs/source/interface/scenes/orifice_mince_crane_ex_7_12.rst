@@ -8,7 +8,7 @@ Orifice mince (Crane ex. 7-12)
 .. figure:: ../../images/scene_orifice_mince_crane_ex_7_12.svg
    :alt: Scène Orifice mince (Crane ex. 7-12)
    :align: center
-   :width: 531px
+   :width: 566px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Orifice mince (Crane ex. 7-12)
 
 **Ce qu'elle montre.** orifice mince beta 0,67, Cd 0,6094, conduite 12 in Sch. 40
 
-**Nœuds employés** (4 nœuds, 2 liaisons) : Source_P_h, Orifice, Libelle, Capteur.
+**Nœuds employés** (5 nœuds, 3 liaisons) : Source_P_h, Orifice, Libelle, Capteur, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Orifice mince (Crane ex. 7-12)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : « convergence non mesurée » (une passe unique ne prouve rien).
 
@@ -40,6 +40,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Orifice beta 0,67 (Crane 7-12)
      - Capteur
      - 15.6 °C ; 1.73 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Reynolds : 1229419 ; Vitesse : 6.79 m/s ; K rapporté à la conduite : 5.84 ; Ζ : 1.18 ; Perte de charge : 27092 Pa ; Valeurs = 1229419 ; 6.79 ; 5.84 ; 1.18 ; 27092 ; Source = Orifice
 
 Validation : Example 7-12 p. 7-7, étapes 7 à 10
 -----------------------------------------------
@@ -65,7 +68,7 @@ Validation : Example 7-12 p. 7-7, étapes 7 à 10
 
 **Écart connu du modèle, déclaré.** K 5,838 pour 5,84 : arrondi de l'ouvrage.
 
-**Conclusion.** Relevé du 2026-12-24 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

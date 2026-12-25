@@ -8,7 +8,7 @@ Conduite gaz-liquide - taux de vide et perte de charge (VDI 2010)
 .. figure:: ../../images/scene_conduite_gaz_liquide_taux_de_vide_et_perte_de_charge_vdi_2010.svg
    :alt: Scène Conduite gaz-liquide - taux de vide et perte de charge (VDI 2010)
    :align: center
-   :width: 606px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -18,7 +18,7 @@ Conduite gaz-liquide - taux de vide et perte de charge (VDI 2010)
 
 - VDI Heat Atlas (2010). À gauche, L2.1 Example 1, p. 1121 : air et eau montants, d 20 mm. Publié : taux de vide 0,70 et 1 473 Pa sur 0,5 m. À droite, L2.2 Example 1, p. 1128 : R-12, 10 m. Publié : 60 800 Pa, taux de vide 0,59 ; écart de -3 % (corrélations de Chisholm et de Smith au lieu de celles du VDI).
 
-**Nœuds employés** (9 nœuds, 6 liaisons) : Source_P_h ×2, Conduite gaz-liquide ×2, Sortie ×2, Capteur ×2, Libelle.
+**Nœuds employés** (11 nœuds, 8 liaisons) : Source_P_h ×2, Conduite gaz-liquide ×2, Sortie ×2, Capteur ×2, Afficheur multi-signaux ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Conduite gaz-liquide - taux de vide et perte de charge (VDI 2010)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -54,6 +54,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Air et eau, taux de vide
      - Capteur
      - 20.0 °C ; 1.00 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Paramètre de Lockhart-Martinelli X : 3.19 ; Vitesse superficielle du gaz : 2.64 m/s ; Multiplicateur phi_L : 2.57 ; Taux de vide : 0.702 ; Vitesse superficielle du liquide : 0.319 m/s ; Perte de charge totale : 1756 Pa ; Valeurs = 3.19 ; 2.64 ; 2.57 ; 0.702 ; 0.319 ; 1756 ; Source = Conduite gaz-liquide
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Paramètre de Lockhart-Martinelli X : 3.72 ; Multiplicateur phi_L : 2.78 ; Vitesse superficielle du gaz : 1.62 m/s ; Taux de vide : 0.601 ; Vitesse superficielle du liquide : 0.494 m/s ; Perte de charge totale : 58945 Pa ; Valeurs = 3.72 ; 2.78 ; 1.62 ; 0.601 ; 0.494 ; 58945 ; Source = Conduite gaz-liquide
 
 Validation
 ----------

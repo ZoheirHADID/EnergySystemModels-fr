@@ -16,7 +16,7 @@ Reducteur de pression et buses
 
 **Ce qu'elle montre.** Un réseau à 6 bar ramené à 3,5 bar par un réducteur de pression aval, qui alimente deux buses : l'une libre, l'autre derrière un limiteur de débit.
 
-**Nœuds employés** (12 nœuds, 11 liaisons) : Tuyau droit ×3, Capteur ×3, Émetteur (buse, sprinkler, fuite) ×2, Source, Réducteur de pression aval (PRV), Té divergent, Limiteur de débit (FCV).
+**Nœuds employés** (13 nœuds, 17 liaisons) : Tuyau droit ×3, Capteur ×3, Émetteur (buse, sprinkler, fuite) ×2, Source, Réducteur de pression aval (PRV), Té divergent, Limiteur de débit (FCV), Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 3 - Hydraulique > Regulation > Reducteur de pression et buses**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -64,6 +64,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Q buse B
      - Capteur
      - 3.0 m³/h
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Réducteur de pression 3,5 bar, débit : 9.07 m³/h ; Buse A (K 80), débit rejeté : 6.07 m³/h ; Collecteur, débit sortie directe : 1.68 kg/s ; Antenne A DN25, reynolds : 85588 ; Tuyau DN50 - 30 m, reynolds : 63951 ; Antenne B DN25, reynolds : 42314 ; Antenne A DN25, vitesse : 3.43 m/s ; Antenne B DN25, vitesse : 1.70 m/s ; Valeurs = 9.07 ; 6.07 ; 1.68 ; 85588 ; 63951 ; 42314 ; 3.43 ; 1.70 ; Source = Réducteur de pression aval (PRV), Émetteur (buse, sprinkler, fuite), Té divergent, Tuyau droit, Tuyau droit, Tuyau droit
 
 Validation
 ----------

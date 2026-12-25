@@ -8,7 +8,7 @@ Compresseur de gaz naturel, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 4.2)
 .. figure:: ../../images/scene_compresseur_de_gaz_naturel_peng_robinson_aspen_hysys_haydary_2019_ex_4_2.svg
    :alt: Scène Compresseur de gaz naturel, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 4.2)
    :align: center
-   :width: 564px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Compresseur de gaz naturel, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 4.2)
 
 **Ce qu'elle montre.** 10^6 Nm3/j de gaz naturel à 25 °C, 55 -> 82,5 bar, rendement polytropique 0,76
 
-**Nœuds employés** (5 nœuds, 3 liaisons) : Source, Compresseur, Sortie, Libelle, Capteur.
+**Nœuds employés** (6 nœuds, 4 liaisons) : Source, Compresseur, Sortie, Libelle, Capteur, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Compresseur de gaz naturel, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 4.2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -46,6 +46,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Compresseur centrifuge, 55 -> 82,5 bar
      - Capteur
      - 62.9 °C ; 82.50 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance : 643.2 kW ; Valeurs = 643.2 ; Source = Compresseur
 
 Validation : ch. 4, Example 4.2 p. 89-92, Table 4.2, Fig. 4.10
 --------------------------------------------------------------
@@ -76,7 +79,7 @@ Validation : ch. 4, Example 4.2 p. 89-92, Table 4.2, Fig. 4.10
 
 **Écart connu du modèle, déclaré.** T +0,23 K, puissance +0,11 % (PR de CoolProp, kij de sa base, 10 étages d'intégration polytropique) ; débit massique +0,33 % au-dessus de celui qu'implique HYSYS (convention Nm3 non publiée).
 
-**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -8,7 +8,7 @@ Flash C3-C6 a V-F impose, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 6.1)
 .. figure:: ../../images/scene_flash_c3_c6_a_v_f_impose_peng_robinson_aspen_hysys_haydary_2019_ex_6_1.svg
    :alt: Scène Flash C3-C6 a V-F impose, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 6.1)
    :align: center
-   :width: 480px
+   :width: 524px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Flash C3-C6 a V-F impose, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 6.1)
 
 **Ce qu'elle montre.** 100 kmol/h propane/n-butane/n-pentane/n-hexane 10/20/30/40 %, 7 bar, V/F = 0,2
 
-**Nœuds employés** (3 nœuds, 1 liaisons) : Source, Flash multi-constituants, Libelle.
+**Nœuds employés** (4 nœuds, 2 liaisons) : Source, Flash multi-constituants, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Flash C3-C6 a V-F impose, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 6.1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -40,6 +40,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Haydary, Chemical Process Design and Simulation (Aspen Plus / Aspen HYSYS), Wiley 2019, ; Example 6.1 p. 126-127, Table 6.1 : HYSYS Peng-Robinson, V/F = 0,2 à 7 bar -> 97,34 °C. ; Ici : 97,54 °C (kij = 0) ; compositions identiques à l'arrondi publié.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Debit molaire liquide : 80.0 ; Valeurs = 80.0 ; Source = Flash multi-constituants
 
 Validation : Example 6.1 p. 126-127, Table 6.1
 ----------------------------------------------
@@ -105,7 +108,7 @@ Validation : Example 6.1 p. 126-127, Table 6.1
 
 **Écart connu du modèle, déclaré.** T +0,20 K (97,54 contre 97,34 °C) avec le PR de CoolProp, kij = 0 ; avec les kij ChemSep de thermo, -0,62 K : HYSYS est plus proche de kij = 0, le reste vient des constantes critiques de sa banque (non publiées). Réchauffeur (thermo PR) : 465,79 kW contre 465,46.
 
-**Conclusion.** Relevé du 2026-12-24 : les **9 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **9 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -8,7 +8,7 @@ Distillation discontinue - Rayleigh et reflux (Seader 2011, Korovessi 2006)
 .. figure:: ../../images/scene_distillation_discontinue_rayleigh_et_reflux_seader_2011_korovessi_2006.svg
    :alt: Scène Distillation discontinue - Rayleigh et reflux (Seader 2011, Korovessi 2006)
    :align: center
-   :width: 468px
+   :width: 454px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Distillation discontinue - Rayleigh et reflux (Seader 2011, Korovessi 2006)
 
 **Ce qu'elle montre.** Trois distillations discontinues publiées : un alambic simple (Seader 2011, exemple 13.1), une colonne à reflux constant et la même colonne à distillat constant (Korovessi et Linninger 2006, exemples 5.2 et 5.3).
 
-**Nœuds employés** (4 nœuds, 0 liaisons) : Distillation discontinue ×3, Libelle.
+**Nœuds employés** (6 nœuds, 3 liaisons) : Distillation discontinue ×3, Afficheur multi-signaux ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Distillation discontinue - Rayleigh et reflux (Seader 2011, Korovessi 2006)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -43,6 +43,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = J. D. Seader, Separation Process Principles (2011), exemple 13.1, p. 474 : 100 kmol à 50 %, alpha 2,41 ; ; résidu 6,52 kmol à 5 % après 9,35 h. E. Korovessi et A. Linninger, Batch Processes (2006), exemples 5.2 et 5.3, ; p. 115 et 117 : reflux 1,82, résidu à 0,4755, distillat moyen 0,9001 en 0,999 h ; à distillat constant, le ; reflux finit à 2,5926.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Distillat : 93479 mol ; Durée : 33652 s ; Part du léger récupérée : 0.993 ; Fraction du distillat au début : 0.707 ; Fraction moyenne du distillat : 0.531 ; Fraction du distillat à la fin : 0.113 ; Valeurs = 93479 ; 33652 ; 0.993 ; 0.707 ; 0.531 ; 0.113 ; Source = Distillation discontinue
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Reflux constant, durée : 3596 s ; Distillat constant, durée : 3582 s ; Distillat constant : 39.0 mol ; Reflux constant, distillat : 39.0 mol ; Distillat constant, reflux à la fin : 2.59 ; Reflux constant, fraction moyenne du distillat : 0.900 ; Valeurs = 3596 ; 3582 ; 39.0 ; 39.0 ; 2.59 ; 0.900 ; Source = Distillation discontinue, Distillation discontinue
 
 Validation
 ----------

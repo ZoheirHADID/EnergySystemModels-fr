@@ -8,7 +8,7 @@ Gazeification RDF oxygene-vapeur (Haydary 2019 ex. 14.3)
 .. figure:: ../../images/scene_gazeification_rdf_oxygene_vapeur_haydary_2019_ex_14_3.svg
    :alt: Scène Gazeification RDF oxygene-vapeur (Haydary 2019 ex. 14.3)
    :align: center
-   :width: 232px
+   :width: 385px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Gazeification RDF oxygene-vapeur (Haydary 2019 ex. 14.3)
 
 **Ce qu'elle montre.** RDF 15 t/h, O2/RDF 0,75, vapeur/RDF 0,25, équilibre de Gibbs à 946,52 °C, 1,01 bar
 
-**Nœuds employés** (2 nœuds, 0 liaisons) : Réacteur d'équilibre (Gibbs), Libelle.
+**Nœuds employés** (3 nœuds, 1 liaisons) : Réacteur d'équilibre (Gibbs), Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Gazeification RDF oxygene-vapeur (Haydary 2019 ex. 14.3)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Haydary 2019, Example 14.3, Table 14.10 p. 338-339 : ; RDF 15 000 kg/h, O2/RDF 0,75, vapeur/RDF 0,25, 1,01 bar, RGibbs 946,52 °C. ; Publié (INT-S4) : CO 11 547,61 ; H2 940,12 ; CO2 9 440,62 kg/h.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance échangée : -24.5 MW ; Valeurs = -24.5 ; Source = Réacteur d'équilibre (Gibbs)
 
 Validation : Example 14.3, Table 14.10 p. 338-339
 -------------------------------------------------
@@ -77,7 +80,7 @@ Validation : Example 14.3, Table 14.10 p. 338-339
 
 **Écart connu du modèle, déclaré.** Écarts ≤ 0,11 % (données NASA contre Aspen). H lié à H2S publié retiré de l'alimentation (soufre absent de gri30) ; carbone solide non proposé (C = 0 chez Aspen).
 
-**Conclusion.** Relevé du 2026-12-24 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

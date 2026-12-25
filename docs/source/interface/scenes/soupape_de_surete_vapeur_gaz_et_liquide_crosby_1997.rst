@@ -8,7 +8,7 @@ Soupape de surete - vapeur, gaz et liquide (Crosby 1997)
 .. figure:: ../../images/scene_soupape_de_surete_vapeur_gaz_et_liquide_crosby_1997.svg
    :alt: Scène Soupape de surete - vapeur, gaz et liquide (Crosby 1997)
    :align: center
-   :width: 580px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Soupape de surete - vapeur, gaz et liquide (Crosby 1997)
 
 **Ce qu'elle montre.** Trois exemples du manuel Crosby de 1997 : la section d'une soupape pour 9 750 kg/h de vapeur saturée (p. 6-6), le débit d'une soupape G sur du gaz naturel (p. 7-10), et la section d'une soupape équilibrée pour 475 l/min de liquide (p. 6-7).
 
-**Nœuds employés** (10 nœuds, 6 liaisons) : Source_P_h ×3, Capteur ×3, Soupape de sûreté (dimensionnement) ×2, Soupape de sûreté (existante), Libelle.
+**Nœuds employés** (12 nœuds, 9 liaisons) : Source_P_h ×3, Capteur ×3, Soupape de sûreté (dimensionnement) ×2, Afficheur multi-signaux ×2, Soupape de sûreté (existante), Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Soupape de surete - vapeur, gaz et liquide (Crosby 1997)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -52,6 +52,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Liquide 475 l/min, section
      - Capteur
      - 16.1 °C ; 3.08 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Vapeur 9 750 kg/h, section, débit de décharge des soupapes retenues : 3.05 kg/s ; Gaz naturel, orifice G, débit de décharge : 0.945 kg/s ; Vapeur 9 750 kg/h, section, section retenue (chaque soupape) : 1186 mm² ; Vapeur 9 750 kg/h, section, section requise (total) : 1054 mm² ; Gaz naturel, orifice G, coefficient C du gaz : 344.1 ; Gaz naturel, orifice G, débit de décharge / débit à évacuer : 1.27 ; Valeurs = 3.05 ; 0.945 ; 1186 ; 1054 ; 344.1 ; 1.27 ; Source = Soupape de sûreté (dimensionnement), Soupape de sûreté (existante)
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Débit de décharge des soupapes retenues : 11.9 kg/s ; Section retenue (chaque soupape) : 506.0 mm² ; Section requise (total) : 411.7 mm² ; Valeurs = 11.9 ; 506.0 ; 411.7 ; Source = Soupape de sûreté (dimensionnement)
 
 Validation
 ----------

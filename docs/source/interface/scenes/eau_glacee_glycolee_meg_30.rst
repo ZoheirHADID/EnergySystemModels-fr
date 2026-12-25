@@ -16,7 +16,7 @@ Eau glacee glycolee MEG 30
 
 **Ce qu'elle montre.** Un réseau d'eau glacée en eau glycolée (éthylène glycol à 30 %) : évaporateur, pompe, deux batteries de CTA avec vanne 2 voies et vanne d'équilibrage.
 
-**Nœuds employés** (16 nœuds, 16 liaisons) : Vanne générique (Kv) ×3, Tuyau droit ×3, Capteur ×3, Vanne TA ×2, Source, Pompe, Té divergent, Té convergent, Sortie.
+**Nœuds employés** (17 nœuds, 21 liaisons) : Vanne générique (Kv) ×3, Tuyau droit ×3, Capteur ×3, Vanne TA ×2, Source, Pompe, Té divergent, Té convergent, Sortie, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 3 - Hydraulique > Fluides > Eau glacee glycolee MEG 30**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -70,6 +70,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Pompe eau glacée
      - Capteur
      - 7.0 °C
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Pompe eau glacée, rendement : 66.3 % ; Pompe eau glacée, puissance à l'arbre : 1.85 kW ; Évaporateur (Kv 60), débit : 14.4 m³/h ; Pompe eau glacée, débit de fonctionnement : 14.4 m³/h ; V2V batterie 1 (80 %), débit : 10.0 m³/h ; Équilibrage batterie 1, débit volumique : 10.0 m³/h ; V2V batterie 1 (80 %), kv effectif : 7.95 m³/h ; V2V batterie 2 (50 %), débit : 4.36 m³/h ; Valeurs = 66.3 ; 1.85 ; 14.4 ; 14.4 ; 10.0 ; 10.0 ; 7.95 ; 4.36 ; Source = Pompe, Vanne générique (Kv), Vanne générique (Kv), Vanne TA, Vanne générique (Kv)
 
 Validation
 ----------

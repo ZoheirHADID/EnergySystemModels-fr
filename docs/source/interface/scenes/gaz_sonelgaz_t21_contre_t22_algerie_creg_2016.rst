@@ -8,7 +8,7 @@ Gaz Sonelgaz T21 contre T22 (Algerie, CREG 2016)
 .. figure:: ../../images/scene_gaz_sonelgaz_t21_contre_t22_algerie_creg_2016.svg
    :alt: Scène Gaz Sonelgaz T21 contre T22 (Algerie, CREG 2016)
    :align: center
-   :width: 343px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Gaz Sonelgaz T21 contre T22 (Algerie, CREG 2016)
 
 **Ce qu'elle montre.** Deux sites algériens au gaz en moyenne pression, chacun au mauvais tarif, avec le seuil entre T21 et T22.
 
-**Nœuds employés** (3 nœuds, 0 liaisons) : Gaz Sonelgaz (Algérie) : T21 / T22 ×2, Libelle.
+**Nœuds employés** (5 nœuds, 2 liaisons) : Gaz Sonelgaz (Algérie) : T21 / T22 ×2, Afficheur multi-signaux ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Gaz Sonelgaz T21 contre T22 (Algerie, CREG 2016)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -40,6 +40,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Prix : CREG, brochure « haute tension A et moyenne pression » (2016), p. 10. Débit mis à disposition 1 000 th/h. ; Seuil posé à la main : (7 882,73 - 788,23 + 9,40 x 1 000) / (0,4263 - 0,2055) = 74 703 th/mois. ; En dessous le T22 est le moins cher, au-dessus le T21. Consommations d'essai.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Gain du changement de tarif : 109420 DA/an ; Coût annuel en T21, TTC : 408409 DA ; Coût annuel en T22, TTC : 298988 DA ; Seuil d'indifférence T21 / T22 : 74703 th/mois ; Consommation moyenne : 40000 th/mois ; Valeurs = 109420 ; 408409 ; 298988 ; 74703 ; 40000 ; Source = Gaz Sonelgaz (Algérie) : T21 / T22
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Gain du changement de tarif : 79761 DA/an ; Coût annuel en T22, TTC : 665898 DA ; Coût annuel en T21, TTC : 586137 DA ; Seuil d'indifférence T21 / T22 : 74703 th/mois ; Valeurs = 79761 ; 665898 ; 586137 ; 74703 ; Source = Gaz Sonelgaz (Algérie) : T21 / T22
 
 Validation
 ----------

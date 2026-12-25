@@ -8,7 +8,7 @@ Rechauffeur a paroi chaude (VDI G2 Table 2)
 .. figure:: ../../images/scene_rechauffeur_a_paroi_chaude_vdi_g2_table_2.svg
    :alt: Scène Rechauffeur a paroi chaude (VDI G2 Table 2)
    :align: center
-   :width: 549px
+   :width: 573px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Rechauffeur a paroi chaude (VDI G2 Table 2)
 
 **Ce qu'elle montre.** décane 0,05 kg/s, paroi 100 °C, alpha 46,9 W/m2.K, l = 18,8 m
 
-**Nœuds employés** (4 nœuds, 2 liaisons) : Source_P_h, Échangeur mono-canal, Libelle, Capteur.
+**Nœuds employés** (5 nœuds, 3 liaisons) : Source_P_h, Échangeur mono-canal, Libelle, Capteur, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Rechauffeur a paroi chaude (VDI G2 Table 2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -40,6 +40,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Paroi à 100 °C, l = 18,8 m (G2)
      - Capteur
      - 39.9 °C ; 1.00 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance échangée : 4.34 kW ; Valeurs = 4.34 ; Source = Échangeur mono-canal
 
 Validation : G2 § 7, Table 2 p. 706
 -----------------------------------
@@ -70,7 +73,7 @@ Validation : G2 § 7, Table 2 p. 706
 
 **Écart connu du modèle, déclaré.** Q +0,07 % : cp du décane de CoolProp contre 2 173 J/kg.K de l'ouvrage.
 
-**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

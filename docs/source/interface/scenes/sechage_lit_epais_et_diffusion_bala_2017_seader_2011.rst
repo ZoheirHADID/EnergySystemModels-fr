@@ -8,7 +8,7 @@ Sechage - lit epais et diffusion (Bala 2017, Seader 2011)
 .. figure:: ../../images/scene_sechage_lit_epais_et_diffusion_bala_2017_seader_2011.svg
    :alt: Scène Sechage - lit epais et diffusion (Bala 2017, Seader 2011)
    :align: center
-   :width: 100%
+   :width: 588px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -18,7 +18,7 @@ Sechage - lit epais et diffusion (Bala 2017, Seader 2011)
 
 - B. K. Bala, Drying and Storage of Cereal Grains (2017), exemple 7.1, p. 153 : riz sur 0,27 m, 12,25 % à mi-hauteur après 5 h ; exemple 7.2, p. 154 : blé sur 0,50 m, air à 42,55 °C à mi-hauteur après 3 h. J. D. Seader, Separation Process Principles (2011), exemple 18.13, p. 758 : plaque de 25,4 mm, 41,8 h ; exemple 3.12, p. 105 : bois de 5 x 10 x 20 cm, 136 h, une diffusivité par direction.
 
-**Nœuds employés** (9 nœuds, 3 liaisons) : Séchage en lit épais (grains) ×3, Capteur air humide ×3, Séchage par diffusion interne ×2, Libelle.
+**Nœuds employés** (11 nœuds, 8 liaisons) : Séchage en lit épais (grains) ×3, Capteur air humide ×3, Séchage par diffusion interne ×2, Afficheur multi-signaux ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Sechage - lit epais et diffusion (Bala 2017, Seader 2011)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -60,6 +60,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Riz, jusqu'à 15 % en moyenne
      - Capteur air humide
      - 33.9 °C ; 40 % HR
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Blé, après 3 h, eau évaporée à cet instant : 0.0007 kg/s ; Riz, après 5 h, eau évaporée à cet instant : 0.0007 kg/s ; Riz, après 5 h, eau évaporée depuis le départ : 20.2 kg ; Blé, après 3 h, eau évaporée depuis le départ : 13.0 kg ; Blé, après 3 h, profondeur réduite du lit : 2.18 ; Riz, après 5 h, teneur à mi-profondeur : 0.123 kg/kg sec ; Valeurs = 0.0007 ; 0.0007 ; 20.2 ; 13.0 ; 2.18 ; 0.123 ; Source = Séchage en lit épais (grains), Séchage en lit épais (grains)
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Riz, jusqu'à 15 % en moyenne, eau évaporée à cet instant : 0.0009 kg/s ; Bois anisotrope, durée de séchage : 487204 s ; Plaque de bois, durée de séchage : 150147 s ; Riz, jusqu'à 15 % en moyenne, durée de séchage : 12955 s ; Riz, jusqu'à 15 % en moyenne, profondeur réduite du lit : 1.75 ; Bois anisotrope, part de l'eau évaporable restante : 0.167 ; Valeurs = 0.0009 ; 487204 ; 150147 ; 12955 ; 1.75 ; 0.167 ; Source = Séchage en lit épais (grains), Séchage par diffusion interne, Séchage par diffusion interne
 
 Validation
 ----------

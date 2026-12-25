@@ -16,7 +16,7 @@ Absorption NH3-LiNO3 (Sun 1998 tab. 4 et 5)
 
 **Ce qu'elle montre.** NH3-LiNO3 Tg 100 / Tc 30 / Ta 25 / Te -5 °C, échangeur de solution 80 %, 1 kg/min de NH3
 
-**Nœuds employés** (21 nœuds, 22 liaisons) : Capteur ×10, Bouclage solution ×2, Absorbeur, Pompe de solution, Échangeur de solution (SHE), Générateur (désorbeur), Détendeur de solution, Condenseur, Détendeur, Evaporateur, Libelle.
+**Nœuds employés** (22 nœuds, 28 liaisons) : Capteur ×10, Bouclage solution ×2, Absorbeur, Pompe de solution, Échangeur de solution (SHE), Générateur (désorbeur), Détendeur de solution, Condenseur, Détendeur, Evaporateur, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Absorption NH3-LiNO3 (Sun 1998 tab. 4 et 5)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -121,7 +121,7 @@ Validation : Tables 4 et 5 p. 362-363 (propriétés : Infante Ferreira 1984 éq.
 
 **Écart connu du modèle, déclaré.** Sun mêle deux références d'enthalpie (NH3 pur ASHRAE, b0 = 198,79 kJ/kg ; solution Infante Ferreira, 0) : Qg et Qa comparés après ajout de m1 b0. Vapeur saturée à 100 °C : CoolProp contre son polynôme, Qc -1,1 %.
 
-**Conclusion.** Relevé du 2026-12-24 : les **8 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **8 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -8,7 +8,7 @@ CTA récupération (ASHRAE HVAC 2008 ch. 25 ex. 9)
 .. figure:: ../../images/scene_cta_recuperation_ashrae_hvac_2008_ch_25_ex_9.svg
    :alt: Scène CTA récupération (ASHRAE HVAC 2008 ch. 25 ex. 9)
    :align: center
-   :width: 630px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ CTA récupération (ASHRAE HVAC 2008 ch. 25 ex. 9)
 
 **Ce qu'elle montre.** prérefroidisseur-réchauffeur, efficacité 58,4 %
 
-**Nœuds employés** (8 nœuds, 6 liaisons) : Air Supply ×2, AirOutput ×2, Capteur air humide ×2, CTA récupération air, Libelle.
+**Nœuds employés** (9 nœuds, 7 liaisons) : Air Supply ×2, AirOutput ×2, Capteur air humide ×2, CTA récupération air, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > CTA récupération (ASHRAE HVAC 2008 ch. 25 ex. 9)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -55,6 +55,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Prérefroidisseur-réchauffeur
      - Capteur air humide
      - 25.2 °C ; 40 % HR
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance récupérée : -25.3 kW ; Débit soufflage : 1.78 kg/s ; Valeurs = -25.3 ; 1.78 ; Source = CTA récupération air
 
 Validation : ch. 25, Example 9 p. 25.22
 ---------------------------------------
@@ -80,7 +83,7 @@ Validation : ch. 25, Example 9 p. 25.22
 
 **Écart connu du modèle, déclaré.** +0,13 K ; air prérefroidi sursaturé (écart documenté de Heat_plate_exchanger).
 
-**Conclusion.** Relevé du 2026-12-24 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

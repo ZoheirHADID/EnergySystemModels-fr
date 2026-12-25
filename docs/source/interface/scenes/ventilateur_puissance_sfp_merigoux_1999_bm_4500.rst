@@ -8,7 +8,7 @@ Ventilateur puissance SFP (Merigoux 1999 BM 4500)
 .. figure:: ../../images/scene_ventilateur_puissance_sfp_merigoux_1999_bm_4500.svg
    :alt: Scène Ventilateur puissance SFP (Merigoux 1999 BM 4500)
    :align: center
-   :width: 232px
+   :width: 385px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Ventilateur puissance SFP (Merigoux 1999 BM 4500)
 
 **Ce qu'elle montre.** 2,78 m3/s, 800 Pa total, rendement 0,73, transmission + 5 %
 
-**Nœuds employés** (2 nœuds, 0 liaisons) : Ventilateur (puissance, SFP), Libelle.
+**Nœuds employés** (3 nœuds, 1 liaisons) : Ventilateur (puissance, SFP), Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Ventilateur puissance SFP (Merigoux 1999 BM 4500)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Mérigoux, Ventilateurs. Compresseurs, Techniques de l'Ingénieur BM 4 500 (1999), § 3.4 p. 28-29 ; Point M (Fig. 39) : 2,78 m3/s, 800 Pa total (320 + 480 Pa), rendement 0,73. ; Publié : « 3 kW » lus sur la figure, + 5 % de transmission -> 3,15 kW (η_t = 1/1,05).
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance électrique : 3.20 kW ; Puissance à l'arbre : 3.05 kW ; Énergie : 28022 kWh/an ; SFP (W/(m³/s)) : 1151 ; Valeurs = 3.20 ; 3.05 ; 28022 ; 1151 ; Source = Ventilateur (puissance, SFP)
 
 Validation : § 3.4 p. 28-29, Fig. 39
 ------------------------------------
@@ -67,7 +70,7 @@ Validation : § 3.4 p. 28-29, Fig. 39
 
 **Écart connu du modèle, déclaré.** P = Qv ΔP / η = 3,047 kW pour « 3 kW » lus sur la figure (+1,6 %) ; transmission : le livre ajoute 5 % à la valeur lue, 3,199 kW calculés (+1,6 %).
 
-**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

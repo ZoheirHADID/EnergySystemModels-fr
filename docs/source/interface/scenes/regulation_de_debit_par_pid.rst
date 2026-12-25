@@ -16,7 +16,7 @@ Regulation de debit par PID
 
 **Ce qu'elle montre.** Une boucle de régulation de débit : capteur de débit, régulateur PID, vanne de régulation motorisée, consigne en échelon.
 
-**Nœuds employés** (10 nœuds, 10 liaisons) : Tuyau droit ×2, Capteur ×2, Source, Pompe, Vanne générique (Kv), Sortie, PID, Échelon.
+**Nœuds employés** (11 nœuds, 12 liaisons) : Tuyau droit ×2, Capteur ×2, Source, Pompe, Vanne générique (Kv), Sortie, PID, Échelon, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 3 - Hydraulique > Regulation > Regulation de debit par PID**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -52,6 +52,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Pompe
      - Capteur
      - 20.0 °C
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Pompe, rendement : 57.5 % ; Pompe, puissance à l'arbre : 0.409 kW ; Pompe, débit de fonctionnement : 5.15 m³/h ; Aller DN40, reynolds : 45368 ; Aller DN40, vitesse : 1.14 m/s ; Valeurs = 57.5 ; 0.409 ; 5.15 ; 45368 ; 1.14 ; Source = Pompe, Tuyau droit
 
 Validation
 ----------

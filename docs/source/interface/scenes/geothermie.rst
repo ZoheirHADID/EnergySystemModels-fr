@@ -16,7 +16,7 @@ Geothermie
 
 **Ce qu'elle montre.** Une centrale géothermique à **double flash** : 760 kg/s d'eau de puits à 230 °C et 28 bar sont détendus dans un premier ballon à 6 bar ; la vapeur alimente une turbine HP, le liquide est de nouveau vaporisé à 0,931 bar ; les deux vapeurs sont mélangées et détendues dans une turbine BP jusqu'au condenseur à 0,123 bar.
 
-**Nœuds employés** (14 nœuds, 14 liaisons) : Capteur ×7, Ballon de flash ×2, Turbine ×2, Source, Mélangeur fluides, Sortie.
+**Nœuds employés** (15 nœuds, 19 liaisons) : Capteur ×7, Ballon de flash / séparateur ×2, Turbine ×2, Source, Mélangeur fluides, Sortie, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Geothermie**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -35,14 +35,14 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Source
      - Temp. effective (°C) = 230.000 ; Pression effective (bar) = 28.000
    * - Flash 1 (6 bar)
-     - Ballon de flash
-     - Fraction vapeur (-) = 0.1533 ; T° flash (°C) = 158.83 ; Chaleur latente (kW) = 243057.847
+     - Ballon de flash / séparateur
+     - T° saturation (°C) = 158.83 ; Fraction vapeur (-) = 0.1533 ; T° flash (°C) = 158.83
    * - Turbine HP
      - Turbine
      - Q_turb(kW) = 31257.588 ; Temp. isentrop. (°C) = 97.62
    * - Flash 2 (0.931 bar)
-     - Ballon de flash
-     - Fraction vapeur (-) = 0.1155 ; T° flash (°C) = 97.62 ; Chaleur latente (kW) = 168105.624
+     - Ballon de flash / séparateur
+     - T° saturation (°C) = 97.62 ; Fraction vapeur (-) = 0.1155 ; T° flash (°C) = 97.62
    * - Mélangeur - vapeurs
      - Mélangeur fluides
      - T° sortie (°C) = 97.62 ; Débit mélangé (kg/s) = 190.8269 ; Enthalpie sortie (kJ/kg) = 2559.504
@@ -73,6 +73,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Turbine BP
      - Capteur
      - 49.9 °C ; 0.12 bar
+   * - …
+     - 
+     - 1 autres nœuds non reproduits
 
 Validation
 ----------

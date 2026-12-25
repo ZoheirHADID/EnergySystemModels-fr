@@ -8,7 +8,7 @@ Conduite de gaz - diametre et pression d'arrivee (Menon 2004)
 .. figure:: ../../images/scene_conduite_de_gaz_diametre_et_pression_d_arrivee_menon_2004.svg
    :alt: Scène Conduite de gaz - diametre et pression d'arrivee (Menon 2004)
    :align: center
-   :width: 567px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -18,7 +18,7 @@ Conduite de gaz - diametre et pression d'arrivee (Menon 2004)
 
 - E. S. Menon, Piping Calculations Manual (2004), Example 7.22, p. 432 et 433 : 36 Mm3/j de gaz (densité 0,64), 150 km, 8000 -> 5000 kPa, 20 °C, E 0,95, Z 0,85. Publié : 878,78 mm (Panhandle A), 951,96 mm (Weymouth). Le débit de 325,8 kg/s est celui de la densité 0,64 ; elle remplace la masse molaire du méthane.
 
-**Nœuds employés** (9 nœuds, 5 liaisons) : Source_P_h ×3, Diamètre d'une conduite de gaz ×2, Conduite de gaz longue distance, Sortie, Libelle, Capteur.
+**Nœuds employés** (11 nœuds, 8 liaisons) : Source_P_h ×3, Diamètre d'une conduite de gaz ×2, Afficheur multi-signaux ×2, Conduite de gaz longue distance, Sortie, Libelle, Capteur.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Conduite de gaz - diametre et pression d'arrivee (Menon 2004)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -51,6 +51,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Conduite, Panhandle A
      - Capteur
      - 19.9 °C ; 50.00 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Conduite, Panhandle A, débit volumique aux conditions de base : 416.7 m³/s ; Conduite, Panhandle A, vitesse à la sortie : 12.0 m/s ; Diamètre, Panhandle A, vitesse à la sortie (diamètre calculé) : 12.0 m/s ; Diamètre, Panhandle A, diamètre intérieur calculé : 0.879 m ; Valeurs = 416.7 ; 12.0 ; 12.0 ; 0.879 ; Source = Conduite de gaz longue distance, Diamètre d'une conduite de gaz
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Débit volumique aux conditions de base : 416.7 m³/s ; Vitesse à la sortie (diamètre calculé) : 10.2 m/s ; Diamètre intérieur calculé : 0.952 m ; Valeurs = 416.7 ; 10.2 ; 0.952 ; Source = Diamètre d'une conduite de gaz
 
 Validation
 ----------

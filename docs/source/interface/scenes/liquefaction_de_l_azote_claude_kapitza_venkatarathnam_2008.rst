@@ -16,7 +16,7 @@ Liquefaction de l'azote - Claude-Kapitza (Venkatarathnam 2008)
 
 **Ce qu'elle montre.** Le cycle de Claude, variante de Kapitza : 79,5 % de l'azote à 40 bar passe par une turbine (Venkatarathnam 2008, tableau 1.4, p. 42). Le cycle est monté en composants, puis en un seul nœud.
 
-**Nœuds employés** (39 nœuds, 40 liaisons) : Capteur ×17, Bouclage (recyclage) ×3, Compresseur ×3, Heater_Cooler ×3, Source_P_h ×2, Mélangeur fluides ×2, Évapocondenseur ×2, Diviseur, Turbine, Détendeur, Ballon de flash, Sortie, Liquéfacteur de gaz (Linde, Claude), Libelle.
+**Nœuds employés** (41 nœuds, 47 liaisons) : Capteur ×17, Bouclage (recyclage) ×3, Compresseur ×3, Heater_Cooler ×3, Source_P_h ×2, Mélangeur fluides ×2, Évapocondenseur ×2, Afficheur multi-signaux ×2, Diviseur, Turbine, Détendeur, Ballon de flash / séparateur, Sortie, Liquéfacteur de gaz (Linde, Claude), Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Liquefaction de l'azote - Claude-Kapitza (Venkatarathnam 2008)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 

@@ -8,7 +8,7 @@ Distributeur servovalve (Guillon 1991 TI B 6071)
 .. figure:: ../../images/scene_distributeur_servovalve_guillon_1991_ti_b_6071.svg
    :alt: Scène Distributeur servovalve (Guillon 1991 TI B 6071)
    :align: center
-   :width: 368px
+   :width: 518px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Distributeur servovalve (Guillon 1991 TI B 6071)
 
 **Ce qu'elle montre.** vérin 10 cm2, 900 daN, 150 / 10 bar, catalogue 300 cm3/s à 200 bar
 
-**Nœuds employés** (4 nœuds, 2 liaisons) : Source ×2, Distributeur 4/3 B, Libelle.
+**Nœuds employés** (5 nœuds, 3 liaisons) : Source ×2, Distributeur 4/3 B, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Distributeur servovalve (Guillon 1991 TI B 6071)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -43,6 +43,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Guillon, Asservissements hydrauliques et électrohydrauliques, TI B 6 071 (1991), § 3.4 p. 20 ; Vérin 10 cm2 contre 900 daN, 150 / 10 bar ; servovalve de catalogue 300 cm3/s sans charge à 200 bar. ; Publié : 150 cm3/s nécessaires sous 50 bar -> 15 cm/s (Qn = 150 racine(200/50) = 300).
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Débit disponible : 150.0 cm³/s ; Vitesse du vérin : 15.0 cm/s ; Δp disponible : 50.0 bar ; Valeurs = 150.0 ; 15.0 ; 50.0 ; Source = Distributeur 4/3 B
 
 Validation : § 3.4 p. 20 (exemple de choix de servovalve)
 ---------------------------------------------------------
@@ -78,7 +81,7 @@ Validation : § 3.4 p. 20 (exemple de choix de servovalve)
 
 **Écart connu du modèle, déclaré.** Aucun : le calcul est celui du texte (loi Q ~ racine(dp), § 1.1.1 p. 3).
 
-**Conclusion.** Relevé du 2026-12-24 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

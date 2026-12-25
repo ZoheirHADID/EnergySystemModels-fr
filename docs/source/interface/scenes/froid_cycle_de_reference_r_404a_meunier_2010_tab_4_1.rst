@@ -16,7 +16,7 @@ Froid - cycle de reference R-404A (Meunier 2010 tab. 4.1)
 
 **Ce qu'elle montre.** R-404A, évaporation -25 °C, condensation +40 °C, cycle de référence (compression isentropique)
 
-**Nœuds employés** (10 nœuds, 9 liaisons) : Capteur ×4, Bouclage (recyclage), Compresseur, Condenseur, Détendeur, Evaporateur, Libelle.
+**Nœuds employés** (11 nœuds, 12 liaisons) : Capteur ×4, Bouclage (recyclage), Compresseur, Condenseur, Détendeur, Evaporateur, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - cycle de reference R-404A (Meunier 2010 tab. 4.1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -61,6 +61,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Évaporateur
      - Capteur
      - -25.0 °C ; 2.48 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - COP froid : 2.30 ; Compresseur : 40.0 kW ; Évaporateur : 92.1 kW ; Condenseur : 132.2 kW ; Valeurs = 2.30 ; 40.0 ; 92.1 ; 132.2 ; Source = Compresseur, Evaporateur, Condenseur
 
 Validation : ch. 4, tableau 4.1 p. 125-126
 ------------------------------------------
@@ -91,7 +94,7 @@ Validation : ch. 4, tableau 4.1 p. 125-126
 
 **Écart connu du modèle, déclaré.** Propriétés du livre (ASHRAE/Refprop) contre CoolProp ; COP publié à 2 décimales (CoolProp : 2,696 / 2,301 / 2,899).
 
-**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

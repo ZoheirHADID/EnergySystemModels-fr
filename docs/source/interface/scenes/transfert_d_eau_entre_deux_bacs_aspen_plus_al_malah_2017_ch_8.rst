@@ -16,7 +16,7 @@ Transfert d'eau entre deux bacs (Aspen Plus, Al-Malah 2017 ch. 8)
 
 **Ce qu'elle montre.** eau 10 000 kg/h, 25 °C, 2 atm ; vanne Cv 103 ; 1 km de 2,5 in 40S ; pompe à 3 bar
 
-**Nœuds employés** (8 nœuds, 6 liaisons) : Vanne générique (Kv) ×2, Source, Tuyau droit, Pompe, Sortie, Libelle, Capteur.
+**Nœuds employés** (9 nœuds, 9 liaisons) : Vanne générique (Kv) ×2, Source, Tuyau droit, Pompe, Sortie, Libelle, Capteur, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Transfert d'eau entre deux bacs (Aspen Plus, Al-Malah 2017 ch. 8)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -49,6 +49,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : PUMP
      - Capteur
      - 25.0 °C
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - PUMP, puissance à l'arbre : 1.66 kW ; VALVE-1 (papillon, Cv 103 à 50 %), débit max admissible : 104.6 m³/h ; PIPE-1 (2,5 in 40S, L équivalente…, reynolds : 63366 ; PUMP, HMT : 25.6 m ; PUMP, NPSH disponible : 4.72 m ; PIPE-1 (2,5 in 40S, L équivalente…, vitesse : 0.902 m/s ; PIPE-1 (2,5 in 40S, L équivalente…, perte de charge : 149698 Pa ; VALVE-1 (papillon, Cv 103 à 50 %), perte de charge : 1264 Pa ; Valeurs = 1.66 ; 104.6 ; 63366 ; 25.6 ; 4.72 ; 0.902 ; 149698 ; 1264 ; Source = Pompe, Vanne générique (Kv), Tuyau droit
 
 Validation : ch. 8, Fig. 8.13-8.17 p. 237-240
 ---------------------------------------------
@@ -114,7 +117,7 @@ Validation : ch. 8, Fig. 8.13-8.17 p. 237-240
 
 **Écart connu du modèle, déclaré.** Tube : ΔP +0,53 % (frottement de Colebrook contre celui d'Aspen, propriétés IAPWS-95 contre STEAMNBS) ; la longueur équivalente des raccords (25,11 m) est celle d'Aspen, imposée. Vanne 2 : Kv déduit du cas de base (non imprimé). Rendement de pompe : corrélation interne d'Aspen non publiée, valeur saisie. NPSH disponible −0,08 m, conséquence du ΔP du tube.
 
-**Conclusion.** Relevé du 2026-12-24 : les **9 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **9 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

@@ -8,7 +8,7 @@ Refroidisseur benzene-toluene, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 3.2)
 .. figure:: ../../images/scene_refroidisseur_benzene_toluene_peng_robinson_aspen_hysys_haydary_2019_ex_3_2.svg
    :alt: Scène Refroidisseur benzene-toluene, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 3.2)
    :align: center
-   :width: 584px
+   :width: 100%
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Refroidisseur benzene-toluene, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 3.2)
 
 **Ce qu'elle montre.** 6 000 kg/h de benzène-toluène (44 % mol) du point de bulle à 101 kPa jusqu'à 30 °C
 
-**Nœuds employés** (9 nœuds, 6 liaisons) : Source ×2, Heater_Cooler ×2, Sortie ×2, Capteur ×2, Libelle.
+**Nœuds employés** (11 nœuds, 8 liaisons) : Source ×2, Heater_Cooler ×2, Sortie ×2, Capteur ×2, Afficheur multi-signaux ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Refroidisseur benzene-toluene, Peng-Robinson (Aspen HYSYS, Haydary 2019 ex. 3.2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -58,6 +58,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Eau de refroidissement, 15 -> 25 °C
      - Capteur
      - 25.0 °C ; 1.01 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance thermique : -181.7 kW ; Valeurs = -181.7 ; Source = Heater_Cooler
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Débit : 15631 kg/h ; Valeurs = 15631 ; Source = Heater_Cooler
 
 Validation : ch. 3, Example 3.2 p. 67-69, Fig. 3.8
 --------------------------------------------------
@@ -88,7 +94,7 @@ Validation : ch. 3, Example 3.2 p. 67-69, Fig. 3.8
 
 **Écart connu du modèle, déclaré.** Q = 181,7 kW pour 175,9 kW impliqués par 15 130 kg/h d'eau : +3,3 % ; eau 15 631 kg/h (+3,3 %). Enthalpie de liquide de la cubique PR de CoolProp ; le traitement de l'eau par HYSYS n'est pas publié (PR des deux côtés : -4,2 %). DOCUMENTÉ, NON CORRIGÉ.
 
-**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

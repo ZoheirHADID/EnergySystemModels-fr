@@ -16,7 +16,7 @@ Brayton helium - nucleaire
 
 **Ce qu'elle montre.** Le même cycle de Brayton, fermé, avec de l'hélium comme dans les réacteurs à haute température : 140 kg/s comprimés de 25 à 70 bar (rendement 0,7), réchauffés dans un régénérateur puis portés à 900 °C dans le cœur, détendus à 25 bar (rendement 0,7) puis refroidis à 28 °C (pré-refroidisseur) ; un nœud *Bouclage* ferme le cycle.
 
-**Nœuds employés** (14 nœuds, 14 liaisons) : Capteur ×6, Heater_Cooler ×2, Source, Compresseur, Échangeur ε-NUT, Turbine, Bouclage (recyclage), Sortie.
+**Nœuds employés** (15 nœuds, 19 liaisons) : Capteur ×6, Heater_Cooler ×2, Source, Compresseur, Échangeur ε-NUT, Turbine, Bouclage (recyclage), Sortie, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Brayton helium - nucleaire**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -73,6 +73,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Precooler -> 28C
      - Capteur
      - 28.0 °C ; 25.00 bar
+   * - …
+     - 
+     - 1 autres nœuds non reproduits
 
 Validation
 ----------

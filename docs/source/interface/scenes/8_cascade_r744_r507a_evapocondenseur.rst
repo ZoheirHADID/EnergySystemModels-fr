@@ -16,7 +16,7 @@
 
 **Ce qu'elle montre.** Une cascade : un étage au CO₂ (R744, −35 / −5 °C) dont le condenseur est l'évaporateur d'un étage au R507A (−10 / +40 °C), les deux reliés par un évapocondenseur.
 
-**Nœuds employés** (18 nœuds, 18 liaisons) : Capteur ×8, Bouclage (recyclage) ×2, Compresseur ×2, Détendeur ×2, Évapocondenseur, Evaporateur, Condenseur, Libelle.
+**Nœuds employés** (19 nœuds, 22 liaisons) : Capteur ×8, Bouclage (recyclage) ×2, Compresseur ×2, Détendeur ×2, Évapocondenseur, Evaporateur, Condenseur, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Cycles frigorifiques > 8 - Cascade R744-R507A - evapocondenseur**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -75,7 +75,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - -35.0 °C ; 12.02 bar
    * - …
      - 
-     - 4 autres nœuds non reproduits
+     - 5 autres nœuds non reproduits
 
 Validation
 ----------

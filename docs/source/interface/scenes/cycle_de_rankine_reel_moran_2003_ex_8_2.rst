@@ -16,7 +16,7 @@ Cycle de Rankine reel (Moran 2003 ex. 8.2)
 
 **Ce qu'elle montre.** idem 8.1, rendements isentropiques de la turbine et de la pompe 85 %
 
-**Nœuds employés** (10 nœuds, 9 liaisons) : Capteur ×4, Bouclage (recyclage), Pompe, Evaporateur, Turbine, Condenseur, Libelle.
+**Nœuds employés** (11 nœuds, 13 liaisons) : Capteur ×4, Bouclage (recyclage), Pompe, Evaporateur, Turbine, Condenseur, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Cycle de Rankine reel (Moran 2003 ex. 8.2)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -61,6 +61,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Condenseur
      - Capteur
      - 41.5 °C ; 0.08 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Rendement du cycle : 31.4 % ; Turbine : 819.0 kW ; Chaudière : 2575 kW ; Condenseur : 1766 kW ; Pompe, puissance à l'arbre : 9.47 kW ; Pompe, débit de fonctionnement : 3.63 m³/h ; Valeurs = 31.4 ; 819.0 ; 2575 ; 1766 ; 9.47 ; 3.63 ; Source = Turbine, Evaporateur, Condenseur, Pompe
 
 Validation : ch. 8, Example 8.2 p. 196-197
 ------------------------------------------
@@ -101,7 +104,7 @@ Validation : ch. 8, Example 8.2 p. 196-197
 
 **Écart connu du modèle, déclaré.** Tables de vapeur du livre contre CoolProp (IAPWS-95) : < 0,1 %.
 
-**Conclusion.** Relevé du 2026-12-24 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

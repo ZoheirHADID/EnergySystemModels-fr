@@ -5,13 +5,13 @@ Scènes d'exemple
 
 .. Page GÉNÉRÉE par tools/scenes_exemple.py — ne pas éditer à la main.
 
-La bibliothèque livre **263 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
+La bibliothèque livre **332 scènes** prêtes à ouvrir dans ``PyqtSimulator`` :
 des cycles, des machines frigorifiques, des réseaux hydrauliques et des chaînes
 de composants. Elles sont installées avec ``pip install energysystemmodels`` et
 se trouvent dans le menu **File > Exemples**, rangées en quatre dossiers. Chaque
 scène a **sa page** ci-dessous.
 
-**199 scènes sur 263 rejouent un exemple publié** (article, ouvrage ou norme) : leur
+**268 scènes sur 332 rejouent un exemple publié** (article, ouvrage ou norme) : leur
 page compare les valeurs publiées à celles que la scène affiche, avec l'écart.
 Les autres sont des scènes de démonstration, **sans validation par un cas
 publié** ; leur page le dit.
@@ -67,7 +67,7 @@ bibliothèque :
 Cycles thermodynamiques
 -----------------------
 
-18 scènes, dont **9** validées par un exemple publié.
+68 scènes, dont **59** validées par un exemple publié.
 
 .. list-table::
    :header-rows: 1
@@ -79,8 +79,36 @@ Cycles thermodynamiques
      - aucune (scène de démonstration)
    * - :doc:`scenes/brayton_helium_nucleaire`
      - aucune (scène de démonstration)
+   * - :doc:`scenes/centrale_a_vapeur_hors_charge_nominale_gicquel_2026_fig_10_4_1`
+     - cas des notes de la scène — 13/13 grandeurs retrouvées
+   * - :doc:`scenes/circuit_secondaire_d_un_rep_gicquel_2021_fig_8_25`
+     - cas des notes de la scène — 17/17 grandeurs retrouvées
+   * - :doc:`scenes/circuit_secondaire_de_flamanville_3_gicquel_2026_fig_10_5_1`
+     - cas des notes de la scène — 25/25 grandeurs retrouvées
    * - :doc:`scenes/co2_supercritique`
      - aucune (scène de démonstration)
+   * - :doc:`scenes/co2_supercritique_a_precompression_gicquel_2021_fig_14_10`
+     - cas des notes de la scène — 13/13 grandeurs retrouvées
+   * - :doc:`scenes/co2_supercritique_a_recompression_gicquel_2021_fig_14_14`
+     - cas des notes de la scène — 14/14 grandeurs retrouvées
+   * - :doc:`scenes/co2_supercritique_a_refroidissement_partiel_gicquel_2021_fig_14_15`
+     - cas des notes de la scène — 14/14 grandeurs retrouvées
+   * - :doc:`scenes/cogeneration_par_microturbine_gicquel_2021_fig_10_14`
+     - cas des notes de la scène — 10/10 grandeurs retrouvées
+   * - :doc:`scenes/cogeneration_par_moteur_a_gaz_gicquel_2021_fig_10_11`
+     - cas des notes de la scène — 10/10 grandeurs retrouvées
+   * - :doc:`scenes/combustion_en_boucle_chimique_clc_gicquel_2021_fig_15_45`
+     - cas des notes de la scène — 12/12 grandeurs retrouvées
+   * - :doc:`scenes/cycle_binaire_eau_ammoniac_gicquel_2021_fig_8_17`
+     - cas des notes de la scène — 10/10 grandeurs retrouvées
+   * - :doc:`scenes/cycle_combine_a_air_gicquel_2021_fig_14_17`
+     - cas des notes de la scène — 9/9 grandeurs retrouvées
+   * - :doc:`scenes/cycle_combine_a_recompression_de_vapeur_gicquel_2021_fig_14_25`
+     - cas des notes de la scène — 13/13 grandeurs retrouvées
+   * - :doc:`scenes/cycle_combine_a_une_pression_gicquel_2021_fig_10_5`
+     - cas des notes de la scène — 11/11 grandeurs retrouvées
+   * - :doc:`scenes/cycle_combine_a_vapeur_flash_gicquel_2021_fig_14_22`
+     - cas des notes de la scène — 17/17 grandeurs retrouvées
    * - :doc:`scenes/cycle_de_brayton_ideal_moran_2003_ex_9_3`
      - ch. 9, Example 9.3 p. 238-240 — 3/3 grandeurs retrouvées
    * - :doc:`scenes/cycle_de_brayton_reel_moran_2003_ex_9_4`
@@ -91,24 +119,96 @@ Cycles thermodynamiques
      - ch. 8, Example 8.2 p. 196-197 — 4/4 grandeurs retrouvées
    * - :doc:`scenes/diffuseur_de_turboreacteur_moran_2003_ex_9_6`
      - ch. 9, Example 9.6 p. 313-314 — 1/1 grandeurs retrouvées
+   * - :doc:`scenes/energie_thermique_des_mers_a_cycle_ouvert_gicquel_2021_fig_16_18`
+     - cas des notes de la scène — 12/12 grandeurs retrouvées
+   * - :doc:`scenes/energie_thermique_des_mers_gicquel_2021_fig_8_30`
+     - cas des notes de la scène — 9/9 grandeurs retrouvées
    * - :doc:`scenes/geothermie`
      - aucune (scène de démonstration)
+   * - :doc:`scenes/geothermie_a_double_flash_gicquel_2021_fig_16_24`
+     - cas des notes de la scène — 13/13 grandeurs retrouvées
+   * - :doc:`scenes/geothermie_a_simple_flash_gicquel_2021_fig_16_22`
+     - cas des notes de la scène — 11/11 grandeurs retrouvées
+   * - :doc:`scenes/geothermie_a_vapeur_directe_gicquel_2021_fig_16_20`
+     - cas des notes de la scène — 8/8 grandeurs retrouvées
+   * - :doc:`scenes/geothermie_binaire_au_butane_gicquel_2021_fig_16_26`
+     - cas des notes de la scène — 10/10 grandeurs retrouvées
+   * - :doc:`scenes/geothermie_combinee_vapeur_et_butane_gicquel_2021_fig_16_28`
+     - cas des notes de la scène — 11/11 grandeurs retrouvées
+   * - :doc:`scenes/moteur_a_essence_gicquel_2021_fig_9_36`
+     - cas des notes de la scène — 4/4 grandeurs retrouvées
+   * - :doc:`scenes/moteur_a_gaz_gicquel_2021_fig_9_24`
+     - cas des notes de la scène — 6/6 grandeurs retrouvées
    * - :doc:`scenes/moteurs_otto_et_diesel_moran_2003_ex_9_1_et_9_2`
      - Example 9.1 p. 228-229 et 9.2 p. 232-234 — 3/3 grandeurs retrouvées
+   * - :doc:`scenes/oxycombustion_azep_a_membrane_gicquel_2021_fig_15_46`
+     - cas des notes de la scène — 11/11 grandeurs retrouvées
+   * - :doc:`scenes/oxycombustion_en_cycle_combine_gicquel_2021_fig_15_41`
+     - cas des notes de la scène — 10/10 grandeurs retrouvées
+   * - :doc:`scenes/oxycombustion_graz_gicquel_2021_fig_15_44`
+     - cas des notes de la scène — 13/13 grandeurs retrouvées
+   * - :doc:`scenes/oxycombustion_matiant_gicquel_2021_fig_15_43`
+     - cas des notes de la scène — 13/13 grandeurs retrouvées
+   * - :doc:`scenes/oxycombustion_water_cycle_gicquel_2021_fig_15_42`
+     - cas des notes de la scène — 10/10 grandeurs retrouvées
+   * - :doc:`scenes/pile_sofc_et_turbine_a_gaz_gicquel_2021_fig_18_16`
+     - cas des notes de la scène — 9/9 grandeurs retrouvées
+   * - :doc:`scenes/pile_sofc_gicquel_2021_fig_18_9`
+     - cas des notes de la scène — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/pile_sofc_refroidie_gicquel_2021_fig_18_12`
+     - cas des notes de la scène — 4/4 grandeurs retrouvées
+   * - :doc:`scenes/rankine_a_rechauffeur_a_surface_gicquel_2021_fig_8_11`
+     - cas des notes de la scène — 10/10 grandeurs retrouvées
+   * - :doc:`scenes/rankine_a_resurchauffe_gicquel_2021_fig_8_8`
+     - cas des notes de la scène — 13/13 grandeurs retrouvées
+   * - :doc:`scenes/rankine_a_soutirage_a_30_bar_gicquel_2011_fig_16_1_11`
+     - cas des notes de la scène — 12/12 grandeurs retrouvées
+   * - :doc:`scenes/rankine_a_soutirage_et_melange_gicquel_2021_fig_8_10`
+     - cas des notes de la scène — 11/11 grandeurs retrouvées
    * - :doc:`scenes/rankine_centrale_a_vapeur`
      - aucune (scène de démonstration)
    * - :doc:`scenes/rankine_cycle_vapeur`
      - aucune (scène de démonstration)
+   * - :doc:`scenes/rankine_supercritique_gicquel_2021_fig_8_15`
+     - cas des notes de la scène — 12/12 grandeurs retrouvées
+   * - :doc:`scenes/reacteur_a_boulets_a_echangeur_intermediaire_gicquel_2021_fig_15_27`
+     - cas des notes de la scène — 15/15 grandeurs retrouvées
+   * - :doc:`scenes/reacteur_a_eau_supercritique_gicquel_2021_fig_15_20`
+     - cas des notes de la scène — 13/13 grandeurs retrouvées
    * - :doc:`scenes/rechauffeur_ouvert_moran_2003_ex_8_4`
      - ch. 8, Example 8.4 p. 204-206 — 2/2 grandeurs retrouvées
    * - :doc:`scenes/solaire_a_concentration_segs`
      - aucune (scène de démonstration)
+   * - :doc:`scenes/trigeneration_par_microturbine_et_absorption_gicquel_2021_fig_10_20`
+     - cas des notes de la scène — 15/15 grandeurs retrouvées
+   * - :doc:`scenes/turbine_a_gaz_a_air_humide_gicquel_2021_fig_14_7`
+     - cas des notes de la scène — 16/16 grandeurs retrouvées
+   * - :doc:`scenes/turbine_a_gaz_a_air_refroidi_gicquel_2021_fig_9_8`
+     - cas des notes de la scène — 10/10 grandeurs retrouvées
+   * - :doc:`scenes/turbine_a_gaz_a_combustion_sequentielle_gicquel_2021_fig_9_7`
+     - cas des notes de la scène — 6/6 grandeurs retrouvées
+   * - :doc:`scenes/turbine_a_gaz_a_compression_refroidie_gicquel_2021_fig_9_6`
+     - cas des notes de la scène — 6/6 grandeurs retrouvées
+   * - :doc:`scenes/turbine_a_gaz_a_cycle_ferme_a_helium_gicquel_2011_fig_12_1_20`
+     - cas des notes de la scène — 5/5 grandeurs retrouvées
+   * - :doc:`scenes/turbine_a_gaz_a_injection_de_vapeur_gicquel_2011_fig_12_1_32`
+     - cas des notes de la scène — 6/6 grandeurs retrouvées
+   * - :doc:`scenes/turbine_a_gaz_a_regeneration_gicquel_2021_fig_9_4`
+     - cas des notes de la scène — 8/8 grandeurs retrouvées
    * - :doc:`scenes/turbine_a_gaz_modele_detaille`
      - aucune (scène de démonstration)
    * - :doc:`scenes/turbine_a_gaz_air_standard_moran_2003_ex_9_3_et_9_4`
      - ch. 9, Ex. 9.3 p. 238-240 et 9.4 p. 242-243 — 5/5 grandeurs retrouvées
+   * - :doc:`scenes/turbine_a_gaz_refroidie_sequentielle_regeneree_gicquel_2011_fig_12_1_30`
+     - cas des notes de la scène — 11/11 grandeurs retrouvées
+   * - :doc:`scenes/turbine_a_gaz_simple_gicquel_2011_fig_12_1_18`
+     - cas des notes de la scène — 5/5 grandeurs retrouvées
    * - :doc:`scenes/turboreacteur`
      - aucune (scène de démonstration)
+   * - :doc:`scenes/turboreacteur_a_double_flux_gicquel_2021_fig_9_17`
+     - cas des notes de la scène — 13/13 grandeurs retrouvées
+   * - :doc:`scenes/turboreacteur_a_postcombustion_gicquel_2011_fig_12_2_21`
+     - cas des notes de la scène — 7/7 grandeurs retrouvées
    * - :doc:`scenes/tuyere_de_turboreacteur_moran_2003_ex_9_6`
      - ch. 9, Example 9.6 p. 313-315 — 1/1 grandeurs retrouvées
 
@@ -117,27 +217,77 @@ Cycles thermodynamiques
 
    scenes/brayton_turbine_a_gaz
    scenes/brayton_helium_nucleaire
+   scenes/centrale_a_vapeur_hors_charge_nominale_gicquel_2026_fig_10_4_1
+   scenes/circuit_secondaire_d_un_rep_gicquel_2021_fig_8_25
+   scenes/circuit_secondaire_de_flamanville_3_gicquel_2026_fig_10_5_1
    scenes/co2_supercritique
+   scenes/co2_supercritique_a_precompression_gicquel_2021_fig_14_10
+   scenes/co2_supercritique_a_recompression_gicquel_2021_fig_14_14
+   scenes/co2_supercritique_a_refroidissement_partiel_gicquel_2021_fig_14_15
+   scenes/cogeneration_par_microturbine_gicquel_2021_fig_10_14
+   scenes/cogeneration_par_moteur_a_gaz_gicquel_2021_fig_10_11
+   scenes/combustion_en_boucle_chimique_clc_gicquel_2021_fig_15_45
+   scenes/cycle_binaire_eau_ammoniac_gicquel_2021_fig_8_17
+   scenes/cycle_combine_a_air_gicquel_2021_fig_14_17
+   scenes/cycle_combine_a_recompression_de_vapeur_gicquel_2021_fig_14_25
+   scenes/cycle_combine_a_une_pression_gicquel_2021_fig_10_5
+   scenes/cycle_combine_a_vapeur_flash_gicquel_2021_fig_14_22
    scenes/cycle_de_brayton_ideal_moran_2003_ex_9_3
    scenes/cycle_de_brayton_reel_moran_2003_ex_9_4
    scenes/cycle_de_rankine_ideal_moran_2003_ex_8_1
    scenes/cycle_de_rankine_reel_moran_2003_ex_8_2
    scenes/diffuseur_de_turboreacteur_moran_2003_ex_9_6
+   scenes/energie_thermique_des_mers_a_cycle_ouvert_gicquel_2021_fig_16_18
+   scenes/energie_thermique_des_mers_gicquel_2021_fig_8_30
    scenes/geothermie
+   scenes/geothermie_a_double_flash_gicquel_2021_fig_16_24
+   scenes/geothermie_a_simple_flash_gicquel_2021_fig_16_22
+   scenes/geothermie_a_vapeur_directe_gicquel_2021_fig_16_20
+   scenes/geothermie_binaire_au_butane_gicquel_2021_fig_16_26
+   scenes/geothermie_combinee_vapeur_et_butane_gicquel_2021_fig_16_28
+   scenes/moteur_a_essence_gicquel_2021_fig_9_36
+   scenes/moteur_a_gaz_gicquel_2021_fig_9_24
    scenes/moteurs_otto_et_diesel_moran_2003_ex_9_1_et_9_2
+   scenes/oxycombustion_azep_a_membrane_gicquel_2021_fig_15_46
+   scenes/oxycombustion_en_cycle_combine_gicquel_2021_fig_15_41
+   scenes/oxycombustion_graz_gicquel_2021_fig_15_44
+   scenes/oxycombustion_matiant_gicquel_2021_fig_15_43
+   scenes/oxycombustion_water_cycle_gicquel_2021_fig_15_42
+   scenes/pile_sofc_et_turbine_a_gaz_gicquel_2021_fig_18_16
+   scenes/pile_sofc_gicquel_2021_fig_18_9
+   scenes/pile_sofc_refroidie_gicquel_2021_fig_18_12
+   scenes/rankine_a_rechauffeur_a_surface_gicquel_2021_fig_8_11
+   scenes/rankine_a_resurchauffe_gicquel_2021_fig_8_8
+   scenes/rankine_a_soutirage_a_30_bar_gicquel_2011_fig_16_1_11
+   scenes/rankine_a_soutirage_et_melange_gicquel_2021_fig_8_10
    scenes/rankine_centrale_a_vapeur
    scenes/rankine_cycle_vapeur
+   scenes/rankine_supercritique_gicquel_2021_fig_8_15
+   scenes/reacteur_a_boulets_a_echangeur_intermediaire_gicquel_2021_fig_15_27
+   scenes/reacteur_a_eau_supercritique_gicquel_2021_fig_15_20
    scenes/rechauffeur_ouvert_moran_2003_ex_8_4
    scenes/solaire_a_concentration_segs
+   scenes/trigeneration_par_microturbine_et_absorption_gicquel_2021_fig_10_20
+   scenes/turbine_a_gaz_a_air_humide_gicquel_2021_fig_14_7
+   scenes/turbine_a_gaz_a_air_refroidi_gicquel_2021_fig_9_8
+   scenes/turbine_a_gaz_a_combustion_sequentielle_gicquel_2021_fig_9_7
+   scenes/turbine_a_gaz_a_compression_refroidie_gicquel_2021_fig_9_6
+   scenes/turbine_a_gaz_a_cycle_ferme_a_helium_gicquel_2011_fig_12_1_20
+   scenes/turbine_a_gaz_a_injection_de_vapeur_gicquel_2011_fig_12_1_32
+   scenes/turbine_a_gaz_a_regeneration_gicquel_2021_fig_9_4
    scenes/turbine_a_gaz_modele_detaille
    scenes/turbine_a_gaz_air_standard_moran_2003_ex_9_3_et_9_4
+   scenes/turbine_a_gaz_refroidie_sequentielle_regeneree_gicquel_2011_fig_12_1_30
+   scenes/turbine_a_gaz_simple_gicquel_2011_fig_12_1_18
    scenes/turboreacteur
+   scenes/turboreacteur_a_double_flux_gicquel_2021_fig_9_17
+   scenes/turboreacteur_a_postcombustion_gicquel_2011_fig_12_2_21
    scenes/tuyere_de_turboreacteur_moran_2003_ex_9_6
 
 Froid et cryogénie
 ------------------
 
-63 scènes, dont **48** validées par un exemple publié.
+76 scènes, dont **61** validées par un exemple publié.
 
 .. list-table::
    :header-rows: 1
@@ -147,6 +297,8 @@ Froid et cryogénie
      - Validation
    * - :doc:`scenes/absorption_libr_h2o_simple_effet_100_kw_meunier_2010_tab_9_2`
      - ch. 9, § 9.1, tableau 9.2 p. 251-252 — 6/6 grandeurs retrouvées
+   * - :doc:`scenes/absorption_libr_h2o_simple_effet_gicquel_2021_fig_13_17`
+     - cas des notes de la scène — 12/12 grandeurs retrouvées
    * - :doc:`scenes/absorption_nh3_h2o_tillner_roth_1998_tab_4`
      - Table 4 p. 79 et 82 (propriétés : Pátek & Klomfar 1995 éq. 6, 9, 10) — 2/2 grandeurs retrouvées
    * - :doc:`scenes/absorption_nh3_lino3_sun_1998_tab_4_et_5`
@@ -155,10 +307,24 @@ Froid et cryogénie
      - aucune (scène de démonstration)
    * - :doc:`scenes/ballon_de_flash_r134a_gicquel_2021_fig_11_5`
      - ch. 11, Fig. 11.5 p. 291 — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/bi_etage_a_evaporateur_moyenne_pression_r134a_gicquel_2021_fig_11_9`
+     - cas des notes de la scène — 11/11 grandeurs retrouvées
+   * - :doc:`scenes/bi_etage_a_injection_partielle_r134a_gicquel_2021_fig_11_8`
+     - cas des notes de la scène — 8/8 grandeurs retrouvées
+   * - :doc:`scenes/bi_etage_a_injection_totale_r134a_gicquel_2021_fig_11_5`
+     - cas des notes de la scène — 9/9 grandeurs retrouvées
    * - :doc:`scenes/brayton_inverse_a_helium_gicquel_2021_fig_11_38`
      - cas des notes de la scène — 5/5 grandeurs retrouvées
+   * - :doc:`scenes/cascade_r134a_gicquel_2021_fig_11_11`
+     - cas des notes de la scène — 8/8 grandeurs retrouvées
+   * - :doc:`scenes/cascade_r245ca_nh3_de_sterilisation_du_lait_gicquel_2021_fig_11_13`
+     - cas des notes de la scène — 15/15 grandeurs retrouvées
    * - :doc:`scenes/claude_liquefaction_de_l_azote_gicquel_2021_fig_11_40`
      - cas des notes de la scène — 6/6 grandeurs retrouvées
+   * - :doc:`scenes/climatisation_automobile_a_brayton_inverse_ouvert_gicquel_2021_fig_11_28`
+     - cas des notes de la scène — 6/6 grandeurs retrouvées
+   * - :doc:`scenes/co2_supercritique_a_ejecteur_gicquel_2021_fig_11_25`
+     - cas des notes de la scène — 10/10 grandeurs retrouvées
    * - :doc:`scenes/cryogenie`
      - aucune (scène de démonstration)
    * - :doc:`scenes/1_cycle_mono_etage`
@@ -257,14 +423,24 @@ Froid et cryogénie
      - Dincer et Kanoglu 2010, tableaux 5.1 et 5.2, p. 231 — grandeurs retrouvées
    * - :doc:`scenes/liquefaction_simple`
      - aucune (scène de démonstration)
+   * - :doc:`scenes/machine_frigorifique_a_aerocondenseur_gicquel_2021_fig_5_25`
+     - cas des notes de la scène — 9/9 grandeurs retrouvées
+   * - :doc:`scenes/machine_frigorifique_a_tour_de_refroidissement_gicquel_2021_fig_5_26`
+     - cas des notes de la scène — 9/9 grandeurs retrouvées
    * - :doc:`scenes/machine_frigorifique_bi_etagee`
      - aucune (scène de démonstration)
    * - :doc:`scenes/machine_frigorifique`
      - aucune (scène de démonstration)
+   * - :doc:`scenes/machine_frigorifique_de_15_kw_gicquel_2026_fig_10_3_1`
+     - cas des notes de la scène — 9/9 grandeurs retrouvées
+   * - :doc:`scenes/machine_frigorifique_r407c_gicquel_2021_fig_11_14`
+     - cas des notes de la scène — 8/8 grandeurs retrouvées
    * - :doc:`scenes/mise_en_froid_d_une_saumure_ashrae_refrigeration_2018_ch_13`
      - ch. 13, Example 1 Pulldown Time, p. 13.4 — 1/1 grandeurs retrouvées
    * - :doc:`scenes/module_frigorifique_r290_de_vehicule_electrique`
      - aucune (scène de démonstration)
+   * - :doc:`scenes/pompe_a_chaleur_r134a_gicquel_2021_fig_11_41`
+     - cas des notes de la scène — 9/9 grandeurs retrouvées
    * - :doc:`scenes/pompe_a_chaleur_sur_eaux_usees_rex_energido_arras_le_guilly_2015`
      - p. 9 (fiche Carrier 61WG 090), p. 14, 17-18 (moyennes d'octobre 2014) — 2/2 grandeurs retrouvées
    * - :doc:`scenes/separateur_r134a_gicquel_2021_fig_11_5`
@@ -276,12 +452,20 @@ Froid et cryogénie
    :hidden:
 
    scenes/absorption_libr_h2o_simple_effet_100_kw_meunier_2010_tab_9_2
+   scenes/absorption_libr_h2o_simple_effet_gicquel_2021_fig_13_17
    scenes/absorption_nh3_h2o_tillner_roth_1998_tab_4
    scenes/absorption_nh3_lino3_sun_1998_tab_4_et_5
    scenes/absorption_a_simple_effet
    scenes/ballon_de_flash_r134a_gicquel_2021_fig_11_5
+   scenes/bi_etage_a_evaporateur_moyenne_pression_r134a_gicquel_2021_fig_11_9
+   scenes/bi_etage_a_injection_partielle_r134a_gicquel_2021_fig_11_8
+   scenes/bi_etage_a_injection_totale_r134a_gicquel_2021_fig_11_5
    scenes/brayton_inverse_a_helium_gicquel_2021_fig_11_38
+   scenes/cascade_r134a_gicquel_2021_fig_11_11
+   scenes/cascade_r245ca_nh3_de_sterilisation_du_lait_gicquel_2021_fig_11_13
    scenes/claude_liquefaction_de_l_azote_gicquel_2021_fig_11_40
+   scenes/climatisation_automobile_a_brayton_inverse_ouvert_gicquel_2021_fig_11_28
+   scenes/co2_supercritique_a_ejecteur_gicquel_2021_fig_11_25
    scenes/cryogenie
    scenes/1_cycle_mono_etage
    scenes/2_bi_etage_inj_partielle_desurchauffe_par_detendeur
@@ -331,10 +515,15 @@ Froid et cryogénie
    scenes/liquefaction_de_l_azote_claude_kapitza_venkatarathnam_2008
    scenes/liquefaction_de_l_azote_linde_hampson_dincer_et_kanoglu_2010
    scenes/liquefaction_simple
+   scenes/machine_frigorifique_a_aerocondenseur_gicquel_2021_fig_5_25
+   scenes/machine_frigorifique_a_tour_de_refroidissement_gicquel_2021_fig_5_26
    scenes/machine_frigorifique_bi_etagee
    scenes/machine_frigorifique
+   scenes/machine_frigorifique_de_15_kw_gicquel_2026_fig_10_3_1
+   scenes/machine_frigorifique_r407c_gicquel_2021_fig_11_14
    scenes/mise_en_froid_d_une_saumure_ashrae_refrigeration_2018_ch_13
    scenes/module_frigorifique_r290_de_vehicule_electrique
+   scenes/pompe_a_chaleur_r134a_gicquel_2021_fig_11_41
    scenes/pompe_a_chaleur_sur_eaux_usees_rex_energido_arras_le_guilly_2015
    scenes/separateur_r134a_gicquel_2021_fig_11_5
    scenes/stockage_par_nodules_climatisation_desmons_2009
@@ -415,7 +604,7 @@ Hydraulique
 Composants et utilités
 ----------------------
 
-163 scènes, dont **142** validées par un exemple publié.
+169 scènes, dont **148** validées par un exemple publié.
 
 .. list-table::
    :header-rows: 1
@@ -527,6 +716,8 @@ Composants et utilités
      - ch. 22, Example 1 p. 22.8 — 1/1 grandeurs retrouvées
    * - :doc:`scenes/bouteille_de_decouplage_wang_2001_table_7_8`
      - table 7.8 p. 7.42 — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/compresseur_d_air_refroidi_gicquel_2026_fig_10_2_1`
+     - cas des notes de la scène — 5/5 grandeurs retrouvées
    * - :doc:`scenes/cta_recyclage_ashrae_fundamentals_2021_ch_1_ex_4`
      - ch. 1, Example 4 p. 1.14 — 2/2 grandeurs retrouvées
    * - :doc:`scenes/cta_recuperation_ashrae_hvac_2008_ch_25_ex_9`
@@ -597,6 +788,8 @@ Composants et utilités
      - ex. 3.21.1 p. 3.21.8 — 2/2 grandeurs retrouvées
    * - :doc:`scenes/depart_chauffage_pi_adaptatif`
      - aucune (scène de démonstration)
+   * - :doc:`scenes/dessalement_flash_a_trois_etages_gicquel_2021_fig_17_14`
+     - cas des notes de la scène — 15/15 grandeurs retrouvées
    * - :doc:`scenes/detendeur_autonome_kv_et_laminage_isa_75_01_01_et_bref_2009`
      - ISA-75.01.01 ex. 3 p. 60 ; BREF 2009 p. 340 — grandeurs retrouvées
    * - :doc:`scenes/detendeur_spiro_lemort_2009_fig_11`
@@ -621,6 +814,10 @@ Composants et utilités
      - § 1.7, tableau 1.16 p. 55 et exemple p. 60 — 5/5 grandeurs retrouvées
    * - :doc:`scenes/etude_tarifaire_sonelgaz_12_mois_formation_auditeur_dz`
      - corrigé de la formation « Auditeur énergétique DZ » — grandeurs retrouvées
+   * - :doc:`scenes/evaporateur_a_simple_effet_gicquel_2021_fig_17_2`
+     - cas des notes de la scène — 10/10 grandeurs retrouvées
+   * - :doc:`scenes/evaporateur_a_triple_effet_gicquel_2021_fig_17_4`
+     - cas des notes de la scène — 8/8 grandeurs retrouvées
    * - :doc:`scenes/facture_sonelgaz_tarif_41_formation_auditeur_dz`
      - corrigé de la formation « Auditeur énergétique DZ » — grandeurs retrouvées
    * - :doc:`scenes/filtre_de_cristaux_cuso4_split_fractions_aspen_plus_haydary_2019_ex_7_3`
@@ -709,6 +906,10 @@ Composants et utilités
      - cas des notes de la scène — 4/4 grandeurs retrouvées
    * - :doc:`scenes/secheur_de_feuille_perry_2008_ex_15`
      - § 12, ex. 15 p. 12-26 à 12-28 — 2/2 grandeurs retrouvées
+   * - :doc:`scenes/sechoir_a_atomisation_gicquel_2021_fig_17_18`
+     - cas des notes de la scène — 5/5 grandeurs retrouvées
+   * - :doc:`scenes/sechoir_chauffe_par_combustion_gicquel_2021_fig_17_22`
+     - cas des notes de la scène — 4/4 grandeurs retrouvées
    * - :doc:`scenes/sechoirs_tambour_cinetique_et_bande_coulson_2002_mujumdar_2006`
      - ex. 16.5 p. 930 ; AIChE 2006 § 802 ; Couper 2010 ex. 9.2 ; Mujumdar 2006 fig. 5.5 — 6/6 grandeurs retrouvées
    * - :doc:`scenes/separateurs_huile_et_eau_cyclones_et_gateau_towler_2022_leclerc_1999`
@@ -805,6 +1006,7 @@ Composants et utilités
    scenes/batterie_froide_expert_ashrae_hvac_2008_ch_22_ex_3
    scenes/batterie_froide_seche_ashrae_2008_ch_22_ex_1
    scenes/bouteille_de_decouplage_wang_2001_table_7_8
+   scenes/compresseur_d_air_refroidi_gicquel_2026_fig_10_2_1
    scenes/cta_recyclage_ashrae_fundamentals_2021_ch_1_ex_4
    scenes/cta_recuperation_ashrae_hvac_2008_ch_25_ex_9
    scenes/capteur_solaire_plan_kalogirou_2014_ex_4_2
@@ -840,6 +1042,7 @@ Composants et utilités
    scenes/decanteur_acetone_eau_mibk_1er_etage_aspen_plus_al_malah_2017_ch_3
    scenes/degazeur_thermique_spirax_sarco_2007_ex_3_21_1
    scenes/depart_chauffage_pi_adaptatif
+   scenes/dessalement_flash_a_trois_etages_gicquel_2021_fig_17_14
    scenes/detendeur_autonome_kv_et_laminage_isa_75_01_01_et_bref_2009
    scenes/detendeur_spiro_lemort_2009_fig_11
    scenes/diametre_economique_de_conduite_aspen_plus_al_malah_2017_ch_9
@@ -852,6 +1055,8 @@ Composants et utilités
    scenes/echangeur_eaux_usees_boucle_glycolee_rex_energido_arras_le_guilly_2015
    scenes/epaisseur_economique_de_calorifuge_bahadori_2014
    scenes/etude_tarifaire_sonelgaz_12_mois_formation_auditeur_dz
+   scenes/evaporateur_a_simple_effet_gicquel_2021_fig_17_2
+   scenes/evaporateur_a_triple_effet_gicquel_2021_fig_17_4
    scenes/facture_sonelgaz_tarif_41_formation_auditeur_dz
    scenes/filtre_de_cristaux_cuso4_split_fractions_aspen_plus_haydary_2019_ex_7_3
    scenes/filtre_sur_liquide_propre_et_colmate_han_2008
@@ -896,6 +1101,8 @@ Composants et utilités
    scenes/recuperateur_a_plaques_ashrae_hvac_2008_ch_25_ex_4
    scenes/sechage_lit_epais_et_diffusion_bala_2017_seader_2011
    scenes/secheur_de_feuille_perry_2008_ex_15
+   scenes/sechoir_a_atomisation_gicquel_2021_fig_17_18
+   scenes/sechoir_chauffe_par_combustion_gicquel_2021_fig_17_22
    scenes/sechoirs_tambour_cinetique_et_bande_coulson_2002_mujumdar_2006
    scenes/separateurs_huile_et_eau_cyclones_et_gateau_towler_2022_leclerc_1999
    scenes/series_chronologiques_autoconsommation_pv_avec_batterie

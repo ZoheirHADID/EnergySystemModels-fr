@@ -8,7 +8,7 @@ Turbine vapeur HP vers MP et LP (Turton 2018 ex. 8.6)
 .. figure:: ../../images/scene_turbine_vapeur_hp_vers_mp_et_lp_turton_2018_ex_8_6.svg
    :alt: Scène Turbine vapeur HP vers MP et LP (Turton 2018 ex. 8.6)
    :align: center
-   :width: 570px
+   :width: 589px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Turbine vapeur HP vers MP et LP (Turton 2018 ex. 8.6)
 
 **Ce qu'elle montre.** 1000 kg/h à 44,3 barg et 400 °C, turbine à 75 % vers 10 barg et vers 6,2 bar.
 
-**Nœuds employés** (7 nœuds, 4 liaisons) : Source ×2, Turbine ×2, Capteur ×2, Libelle.
+**Nœuds employés** (9 nœuds, 6 liaisons) : Source ×2, Turbine ×2, Capteur ×2, Afficheur multi-signaux ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Turbine vapeur HP vers MP et LP (Turton 2018 ex. 8.6)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -52,6 +52,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Turbine HP -> LP 160 °C
      - Capteur
      - 202.2 °C ; 6.18 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance : 73.5 kW ; Valeurs = 73.5 ; Source = Turbine
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance : 97.4 kW ; Valeurs = 97.4 ; Source = Turbine
 
 Validation : ch. 8, Example 8.6, p. 231-233
 -------------------------------------------
@@ -97,7 +103,7 @@ Validation : ch. 8, Example 8.6, p. 231-233
 
 **Écart connu du modèle, déclaré.** Tables de vapeur du livre contre IAPWS-95 : < 0,4 kJ/kg. Le livre écrit 0,75 x 98,14 pour 98,08 kWh isentropiques (coquille sans effet sur 73,6).
 
-**Conclusion.** Relevé du 2026-12-24 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

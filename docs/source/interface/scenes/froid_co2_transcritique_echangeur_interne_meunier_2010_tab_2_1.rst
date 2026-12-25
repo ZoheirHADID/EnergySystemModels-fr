@@ -16,7 +16,7 @@ Froid - CO2 transcritique echangeur interne (Meunier 2010 tab. 2.1)
 
 **Ce qu'elle montre.** CO2 transcritique, évaporation -10 °C, 100 bar, refroidisseur de gaz 40 °C, échangeur interne idéal, compression isentropique
 
-**Nœuds employés** (14 nœuds, 14 liaisons) : Capteur ×6, Bouclage (recyclage) ×2, Évapocondenseur, Compresseur, Heater_Cooler, Détendeur, Evaporateur, Libelle.
+**Nœuds employés** (15 nœuds, 18 liaisons) : Capteur ×6, Bouclage (recyclage) ×2, Évapocondenseur, Compresseur, Heater_Cooler, Détendeur, Evaporateur, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - CO2 transcritique echangeur interne (Meunier 2010 tab. 2.1)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -73,6 +73,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Évaporateur
      - Capteur
      - -10.0 °C ; 26.49 bar
+   * - …
+     - 
+     - 1 autres nœuds non reproduits
 
 Validation : ch. 2, tableau 2.1 p. 44-46
 ----------------------------------------
@@ -118,7 +121,7 @@ Validation : ch. 2, tableau 2.1 p. 44-46
 
 **Écart connu du modèle, déclaré.** Propriétés du livre contre CoolProp (Span-Wagner) : q0 182,1 pour 182,5 (-0,2 %), T4 23,8 pour 23,7 ; échangeur idéal rendu par 0,001 K de pincement.
 
-**Conclusion.** Relevé du 2026-12-24 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **5 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

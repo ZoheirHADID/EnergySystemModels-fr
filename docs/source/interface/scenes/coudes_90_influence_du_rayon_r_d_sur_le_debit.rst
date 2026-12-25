@@ -16,7 +16,7 @@ Coudes 90 - influence du rayon R-D sur le debit
 
 **Ce qu'elle montre.** 20 m³/h d'eau à 25 °C se partagent entre deux branches DN 40 de seize coudes à 90°. Le rayon de courbure vaut 1,5 diamètre dans la branche A et 1 diamètre dans la branche B. Tout le reste est identique.
 
-**Nœuds employés** (41 nœuds, 40 liaisons) : Coude courbe ×32, Capteur ×5, Sortie ×2, Source, Distributeur / Collecteur.
+**Nœuds employés** (42 nœuds, 41 liaisons) : Coude courbe ×32, Capteur ×5, Sortie ×2, Source, Distributeur / Collecteur, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 3 - Hydraulique > Loi des noeuds > Coudes 90 - influence du rayon R-D sur le debit**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le solveur nodal des réseaux (Newton sur les pressions) ; statut affiché : **convergé** (point fixe constaté).
 

@@ -18,7 +18,7 @@ Linde - liquefaction du methane (Gicquel 2021 fig. 11.33)
 
 - R. Gicquel, Energy Systems (2021), fig. 11.33, p. 310 (modèle Thermoptim) : méthane, 5, 25 et 100 bar, compressions isentropiques, 6,85 °C entre les étages, -63,15 °C avant le régénérateur, écart de 14,78 K au bout chaud. Publié : 2,55 kg/s comprimés pour 1 kg/s liquéfié, titre 0,608 après la vanne, 1 910 kW.
 
-**Nœuds employés** (27 nœuds, 27 liaisons) : Capteur ×12, Compresseur ×3, Heater_Cooler ×3, Bouclage (recyclage) ×2, Source_P_h, Mélangeur fluides, Évapocondenseur, Détendeur, Ballon de flash, Sortie, Libelle.
+**Nœuds employés** (28 nœuds, 35 liaisons) : Capteur ×12, Compresseur ×3, Heater_Cooler ×3, Bouclage (recyclage) ×2, Source_P_h, Mélangeur fluides, Évapocondenseur, Détendeur, Ballon de flash / séparateur, Sortie, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Linde - liquefaction du methane (Gicquel 2021 fig. 11.33)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 

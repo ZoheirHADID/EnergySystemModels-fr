@@ -16,7 +16,7 @@ Froid R-134a ideal (Moran 2003 ex. 8.5)
 
 **Ce qu'elle montre.** R-134a, 0,08 kg/s, évaporation 0 °C
 
-**Nœuds employés** (10 nœuds, 9 liaisons) : Capteur ×4, Bouclage (recyclage), Compresseur, Condenseur, Détendeur, Evaporateur, Libelle.
+**Nœuds employés** (11 nœuds, 12 liaisons) : Capteur ×4, Bouclage (recyclage), Compresseur, Condenseur, Détendeur, Evaporateur, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid R-134a ideal (Moran 2003 ex. 8.5)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -61,6 +61,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Évaporateur
      - Capteur
      - -0.0 °C ; 2.93 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - COP froid : 9.23 ; Compresseur : 1.41 kW ; Évaporateur : 13.0 kW ; Condenseur : 14.4 kW ; Valeurs = 9.23 ; 1.41 ; 13.0 ; 14.4 ; Source = Compresseur, Evaporateur, Condenseur
 
 Validation : ch. 8, Example 8.5 p. 212-213
 ------------------------------------------
@@ -96,7 +99,7 @@ Validation : ch. 8, Example 8.5 p. 212-213
 
 **Écart connu du modèle, déclaré.** Tables R-134a du livre contre CoolProp ; W et Q publiés à 2 ou 3 chiffres.
 
-**Conclusion.** Relevé du 2026-12-24 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **3 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

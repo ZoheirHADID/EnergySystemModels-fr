@@ -8,7 +8,7 @@ Audit - synthese de huit actions (donnees Algerie, DA)
 .. figure:: ../../images/scene_audit_synthese_de_huit_actions_donnees_algerie_da.svg
    :alt: Scène Audit - synthese de huit actions (donnees Algerie, DA)
    :align: center
-   :width: 210px
+   :width: 407px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Audit - synthese de huit actions (donnees Algerie, DA)
 
 **Ce qu'elle montre.** Le tableau de huit actions d'un audit anonyme : retour de chacune, prix implicite de l'énergie et total du plan.
 
-**Nœuds employés** (2 nœuds, 0 liaisons) : Synthèse des actions d'audit, Libelle.
+**Nœuds employés** (3 nœuds, 1 liaisons) : Synthèse des actions d'audit, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Audit - synthese de huit actions (donnees Algerie, DA)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Audit algérien anonyme (formation, pas une publication) : tep/an, milliers de dinars (kDA) par an, kDA. ; Retours : 13,7 ; 8,3 ; 3,2 ; 0,9 ; 8,8 ; 6,0 ; 13,4 ; 20,3 mois. Prix implicite 10,70 kDA/tep partout sauf ; l'isolation (9,74) : énergie ou gain mal reporté. L'audit annonce 92 540 tep, le tableau en totalise ; 195 645, soit 68 % de la consommation du site : les deux ne bouclent pas.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Gain total (monnaie/an) : 2089133 ; Écart du total à l'économie annoncée : 111.4 % ; Part de la consommation du site : 67.9 % ; Retour du total : 15.5 mois ; Prix implicite médian : 10.7 ; Valeurs = 2089133 ; 111.4 ; 67.9 ; 15.5 ; 10.7 ; Source = Synthèse des actions d'audit
 
 Validation
 ----------

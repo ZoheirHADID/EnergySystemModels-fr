@@ -269,6 +269,128 @@ Voir aussi : :doc:`sink` pour l'autre extrémité d'une ligne,
 :doc:`pompe` pour le recalage du débit, :doc:`../ports_connexions` pour
 ``Fluid_connect``.
 
+.. _source_melanges_etats_limites:
+
+Option ``mixture_critical_point`` : mélanges CoolProp et états limites
+----------------------------------------------------------------------
+
+Mettez ``mixture_critical_point = False`` pour un courant de gaz en mélange (``PR::A[x]&B[y]``, ``HEOS::…``,
+``SRK::…``) dont vous ne lisez pas le titre. La source ne cherche alors pas le point critique du mélange : l'état
+(``h``, ``T``, masse volumique, débits) est calculé à l'identique, ``Q`` vaut ``None`` et ``fluid_quality``
+``"unknown"``. Sans effet sur un corps pur.
+
+Pourquoi : cette recherche coûte de 0,2 à 15 s au premier calcul d'une composition, et CoolProp ne trouve pas de point
+critique pour la plupart des mélanges de gaz (air humide, fumées, gaz naturel). Avec le défaut (``True``), elle est
+faite une seule fois par composition, échec compris ; ``Source.clear_mixture_cache()`` vide cette mémoire.
+
+Trois états limites sont traités sans réglage :
+
+- **fumées humides** : pas de liquide saturé, donc pas de titre ; l'état est calculé, ``Q`` vaut ``None`` ;
+- **corps pur sous son point triple** (CO₂ à 0,1 bar) : pas de saturation liquide-vapeur ; l'état gazeux est calculé,
+  ``Q`` vaut ``None`` et la phase est lue dans CoolProp ;
+- **T(P, H) non calculable** : ``Source.StateNotComputableError`` (une ``ValueError``) nomme le fluide, P et H. Avant,
+  la température était remplacée en silence par 0 K.
+
+.. code-block:: python
+
+    from CoolProp.CoolProp import PropsSI
+    from ThermodynamicCycles.Source import Source
+
+
+    def source_etat(fluide, t_degC, p_bar, **reglages):
+        src = Source.Object()
+        src.fluid, src.Ti_degC, src.Pi_bar, src.F = fluide, t_degC, p_bar, 1.0
+        for nom, valeur in reglages.items():
+            setattr(src, nom, valeur)
+        src.calculate()
+        return src
+
+
+    # 1. gaz dont le titre n'est pas lu : ne pas chercher le point critique du mélange
+    GAZ_SEC = "PR::Methane[0.9]&Ethane[0.1]"
+    saute = source_etat(GAZ_SEC, 20.0, 10.0, mixture_critical_point=False)
+    print(f"Non recherché : {saute.Outlet.T - 273.15:.2f} °C, {saute.Outlet.h / 1e3:.2f} kJ/kg, "
+          f"titre {saute.Q}, état {saute.fluid_quality}")
+    cherche = source_etat(GAZ_SEC, 20.0, 10.0)                 # défaut : recherché, gardé en mémoire
+    print(f"Recherché     : {cherche.Outlet.T - 273.15:.2f} °C, {cherche.Outlet.h / 1e3:.2f} kJ/kg, "
+          f"titre {cherche.Q:.3f}, état {cherche.fluid_quality}")
+
+    # 2. fumées humides (14 % d'eau) à 15 bar et 1 000 °C : pas de liquide saturé, état calculé
+    FUMEES = "HEOS::Nitrogen[0.72]&CarbonDioxide[0.09]&Water[0.14]&Oxygen[0.05]"
+    fumees = source_etat(FUMEES, 1000.0, 15.0)
+    print(f"Fumées        : {fumees.Outlet.h / 1e3:.2f} kJ/kg, {fumees.Outlet.rho:.4f} kg/m3, "
+          f"titre {fumees.Q}, état {fumees.fluid_quality}")
+    print(f"CoolProp seul : {PropsSI('H', 'P', 15e5, 'T', 1273.15, FUMEES) / 1e3:.2f} kJ/kg, "
+          f"{PropsSI('D', 'P', 15e5, 'T', 1273.15, FUMEES):.4f} kg/m3")
+
+    # 3. CO2 à 0,1 bar : sous le point triple, pas de saturation, état gazeux calculé
+    co2 = source_etat("CO2", 30.0, 0.1)
+    print(f"Point triple du CO2 : {PropsSI('ptriple', 'CO2') / 1e5:.2f} bar")
+    print(f"CO2 à 0,1 bar : {co2.Outlet.h / 1e3:.2f} kJ/kg, {co2.Outlet.rho:.4f} kg/m3, "
+          f"titre {co2.Q}, état {co2.fluid_quality}")
+    print(f"CoolProp seul : {PropsSI('H', 'P', 0.1e5, 'T', 303.15, 'CO2') / 1e3:.2f} kJ/kg, "
+          f"{PropsSI('D', 'P', 0.1e5, 'T', 303.15, 'CO2'):.4f} kg/m3")
+
+    # 4. T(P, H) que CoolProp n'inverse pas : erreur nommée, plus de 0 K
+    try:
+        source_etat("PR::Oxygen[0.13768]&Nitrogen[0.86232]", 1547.92 - 273.15, 15.0)
+    except Source.StateNotComputableError as refus:
+        print("refusé :", str(refus)[:116])
+        print("est une ValueError :", isinstance(refus, ValueError))
+
+Sortie réelle :
+
+.. code-block:: text
+
+   Non recherché : 20.00 °C, 846.13 kJ/kg, titre None, état unknown
+   Recherché     : 20.00 °C, 846.13 kJ/kg, titre 1.466, état vapor
+   Fumées        : 1714.64 kJ/kg, 3.9888 kg/m3, titre None, état unknown
+   CoolProp seul : 1714.64 kJ/kg, 3.9888 kg/m3
+   Point triple du CO2 : 5.18 bar
+   CO2 à 0,1 bar : 510.92 kJ/kg, 0.1747 kg/m3, titre None, état vapor
+   CoolProp seul : 510.92 kJ/kg, 0.1747 kg/m3
+   refusé : Source.calculate() : température non calculable depuis (P, H) pour le fluide 'PR::Oxygen[0.13768]&Nitrogen[0.86232]'
+   est une ValueError : True
+
+Un titre supérieur à 1 (1,466 ici) désigne une vapeur surchauffée : c'est la convention historique de la source.
+
+.. list-table:: Contrôle : la source rend l'état de CoolProp appelé seul
+   :header-rows: 1
+   :widths: 46 18 18 18
+
+   * - Cas
+     - CoolProp seul
+     - Source
+     - Écart
+   * - Fumées humides, 15 bar, 1 000 °C : enthalpie
+     - 1 714,64 kJ/kg
+     - 1 714,64 kJ/kg
+     - nul
+   * - Fumées humides : masse volumique
+     - 3,9888 kg/m³
+     - 3,9888 kg/m³
+     - nul
+   * - CO₂, 0,1 bar, 30 °C : enthalpie
+     - 510,92 kJ/kg
+     - 510,92 kJ/kg
+     - nul
+   * - CO₂ : masse volumique
+     - 0,1747 kg/m³
+     - 0,1747 kg/m³
+     - nul
+
+Il n'y a pas d'ouvrage à citer ici : la source ne calcule aucune propriété, elle doit rendre ce que rend CoolProp.
+Avant la version du 24/12/2026, les fumées humides échouaient après 3,5 à 7 s à 1, 8 et 15 bar, et le CO₂ à 0,1 bar
+était refusé.
+
+- Tests : ``test/ThermodynamicCycles/Source/test_source_melanges_et_etats_limites.py``.
+
+**Dans PyqtSimulator.** Nœud « Source » (10). Choix « Point critique d'un mélange » : « Recherché (titre du mélange) »
+(défaut) ou « Non recherché (calcul plus rapide) ».
+
+Le défaut reste le calcul historique : point critique recherché, titre rendu quand CoolProp trouve la saturation ; les
+corps purs au-dessus de leur point triple gardent leur chemin, au bit près.
+
 Explication du modèle
 ----------------------
 

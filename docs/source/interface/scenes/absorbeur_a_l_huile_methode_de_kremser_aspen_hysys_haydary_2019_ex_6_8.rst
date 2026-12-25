@@ -8,7 +8,7 @@ Absorbeur a l'huile, methode de Kremser (Aspen HYSYS, Haydary 2019 ex. 6.8)
 .. figure:: ../../images/scene_absorbeur_a_l_huile_methode_de_kremser_aspen_hysys_haydary_2019_ex_6_8.svg
    :alt: Scène Absorbeur a l'huile, methode de Kremser (Aspen HYSYS, Haydary 2019 ex. 6.8)
    :align: center
-   :width: 309px
+   :width: 353px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Absorbeur a l'huile, methode de Kremser (Aspen HYSYS, Haydary 2019 ex. 6.8)
 
 **Ce qu'elle montre.** gaz léger 1 970 kmol/h lavé par 3 000 kmol/h de n-dodécane, 32 °C, 30 plateaux à efficacité 0,2, 510/495 kPa, Peng-Robinson
 
-**Nœuds employés** (2 nœuds, 0 liaisons) : Absorbeur / stripper de Kremser, Libelle.
+**Nœuds employés** (3 nœuds, 1 liaisons) : Absorbeur / stripper de Kremser, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Absorbeur a l'huile, methode de Kremser (Aspen HYSYS, Haydary 2019 ex. 6.8)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -37,6 +37,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Référence
      - Libelle
      - Texte = Haydary, Chemical Process Design and Simulation (Aspen Plus / Aspen HYSYS), Wiley 2019, ; Example 6.8 p. 145-148, Tables 6.7-6.8 : 1 970 kmol/h de gaz léger, 3 000 kmol/h de n-dodécane, 32 °C, ; 30 plateaux à efficacité 0,2 (= 6 étages), 510/495 kPa, PR. Publié : G-out 1 738,41 kmol/h, CH4 0,9035. ; Ici (Kremser, K par flash PR des entrées à 32 °C / 502,5 kPa) : 1 721,4 (-1,0 %), CH4 0,9090 ; C3 -16 %.
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Liquide sortant LN : 3249 ; Vapeur sortante V1 : 1721 ; Valeurs = 3249 ; 1721 ; Source = Absorbeur / stripper de Kremser
 
 Validation : Example 6.8 p. 145-148, Tables 6.7 et 6.8
 ------------------------------------------------------
@@ -77,7 +80,7 @@ Validation : Example 6.8 p. 145-148, Tables 6.7 et 6.8
 
 **Écart connu du modèle, déclaré.** Méthode de groupe de Kremser (Seader 2011 §5.4.1), isotherme, K constantes (flash PR des entrées) ; HYSYS calcule étage par étage (pied à 34,83 °C) : G-out -1,0 %, CH4 +0,6 %, C2 -2,5 %, C3 -16 % ; efficacité 0,2 = 6 étages théoriques par hypothèse. DOCUMENTÉ, NON CORRIGÉ.
 
-**Conclusion.** Relevé du 2026-12-24 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **4 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

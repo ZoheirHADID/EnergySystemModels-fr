@@ -8,7 +8,7 @@ Registre iris (Pithoud 2019 IRIS 080)
 .. figure:: ../../images/scene_registre_iris_pithoud_2019_iris_080.svg
    :alt: Scène Registre iris (Pithoud 2019 IRIS 080)
    :align: center
-   :width: 542px
+   :width: 559px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Registre iris (Pithoud 2019 IRIS 080)
 
 **Ce qu'elle montre.** IRIS 080 position 1, Kt 9,1 ; 70 et 50 l/s
 
-**Nœuds employés** (7 nœuds, 4 liaisons) : Source ×2, Registre iris ×2, Capteur ×2, Libelle.
+**Nœuds employés** (9 nœuds, 6 liaisons) : Source ×2, Registre iris ×2, Capteur ×2, Afficheur multi-signaux ×2, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Registre iris (Pithoud 2019 IRIS 080)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : « convergence non mesurée » (une passe unique ne prouve rien).
 
@@ -52,6 +52,12 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : IRIS 080 position 1, 50 l/s
      - Capteur
      - 20.0 °C ; 1.01 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Vitesse : 13.9 m/s ; Perte de charge : 59.2 Pa ; Valeurs = 13.9 ; 59.2 ; Source = Registre iris
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Vitesse : 9.95 m/s ; Perte de charge : 30.2 Pa ; Valeurs = 9.95 ; 30.2 ; Source = Registre iris
 
 Validation : p. 18, abaque IRIS 80
 ----------------------------------
@@ -82,7 +88,7 @@ Validation : p. 18, abaque IRIS 80
 
 **Écart connu du modèle, déclaré.** Kt = 9,1 (valeur arrondie du cours) : 59,17 Pa pour 60 (-1,4 %) et 30,19 Pa pour 30 (+0,6 %) ; écarts de lecture de l'abaque.
 
-**Conclusion.** Relevé du 2026-12-24 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **2 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------

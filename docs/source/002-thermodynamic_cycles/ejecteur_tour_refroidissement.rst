@@ -130,6 +130,12 @@ Paramètres
    * - ``A_nozzle``
      - Section de la tuyère
      - m², 1e-3
+   * - ``mixing_model``
+     - Modèle de mélange : ``constant_pressure`` ou ``constant_area`` (:ref:`option <ejector_constant_area>`)
+     - ``constant_pressure``
+   * - ``suction_pressure_factor``
+     - Pression d'entrée du mélange / pression d'aspiration, lue par ``constant_area``
+     - 0.98
 
 Exemple
 ~~~~~~~
@@ -384,6 +390,130 @@ Pièges (éjecteur)
   (:math:`P_a + \rho\,\varepsilon_d\,v_3^2/2`), sans avertissement. Un échec
   lève maintenant ``RuntimeError`` (« pression de sortie introuvable »), avec la
   cause d'origine.
+
+.. _ejector_constant_area:
+
+Option ``mixing_model = 'constant_area'`` : mélange à section constante
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Prenez ``mixing_model = "constant_area"`` pour un éjecteur de cycle frigorifique diphasique, ou pour rejouer un cas de
+Thermoptim. C'est le modèle de Li et Groll (2005) tel que Gicquel le reformule (éq. 7.9.9 à 7.9.16) :
+
+- les **deux** flux se détendent jusqu'à :math:`P_b` = ``suction_pressure_factor`` × :math:`P_e`, sous la pression
+  d'aspiration :math:`P_e`, avec le même rendement ``epsilon_s`` ;
+- la chambre résout masse, quantité de mouvement et énergie sur la section de mélange, somme des deux sections de
+  passage ; l'énergie cinétique du flux entraîné est comptée ;
+- la pression de mélange est un résultat (``P_mix``) ; le diffuseur est inchangé.
+
+``suction_pressure_factor`` (défaut 0,98) n'est pas mesurable : c'est la valeur de la figure 7.9.8, pas une valeur
+universelle. ``A_nozzle`` est ici la section de sortie de la tuyère motrice à :math:`P_b`. Résultats ajoutés :
+``P_mix`` (Pa), ``A_secondary`` et ``A_mix`` (m²).
+
+.. code-block:: python
+
+    from CoolProp.CoolProp import PropsSI
+    from ThermodynamicCycles.Ejector import Ejector
+
+
+    def ejecteur_fig_7_9_8(modele):
+        # Gicquel (2011), fig. 7.9.8 p. 268 : R134a, moteur 1,3503 kg/s à 12 bar et 41,33 °C,
+        # entraîné 0,8 kg/s à 1 bar et -21,37 °C ; tuyères 0,9, frottement 1,0, diffuseur 0,8
+        ej = Ejector.Object()
+        ej.mixing_model = modele
+        ej.suction_pressure_factor = 0.98                       # lu par 'constant_area' seulement
+        ej.epsilon_s, ej.epsilon_m, ej.epsilon_d = 0.9, 1.0, 0.8
+        ej.Inlet_primary.fluid = ej.Inlet_secondary.fluid = "R134a"
+        ej.Inlet_primary.P, ej.Inlet_secondary.P = 12e5, 1e5
+        ej.Inlet_primary.h = PropsSI("H", "P", 12e5, "T", 41.33 + 273.15, "R134a")
+        ej.Inlet_secondary.h = PropsSI("H", "P", 1e5, "T", -21.37 + 273.15, "R134a")
+        # le débit moteur vient de la section de tuyère : la régler pour 1,3503 kg/s
+        ej.Inlet_secondary.F, ej.A_nozzle = 0.0, 1.0
+        ej.calculate()
+        ej.A_nozzle = 1.3503 / ej.nozzle.m_flow
+        ej.Inlet_secondary.F = 0.8
+        ej.calculate()
+        return ej
+
+
+    for modele in ("constant_pressure", "constant_area"):
+        ej = ejecteur_fig_7_9_8(modele)
+        titre = PropsSI("Q", "P", ej.Outlet.P, "H", ej.Outlet.h, "R134a")
+        print(f"{modele:17s} : sortie {ej.Outlet.P / 1e5:.4f} bar, mélange {ej.P_mix / 1e5:.4f} bar, "
+              f"{ej.Outlet.T - 273.15:.2f} °C, titre {titre:.4f}")
+    print(f"Sections : tuyère motrice {ej.A_nozzle * 1e6:.1f} mm2, flux entraîné {ej.A_secondary * 1e6:.1f} mm2, "
+          f"mélange {ej.A_mix * 1e6:.1f} mm2")
+    print(f"Taux d'entraînement {ej.entrainment_ratio:.4f}, taux de compression {ej.compression_ratio:.4f}")
+
+Sortie réelle :
+
+.. code-block:: text
+
+   constant_pressure : sortie 1.3186 bar, mélange 1.0000 bar, -20.15 °C, titre 0.6226
+   constant_area     : sortie 1.2456 bar, mélange 1.2028 bar, -21.46 °C, titre 0.6279
+   Sections : tuyère motrice 691.0 mm2, flux entraîné 6003.8 mm2, mélange 6694.8 mm2
+   Taux d'entraînement 0.5925, taux de compression 1.2456
+
+Le livre publie 1,247 bar en sortie. Le modèle par défaut, avec les mêmes rendements, rend 1,319 bar (+5,7 %) : il
+mélange à la pression d'aspiration et néglige la quantité de mouvement du flux entraîné.
+
+.. list-table:: Validation : Gicquel (2011), fig. 7.9.8 p. 268, R134a
+   :header-rows: 1
+   :widths: 40 20 20 20
+
+   * - Grandeur
+     - Publié
+     - Calculé
+     - Écart
+   * - Pression de sortie
+     - 1,247 bar
+     - 1,2456 bar
+     - −0,11 %
+   * - Pression de mélange
+     - 1,203 bar
+     - 1,2028 bar
+     - −0,02 %
+   * - Température de sortie
+     - −21,443 °C
+     - −21,46 °C
+     - −0,02 K
+   * - Titre de sortie
+     - 0,628 kg/kg
+     - 0,6279 kg/kg
+     - −0,0001
+   * - Section de la tuyère motrice
+     - 696,435 mm²
+     - 691,0 mm²
+     - −0,8 %
+   * - Section du flux entraîné
+     - 5 965,349 mm²
+     - 6 003,8 mm²
+     - +0,6 %
+
+Les pressions d'entrée ne sont pas écrites sur la figure : elles se déduisent des rapports affichés (1 bar et 12 bar).
+Le fluide n'y est pas nommé : R134a, dont CoolProp rend les deux enthalpies affichées à 0,15 kJ/kg près. Les sections
+s'écartent plus que les pressions : elles portent le volume massique diphasique en sortie de tuyère.
+
+**Écart connu, non corrigé : frottement inférieur à 1.** La figure 19.6.10 du même livre (p. 620 ; R123, 1 kg/s à
+4,89 bar et 0,3 kg/s à 0,408 bar, tuyères et diffuseur 0,85, frottement 0,9) affiche 0,659 bar en sortie. La classe
+multiplie la quantité de mouvement entrante par ``epsilon_m`` et rend 0,718 bar (+9 %). La manière dont Thermoptim
+applique son frottement n'est pas publiée : ``epsilon_m`` < 1 n'est pas validé avec cette option.
+
+**Limites.** Le débit entraîné reste une donnée : la classe ne calcule pas le taux d'entraînement. Elle ne vérifie pas
+que la racine retenue (la plus haute s'il y en a deux, p. 267) est subsonique ; les équations de choc 7.9.17 à 7.9.19
+ne sont pas codées. Refus : ``mixing_model`` inconnu, ``suction_pressure_factor`` hors de ]0, 1[.
+
+- **R. Gicquel**, *Energy Systems: A New Approach to Engineering Thermodynamics*, 1re éd., CRC Press, 2011, § 7.9.3,
+  éq. 7.9.9 à 7.9.16, p. 265 à 268, fig. 7.9.8, p. 268 ; fig. 19.6.10, p. 620.
+- **D. Li, E. A. Groll**, *International Journal of Refrigeration*, vol. 28, 2005, p. 766 à 773.
+- Tests : ``test/Reference/test_ejector_constant_area_gicquel_2011.py``.
+
+**Dans PyqtSimulator.** Nœud « Éjecteur » (350). Choix « Modèle de mélange » : « Pression constante (historique) »
+(défaut) ou « Section constante (Gicquel 2011) » ; champ « P entrée mélange / P aspiration (section constante) » ;
+résultat « Pression de mélange (bar) ». Nœud « Chambre de mélange » (340) : même choix « Modèle de mélange », et champ
+« Vitesse du flux entraîné (m/s), section constante », affiché avec la section constante.
+
+Le défaut reste le calcul historique : ``mixing_model = "constant_pressure"``, inchangé au bit près ; il ne lit pas
+``suction_pressure_factor``.
 
 
 Tour de refroidissement (CoolingTower)

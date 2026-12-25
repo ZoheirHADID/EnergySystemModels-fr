@@ -8,7 +8,7 @@ Papillon rectangulaire (Idelchik diagramme 9.18)
 .. figure:: ../../images/scene_papillon_rectangulaire_idelchik_diagramme_9_18.svg
    :alt: Scène Papillon rectangulaire (Idelchik diagramme 9.18)
    :align: center
-   :width: 521px
+   :width: 559px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Papillon rectangulaire (Idelchik diagramme 9.18)
 
 **Ce qu'elle montre.** clapet plan mince, courbe 1, delta 40 deg
 
-**Nœuds employés** (4 nœuds, 2 liaisons) : Source_P_h, Papillon rectangulaire, Libelle, Capteur.
+**Nœuds employés** (5 nœuds, 3 liaisons) : Source_P_h, Papillon rectangulaire, Libelle, Capteur, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Papillon rectangulaire (Idelchik diagramme 9.18)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : « convergence non mesurée » (une passe unique ne prouve rien).
 
@@ -40,6 +40,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Papillon 40 deg (Idelchik 9.18)
      - Capteur
      - 20.0 °C ; 3.00 bar
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Reynolds : 25397 ; Zeta retenu : 8.05 ; Zeta quadratique : 8.00 ; Vitesse : 0.255 m/s ; Zeta laminaire : 0.067 ; Perte de charge : 261.5 Pa ; Valeurs = 25397 ; 8.05 ; 8.00 ; 0.255 ; 0.067 ; 261.5 ; Source = Papillon rectangulaire
 
 Validation : Diagram 9.18 p. 647, tableau des zeta_quad
 -------------------------------------------------------
@@ -65,7 +68,7 @@ Validation : Diagram 9.18 p. 647, tableau des zeta_quad
 
 **Écart connu du modèle, déclaré.** Valeur du tableau rendue exactement ; le défaut 'legacy' donne 11,34 (+42 %).
 
-**Conclusion.** Relevé du 2026-12-24 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
+**Conclusion.** Relevé du 2026-12-25 : les **1 grandeurs** publiées sont retrouvées dans la tolérance du test. La scène livrée est donc un exemple validé, rejoué par l'IHM elle-même. Vérifié à chaque exécution de la suite de la bibliothèque par ``test/PyqtSimulator/test_scenes_validation_publications.py``.
 
 Voir aussi
 ----------
