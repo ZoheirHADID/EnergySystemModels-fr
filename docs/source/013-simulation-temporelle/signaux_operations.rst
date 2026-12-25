@@ -362,6 +362,16 @@ contact du tuyau, donne 92,3 % et 78,6 %.
   nœud le montre : c'est le cas du Kv de la vanne TA
   (:doc:`../004-hydraulic/TA_valve`).
 
+**Tracé des liens.** Un lien de signal se trace droit s'il est aligné avec sa
+cible, sinon en trois segments : horizontal, vertical, horizontal. Quand ce
+tracé longe une liaison de fluide horizontale, le lien peut porter l'option
+« vertical d'abord » (version 202612252000) : dans le fichier de la scène, la
+clé ``"signal_route": "vertical"`` de la liaison le fait partir à la verticale,
+avec le coude à mi-hauteur. Sans cette clé, le tracé ne change pas. L'option se
+pose dans le fichier ou par l'outil ``tools/exemples_afficheurs.py --tracer`` ;
+elle n'a pas encore de commande dans l'interface. Le site trace le lien de la
+même façon que le bureau.
+
 ----
 
 Paramètres à personnaliser

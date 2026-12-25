@@ -817,7 +817,7 @@ Composants et utilités
    * - :doc:`scenes/evaporateur_a_simple_effet_gicquel_2021_fig_17_2`
      - cas des notes de la scène — 10/10 grandeurs retrouvées
    * - :doc:`scenes/evaporateur_a_triple_effet_gicquel_2021_fig_17_4`
-     - cas des notes de la scène — 8/8 grandeurs retrouvées
+     - cas des notes de la scène — 12/12 grandeurs retrouvées
    * - :doc:`scenes/facture_sonelgaz_tarif_41_formation_auditeur_dz`
      - corrigé de la formation « Auditeur énergétique DZ » — grandeurs retrouvées
    * - :doc:`scenes/filtre_de_cristaux_cuso4_split_fractions_aspen_plus_haydary_2019_ex_7_3`

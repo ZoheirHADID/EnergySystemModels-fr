@@ -412,7 +412,7 @@ font-family="Helvetica" font-size="12" font-weight="400" font-style="normal"
 <g fill="none" stroke="#2f7fd7" stroke-opacity="1" stroke-dasharray="4.8,3.2" stroke-dashoffset="0" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="bevel" transform="matrix(1,0,0,1,129.5,126)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
-<path vector-effect="none" fill-rule="evenodd" d="M195.5,402.667 L658.25,402.667 L658.25,413.5 L1121,413.5"/>
+<path vector-effect="none" fill-rule="evenodd" d="M195.5,402.667 L195.5,408.083 L1121,408.083 L1121,413.5"/>
 </g>
 
 <g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,129.5,126)"
@@ -428,7 +428,7 @@ font-family="Helvetica" font-size="12" font-weight="400" font-style="normal"
 <g fill="none" stroke="#2f7fd7" stroke-opacity="1" stroke-dasharray="4.8,3.2" stroke-dashoffset="0" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="bevel" transform="matrix(1,0,0,1,129.5,126)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
-<path vector-effect="none" fill-rule="evenodd" d="M529.5,354.667 L825.25,354.667 L825.25,413.5 L1121,413.5"/>
+<path vector-effect="none" fill-rule="evenodd" d="M529.5,354.667 L529.5,384.083 L1121,384.083 L1121,413.5"/>
 </g>
 
 <g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,129.5,126)"
@@ -460,7 +460,7 @@ font-family="Helvetica" font-size="12" font-weight="400" font-style="normal"
 <g fill="none" stroke="#2f7fd7" stroke-opacity="1" stroke-dasharray="4.8,3.2" stroke-dashoffset="0" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="bevel" transform="matrix(1,0,0,1,129.5,126)"
 font-family="Helvetica" font-size="12" font-weight="400" font-style="normal" 
 >
-<path vector-effect="none" fill-rule="evenodd" d="M930.5,315.167 L1025.75,315.167 L1025.75,413.5 L1121,413.5"/>
+<path vector-effect="none" fill-rule="evenodd" d="M930.5,315.167 L930.5,364.333 L1121,364.333 L1121,413.5"/>
 </g>
 
 <g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,129.5,126)"

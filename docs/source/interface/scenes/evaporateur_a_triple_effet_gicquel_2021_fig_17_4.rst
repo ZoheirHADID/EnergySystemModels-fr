@@ -18,7 +18,7 @@ Evaporateur a triple effet (Gicquel 2021 fig. 17.4)
 
 - R. Gicquel, Energy Systems (2021), fig. 17.4, p. PDF 513-514 (modèle Thermoptim) : évaporateur à triple effet, 1,22 kg/s de jus d'orange à 11,7 % concentré à 60 %, 0,71, 0,471 et 0,246 bar, 0,467 kg/s de vapeur vive. Publié : 0,328, 0,332 et 0,322 kg/s évaporés, OSC 0,48, ESC 264 kWh/t. Le bilan des états du schéma laisse environ 3 % de pertes par effet (30, 23 et 20 kW) : elles sont retirées à la vapeur de chauffe. Le circuit est à l'eau pure, dont la chaleur massique dépasse celle du jus : écart de 3 % sur le premier effet. Sous-refroidissements des condensats (3,5 et 4,1 K) déduits. Chaque calandre est représentée par ses deux faces : la vapeur qui se condense, et le liquide qui reçoit cette chaleur par une liaison de signal.
 
-**Nœuds employés** (40 nœuds, 46 liaisons) : Capteur ×17, Heater_Cooler ×6, Sortie ×5, Condenseur ×3, Séparateur liq/vap ×3, Source ×2, Détendeur ×2, Libelle, Afficheur multi-signaux.
+**Nœuds employés** (42 nœuds, 47 liaisons) : Capteur ×17, Heater_Cooler ×6, Sortie ×5, Condenseur ×3, Séparateur liq/vap ×3, Source ×2, Détendeur ×2, Afficheur multi-signaux ×2, Libelle, Évaporateur multi-effet.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Evaporateur a triple effet (Gicquel 2021 fig. 17.4)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -126,8 +126,24 @@ bibliothèque. Une valeur corrigée d'une erreur du livre, ou issue d'une hypoth
      - Débit (kg/s)
      - 0,2380
      - 0,2467
+   * - Bilan de l'évaporateur
+     - Vapeur vive (kg/s)
+     - 0,4670
+     - 0,4664
+   * - Bilan de l'évaporateur
+     - OSC (kg/kg)
+     - 0,4800
+     - 0,4750
+   * - Bilan de l'évaporateur
+     - ESC (kWh/t)
+     - 264,0
+     - 262,5
+   * - Bilan de l'évaporateur
+     - Débit concentrat (kg/s)
+     - 0,2380
+     - 0,2379
 
-**8 grandeurs sur 8** dans la tolérance du test.
+**12 grandeurs sur 12** dans la tolérance du test.
 
 Voir aussi
 ----------

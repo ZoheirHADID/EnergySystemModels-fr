@@ -4392,3 +4392,11 @@ expliqués dans la page.
   corrigée dans `echangeurs.rst` (le port de sortie porte ses propriétés).
 - Mesuré : 322 nœuds au catalogue, 0 modèle sans page ; 0 nom faux ; banc 205 pages
   personnalisables sur 394, sans recul ; Sphinx `-W` à 0 avertissement.
+
+## 2026-12-25 06:20 — Itération 312 de la loop ESM (version 202612252000)
+
+- Fait : 8 fiches de scène refaites (tracé « vertical d'abord » des liens d'afficheur dans sept scènes,
+  nœud de bilan effet par effet dans l'évaporateur à triple effet de Gicquel fig. 17.4) ; paragraphe
+  « Tracé des liens » ajouté à `signaux_operations.rst`.
+- Mesuré : 322 nœuds au catalogue, 0 modèle sans page ; 0 nom faux ; banc 205 pages
+  personnalisables sur 394, sans recul ; Sphinx `-W` à 0 avertissement.
