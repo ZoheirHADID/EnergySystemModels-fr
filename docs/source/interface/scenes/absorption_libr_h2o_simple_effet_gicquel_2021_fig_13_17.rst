@@ -18,7 +18,7 @@ Absorption LiBr-H2O simple effet (Gicquel 2021 fig. 13.17)
 
 - R. Gicquel, Energy Systems (2021), fig. 13.17, p. 366-368 (modèle Thermoptim) : LiBr-H2O, absorbeur 40 °C et 0,00697 bar, générateur 100 °C et 0,102 bar, échangeur de solution 0,8, 50 kg/s d'eau à 26,85 °C. Publié : 935 kW de froid pour 1 295 kW, COP 0,722, eau à 32,89 puis 37,52 °C. Ici 1 352 kW et COP 0,690 : le livre fait sortir la vapeur du générateur saturée à 46,22 °C, le modèle la fait sortir à 100 °C, soit 42 kW de plus au générateur et au condenseur. Le débit de solution (8,26 kg/s pour 7,39) suit l'écart de 0,4 point sur la solution pauvre en eau. Eau glacée et vapeur de chauffe non représentées.
 
-**Nœuds employés** (22 nœuds, 28 liaisons) : Capteur ×6, Bouclage solution ×2, Heater_Cooler ×2, Absorbeur, Pompe de solution, Échangeur de solution (SHE), Générateur (désorbeur), Détendeur de solution, Condenseur, Détendeur, Evaporateur, Source_P_h, Sortie, Libelle, Afficheur multi-signaux.
+**Nœuds employés** (28 nœuds, 34 liaisons) : Capteur ×12, Bouclage solution ×2, Heater_Cooler ×2, Absorbeur, Pompe de solution, Échangeur de solution (SHE), Générateur (désorbeur), Détendeur de solution, Condenseur, Détendeur, Evaporateur, Source_P_h, Sortie, Libelle, Afficheur multi-signaux.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Absorption LiBr-H2O simple effet (Gicquel 2021 fig. 13.17)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -51,6 +51,24 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Sortie : Eau dans le condenseur
      - Capteur
      - 37.8 °C ; 1.00 bar
+   * - Sortie : Absorbeur
+     - Capteur
+     - 40.0 °C ; 0.01 bar
+   * - Sortie : Pompe de solution
+     - Capteur
+     - 40.0 °C ; 0.10 bar
+   * - Sortie : Échangeur de solution
+     - Capteur
+     - 83.5 °C ; 0.10 bar
+   * - Sortie : Échangeur de solution
+     - Capteur
+     - 52.0 °C ; 0.10 bar
+   * - Sortie : Générateur
+     - Capteur
+     - 100.0 °C ; 0.10 bar
+   * - Sortie : Détendeur de solution
+     - Capteur
+     - 52.0 °C ; 0.01 bar
 
 Validation
 ----------

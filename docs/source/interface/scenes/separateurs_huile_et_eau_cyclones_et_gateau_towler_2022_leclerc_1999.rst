@@ -8,7 +8,7 @@ Separateurs - huile et eau, cyclones et gateau (Towler 2022, Leclerc 1999)
 .. figure:: ../../images/scene_separateurs_huile_et_eau_cyclones_et_gateau_towler_2022_leclerc_1999.svg
    :alt: Scène Separateurs - huile et eau, cyclones et gateau (Towler 2022, Leclerc 1999)
    :align: center
-   :width: 549px
+   :width: 553px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -48,7 +48,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Texte = Towler et Sinnott, Chemical Engineering Design (2022), ex. 16.4 p. 607 : 1,2 m sur 2,4 m ; ; ex. 18.2 p. 771 : quatre cyclones de 0,42 m, 88,7 %. ; Leclerc, Filtration (1999), § 4.2 p. 14 : 7,68 m², 19,2 m³ en une heure.
    * - Essentiel des résultats
      - Afficheur multi-signaux
-     - Quatre cyclones de 0,42 m (ex. 18…, rendement de captage : 90.3 % ; Batterie de cyclones (ex. 18.2), rendement de captage : 90.0 % ; Décanteur huile / eau (ex. 16.4), hauteur (vertical) : 2.40 m ; Décanteur huile / eau (ex. 16.4), diamètre retenu : 1.20 m ; Batterie de cyclones (ex. 18.2), diamètre d'un cyclone : 0.430 m ; Valeurs = 90.3 ; 90.0 ; 2.40 ; 1.20 ; 0.430 ; Source = Cyclone (existant), Cyclones (dimensionnement), Séparateur huile / eau (dimensionnement)
+     - Quatre cyclones de 0,42 m (ex. 18.2), rendement de captage : 90.3 % ; Batterie de cyclones (ex. 18.2), rendement de captage : 90.0 % ; Décanteur huile / eau (ex. 16.4), hauteur (vertical) : 2.40 m ; Décanteur huile / eau (ex. 16.4), diamètre retenu : 1.20 m ; Batterie de cyclones (ex. 18.2), diamètre d'un cyclone : 0.430 m ; Valeurs = 90.3 ; 90.0 ; 2.40 ; 1.20 ; 0.430 ; Source = Cyclone (existant), Cyclones (dimensionnement), Séparateur huile / eau (dimensionnement)
    * - Essentiel des résultats
      - Afficheur multi-signaux
      - Débit de filtrat final : 0.0027 m³/s ; Masse de gâteau sec : 154.4 kg ; Volume de filtrat : 19.3 m³ ; Épaisseur du gâteau : 0.014 m ; Valeurs = 0.0027 ; 154.4 ; 19.3 ; 0.014 ; Source = Filtre à gâteau (existant)

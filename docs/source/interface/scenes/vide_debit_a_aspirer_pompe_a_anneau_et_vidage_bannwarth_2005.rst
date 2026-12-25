@@ -16,7 +16,7 @@ Vide - debit a aspirer, pompe a anneau et vidage (Bannwarth 2005)
 
 **Ce qu'elle montre.** 12 kg/h d'air saturé à 100 mbar ; enceinte de 0,5 m³
 
-**Nœuds employés** (6 nœuds, 2 liaisons) : Afficheur multi-signaux ×2, Débit à aspirer sous vide, Pompe à vide à anneau liquide, Vidage d'une enceinte sous vide, Libelle.
+**Nœuds employés** (7 nœuds, 3 liaisons) : Afficheur multi-signaux ×3, Débit à aspirer sous vide, Pompe à vide à anneau liquide, Vidage d'une enceinte sous vide, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Vide - debit a aspirer, pompe a anneau et vidage (Bannwarth 2005)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -49,6 +49,9 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
    * - Essentiel des résultats
      - Afficheur multi-signaux
      - Rendement isotherme : 39.9 % ; Puissance à l'arbre : 8840 W ; Puissance isotherme : 3527 W ; Débit aspiré du catalogue : 342.0 m³/h ; Valeurs = 39.9 ; 8840 ; 3527 ; 342.0 ; Source = Pompe à vide à anneau liquide
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Temps de vidage : 592.0 s ; Valeurs = 592.0 ; Source = Vidage d'une enceinte sous vide
 
 Validation : ex. 1.18 p. 86-96, fig. 3-38 p. 193, ex. 6.1 p. 333
 ----------------------------------------------------------------

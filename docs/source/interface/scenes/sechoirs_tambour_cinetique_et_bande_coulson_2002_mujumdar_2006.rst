@@ -8,7 +8,7 @@ Sechoirs - tambour, cinetique et bande (Coulson 2002, Mujumdar 2006)
 .. figure:: ../../images/scene_sechoirs_tambour_cinetique_et_bande_coulson_2002_mujumdar_2006.svg
    :alt: Scène Sechoirs - tambour, cinetique et bande (Coulson 2002, Mujumdar 2006)
    :align: center
-   :width: 584px
+   :width: 587px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -51,7 +51,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Chaleur échangeable : 1499 kW ; Charge de produit : 17533 kg ; Coefficient d'échange volumique : 182.2 W/m³/K ; Taux de remplissage : 0.170 ; Valeurs = 1499 ; 17533 ; 182.2 ; 0.170 ; Source = Séchoir à tambour (existant)
    * - Essentiel des résultats
      - Afficheur multi-signaux
-     - Tambour à dimensionner (Coulson 1…, puissance du réchauffeur : 229.6 kW ; Séchoir à bande (Mujumdar fig. 5.…, débit d'air traversant la bande : 37.8 m³/s ; Durée de séchage (Couper 9.2) : 23092 s ; Séchoir à bande (Mujumdar fig. 5.…, longueur de bande : 12.6 m ; Tambour à dimensionner (Coulson 1…, longueur du tambour : 10.1 m ; Tambour à dimensionner (Coulson 1…, diamètre du tambour : 1.69 m ; Valeurs = 229.6 ; 37.8 ; 23092 ; 12.6 ; 10.1 ; 1.69 ; Source = Séchoir à tambour (dimensionnement), Séchoir à bande (dimensionnement), Durée de séchage (cinétique)
+     - Tambour à dimensionner (Coulson 16.5), puissance du réchauffeur : 229.6 kW ; Séchoir à bande (Mujumdar fig. 5.5), débit d'air traversant la bande : 37.8 m³/s ; Durée de séchage (Couper 9.2) : 23092 s ; Séchoir à bande (Mujumdar fig. 5.5), longueur de bande : 12.6 m ; Tambour à dimensionner (Coulson 16.5), longueur du tambour : 10.1 m ; Tambour à dimensionner (Coulson 16.5), diamètre du tambour : 1.69 m ; Valeurs = 229.6 ; 37.8 ; 23092 ; 12.6 ; 10.1 ; 1.69 ; Source = Séchoir à tambour (dimensionnement), Séchoir à bande (dimensionnement), Durée de séchage (cinétique)
 
 Validation : ex. 16.5 p. 930 ; AIChE 2006 § 802 ; Couper 2010 ex. 9.2 ; Mujumdar 2006 fig. 5.5
 ----------------------------------------------------------------------------------------------

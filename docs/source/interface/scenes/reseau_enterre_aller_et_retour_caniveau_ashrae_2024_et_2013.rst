@@ -72,7 +72,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Perte 1 sur la longueur : 25.6 kW ; Perte 2 sur la longueur : 11.5 kW ; Perte linéique des deux conduites : 37.3 W/m ; Perte linéique 1 aux températures d'entrée : 25.7 W/m ; Perte linéique 2 aux températures d'entrée : 11.6 W/m ; Valeurs = 25.6 ; 11.5 ; 37.3 ; 25.7 ; 11.6 ; Source = Conduites enterrées : aller et retour
    * - Essentiel des résultats
      - Afficheur multi-signaux
-     - Réseau d'eau glacée 40 / 55 °F, 1…, perte 1 sur la longueur : -2008 W ; Réseau d'eau glacée 40 / 55 °F, 1…, perte 2 sur la longueur : -1410 W ; Caniveau 1 x 0,7 m, 160 / 100 °C, perte 1 sur la longueur : 50.5 W ; Caniveau 1 x 0,7 m, 160 / 100 °C, perte linéique totale : 79.2 W/m ; Réseau d'eau glacée 40 / 55 °F, 1…, perte linéique 1 aux températures d'entrée : -6.61 W/m ; Réseau d'eau glacée 40 / 55 °F, 1…, perte linéique 2 aux températures d'entrée : -4.64 W/m ; Valeurs = -2008 ; -1410 ; 50.5 ; 79.2 ; -6.61 ; -4.64 ; Source = Conduites enterrées : aller et retour, Conduites en caniveau ou en fourreau
+     - Réseau d'eau glacée 40 / 55 °F, 1000 ft, perte 1 sur la longueur : -2008 W ; Réseau d'eau glacée 40 / 55 °F, 1000 ft, perte 2 sur la longueur : -1410 W ; Caniveau 1 x 0,7 m, 160 / 100 °C, perte 1 sur la longueur : 50.5 W ; Caniveau 1 x 0,7 m, 160 / 100 °C, perte linéique totale : 79.2 W/m ; Réseau d'eau glacée 40 / 55 °F, 1000 ft, perte linéique 1 aux températures d'entrée : -6.61 W/m ; Réseau d'eau glacée 40 / 55 °F, 1000 ft, perte linéique 2 aux températures d'entrée : -4.64 W/m ; Valeurs = -2008 ; -1410 ; 50.5 ; 79.2 ; -6.61 ; -4.64 ; Source = Conduites enterrées : aller et retour, Conduites en caniveau ou en fourreau
 
 Validation
 ----------

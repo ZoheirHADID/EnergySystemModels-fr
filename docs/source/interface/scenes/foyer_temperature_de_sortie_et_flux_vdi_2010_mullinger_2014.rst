@@ -8,7 +8,7 @@ Foyer - temperature de sortie et flux (VDI 2010, Mullinger 2014)
 .. figure:: ../../images/scene_foyer_temperature_de_sortie_et_flux_vdi_2010_mullinger_2014.svg
    :alt: Scène Foyer - temperature de sortie et flux (VDI 2010, Mullinger 2014)
    :align: center
-   :width: 633px
+   :width: 634px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -54,7 +54,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Rendement du foyer : 25.8 % ; Reçu par la surface refroidie : 30.1 MW ; Dont rayonné par le gaz : 28.4 MW ; Dont convecté : 1760 kW ; Flux moyen sur la surface refroidie : 86111 W/m² ; Valeurs = 25.8 ; 30.1 ; 28.4 ; 1760 ; 86111 ; Source = Foyer de four ou de chaudière (existant)
    * - Essentiel des résultats
      - Afficheur multi-signaux
-     - Four à ciment 4 x 60 m, gaz natur…, rendement du foyer : 40.2 % ; Taille pour sortir à 1 567 K, rendement du foyer : 25.8 % ; Four à ciment 4 x 60 m, gaz natur…, reçu par la surface refroidie : 21.4 MW ; Four à ciment 4 x 60 m, gaz natur…, pertes du réfractaire : 3962 kW ; Taille pour sortir à 1 567 K, surface totale des parois : 349.9 m² ; Taille pour sortir à 1 567 K, largeur de la chambre : 5.00 m ; Valeurs = 40.2 ; 25.8 ; 21.4 ; 3962 ; 349.9 ; 5.00 ; Source = Foyer de four ou de chaudière (existant), Foyer de four ou de chaudière (dimensionnement)
+     - Four à ciment 4 x 60 m, gaz naturel, rendement du foyer : 40.2 % ; Taille pour sortir à 1 567 K, rendement du foyer : 25.8 % ; Four à ciment 4 x 60 m, gaz naturel, reçu par la surface refroidie : 21.4 MW ; Four à ciment 4 x 60 m, gaz naturel, pertes du réfractaire : 3962 kW ; Taille pour sortir à 1 567 K, surface totale des parois : 349.9 m² ; Taille pour sortir à 1 567 K, largeur de la chambre : 5.00 m ; Valeurs = 40.2 ; 25.8 ; 21.4 ; 3962 ; 349.9 ; 5.00 ; Source = Foyer de four ou de chaudière (existant), Foyer de four ou de chaudière (dimensionnement)
 
 Validation
 ----------

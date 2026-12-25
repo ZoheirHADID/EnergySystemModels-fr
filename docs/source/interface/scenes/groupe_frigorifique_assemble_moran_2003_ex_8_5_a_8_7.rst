@@ -8,7 +8,7 @@ Groupe frigorifique assemble (Moran 2003 ex. 8.5 a 8.7)
 .. figure:: ../../images/scene_groupe_frigorifique_assemble_moran_2003_ex_8_5_a_8_7.svg
    :alt: Scène Groupe frigorifique assemble (Moran 2003 ex. 8.5 a 8.7)
    :align: center
-   :width: 539px
+   :width: 535px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -48,7 +48,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - COP chauffage : 10.2 ; EER froid : 9.24 ; Q condenseur : 14.4 kW ; Q évaporateur : 13.0 kW ; W compresseur : 1.41 kW ; Valeurs = 10.2 ; 9.24 ; 14.4 ; 13.0 ; 1.41 ; Source = Groupe froid (cycle)
    * - Essentiel des résultats
      - Afficheur multi-signaux
-     - Groupe 8.6 : -10 °C / 9 bar, idéal, EER froid : 4.58 ; Groupe 8.7 : -10 °C / 9 bar, 80 %…, EER froid : 3.87 ; Groupe 8.7 : -10 °C / 9 bar, 80 %…, Q évaporateur : 12.1 kW ; Groupe 8.6 : -10 °C / 9 bar, idéal, Q évaporateur : 11.4 kW ; Groupe 8.7 : -10 °C / 9 bar, 80 %…, W compresseur : 3.12 kW ; Groupe 8.6 : -10 °C / 9 bar, idéal, W compresseur : 2.50 kW ; Valeurs = 4.58 ; 3.87 ; 12.1 ; 11.4 ; 3.12 ; 2.50 ; Source = Groupe froid (cycle), Groupe froid (cycle)
+     - Groupe 8.6 : -10 °C / 9 bar, idéal, EER froid : 4.58 ; Groupe 8.7 : -10 °C / 9 bar, 80 %, EER froid : 3.87 ; Groupe 8.7 : -10 °C / 9 bar, 80 %, Q évaporateur : 12.1 kW ; Groupe 8.6 : -10 °C / 9 bar, idéal, Q évaporateur : 11.4 kW ; Groupe 8.7 : -10 °C / 9 bar, 80 %, W compresseur : 3.12 kW ; Groupe 8.6 : -10 °C / 9 bar, idéal, W compresseur : 2.50 kW ; Valeurs = 4.58 ; 3.87 ; 12.1 ; 11.4 ; 3.12 ; 2.50 ; Source = Groupe froid (cycle), Groupe froid (cycle)
 
 Validation : ch. 8, Examples 8.5, 8.6, 8.7 p. 212-216
 -----------------------------------------------------

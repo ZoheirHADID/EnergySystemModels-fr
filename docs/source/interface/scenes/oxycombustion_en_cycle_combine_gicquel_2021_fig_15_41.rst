@@ -18,7 +18,7 @@ Oxycombustion en cycle combine (Gicquel 2021 fig. 15.41)
 
 - R. Gicquel, Energy Systems (2021), fig. 15.41, p. PDF 472 (modèle Thermoptim) : cycle combiné à oxycombustion, 1,1 kg/s de méthane, 4,4 kg/s d'oxygène, 35 kg/s de CO2 recyclé, 40 bar. Publié : 1 358,53 °C, 33 469 kW utiles pour 55 143 kW, rendement 0,607, 10 kg/s de vapeur à 150 bar et 530 °C (débit calculé ici par la chaudière). L'énergie de séparation de l'air (5 874 kW) n'est pas dans ce bilan. Les gaz brûlés repartent d'une source (mélange Peng-Robinson CO2/H2O) à la température publiée ; le nœud « Oxycombustion » donne la puissance reçue. Rendements isentropiques déduits du schéma.
 
-**Nœuds employés** (24 nœuds, 24 liaisons) : Capteur ×8, Source ×2, Sortie ×2, Turbine ×2, Afficheur multi-signaux ×2, Compresseur, Oxy-combustion, Échangeur DTLM, Heater_Cooler, Bouclage (recyclage), Pompe, Condenseur, Libelle.
+**Nœuds employés** (25 nœuds, 24 liaisons) : Capteur ×8, Afficheur multi-signaux ×3, Source ×2, Sortie ×2, Turbine ×2, Compresseur, Oxy-combustion, Échangeur DTLM, Heater_Cooler, Bouclage (recyclage), Pompe, Condenseur, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Oxycombustion en cycle combine (Gicquel 2021 fig. 15.41)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 

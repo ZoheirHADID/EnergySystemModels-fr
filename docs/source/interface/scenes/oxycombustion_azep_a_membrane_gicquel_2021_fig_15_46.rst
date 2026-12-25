@@ -18,7 +18,7 @@ Oxycombustion AZEP a membrane (Gicquel 2021 fig. 15.46)
 
 - R. Gicquel, Energy Systems (2021), fig. 15.46, p. PDF 475 (modèle Thermoptim, titre du schéma : « AZEP cycle ») : oxygène séparé de l'air par une membrane, 13,73 kg/s de méthane, 600 kg/s d'air à 15 bar, vapeur à 70 bar et 400 °C (86,09 et 23,91 kg/s). Publié : 403 345 kW utiles pour 686 168 kW, rendement 0,5878. L'air appauvri est représenté par de l'air. Aucun nœud ne représente le réacteur : les deux courants qui en sortent repartent de sources à l'état publié. La puissance reçue est le débit de méthane par son PCI (nœud « Oxycombustion »). Rendements isentropiques déduits. Les légendes des figures 15.45 et 15.46 sont interverties : on suit le titre du schéma.
 
-**Nœuds employés** (36 nœuds, 39 liaisons) : Capteur ×13, Source ×3, Sortie ×3, Turbine ×3, Heater_Cooler ×2, Échangeur DTLM ×2, Afficheur multi-signaux ×2, Compresseur, Oxy-combustion, Bouclage (recyclage), Pompe, Diviseur, Mélangeur fluides, Condenseur, Libelle.
+**Nœuds employés** (37 nœuds, 39 liaisons) : Capteur ×13, Source ×3, Sortie ×3, Turbine ×3, Afficheur multi-signaux ×3, Heater_Cooler ×2, Échangeur DTLM ×2, Compresseur, Oxy-combustion, Bouclage (recyclage), Pompe, Diviseur, Mélangeur fluides, Condenseur, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 1 - Cycles thermodynamiques > Oxycombustion AZEP a membrane (Gicquel 2021 fig. 15.46)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 

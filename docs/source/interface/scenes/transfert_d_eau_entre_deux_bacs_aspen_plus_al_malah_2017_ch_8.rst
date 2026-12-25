@@ -51,7 +51,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - 25.0 °C
    * - Essentiel des résultats
      - Afficheur multi-signaux
-     - PUMP, puissance à l'arbre : 1.66 kW ; VALVE-1 (papillon, Cv 103 à 50 %), débit max admissible : 104.6 m³/h ; PIPE-1 (2,5 in 40S, L équivalente…, reynolds : 63366 ; PUMP, HMT : 25.6 m ; PUMP, NPSH disponible : 4.72 m ; PIPE-1 (2,5 in 40S, L équivalente…, vitesse : 0.902 m/s ; PIPE-1 (2,5 in 40S, L équivalente…, perte de charge : 149698 Pa ; VALVE-1 (papillon, Cv 103 à 50 %), perte de charge : 1264 Pa ; Valeurs = 1.66 ; 104.6 ; 63366 ; 25.6 ; 4.72 ; 0.902 ; 149698 ; 1264 ; Source = Pompe, Vanne générique (Kv), Tuyau droit
+     - PUMP, puissance à l'arbre : 1.66 kW ; VALVE-1 (papillon, Cv 103 à 50 %), débit max admissible : 104.6 m³/h ; PIPE-1 (2,5 in 40S, L équivalente Aspen), reynolds : 63366 ; PUMP, HMT : 25.6 m ; PUMP, NPSH disponible : 4.72 m ; PIPE-1 (2,5 in 40S, L équivalente Aspen), vitesse : 0.902 m/s ; PIPE-1 (2,5 in 40S, L équivalente Aspen), perte de charge : 149698 Pa ; VALVE-1 (papillon, Cv 103 à 50 %), perte de charge : 1264 Pa ; Valeurs = 1.66 ; 104.6 ; 63366 ; 25.6 ; 4.72 ; 0.902 ; 149698 ; 1264 ; Source = Pompe, Vanne générique (Kv), Tuyau droit
 
 Validation : ch. 8, Fig. 8.13-8.17 p. 237-240
 ---------------------------------------------

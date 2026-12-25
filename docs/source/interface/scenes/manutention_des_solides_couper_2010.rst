@@ -8,7 +8,7 @@ Manutention des solides (Couper 2010)
 .. figure:: ../../images/scene_manutention_des_solides_couper_2010.svg
    :alt: Scène Manutention des solides (Couper 2010)
    :align: center
-   :width: 561px
+   :width: 566px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -54,7 +54,7 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Puissance : 48.0 kW ; Énergie par tonne métrique : 13.3 kWh/t ; Valeurs = 48.0 ; 13.3 ; Source = Broyeur (énergie de fragmentation)
    * - Essentiel des résultats
      - Afficheur multi-signaux
-     - Choix de la bande (ex. 5.4), puissance au tambour : 51.5 kW ; Ligne pneumatique 0,336 ft (ex. 5…, puissance du surpresseur : 39.4 kW ; Vis 12 in à 40 tr/min (ex. 5.3), puissance du moteur : 2974 W ; Vis 12 in à 40 tr/min (ex. 5.3), puissance à l'arbre : 2213 W ; Choix de la bande (ex. 5.4), largeur retenue : 0.610 m ; Choix de la vis (ex. 5.3), diamètre retenu : 0.305 m ; Valeurs = 51.5 ; 39.4 ; 2974 ; 2213 ; 0.610 ; 0.305 ; Source = Convoyeur à bande (dimensionnement), Transport pneumatique (ligne existante), Convoyeur à vis (existant), Convoyeur à vis (dimensionnement)
+     - Choix de la bande (ex. 5.4), puissance au tambour : 51.5 kW ; Ligne pneumatique 0,336 ft (ex. 5.2), puissance du surpresseur : 39.4 kW ; Vis 12 in à 40 tr/min (ex. 5.3), puissance du moteur : 2974 W ; Vis 12 in à 40 tr/min (ex. 5.3), puissance à l'arbre : 2213 W ; Choix de la bande (ex. 5.4), largeur retenue : 0.610 m ; Choix de la vis (ex. 5.3), diamètre retenu : 0.305 m ; Valeurs = 51.5 ; 39.4 ; 2974 ; 2213 ; 0.610 ; 0.305 ; Source = Convoyeur à bande (dimensionnement), Transport pneumatique (ligne existante), Convoyeur à vis (existant), Convoyeur à vis (dimensionnement)
 
 Validation : ex. 5.2, 5.3, 5.4 et 12.1
 --------------------------------------

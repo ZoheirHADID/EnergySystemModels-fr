@@ -1225,10 +1225,9 @@ charge, un liquide saturé ou un écart à la saturation, prenez l':ref:`option 
 .. note::
 
    Le modèle est **volontairement minimal** : il ne calcule que l'état de sortie
-   (vapeur saturée) et la chaleur de désurchauffe. L'appel
-   ``Outlet.calculate_properties()`` est commenté dans le code, donc les
-   propriétés dérivées de la sortie (température, entropie…) ne sont pas
-   renseignées au-delà de ``fluid``, ``h``, ``P`` et ``F``. Le désurchauffeur
+   (vapeur saturée) et la chaleur de désurchauffe. Depuis la version
+   202612251600, le port de sortie porte aussi ses propriétés dérivées
+   (température, entropie, titre), comme les autres équipements. Le désurchauffeur
    suppose une entrée effectivement surchauffée (:math:`h_{in} > h_{sv}`) pour
    que :math:`Q_{desurch} > 0`.
 

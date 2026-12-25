@@ -2687,7 +2687,7 @@ font-family="Helvetica" font-size="8" font-weight="700" font-style="normal"
 <text fill="#7bf2ff" fill-opacity="1" stroke="none" xml:space="preserve" x="8" y="21" font-family="Helvetica" font-size="8" font-weight="700" font-style="normal" 
  >Turbine : 9635 kW</text>
 <text fill="#7bf2ff" fill-opacity="1" stroke="none" xml:space="preserve" x="8" y="31" font-family="Helvetica" font-size="8" font-weight="700" font-style="normal" 
- >Économiseur, évaporateur, surchau… : -336.4 MW</text>
+ >Économiseur, évaporateur, surchauffeur : -336.4 MW</text>
 <text fill="#7bf2ff" fill-opacity="1" stroke="none" xml:space="preserve" x="8" y="41" font-family="Helvetica" font-size="8" font-weight="700" font-style="normal" 
  >Condenseur : -326.9 MW</text>
 <text fill="#7bf2ff" fill-opacity="1" stroke="none" xml:space="preserve" x="8" y="51" font-family="Helvetica" font-size="8" font-weight="700" font-style="normal" 

@@ -4384,3 +4384,11 @@ expliqués dans la page.
 - **Catalogue.** 322 nœuds, aucun modèle sans page.
 - **Contrôles.** Banc 205 pages au cran 5 sur 394, sans recul. Cliquet 0 nom faux. Sphinx 0 avertissement.
 - **Version.** 202612251200, en ligne sur le site.
+
+## 2026-12-25 04:30 — Itération 311 de la loop ESM (version 202612251600)
+
+- Fait : 25 fiches de scène refaites (capteurs de solution de l'absorption de Gicquel fig. 13.17,
+  un afficheur « Essentiel des résultats » par ensemble, noms entiers) ; note du désurchauffeur
+  corrigée dans `echangeurs.rst` (le port de sortie porte ses propriétés).
+- Mesuré : 322 nœuds au catalogue, 0 modèle sans page ; 0 nom faux ; banc 205 pages
+  personnalisables sur 394, sans recul ; Sphinx `-W` à 0 avertissement.

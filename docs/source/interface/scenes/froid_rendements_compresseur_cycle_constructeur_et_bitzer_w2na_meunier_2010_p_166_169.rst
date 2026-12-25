@@ -16,7 +16,7 @@ Froid - rendements compresseur, cycle constructeur et Bitzer W2NA (Meunier 2010 
 
 **Ce qu'elle montre.** R-134a −10 / 40 °C (constructeur, aspiration 25 °C ; utilisateur, surchauffe 8 K) et NH3 0 / 50 °C (Bitzer W2NA, 28 m3/h, 6,50 kW arbre) : débits aspirés, rendements volumétrique et effectif
 
-**Nœuds employés** (30 nœuds, 34 liaisons) : Capteur ×12, Bouclage (recyclage) ×3, Compresseur ×3, Condenseur ×3, Détendeur ×3, Evaporateur ×3, Afficheur multi-signaux ×2, Libelle.
+**Nœuds employés** (31 nœuds, 34 liaisons) : Capteur ×12, Bouclage (recyclage) ×3, Compresseur ×3, Condenseur ×3, Détendeur ×3, Evaporateur ×3, Afficheur multi-signaux ×3, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 2 - Froid et cryogenie > Froid - rendements compresseur, cycle constructeur et Bitzer W2NA (Meunier 2010 p. 166-169)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 

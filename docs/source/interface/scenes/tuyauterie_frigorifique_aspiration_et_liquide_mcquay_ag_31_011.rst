@@ -18,7 +18,7 @@ Tuyauterie frigorifique - aspiration et liquide (McQuay AG 31-011)
 
 - McQuay, Application Guide AG 31-011. Aspiration R-134a, 50 tons, 40 °F, p. 25 à 28 : 3-1/8 in sur 64 ft. Publié : 1,2 °F (0,67 K) et 1,16 psi (8,0 kPa). Liquide R-410A, 60 tons, 1-3/8 in, 113,6 ft et 20 ft de montée, p. 20 et 21. Publié : 11,83 psi (81,6 kPa) et 2,2 °F (1,2 K) de sous-refroidissement nécessaire ; le liquide arrive ici sous-refroidi de 5 °F : pas de revaporisation.
 
-**Nœuds employés** (15 nœuds, 12 liaisons) : Source_P_h ×3, Sortie ×3, Capteur ×3, Tuyauterie frigorifique ×2, Afficheur multi-signaux ×2, Diamètre d'une tuyauterie frigorifique, Libelle.
+**Nœuds employés** (16 nœuds, 12 liaisons) : Source_P_h ×3, Sortie ×3, Capteur ×3, Afficheur multi-signaux ×3, Tuyauterie frigorifique ×2, Diamètre d'une tuyauterie frigorifique, Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Tuyauterie frigorifique - aspiration et liquide (McQuay AG 31-011)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -68,7 +68,10 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Gradient de frottement : 390.6 Pa/m ; Vitesse à l'entrée : 18.0 m/s ; Perte de charge totale : 7620 Pa ; Valeurs = 390.6 ; 18.0 ; 7620 ; Source = Tuyauterie frigorifique
    * - Essentiel des résultats
      - Afficheur multi-signaux
-     - Ligne liquide 1-3/8 in, gradient de frottement : 768.0 Pa/m ; Choix du tube, gradient de frottement : 390.6 Pa/m ; Choix du tube, vitesse : 18.0 m/s ; Choix du tube, diamètre intérieur : 0.075 m ; Ligne liquide 1-3/8 in, perte de charge totale : 82775 Pa ; Ligne liquide 1-3/8 in, sous-refroidissement nécessaire (liquide) : 1.21 K ; Valeurs = 768.0 ; 390.6 ; 18.0 ; 0.075 ; 82775 ; 1.21 ; Source = Tuyauterie frigorifique, Diamètre d'une tuyauterie frigorifique
+     - Gradient de frottement : 768.0 Pa/m ; Perte de charge totale : 82775 Pa ; Sous-refroidissement nécessaire (liquide) : 1.21 K ; Valeurs = 768.0 ; 82775 ; 1.21 ; Source = Tuyauterie frigorifique
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Gradient de frottement : 390.6 Pa/m ; Vitesse : 18.0 m/s ; Diamètre intérieur : 0.075 m ; Valeurs = 390.6 ; 18.0 ; 0.075 ; Source = Diamètre d'une tuyauterie frigorifique
 
 Validation
 ----------

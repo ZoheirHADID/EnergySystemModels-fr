@@ -8,7 +8,7 @@ Condenseur de surface (Cengel 2015 ex. 11-3)
 .. figure:: ../../images/scene_condenseur_de_surface_cengel_2015_ex_11_3.svg
    :alt: Scène Condenseur de surface (Cengel 2015 ex. 11-3)
    :align: center
-   :width: 100%
+   :width: 671px
 
    Scène livrée, simulée puis rangée (« Arranger »), exportée comme par « Exporter la
    scène en SVG… ». Le nom sous chaque symbole est celui du tableau ci-dessous ; les
@@ -16,7 +16,7 @@ Condenseur de surface (Cengel 2015 ex. 11-3)
 
 **Ce qu'elle montre.** vapeur à 30 °C, eau 14 -> 22 °C, 45 m², U = 2100
 
-**Nœuds employés** (18 nœuds, 15 liaisons) : Source_P_h ×6, Capteur ×6, Afficheur multi-signaux ×2, Condenseur de surface (consigne), Condenseur de surface (existant), Condenseur de surface (dimensionnement), Libelle.
+**Nœuds employés** (19 nœuds, 15 liaisons) : Source_P_h ×6, Capteur ×6, Afficheur multi-signaux ×3, Condenseur de surface (consigne), Condenseur de surface (existant), Condenseur de surface (dimensionnement), Libelle.
 
 **Ouvrir.** Menu **File > Exemples > 4 - Composants et utilites > Condenseur de surface (Cengel 2015 ex. 11-3)**, puis bouton **Simuler** (la scène s'ouvre sans calcul). Elle est calculée par le moteur historique (une passe, de l'amont vers les sorties) ; statut affiché : **convergé** (point fixe constaté).
 
@@ -66,7 +66,10 @@ Valeurs affichées par les nœuds après **Simuler** (relevé automatique) :
      - Puissance de condensation : 1093 kW ; Débit d'eau de refroidissement : 32.7 kg/s ; Écart logarithmique moyen (vapeur à T_sat) : 11.5 K ; Écart terminal (T_sat - sortie d’eau) : 8.00 K ; Valeurs = 1093 ; 32.7 ; 11.5 ; 8.00 ; Source = Condenseur de surface (consigne)
    * - Essentiel des résultats
      - Afficheur multi-signaux
-     - Condenseur, surface, puissance de condensation : 1093 kW ; Condenseur existant, UA = 94,5 kW…, puissance de condensation : 1087 kW ; Condenseur, surface, débit d'eau de refroidissement : 32.7 kg/s ; Condenseur, surface, surface d'échange requise : 45.1 m² ; Condenseur, surface, longueur droite de tube : 14.3 m ; Valeurs = 1093 ; 1087 ; 32.7 ; 45.1 ; 14.3 ; Source = Condenseur de surface (dimensionnement), Condenseur de surface (existant)
+     - Puissance de condensation : 1093 kW ; Débit d'eau de refroidissement : 32.7 kg/s ; Surface d'échange requise : 45.1 m² ; Longueur droite de tube : 14.3 m ; Valeurs = 1093 ; 32.7 ; 45.1 ; 14.3 ; Source = Condenseur de surface (dimensionnement)
+   * - Essentiel des résultats
+     - Afficheur multi-signaux
+     - Puissance de condensation : 1087 kW ; Valeurs = 1087 ; Source = Condenseur de surface (existant)
 
 Validation : ex. 11-3 p. 667-668
 --------------------------------
