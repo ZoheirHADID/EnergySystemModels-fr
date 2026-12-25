@@ -1,3 +1,9 @@
+.. important::
+
+   **Ce guide a déménagé.** Depuis le 25 décembre 2026, ses sources vivent dans le dépôt du site
+   (`EnergySystemModels-DjangoWebApp <https://github.com/ZoheirHADID/EnergySystemModels-DjangoWebApp>`_,
+   dossier ``aide/``) et il se lit sur https://www.energysystemmodels.eu/aide/. Ce dépôt n'est plus mis à jour.
+
 Documentation EnergySystemModels - Français
 ===========================================
 
